@@ -1,28 +1,28 @@
-************* Môi trường dev cần cài đặt:
+<mark>************* Môi trường dev cần cài đặt:</mark>
 
 + Windows:
 
-- OS 64 bit từ win 7 trở lên.
-- Cài đặt VLC mới nhất.
-- Add PATH VLC vào biến môi trường của Windows.
-- Cài đặt NodeJs version 14.*
+1. OS 64 bit từ win 7 trở lên.
+2. Cài đặt VLC mới nhất.
+3. Add PATH VLC vào biến môi trường của Windows.
+4. Cài đặt NodeJs version 14.*
 
 + Linux:
 
-- OS Ubuntu 64 bit bản 14 hoặc 16 LTS.
-- Cài đặt VLC mới nhất bằng lệnh: sudo apt get vlc
-- Cài đặt libde265 bằng các lệnh theo thứ tự: 
+1. OS Ubuntu 64 bit bản 14 hoặc 16 LTS.
+2. Cài đặt VLC mới nhất bằng lệnh: sudo apt get vlc
+3. Cài đặt libde265 bằng các lệnh theo thứ tự: 
 
     sudo apt-add-repository ppa:strukturag/libde265
     sudo apt-get update
     sudo apt-get install vlc-plugin-libde265
 
-- Cài đặt NodeJs version 14.*
+4. Cài đặt NodeJs version 14.*
 
 (*) Nếu dev trên máy ảo Linux thì phải enable GPU render trong setting của máy ảo và chạy lệnh:
 export SVGA_VGPU10=0
 
-************* Các bước cần làm sau khi pull src về:
+<mark>************* Các bước cần làm sau khi pull src về:</mark>
 
 1. Remove file package-lock.json đi.
 
@@ -42,7 +42,7 @@ npm install nw@0.18.7 --save-dev --nwjs_build_type=sdk
 
 Vào thư mục node_modules\webchimera.js trong project và tạo 1 folder mới tên Release, sau đó bỏ file vừa download vào trong.
 
-************* Các lệnh cơ bản để chạy project:
+<mark>************* Các lệnh cơ bản để chạy project:</mark>
 
 + Chạy khi dev: npm start
 + Chạy đễ build: npm run build
