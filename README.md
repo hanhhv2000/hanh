@@ -13,11 +13,9 @@
 2. Cài đặt VLC mới nhất bằng lệnh: sudo apt get vlc
 3. Cài đặt libde265 bằng các lệnh theo thứ tự: 
 
-    sudo apt-add-repository ppa:strukturag/libde265
-    </br>
-    sudo apt-get update
-    </br>
-    sudo apt-get install vlc-plugin-libde265
+    sudo apt-add-repository ppa:strukturag/libde265  
+    sudo apt-get update  
+    sudo apt-get install vlc-plugin-libde265  
 
 4. Cài đặt NodeJs version 14.*
 
@@ -34,7 +32,7 @@ export SVGA_VGPU10=0
 
 4. Sau khi tất cả thư viện đã cài đặt xong thì chạy 2 lệnh sau:
 
-npm install webchimera.js@0.2.7 --ignore-scripts </br>
+npm install webchimera.js@0.2.7 --ignore-scripts  
 npm install nw@0.18.7 --save-dev --nwjs_build_type=sdk
 
 (*) Đối với linux thì đổi phiên bản của nw thành 0.18.1
