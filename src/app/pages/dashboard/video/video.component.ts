@@ -22,4 +22,5 @@ export class VideoComponent implements OnInit {
       videoID: 'canvas2'
     }
   ] 
+  
 }

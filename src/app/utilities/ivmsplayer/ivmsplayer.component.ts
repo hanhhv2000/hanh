@@ -235,4 +235,8 @@ export class IvmsplayerComponent implements OnInit {
     styleElement.appendChild(document.createTextNode(style));
     this.el.nativeElement.appendChild(styleElement);
   }
+
+  ngOnDestroy() {
+    this.pauseVideo();
+  }
 }

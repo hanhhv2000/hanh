@@ -47,5 +47,5 @@ Vào thư mục node_modules\webchimera.js trong project và tạo 1 folder mớ
 <mark>************* Các lệnh cơ bản để chạy project:</mark>
 
 + Chạy khi dev: npm start
-+ Chạy đễ build: npm run build
++ Chạy để build ra app: npm run build:win hoặc npm run build:linux tùy OS. Thời gian build từ 15-20p.
 
