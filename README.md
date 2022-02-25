@@ -2,22 +2,22 @@
 
 + Windows:
 
-.OS 64 bit từ win 7 trở lên.
-.Cài đặt VLC mới nhất.
-.Add PATH VLC vào biến môi trường của Windows.
-.Cài đặt NodeJs version 14.*
+- OS 64 bit từ win 7 trở lên.
+- Cài đặt VLC mới nhất.
+- Add PATH VLC vào biến môi trường của Windows.
+- Cài đặt NodeJs version 14.*
 
 + Linux:
 
-.OS Ubuntu 64 bit bản 14 hoặc 16 LTS.
-.Cài đặt VLC mới nhất bằng lệnh: sudo apt get vlc
-.Cài đặt libde265 bằng các lệnh theo thứ tự: 
+- OS Ubuntu 64 bit bản 14 hoặc 16 LTS.
+- Cài đặt VLC mới nhất bằng lệnh: sudo apt get vlc
+- Cài đặt libde265 bằng các lệnh theo thứ tự: 
 
     sudo apt-add-repository ppa:strukturag/libde265
     sudo apt-get update
     sudo apt-get install vlc-plugin-libde265
 
-.Cài đặt NodeJs version 14.*
+- Cài đặt NodeJs version 14.*
 
 (*) Nếu dev trên máy ảo Linux thì phải enable GPU render trong setting của máy ảo và chạy lệnh:
 export SVGA_VGPU10=0
