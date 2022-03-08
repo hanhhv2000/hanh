@@ -14,12 +14,14 @@ export class VideoComponent implements OnInit {
 
   playerConfig=[
     {
-      url:'rtsp://admin:12345q@z@ngabatanlap.cameraddns.net:1024/Streaming/Channels/01',
-      videoID: 'canvas1'
+      url:'https://s3.amazonaws.com/x265.org/video/Tractor_500kbps_x265.mp4',
+      videoID: 'canvas1',
+      isPlayback: true
     },
     {
       url:'rtsp://admin:12345q@z@ngabatanlap.cameraddns.net:1024/Streaming/Channels/01',
-      videoID: 'canvas2'
+      videoID: 'canvas2',
+      isPlayback: false
     }
   ] 
   

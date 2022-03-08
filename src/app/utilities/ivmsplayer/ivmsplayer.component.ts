@@ -7,7 +7,7 @@ import { Component, ElementRef, Input, OnInit } from '@angular/core';
 })
 export class IvmsplayerComponent implements OnInit {
 
-  @Input() config: { url: string; videoID: string; };
+  @Input() config: { url: string; videoID: string; isPlayback: boolean };
 
   canvas
   renderContext
@@ -18,11 +18,68 @@ export class IvmsplayerComponent implements OnInit {
   playBtn
   fullscreenBtn
   fullscreen = false;
+  progressSlider
+  progressFill
+  textCurrent
+  textTotal
+  speedBtns
+  initSetup = false
+  fps
+  fpsCounter = 0;
+  currentTime = 0;
 
   constructor(private el: ElementRef) { }
 
   ngOnInit(): void {
     let style: string = `
+    .${this.config.videoID}-speed-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      margin-right: 20px;
+      text-align: center;
+      color: whitesmoke;
+    }
+    .${this.config.videoID}-speed-list li {
+      color: whitesmoke;
+      padding: 5px;
+      cursor: pointer;
+    }
+    .${this.config.videoID}-speed-list li:hover,
+    .${this.config.videoID}-speed-list li.${this.config.videoID}-active {
+      color: whitesmoke;
+      font-weight: bold;
+    }
+    .${this.config.videoID}-time {
+      position: absolute;
+      right: 30px;
+      bottom: 100%;
+      padding-bottom: 14px;
+      color: whitesmoke;
+    }
+    .${this.config.videoID}-progress {
+      height: 8px;
+      width: calc(100% - 40px);
+      background: rgba(60, 60, 60, 0.6);
+      margin: auto;
+      border-radius: 6px;
+      position: absolute;
+      left: 20px;
+      bottom: 100%;
+      transition: height 0.1s ease-in-out;
+      cursor: pointer;
+    }
+    .${this.config.videoID}-progress:hover {
+      height: 10px;
+    }
+    .${this.config.videoID}-progress-filled {
+      background-color: #a8dab5;
+      width: 0%;
+      height: 100%;
+      border-radius: 6px;
+      transition: all 0.1s; 
+    }
     .${this.config.videoID}-player-container {
       padding: 40px;
       max-width: 700px;
@@ -99,6 +156,7 @@ export class IvmsplayerComponent implements OnInit {
       transform: rotate(-90deg) scale(0.8);
       transition: -webkit-clip-path 0.3s ease-in 0.1s, shape-inside 0.3s ease-in 0.1s,
         transform 0.8s cubic-bezier(0.85, -0.25, 0.25, 1.425);
+        cursor: pointer;
     }
     .${this.config.videoID}-play-btn.${this.config.videoID}-paused {
       transform: rotate(0deg);
@@ -136,6 +194,7 @@ export class IvmsplayerComponent implements OnInit {
     .${this.config.videoID}-fullscreen {
       display: flex;
       justify-content: center;
+      cursor: pointer;
     }
    `;
 
@@ -147,14 +206,52 @@ export class IvmsplayerComponent implements OnInit {
     this.renderContext = window.nw.require("webgl-video-renderer").setupCanvas(this.canvas);
     this.webChimeraPlayer = window.nw.require("webchimera.js").createPlayer();
 
-
     //ELEMENT SELECTORS
+    this.progressSlider = document.querySelector(`.${this.config.videoID}-progress`);
+    this.progressFill = document.querySelector(`.${this.config.videoID}-progress-filled`);
+    this.textCurrent = document.querySelector(`.${this.config.videoID}-time-current`);
+    this.textTotal = document.querySelector(`.${this.config.videoID}-time-total`);
+    this.speedBtns = document.querySelectorAll(`.${this.config.videoID}-speed-item`);
+
     this.player = document.querySelector(`.${this.config.videoID}-player`);
     this.playBtn = document.querySelector(`.${this.config.videoID}-play-btn`);
     this.fullscreenBtn = document.querySelector(`.${this.config.videoID}-fullscreen`);
+    document.getElementById(`${this.config.videoID}-speed-item-1`).classList.add(`${this.config.videoID}-active`);
   }
 
   //PLAYER FUNCTIONS
+  setSpeed(e, rate) {
+    this.speedBtns.forEach(speedBtn => {
+      speedBtn.classList.remove(`${this.config.videoID}-active`)
+    }
+    );
+    document.getElementById(e.srcElement.id).classList.add(`${this.config.videoID}-active`)
+    this.webChimeraPlayer.input.rate = rate
+  }
+
+  neatTime(time) {
+    var minutes = Math.floor(time / 60000);
+    var seconds = Number(((time % 60000) / 1000).toFixed(0));
+    return (
+      seconds == 60 ?
+        (minutes + 1) + ":00" :
+        minutes + ":" + (seconds < 10 ? "0" : "") + seconds
+    );
+  }
+
+  updateProgress() {
+    this.progressFill.style.width = `${this.currentTime / this.webChimeraPlayer.input.length * 100}%`;
+    this.textCurrent.innerHTML = `${this.neatTime(this.currentTime)} / `;
+  }
+
+  setProgress(e) {
+    const newTime = e.offsetX / this.progressSlider.offsetWidth;
+    this.progressFill.style.width = `${newTime * 100}%`;
+    console.log(this.webChimeraPlayer.input.length * newTime)
+    this.webChimeraPlayer.input.time = newTime * this.webChimeraPlayer.input.length;
+    this.currentTime = newTime * this.webChimeraPlayer.input.length;
+  }
+
   togglePlay() {
     console.log(this.renderContext)
     console.log(this.webChimeraPlayer)
@@ -203,15 +300,42 @@ export class IvmsplayerComponent implements OnInit {
         function (level, message, format) {
           // console.log(message);
         }
+      this.webChimeraPlayer.onEndReached = function () {
+        console.log('End of file');
+        self.playBtn.classList.toggle(`${self.config.videoID}-paused`);
+        self.progressFill.style.width = `100%`;
+        self.currentTime = 0;
+        self.fpsCounter = 0;
+      }
       this.webChimeraPlayer.onFrameReady =
         function (frame) {
+          if (self.config.isPlayback) {
+            if (!self.initSetup) {
+              self.initSetup = true
+              self.textTotal.innerHTML = self.neatTime(self.webChimeraPlayer.input.length);
+              self.fps = Math.round(self.webChimeraPlayer.input.fps) + 3
+            }
+            self.fpsCounter += 1;
+            if (self.fpsCounter == self.fps) {
+              self.currentTime += 1000;
+              self.fpsCounter = 0;
+              self.updateProgress();
+            }
+          }
           self.renderContext.render(frame, frame.width, frame.height, frame.uOffset, frame.vOffset);
         }
       this.webChimeraPlayer.onEncounteredError =
         function (error) {
           console.log('vlc error', error)
         }
-      this.webChimeraPlayer.play(this.config.url);
+      if (this.currentTime > 0) {
+        this.webChimeraPlayer.play();
+        this.webChimeraPlayer.input.time = this.currentTime
+      }
+      else {
+        this.progressFill.style.width = `0%`;
+        this.webChimeraPlayer.play(this.config.url);
+      }
 
     } catch (error) {
       console.log(error)
@@ -220,13 +344,17 @@ export class IvmsplayerComponent implements OnInit {
 
   pauseVideo() {
     console.log('Stop hit!')
-
-    try {
+    if (this.config.isPlayback) {
       this.webChimeraPlayer.stop();
-      this.renderContext.fillBlack()
+    }
+    else {
+      try {
+        this.webChimeraPlayer.stop();
+        this.renderContext.fillBlack()
 
-    } catch (error) {
-      console.log(error)
+      } catch (error) {
+        console.log(error)
+      }
     }
   };
 
@@ -238,5 +366,10 @@ export class IvmsplayerComponent implements OnInit {
 
   ngOnDestroy() {
     this.pauseVideo();
+  }
+
+  seekTime() {
+    this.webChimeraPlayer.input.time = 3000
+    this.webChimeraPlayer.input.rate = 0.5
   }
 }
