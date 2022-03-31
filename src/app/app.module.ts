@@ -9,6 +9,7 @@ import { LoginComponent } from './pages/login/login.component';
 import { MatButtonModule } from '@angular/material/button';
 import {MatSidenavModule } from '@angular/material/sidenav';
 import { UtilitiesModule } from './utilities/utilities.module';
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -23,7 +24,8 @@ import { UtilitiesModule } from './utilities/utilities.module';
     FlexLayoutModule,
     MatButtonModule,
     MatSidenavModule,
-    UtilitiesModule
+    UtilitiesModule,
+    FormsModule
   ],
   providers: [],
   bootstrap: [AppComponent]

@@ -14,17 +14,27 @@
       </ng-container>
       <div [class]="config.videoID + '-controls-main'">
         <div [class]="config.videoID + '-controls-left'">
+
+          <img (click)="recordPlayback()" [class]="config.videoID + '-record-btn'" src="../../../assets/imgs/video_recording.svg" (error)="$event.target.src='assets/imgs/video_recording.svg'"/>
+          <img (click)="restartPlayer()" [class]="config.videoID + '-reset-btn'" src="../../../assets/imgs/video_refresh.svg" (error)="$event.target.src='assets/imgs/video_refresh.svg'"/>
+          <img (click)="snapshotTakingFromRecord()" [class]="config.videoID + '-snapshot-btn'" src="../../../assets/imgs/video_snapshot.svg" (error)="$event.target.src='assets/imgs/video_snapshot.svg'"/>
+
         </div>
-        <div [class]="config.videoID + '-play-btn' + ' ' + config.videoID + '-paused'" (click)="togglePlay()"></div>
+        <div [class]="config.videoID + '-play-btn' + ' ' + config.videoID + '-paused'" (click)="togglePlay()"></div> 
         <div [class]="config.videoID + '-controls-right'">
 
           <div *ngIf="config.isPlayback" [class]="config.videoID + '-speed'">
             <ul [class]="config.videoID + '-speed-list'">
-              <li [class]="config.videoID + '-speed-item'" (click)="setSpeed($event, 0.5)" [id]="config.videoID + '-speed-item-0.5'">0.5x</li>
-              <li [class]="config.videoID + '-speed-item'" (click)="setSpeed($event, 0.75)" [id]="config.videoID + '-speed-item-0.75'">0.75x</li>
-              <li [class]="config.videoID + '-speed-item'" (click)="setSpeed($event, 1)" [id]="config.videoID + '-speed-item-1'" >1x</li>
-              <li [class]="config.videoID + '-speed-item'" (click)="setSpeed($event, 1.5)" [id]="config.videoID + '-speed-item-1.5'">1.5x</li>
-              <li [class]="config.videoID + '-speed-item'" (click)="setSpeed($event, 2)" [id]="config.videoID + '-speed-item-2'">2x</li>
+              <li [class]="config.videoID + '-speed-item'" (click)="setSpeed($event, 0.5)"
+                [id]="config.videoID + '-speed-item-0.5'">0.5x</li>
+              <li [class]="config.videoID + '-speed-item'" (click)="setSpeed($event, 0.75)"
+                [id]="config.videoID + '-speed-item-0.75'">0.75x</li>
+              <li *ngIf="cssStringVar!=null" [ngClass]="cssStringVar" (click)="setSpeed($event, 1)"
+                [id]="config.videoID + '-speed-item-1'">1x</li>
+              <li [class]="config.videoID + '-speed-item'" (click)="setSpeed($event, 1.5)"
+                [id]="config.videoID + '-speed-item-1.5'">1.5x</li>
+              <li [class]="config.videoID + '-speed-item'" (click)="setSpeed($event, 2)"
+                [id]="config.videoID + '-speed-item-2'">2x</li>
             </ul>
           </div>
 
