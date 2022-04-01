@@ -417,7 +417,10 @@ export class IvmsplayerComponent implements OnInit {
           // clearInterval(self.frameCheckTimeout)
 
           if (self.config.autoRestart && !self.playerStopIntentionally) {
-            self.restartPlayer();
+            setTimeout(() => {
+              console.log(`Restart lại player ${self.config.videoID} lúc ${new Date().toString()} do sự cố mất luồng`);
+              self.restartPlayer();
+            }, 5000);
           }
         }
       this.webChimeraPlayer.onPlaying =
@@ -441,7 +444,7 @@ export class IvmsplayerComponent implements OnInit {
               let currentTime = moment().valueOf();
               let diff = currentTime - self.frameRecevingTime
               if (diff >= 5000) {
-                console.log(`Chênh lệch giữa thời điểm hiện tại và last frame của ID ${self.config.videoID} lúc ${new Date().toString()}: `, diff)
+                console.log(`Chênh lệch giữa thời điểm hiện tại và last frame của ID ${self.config.videoID} lúc ${new Date().toString()} --> restart do sự cố unknown: `, diff)
                 //Restart lại player 
                 self.restartPlayer();
               }
@@ -556,7 +559,6 @@ export class IvmsplayerComponent implements OnInit {
     // clearInterval(this.frameCheckTimeout)
 
     console.log('Restart Hit --------------')
-    console.log(this.resetBtn)
     this.resetBtn.classList.add(`${this.config.videoID}-reset-btn-rotation`);
 
     if (!this.playBtn.classList.contains(`${this.config.videoID}-paused`))
