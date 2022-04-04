@@ -1,6 +1,6 @@
 /// <reference types="@types/dom-mediacapture-record" />
 
-import { Component, ElementRef, Input, OnInit } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, NgZone  } from '@angular/core';
 import { setupCanvas } from '../../../assets/web-gl-render.js';
 import { bind, getFps, rendererClear } from '../../../assets/wcjs-render.js';
 import * as moment from 'moment';
@@ -40,6 +40,7 @@ export class IvmsplayerComponent implements OnInit {
   videoStream
   mediaRecorder
   recordedChunk
+  statusTxt = ''
   //STATUS CONTROLLERS
   initSetup = false
   fps
@@ -50,10 +51,11 @@ export class IvmsplayerComponent implements OnInit {
   frameRecevingTime = null
   frameCheckTimeout = null
   currentFrame = null
+  previousFrame = null
   currentSnapshot = null
   playerStopIntentionally = false
 
-  constructor(private el: ElementRef) { }
+  constructor(private el: ElementRef, private zone: NgZone) { }
 
   ngOnInit(): void {
   }
@@ -121,6 +123,13 @@ export class IvmsplayerComponent implements OnInit {
       position: relative;
       overflow: hidden;
       background: #000000;
+    }
+    .${this.config.videoID}-player-status-txt{
+      position: absolute;
+      top: 5px;
+      left: 20px;
+      color: whitesmoke;
+      font-weight:bold;
     }
     .${this.config.videoID}-player:fullscreen {
       padding-bottom: 100vh;
@@ -289,8 +298,7 @@ export class IvmsplayerComponent implements OnInit {
    `;
 
     this.createStyle(style);
-    this.cronManager = window.nw.require('node-cron');
-    console.log(this.cronManager)
+
     this.canvas = document.getElementById(this.config.videoID);
     // this.renderContext = window.nw.require("webgl-video-renderer").setupCanvas(this.canvas);
     this.renderContext = setupCanvas(this.canvas);
@@ -336,7 +344,6 @@ export class IvmsplayerComponent implements OnInit {
     document.getElementById(e.srcElement.id).classList.add(`${this.config.videoID}-active`)
     this.webChimeraPlayer.input.rate = rate
   }
-
   neatTime(time) {
     var minutes = Math.floor(time / 60000);
     var seconds = Number(((time % 60000) / 1000).toFixed(0));
@@ -346,12 +353,10 @@ export class IvmsplayerComponent implements OnInit {
         minutes + ":" + (seconds < 10 ? "0" : "") + seconds
     );
   }
-
   updateProgress() {
     this.progressFill.style.width = `${this.currentTime / this.webChimeraPlayer.input.length * 100}%`;
     this.textCurrent.innerHTML = `${this.neatTime(this.currentTime)} / `;
   }
-
   setProgress(e) {
     const newTime = e.offsetX / this.progressSlider.offsetWidth;
     this.progressFill.style.width = `${newTime * 100}%`;
@@ -359,7 +364,6 @@ export class IvmsplayerComponent implements OnInit {
     this.webChimeraPlayer.input.time = newTime * this.webChimeraPlayer.input.length;
     this.currentTime = newTime * this.webChimeraPlayer.input.length;
   }
-
   togglePlay() {
     console.log(this.webChimeraPlayer)
     if (!this.webChimeraPlayer.playing) {
@@ -369,7 +373,6 @@ export class IvmsplayerComponent implements OnInit {
     }
     this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
   }
-
   launchIntoFullscreen() {
     if (this.player.requestFullscreen) {
       this.player.requestFullscreen();
@@ -391,16 +394,48 @@ export class IvmsplayerComponent implements OnInit {
       self.webkitExitFullscreen();
     }
   }
-
   toggleFullscreen() {
     console.log('fullscreen click')
     this.fullscreen ? this.exitFullscreen() : this.launchIntoFullscreen()
     this.fullscreen = !this.fullscreen;
   }
+  checkInterval() {
+    console.log('Chạy Timeout check luồng')
+    if (this.previousFrame == null && this.currentFrame != null) {
+      //Lần đầu tiên, nếu chưa lưu previous frame thì skip phần check
+      this.previousFrame = new Uint8ClampedArray(this.currentFrame);
+      this.frameCheckTimeout = setTimeout(this.checkInterval.bind(this), 10000);
+    }
+    else {
+      // let currentTime = moment().valueOf();
+      // console.log(this.webChimeraPlayer)
+      // let diff = currentTime - this.frameRecevingTime
+      // console.log(diff)
+      // if (diff >= 5000) {
+      //   console.log('Chênh lệch giữa thời điểm hiện tại và last frame: ', diff)
+      //   //Restart lại player 
+      //   this.restartPlayer();
+      // }
+      if (!this.typedArraysAreEqual(this.previousFrame, this.currentFrame)) {
+        this.previousFrame = new Uint8ClampedArray(this.currentFrame);
+        this.frameCheckTimeout = setTimeout(this.checkInterval.bind(this), 10000);
+      }
+      else {
+        console.log('Frame cuối đã lưu và lastest giống nhau --> Player đã stop nhận frame')
+        this.restartPlayer()
+      }
+    }
+  }
+  typedArraysAreEqual(a, b) {
+    if (a.byteLength !== b.byteLength) return false;
+    return a.every((val, i) => val === b[i]);
+  }
 
   //EVENT LISTENERS
   playVideo() {
     console.log('Play hit!')
+    this.statusTxt = 'Đang tải dữ liệu...'
+
     try {
       this.playerStopIntentionally = false
       let self = this;
@@ -411,10 +446,12 @@ export class IvmsplayerComponent implements OnInit {
       this.webChimeraPlayer.onStopped =
         function () {
           console.log('Player has been stopped ----------------');
+          self.zone.run(() => {
+            self.statusTxt = 'Luồng đã kết thúc...'
+          });
           self.frameRecevingTime = null
           if (self.frameCheckTimeout != null)
-          self.frameCheckTimeout.stop()
-          // clearInterval(self.frameCheckTimeout)
+            clearTimeout(self.frameCheckTimeout)
 
           if (self.config.autoRestart && !self.playerStopIntentionally) {
             setTimeout(() => {
@@ -426,31 +463,19 @@ export class IvmsplayerComponent implements OnInit {
       this.webChimeraPlayer.onPlaying =
         function () {
           console.log('Start Playing ------------------------------------');
+          self.zone.run(() => {
+            self.statusTxt = 'Luồng đang chạy...'
+          });
+          self.currentFrame = null;
+          self.previousFrame = null;
           if (self.frameCheckTimeout != null)
-            self.frameCheckTimeout.stop();
-          // clearInterval(self.frameCheckTimeout)
+            clearTimeout(self.frameCheckTimeout)
 
-          // self.frameCheckTimeout = setInterval(function () {
-          //   let currentTime = moment().valueOf();
-          //   let diff = currentTime - self.frameRecevingTime
-          //   if (diff >= 5000) {
-          //     console.log('Chênh lệch giữa thời điểm hiện tại và last frame: ', diff)
-          //     //Restart lại player 
-          //     self.restartPlayer();
-          //   }
-          // }, 20000);
-          if (self.config.autoRestart) {
-            self.frameCheckTimeout = self.cronManager.schedule('20 * * * *', () => {
-              let currentTime = moment().valueOf();
-              let diff = currentTime - self.frameRecevingTime
-              if (diff >= 5000) {
-                console.log(`Chênh lệch giữa thời điểm hiện tại và last frame của ID ${self.config.videoID} lúc ${new Date().toString()} --> restart do sự cố unknown: `, diff)
-                //Restart lại player 
-                self.restartPlayer();
-              }
-            });
-            self.frameCheckTimeout.start();
-          }
+          setTimeout(() => {
+            if (!self.config.isPlayback && self.config.autoRestart)
+              self.checkInterval();
+          }, 10000);
+
         }
       this.webChimeraPlayer.onEndReached = function () {
         console.log('End of file');
@@ -466,6 +491,7 @@ export class IvmsplayerComponent implements OnInit {
           // console.log(frame)
           // if (self.frameRecevingTime == null)
           self.currentFrame = frame
+
           self.frameRecevingTime = moment().valueOf();
           if (self.config.isPlayback) {
             if (!self.initSetup) {
@@ -490,6 +516,10 @@ export class IvmsplayerComponent implements OnInit {
             console.log(error)
           }
         }
+      this.webChimeraPlayer.onPaused =
+        function () {
+          console.log('Player đã paused do luồng bị ngừng nhưng hls vẫn chạy')
+        }
       this.webChimeraPlayer.onEncounteredError =
         function (error) {
           console.log('vlc error', error)
@@ -513,10 +543,11 @@ export class IvmsplayerComponent implements OnInit {
       console.log(error)
     }
   };
-
   pauseVideo() {
-    if(this.webChimeraPlayer.playing)
-    {
+    this.statusTxt = 'Luồng đang tạm dừng ...'
+    if (this.frameCheckTimeout != null)
+      clearTimeout(this.frameCheckTimeout);
+    if (this.webChimeraPlayer.playing) {
       console.log('Stop hit!')
       this.playerStopIntentionally = true;
       if (this.config.isPlayback) {
@@ -536,27 +567,23 @@ export class IvmsplayerComponent implements OnInit {
       }
     }
   };
-
   createStyle(style: string): void {
     const styleElement = document.createElement('style');
     styleElement.appendChild(document.createTextNode(style));
     this.el.nativeElement.appendChild(styleElement);
   }
-
   ngOnDestroy() {
     this.pauseVideo();
   }
-
   seekTime() {
     this.webChimeraPlayer.input.time = 3000
     this.webChimeraPlayer.input.rate = 0.5
   }
-
   restartPlayer() {
+    this.statusTxt = 'Luồng đang khởi động lại ...'
     this.frameRecevingTime = null
     if (this.frameCheckTimeout != null)
-      this.frameCheckTimeout.stop()
-    // clearInterval(this.frameCheckTimeout)
+      clearTimeout(this.frameCheckTimeout)
 
     console.log('Restart Hit --------------')
     this.resetBtn.classList.add(`${this.config.videoID}-reset-btn-rotation`);
@@ -580,7 +607,6 @@ export class IvmsplayerComponent implements OnInit {
       this.resetBtn.classList.remove(`${this.config.videoID}-reset-btn-rotation`);
     }, 3000);
   }
-
   recordPlayback() {
     if (!this.isRecording && this.webChimeraPlayer.playing) {
       this.isRecording = true;

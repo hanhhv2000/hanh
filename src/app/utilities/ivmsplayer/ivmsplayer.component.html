@@ -1,5 +1,7 @@
 <div [class]="config.videoID + '-player-container'">
   <div [class]="config.videoID + '-player'">
+    <h2 *ngIf="statusTxt.length>0" [class]="config.videoID + '-player-status-txt'">{{statusTxt}}</h2>
+
     <canvas [attr.id]="config.videoID" style="width: 100%;
       height:auto"></canvas>
 
