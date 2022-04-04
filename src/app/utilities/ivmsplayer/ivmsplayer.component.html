@@ -17,9 +17,9 @@
       <div [class]="config.videoID + '-controls-main'">
         <div [class]="config.videoID + '-controls-left'">
 
-          <img (click)="recordPlayback()" [class]="config.videoID + '-record-btn'" src="../../../assets/imgs/video_recording.svg" (error)="$event.target.src='assets/imgs/video_recording.svg'"/>
-          <img (click)="restartPlayer()" [class]="config.videoID + '-reset-btn'" src="../../../assets/imgs/video_refresh.svg" (error)="$event.target.src='assets/imgs/video_refresh.svg'"/>
-          <img (click)="snapshotTakingFromRecord()" [class]="config.videoID + '-snapshot-btn'" src="../../../assets/imgs/video_snapshot.svg" (error)="$event.target.src='assets/imgs/video_snapshot.svg'"/>
+          <img (click)="recordPlayback()" [class]="config.videoID + '-record-btn'" src="../../../assets/imgs/video_recording.svg" (error) ="changeImgSource($event, 'assets/imgs/video_recording.svg')" />
+          <img (click)="restartPlayer()" [class]="config.videoID + '-reset-btn'" src="../../../assets/imgs/video_refresh.svg" (error) ="changeImgSource($event, 'assets/imgs/video_refresh.svg')"/>
+          <img (click)="snapshotTakingFromRecord()" [class]="config.videoID + '-snapshot-btn'" src="../../../assets/imgs/video_snapshot.svg" (error) ="changeImgSource($event, 'assets/imgs/video_snapshot.svg')"/>
 
         </div>
         <div [class]="config.videoID + '-play-btn' + ' ' + config.videoID + '-paused'" (click)="togglePlay()"></div> 

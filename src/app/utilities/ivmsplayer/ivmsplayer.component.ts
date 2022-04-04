@@ -1,6 +1,6 @@
 /// <reference types="@types/dom-mediacapture-record" />
 
-import { Component, ElementRef, Input, OnInit, NgZone  } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, NgZone } from '@angular/core';
 import { setupCanvas } from '../../../assets/web-gl-render.js';
 import { bind, getFps, rendererClear } from '../../../assets/wcjs-render.js';
 import * as moment from 'moment';
@@ -416,8 +416,7 @@ export class IvmsplayerComponent implements OnInit {
       //   //Restart lại player 
       //   this.restartPlayer();
       // }
-      if(this.currentFrame!=null && this.previousFrame!=null)
-      {
+      if (this.currentFrame != null && this.previousFrame != null) {
         if (!this.typedArraysAreEqual(this.previousFrame, this.currentFrame)) {
           this.previousFrame = new Uint8ClampedArray(this.currentFrame);
           this.frameCheckTimeout = setTimeout(this.checkInterval.bind(this), 10000);
@@ -751,5 +750,7 @@ export class IvmsplayerComponent implements OnInit {
       }, 500);
     }
   }
-
+  changeImgSource(event, newSrc) {
+    event.target.src = newSrc;
+  }
 }
