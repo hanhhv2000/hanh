@@ -416,13 +416,16 @@ export class IvmsplayerComponent implements OnInit {
       //   //Restart lại player 
       //   this.restartPlayer();
       // }
-      if (!this.typedArraysAreEqual(this.previousFrame, this.currentFrame)) {
-        this.previousFrame = new Uint8ClampedArray(this.currentFrame);
-        this.frameCheckTimeout = setTimeout(this.checkInterval.bind(this), 10000);
-      }
-      else {
-        console.log('Frame cuối đã lưu và lastest giống nhau --> Player đã stop nhận frame')
-        this.restartPlayer()
+      if(this.currentFrame!=null && this.previousFrame!=null)
+      {
+        if (!this.typedArraysAreEqual(this.previousFrame, this.currentFrame)) {
+          this.previousFrame = new Uint8ClampedArray(this.currentFrame);
+          this.frameCheckTimeout = setTimeout(this.checkInterval.bind(this), 10000);
+        }
+        else {
+          console.log('Frame cuối đã lưu và lastest giống nhau --> Player đã stop nhận frame')
+          this.restartPlayer()
+        }
       }
     }
   }
