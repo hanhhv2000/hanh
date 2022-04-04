@@ -423,7 +423,7 @@ export class IvmsplayerComponent implements OnInit {
           this.frameCheckTimeout = setTimeout(this.checkInterval.bind(this), 10000);
         }
         else {
-          console.log('Frame cuối đã lưu và lastest giống nhau --> Player đã stop nhận frame')
+          console.log('Frame cuối đã lưu và lastest giống nhau --> Player đã stop nhận frame. ' + `Restart lại player ${this.config.videoID} lúc ${new Date().toString()}`)
           this.restartPlayer()
         }
       }
