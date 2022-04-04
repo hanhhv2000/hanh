@@ -357,7 +357,7 @@ export class IvmsplayerComponent implements OnInit {
     this.progressFill.style.width = `${this.currentTime / this.webChimeraPlayer.input.length * 100}%`;
     this.textCurrent.innerHTML = `${this.neatTime(this.currentTime)} / `;
   }
-  private setProgress(e) {
+  setProgress(e) {
     const newTime = e.offsetX / this.progressSlider.offsetWidth;
     this.progressFill.style.width = `${newTime * 100}%`;
     console.log(this.webChimeraPlayer.input.length * newTime)
