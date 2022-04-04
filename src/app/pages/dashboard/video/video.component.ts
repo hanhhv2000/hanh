@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, QueryList, ViewChildren } from '@angular/core';
+import { IvmsplayerComponent } from 'src/app/utilities/ivmsplayer/ivmsplayer.component';
 
 @Component({
   selector: 'app-video',
@@ -6,6 +7,7 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./video.component.css']
 })
 export class VideoComponent implements OnInit {
+  @ViewChildren(IvmsplayerComponent) playersList: QueryList<IvmsplayerComponent>
 
   constructor() { }
 
@@ -53,6 +55,18 @@ export class VideoComponent implements OnInit {
     let self=this;
     setTimeout(() => {
       self.showPlayers = true;
-    }, 3000);    
-  }  
+    }, 3000);   
+    setTimeout(() => {
+      // self.checkReferences();
+    }, 5000);  
+  } 
+
+  checkReferences()
+  {
+    console.log(this.playersList)
+    this.playersList.forEach(player => {
+      player.togglePlay();
+    });
+
+  }
 }

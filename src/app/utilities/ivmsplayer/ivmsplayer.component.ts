@@ -16,44 +16,44 @@ export class IvmsplayerComponent implements OnInit {
   @Input() config: { url: string; videoID: string; isPlayback: boolean; autoPlay: boolean; autoRestart: boolean };
 
   //LIBRAY SETUP
-  canvas
-  renderContext
-  webChimeraPlayer
-  renderer
-  rendererOption = {
+  private canvas
+  private renderContext
+  private webChimeraPlayer
+  private renderer
+  private rendererOption = {
     fallbackRenderer: true
   }
-  cronManager
+  private cronManager
   //ELEMENT SELECTORS
-  player
-  playBtn
-  resetBtn
-  recordBtn
-  snapshotBtn
-  fullscreenBtn
-  fullscreen = false;
-  progressSlider
-  progressFill
-  textCurrent
-  textTotal
-  speedBtns
-  videoStream
-  mediaRecorder
-  recordedChunk
-  statusTxt = ''
+  private player
+  private playBtn
+  private resetBtn
+  private recordBtn
+  private snapshotBtn
+  private fullscreenBtn
+  private fullscreen = false;
+  private progressSlider
+  private progressFill
+  private textCurrent
+  private textTotal
+  private speedBtns
+  private videoStream
+  private mediaRecorder
+  private recordedChunk
+  public statusTxt = ''
   //STATUS CONTROLLERS
-  initSetup = false
-  fps
-  fpsCounter = 0;
-  currentTime = 0;
-  cssStringVar = null
-  isRecording = false
-  frameRecevingTime = null
-  frameCheckTimeout = null
-  currentFrame = null
-  previousFrame = null
-  currentSnapshot = null
-  playerStopIntentionally = false
+  private initSetup = false
+  private fps
+  private fpsCounter = 0;
+  private currentTime = 0;
+  private cssStringVar = null
+  private isRecording = false
+  private frameRecevingTime = null
+  private frameCheckTimeout = null
+  private currentFrame = null
+  private previousFrame = null
+  private currentSnapshot = null
+  private playerStopIntentionally = false
 
   constructor(private el: ElementRef, private zone: NgZone) { }
 
@@ -344,7 +344,7 @@ export class IvmsplayerComponent implements OnInit {
     document.getElementById(e.srcElement.id).classList.add(`${this.config.videoID}-active`)
     this.webChimeraPlayer.input.rate = rate
   }
-  neatTime(time) {
+  private neatTime(time) {
     var minutes = Math.floor(time / 60000);
     var seconds = Number(((time % 60000) / 1000).toFixed(0));
     return (
@@ -353,11 +353,11 @@ export class IvmsplayerComponent implements OnInit {
         minutes + ":" + (seconds < 10 ? "0" : "") + seconds
     );
   }
-  updateProgress() {
+  private updateProgress() {
     this.progressFill.style.width = `${this.currentTime / this.webChimeraPlayer.input.length * 100}%`;
     this.textCurrent.innerHTML = `${this.neatTime(this.currentTime)} / `;
   }
-  setProgress(e) {
+  private setProgress(e) {
     const newTime = e.offsetX / this.progressSlider.offsetWidth;
     this.progressFill.style.width = `${newTime * 100}%`;
     console.log(this.webChimeraPlayer.input.length * newTime)
@@ -373,7 +373,7 @@ export class IvmsplayerComponent implements OnInit {
     }
     this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
   }
-  launchIntoFullscreen() {
+  private launchIntoFullscreen() {
     if (this.player.requestFullscreen) {
       this.player.requestFullscreen();
     } else if (this.player.mozRequestFullScreen) {
@@ -384,7 +384,7 @@ export class IvmsplayerComponent implements OnInit {
       this.player.msRequestFullscreen();
     }
   }
-  exitFullscreen() {
+  private exitFullscreen() {
     let self = <any>document;
     if (self.exitFullscreen) {
       self.exitFullscreen();
@@ -399,7 +399,7 @@ export class IvmsplayerComponent implements OnInit {
     this.fullscreen ? this.exitFullscreen() : this.launchIntoFullscreen()
     this.fullscreen = !this.fullscreen;
   }
-  checkInterval() {
+  private checkInterval() {
     console.log('Chạy Timeout check luồng')
     if (this.previousFrame == null && this.currentFrame != null) {
       //Lần đầu tiên, nếu chưa lưu previous frame thì skip phần check
@@ -429,13 +429,13 @@ export class IvmsplayerComponent implements OnInit {
       }
     }
   }
-  typedArraysAreEqual(a, b) {
+  private typedArraysAreEqual(a, b) {
     if (a.byteLength !== b.byteLength) return false;
     return a.every((val, i) => val === b[i]);
   }
 
   //EVENT LISTENERS
-  playVideo() {
+  private playVideo() {
     console.log('Play hit!')
     this.statusTxt = 'Đang tải dữ liệu...'
 
@@ -546,7 +546,7 @@ export class IvmsplayerComponent implements OnInit {
       console.log(error)
     }
   };
-  pauseVideo() {
+  private pauseVideo() {
     this.statusTxt = 'Luồng đang tạm dừng ...'
     if (this.frameCheckTimeout != null)
       clearTimeout(this.frameCheckTimeout);
@@ -570,17 +570,13 @@ export class IvmsplayerComponent implements OnInit {
       }
     }
   };
-  createStyle(style: string): void {
+  private createStyle(style: string): void {
     const styleElement = document.createElement('style');
     styleElement.appendChild(document.createTextNode(style));
     this.el.nativeElement.appendChild(styleElement);
   }
   ngOnDestroy() {
     this.pauseVideo();
-  }
-  seekTime() {
-    this.webChimeraPlayer.input.time = 3000
-    this.webChimeraPlayer.input.rate = 0.5
   }
   restartPlayer() {
     this.statusTxt = 'Luồng đang khởi động lại ...'
@@ -658,7 +654,7 @@ export class IvmsplayerComponent implements OnInit {
       this.recordBtn.classList.remove(`${this.config.videoID}-record-btn-blink`)
     }
   }
-  snapshotTaking() {
+  private snapshotTaking() {
     if (this.webChimeraPlayer.playing) {
 
       this.snapshotBtn.classList.add(`${this.config.videoID}-snapshot-btn-shake`);
