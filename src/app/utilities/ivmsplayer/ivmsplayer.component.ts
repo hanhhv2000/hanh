@@ -432,12 +432,10 @@ export class IvmsplayerComponent implements OnInit {
     if (a.byteLength !== b.byteLength) return false;
     return a.every((val, i) => val === b[i]);
   }
-
   //EVENT LISTENERS
   private playVideo() {
     console.log('Play hit!')
     this.statusTxt = 'Đang tải dữ liệu...'
-
     try {
       this.playerStopIntentionally = false
       let self = this;

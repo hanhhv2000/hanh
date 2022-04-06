@@ -17,7 +17,8 @@
     sudo apt-get update  
     sudo apt-get install vlc-plugin-libde265  
 
-4. Cài đặt NodeJs version 14.*
+4. Cài đặt thêm gói extras của ubuntu: sudo apt install ubuntu-restricted-extras
+5. Cài đặt NodeJs version 14.*
 
 (*) Nếu dev trên máy ảo Linux thì phải enable GPU render trong setting của máy ảo và chạy lệnh:
 export SVGA_VGPU10=0
