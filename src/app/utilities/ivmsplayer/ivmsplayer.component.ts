@@ -54,13 +54,24 @@ export class IvmsplayerComponent implements OnInit {
   private previousFrame = null
   private currentSnapshot = null
   private playerStopIntentionally = false
-
+  private windowHasFocus = true
   constructor(private el: ElementRef, private zone: NgZone) { }
 
   ngOnInit(): void {
   }
 
   ngAfterViewInit() {
+    let self=this
+    document.addEventListener("visibilitychange", function(this) {
+      if (document.visibilityState === 'visible') {
+          console.log('has focus');
+          self.windowHasFocus = true
+      } else {
+          console.log('lost focus');
+          self.windowHasFocus = false
+      }
+  });
+
     let style: string = `
     .${this.config.videoID}-speed-list {
       list-style: none;
@@ -509,6 +520,7 @@ export class IvmsplayerComponent implements OnInit {
           try {
             if (self.renderContext === null || self.renderContext === undefined) { }
             else {
+              if(self.windowHasFocus)
               self.renderContext.render(frame, frame.width, frame.height, frame.uOffset, frame.vOffset);
             }
           } catch (error) {
