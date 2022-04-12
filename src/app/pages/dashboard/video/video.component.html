@@ -1,11 +1,6 @@
 <form class="example-form">
-  <mat-form-field style="width:100%" appearance="outline">
-    <mat-label>Nhập các link cần test theo thứ tự, cách nhau bằng dấu ,</mat-label>
-    <textarea [(ngModel)]="currentValue"
-    cdkTextareaAutosize
-    cdkAutosizeMinRows="5"
-    matInput placeholder="..."></textarea>
-  </mat-form-field>
+  <p>Nhập các link cần test theo thứ tự, cách nhau bằng dấu ,</p>
+  <textarea [(ngModel)]="currentValue" cdkTextareaAutosize cdkAutosizeMinRows="5" placeholder="..."></textarea>
 </form>
 <button (click)="setupPlayers()" mat-raised-button color="warn">Load Players</button>
 

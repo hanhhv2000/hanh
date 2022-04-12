@@ -45,10 +45,5 @@ export class AppComponent {
       }
   });
   }
-
-  sideBarToggler() {
-    this.sideBarOpen = !this.sideBarOpen;
-    console.log(this.sideBarOpen)
-  }
   
 }

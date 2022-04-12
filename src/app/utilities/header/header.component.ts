@@ -8,20 +8,9 @@ import { GeneralService } from 'src/app/services/general.service';
 })
 export class HeaderComponent implements OnInit {
 
-  @Output() toggleSideBarForMe: EventEmitter<any> = new EventEmitter();
-
   constructor(private generalService: GeneralService) { }
 
-  ngOnInit() { }
-
-  toggleSideBar() {
-    this.toggleSideBarForMe.emit();
-    setTimeout(() => {
-      window.dispatchEvent(
-        new Event('resize')
-      );
-    }, 300);
-  }
+  ngOnInit() { }  
 
   logout()
   {

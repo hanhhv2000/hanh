@@ -1,12 +1,12 @@
-<app-header *ngIf="headerAndFooter" (toggleSideBarForMe)="sideBarToggler()"></app-header>
-<mat-drawer-container>
+<clr-alert [clrAlertAppLevel]="true">
+    <clr-alert-item>
+      <span class="alert-text">
+        Congratulations, you have installed Clarity!
+      </span>
+    </clr-alert-item>
+  </clr-alert>
+<app-header *ngIf="headerAndFooter"></app-header>
 
-    <mat-drawer *ngIf="headerAndFooter" mode="side" [opened]="sideBarOpen">
-        <app-sidebar></app-sidebar>
-    </mat-drawer>
-    <mat-drawer-content>       
-        <router-outlet></router-outlet>
-    </mat-drawer-content>
+<router-outlet></router-outlet>
 
-</mat-drawer-container>
 <app-footer *ngIf="headerAndFooter"></app-footer>
