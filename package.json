@@ -33,10 +33,10 @@
   },
   "private": true,
   "dependencies": {
-    "@angular/animations": "^12.0.0 || ^13.0.0-0",
+    "@angular/animations": "^12.2.13",
     "@angular/cdk": "^12.2.13",
     "@angular/flex-layout": "^13.0.0-beta.38",
-    "@angular/forms": "^12.0.0 || ^13.0.0-0",
+    "@angular/forms": "^12.2.13",
     "@cds/core": "^5.6.4",
     "@clr/angular": "^13.0.3",
     "@clr/icons": "^13.0.2",
