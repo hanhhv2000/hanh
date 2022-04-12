@@ -122,8 +122,9 @@ export class IvmsplayerComponent implements OnInit {
       transition: all 0.1s; 
     }
     .${this.config.videoID}-player-container {
-      padding: 40px;
-      max-width: 700px;
+      padding: 0px;
+      width: 50vw;
+      min-width: 100px;
       margin: auto;
     }
     .${this.config.videoID}-player {

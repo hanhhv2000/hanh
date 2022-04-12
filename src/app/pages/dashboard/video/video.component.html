@@ -10,7 +10,7 @@
 <button (click)="setupPlayers()" mat-raised-button color="warn">Load Players</button>
 
 <ng-conatiner *ngIf="showPlayers">
-  <div #playerList *ngFor="let ivmsplayer of playerConfig">
+  <div style="padding-top: 20px;" #playerList *ngFor="let ivmsplayer of playerConfig">
     <app-ivmsplayer [config]="ivmsplayer"></app-ivmsplayer>
   </div>
 </ng-conatiner>
