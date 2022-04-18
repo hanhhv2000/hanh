@@ -61,16 +61,16 @@ export class IvmsplayerComponent implements OnInit {
   }
 
   ngAfterViewInit() {
-    let self=this
-    document.addEventListener("visibilitychange", function(this) {
+    let self = this
+    document.addEventListener("visibilitychange", function (this) {
       if (document.visibilityState === 'visible') {
-          console.log('has focus');
-          self.windowHasFocus = true
+        console.log('has focus');
+        self.windowHasFocus = true
       } else {
-          console.log('lost focus');
-          self.windowHasFocus = false
+        console.log('lost focus');
+        self.windowHasFocus = false
       }
-  });
+    });
 
     let style: string = `
     .${this.config.videoID}-speed-list {
@@ -123,14 +123,14 @@ export class IvmsplayerComponent implements OnInit {
     }
     .${this.config.videoID}-player-container {
       padding: 0px;
-      width: 50vw;
-      min-width: 100px;
+      width: 100%;
+      height: 100%;
       margin: auto;
     }
     .${this.config.videoID}-player {
       width: 100%;
-      height: 0;
-      padding-bottom: 56.25%;
+      height: 100%;
+     
       box-shadow: 0px 10px 0px -3px rgba(0, 0, 0, 0.2);
       position: relative;
       overflow: hidden;
@@ -521,8 +521,8 @@ export class IvmsplayerComponent implements OnInit {
           try {
             if (self.renderContext === null || self.renderContext === undefined) { }
             else {
-              if(self.windowHasFocus)
-              self.renderContext.render(frame, frame.width, frame.height, frame.uOffset, frame.vOffset);
+              if (self.windowHasFocus)
+                self.renderContext.render(frame, frame.width, frame.height, frame.uOffset, frame.vOffset);
             }
           } catch (error) {
             console.log('Render error --------------------------------------')

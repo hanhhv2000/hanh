@@ -1,0 +1,52 @@
+/* gridster {
+    border-top: 3px dashed green;
+    border-bottom: 3px dashed green;
+} */
+gridster-item-content {
+  height: 100%;
+  width: 100%;
+  text-align: center;
+}
+
+gridster-item div.button-holder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.example-button-row {
+  display: table-cell;
+  width: 900px;
+}
+
+.example-button-row .mat-button-base {
+  margin: 8px 8px 8px 0;
+}
+
+router-outlet+* {
+  width: 100%;
+  overflow: auto;
+}
+
+.mat-radio-button~.mat-radio-button {
+  margin-left: 16px;
+}
+
+gridster-item>div {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background-color: whitesmoke;
+  ;
+  /* font-size: xx-large; */
+}
+
+gridster-item>div>cds-icon {
+  margin: auto;
+  /* font-size: xx-large; */
+}

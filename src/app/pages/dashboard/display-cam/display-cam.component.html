@@ -1,0 +1,165 @@
+<!-- <p>display-cam works!</p> -->
+
+<gridster [options]="options">
+    <gridster-item [item]="item" *ngFor="let item of dashboard;let indexOfelement=index;">
+        <!-- <gridster-item class="button-holder"> -->
+        <app-ivmsplayer *ngIf="checkValues(indexOfelement) === true; else elseBlock"
+            [config]="playerConfig[indexOfelement]"></app-ivmsplayer>
+        <ng-template #elseBlock>
+            <div title="Không có luồng Camera!">
+                <!-- None of the cuesData length is grater than 0 -->
+                <cds-icon shape="camera" size="50"></cds-icon>
+            </div>
+        </ng-template>
+        <!-- <clr-dg-cell style="text-align: center;">
+            <clr-icon id="severity-error" shape="minus-circle" class="is-solid"></clr-icon>
+        </clr-dg-cell> -->
+        <!-- </gridster-item> -->
+        <!-- <div class="gridster-item-content" (mousedown)="$event.stopPropagation()"
+                (touchstart)="$event.stopPropagation()">
+                <button (click)="removeItem(item)">remove</button>
+            </div> -->
+        <!-- <gridster-item [item]="ivmsplayer" *ngFor="let ivmsplayer of playerConfig"> -->
+        <!-- <app-ivmsplayer [config]="playerConfig[indexOfelement]"></app-ivmsplayer> -->
+        <!-- </gridster-item> -->
+        <!-- <div class="button-holder">
+                <mat-card>{{indexOfelement}}, x:{{dashboard[indexOfelement].x}}, y:
+                    {{dashboard[indexOfelement].y}}
+                </mat-card>
+            </div> -->
+        <!-- <mat-card *ngFor="let ivmsplayer of playerConfig[indexOfelement]">
+                    <app-ivmsplayer [config]="ivmsplayer"></app-ivmsplayer>
+                </mat-card> -->
+        <!-- <button mat-mini-fab color="warn" (mousedown)="removeItem($event, item)"
+                    (touchstart)="removeItem($event, item)">
+                    <mat-icon aria-hidden="false" aria-label="Example home icon">delete</mat-icon>
+                </button> -->
+        <!-- </div> -->
+    </gridster-item>
+
+    <!-- <gridster-item [item]="ivmsplayer" *ngFor="let ivmsplayer of playerConfig">
+            <app-ivmsplayer [config]="ivmsplayer"></app-ivmsplayer>
+        </gridster-item> -->
+</gridster>
+
+
+<div class="example-button-row">
+
+    <!-- <button (click)="addItem()">Add</button> -->
+    <button class="btn btn-info-outline" class="destroy-button" (click)="addItem()">
+        add
+        <!-- <mat-icon>add</mat-icon> -->
+    </button>
+    <button class="btn btn-info-outline" (click)="addDefault()">1 Screen</button>
+    <button class="btn btn-info-outline" (click)="addItem2x2()">2 x 2 Screens</button>
+    <button class="btn btn-info-outline" (click)="addItem3x3()">3 x 3 Screen</button>
+    <button class="btn btn-info-outline" (click)="addItem3x4()">3 x 4 Screen</button>
+    <button class="btn btn-info-outline" (click)="addItem4x4()">4 x 4 Screen</button>
+    <button class="btn btn-info-outline" (click)="addItem4x3()">4 x 3 Screen</button>
+    <button class="btn btn-info-outline" (click)="addItem4x6()">4 x 6 Screen</button>
+    <button class="btn btn-info-outline" (click)="addItem5x5()">5 x 5 Screen</button>
+    <button class="btn btn-info-outline" (click)="addItem6x4()">6 x 4 Screen</button>
+    <button class="btn btn-info-outline" (click)="addItem6x6()">6 x 6 Screen</button>
+    <button class="btn btn-info-outline" (click)="addItem6x8()">6 x 8 Screen</button>
+    <button class="btn btn-info-outline" (click)="addItem6x9()">6 x 9 Screen</button>
+    <!-- <button (click)="addItem()">2x2</button>
+            <button (click)="addItem()">2x4</button> -->
+</div>
+<div class="example-button-row">
+    <!-- <mat-form-field appearance="fill">
+                    <mat-label>Cars</mat-label>
+                    <select matNativeControl required>
+                        <option value="volvo">Volvo</option>
+                        <option value="saab">Saab</option>
+                        <option value="mercedes">Mercedes</option>
+                        <option value="audi">Audi</option>
+                    </select>
+                </mat-form-field> -->
+    <!-- <cds-form-group layout="vertical-inline"> -->
+    <cds-radio-group layout="vertical-inline" aria-label="Select an option" (change)="onDataChange($event)">
+        <cds-radio>
+            <label for="1_4"> 1 + 4Screens </label>
+            <input type="radio" name="options" checked id="1_4" value="1" />
+        </cds-radio>
+
+        <cds-radio>
+            <label for="1_5"> 1 + 5Screens </label>
+            <input type="radio" name="options" id="1_5" value="2" />
+        </cds-radio>
+
+        <cds-radio>
+            <label for="1_7">1 + 7Screens</label>
+            <input type="radio" name="options" id="1_7" value="3" />
+        </cds-radio>
+        <cds-radio>
+            <label for="1_8">1 + 8Screens</label>
+            <input type="radio" name="options" id="1_8" value="4" />
+        </cds-radio>
+        <cds-radio>
+            <label for="1_12">1 + 12Screens</label>
+            <input type="radio" name="options" id="1_12" value="5" />
+        </cds-radio>
+        <cds-radio>
+            <label for="1_15">1 + 15Screens</label>
+            <input type="radio" name="options" id="1_15" value="6" />
+        </cds-radio>
+        <cds-radio>
+            <label for="1_col">1 Column of Screens</label>
+            <input type="radio" name="options" id="1_col" value="7" />
+        </cds-radio>
+        <cds-radio>
+            <label for="1_row">1 Row of Screens</label>
+            <input type="radio" name="options" id="1_row" value="8" />
+        </cds-radio>
+        <cds-radio>
+            <label for="2_8">2 + 8Screens</label>
+            <input type="radio" name="options" id="2_8" value="9" />
+        </cds-radio>
+
+        <!-- <cds-control-message>message text</cds-control-message> -->
+    </cds-radio-group>
+    <!-- </cds-form-group> -->
+    <!-- <clr-radio-container clrInline>
+                <label>Inline radio example</label>
+                <clr-radio-wrapper>
+                    <input type="radio" clrRadio name="options" required value="1" checked="true" />
+                    <label>1 + 4Screens</label>
+                </clr-radio-wrapper>
+                <clr-radio-wrapper>
+                    <input type="radio" clrRadio name="options" required value="2" />
+                    <label>Option 2</label>
+                </clr-radio-wrapper>
+                <clr-control-helper>Helper text</clr-control-helper> 
+               <clr-control-error>This field is required!</clr-control-error> 
+            </clr-radio-container> -->
+    <!-- <mat-radio-group aria-label="Select an option" (change)="onDataChange($event)">
+            <mat-radio-button value="1" [checked]="true">1 + 4Screens</mat-radio-button>
+            <mat-radio-button value="2">1 + 5Screens</mat-radio-button>
+            <mat-radio-button value="3">1 + 7Screens</mat-radio-button>
+            <mat-radio-button value="4">1 + 8Screens</mat-radio-button>
+            <mat-radio-button value="5">1 + 12Screens</mat-radio-button>
+            <mat-radio-button value="6">1 + 15Screens</mat-radio-button>
+            <mat-radio-button value="7">1 Column of Screens</mat-radio-button>
+            <mat-radio-button value="8">1 Row of Screens</mat-radio-button>
+            <mat-radio-button value="9">2 + 8Screens</mat-radio-button>
+        </mat-radio-group> -->
+
+    <!-- <mat-form-field appearance="fill">
+            <mat-label>Favorite Styles</mat-label>
+            <mat-select (selectionChange)="onSelectChange($event)">
+                <mat-option value="chon">Chọn</mat-option>
+                <mat-option [value]="option.value" *ngFor="let option of styles">{{ option.viewValue }}</mat-option>
+            </mat-select>
+        </mat-form-field> -->
+    <!-- <input type ="text"  nbInput fullWidth status="basic" placeholder="isDefault" fieldSize="medium" name="isDefault" id="isDefault" style="width: 100%;" [(ngModel)]="isDefault" > -->
+    <!-- <nb-select [(ngModel)]="selected" (ngModelChange)="onChange($event)" fullWidth status="primary"  placeholder="--Chọn--">
+                  <nb-option  [value]="0" >false</nb-option>
+                  <nb-option  [value]="1" >true</nb-option>
+                 </nb-select>   -->
+</div>
+<div class="example-button-row">
+    <select (selectionChange)="onSelectChange($event)">
+        <option value="chon">Chọn</option>
+        <option [value]="option.value" *ngFor="let option of styles">{{ option.viewValue }}</option>
+    </select>
+</div>
