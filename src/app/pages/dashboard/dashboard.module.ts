@@ -5,6 +5,7 @@ import { UtilitiesModule } from 'src/app/utilities/utilities.module';
 import { DashboardRouting } from './dashboard-routing.module';
 import { VideoComponent } from './video/video.component';
 import { FormsModule } from '@angular/forms';
+import { GridsterModule } from 'angular-gridster2';
 
 @NgModule({
   declarations: [
@@ -16,6 +17,7 @@ import { FormsModule } from '@angular/forms';
     UtilitiesModule,
     DashboardRouting,
     FormsModule,
+    GridsterModule
   ],
   providers: [
   ]
