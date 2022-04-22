@@ -217,7 +217,6 @@ export class SidebarComponent implements OnInit {
   }
 
   changeSelected(data, event): void {
-    //item.selected = data;
     console.log(data);
     console.log(event);
   }

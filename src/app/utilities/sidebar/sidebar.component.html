@@ -46,13 +46,13 @@
         {{directory.name}}
         <clr-tree-node *ngFor="let file of directory.files" [(clrExpanded)]="file.expanded">
             <cds-icon [attr.shape]="file.icon"></cds-icon> {{file.name}}
-            <clr-tree-node *ngFor="let fil of file.files" (clrSelectedChange)="changeSelected(fil, $event)">
-                <!-- <a [routerLink]="['/dashboard/display-cam']" class="clr-treenode-link"> -->
-                <!-- <button (click)="openFile(fil.name, fil.style)" class="clr-treenode-link" [class.active]="fil.active"> -->
+            <clr-tree-node *ngFor="let fil of file.files">
+                <a [routerLink]="['/dashboard/display-cam']" class="clr-treenode-link" (click)="openFile(fil.name, fil.style)">
+                    <!-- <button (click)="openFile(fil.name, fil.style)" class="clr-treenode-link" [class.active]="fil.active"> -->
                     <cds-icon [attr.shape]="fil.icon"></cds-icon>
                     {{fil.name}}
-                <!-- </button> -->
-                <!-- </a> -->
+                    <!-- </button> -->
+                </a>
             </clr-tree-node>
         </clr-tree-node>
     </clr-tree-node>

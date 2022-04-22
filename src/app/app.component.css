@@ -1,4 +1,4 @@
-mat-drawer {
+/* mat-drawer {
   width: 20vw;
 }
 
@@ -8,7 +8,7 @@ mat-drawer-container {
 
 mat-drawer-content {
   padding: 20px;
-}
+} */
 
 header {
   height: 30px !important;
@@ -17,4 +17,8 @@ header {
 .content-container app-header {
   background-color: #1b2a32;
   color: #acbac3;
+}
+
+div.content-area {
+  padding: 0 !important;
 }
