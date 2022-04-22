@@ -9,8 +9,11 @@ import { LoginComponent } from './pages/login/login.component';
 import { UtilitiesModule } from './utilities/utilities.module';
 import { FormsModule } from '@angular/forms';
 import { ClarityModule } from '@clr/angular';
+
+
 // import { ClarityIcons } from '@cds/core/icon';
-import '@clr/icons';
+//import '@clr/icons';
+
 
 // AFTER: import the ClarityIcons API and any icon shapes you need
 import {
@@ -19,15 +22,21 @@ import {
   successStandardIcon,
   infoStandardIcon,
   imageIcon,
-  cameraIcon
+  cameraIcon,
+  playIcon,
+  cloudIcon
 } from '@cds/core/icon';
 
 // AFTER: import the file that creates the cds-icon component
 import '@cds/core/icon/register.js';
 import '@cds/core/radio/register.js';
+import '@clr/icons';
+import '@cds/core/select/register.js';
+//import { SidebarComponent } from './utilities/sidebar/sidebar.component';
+
 
 // add the icons to the @cds/core ClarityIcons API
-ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon);
+ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, playIcon, cloudIcon);
 
 @NgModule({
   declarations: [
@@ -43,6 +52,8 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     UtilitiesModule,
     FormsModule,
     ClarityModule,
+    //SidebarComponent
+    //ClrFormsNextModule
     //ClarityIcons
   ],
   providers: [],

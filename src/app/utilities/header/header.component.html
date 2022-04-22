@@ -1,14 +1,60 @@
-<div>
-    <span> APP LOGO </span>
+<!-- <div> -->
+<!-- <span> APP LOGO </span> -->
+<!-- <div class="main-container">
+    <header class="header-2">
+        <div class="branding">
+            <a class="nav-link">
+                <clr-icon shape="home" size="24"></clr-icon>
+                <span class="title">Clarity</span>
+            </a>
+        </div>
+    </header>
+    <div class="content-container"> -->
+<!-- <app-sidenav></app-sidenav> -->
+<!-- <app-sidebar></app-sidebar> -->
+<div class="head">
+    <clr-vertical-nav [clrVerticalNavCollapsible]="true">
+        <clr-vertical-nav-group routerLinkActive="active">
+            <clr-icon shape="user" clrVerticalNavIcon></clr-icon>Layout
+            <clr-vertical-nav-group-children *clrIfExpanded="true">
+                <!-- <a clrVerticalNavLink>Local User</a>
+                    <a clrVerticalNavLink>Assign Role</a> -->
+                <app-sidebar></app-sidebar>
+            </clr-vertical-nav-group-children>
+        </clr-vertical-nav-group>
+        <clr-vertical-nav-group routerLinkActive="active">
+            <clr-icon shape="filter-grid-circle" clrVerticalNavIcon></clr-icon>Loggers
+            <clr-vertical-nav-group-children *clrIfExpanded="false">
+                <a clrVerticalNavLink>Log Levels</a>
+            </clr-vertical-nav-group-children>
+        </clr-vertical-nav-group>
+        <clr-vertical-nav-group routerLinkActive="active">
+            <clr-icon shape="line-chart" clrVerticalNavIcon></clr-icon>Integrations
+            <clr-vertical-nav-group-children *clrIfExpanded="false">
+                <a clrVerticalNavLink>Providers</a>
+            </clr-vertical-nav-group-children>
+        </clr-vertical-nav-group>
+    </clr-vertical-nav>
+</div>
 
-    <div fxFlex fxLayout="row" fxLayoutAlign="flex-end">
-        <ul fxLayout="row" fxLayoutGap="20px">
+
+<!-- <div class="content-area">
+             <app-dashboard></app-dashboard> 
+        </div> -->
+
+
+
+<!-- <div fxFlex fxLayout="row" fxLayoutAlign="flex-start">
+    <ul fxLayout="row" fxLayoutGap="20px">
             <button  (click)="logout()">
                 Sign out
             </button>
-        </ul>
-        <ul fxLayout="row" fxLayoutGap="20px">
-            <app-sidebar></app-sidebar>
-        </ul>
-    </div>
-</div>
+        </ul> 
+    <ul fxLayout="row" fxLayoutGap="20px">
+        <app-sidebar></app-sidebar>
+    </ul>
+     <ul fxLayout="row" fxLayoutGap="20px">
+        <app-dashboard></app-dashboard>
+    </ul> -->
+<!-- </div>
+</div> -->

@@ -2,10 +2,11 @@
     border-top: 3px dashed green;
     border-bottom: 3px dashed green;
 } */
-gridster-item-content {
+gridster {
   height: 100%;
   width: 100%;
   text-align: center;
+  position: relative;
 }
 
 gridster-item div.button-holder {
@@ -42,11 +43,59 @@ gridster-item>div {
   flex-direction: row;
   align-items: center;
   background-color: whitesmoke;
-  ;
+
+
+
+
   /* font-size: xx-large; */
 }
 
-gridster-item>div>cds-icon {
+gridster-item>div>clr-icon {
   margin: auto;
   /* font-size: xx-large; */
+}
+
+.radio_group {
+  font-size: 11px;
+}
+
+
+
+/* .tooltip-content {
+  width: 150px;
+   z-index: 9999 !important;
+} */
+.one-line {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 300px;
+}
+
+a.tooltip {
+  border-bottom: 1px dashed;
+  text-decoration: none;
+}
+
+a.tooltip:hover {
+  cursor: help;
+  position: relative;
+}
+
+a.tooltip span {
+  display: none;
+}
+
+a.tooltip:hover span {
+  border: #666 2px dotted;
+  padding: 5px 20px 5px 5px;
+  display: block;
+  z-index: 100;
+  background: #e3e3e3;
+  left: 0px;
+  margin: 15px;
+  width: 300px;
+  position: absolute;
+  top: 15px;
+  text-decoration: none;
 }

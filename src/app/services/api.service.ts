@@ -13,6 +13,9 @@ export class ApiservicesService {
     login: '/api/auth/login',
     logout: '/api/auth/logout'
   }
+  maxcols: number;
+  maxrows: number;
+  dash_board = [];
 
   constructor(private httpClient: HttpClient, private router: Router, private generalService: GeneralService) {
   }

@@ -6,7 +6,36 @@ import { RouterModule } from '@angular/router';
 import { HeaderComponent } from './header/header.component';
 import { FooterComponent } from './footer/footer.component';
 import { SidebarComponent } from './sidebar/sidebar.component';
+import { ClarityModule } from '@clr/angular';
+import '@cds/core/icon/register.js';
+//import { ClarityIcons } from '@cds/core/icon';
+import {
+  ClarityIcons,
+  homeIcon,
+  successStandardIcon,
+  infoStandardIcon,
+  imageIcon,
+  cameraIcon,
+  userIcon,
+  boltIcon,
+  sadFaceIcon,
+  bugIcon,
+  shieldIcon,
+  certificateIcon,
+  folderIcon,
+  mapIcon,
+  lineChartIcon,
+  dashboardIcon,
+  fileIcon
+} from '@cds/core/icon';
+import '@cds/core/alert/register.js';
 
+
+ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, userIcon, boltIcon,
+  fileIcon,
+  sadFaceIcon, shieldIcon, certificateIcon, bugIcon, folderIcon, mapIcon,
+  lineChartIcon,
+  dashboardIcon);
 @NgModule({
   declarations: [
     IvmsplayerComponent,
@@ -15,9 +44,10 @@ import { SidebarComponent } from './sidebar/sidebar.component';
     SidebarComponent
   ],
   imports: [
-    CommonModule, 
-    FlexLayoutModule, 
-    RouterModule
+    CommonModule,
+    FlexLayoutModule,
+    RouterModule,
+    ClarityModule
   ],
   exports: [
     IvmsplayerComponent,

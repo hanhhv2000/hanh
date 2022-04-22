@@ -6,9 +6,36 @@
         <app-ivmsplayer *ngIf="checkValues(indexOfelement) === true; else elseBlock"
             [config]="playerConfig[indexOfelement]"></app-ivmsplayer>
         <ng-template #elseBlock>
-            <div title="Không có luồng Camera!">
+            <div>
+                <!-- <span href="javascript:void(0)" role="tooltip" aria-haspopup="true"
+                    class="tooltip tooltip-lg tooltip-top-right"> -->
+                <!-- <a href="#" class="tooltip"> -->
+                <clr-icon shape="camera" size="45" title="Không có luồng rstp"></clr-icon>
+                <!-- <span>CSS tooltip showing up when your mouse over the link</span>
+                </a> -->
+
+
+                <!-- </span> -->
+                <!-- <clr-tooltip>
+                    <div class="one-line" #text clrTooltipTrigger>HOVER ME! This is a looooong text that overflows with ellipsis. I need to show the tooltip ONLY IF this text overflows and NOT show it when this text fits without overflowing.</div>
+                    <ng-container *ngIf="isOverflowing(text)">
+                      <clr-tooltip-content clrPosition="bottom-right" clrSize="lg" *clrIfOpen>
+                          <span>HOVER ME! This is a looooong text that overflows with ellipsis. I need to show the tooltip ONLY IF this text overflows and NOT show it when this text fits without overflowing.</span>
+                      </clr-tooltip-content>
+                    </ng-container>
+                </clr-tooltip> -->
                 <!-- None of the cuesData length is grater than 0 -->
-                <cds-icon shape="camera" size="50"></cds-icon>
+                <!-- <clr-tooltip>
+                    <cds-icon shape="camera" size="50" clrTooltipTrigger></cds-icon>
+                    <clr-icon clrTooltipTrigger shape="info-circle" size="16"></clr-icon>
+                    <clr-tooltip-content>xbcvbcvb</clr-tooltip-content>
+
+                </clr-tooltip> -->
+                <!-- <a href="javascript:void(0)" role="tooltip" aria-haspopup="true"
+                    class="tooltip tooltip-sm tooltip-left">
+                    <clr-icon shape="info-circle" size="24"></clr-icon>
+                    <span class="tooltip-content">Lorem ipsum sit</span>
+                </a> -->
             </div>
         </ng-template>
         <!-- <clr-dg-cell style="text-align: center;">
@@ -43,30 +70,30 @@
 </gridster>
 
 
-<div class="example-button-row">
+<!-- <div class="example-button-row"> -->
 
-    <!-- <button (click)="addItem()">Add</button> -->
-    <button class="btn btn-info-outline" class="destroy-button" (click)="addItem()">
-        add
-        <!-- <mat-icon>add</mat-icon> -->
-    </button>
-    <button class="btn btn-info-outline" (click)="addDefault()">1 Screen</button>
+<!-- <button (click)="addItem()">Add</button> -->
+<!-- <button class="btn btn-info-outline" class="destroy-button" (click)="addItem()"> -->
+<!-- add -->
+<!-- <mat-icon>add</mat-icon> -->
+<!-- </button>
+    <button class="btn btn-info-outline" (click)="addDefault()">1 Screens</button>
     <button class="btn btn-info-outline" (click)="addItem2x2()">2 x 2 Screens</button>
-    <button class="btn btn-info-outline" (click)="addItem3x3()">3 x 3 Screen</button>
-    <button class="btn btn-info-outline" (click)="addItem3x4()">3 x 4 Screen</button>
-    <button class="btn btn-info-outline" (click)="addItem4x4()">4 x 4 Screen</button>
-    <button class="btn btn-info-outline" (click)="addItem4x3()">4 x 3 Screen</button>
-    <button class="btn btn-info-outline" (click)="addItem4x6()">4 x 6 Screen</button>
-    <button class="btn btn-info-outline" (click)="addItem5x5()">5 x 5 Screen</button>
-    <button class="btn btn-info-outline" (click)="addItem6x4()">6 x 4 Screen</button>
-    <button class="btn btn-info-outline" (click)="addItem6x6()">6 x 6 Screen</button>
-    <button class="btn btn-info-outline" (click)="addItem6x8()">6 x 8 Screen</button>
-    <button class="btn btn-info-outline" (click)="addItem6x9()">6 x 9 Screen</button>
-    <!-- <button (click)="addItem()">2x2</button>
+    <button class="btn btn-info-outline" (click)="addItem3x3()">3 x 3 Screens</button>
+    <button class="btn btn-info-outline" (click)="addItem3x4()">3 x 4 Screens</button>
+    <button class="btn btn-info-outline" (click)="addItem4x4()">4 x 4 Screens</button>
+    <button class="btn btn-info-outline" (click)="addItem4x3()">4 x 3 Screens</button>
+    <button class="btn btn-info-outline" (click)="addItem4x6()">4 x 6 Screens</button>
+    <button class="btn btn-info-outline" (click)="addItem5x5()">5 x 5 Screens</button>
+    <button class="btn btn-info-outline" (click)="addItem6x4()">6 x 4 Screens</button>
+    <button class="btn btn-info-outline" (click)="addItem6x6()">6 x 6 Screens</button>
+    <button class="btn btn-info-outline" (click)="addItem6x8()">6 x 8 Screens</button>
+    <button class="btn btn-info-outline" (click)="addItem6x9()">6 x 9 Screens</button> -->
+<!-- <button (click)="addItem()">2x2</button>
             <button (click)="addItem()">2x4</button> -->
-</div>
-<div class="example-button-row">
-    <!-- <mat-form-field appearance="fill">
+<!-- </div> -->
+<!-- <div class="clr-col-12"> -->
+<!-- <mat-form-field appearance="fill">
                     <mat-label>Cars</mat-label>
                     <select matNativeControl required>
                         <option value="volvo">Volvo</option>
@@ -75,8 +102,20 @@
                         <option value="audi">Audi</option>
                     </select>
                 </mat-form-field> -->
-    <!-- <cds-form-group layout="vertical-inline"> -->
-    <cds-radio-group layout="vertical-inline" aria-label="Select an option" (change)="onDataChange($event)">
+<!-- <cds-form-group layout="vertical-inline"> -->
+<!-- <div class="clr-col-4"> -->
+<!-- <clr-radio-container *ngIf="enableButton">
+                   <label class="display-label">Radio Div</label>
+                   <clr-radio-wrapper *ngFor="let col of cols">
+                        <input type="radio" clrRadio />
+                        <label class="display-label"> {{col.headerName}}</label>
+                   </clr-radio-wrapper>
+            </clr-radio-container> -->
+<!-- </div> -->
+
+
+
+<!-- <cds-radio-group layout="vertical-inline" aria-label="Select an option" (change)="onDataChange($event)">
         <cds-radio>
             <label for="1_4"> 1 + 4Screens </label>
             <input type="radio" name="options" checked id="1_4" value="1" />
@@ -116,23 +155,54 @@
             <input type="radio" name="options" id="2_8" value="9" />
         </cds-radio>
 
-        <!-- <cds-control-message>message text</cds-control-message> -->
-    </cds-radio-group>
-    <!-- </cds-form-group> -->
-    <!-- <clr-radio-container clrInline>
-                <label>Inline radio example</label>
-                <clr-radio-wrapper>
-                    <input type="radio" clrRadio name="options" required value="1" checked="true" />
-                    <label>1 + 4Screens</label>
-                </clr-radio-wrapper>
-                <clr-radio-wrapper>
-                    <input type="radio" clrRadio name="options" required value="2" />
-                    <label>Option 2</label>
-                </clr-radio-wrapper>
-                <clr-control-helper>Helper text</clr-control-helper> 
-               <clr-control-error>This field is required!</clr-control-error> 
-            </clr-radio-container> -->
-    <!-- <mat-radio-group aria-label="Select an option" (change)="onDataChange($event)">
+         <cds-control-message>message text</cds-control-message> 
+    </cds-radio-group> -->
+<!-- </cds-form-group> -->
+
+<!-- <clr-radio-container clrInline class="radio_group">
+         <label>Inline radio example</label> 
+        <clr-radio-wrapper>
+            <input type="radio" clrRadio name="options" value="1" [checked]="true"
+                (change)="onDataChange($event.target.value)" />
+            <label>&nbsp;1 + 4Screens</label>
+        </clr-radio-wrapper>
+        <clr-radio-wrapper>
+            <input type="radio" clrRadio name="options" value="2" (change)="onDataChange($event.target.value)" />
+            <label>&nbsp;1 + 5Screens</label>
+        </clr-radio-wrapper>
+        <clr-radio-wrapper>
+            <input type="radio" clrRadio name="options" value="3" (change)="onDataChange($event.target.value)" />
+            <label>&nbsp;1 + 7Screens</label>
+        </clr-radio-wrapper>
+        <clr-radio-wrapper>
+            <input type="radio" clrRadio name="options" value="4" (change)="onDataChange($event.target.value)" />
+            <label>&nbsp;1 + 8Screens</label>
+        </clr-radio-wrapper>
+        <clr-radio-wrapper>
+            <input type="radio" clrRadio name="options" value="5" (change)="onDataChange($event.target.value)" />
+            <label>&nbsp;1 + 12Screens</label>
+        </clr-radio-wrapper>
+        <clr-radio-wrapper>
+            <input type="radio" clrRadio name="options" value="6" (change)="onDataChange($event.target.value)" />
+            <label>&nbsp;1 + 15Screens</label>
+        </clr-radio-wrapper>
+        <clr-radio-wrapper>
+            <input type="radio" clrRadio name="options" value="7" (change)="onDataChange($event.target.value)" />
+            <label>&nbsp;1 Column</label>
+        </clr-radio-wrapper>
+        <clr-radio-wrapper>
+            <input type="radio" clrRadio name="options" value="8" (change)="onDataChange($event.target.value)" />
+            <label>&nbsp;1 Row</label>
+        </clr-radio-wrapper>
+        <clr-radio-wrapper>
+            <input type="radio" clrRadio name="options" value="9" (change)="onDataChange($event.target.value)" />
+            <label>&nbsp;2 + 8Screens</label>
+        </clr-radio-wrapper>
+         <clr-control-helper>Helper text</clr-control-helper>
+        <clr-control-error>This field is required!</clr-control-error> 
+    </clr-radio-container> -->
+
+<!-- <mat-radio-group aria-label="Select an option" (change)="onDataChange($event)">
             <mat-radio-button value="1" [checked]="true">1 + 4Screens</mat-radio-button>
             <mat-radio-button value="2">1 + 5Screens</mat-radio-button>
             <mat-radio-button value="3">1 + 7Screens</mat-radio-button>
@@ -144,22 +214,27 @@
             <mat-radio-button value="9">2 + 8Screens</mat-radio-button>
         </mat-radio-group> -->
 
-    <!-- <mat-form-field appearance="fill">
+<!-- <mat-form-field appearance="fill">
             <mat-label>Favorite Styles</mat-label>
             <mat-select (selectionChange)="onSelectChange($event)">
                 <mat-option value="chon">Chọn</mat-option>
                 <mat-option [value]="option.value" *ngFor="let option of styles">{{ option.viewValue }}</mat-option>
             </mat-select>
         </mat-form-field> -->
-    <!-- <input type ="text"  nbInput fullWidth status="basic" placeholder="isDefault" fieldSize="medium" name="isDefault" id="isDefault" style="width: 100%;" [(ngModel)]="isDefault" > -->
-    <!-- <nb-select [(ngModel)]="selected" (ngModelChange)="onChange($event)" fullWidth status="primary"  placeholder="--Chọn--">
+<!-- <input type ="text"  nbInput fullWidth status="basic" placeholder="isDefault" fieldSize="medium" name="isDefault" id="isDefault" style="width: 100%;" [(ngModel)]="isDefault" > -->
+<!-- <nb-select [(ngModel)]="selected" (ngModelChange)="onChange($event)" fullWidth status="primary"  placeholder="--Chọn--">
                   <nb-option  [value]="0" >false</nb-option>
                   <nb-option  [value]="1" >true</nb-option>
                  </nb-select>   -->
-</div>
-<div class="example-button-row">
-    <select (selectionChange)="onSelectChange($event)">
-        <option value="chon">Chọn</option>
-        <option [value]="option.value" *ngFor="let option of styles">{{ option.viewValue }}</option>
-    </select>
-</div>
+<!-- </div> -->
+<!-- <div class="cds-col-4">
+    <cds-select layout="vertical" status="success">
+        <label>I've got some options</label>
+        <select name="options" (change)=onSelectChange($event.target.value)>
+            <option value="chon">Chọn</option>
+            <option [value]="option.value" *ngFor="let option of styles">{{
+                option.viewValue }}</option>
+        </select>
+    </cds-select>
+     </clr-select-container>
+</div> -->

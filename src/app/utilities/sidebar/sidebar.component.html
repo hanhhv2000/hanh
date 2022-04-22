@@ -1,3 +1,125 @@
-<a routerLinkActive="list-item-active" routerLink="/dashboard">Dashboard</a>
+<!-- <a routerLinkActive="list-item-active" routerLink="/dashboard">Dashboard</a>
 <a routerLinkActive="list-item-active" routerLink="/dashboard/video">Videos</a>
-<a routerLinkActive="list-item-active" routerLink="/dashboard/display-cam">Camera</a>
+<a routerLinkActive="list-item-active" routerLink="/dashboard/display-cam">Camera</a> -->
+<!-- <div class="main-container">
+    <header class="header">
+        Test Example
+    </header>
+    <div class="content-container">
+        <div class="content-area">
+            <router-outlet></router-outlet> 
+             <app-dashboard></app-dashboard> 
+        </div>
+        <clr-vertical-nav [clrVerticalNavCollapsible]="true">
+            <a clrVerticalNavLink routerLink="/dashboard" routerLinkActive="list-item-active">
+                <cds-icon clrVerticalNavIcon shape="user"></cds-icon>
+                Normal
+            </a>
+            <a clrVerticalNavLink routerLink="/dashboard/video" routerLinkActive="list-item-active">
+                <cds-icon clrVerticalNavIcon shape="bolt"></cds-icon>
+                Electric
+            </a>
+            <a clrVerticalNavLink routerLink="/dashboard/display-cam" routerLinkActive="list-item-active">
+                <cds-icon clrVerticalNavIcon shape="sad-face"></cds-icon>
+                Poison
+            </a>
+            <a clrVerticalNavLink routerLink="./grass" routerLinkActive="list-item-active">
+                <cds-icon clrVerticalNavIcon shape="bug"></cds-icon>
+                Grass
+            </a>
+            <a clrVerticalNavLink routerLink="./fighting" routerLinkActive="list-item-active">
+                <cds-icon clrVerticalNavIcon shape="shield"></cds-icon>
+                Fighting
+            </a>
+            <a clrVerticalNavLink routerLink="./credit" routerLinkActive="list-item-active">
+                <cds-icon clrVerticalNavIcon shape="certificate"></cds-icon>
+                Credit
+            </a>
+        </clr-vertical-nav>
+    </div>
+</div> -->
+<!-- <div class="content-container">
+    <div class="content-area"> -->
+<clr-tree>
+    <clr-tree-node *ngFor="let directory of rootDirectory" [(clrExpanded)]="directory.expanded">
+        <cds-icon [attr.shape]="directory.icon"></cds-icon>
+        {{directory.name}}
+        <clr-tree-node *ngFor="let file of directory.files" [(clrExpanded)]="file.expanded">
+            <cds-icon [attr.shape]="file.icon"></cds-icon> {{file.name}}
+            <clr-tree-node *ngFor="let fil of file.files" (clrSelectedChange)="changeSelected(fil, $event)">
+                <!-- <a [routerLink]="['/dashboard/display-cam']" class="clr-treenode-link"> -->
+                <!-- <button (click)="openFile(fil.name, fil.style)" class="clr-treenode-link" [class.active]="fil.active"> -->
+                    <cds-icon [attr.shape]="fil.icon"></cds-icon>
+                    {{fil.name}}
+                <!-- </button> -->
+                <!-- </a> -->
+            </clr-tree-node>
+        </clr-tree-node>
+    </clr-tree-node>
+</clr-tree>
+
+<!-- <clr-tree class="tree">
+    <clr-tree-node [clrExpanded]="true">
+        <cds-icon shape="folder"></cds-icon>Layout Templates
+        <clr-tree-node [clrExpanded]="true">
+            <cds-icon shape="folder"></cds-icon>1 + 4 Screens
+            <clr-tree-node (click)="changeSelected($event)">
+                <a [routerLink]="['/dashboard/display-cam']" class="clr-treenode-link"
+                    routerLinkActive="list-item-active">
+                    <cds-icon shape="folder" badge="info" solid></cds-icon>In The Middle
+                </a>
+            </clr-tree-node>
+            <clr-tree-node>
+                <a [routerLink]="['/dashboard/video']" class="clr-treenode-link" routerLinkActive="list-item-active">
+                    <cds-icon shape="folder" badge="info" solid></cds-icon>On The Left
+                </a>
+            </clr-tree-node>
+
+            <clr-tree-node>
+                <a [routerLink]="['/dashboard/display-cam']" class="clr-treenode-link"
+                    routerLinkActive="list-item-active">
+                    <cds-icon shape="folder" badge="info" solid></cds-icon>On The Right
+                </a>
+            </clr-tree-node>
+        </clr-tree-node>
+        <clr-tree-node>
+            <cds-icon shape="folder" badge="info" solid></cds-icon>1 + 5 Screens
+            <clr-tree-node>
+                <a [routerLink]="['/dashboard/display-cam']" class="clr-treenode-link"
+                    routerLinkActive="list-item-active">
+                    <cds-icon shape="folder" badge="info" solid></cds-icon>Bottom Left Corner
+                </a>
+            </clr-tree-node>
+            <clr-tree-node>
+                <a [routerLink]="['/dashboard/display-cam']" class="clr-treenode-link"
+                    routerLinkActive="list-item-active">
+                    <cds-icon shape="folder" badge="info" solid></cds-icon>Bottom Right Corner
+                </a>
+            </clr-tree-node>
+            <clr-tree-node>
+                <a [routerLink]="['/dashboard/display-cam']" class="clr-treenode-link"
+                    routerLinkActive="list-item-active">
+                    <cds-icon shape="folder" badge="info" solid></cds-icon>Top Left Corner
+                </a>
+            </clr-tree-node>
+            <clr-tree-node>
+                <a [routerLink]="['/dashboard/display-cam']" class="clr-treenode-link"
+                    routerLinkActive="list-item-active">
+                    <cds-icon shape="folder" badge="info" solid></cds-icon>Top Right Corner
+                </a>
+            </clr-tree-node>
+        </clr-tree-node>
+        <clr-tree-node>
+            <cds-icon shape="folder" badge="info" solid></cds-icon>1 + 7 Screens
+            <clr-tree-node>
+                <a [routerLink]="['/dashboard/display-cam']" class="clr-treenode-link"
+                    routerLinkActive="list-item-active">
+                    <cds-icon shape="folder" badge="info" solid></cds-icon>1 + 7 Screens
+                </a>
+            </clr-tree-node>
+        </clr-tree-node>
+    </clr-tree-node>
+</clr-tree> -->
+<!-- <router-outlet></router-outlet> -->
+<!-- </div>
+</div> -->

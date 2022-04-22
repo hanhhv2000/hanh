@@ -1,12 +1,38 @@
-<clr-alert [clrAlertAppLevel]="true">
+<!-- <clr-alert [clrAlertAppLevel]="true">
     <clr-alert-item>
       <span class="alert-text">
         Congratulations, you have installed Clarity!
       </span>
     </clr-alert-item>
-  </clr-alert>
-<app-header *ngIf="headerAndFooter"></app-header>
+  </clr-alert> -->
+<div class="main-container">
+  <header class="header-6">
+    <div class="branding">
+      <a class="nav-link">
+        <clr-icon shape="home" size="24"></clr-icon>
+        <span class="title">Clarity</span>
+      </a>
+    </div>
+    <div class="header-nav">
+      <a href="javascript://" class="nav-link nav-icon">
+        <cds-icon shape="cloud"></cds-icon>
+      </a>
+      <a href="javascript://" class="active nav-link nav-icon">
+        <cds-icon shape="folder"></cds-icon>
+      </a>
+    </div>
+  </header>
+  <div class="content-container">
+    <app-header *ngIf="headerAndFooter"></app-header>
+    <div class="content-area">
+      <!-- <app-dashboard></app-dashboard> -->
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+  <!-- <app-footer *ngIf="headerAndFooter"></app-footer> -->
+</div>
+<!-- <app-header *ngIf="headerAndFooter"></app-header> -->
 
-<router-outlet></router-outlet>
 
-<app-footer *ngIf="headerAndFooter"></app-footer>
+
+<!-- <app-footer *ngIf="headerAndFooter"></app-footer> -->
