@@ -3,6 +3,8 @@ import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { GeneralService } from './general.service';
 import { timeout, catchError } from 'rxjs/operators';
+import { ShareData } from '../pages/share-data';
+import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -13,12 +15,25 @@ export class ApiservicesService {
     login: '/api/auth/login',
     logout: '/api/auth/logout'
   }
-  maxcols: number;
-  maxrows: number;
-  dash_board = [];
+  
+
+//   sharedData: ShareData  = {
+//     cols: 0,
+//     rows:0,
+//     dashboard:[], 
+//     playerConfig:[]
+//  }
+
+
+  // private detailSource = new BehaviorSubject<ShareData>(this.sharedData);
+  // currentDetail = this.detailSource.asObservable();
+
 
   constructor(private httpClient: HttpClient, private router: Router, private generalService: GeneralService) {
   }
+  // changeDetail(sharedData: ShareData) {
+  //   this.detailSource.next(sharedData);
+  // }
   defaultTimeout = 10000
   httpCall(url, header, body, method) {
     if (this.generalService.userData != null) {

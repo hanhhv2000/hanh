@@ -1,5 +1,10 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/core';
+import { Router } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { ApiservicesService } from 'src/app/services/api.service';
+
+import { ShareData } from 'src/app/pages/share-data';
+import { ShareDataService } from 'src/app/pages/share-data.service';
 // import { Router } from '@angular/router';
 // import { GeneralService } from 'src/app/services/general.service';
 
@@ -8,8 +13,8 @@ import { ApiservicesService } from 'src/app/services/api.service';
   templateUrl: './sidebar.component.html',
   styleUrls: ['./sidebar.component.scss']
 })
-export class SidebarComponent implements OnInit {
-  @Output() public structureChange: EventEmitter<SidebarComponent> = new EventEmitter<SidebarComponent>();
+export class SidebarComponent implements OnInit , OnDestroy{
+ // @Output() public found = new EventEmitter<any>();
   selected: any;
   rootDirectory: any[] = [
     {
@@ -37,7 +42,7 @@ export class SidebarComponent implements OnInit {
             {
               icon: 'calendar',
               name: 'On The Right',
-              style: 'right _1_4',
+              style: 'right_1_4',
               active: false,
             },
           ],
@@ -56,19 +61,19 @@ export class SidebarComponent implements OnInit {
             {
               icon: 'calendar',
               name: 'Bottom Right Corner',
-              style: 'botright _1_5',
+              style: 'botright_1_5',
               active: false,
             },
             {
               icon: 'calendar',
               name: 'Top Left Corner',
-              style: 'topleft _1_5',
+              style: 'topleft_1_5',
               active: false,
             },
             {
               icon: 'calendar',
               name: 'Top Right Corner',
-              style: 'topright _1_5',
+              style: 'topright_1_5',
               active: false,
             },
           ],
@@ -87,7 +92,7 @@ export class SidebarComponent implements OnInit {
             {
               icon: 'calendar',
               name: 'Bottom Right Corner',
-              style: 'bot_ right _conner',
+              style: 'bot_right_conner',
               active: false,
             },
             {
@@ -174,7 +179,7 @@ export class SidebarComponent implements OnInit {
             {
               icon: 'calendar',
               name: 'Top Right',
-              style: 'top_right_1_15',
+              style: 'Top_Right_1_15',
               active: false,
             },
           ],
@@ -208,28 +213,31 @@ export class SidebarComponent implements OnInit {
     },
   ];
   opt_gv: any = {};
+  opt :any = {};
 
-
-  constructor(private apiservice: ApiservicesService) { }
+  constructor(private apiservice: ApiservicesService, private router : Router, private ser :ShareDataService ) { }
+  ShareData: ShareData;
+  subscription: Subscription;
 
   ngOnInit() {
     //this.selected = 'mstyle_1_4';
+    this.subscription = this.ser.currentDetail.subscribe(message => this.ShareData =message);
   }
 
-  changeSelected(data, event): void {
+  changeSelected(data, event):  void {
     console.log(data);
     console.log(event);
   }
 
-  create_opt_camera(list: string) {
+  create_opt_camera(list: string): any {
     let maxCols, maxRows;
     let dashboard = [];
-    let opt;
+   
     console.log(list);
     switch (list) {
       case 'mid_1_4':
         {
-          opt = {
+          this.opt = {
             //console.log(event);
             maxCols: 4,
             maxRows: 2,
@@ -243,13 +251,13 @@ export class SidebarComponent implements OnInit {
           }
           //   console.log(dashboard);
           //  dashboard
-          console.log(opt);
+          console.log(this.opt);
           break;
         }
       case 'left_1_4':
         {
-          //    console.log(event.value);
-          opt = {
+             //console.log(list);
+          this.opt = {
             maxCols: 4,
             maxRows: 2,
             //  dashboard
@@ -263,11 +271,12 @@ export class SidebarComponent implements OnInit {
             // console.log(dashboard),
             //  dashboard
           }
+          console.log(this.opt);
           break;
         }
       case 'right_1_4':
         {
-          opt = {
+          this.opt = {
             maxCols: 4,
             maxRows: 2,
             //  dashboard
@@ -278,14 +287,15 @@ export class SidebarComponent implements OnInit {
               { cols: 1, rows: 1, y: 1, x: 1 },
               { cols: 2, rows: 2, y: 0, x: 2 }
             ],
-            // console.log(dashboard),
+            
           }
+          console.log(this.opt);
           break;
         }
       case 'botleft_1_5':
         {
           //  console.log(event.value),
-          opt = {
+          this.opt = {
             maxCols: 3,
             maxRows: 3,
             //  dashboard
@@ -304,7 +314,7 @@ export class SidebarComponent implements OnInit {
       case 'botright_1_5':
         {
           //console.log(event.value),
-          opt = {
+          this.opt = {
             maxCols: 3,
             maxRows: 3,
             //  dashboard
@@ -322,7 +332,7 @@ export class SidebarComponent implements OnInit {
         }
       case 'topleft_1_5':
         {
-          opt = {
+          this.opt = {
             maxCols: 3,
             maxRows: 3,
             //  dashboard
@@ -340,7 +350,7 @@ export class SidebarComponent implements OnInit {
         }
       case 'topright_1_5':
         {
-          opt = {
+          this.opt = {
             maxCols: 3,
             maxRows: 3,
             //  dashboard
@@ -358,7 +368,7 @@ export class SidebarComponent implements OnInit {
         }
       case 'bot_left_conner':
         {
-          opt = {
+          this.opt = {
             maxCols: 4,
             maxRows: 4,
             //  dashboard
@@ -378,7 +388,7 @@ export class SidebarComponent implements OnInit {
         }
       case 'bot_right_conner':
         {
-          opt = {
+          this.opt = {
             maxCols: 4,
             maxRows: 4,
             //  dashboard
@@ -399,7 +409,7 @@ export class SidebarComponent implements OnInit {
         }
       case 'top_left_conner':
         {
-          opt = {
+          this.opt = {
             maxCols: 4,
             maxRows: 4,
             //  dashboard
@@ -420,7 +430,7 @@ export class SidebarComponent implements OnInit {
         }
       case 'top_right_conner':
         {
-          opt = {
+          this.opt = {
             maxCols: 4,
             maxRows: 4,
             //  dashboard
@@ -443,7 +453,7 @@ export class SidebarComponent implements OnInit {
         }
       case 'bot_1_8':
         {
-          opt = {
+          this.opt = {
             maxCols: 4,
             maxRows: 6,
             //  dashboard
@@ -465,7 +475,7 @@ export class SidebarComponent implements OnInit {
         }
       case 'top_1_8':
         {
-          opt = {
+          this.opt = {
             maxCols: 4,
             maxRows: 6,
             //  dashboard
@@ -486,7 +496,7 @@ export class SidebarComponent implements OnInit {
         }
       case 'bottom_left_1_12':
         {
-          opt = {
+          this.opt = {
             maxCols: 4,
             maxRows: 4,
             //  dashboard
@@ -512,7 +522,7 @@ export class SidebarComponent implements OnInit {
         }
       case 'bottom_right_1_12':
         {
-          opt = {
+          this.opt = {
             maxCols: 4,
             maxRows: 4,
             //  dashboard
@@ -536,7 +546,7 @@ export class SidebarComponent implements OnInit {
         }
       case 'center_1_12':
         {
-          opt = {
+          this.opt = {
             maxCols: 4,
             maxRows: 4,
             //  dashboard
@@ -561,7 +571,7 @@ export class SidebarComponent implements OnInit {
         }
       case 'top_left_1_12':
         {
-          opt = {
+          this.opt = {
             maxCols: 4,
             maxRows: 4,
             //  dashboard
@@ -587,7 +597,7 @@ export class SidebarComponent implements OnInit {
         }
       case 'top_right_1_12':
         {
-          opt = {
+          this.opt = {
             maxCols: 4,
             maxRows: 4,
             //  dashboard
@@ -613,7 +623,7 @@ export class SidebarComponent implements OnInit {
         }
       case 'Top_Left_1_15':
         {
-          opt = {
+          this.opt = {
             maxCols: 6,
             maxRows: 4,
             //  dashboard
@@ -641,7 +651,7 @@ export class SidebarComponent implements OnInit {
         }
       case 'Top_Right_1_15':
         {
-          opt = {
+          this.opt = {
             maxCols: 6,
             maxRows: 4,
             //  dashboard
@@ -669,7 +679,7 @@ export class SidebarComponent implements OnInit {
         }
       case '2_Screens_Col':
         {
-          opt = {
+          this.opt = {
             maxCols: 1,
             maxRows: 2,
             //  dashboard
@@ -683,7 +693,7 @@ export class SidebarComponent implements OnInit {
         }
       case '3_Screens_Col':
         {
-          opt = {
+          this.opt = {
             maxCols: 1,
             maxRows: 3,
             //  dashboard
@@ -698,7 +708,7 @@ export class SidebarComponent implements OnInit {
         }
       case '4_Screens_Col':
         {
-          opt = {
+          this.opt = {
             maxCols: 1,
             maxRows: 4,
             //  dashboard
@@ -713,7 +723,7 @@ export class SidebarComponent implements OnInit {
         }
       case '5_Screens_Col':
         {
-          opt = {
+          this.opt = {
             maxCols: 1,
             maxRows: 5,
             //  dashboard
@@ -729,7 +739,7 @@ export class SidebarComponent implements OnInit {
         }
       case '6_Screens_Col':
         {
-          opt = {
+          this.opt = {
             maxCols: 1,
             maxRows: 6,
             //  dashboard
@@ -747,7 +757,7 @@ export class SidebarComponent implements OnInit {
         }
       case '7_Screens_Col':
         {
-          opt = {
+          this.opt = {
             maxCols: 1,
             maxRows: 7,
             //  dashboard
@@ -765,7 +775,7 @@ export class SidebarComponent implements OnInit {
         }
       case '2_Screen_Row':
         {
-          opt = {
+          this.opt = {
             maxCols: 2,
             maxRows: 1,
             //  dashboard
@@ -778,7 +788,7 @@ export class SidebarComponent implements OnInit {
         }
       case '3_Screen_Row':
         {
-          opt = {
+          this.opt = {
             maxCols: 3,
             maxRows: 1,
             //  dashboard
@@ -792,7 +802,7 @@ export class SidebarComponent implements OnInit {
         }
       case '4_Screen_Row':
         {
-          opt = {
+          this.opt = {
             maxCols: 4,
             maxRows: 1,
             //  dashboard
@@ -808,7 +818,7 @@ export class SidebarComponent implements OnInit {
         }
       case '5_Screen_Row':
         {
-          opt = {
+          this.opt = {
             maxCols: 5,
             maxRows: 1,
             //  dashboard
@@ -825,7 +835,7 @@ export class SidebarComponent implements OnInit {
         }
       case '6_Screen_Row':
         {
-          opt = {
+          this.opt = {
             maxCols: 6,
             maxRows: 1,
             //  dashboard
@@ -844,7 +854,7 @@ export class SidebarComponent implements OnInit {
         }
       case '7_Screen_Row':
         {
-          opt = {
+          this.opt = {
             maxCols: 7,
             maxRows: 1,
             //  dashboard
@@ -863,7 +873,7 @@ export class SidebarComponent implements OnInit {
         }
       case '8_Screen_Row':
         {
-          opt = {
+          this.opt = {
             maxCols: 8,
             maxRows: 1,
             //  dashboard
@@ -884,7 +894,7 @@ export class SidebarComponent implements OnInit {
         }
       case '9_Screen_Row':
         {
-          opt = {
+          this.opt = {
             maxCols: 9,
             maxRows: 1,
             //  dashboard
@@ -906,7 +916,7 @@ export class SidebarComponent implements OnInit {
         }
       case '10_Screen_Row':
         {
-          opt = {
+          this.opt = {
             maxCols: 10,
             maxRows: 1,
             //  dashboard
@@ -929,7 +939,7 @@ export class SidebarComponent implements OnInit {
         }
       case 'Bottom_2_8':
         {
-          opt = {
+          this.opt = {
             maxCols: 4,
             maxRows: 4,
             //  dashboard
@@ -952,7 +962,7 @@ export class SidebarComponent implements OnInit {
         }
       case 'Left_2_8':
         {
-          opt = {
+          this.opt = {
             maxCols: 4,
             maxRows: 4,
             dashboard: [
@@ -974,7 +984,7 @@ export class SidebarComponent implements OnInit {
         }
       case 'Right_2_8':
         {
-          opt = {
+          this.opt = {
             maxCols: 4,
             maxRows: 4,
             //  dashboard
@@ -997,7 +1007,7 @@ export class SidebarComponent implements OnInit {
         }
       case 'Top_2_8':
         {
-          opt = {
+          this.opt = {
             maxCols: 4,
             maxRows: 4,
             //  dashboard
@@ -1017,24 +1027,158 @@ export class SidebarComponent implements OnInit {
           }
           break;
         }
-      case 'chon':
-        {
-          alert("Lỗi");
-          break;
-        }
+      
     }
-    return opt;
+    return this.opt;
+   // console.log(this.opt)
   }
-  openFile(directoryName: string, fileName: string) {
+  playerConfig = [
+    {
+      url: 'rtsp://yte:ytehcm2021@222.253.44.154:554/cam/realmonitor?channel=15&subtype=0',
+      videoID: 'canvas0',
+      isPlayback: false,
+      autoPlay: false,
+      autoRestart: false
+    },
+    {
+      url: 'rtsp://yte:ytehcm2021@222.253.44.154:554/cam/realmonitor?channel=7&subtype=0',
+      videoID: 'canvas1',
+      isPlayback: false,
+      autoPlay: false,
+      autoRestart: false
+    },
+    {
+      url: 'http://10.70.123.62:80/streams/62384f657207160013116a54/stream/62384f657207160013116a54.m3u8',
+      videoID: 'canvas2',
+      isPlayback: false,
+      autoPlay: false,
+      autoRestart: false
+    },
+    {
+      url: 'http://10.70.123.62:80/streams/62384ff77207160013116a58/stream/62384ff77207160013116a58.m3u8',
+      videoID: 'canvas3',
+      isPlayback: false,
+      autoPlay: false,
+      autoRestart: false
+    },
+    {
+      url: 'rtsp://admin:vnpt2019@14.160.231.254:102/cam/realmonitor?channel=1&subtype=1&unicast=true&proto=Onvif',
+      videoID: 'canvas4',
+      isPlayback: false,
+      autoPlay: false,
+      autoRestart: false
+    },
+    {
+      url: 'rtsp://admin:vnpt2019@14.160.231.254:163/cam/realmonitor?channel=1&subtype=0&unicast=true&proto=Onvif',
+      videoID: 'canvas5',
+      isPlayback: false,
+      autoPlay: false,
+      autoRestart: false
+    },
+    {
+      url: 'http://10.70.123.28:8030/streams/623bd5d9340c8900126bf73d/stream/623bd5d9340c8900126bf73d.m3u8',
+      videoID: 'canvas6',
+      isPlayback: false,
+      autoPlay: false,
+      autoRestart: false
+    },
+    {
+      url: 'http://10.70.123.28:8030/streams/623bd66c340c8900126bf73e/stream/623bd66c340c8900126bf73e.m3u8',
+      videoID: 'canvas7',
+      isPlayback: false,
+      autoPlay: false,
+      autoRestart: false
+    },
+    {
+      url: 'rtsp://yte:ytehcm2021@222.253.44.154:554/cam/realmonitor?channel=15&subtype=0',
+      videoID: 'canvas8',
+      isPlayback: false,
+      autoPlay: false,
+      autoRestart: false
+    },
+    {
+      url: 'rtsp://yte:ytehcm2021@222.253.44.154:554/cam/realmonitor?channel=7&subtype=0',
+      videoID: 'canvas9',
+      isPlayback: false,
+      autoPlay: false,
+      autoRestart: false
+    },
+    {
+      url: 'http://10.70.123.62:80/streams/62384f657207160013116a54/stream/62384f657207160013116a54.m3u8',
+      videoID: 'canvas10',
+      isPlayback: false,
+      autoPlay: false,
+      autoRestart: false
+    },
+    {
+      url: 'rtsp://admin:vnpt2019@14.160.231.254:102/cam/realmonitor?channel=1&subtype=1&unicast=true&proto=Onvif',
+      videoID: 'canvas11',
+      isPlayback: false,
+      autoPlay: false,
+      autoRestart: false
+    },
+    {
+      url: 'rtsp://admin:vnpt2019@14.160.231.254:163/cam/realmonitor?channel=1&subtype=0&unicast=true&proto=Onvif',
+      videoID: 'canvas12',
+      isPlayback: false,
+      autoPlay: false,
+      autoRestart: false
+    },
+    {
+      url: 'http://10.70.123.28:8030/streams/623bd5d9340c8900126bf73d/stream/623bd5d9340c8900126bf73d.m3u8',
+      videoID: 'canvas13',
+      isPlayback: false,
+      autoPlay: false,
+      autoRestart: false
+    },
+    {
+      url: 'http://10.70.123.28:8030/streams/623bd66c340c8900126bf73e/stream/623bd66c340c8900126bf73e.m3u8',
+      videoID: 'canvas14',
+      isPlayback: false,
+      autoPlay: false,
+      autoRestart: false
+    },
+    {
+      url: 'http://10.70.123.28:8030/streams/623bd5d9340c8900126bf73d/stream/623bd5d9340c8900126bf73d.m3u8',
+      videoID: 'canvas15',
+      isPlayback: false,
+      autoPlay: false,
+      autoRestart: false
+    },
+    {
+      url: 'rtsp://yte:ytehcm2021@222.253.44.154:554/cam/realmonitor?channel=15&subtype=0',
+      videoID: 'canvas16',
+      isPlayback: false,
+      autoPlay: false,
+      autoRestart: false
+    },
+    {
+      url: 'rtsp://admin:12345q@z@ngabatanlap.cameraddns.net:1024/Streaming/Channels/01',
+      videoID: 'canvas17',
+      isPlayback: false,
+      autoPlay: false,
+      autoRestart: false
+    }
+  ];
+  openFile(directoryName: string, fileName: string)  {
     /* ... */
-    console.log(fileName);
+   // console.log(fileName);
+  let new_data = new ShareData();
     let obj = this.create_opt_camera(fileName);
     //  this.router.navigate(['/dashboard/display-cam']);
     //console.log(directoryName + ',' + obj);
-    console.log(obj);
-    this.apiservice.maxcols = obj['maxCols'];
-    this.apiservice.maxrows = obj['maxRows'];
-    this.apiservice.dash_board = obj['dashboard'];
-    console.log(obj['maxCols']);
+   //console.log(obj);
+    //this.found.emit(obj);
+    new_data.playerConfig = this.playerConfig;
+    new_data.cols = obj['maxCols'];
+    new_data.rows = obj['maxRows'];
+    new_data.dashboard = obj['dashboard'];
+    console.log(new_data);
+    this.ser.changeDetail(new_data);
+    this.router.navigate(['/dashboard/display-cam']);
+    // console.log(obj['maxCols']);
+  }
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
   }
 }

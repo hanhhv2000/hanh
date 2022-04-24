@@ -47,7 +47,7 @@
         <clr-tree-node *ngFor="let file of directory.files" [(clrExpanded)]="file.expanded">
             <cds-icon [attr.shape]="file.icon"></cds-icon> {{file.name}}
             <clr-tree-node *ngFor="let fil of file.files">
-                <a [routerLink]="['/dashboard/display-cam']" class="clr-treenode-link" (click)="openFile(fil.name, fil.style)">
+                <a class="clr-treenode-link" (click)="openFile(fil.name, fil.style)">
                     <!-- <button (click)="openFile(fil.name, fil.style)" class="clr-treenode-link" [class.active]="fil.active"> -->
                     <cds-icon [attr.shape]="fil.icon"></cds-icon>
                     {{fil.name}}
@@ -57,6 +57,7 @@
         </clr-tree-node>
     </clr-tree-node>
 </clr-tree>
+
 
 <!-- <clr-tree class="tree">
     <clr-tree-node [clrExpanded]="true">

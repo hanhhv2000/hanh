@@ -16,7 +16,7 @@ export class HomeComponent implements OnInit {
     if (!this.generalService.isLogin)
       this.router.navigate(['/login'])
     else {
-      this.router.navigate(['/dashboard/display-cam'])
+      this.router.navigate(['/dashboard'])
     }
   }
 

@@ -9,7 +9,7 @@ import { GridsterConfig, GridsterItem }  from 'angular-gridster2';
 export class DashboardComponent implements OnInit {
   options: GridsterConfig;
   dashboard: Array<GridsterItem>;
-
+  data =[];
   
   constructor() {   
   }
@@ -52,5 +52,8 @@ export class DashboardComponent implements OnInit {
     this.dashboard.splice(this.dashboard.indexOf(item), 1);
   }
 
- 
+  handleResults(searchObj) {
+    this.data = searchObj;
+    console.log(this.data);
+  }
 }
