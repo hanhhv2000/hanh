@@ -18,7 +18,7 @@ gridster-item div.button-holder {
   align-items: center;
 }
 
-.example-button-row {
+/* .example-button-row {
   display: table-cell;
   width: 900px;
 }
@@ -30,11 +30,11 @@ gridster-item div.button-holder {
 router-outlet+* {
   width: 100%;
   overflow: auto;
-}
+} 
 
 .mat-radio-button~.mat-radio-button {
   margin-left: 16px;
-}
+}*/
 
 gridster-item>div {
   width: 100%;

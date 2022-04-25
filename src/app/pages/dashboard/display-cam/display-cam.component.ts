@@ -19,9 +19,9 @@ interface Style {
   templateUrl: './display-cam.component.html',
   styleUrls: ['./display-cam.component.css']
 })
-export class DisplayCamComponent implements OnInit , OnDestroy{
+export class DisplayCamComponent implements OnInit, OnDestroy {
   // options: GridsterConfig;
-  @Input() public resultList : Array <any> = [];
+  @Input() public resultList: Array<any> = [];
   dashboard: Array<GridsterItem> = [];
   playerConfig: any = [];
   default: Array<GridsterItem> = [];
@@ -30,99 +30,94 @@ export class DisplayCamComponent implements OnInit , OnDestroy{
   styles: Style[] = [];
   selectedStyle: string;
   rb_value: number;
-  options: GridsterConfig;
-  data =[];
+  // options: GridsterConfig;
+  data = [];
   //   {value: 'steak-0', viewValue: 'Steak'},
   //   {value: 'pizza-1', viewValue: 'Pizza'},
   //   {value: 'tacos-2', viewValue: 'Tacos'},
   // ];
-  constructor(private apiservice: ApiservicesService, private ser :ShareDataService) { }
+  constructor(private apiservice: ApiservicesService, private ser: ShareDataService) { }
   sharedData: ShareData;
   subscription: Subscription;
 
-  // this.options = {
-  //   gridType: GridType.Fit,
-  //   // itemResizeCallback: (item: GridsterItem, itemComponent: GridsterItemComponentInterface) => {
-  //   //   this.updateSizeOnServer(item, itemComponent);},
-  //   // itemInitCallback: ((item: GridsterItem, itemComponent: GridsterItemComponentInterface) => {
-  //   //   window.dispatchEvent(new Event('resize'));  // to reisize respective charts 
-  //   // }),
-  //   margin: 2,
-  //   outerMargin: true,
-  //   outerMarginTop: null,
-  //   outerMarginRight: null,
-  //   outerMarginBottom: null,
-  //   outerMarginLeft: null,
-  //   enableEmptyCellClick: true,
-  //   useTransformPositioning: true,
-  //   //displayGrid: DisplayGrid.OnDragAndResize,
-  //   displayGrid: 'always',
-  //   //   scrollVertical: true,
-  //   disableScrollHorizontal: true,
-  //   // fixedColWidth: 105,
-  //   // fixedRowHeight: 105,
-  //   resizable: {
-  //     enabled: true
-  //   },
-  //   draggable: {
-  //     enabled: true,
-  //   },
-  //   swap: true,
-  //   pushItems: true,
-  //   maxCols: this.col,
-  //   maxRows: this.row
-  // };
+  options: GridsterConfig = {
+    gridType: GridType.Fit,
+    // itemResizeCallback: (item: GridsterItem, itemComponent: GridsterItemComponentInterface) => {
+    //   this.updateSizeOnServer(item, itemComponent);},
+    // itemInitCallback: ((item: GridsterItem, itemComponent: GridsterItemComponentInterface) => {
+    //   window.dispatchEvent(new Event('resize'));  // to reisize respective charts 
+    // }),
+    margin: 2,
+    outerMargin: true,
+    outerMarginTop: null,
+    outerMarginRight: null,
+    outerMarginBottom: null,
+    outerMarginLeft: null,
+    enableEmptyCellClick: true,
+    useTransformPositioning: true,
+    //displayGrid: DisplayGrid.OnDragAndResize,
+    displayGrid: 'always',
+    //   scrollVertical: true,
+    disableScrollHorizontal: true,
+    // fixedColWidth: 105,
+    // fixedRowHeight: 105,
+    resizable: {
+      enabled: true
+    },
+    draggable: {
+      enabled: true,
+    },
+    swap: true,
+    pushItems: true,
+    maxCols: this.col,
+    maxRows: this.row
+  };
 
   ngOnInit() {
-    this.options = {
-      gridType: GridType.Fit,
-    
-      margin: 2,
-      outerMargin: true,
-      outerMarginTop: null,
-      outerMarginRight: null,
-      outerMarginBottom: null,
-      outerMarginLeft: null,
-      enableEmptyCellClick: true,
-      useTransformPositioning: true,
-      //displayGrid: DisplayGrid.OnDragAndResize,
-      displayGrid: 'always',
-      //   scrollVertical: true,
-      disableScrollHorizontal: true,
-      // fixedColWidth: 105,
-      // fixedRowHeight: 105,
-      resizable: {
-        enabled: true
-      },
-      draggable: {
-        enabled: true,
-      },
-      swap: true,
-      pushItems: true,
-      maxCols: this.col,
-      maxRows: this.row
-    };
-    // this.styles = [
-    //   { value: 'mid_1_4', viewValue: 'Middle' },
-    //   { value: 'left_1_4', viewValue: 'Left' },
-    //   { value: 'right_1_4', viewValue: 'Right' },
-    // ];
-//let tam =this.apiservice.dash_board;
-    this.subscription = this.ser.currentDetail.subscribe((data) => (this.sharedData = data)  );
-      console.log( this.sharedData);
-    this.options.maxCols = this.sharedData.cols;
-    this.options.maxRows = this.sharedData.rows;
-    this.dashboard = this.sharedData.dashboard;
-    this.playerConfig= this.sharedData.playerConfig;
-   
 
-    // var contentWindow: HTMLElement = document.querySelector("gridster"); //container of the grid
-    // this.col = Math.ceil(contentWindow.offsetWidth / 4);
-    // this.row = Math.ceil(contentWindow.offsetHeight / 4);
-    // console.log('width :' + contentWindow.offsetWidth + ', col:' + this.col + ',row:' + this.row);
-    if (this.options.api && this.options.api.optionsChanged) {
-      this.options.api.optionsChanged();
-    }
+    this.options.maxCols = 2;
+    this.options.maxRows = 2;
+
+    this.dashboard = [
+      { cols: 1, rows: 1, y: 0, x: 0 },
+      { cols: 1, rows: 1, y: 0, x: 1 },
+      { cols: 1, rows: 1, y: 1, x: 0 },
+      { cols: 1, rows: 1, y: 1, x: 1 }
+    ];
+    // this.subscription = this.ser.currentDetail.subscribe((data) => (this.sharedData = data)  );
+    this.subscription = this.ser.currentDetail.subscribe(data => {
+      this.sharedData = <any>data;
+      //console.log(this.sharedData.cols);
+
+      // if (this.sharedData == null) {
+      //  // console.log('dgdfg');
+      //   this.options.maxCols = 2;
+      //   this.options.maxRows = 2;
+
+      //   this.dashboard = [
+      //     { cols: 1, rows: 1, y: 0, x: 0 },
+      //     { cols: 1, rows: 1, y: 0, x: 1 },
+      //     { cols: 1, rows: 1, y: 1, x: 0 },
+      //     { cols: 1, rows: 1, y: 1, x: 1 }
+      //   ];
+
+      // }
+      // else {
+        this.options.maxCols = this.sharedData.cols;
+        this.options.maxRows = this.sharedData.rows;
+        this.dashboard = this.sharedData.dashboard;
+        this.playerConfig = this.sharedData.playerConfig;
+
+
+        // var contentWindow: HTMLElement = document.querySelector("gridster"); //container of the grid
+        // this.col = Math.ceil(contentWindow.offsetWidth / 4);
+        // this.row = Math.ceil(contentWindow.offsetHeight / 4);
+        // console.log('width :' + contentWindow.offsetWidth + ', col:' + this.col + ',row:' + this.row);
+        if (this.options.api) {
+          this.options.api.optionsChanged();
+        }
+     // }
+    });
     // if (this.rb_value === 1) {
     // this.styles = [
 
@@ -268,7 +263,7 @@ export class DisplayCamComponent implements OnInit , OnDestroy{
       this.options.api.optionsChanged();
     }
   }
-  result(event:any) {
+  result(event: any) {
     this.data = event.value;
     console.log(this.data);
   }

@@ -13,8 +13,8 @@ import { ShareDataService } from 'src/app/pages/share-data.service';
   templateUrl: './sidebar.component.html',
   styleUrls: ['./sidebar.component.scss']
 })
-export class SidebarComponent implements OnInit , OnDestroy{
- // @Output() public found = new EventEmitter<any>();
+export class SidebarComponent implements OnInit, OnDestroy {
+  // @Output() public found = new EventEmitter<any>();
   selected: any;
   rootDirectory: any[] = [
     {
@@ -213,18 +213,18 @@ export class SidebarComponent implements OnInit , OnDestroy{
     },
   ];
   opt_gv: any = {};
-  opt :any = {};
+  opt: any = {};
 
-  constructor(private apiservice: ApiservicesService, private router : Router, private ser :ShareDataService ) { }
+  constructor(private apiservice: ApiservicesService, private router: Router, private ser: ShareDataService) { }
   ShareData: ShareData;
   subscription: Subscription;
 
   ngOnInit() {
     //this.selected = 'mstyle_1_4';
-    this.subscription = this.ser.currentDetail.subscribe(message => this.ShareData =message);
+    // this.subscription = this.ser.currentDetail.subscribe(message => this.ShareData = message);
   }
 
-  changeSelected(data, event):  void {
+  changeSelected(data, event): void {
     console.log(data);
     console.log(event);
   }
@@ -232,7 +232,7 @@ export class SidebarComponent implements OnInit , OnDestroy{
   create_opt_camera(list: string): any {
     let maxCols, maxRows;
     let dashboard = [];
-   
+
     console.log(list);
     switch (list) {
       case 'mid_1_4':
@@ -251,12 +251,12 @@ export class SidebarComponent implements OnInit , OnDestroy{
           }
           //   console.log(dashboard);
           //  dashboard
-          console.log(this.opt);
+          // console.log(this.opt);
           break;
         }
       case 'left_1_4':
         {
-             //console.log(list);
+          //console.log(list);
           this.opt = {
             maxCols: 4,
             maxRows: 2,
@@ -271,7 +271,7 @@ export class SidebarComponent implements OnInit , OnDestroy{
             // console.log(dashboard),
             //  dashboard
           }
-          console.log(this.opt);
+          // console.log(this.opt);
           break;
         }
       case 'right_1_4':
@@ -287,9 +287,9 @@ export class SidebarComponent implements OnInit , OnDestroy{
               { cols: 1, rows: 1, y: 1, x: 1 },
               { cols: 2, rows: 2, y: 0, x: 2 }
             ],
-            
+
           }
-          console.log(this.opt);
+          //  console.log(this.opt);
           break;
         }
       case 'botleft_1_5':
@@ -1027,10 +1027,10 @@ export class SidebarComponent implements OnInit , OnDestroy{
           }
           break;
         }
-      
+
     }
     return this.opt;
-   // console.log(this.opt)
+    // console.log(this.opt)
   }
   playerConfig = [
     {
@@ -1160,22 +1160,24 @@ export class SidebarComponent implements OnInit , OnDestroy{
       autoRestart: false
     }
   ];
-  openFile(directoryName: string, fileName: string)  {
+  openFile(directoryName: string, fileName: string) {
     /* ... */
-   // console.log(fileName);
-  let new_data = new ShareData();
+    // console.log(fileName);
+    let new_data = new ShareData();
     let obj = this.create_opt_camera(fileName);
     //  this.router.navigate(['/dashboard/display-cam']);
     //console.log(directoryName + ',' + obj);
-   //console.log(obj);
+    //console.log(obj);
     //this.found.emit(obj);
     new_data.playerConfig = this.playerConfig;
     new_data.cols = obj['maxCols'];
     new_data.rows = obj['maxRows'];
     new_data.dashboard = obj['dashboard'];
-    console.log(new_data);
-    this.ser.changeDetail(new_data);
-    this.router.navigate(['/dashboard/display-cam']);
+    //console.log(new_data);
+    // this.ser.changeDetail(new_data);
+    this.ser.currentDetail.next(new_data);
+
+    //  this.router.navigate(['/dashboard/display-cam']);
     // console.log(obj['maxCols']);
   }
   ngOnDestroy() {
