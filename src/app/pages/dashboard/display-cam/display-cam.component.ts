@@ -103,28 +103,21 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
 
       // }
       // else {
-        this.options.maxCols = this.sharedData.cols;
-        this.options.maxRows = this.sharedData.rows;
-        this.dashboard = this.sharedData.dashboard;
-        this.playerConfig = this.sharedData.playerConfig;
+      this.options.maxCols = this.sharedData.cols;
+      this.options.maxRows = this.sharedData.rows;
+      this.dashboard = this.sharedData.dashboard;
+      this.playerConfig = this.sharedData.playerConfig;
 
 
-        // var contentWindow: HTMLElement = document.querySelector("gridster"); //container of the grid
-        // this.col = Math.ceil(contentWindow.offsetWidth / 4);
-        // this.row = Math.ceil(contentWindow.offsetHeight / 4);
-        // console.log('width :' + contentWindow.offsetWidth + ', col:' + this.col + ',row:' + this.row);
-        if (this.options.api) {
-          this.options.api.optionsChanged();
-        }
-     // }
+      // var contentWindow: HTMLElement = document.querySelector("gridster"); //container of the grid
+      // this.col = Math.ceil(contentWindow.offsetWidth / 4);
+      // this.row = Math.ceil(contentWindow.offsetHeight / 4);
+      // console.log('width :' + contentWindow.offsetWidth + ', col:' + this.col + ',row:' + this.row);
+      if (this.options.api) {
+        this.options.api.optionsChanged();
+      }
+      // }
     });
-    // if (this.rb_value === 1) {
-    // this.styles = [
-
-    // ];
-    // this.selectedStyle = this.styles[0].value;
-    // }
-
   }
   isOverflowing(el) {
     return (el.offsetWidth < el.scrollWidth);

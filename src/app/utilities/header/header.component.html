@@ -15,25 +15,24 @@
 <div class="head">
     <clr-vertical-nav [clrVerticalNavCollapsible]="true">
         <clr-vertical-nav-group routerLinkActive="active">
-            <clr-icon shape="user" clrVerticalNavIcon></clr-icon>Layout
+            <clr-icon shape="user" clrVerticalNavIcon></clr-icon><b>Layouts</b>
             <clr-vertical-nav-group-children *clrIfExpanded="true">
-                <!-- <a clrVerticalNavLink>Local User</a>
-                    <a clrVerticalNavLink>Assign Role</a> -->
                 <app-sidebar></app-sidebar>
             </clr-vertical-nav-group-children>
         </clr-vertical-nav-group>
+        <!-- <div class="nav-divider"></div> -->
         <clr-vertical-nav-group routerLinkActive="active">
-            <clr-icon shape="filter-grid-circle" clrVerticalNavIcon></clr-icon>Loggers
+            <clr-icon shape="filter-grid-circle" clrVerticalNavIcon></clr-icon><b>Channels</b>
             <clr-vertical-nav-group-children *clrIfExpanded="false">
                 <a clrVerticalNavLink>Log Levels</a>
             </clr-vertical-nav-group-children>
         </clr-vertical-nav-group>
-        <clr-vertical-nav-group routerLinkActive="active">
+        <!-- <clr-vertical-nav-group routerLinkActive="active">
             <clr-icon shape="line-chart" clrVerticalNavIcon></clr-icon>Integrations
             <clr-vertical-nav-group-children *clrIfExpanded="false">
                 <a clrVerticalNavLink>Providers</a>
             </clr-vertical-nav-group-children>
-        </clr-vertical-nav-group>
+        </clr-vertical-nav-group> -->
     </clr-vertical-nav>
 </div>
 

@@ -1,21 +1,56 @@
-// :host {
-//   .mat-icon {
-//     vertical-align: middle;
-//     margin-right: 20px;
-//   }
-//   .profile-card {
-//     text-align: center;
-//     padding: 0 20px 20px 20px;
-//     img {
-//       width: 100px;
-//       height: 100px;
-//       object-fit: cover;
-//       border-radius: 50%;
-//     }
-//   }
-// }
-clr-tree,
-clr-tree-node .clr-treenode-link {
-    background-color: #1b2a32;
-    color: #acbac3;
+clr-tree {
+    clr-tree-node .clr-treenode-link:active {
+        background-color: #172227;
+        color: #f0f3f5;
+        //color: #FF333333;
+    }
+
+    clr-tree-node .clr-treenode-link:active {
+        text-decoration: none;
+        //color: #FF333333;
+    }
+
+
 }
+
+.name:hover {
+    //color: red;
+    cursor: default;
+}
+
+.background-highlight {
+    background: #696972;
+}
+
+// a:link {
+//     text-decoration: none;
+// }
+
+// a:visited {
+//     text-decoration: none;
+// }
+
+// a:hover {
+//     text-decoration: none;
+// }
+
+// .clr-treenode-link:active {
+//     text-decoration: none;
+//     // background-color: yellow;
+// }
+
+// .nav-group-content {
+//     background-color: ;
+// }
+// clr-tree-node {
+//     min-height: 30px !important;
+//     height: 30px;
+// }
+
+// div.clr-tree-node-content-container {
+//     height: 20px;
+
+//     button.clr-treenode-caret {
+//         height: 20px;
+//     }
+// }

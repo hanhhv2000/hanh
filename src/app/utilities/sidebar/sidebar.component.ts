@@ -15,7 +15,7 @@ import { ShareDataService } from 'src/app/pages/share-data.service';
 })
 export class SidebarComponent implements OnInit, OnDestroy {
   // @Output() public found = new EventEmitter<any>();
-  selected: any;
+  selected: boolean = false;
   rootDirectory: any[] = [
     {
       name: 'Layout Templates',
@@ -26,6 +26,7 @@ export class SidebarComponent implements OnInit, OnDestroy {
           name: '1 + 4 Screens',
           icon: 'folder',
           expanded: false,
+
           files: [
             {
               icon: 'calendar',
@@ -166,20 +167,222 @@ export class SidebarComponent implements OnInit, OnDestroy {
           ],
         },
         {
-          name: '1 + 15 Screens',
+          name: '1 Column of Screens',
           icon: 'folder',
           expanded: false,
           files: [
             {
               icon: 'calendar',
-              name: 'Top Left',
-              style: 'Top_Left_1_15',
+              name: '2 Screens',
+              style: '2_Screens_Col',
               active: false,
             },
             {
               icon: 'calendar',
-              name: 'Top Right',
-              style: 'Top_Right_1_15',
+              name: '3 Screens',
+              style: '3_Screens_Col',
+              active: false,
+            },
+            {
+              icon: 'calendar',
+              name: '4 Screens',
+              style: '4_Screens_Col',
+              active: false,
+            },
+            {
+              icon: 'calendar',
+              name: '5 Screens',
+              style: '5_Screens_Col',
+              active: false,
+            },
+            {
+              icon: 'calendar',
+              name: '6 Screens',
+              style: '6_Screens_Col',
+              active: false,
+            },
+            {
+              icon: 'calendar',
+              name: '7 Screens',
+              style: '7_Screens_Col',
+              active: false,
+            },
+
+          ],
+        },
+        {
+          name: '1 Row of Screens',
+          icon: 'folder',
+          expanded: false,
+          files: [
+            {
+              icon: 'calendar',
+              name: '2 Screens',
+              style: '2_Screens_Row',
+              active: false,
+            },
+            {
+              icon: 'calendar',
+              name: '3 Screens',
+              style: '3_Screens_Row',
+              active: false,
+            },
+            {
+              icon: 'calendar',
+              name: '4 Screens',
+              style: '4_Screens_Row',
+              active: false,
+            },
+            {
+              icon: 'calendar',
+              name: '5 Screens',
+              style: '5_Screens_Row',
+              active: false,
+            },
+            {
+              icon: 'calendar',
+              name: '6 Screens',
+              style: '6_Screens_Row',
+              active: false,
+            },
+            {
+              icon: 'calendar',
+              name: '7 Screens',
+              style: '7_Screens_Row',
+              active: false,
+            },
+            {
+              icon: 'calendar',
+              name: '8 Screens',
+              style: '8_Screens_Row',
+              active: false,
+            },
+            {
+              icon: 'calendar',
+              name: '9 Screens',
+              style: '9_Screens_Row',
+              active: false,
+            },
+            {
+              icon: 'calendar',
+              name: '10 Screens',
+              style: '10_Screens_Row',
+              active: false,
+            },
+          ],
+        },
+        {
+          name: '2 + 8 Screens',
+          icon: 'folder',
+          expanded: false,
+          files: [
+            {
+              icon: 'calendar',
+              name: 'Bottom',
+              style: 'Bottom_2_8',
+              active: false,
+            },
+            {
+              icon: 'calendar',
+              name: 'Left',
+              style: 'Left_2_8',
+              active: false,
+            },
+            {
+              icon: 'calendar',
+              name: 'Right',
+              style: 'Right_2_8',
+              active: false,
+            },
+            {
+              icon: 'calendar',
+              name: 'Top',
+              style: 'Top_2_8',
+              active: false,
+            },
+          ],
+        },
+        {
+          name: 'Equal size screens',
+          icon: 'folder',
+          expanded: false,
+          files: [
+            {
+              icon: 'calendar',
+              name: '1 Sreen',
+              style: '1_Screen',
+              active: false,
+            },
+            {
+              icon: 'calendar',
+              name: '2 x 2 Screens',
+              style: '2_2_Screens',
+              active: false,
+            },
+            {
+              icon: 'calendar',
+              name: '3 x 3 Screens',
+              style: '3_3_Screens',
+              active: false,
+            },
+            {
+              icon: 'calendar',
+              name: '3 x 4 Screens',
+              style: '3_4_Screens',
+              active: false,
+            },
+            {
+              icon: 'calendar',
+              name: '4 x 3 Screens',
+              style: '4_3_Screens',
+              active: false,
+            },
+            {
+              icon: 'calendar',
+              name: '4 x 4 Screens',
+              style: '4_4_Screens',
+              active: false,
+            },
+            {
+              icon: 'calendar',
+              name: '4 x 6 Screens',
+              style: '4_6_Screens',
+              active: false,
+            },
+            {
+              icon: 'calendar',
+              name: '5 x 5 Screens',
+              style: '5_5_Screens',
+              active: false,
+            },
+            {
+              icon: 'calendar',
+              name: '6 x 4 Screens',
+              style: '6_4_Screens',
+              active: false,
+            },
+            {
+              icon: 'calendar',
+              name: '6 x 6 Screens',
+              style: '6_6_Screens',
+              active: false,
+            },
+            {
+              icon: 'calendar',
+              name: '6 x 8 Screens',
+              style: '6_8_Screens',
+              active: false,
+            },
+            {
+              icon: 'calendar',
+              name: '6 x 9 Screens',
+              style: '6_9_Screens',
+              active: false,
+            },
+            {
+              icon: 'calendar',
+              name: '7 x 7 Screens',
+              style: '7_7_Screens',
               active: false,
             },
           ],
@@ -187,30 +390,7 @@ export class SidebarComponent implements OnInit, OnDestroy {
 
       ],
     },
-    {
-      name: 'Files',
-      icon: 'folder',
-      expanded: false,
-      files: [
-        {
-          icon: 'file',
-          name: 'Cover Letter.doc',
-          active: false,
-        },
-      ],
-    },
-    {
-      name: 'Images',
-      icon: 'folder',
-      expanded: false,
-      files: [
-        {
-          icon: 'image',
-          name: 'Screenshot.png',
-          active: false,
-        },
-      ],
-    },
+
   ];
   opt_gv: any = {};
   opt: any = {};
@@ -233,7 +413,7 @@ export class SidebarComponent implements OnInit, OnDestroy {
     let maxCols, maxRows;
     let dashboard = [];
 
-    console.log(list);
+    // console.log(list);
     switch (list) {
       case 'mid_1_4':
         {
@@ -773,7 +953,7 @@ export class SidebarComponent implements OnInit, OnDestroy {
           }
           break;
         }
-      case '2_Screen_Row':
+      case '2_Screens_Row':
         {
           this.opt = {
             maxCols: 2,
@@ -786,7 +966,7 @@ export class SidebarComponent implements OnInit, OnDestroy {
           }
           break;
         }
-      case '3_Screen_Row':
+      case '3_Screens_Row':
         {
           this.opt = {
             maxCols: 3,
@@ -800,7 +980,7 @@ export class SidebarComponent implements OnInit, OnDestroy {
           }
           break;
         }
-      case '4_Screen_Row':
+      case '4_Screens_Row':
         {
           this.opt = {
             maxCols: 4,
@@ -816,7 +996,7 @@ export class SidebarComponent implements OnInit, OnDestroy {
           }
           break;
         }
-      case '5_Screen_Row':
+      case '5_Screens_Row':
         {
           this.opt = {
             maxCols: 5,
@@ -833,7 +1013,7 @@ export class SidebarComponent implements OnInit, OnDestroy {
           }
           break;
         }
-      case '6_Screen_Row':
+      case '6_Screens_Row':
         {
           this.opt = {
             maxCols: 6,
@@ -852,7 +1032,7 @@ export class SidebarComponent implements OnInit, OnDestroy {
           }
           break;
         }
-      case '7_Screen_Row':
+      case '7_Screens_Row':
         {
           this.opt = {
             maxCols: 7,
@@ -871,7 +1051,7 @@ export class SidebarComponent implements OnInit, OnDestroy {
           }
           break;
         }
-      case '8_Screen_Row':
+      case '8_Screens_Row':
         {
           this.opt = {
             maxCols: 8,
@@ -892,7 +1072,7 @@ export class SidebarComponent implements OnInit, OnDestroy {
           //dashboard
           break;
         }
-      case '9_Screen_Row':
+      case '9_Screens_Row':
         {
           this.opt = {
             maxCols: 9,
@@ -914,7 +1094,7 @@ export class SidebarComponent implements OnInit, OnDestroy {
           }
           break;
         }
-      case '10_Screen_Row':
+      case '10_Screens_Row':
         {
           this.opt = {
             maxCols: 10,
@@ -1027,6 +1207,448 @@ export class SidebarComponent implements OnInit, OnDestroy {
           }
           break;
         }
+      case '1_Screen':
+        {
+          this.opt = {
+            maxCols: 1,
+            maxRows: 1,
+            dashboard: [
+              { cols: 1, rows: 1, y: 0, x: 0 },
+            ],
+          }
+          break;
+        }
+      case '2_2_Screens':
+        {
+          this.opt = {
+            maxCols: 2,
+            maxRows: 2,
+            dashboard: [
+              { cols: 1, rows: 1, y: 0, x: 0 },
+              { cols: 1, rows: 1, y: 0, x: 1 },
+              { cols: 1, rows: 1, y: 1, x: 0 },
+              { cols: 1, rows: 1, y: 1, x: 1 }
+            ]
+          }
+          break;
+        }
+      case '3_3_Screens':
+        {
+          this.opt = {
+            maxCols: 3,
+            maxRows: 3,
+            dashboard: [
+              { cols: 1, rows: 1, y: 0, x: 0 },
+              { cols: 1, rows: 1, y: 0, x: 1 },
+              { cols: 1, rows: 1, y: 0, x: 2 },
+              { cols: 1, rows: 1, y: 1, x: 0 },
+              { cols: 1, rows: 1, y: 1, x: 1 },
+              { cols: 1, rows: 1, y: 1, x: 2 },
+              { cols: 1, rows: 1, y: 2, x: 0 },
+              { cols: 1, rows: 1, y: 2, x: 1 },
+              { cols: 1, rows: 1, y: 2, x: 2 }
+            ]
+          }
+          break;
+        }
+      case '3_4_Screens':
+        {
+          this.opt = {
+            maxCols: 4,
+            maxRows: 3,
+            dashboard: [
+              { cols: 1, rows: 1, y: 0, x: 0 },
+              { cols: 1, rows: 1, y: 0, x: 1 },
+              { cols: 1, rows: 1, y: 0, x: 2 },
+              { cols: 1, rows: 1, y: 0, x: 3 },
+              { cols: 1, rows: 1, y: 0, x: 0 },
+              { cols: 1, rows: 1, y: 0, x: 1 },
+              { cols: 1, rows: 1, y: 0, x: 2 },
+              { cols: 1, rows: 1, y: 0, x: 3 },
+              { cols: 1, rows: 1, y: 0, x: 0 },
+              { cols: 1, rows: 1, y: 0, x: 1 },
+              { cols: 1, rows: 1, y: 0, x: 2 },
+              { cols: 1, rows: 1, y: 0, x: 3 }
+            ]
+          }
+          break;
+        }
+      case '4_3_Screens':
+        {
+          this.opt = {
+            maxCols: 3,
+            maxRows: 4,
+            dashboard: [
+              { cols: 1, rows: 1, y: 0, x: 0 },
+              { cols: 1, rows: 1, y: 0, x: 1 },
+              { cols: 1, rows: 1, y: 0, x: 2 },
+              { cols: 1, rows: 1, y: 1, x: 0 },
+              { cols: 1, rows: 1, y: 1, x: 1 },
+              { cols: 1, rows: 1, y: 1, x: 2 },
+              { cols: 1, rows: 1, y: 2, x: 0 },
+              { cols: 1, rows: 1, y: 2, x: 1 },
+              { cols: 1, rows: 1, y: 2, x: 2 },
+              { cols: 1, rows: 1, y: 3, x: 0 },
+              { cols: 1, rows: 1, y: 3, x: 1 },
+              { cols: 1, rows: 1, y: 3, x: 2 }
+            ]
+          }
+          break;
+        }
+      case '4_4_Screens':
+        {
+          this.opt = {
+            maxCols: 4,
+            maxRows: 4,
+            //  dashboard
+            dashboard: [
+              { cols: 1, rows: 1, y: 0, x: 0 },
+              { cols: 1, rows: 1, y: 0, x: 1 },
+              { cols: 1, rows: 1, y: 0, x: 2 },
+              { cols: 1, rows: 1, y: 0, x: 3 },
+              { cols: 1, rows: 1, y: 1, x: 0 },
+              { cols: 1, rows: 1, y: 1, x: 1 },
+              { cols: 1, rows: 1, y: 1, x: 2 },
+              { cols: 1, rows: 1, y: 1, x: 3 },
+              { cols: 1, rows: 1, y: 2, x: 0 },
+              { cols: 1, rows: 1, y: 2, x: 1 },
+              { cols: 1, rows: 1, y: 2, x: 2 },
+              { cols: 1, rows: 1, y: 2, x: 3 },
+              { cols: 1, rows: 1, y: 3, x: 0 },
+              { cols: 1, rows: 1, y: 3, x: 1 },
+              { cols: 1, rows: 1, y: 3, x: 2 },
+              { cols: 1, rows: 1, y: 3, x: 3 }
+
+            ]
+          }
+          break;
+        }
+      case '4_6_Screens':
+        {
+          this.opt = {
+            maxCols: 6,
+            maxRows: 4,
+            dashboard: [
+              { cols: 1, rows: 1, y: 0, x: 0 },
+              { cols: 1, rows: 1, y: 0, x: 1 },
+              { cols: 1, rows: 1, y: 0, x: 2 },
+              { cols: 1, rows: 1, y: 0, x: 3 },
+              { cols: 1, rows: 1, y: 0, x: 4 },
+              { cols: 1, rows: 1, y: 0, x: 5 },
+              { cols: 1, rows: 1, y: 1, x: 0 },
+              { cols: 1, rows: 1, y: 1, x: 1 },
+              { cols: 1, rows: 1, y: 1, x: 2 },
+              { cols: 1, rows: 1, y: 1, x: 3 },
+              { cols: 1, rows: 1, y: 1, x: 4 },
+              { cols: 1, rows: 1, y: 1, x: 5 },
+              { cols: 1, rows: 1, y: 2, x: 0 },
+              { cols: 1, rows: 1, y: 2, x: 1 },
+              { cols: 1, rows: 1, y: 2, x: 2 },
+              { cols: 1, rows: 1, y: 2, x: 3 },
+              { cols: 1, rows: 1, y: 2, x: 4 },
+              { cols: 1, rows: 1, y: 2, x: 5 },
+              { cols: 1, rows: 1, y: 3, x: 0 },
+              { cols: 1, rows: 1, y: 3, x: 1 },
+              { cols: 1, rows: 1, y: 3, x: 2 },
+              { cols: 1, rows: 1, y: 3, x: 3 },
+              { cols: 1, rows: 1, y: 3, x: 4 },
+              { cols: 1, rows: 1, y: 3, x: 5 }
+            ]
+          }
+          break;
+        }
+      case '5_5_Screens':
+        {
+          this.opt = {
+            maxCols: 5,
+            maxRows: 5,
+            dashboard: [
+              { cols: 1, rows: 1, y: 0, x: 0 },
+              { cols: 1, rows: 1, y: 0, x: 1 },
+              { cols: 1, rows: 1, y: 0, x: 2 },
+              { cols: 1, rows: 1, y: 0, x: 3 },
+              { cols: 1, rows: 1, y: 0, x: 4 },
+              { cols: 1, rows: 1, y: 1, x: 0 },
+              { cols: 1, rows: 1, y: 1, x: 1 },
+              { cols: 1, rows: 1, y: 1, x: 2 },
+              { cols: 1, rows: 1, y: 1, x: 3 },
+              { cols: 1, rows: 1, y: 1, x: 4 },
+              { cols: 1, rows: 1, y: 2, x: 0 },
+              { cols: 1, rows: 1, y: 2, x: 1 },
+              { cols: 1, rows: 1, y: 2, x: 2 },
+              { cols: 1, rows: 1, y: 2, x: 3 },
+              { cols: 1, rows: 1, y: 2, x: 4 },
+              { cols: 1, rows: 1, y: 3, x: 0 },
+              { cols: 1, rows: 1, y: 3, x: 1 },
+              { cols: 1, rows: 1, y: 3, x: 2 },
+              { cols: 1, rows: 1, y: 3, x: 3 },
+              { cols: 1, rows: 1, y: 3, x: 4 },
+              { cols: 1, rows: 1, y: 4, x: 0 },
+              { cols: 1, rows: 1, y: 4, x: 1 },
+              { cols: 1, rows: 1, y: 4, x: 2 },
+              { cols: 1, rows: 1, y: 4, x: 3 },
+              { cols: 1, rows: 1, y: 4, x: 4 },
+            ]
+
+          }
+          break;
+        }
+      case '6_4_Screens':
+        {
+          this.opt = {
+            maxCols: 4,
+            maxRows: 6,
+            dashboard: [
+              { cols: 1, rows: 1, y: 0, x: 0 },
+              { cols: 1, rows: 1, y: 0, x: 1 },
+              { cols: 1, rows: 1, y: 0, x: 2 },
+              { cols: 1, rows: 1, y: 0, x: 3 },
+              { cols: 1, rows: 1, y: 1, x: 0 },
+              { cols: 1, rows: 1, y: 1, x: 1 },
+              { cols: 1, rows: 1, y: 1, x: 2 },
+              { cols: 1, rows: 1, y: 1, x: 3 },
+              { cols: 1, rows: 1, y: 2, x: 0 },
+              { cols: 1, rows: 1, y: 2, x: 1 },
+              { cols: 1, rows: 1, y: 2, x: 2 },
+              { cols: 1, rows: 1, y: 2, x: 3 },
+              { cols: 1, rows: 1, y: 3, x: 0 },
+              { cols: 1, rows: 1, y: 3, x: 1 },
+              { cols: 1, rows: 1, y: 3, x: 2 },
+              { cols: 1, rows: 1, y: 3, x: 3 },
+              { cols: 1, rows: 1, y: 4, x: 0 },
+              { cols: 1, rows: 1, y: 4, x: 1 },
+              { cols: 1, rows: 1, y: 4, x: 2 },
+              { cols: 1, rows: 1, y: 4, x: 3 },
+              { cols: 1, rows: 1, y: 5, x: 0 },
+              { cols: 1, rows: 1, y: 5, x: 1 },
+              { cols: 1, rows: 1, y: 5, x: 2 },
+              { cols: 1, rows: 1, y: 5, x: 3 },
+            ]
+
+          }
+          break;
+        }
+      case '6_6_Screens':
+        {
+          this.opt = {
+            maxCols: 6,
+            maxRows: 6,
+            dashboard: [
+              { cols: 1, rows: 1, y: 0, x: 0 },
+              { cols: 1, rows: 1, y: 0, x: 1 },
+              { cols: 1, rows: 1, y: 0, x: 2 },
+              { cols: 1, rows: 1, y: 0, x: 3 },
+              { cols: 1, rows: 1, y: 0, x: 4 },
+              { cols: 1, rows: 1, y: 0, x: 5 },
+              { cols: 1, rows: 1, y: 1, x: 0 },
+              { cols: 1, rows: 1, y: 1, x: 1 },
+              { cols: 1, rows: 1, y: 1, x: 2 },
+              { cols: 1, rows: 1, y: 1, x: 3 },
+              { cols: 1, rows: 1, y: 1, x: 4 },
+              { cols: 1, rows: 1, y: 1, x: 5 },
+              { cols: 1, rows: 1, y: 2, x: 0 },
+              { cols: 1, rows: 1, y: 2, x: 1 },
+              { cols: 1, rows: 1, y: 2, x: 2 },
+              { cols: 1, rows: 1, y: 2, x: 3 },
+              { cols: 1, rows: 1, y: 2, x: 4 },
+              { cols: 1, rows: 1, y: 2, x: 5 },
+              { cols: 1, rows: 1, y: 3, x: 0 },
+              { cols: 1, rows: 1, y: 3, x: 1 },
+              { cols: 1, rows: 1, y: 3, x: 2 },
+              { cols: 1, rows: 1, y: 3, x: 3 },
+              { cols: 1, rows: 1, y: 3, x: 4 },
+              { cols: 1, rows: 1, y: 3, x: 5 },
+              { cols: 1, rows: 1, y: 4, x: 0 },
+              { cols: 1, rows: 1, y: 4, x: 1 },
+              { cols: 1, rows: 1, y: 4, x: 2 },
+              { cols: 1, rows: 1, y: 4, x: 3 },
+              { cols: 1, rows: 1, y: 4, x: 4 },
+              { cols: 1, rows: 1, y: 4, x: 5 },
+              { cols: 1, rows: 1, y: 5, x: 0 },
+              { cols: 1, rows: 1, y: 5, x: 1 },
+              { cols: 1, rows: 1, y: 5, x: 2 },
+              { cols: 1, rows: 1, y: 5, x: 3 },
+              { cols: 1, rows: 1, y: 5, x: 4 },
+              { cols: 1, rows: 1, y: 5, x: 5 },
+            ]
+          }
+          break;
+        }
+      case '6_8_Screens':
+        {
+          this.opt = {
+            maxCols: 8,
+            maxRows: 6,
+            dashboard: [
+              { cols: 1, rows: 1, y: 0, x: 0 },
+              { cols: 1, rows: 1, y: 0, x: 1 },
+              { cols: 1, rows: 1, y: 0, x: 2 },
+              { cols: 1, rows: 1, y: 0, x: 3 },
+              { cols: 1, rows: 1, y: 0, x: 4 },
+              { cols: 1, rows: 1, y: 0, x: 5 },
+              { cols: 1, rows: 1, y: 0, x: 6 },
+              { cols: 1, rows: 1, y: 0, x: 7 },
+              { cols: 1, rows: 1, y: 1, x: 0 },
+              { cols: 1, rows: 1, y: 1, x: 1 },
+              { cols: 1, rows: 1, y: 1, x: 2 },
+              { cols: 1, rows: 1, y: 1, x: 3 },
+              { cols: 1, rows: 1, y: 1, x: 4 },
+              { cols: 1, rows: 1, y: 1, x: 5 },
+              { cols: 1, rows: 1, y: 1, x: 6 },
+              { cols: 1, rows: 1, y: 1, x: 7 },
+              { cols: 1, rows: 1, y: 2, x: 0 },
+              { cols: 1, rows: 1, y: 2, x: 1 },
+              { cols: 1, rows: 1, y: 2, x: 2 },
+              { cols: 1, rows: 1, y: 2, x: 3 },
+              { cols: 1, rows: 1, y: 2, x: 4 },
+              { cols: 1, rows: 1, y: 2, x: 5 },
+              { cols: 1, rows: 1, y: 2, x: 6 },
+              { cols: 1, rows: 1, y: 2, x: 7 },
+              { cols: 1, rows: 1, y: 3, x: 0 },
+              { cols: 1, rows: 1, y: 3, x: 1 },
+              { cols: 1, rows: 1, y: 3, x: 2 },
+              { cols: 1, rows: 1, y: 3, x: 3 },
+              { cols: 1, rows: 1, y: 3, x: 4 },
+              { cols: 1, rows: 1, y: 3, x: 5 },
+              { cols: 1, rows: 1, y: 3, x: 6 },
+              { cols: 1, rows: 1, y: 3, x: 7 },
+              { cols: 1, rows: 1, y: 4, x: 0 },
+              { cols: 1, rows: 1, y: 4, x: 1 },
+              { cols: 1, rows: 1, y: 4, x: 2 },
+              { cols: 1, rows: 1, y: 4, x: 3 },
+              { cols: 1, rows: 1, y: 4, x: 4 },
+              { cols: 1, rows: 1, y: 4, x: 5 },
+              { cols: 1, rows: 1, y: 4, x: 6 },
+              { cols: 1, rows: 1, y: 4, x: 7 },
+              { cols: 1, rows: 1, y: 5, x: 0 },
+              { cols: 1, rows: 1, y: 5, x: 1 },
+              { cols: 1, rows: 1, y: 5, x: 2 },
+              { cols: 1, rows: 1, y: 5, x: 3 },
+              { cols: 1, rows: 1, y: 5, x: 4 },
+              { cols: 1, rows: 1, y: 5, x: 5 },
+              { cols: 1, rows: 1, y: 5, x: 6 },
+              { cols: 1, rows: 1, y: 5, x: 7 },
+            ]
+          }
+          break;
+        }
+      case '6_9_Screens':
+        {
+          this.opt = {
+            maxCols: 9,
+            maxRows: 6,
+            dashboard: [
+              { cols: 1, rows: 1, y: 0, x: 0 },
+              { cols: 1, rows: 1, y: 0, x: 1 },
+              { cols: 1, rows: 1, y: 0, x: 2 },
+              { cols: 1, rows: 1, y: 0, x: 3 },
+              { cols: 1, rows: 1, y: 0, x: 4 },
+              { cols: 1, rows: 1, y: 0, x: 5 },
+              { cols: 1, rows: 1, y: 0, x: 6 },
+              { cols: 1, rows: 1, y: 0, x: 7 },
+              { cols: 1, rows: 1, y: 0, x: 8 },
+              { cols: 1, rows: 1, y: 1, x: 0 },
+              { cols: 1, rows: 1, y: 1, x: 1 },
+              { cols: 1, rows: 1, y: 1, x: 2 },
+              { cols: 1, rows: 1, y: 1, x: 3 },
+              { cols: 1, rows: 1, y: 1, x: 4 },
+              { cols: 1, rows: 1, y: 1, x: 5 },
+              { cols: 1, rows: 1, y: 1, x: 6 },
+              { cols: 1, rows: 1, y: 1, x: 7 },
+              { cols: 1, rows: 1, y: 1, x: 8 },
+              { cols: 1, rows: 1, y: 2, x: 0 },
+              { cols: 1, rows: 1, y: 2, x: 1 },
+              { cols: 1, rows: 1, y: 2, x: 2 },
+              { cols: 1, rows: 1, y: 2, x: 3 },
+              { cols: 1, rows: 1, y: 2, x: 4 },
+              { cols: 1, rows: 1, y: 2, x: 5 },
+              { cols: 1, rows: 1, y: 2, x: 6 },
+              { cols: 1, rows: 1, y: 2, x: 7 },
+              { cols: 1, rows: 1, y: 2, x: 8 },
+              { cols: 1, rows: 1, y: 3, x: 0 },
+              { cols: 1, rows: 1, y: 3, x: 1 },
+              { cols: 1, rows: 1, y: 3, x: 2 },
+              { cols: 1, rows: 1, y: 3, x: 3 },
+              { cols: 1, rows: 1, y: 3, x: 4 },
+              { cols: 1, rows: 1, y: 3, x: 5 },
+              { cols: 1, rows: 1, y: 3, x: 6 },
+              { cols: 1, rows: 1, y: 3, x: 7 },
+              { cols: 1, rows: 1, y: 3, x: 8 },
+              { cols: 1, rows: 1, y: 4, x: 0 },
+              { cols: 1, rows: 1, y: 4, x: 1 },
+              { cols: 1, rows: 1, y: 4, x: 2 },
+              { cols: 1, rows: 1, y: 4, x: 3 },
+              { cols: 1, rows: 1, y: 4, x: 4 },
+              { cols: 1, rows: 1, y: 4, x: 5 },
+              { cols: 1, rows: 1, y: 4, x: 6 },
+              { cols: 1, rows: 1, y: 4, x: 7 },
+              { cols: 1, rows: 1, y: 4, x: 8 },
+              { cols: 1, rows: 1, y: 5, x: 0 },
+              { cols: 1, rows: 1, y: 5, x: 1 },
+              { cols: 1, rows: 1, y: 5, x: 2 },
+              { cols: 1, rows: 1, y: 5, x: 3 },
+              { cols: 1, rows: 1, y: 5, x: 4 },
+              { cols: 1, rows: 1, y: 5, x: 5 },
+              { cols: 1, rows: 1, y: 5, x: 6 },
+              { cols: 1, rows: 1, y: 5, x: 7 },
+              { cols: 1, rows: 1, y: 5, x: 8 },
+            ]
+          }
+          break;
+        }
+      case '7_7_Screens':
+        {
+          this.opt = {
+            maxCols: 7,
+            maxRows: 7,
+            dashboard: [
+              { cols: 1, rows: 1, y: 0, x: 0 },
+              { cols: 1, rows: 1, y: 0, x: 1 },
+              { cols: 1, rows: 1, y: 0, x: 2 },
+              { cols: 1, rows: 1, y: 0, x: 3 },
+              { cols: 1, rows: 1, y: 0, x: 4 },
+              { cols: 1, rows: 1, y: 0, x: 5 },
+              { cols: 1, rows: 1, y: 0, x: 6 },
+              { cols: 1, rows: 1, y: 1, x: 0 },
+              { cols: 1, rows: 1, y: 1, x: 1 },
+              { cols: 1, rows: 1, y: 1, x: 2 },
+              { cols: 1, rows: 1, y: 1, x: 3 },
+              { cols: 1, rows: 1, y: 1, x: 4 },
+              { cols: 1, rows: 1, y: 1, x: 5 },
+              { cols: 1, rows: 1, y: 1, x: 6 },
+              { cols: 1, rows: 1, y: 2, x: 0 },
+              { cols: 1, rows: 1, y: 2, x: 1 },
+              { cols: 1, rows: 1, y: 2, x: 2 },
+              { cols: 1, rows: 1, y: 2, x: 3 },
+              { cols: 1, rows: 1, y: 2, x: 4 },
+              { cols: 1, rows: 1, y: 2, x: 5 },
+              { cols: 1, rows: 1, y: 2, x: 6 },
+              { cols: 1, rows: 1, y: 3, x: 0 },
+              { cols: 1, rows: 1, y: 3, x: 1 },
+              { cols: 1, rows: 1, y: 3, x: 2 },
+              { cols: 1, rows: 1, y: 3, x: 3 },
+              { cols: 1, rows: 1, y: 3, x: 4 },
+              { cols: 1, rows: 1, y: 3, x: 5 },
+              { cols: 1, rows: 1, y: 3, x: 6 },
+              { cols: 1, rows: 1, y: 4, x: 0 },
+              { cols: 1, rows: 1, y: 4, x: 1 },
+              { cols: 1, rows: 1, y: 4, x: 2 },
+              { cols: 1, rows: 1, y: 4, x: 3 },
+              { cols: 1, rows: 1, y: 4, x: 4 },
+              { cols: 1, rows: 1, y: 4, x: 5 },
+              { cols: 1, rows: 1, y: 4, x: 6 },
+              { cols: 1, rows: 1, y: 5, x: 0 },
+              { cols: 1, rows: 1, y: 5, x: 1 },
+              { cols: 1, rows: 1, y: 5, x: 2 },
+              { cols: 1, rows: 1, y: 5, x: 3 },
+              { cols: 1, rows: 1, y: 5, x: 4 },
+              { cols: 1, rows: 1, y: 5, x: 5 },
+              { cols: 1, rows: 1, y: 5, x: 6 },
+            ]
+          }
+          break;
+        }
+
 
     }
     return this.opt;
@@ -1176,9 +1798,9 @@ export class SidebarComponent implements OnInit, OnDestroy {
     //console.log(new_data);
     // this.ser.changeDetail(new_data);
     this.ser.currentDetail.next(new_data);
-
+    this.selected = true;
     //  this.router.navigate(['/dashboard/display-cam']);
-    // console.log(obj['maxCols']);
+    console.log(this.selected);
   }
   ngOnDestroy() {
     this.subscription.unsubscribe();

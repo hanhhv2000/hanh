@@ -5,8 +5,8 @@
       </span>
     </clr-alert-item>
   </clr-alert> -->
-<div class="main-container">
-  <header class="header-6">
+<clr-main-container class="main-container">
+  <clr-header class="header-6">
     <div class="branding">
       <a class="nav-link">
         <clr-icon shape="home" size="24"></clr-icon>
@@ -21,16 +21,15 @@
         <cds-icon shape="folder"></cds-icon>
       </a>
     </div>
-  </header>
+  </clr-header>
   <div class="content-container">
     <app-header *ngIf="headerAndFooter"></app-header>
     <div class="content-area">
-      <!-- <app-dashboard></app-dashboard> -->
       <router-outlet></router-outlet>
     </div>
   </div>
   <!-- <app-footer *ngIf="headerAndFooter"></app-footer> -->
-</div>
+</clr-main-container>
 <!-- <app-header *ngIf="headerAndFooter"></app-header> -->
 
 

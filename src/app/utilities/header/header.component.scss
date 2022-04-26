@@ -4,16 +4,63 @@ ul li {
 
 .head {
   clr-vertical-nav {
-    background-color: #1b2a32;
-    color: #acbac3;
+    background-color: #172227;
+    //background-color: #1b2a32;
+    color: #f0f3f5;
+    font-size: 11px;
+    height: 100%;
+
+    clr-vertical-nav-group {
+      .nav-group-content {
+        background-color: dimgray;
+        //background-color: #1b2a32;
+        color: #f0f3f5;
+      }
+    }
+
+    //@error position: absolute;
+    // clr-vertical-nav-group {
+    //   max-height: 350px;
+    // }
   }
+
+  clr-vertical-nav-group-children {
+    max-height: 300px !important;
+    //@at-root  height: 1.2em;
+  }
+
+  app-sidebar {
+    // position: relative;
+    z-index: -1;
+  }
+
+  //clr-vertical-nav-group {
+
+  //}
 
   cds-icon {
     color: whitesmoke;
   }
 
-  height: 100%;
-  font-size: 11px;
-  background-color: #1b2a32;
-  color: whitesmoke;
+
+
+
+
+  // background-color: #172227;
+  // color: #acbac3;
+
+  // .nav-group-content.ng-tns-c51-12 {
+  //   background-color: dimgray;
+  // }
+}
+
+// clr-vertical-nav {
+//   .nav-group-content {
+//     background-color: dimgray;
+//     color: #acbac3;
+//   }
+// }
+
+div.nav-content {
+  padding-top: 0px;
 }

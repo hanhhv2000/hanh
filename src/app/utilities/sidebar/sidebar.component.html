@@ -44,17 +44,32 @@
     <clr-tree-node *ngFor="let directory of rootDirectory" [(clrExpanded)]="directory.expanded">
         <cds-icon [attr.shape]="directory.icon"></cds-icon>
         {{directory.name}}
-        <clr-tree-node *ngFor="let file of directory.files" [(clrExpanded)]="file.expanded">
-            <cds-icon [attr.shape]="file.icon"></cds-icon> {{file.name}}
-            <clr-tree-node *ngFor="let fil of file.files">
-                <a class="clr-treenode-link" (click)="openFile(fil.name, fil.style)">
-                    <!-- <button (click)="openFile(fil.name, fil.style)" class="clr-treenode-link" [class.active]="fil.active"> -->
-                    <cds-icon [attr.shape]="fil.icon"></cds-icon>
-                    {{fil.name}}
-                    <!-- </button> -->
-                </a>
+        <ng-template [(clrIfExpanded)]="directory.expanded">
+            <clr-tree-node *ngFor="let file of directory.files" [(clrExpanded)]="file.expanded">
+                <cds-icon [attr.shape]="file.icon"></cds-icon> {{file.name}}
+                <ng-template [(clrIfExpanded)]="file.expanded">
+                    <clr-tree-node *ngFor="let fil of file.files;let indexOfelement=index;"
+                        (click)="openFile(fil.name, fil.style); activeNode=fil"
+                        [ngClass]="{ 'background-highlight': activeNode === fil }">
+                        <!-- <a class='clr-treenode-link' (click)="openFile(fil.name, fil.style)"> -->
+                        <!-- [ngStyle]="{'background-color': selected === true ? 'green' : 'darkblue' }"> -->
+
+                        <!-- <button (click)="openFile(fil.name, fil.style)" class='clr-treenode-link' -->
+                        <!-- [ngStyle]="{'background-color': activeNode === fil ? 'green' : '#172227' }"> -->
+                        <span class="name">
+                            <cds-icon [attr.shape]="fil.icon"></cds-icon>
+
+                            {{fil.name}}
+                        </span>
+                        <!-- </button> -->
+
+
+                        <!-- </a> -->
+                    </clr-tree-node>
+                </ng-template>
             </clr-tree-node>
-        </clr-tree-node>
+        </ng-template>
+
     </clr-tree-node>
 </clr-tree>
 

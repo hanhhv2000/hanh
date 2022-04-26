@@ -1,6 +1,6 @@
 <!-- <p>display-cam works!</p> -->
 
-<gridster [options]="options">
+<gridster [options]="options" style="min-height:100%;">
     <gridster-item [item]="item" *ngFor="let item of dashboard;let indexOfelement=index;">
         <!-- <gridster-item class="button-holder"> -->
         <app-ivmsplayer *ngIf="checkValues(indexOfelement) === true; else elseBlock"

@@ -13,7 +13,6 @@ export class ShareDataService {
     playerConfig: []
   }
 
-
   private detailSource = new BehaviorSubject<ShareData>(this.sharedData);
   // currentDetail = this.detailSource.asObservable();
   currentDetail = new Subject();

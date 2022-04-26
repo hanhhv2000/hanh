@@ -9,6 +9,9 @@ mat-drawer-container {
 mat-drawer-content {
   padding: 20px;
 } */
+.main-container {
+  height: 100%;
+}
 
 header {
   height: 30px !important;
@@ -21,4 +24,9 @@ header {
 
 div.content-area {
   padding: 0 !important;
+  /* // height: 100%; */
+}
+
+router-outlet {
+  height: 100%;
 }
