@@ -3,8 +3,8 @@
     border-bottom: 3px dashed green;
 } */
 gridster {
-  height: 100%;
-  width: 100%;
+  min-height: 100%;
+  max-width: 100%;
   text-align: center;
   position: relative;
 }

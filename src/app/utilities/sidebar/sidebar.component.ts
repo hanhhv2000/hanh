@@ -1782,15 +1782,11 @@ export class SidebarComponent implements OnInit, OnDestroy {
       autoRestart: false
     }
   ];
-  openFile(directoryName: string, fileName: string) {
+  openFile(directoryName: string, fileName: string, event) {
     /* ... */
     // console.log(fileName);
     let new_data = new ShareData();
     let obj = this.create_opt_camera(fileName);
-    //  this.router.navigate(['/dashboard/display-cam']);
-    //console.log(directoryName + ',' + obj);
-    //console.log(obj);
-    //this.found.emit(obj);
     new_data.playerConfig = this.playerConfig;
     new_data.cols = obj['maxCols'];
     new_data.rows = obj['maxRows'];
@@ -1798,11 +1794,21 @@ export class SidebarComponent implements OnInit, OnDestroy {
     //console.log(new_data);
     // this.ser.changeDetail(new_data);
     this.ser.currentDetail.next(new_data);
-    this.selected = true;
+    //event.Propagation();
+    //this.selected = true;
     //  this.router.navigate(['/dashboard/display-cam']);
-    console.log(this.selected);
+    //console.log(this.selected);
   }
   ngOnDestroy() {
     this.subscription.unsubscribe();
+  }
+  scrollTo(className: string): void {
+
+    const elementList = document.querySelectorAll('span' + className);
+    const elementList_ = document.querySelectorAll("cds-icon");
+    const element = elementList[0] as HTMLElement;
+    //console.log(elementList);
+    console.log(elementList_);
+    element.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 }

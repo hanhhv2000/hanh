@@ -32,6 +32,8 @@ import '@cds/core/icon/register.js';
 import '@cds/core/radio/register.js';
 import '@clr/icons';
 import '@cds/core/select/register.js';
+
+
 //import { SidebarComponent } from './utilities/sidebar/sidebar.component';
 
 
@@ -43,6 +45,7 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     AppComponent,
     HomeComponent,
     LoginComponent,
+   
   ],
   imports: [
     BrowserModule,

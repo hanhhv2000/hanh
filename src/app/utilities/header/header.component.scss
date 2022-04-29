@@ -9,14 +9,44 @@ ul li {
     color: #f0f3f5;
     font-size: 11px;
     height: 100%;
+    overflow: auto;
+    // position: fixed;
+
+    // z-index: 99999;
+    // position: relative;
+    button.nav-trigger {
+      background-color: #737373;
+      color: #f0f3f5;
+    }
 
     clr-vertical-nav-group {
+      background-color: #4d4d4d;
+      //  position: fixed;
+
       .nav-group-content {
-        background-color: dimgray;
+        color: #f0f3f5;
+
+        button.nav-group-trigger {
+          div.nav-group-text.ng-tns-c51-12 {
+            color: #f0f3f5;
+            padding-left: 0px;
+            // span>clr-icon.nav-icon {
+            //   //.nav-group-trigger-icon {
+            //   margin-left: 0px;
+            //   //background-color: #1b2a32;
+
+            // }
+          }
+        }
+      }
+
+      .nav-group-text {
+        // background-color: #172227;
         //background-color: #1b2a32;
         color: #f0f3f5;
       }
     }
+
 
     //@error position: absolute;
     // clr-vertical-nav-group {
@@ -25,14 +55,34 @@ ul li {
   }
 
   clr-vertical-nav-group-children {
-    max-height: 300px !important;
-    //@at-root  height: 1.2em;
+
+    max-height: auto !important;
+    height: 35vh;
+    overflow-y: scroll;
+    background-color: #172227;
+    z-index: -11;
+    -webkit-overflow-scrolling: touch;
+
+
+    // top: 50;
+    // right: 50;
+    // bottom: 50;
+    // left: 50;
+
+    // overflow: auto;
+    //position: absolute;
   }
 
-  app-sidebar {
-    // position: relative;
-    z-index: -1;
-  }
+  // .clr-vertical-nav .nav-group-content .nav-icon {
+  //   margin-left: 0.2rem;
+  // }
+
+  // app-sidebar {
+  //   // position: relative;
+  //  // max-height: 300px !important;
+  //   overflow-y: scroll;
+  //   z-index: -111;
+  // }
 
   //clr-vertical-nav-group {
 

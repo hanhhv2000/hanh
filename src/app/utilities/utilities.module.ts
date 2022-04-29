@@ -29,6 +29,7 @@ import {
   fileIcon
 } from '@cds/core/icon';
 import '@cds/core/alert/register.js';
+import { SidebarCamComponent } from './sidebar-cam/sidebar-cam.component';
 
 
 ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, userIcon, boltIcon,
@@ -41,7 +42,8 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     IvmsplayerComponent,
     HeaderComponent,
     FooterComponent,
-    SidebarComponent
+    SidebarComponent,
+    SidebarCamComponent
   ],
   imports: [
     CommonModule,

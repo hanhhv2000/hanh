@@ -13,18 +13,20 @@
 <!-- <app-sidenav></app-sidenav> -->
 <!-- <app-sidebar></app-sidebar> -->
 <div class="head">
-    <clr-vertical-nav [clrVerticalNavCollapsible]="true">
+    <clr-vertical-nav [clrVerticalNavCollapsible]="true" [clrVerticalNavCollapsed]="true">
         <clr-vertical-nav-group routerLinkActive="active">
-            <clr-icon shape="user" clrVerticalNavIcon></clr-icon><b>Layouts</b>
+            <!-- <span style="color: aliceblue; font-weight: bold;"> -->
+            <clr-icon shape="user"></clr-icon>Layouts
+            <!-- </span> -->
             <clr-vertical-nav-group-children *clrIfExpanded="true">
                 <app-sidebar></app-sidebar>
             </clr-vertical-nav-group-children>
         </clr-vertical-nav-group>
         <!-- <div class="nav-divider"></div> -->
         <clr-vertical-nav-group routerLinkActive="active">
-            <clr-icon shape="filter-grid-circle" clrVerticalNavIcon></clr-icon><b>Channels</b>
+            <clr-icon shape="filter-grid-circle"></clr-icon>Channels
             <clr-vertical-nav-group-children *clrIfExpanded="false">
-                <a clrVerticalNavLink>Log Levels</a>
+                <app-sidebar-cam></app-sidebar-cam>
             </clr-vertical-nav-group-children>
         </clr-vertical-nav-group>
         <!-- <clr-vertical-nav-group routerLinkActive="active">

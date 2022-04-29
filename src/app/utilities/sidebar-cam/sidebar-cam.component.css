@@ -1,0 +1,10 @@
+.sidenav {
+    /* //position: fixed; */
+    background-color: #172227;
+    width: inherit;
+
+}
+
+ul li {
+    list-style: none;
+}

@@ -1,25 +1,33 @@
 clr-tree {
-    clr-tree-node .clr-treenode-link:active {
-        background-color: #172227;
-        color: #f0f3f5;
-        //color: #FF333333;
-    }
+    background-color: #172227;
 
-    clr-tree-node .clr-treenode-link:active {
-        text-decoration: none;
-        //color: #FF333333;
+    // clr-tree-node {
+    //    // background-color: #172227;
+    //    // color: #f0f3f5;
+    //     //color: #FF333333;
+    // }
+
+    // clr-tree-node .clr-treenode-link:active {
+    //     text-decoration: none;
+    //     //color: #FF333333;
+    // }
+    clr-tree-node {
+        min-height: 1.6rem;
+
+        height: 1.6rem;
     }
 
 
 }
 
+
+
 .name:hover {
-    //color: red;
     cursor: default;
 }
 
 .background-highlight {
-    background: #696972;
+    background: #999999;
 }
 
 // a:link {
