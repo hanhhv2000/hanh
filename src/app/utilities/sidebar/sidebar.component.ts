@@ -32,19 +32,22 @@ export class SidebarComponent implements OnInit, OnDestroy {
               icon: 'calendar',
               name: 'In The Middle',
               style: 'mid_1_4',
-              active: false,
+              active: true,
+              enable: true
             },
             {
               icon: 'calendar',
               name: 'On The Left',
               style: 'left_1_4',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: 'On The Right',
               style: 'right_1_4',
               active: false,
+              enable: true
             },
           ],
         },
@@ -58,24 +61,28 @@ export class SidebarComponent implements OnInit, OnDestroy {
               name: 'Bottom Left Corner',
               style: 'botleft_1_5',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: 'Bottom Right Corner',
               style: 'botright_1_5',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: 'Top Left Corner',
               style: 'topleft_1_5',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: 'Top Right Corner',
               style: 'topright_1_5',
               active: false,
+              enable: true
             },
           ],
         },
@@ -89,24 +96,28 @@ export class SidebarComponent implements OnInit, OnDestroy {
               name: 'Bottom Left Corner',
               style: 'bot_left_conner',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: 'Bottom Right Corner',
               style: 'bot_right_conner',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: 'Top Left Corner',
               style: 'top_left_conner',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: 'Top Right Corner',
               style: 'top_right_conner',
               active: false,
+              enable: true
             },
           ],
         },
@@ -120,12 +131,14 @@ export class SidebarComponent implements OnInit, OnDestroy {
               name: 'Bottom',
               style: 'bot_1_8',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: 'Top',
               style: 'top_1_8',
               active: false,
+              enable: true
             },
           ],
         },
@@ -139,30 +152,35 @@ export class SidebarComponent implements OnInit, OnDestroy {
               name: 'Bottom Left',
               style: 'bottom_left_1_12',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: 'Bottom Right',
               style: 'bottom_right_1_12',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: 'In Center',
               style: 'center_1_12',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: 'Top Left',
               style: 'top_left_1_12',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: 'Top Right',
               style: 'top_right_1_12',
               active: false,
+              enable: true
             },
           ],
         },
@@ -176,36 +194,42 @@ export class SidebarComponent implements OnInit, OnDestroy {
               name: '2 Screens',
               style: '2_Screens_Col',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: '3 Screens',
               style: '3_Screens_Col',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: '4 Screens',
               style: '4_Screens_Col',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: '5 Screens',
               style: '5_Screens_Col',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: '6 Screens',
               style: '6_Screens_Col',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: '7 Screens',
               style: '7_Screens_Col',
               active: false,
+              enable: true
             },
 
           ],
@@ -220,54 +244,63 @@ export class SidebarComponent implements OnInit, OnDestroy {
               name: '2 Screens',
               style: '2_Screens_Row',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: '3 Screens',
               style: '3_Screens_Row',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: '4 Screens',
               style: '4_Screens_Row',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: '5 Screens',
               style: '5_Screens_Row',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: '6 Screens',
               style: '6_Screens_Row',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: '7 Screens',
               style: '7_Screens_Row',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: '8 Screens',
               style: '8_Screens_Row',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: '9 Screens',
               style: '9_Screens_Row',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: '10 Screens',
               style: '10_Screens_Row',
               active: false,
+              enable: true
             },
           ],
         },
@@ -281,24 +314,28 @@ export class SidebarComponent implements OnInit, OnDestroy {
               name: 'Bottom',
               style: 'Bottom_2_8',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: 'Left',
               style: 'Left_2_8',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: 'Right',
               style: 'Right_2_8',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: 'Top',
               style: 'Top_2_8',
               active: false,
+              enable: true
             },
           ],
         },
@@ -312,78 +349,91 @@ export class SidebarComponent implements OnInit, OnDestroy {
               name: '1 Sreen',
               style: '1_Screen',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: '2 x 2 Screens',
               style: '2_2_Screens',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: '3 x 3 Screens',
               style: '3_3_Screens',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: '3 x 4 Screens',
               style: '3_4_Screens',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: '4 x 3 Screens',
               style: '4_3_Screens',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: '4 x 4 Screens',
               style: '4_4_Screens',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: '4 x 6 Screens',
               style: '4_6_Screens',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: '5 x 5 Screens',
               style: '5_5_Screens',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: '6 x 4 Screens',
               style: '6_4_Screens',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: '6 x 6 Screens',
               style: '6_6_Screens',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: '6 x 8 Screens',
               style: '6_8_Screens',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: '6 x 9 Screens',
               style: '6_9_Screens',
               active: false,
+              enable: true
             },
             {
               icon: 'calendar',
               name: '7 x 7 Screens',
               style: '7_7_Screens',
               active: false,
+              enable: true
             },
           ],
         },
@@ -1782,7 +1832,17 @@ export class SidebarComponent implements OnInit, OnDestroy {
       autoRestart: false
     }
   ];
-  openFile(directoryName: string, fileName: string, event) {
+  openFile(directoryName: string, fileName: string) {
+    // for (const dir of this.rootDirectory) {
+    //   if (directoryName === dir.name) {
+    //     this.setFileActive(dir, fileName);
+    //   } else {
+    //     dir.active = false;
+    //     for (const file of dir.files) {
+    //       file.active = false;
+    //     }
+    //   }
+    // }
     /* ... */
     // console.log(fileName);
     let new_data = new ShareData();
@@ -1808,7 +1868,17 @@ export class SidebarComponent implements OnInit, OnDestroy {
     const elementList_ = document.querySelectorAll("cds-icon");
     const element = elementList[0] as HTMLElement;
     //console.log(elementList);
-    console.log(elementList_);
-    element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    // console.log(elementList_);
+    // element.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+  // setFileActive(dir: any, fileName: string) {
+  //   dir.active = fileName === "";
+  //   for (const file of dir.files) {
+  //     if (file.name === fileName) {
+  //       file.active = true;
+  //     } else {
+  //       file.active = false;
+  //     }
+  //   }
+  // }
 }

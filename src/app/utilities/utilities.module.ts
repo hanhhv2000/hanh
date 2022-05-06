@@ -26,14 +26,15 @@ import {
   mapIcon,
   lineChartIcon,
   dashboardIcon,
-  fileIcon
+  fileIcon,
+  rewindIcon
 } from '@cds/core/icon';
 import '@cds/core/alert/register.js';
 import { SidebarCamComponent } from './sidebar-cam/sidebar-cam.component';
 
 
 ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, userIcon, boltIcon,
-  fileIcon,
+  fileIcon, rewindIcon,
   sadFaceIcon, shieldIcon, certificateIcon, bugIcon, folderIcon, mapIcon,
   lineChartIcon,
   dashboardIcon);

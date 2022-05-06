@@ -1,27 +1,35 @@
 <clr-tree>
-    <clr-tree-node *ngFor="let directory of rootDirectory" [(clrExpanded)]="directory.expanded">
-        <cds-icon [attr.shape]="directory.icon"></cds-icon>
-        {{directory.name}}
+    <clr-tree-node *ngFor="let directory of rootDirectory" [(clrExpanded)]="directory.expanded" class="layer">
+        <span class="name">
+            <cds-icon [attr.shape]="directory.icon" solid></cds-icon>
+            {{directory.name}}
+        </span>
         <ng-template [(clrIfExpanded)]="directory.expanded">
             <clr-tree-node *ngFor="let file of directory.files" [(clrExpanded)]="file.expanded">
-                <cds-icon [attr.shape]="file.icon"></cds-icon> {{file.name}}
+                <!-- (click)="openFile(file.name, ''); activeNode=file"
+                [ngClass]="{ 'background-highlight': activeNode === file }"> -->
+                <!-- <span class="name"> -->
+                <!-- <button (click)="openFile(file.name, '')" class="clr-treenode-link" [class.active]="file.active"> -->
+                <cds-icon [attr.shape]="file.icon" solid></cds-icon> {{file.name}}
+                <!-- </button> -->
+                <!-- </span> -->
                 <ng-template [(clrIfExpanded)]="file.expanded">
                     <clr-tree-node *ngFor="let fil of file.files"
-                        (click)="openFile(fil.name, fil.style,$event); activeNode=fil; scrollTo('.name')"
+                        (click)="openFile(fil.name, fil.style); activeNode=fil;$event.stopPropagation(); scrollTo($event)"
                         [ngClass]="{ 'background-highlight': activeNode === fil }">
                         <!-- <a class='clr-treenode-link' (click)="openFile(fil.name, fil.style)"> -->
                         <!-- [ngStyle]="{'background-color': selected === true ? 'green' : 'darkblue' }"> -->
 
                         <!-- <button (click)="openFile(fil.name, fil.style)" class='clr-treenode-link' -->
                         <!-- [ngStyle]="{'background-color': activeNode === fil ? 'green' : '#172227' }"> -->
-                        <span class="name">
-                            <cds-icon [attr.shape]="fil.icon"></cds-icon>
-
-                            {{fil.name}}
-                        </span>
+                        <!-- <span class="name"> -->
+                        <!-- <button (click)="openFile(fil.name, fil.style)" class="clr-treenode-link"
+                            [class.active]="file.active"> -->
+                        <cds-icon [attr.shape]="fil.icon" solid></cds-icon>
+                        {{fil.name}}
                         <!-- </button> -->
-
-
+                        <!-- </span> -->
+                        <!-- </button> -->
                         <!-- </a> -->
                     </clr-tree-node>
                 </ng-template>

@@ -13,18 +13,18 @@
 <!-- <app-sidenav></app-sidenav> -->
 <!-- <app-sidebar></app-sidebar> -->
 <div class="head">
-    <clr-vertical-nav [clrVerticalNavCollapsible]="true" [clrVerticalNavCollapsed]="true">
-        <clr-vertical-nav-group routerLinkActive="active">
-            <!-- <span style="color: aliceblue; font-weight: bold;"> -->
-            <clr-icon shape="user"></clr-icon>Layouts
+    <clr-vertical-nav class="vertical-nav" [clrVerticalNavCollapsible]="true" [clrVerticalNavCollapsed]="false">
+        <clr-vertical-nav-group>
+            <!-- <span style=" color: aliceblue; font-weight: bold;"> -->
+            <clr-icon shape="user" class="is-solid"></clr-icon>Layouts
             <!-- </span> -->
             <clr-vertical-nav-group-children *clrIfExpanded="true">
                 <app-sidebar></app-sidebar>
             </clr-vertical-nav-group-children>
         </clr-vertical-nav-group>
         <!-- <div class="nav-divider"></div> -->
-        <clr-vertical-nav-group routerLinkActive="active">
-            <clr-icon shape="filter-grid-circle"></clr-icon>Channels
+        <clr-vertical-nav-group>
+            <clr-icon shape="filter-grid-circle" class="is-solid"></clr-icon>Channels
             <clr-vertical-nav-group-children *clrIfExpanded="false">
                 <app-sidebar-cam></app-sidebar-cam>
             </clr-vertical-nav-group-children>
