@@ -105,8 +105,8 @@ export class HeaderComponent implements OnInit {
     // console.log(tam2[4]);
     for (var i = 0; i < node.length; i++) {
       let t = treenode[i].getAttribute('aria-expanded');
-      let svg = node[i].shadowRoot.querySelector("svg");
-      console.log(svg);
+      // let svg = node[i].shadowRoot.querySelector("svg");
+      // console.log(svg);
       //  svg[i].setAttribute('style', 'width:13px;height:13px');
       // console.log(t);
       node[i].setAttribute('shape', 'play');
@@ -131,6 +131,9 @@ export class HeaderComponent implements OnInit {
     let t = treenode[0].getAttribute('aria-expanded');
     if (t === "true") {
       node[0].setAttribute('direction', 'right');
+      if (str = 'ng-tns-c44-14') {
+        this.change_node();
+      }
     }
     else {
       node[0].setAttribute('direction', 'up');

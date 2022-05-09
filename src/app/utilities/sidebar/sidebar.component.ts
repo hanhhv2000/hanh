@@ -13,7 +13,7 @@ import { ShareDataService } from 'src/app/pages/share-data.service';
   templateUrl: './sidebar.component.html',
   styleUrls: ['./sidebar.component.scss']
 })
-export class SidebarComponent implements OnInit, OnDestroy {
+export class SidebarComponent implements OnInit {
   // @Output() public found = new EventEmitter<any>();
   selected: boolean = false;
   rootDirectory: any[] = [
@@ -442,16 +442,38 @@ export class SidebarComponent implements OnInit, OnDestroy {
     },
 
   ];
+  camList: any = [];
   opt_gv: any = {};
   opt: any = {};
+  camUrl: string;
 
-  constructor(private apiservice: ApiservicesService, private router: Router, private ser: ShareDataService) { }
+  constructor(private apiservice: ApiservicesService, private router: Router, private ser: ShareDataService) {
+    this.ngAfterViewInit()
+  }
   ShareData: ShareData;
   subscription: Subscription;
 
-  ngOnInit() {
+
+  ngOnInit(): void {
     //this.selected = 'mstyle_1_4';
     // this.subscription = this.ser.currentDetail.subscribe(message => this.ShareData = message);
+    // this.refreshData();
+    // this.camUrl = this.apiservice.APIUrl;
+    // console.log(this.camUrl);
+    // console.log('abcd');
+  }
+  ngAfterViewInit() {
+    console.log('abcd');
+    this.camUrl = this.apiservice.APIUrl;
+    console.log(this.camUrl);
+  }
+
+  refreshData() {
+    this.apiservice.httpCall(this.camUrl + 'meta', {}, {}, 'get').then(res => {
+      console.log(res);
+      this.camList = res;
+      //this.source.load(this.camList.data);
+    });
   }
 
   changeSelected(data, event): void {
@@ -1833,25 +1855,14 @@ export class SidebarComponent implements OnInit, OnDestroy {
     }
   ];
   openFile(directoryName: string, fileName: string) {
-    // for (const dir of this.rootDirectory) {
-    //   if (directoryName === dir.name) {
-    //     this.setFileActive(dir, fileName);
-    //   } else {
-    //     dir.active = false;
-    //     for (const file of dir.files) {
-    //       file.active = false;
-    //     }
-    //   }
-    // }
-    /* ... */
-    // console.log(fileName);
+
     let new_data = new ShareData();
     let obj = this.create_opt_camera(fileName);
     new_data.playerConfig = this.playerConfig;
     new_data.cols = obj['maxCols'];
     new_data.rows = obj['maxRows'];
     new_data.dashboard = obj['dashboard'];
-    //console.log(new_data);
+    console.log(this.camUrl);
     // this.ser.changeDetail(new_data);
     this.ser.currentDetail.next(new_data);
     //event.Propagation();

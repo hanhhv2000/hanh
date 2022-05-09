@@ -57,6 +57,7 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     HeaderComponent,
     FooterComponent,
     SidebarComponent
-  ]
+  ],
+  providers: []
 })
 export class UtilitiesModule { }

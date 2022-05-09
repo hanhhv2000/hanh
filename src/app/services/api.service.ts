@@ -10,19 +10,21 @@ import { BehaviorSubject } from 'rxjs';
   providedIn: 'root'
 })
 export class ApiservicesService {
+
   apiLists = {
     verifyotp: '/api/auth/verify-otp',
     login: '/api/auth/login',
-    logout: '/api/auth/logout'
-  }
-  
+    logout: '/api/auth/logout',
 
-//   sharedData: ShareData  = {
-//     cols: 0,
-//     rows:0,
-//     dashboard:[], 
-//     playerConfig:[]
-//  }
+  }
+  APIUrl = 'http://10.70.123.6:8086/api/';
+
+  //   sharedData: ShareData  = {
+  //     cols: 0,
+  //     rows:0,
+  //     dashboard:[], 
+  //     playerConfig:[]
+  //  }
 
 
   // private detailSource = new BehaviorSubject<ShareData>(this.sharedData);

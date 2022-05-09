@@ -72,9 +72,9 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
     maxCols: this.col,
     maxRows: this.row
   };
-
+  camurl: string = this.apiservice.APIUrl;
   ngOnInit() {
-
+    // console.log(this.apiservice.APIUrl);
     this.options.maxCols = 2;
     this.options.maxRows = 2;
 

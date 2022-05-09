@@ -1,9 +1,10 @@
+
 <clr-tree>
     <clr-tree-node *ngFor="let directory of rootDirectory" [(clrExpanded)]="directory.expanded" class="layer">
-        <span class="name">
-            <cds-icon [attr.shape]="directory.icon" solid></cds-icon>
-            {{directory.name}}
-        </span>
+        <!-- <span class="name"> -->
+        <cds-icon [attr.shape]="directory.icon" solid></cds-icon>
+        {{directory.name}}
+        <!-- </span> -->
         <ng-template [(clrIfExpanded)]="directory.expanded">
             <clr-tree-node *ngFor="let file of directory.files" [(clrExpanded)]="file.expanded">
                 <!-- (click)="openFile(file.name, ''); activeNode=file"
@@ -15,7 +16,7 @@
                 <!-- </span> -->
                 <ng-template [(clrIfExpanded)]="file.expanded">
                     <clr-tree-node *ngFor="let fil of file.files"
-                        (click)="openFile(fil.name, fil.style); activeNode=fil;$event.stopPropagation(); scrollTo($event)"
+                        (click)="openFile(fil.name, fil.style); activeNode=fil;$event.stopPropagation(); "
                         [ngClass]="{ 'background-highlight': activeNode === fil }">
                         <!-- <a class='clr-treenode-link' (click)="openFile(fil.name, fil.style)"> -->
                         <!-- [ngStyle]="{'background-color': selected === true ? 'green' : 'darkblue' }"> -->
