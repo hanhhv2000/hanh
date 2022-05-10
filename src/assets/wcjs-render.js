@@ -187,7 +187,7 @@ export function bind(canvas, vlc, options) {
                     };
                 } (width, height, pixelFormat), false);
 
-        };
+        }; 
 
     var that = this;
     vlc.onFrameReady =

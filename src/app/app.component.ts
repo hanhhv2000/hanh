@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
+import { ApiService } from './services/api.service';
 import { GeneralService } from './services/general.service';
 
 @Component({
@@ -11,11 +12,12 @@ import { GeneralService } from './services/general.service';
 export class AppComponent {
   constructor(private router: Router, private generalService: GeneralService) { }
   headerAndFooter = true;
-  sideBarOpen = false; 
+  sideBarOpen = false;
 
   ngOnInit(): void {
     this.getSavedUserInfo();
     this.isHeaderFooterDisplayable();
+    //console.log(this.url);
   }
 
   async getSavedUserInfo() {
@@ -32,18 +34,17 @@ export class AppComponent {
     }
   }
 
-  isHeaderFooterDisplayable()
-  {
+  isHeaderFooterDisplayable() {
     this.router.events.subscribe((event) => {
-      if (event instanceof NavigationEnd) {   
+      if (event instanceof NavigationEnd) {
         // console.log(event.url)
-          if(event.url.includes('dashboard')){
-              this.headerAndFooter=true;
-            }else{
-              this.headerAndFooter=false;
-            }
+        if (event.url.includes('dashboard')) {
+          this.headerAndFooter = true;
+        } else {
+          this.headerAndFooter = false;
+        }
       }
-  });
+    });
   }
-  
+
 }

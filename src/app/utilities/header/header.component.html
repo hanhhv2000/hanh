@@ -1,25 +1,32 @@
-<!-- <div> -->
-<!-- <span> APP LOGO </span> -->
-<!-- <div class="main-container">
-    <header class="header-2">
-        <div class="branding">
-            <a class="nav-link">
-                <clr-icon shape="home" size="24"></clr-icon>
-                <span class="title">Clarity</span>
-            </a>
-        </div>
-    </header>
-    <div class="content-container"> -->
-<!-- <app-sidenav></app-sidenav> -->
-<!-- <app-sidebar></app-sidebar> -->
 <div class="head">
     <clr-vertical-nav class="vertical-nav" [clrVerticalNavCollapsible]="true" [clrVerticalNavCollapsed]="false">
         <clr-vertical-nav-group>
             <!-- <span style=" color: aliceblue; font-weight: bold;"> -->
-            <clr-icon shape="user" class="is-solid"></clr-icon>Layouts
+            <cds-icon shape="folder" solid>
+            </cds-icon>&nbsp;Layouts
             <!-- </span> -->
             <clr-vertical-nav-group-children *clrIfExpanded="true">
-                <app-sidebar></app-sidebar>
+                <!-- <app-sidebar></app-sidebar> -->
+                <clr-tree>
+                    <clr-tree-node *ngFor="let directory of camList" [(clrExpanded)]="directory.expanded">
+                        <cds-icon [attr.shape]="directory.icon" solid></cds-icon>
+                        {{directory.name}}
+                        <ng-template [(clrIfExpanded)]="directory.expanded">
+                            <clr-tree-node *ngFor="let file of directory.files" [(clrExpanded)]="file.expanded">
+                                <cds-icon [attr.shape]="file.icon" solid></cds-icon> {{file.name}}
+                                <ng-template [(clrIfExpanded)]="file.expanded">
+                                    <clr-tree-node *ngFor="let fil of file.files"
+                                        (click)="openFile(fil.name, fil.style); activeNode=fil;$event.stopPropagation(); "
+                                        [ngClass]="{ 'background-highlight': activeNode === fil }">
+                                        <cds-icon [attr.shape]="fil.icon" solid></cds-icon>
+                                        {{fil.name}}
+                                    </clr-tree-node>
+                                </ng-template>
+                            </clr-tree-node>
+                        </ng-template>
+                    </clr-tree-node>
+                </clr-tree>
+
             </clr-vertical-nav-group-children>
         </clr-vertical-nav-group>
         <!-- <div class="nav-divider"></div> -->
@@ -37,25 +44,3 @@
         </clr-vertical-nav-group> -->
     </clr-vertical-nav>
 </div>
-
-
-<!-- <div class="content-area">
-             <app-dashboard></app-dashboard> 
-        </div> -->
-
-
-
-<!-- <div fxFlex fxLayout="row" fxLayoutAlign="flex-start">
-    <ul fxLayout="row" fxLayoutGap="20px">
-            <button  (click)="logout()">
-                Sign out
-            </button>
-        </ul> 
-    <ul fxLayout="row" fxLayoutGap="20px">
-        <app-sidebar></app-sidebar>
-    </ul>
-     <ul fxLayout="row" fxLayoutGap="20px">
-        <app-dashboard></app-dashboard>
-    </ul> -->
-<!-- </div>
-</div> -->

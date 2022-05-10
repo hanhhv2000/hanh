@@ -1,11 +1,60 @@
-<div [class]="config.videoID + '-player-container'">
+<div [class]="config.videoID + '-player-container'"> 
+
   <div [class]="config.videoID + '-player'">
-    <h2 *ngIf="statusTxt.length>0" [class]="config.videoID + '-player-status-txt'">{{statusTxt}}</h2>
+    <span [class]="config.videoID + '-player-status-txt'">
+      <span *ngIf="statusTxt.length>0">
+        <abbr [title]="statusTxt">
+          <div [class]="config.videoID + '-player-status-icon'"></div>
+        </abbr></span>
+      {{config.videoName}}</span>
+
+    <div [class]="config.videoID + '-player-placeholder'">
+        <img
+        src="../../../assets/imgs/nocam.gif"
+        (error)="changeImgSource($event, 'assets/imgs/nocam.gif')" />
+    </div>
 
     <canvas [attr.id]="config.videoID" style="width: 100%;
-      height:auto"></canvas>
+      height:100%"></canvas>
 
-    <div [class]="config.videoID + '-play-btn-big'"></div>
+    <section [hidden]="!config.isPTZ">
+      <div hidden [class]="config.videoID + '-ptz-controls'">
+        <div [class]="config.videoID + '-ptz-controls-left'">
+          <div [class]="config.videoID + '-ptz-controls-left-top'">
+            <img src="../../../assets/imgs/arrowup.png" (error)="changeImgSource($event, 'assets/imgs/arrowup.png')" />
+          </div>
+          <div [class]="config.videoID + '-ptz-controls-left-middle'">
+            <img src="../../../assets/imgs/arrowleft.png"
+              (error)="changeImgSource($event, 'assets/imgs/arrowleft.png')" />
+            <img src="../../../assets/imgs/arrowhome.png"
+              (error)="changeImgSource($event, 'assets/imgs/arrowhome.png')" />
+            <img src="../../../assets/imgs/arrowright.png"
+              (error)="changeImgSource($event, 'assets/imgs/arrowright.png')" />
+          </div>
+          <div [class]="config.videoID + '-ptz-controls-left-bottom'">
+            <img src="../../../assets/imgs/arrowdown.png"
+              (error)="changeImgSource($event, 'assets/imgs/arrowdown.png')" />
+          </div>
+        </div>
+        <div [class]="config.videoID + '-ptz-controls-right'">
+          <div [class]="config.videoID + '-ptz-controls-right-top'">
+            <img src="../../../assets/imgs/zoomin.png" (error)="changeImgSource($event, 'assets/imgs/zoomin.png')" />
+            <img src="../../../assets/imgs/zoomout.png" (error)="changeImgSource($event, 'assets/imgs/zoomout.png')" />
+          </div>
+          <div [class]="config.videoID + '-ptz-controls-right-bottom'">
+            <div><input type="radio" id="age1" name="age" value="30">
+              <label for="age1">Slow</label>
+              <input checked="checked" type="radio" id="age2" name="age" value="60">
+              <label for="age2">Medium</label>
+              <input type="radio" id="age3" name="age" value="100">
+              <label for="age3">Fast</label></div>            
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+
     <div [class]="config.videoID + '-controls'">
       <ng-container *ngIf="config.isPlayback">
         <div [class]="config.videoID + '-time'"><span [class]="config.videoID + '-time-current'"></span><span
@@ -16,13 +65,18 @@
       </ng-container>
       <div [class]="config.videoID + '-controls-main'">
         <div [class]="config.videoID + '-controls-left'">
-
-          <img (click)="recordPlayback()" [class]="config.videoID + '-record-btn'" src="../../../assets/imgs/video_recording.svg" (error) ="changeImgSource($event, 'assets/imgs/video_recording.svg')" />
-          <img (click)="restartPlayer()" [class]="config.videoID + '-reset-btn'" src="../../../assets/imgs/video_refresh.svg" (error) ="changeImgSource($event, 'assets/imgs/video_refresh.svg')"/>
-          <img (click)="snapshotTakingFromRecord()" [class]="config.videoID + '-snapshot-btn'" src="../../../assets/imgs/video_snapshot.svg" (error) ="changeImgSource($event, 'assets/imgs/video_snapshot.svg')"/>
+          <img (click)="recordPlayback()" [class]="config.videoID + '-record-btn'"
+            src="../../../assets/imgs/video_recording.svg"
+            (error)="changeImgSource($event, 'assets/imgs/video_recording.svg')" />
+          <img (click)="restartPlayer()" [class]="config.videoID + '-reset-btn'"
+            src="../../../assets/imgs/video_refresh.svg"
+            (error)="changeImgSource($event, 'assets/imgs/video_refresh.svg')" />
+          <img (click)="snapshotTakingFromRecord()" [class]="config.videoID + '-snapshot-btn'"
+            src="../../../assets/imgs/video_snapshot.svg"
+            (error)="changeImgSource($event, 'assets/imgs/video_snapshot.svg')" />
 
         </div>
-        <div [class]="config.videoID + '-play-btn' + ' ' + config.videoID + '-paused'" (click)="togglePlay()"></div> 
+        <div [class]="config.videoID + '-play-btn' + ' ' + config.videoID + '-paused'" (click)="togglePlay()"></div>
         <div [class]="config.videoID + '-controls-right'">
 
           <div *ngIf="config.isPlayback" [class]="config.videoID + '-speed'">
@@ -39,6 +93,9 @@
                 [id]="config.videoID + '-speed-item-2'">2x</li>
             </ul>
           </div>
+
+          <img (click)="togglePTZMode()" [hidden]="!config.isPTZ" [class]="config.videoID + '-ptzSwitchBtn'"
+            src="../../../assets/imgs/ptz.svg" (error)="changeImgSource($event, 'assets/imgs/ptz.svg')" />
 
           <div [class]="config.videoID + '-fullscreen'" (click)="toggleFullscreen()">
             <svg width="30" height="22" viewBox="0 0 30 22" fill="none" xmlns="http://www.w3.org/2000/svg">

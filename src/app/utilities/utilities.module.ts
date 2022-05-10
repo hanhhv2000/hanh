@@ -41,9 +41,9 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
 @NgModule({
   declarations: [
     IvmsplayerComponent,
-    HeaderComponent,
+     HeaderComponent,
     FooterComponent,
-    SidebarComponent,
+     SidebarComponent,
     SidebarCamComponent
   ],
   imports: [

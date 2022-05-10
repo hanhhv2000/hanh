@@ -13,7 +13,16 @@ import fixWebmDuration from "fix-webm-duration";
 })
 export class IvmsplayerComponent implements OnInit {
 
-  @Input() config: { url: string; videoID: string; isPlayback: boolean; autoPlay: boolean; autoRestart: boolean };
+  @Input() config: {
+    url: string;          //api/cameras/status?orgId=superorg
+    videoID: string;      //api/cameras/all?orgId=superorg
+    videoName: string;    //api/cameras/all?orgId=superorg
+    isPlayback: boolean;  //false
+    autoPlay: boolean;    //false
+    autoRestart: boolean; //false
+    service: string;      //hls
+    isPTZ: boolean        //api/cameras/all?orgId=superorg
+  };
 
   //LIBRAY SETUP
   private canvas
@@ -40,7 +49,35 @@ export class IvmsplayerComponent implements OnInit {
   private videoStream
   private mediaRecorder
   private recordedChunk
+  private statusIcon
   public statusTxt = ''
+  private statusConfig = {
+    "loading": {
+      iconColor: "yellow",
+      text: "Đang tải dữ liệu..."
+    },
+    "end": {
+      iconColor: "red",
+      text: "Luồng đã kết thúc..."
+    },
+    "running": {
+      iconColor: "green",
+      text: "Luồng đang chạy..."
+    },
+    "stop": {
+      iconColor: "red",
+      text: "Luồng đang tạm dừng ..."
+    },
+    "restarting": {
+      iconColor: "blue",
+      text: "Luồng đang khởi động lại ..."
+    }
+  }
+  private ptzControlGroup
+  private playerPlaceholder
+  private ptzControlGroupLeft
+  private ptzControlGroupRight
+
   //STATUS CONTROLLERS
   private initSetup = false
   private fps
@@ -55,9 +92,25 @@ export class IvmsplayerComponent implements OnInit {
   private currentSnapshot = null
   private playerStopIntentionally = false
   private windowHasFocus = true
-  constructor(private el: ElementRef, private zone: NgZone) { }
+  private controlIconSize = '15px';
+  private isPTZShown = false
+  private isPlayerInitialized = null
+
+  constructor(private el: ElementRef, private zone: NgZone, public host: ElementRef<HTMLElement>) { }
 
   ngOnInit(): void {
+    this.setDefaultInput();
+  }
+
+  setDefaultInput() {
+    if (this.config.autoPlay == null)
+      this.config.autoPlay = false;
+    if (this.config.autoRestart == null)
+      this.config.autoRestart = false
+    if (this.config.isPTZ == null)
+      this.config.isPTZ = false;
+    if (this.config.isPlayback == null)
+      this.config.isPlayback = false;
   }
 
   ngAfterViewInit() {
@@ -73,6 +126,16 @@ export class IvmsplayerComponent implements OnInit {
     });
 
     let style: string = `
+    .${this.config.videoID}-player-status-icon {
+      width:${this.controlIconSize};
+      height:${this.controlIconSize};
+      background-color:red;
+      border-radius: 50%;
+      border: whitesmoke 2px solid;
+      display:inline-block;
+      vertical-align : middle;
+      margin-right: 5px;
+    }
     .${this.config.videoID}-speed-list {
       list-style: none;
       margin: 0;
@@ -126,22 +189,40 @@ export class IvmsplayerComponent implements OnInit {
       width: 100%;
       height: 100%;
       margin: auto;
-    }
+    }    
     .${this.config.videoID}-player {
       width: 100%;
       height: 100%;
-     
       box-shadow: 0px 10px 0px -3px rgba(0, 0, 0, 0.2);
       position: relative;
       overflow: hidden;
       background: #000000;
     }
+    .${this.config.videoID}-player-placeholder{
+      width:100%;
+      height:100%;
+      position: absolute;
+      z-index:2;
+     }
+    .${this.config.videoID}-player-placeholder>img{
+      width:100%;
+      height:100%;
+      opacity:0.5;
+      object-fit: cover;
+    }
     .${this.config.videoID}-player-status-txt{
+      max-width:60%;
       position: absolute;
       top: 5px;
-      left: 20px;
+      left: 10px;
       color: whitesmoke;
       font-weight:bold;
+      font-size: 1.2em;
+      vertical-align : middle;
+
+      text-overflow: ellipsis; 
+      overflow: hidden; 
+      white-space: nowrap;
     }
     .${this.config.videoID}-player:fullscreen {
       padding-bottom: 100vh;
@@ -155,10 +236,96 @@ export class IvmsplayerComponent implements OnInit {
     .${this.config.videoID}-player:-ms-fullscreen  {
       padding-bottom: 100vh;
     }
-    
+    .${this.config.videoID}-ptz-controls {
+      padding: 0 10px 0 10px;
+      position: absolute;
+      bottom: 62px;
+      width: 100%;
+      height: 35%;
+      box-sizing: border-box;
+      background: none;
+      opacity: 0.5;
+      display:flex;
+      flex-direction: row; 
+      justify-content: space-between; 
+      visibility: hidden;        
+    }
+    .${this.config.videoID}-ptz-controls-left {
+      background-color: whitesmoke;
+      opacity: 0.5;
+      border-radius: 50%;
+      height:100%;
+      width:35%;
+    }
+    .${this.config.videoID}-ptz-controls-left-top {      
+      height:30%;
+      width: 100%;
+      display:flex;      
+    }
+    .${this.config.videoID}-ptz-controls-left-top>img {      
+      width: ${this.controlIconSize};
+      height: ${this.controlIconSize};  
+      margin:auto;
+      cursor: pointer;
+     }
+    .${this.config.videoID}-ptz-controls-left-middle {
+      height:40%;
+      width: 100%;
+      display:flex;
+      flex-direction:row;
+    }
+    .${this.config.videoID}-ptz-controls-left-middle>img {      
+      width: ${this.controlIconSize};
+      height: ${this.controlIconSize};  
+      margin:auto;
+      cursor: pointer;
+     }
+    .${this.config.videoID}-ptz-controls-left-bottom {
+      height:30%;
+      width: 100%;
+      display:flex;   
+    }
+    .${this.config.videoID}-ptz-controls-left-bottom>img {      
+      width: ${this.controlIconSize};
+      height: ${this.controlIconSize};
+      margin:auto;
+      cursor: pointer;
+     }
+    .${this.config.videoID}-ptz-controls-right {
+      background-color: whitesmoke;
+      opacity: 0.5;
+      border-radius: 5%;
+      height:100%;
+      width:35%;
+    }
+    .${this.config.videoID}-ptz-controls-right-top {      
+      height:50%;
+      width: 100%;
+      display:flex;      
+    }
+    .${this.config.videoID}-ptz-controls-right-bottom {      
+      height:50%;
+      width: 100%;
+    }
+    .${this.config.videoID}-ptz-controls-right-bottom>label {      
+      font-weight:bold;
+    }
+    .${this.config.videoID}-ptz-controls-right-bottom>div {      
+      text-align: center;
+    }
+    .${this.config.videoID}-ptz-controls-right-bottom>div>input {      
+      cursor: pointer;
+    }
+    .${this.config.videoID}-ptz-controls-right-top>img {      
+      width: 20px;
+      height: 20px;  
+      margin:auto;
+      cursor: pointer;
+     }
     .${this.config.videoID}-controls {
       padding: 0;
       position: absolute;
+      z-index: 2;
       bottom: -80px;
       width: 100%;
       height: 48px;
@@ -170,6 +337,7 @@ export class IvmsplayerComponent implements OnInit {
       );
       transition: all 0.2s ease-in 5s;
     }
+
     .${this.config.videoID}-player:hover .${this.config.videoID}-controls {
       bottom: 0;
       transition: all 0.2s ease-out;
@@ -196,10 +364,16 @@ export class IvmsplayerComponent implements OnInit {
       margin-right: 10px;
       justify-content: flex-end;
     }
+    .${this.config.videoID}-ptzSwitchBtn{
+      width: ${this.controlIconSize};
+      height: ${this.controlIconSize};  
+      cursor: pointer; 
+      margin-right:15px;
+    }
     .${this.config.videoID}-snapshot-btn
     {
-      width: 30px;
-      height: 30px;  
+      width: ${this.controlIconSize};
+      height: ${this.controlIconSize};  
       cursor: pointer; 
       margin-left: 15px;  
     }
@@ -222,8 +396,8 @@ export class IvmsplayerComponent implements OnInit {
     }
     .${this.config.videoID}-reset-btn
     {
-      width: 30px;
-      height: 30px;  
+      width: ${this.controlIconSize};
+      height: ${this.controlIconSize};  
       cursor: pointer; 
       margin-left: 15px;  
     }
@@ -241,8 +415,8 @@ export class IvmsplayerComponent implements OnInit {
     }
     .${this.config.videoID}-record-btn
     {
-      width: 30px;
-      height: 30px;  
+      width: ${this.controlIconSize};
+      height: ${this.controlIconSize};  
       cursor: pointer;
     }
     .${this.config.videoID}-record-btn-blink {
@@ -260,8 +434,8 @@ export class IvmsplayerComponent implements OnInit {
       }
     }
     .${this.config.videoID}-play-btn {
-      width: 30px;
-      height: 30px;
+      width: ${this.controlIconSize};
+      height: ${this.controlIconSize};
       position: relative;
       margin: auto;
       transform: rotate(-90deg) scale(0.8);
@@ -306,6 +480,9 @@ export class IvmsplayerComponent implements OnInit {
       display: flex;
       justify-content: center;
       cursor: pointer;
+      padding-bottom: 5px;
+      height:${this.controlIconSize};
+      width:${this.controlIconSize};
     }
    `;
 
@@ -336,6 +513,14 @@ export class IvmsplayerComponent implements OnInit {
     this.recordBtn = document.querySelector(`.${this.config.videoID}-record-btn`);
     this.snapshotBtn = document.querySelector(`.${this.config.videoID}-snapshot-btn`);
     this.fullscreenBtn = document.querySelector(`.${this.config.videoID}-fullscreen`);
+    if (this.config.isPTZ) {
+      this.ptzControlGroup = document.querySelector(`.${this.config.videoID}-ptz-controls`);
+      this.ptzControlGroupLeft = document.querySelector(`.${this.config.videoID}-ptz-controls-left`);     
+      this.ptzControlGroupRight = document.querySelector(`.${this.config.videoID}-ptz-controls-right`); 
+    }
+    this.playerPlaceholder = document.querySelector(`.${this.config.videoID}-player-placeholder`);
+
+
     this.cssStringVar = this.config.videoID + '-speed-item' + " " + this.config.videoID + '-active';
     setTimeout(() => {
       this.speedBtns = document.querySelectorAll(`.${this.config.videoID}-speed-item`);
@@ -383,7 +568,6 @@ export class IvmsplayerComponent implements OnInit {
     } else {
       this.pauseVideo()
     }
-    this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
   }
   private launchIntoFullscreen() {
     if (this.player.requestFullscreen) {
@@ -395,6 +579,11 @@ export class IvmsplayerComponent implements OnInit {
     } else if (this.player.msRequestFullscreen) {
       this.player.msRequestFullscreen();
     }
+    if(this.config.isPTZ && this.isPTZShown)
+    {
+      this.ptzControlGroupLeft.style.width = '20%';     
+      this.ptzControlGroupRight.style.width = '20%';  
+    }
   }
   private exitFullscreen() {
     let self = <any>document;
@@ -404,7 +593,12 @@ export class IvmsplayerComponent implements OnInit {
       self.mozCancelFullScreen();
     } else if (self.webkitExitFullscreen) {
       self.webkitExitFullscreen();
-    }
+    }  
+    if(this.config.isPTZ && this.isPTZShown)
+    {
+      this.ptzControlGroupLeft.style.width = '35%';     
+      this.ptzControlGroupRight.style.width = '35%';  
+    } 
   }
   toggleFullscreen() {
     console.log('fullscreen click')
@@ -445,9 +639,10 @@ export class IvmsplayerComponent implements OnInit {
     return a.every((val, i) => val === b[i]);
   }
   //EVENT LISTENERS
-  private playVideo() {
+  playVideo() {
     console.log('Play hit!')
-    this.statusTxt = 'Đang tải dữ liệu...'
+    this.statusTxt = this.statusConfig.loading.text;
+    this.changeStatusIconColor('loading')
     try {
       this.playerStopIntentionally = false
       let self = this;
@@ -459,7 +654,9 @@ export class IvmsplayerComponent implements OnInit {
         function () {
           console.log('Player has been stopped ----------------');
           self.zone.run(() => {
-            self.statusTxt = 'Luồng đã kết thúc...'
+            self.statusTxt = self.statusConfig.end.text
+            self.changeStatusIconColor('end')
+
           });
           self.frameRecevingTime = null
           if (self.frameCheckTimeout != null)
@@ -476,7 +673,9 @@ export class IvmsplayerComponent implements OnInit {
         function () {
           console.log('Start Playing ------------------------------------');
           self.zone.run(() => {
-            self.statusTxt = 'Luồng đang chạy...'
+            self.statusTxt = self.statusConfig.running.text
+            self.changeStatusIconColor('running')
+
           });
           self.currentFrame = null;
           self.previousFrame = null;
@@ -502,6 +701,11 @@ export class IvmsplayerComponent implements OnInit {
         function (frame) {
           // console.log(frame)
           // if (self.frameRecevingTime == null)
+          if (self.isPlayerInitialized == null) {
+            self.playerPlaceholder.style.visibility = "hidden";
+            self.isPlayerInitialized = true
+          }
+
           self.currentFrame = frame
 
           self.frameRecevingTime = moment().valueOf();
@@ -552,12 +756,17 @@ export class IvmsplayerComponent implements OnInit {
       }
       else
         this.webChimeraPlayer.play(this.config.url)
+
+      this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
+
     } catch (error) {
       console.log(error)
     }
   };
-  private pauseVideo() {
-    this.statusTxt = 'Luồng đang tạm dừng ...'
+  pauseVideo() {
+    this.statusTxt = this.statusConfig.stop.text
+    this.changeStatusIconColor('stop')
+
     if (this.frameCheckTimeout != null)
       clearTimeout(this.frameCheckTimeout);
     if (this.webChimeraPlayer.playing) {
@@ -579,6 +788,8 @@ export class IvmsplayerComponent implements OnInit {
         }
       }
     }
+    this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
+
   };
   private createStyle(style: string): void {
     const styleElement = document.createElement('style');
@@ -586,10 +797,13 @@ export class IvmsplayerComponent implements OnInit {
     this.el.nativeElement.appendChild(styleElement);
   }
   ngOnDestroy() {
+    console.log('Player is about to be removed')
     this.pauseVideo();
   }
   restartPlayer() {
-    this.statusTxt = 'Luồng đang khởi động lại ...'
+    this.statusTxt = this.statusConfig.restarting.text
+    this.changeStatusIconColor('restarting')
+
     this.frameRecevingTime = null
     if (this.frameCheckTimeout != null)
       clearTimeout(this.frameCheckTimeout)
@@ -597,8 +811,8 @@ export class IvmsplayerComponent implements OnInit {
     console.log('Restart Hit --------------')
     this.resetBtn.classList.add(`${this.config.videoID}-reset-btn-rotation`);
 
-    if (!this.playBtn.classList.contains(`${this.config.videoID}-paused`))
-      this.playBtn.classList.add(`${this.config.videoID}-paused`)
+    // if (!this.playBtn.classList.contains(`${this.config.videoID}-paused`))
+    //   this.playBtn.classList.add(`${this.config.videoID}-paused`)
 
     if (this.config.isPlayback) {
       this.progressFill.style.width = `100%`;
@@ -609,7 +823,7 @@ export class IvmsplayerComponent implements OnInit {
     this.pauseVideo();
 
     setTimeout(() => {
-      this.togglePlay();
+      this.playVideo();
     }, 1000);
 
     setTimeout(() => {
@@ -763,5 +977,42 @@ export class IvmsplayerComponent implements OnInit {
   }
   changeImgSource(event, newSrc) {
     event.target.src = newSrc;
+  }
+  changeStatusIconColor(status) {
+    setTimeout(() => {
+      if (this.statusIcon == null) {
+        this.statusIcon = document.querySelector(`.${this.config.videoID}-player-status-icon`);
+      }
+      switch (status) {
+        case "loading":
+          this.statusIcon.style.backgroundColor = this.statusConfig.loading.iconColor
+          break;
+        case "end":
+          this.statusIcon.style.backgroundColor = this.statusConfig.end.iconColor
+          break;
+        case "running":
+          this.statusIcon.style.backgroundColor = this.statusConfig.running.iconColor
+          break;
+        case "stop":
+          this.statusIcon.style.backgroundColor = this.statusConfig.stop.iconColor
+          break;
+        case "restarting":
+          this.statusIcon.style.backgroundColor = this.statusConfig.restarting.iconColor
+          break;
+        default:
+          this.statusIcon.style.backgroundColor = "red"
+      }
+    }, 500);
+
+  }
+  togglePTZMode() {
+    if (this.isPTZShown) {
+      this.isPTZShown = false;
+      this.ptzControlGroup.style.visibility = "hidden";
+    }
+    else {
+      this.isPTZShown = true;
+      this.ptzControlGroup.style.visibility = "visible";
+    }
   }
 }

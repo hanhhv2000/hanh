@@ -9,6 +9,8 @@ import { LoginComponent } from './pages/login/login.component';
 import { UtilitiesModule } from './utilities/utilities.module';
 import { FormsModule } from '@angular/forms';
 import { ClarityModule } from '@clr/angular';
+// import { SidebarComponent } from './utilities/sidebar/sidebar.component';
+// import { HeaderComponent } from './utilities/header/header.component';
 
 
 // import { ClarityIcons } from '@cds/core/icon';
@@ -45,7 +47,8 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     AppComponent,
     HomeComponent,
     LoginComponent,
-   
+    // SidebarComponent,
+    // HeaderComponent
   ],
   imports: [
     BrowserModule,
@@ -60,6 +63,12 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     //ClarityIcons
   ],
   providers: [],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
+  // exports: [
+  //   // IvmsplayerComponent,
+  //   HeaderComponent,
+  //   //  FooterComponent,
+  //   SidebarComponent
+  // ],
 })
 export class AppModule { }

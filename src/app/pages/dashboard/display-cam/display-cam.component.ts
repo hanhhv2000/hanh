@@ -3,7 +3,7 @@ import { CompactType, DisplayGrid, GridsterConfig, GridsterItem, GridsterItemCom
 import { Alert } from 'selenium-webdriver';
 import '@cds/core/icon/register.js';
 import { ClarityIcons, userIcon } from '@cds/core/icon';
-import { ApiservicesService } from 'src/app/services/api.service';
+import { ApiService } from 'src/app/services/api.service';
 import { Subscription } from 'rxjs';
 import { ShareData } from '../../share-data';
 import { ShareDataService } from '../../share-data.service';
@@ -36,7 +36,7 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
   //   {value: 'pizza-1', viewValue: 'Pizza'},
   //   {value: 'tacos-2', viewValue: 'Tacos'},
   // ];
-  constructor(private apiservice: ApiservicesService, private ser: ShareDataService) { }
+  constructor(private ser: ShareDataService) { }
   sharedData: ShareData;
   subscription: Subscription;
 
@@ -72,9 +72,9 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
     maxCols: this.col,
     maxRows: this.row
   };
-  camurl: string = this.apiservice.APIUrl;
+
   ngOnInit() {
-    // console.log(this.apiservice.APIUrl);
+    //  console.log(this.apiservice.APIUrl);
     this.options.maxCols = 2;
     this.options.maxRows = 2;
 
@@ -87,22 +87,7 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
     // this.subscription = this.ser.currentDetail.subscribe((data) => (this.sharedData = data)  );
     this.subscription = this.ser.currentDetail.subscribe(data => {
       this.sharedData = <any>data;
-      //console.log(this.sharedData.cols);
-
-      // if (this.sharedData == null) {
-      //  // console.log('dgdfg');
-      //   this.options.maxCols = 2;
-      //   this.options.maxRows = 2;
-
-      //   this.dashboard = [
-      //     { cols: 1, rows: 1, y: 0, x: 0 },
-      //     { cols: 1, rows: 1, y: 0, x: 1 },
-      //     { cols: 1, rows: 1, y: 1, x: 0 },
-      //     { cols: 1, rows: 1, y: 1, x: 1 }
-      //   ];
-
-      // }
-      // else {
+      // console.log(this.sharedData);
       this.options.maxCols = this.sharedData.cols;
       this.options.maxRows = this.sharedData.rows;
       this.dashboard = this.sharedData.dashboard;

@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+//import { ApiservicesService } from 'src/app/services/api.service';
 import { GeneralService } from 'src/app/services/general.service';
 
 @Component({
@@ -12,11 +13,11 @@ export class LoginComponent implements OnInit {
   constructor(private router: Router, private generalService: GeneralService) { }
 
   ngOnInit(): void {
+
   }
-  async login()
-  {
+  async login() {
     await localStorage.setItem('userData', JSON.stringify({}));
-    this.generalService.isLogin=true;
+    this.generalService.isLogin = true;
     this.router.navigate(['/home']);
   }
 }

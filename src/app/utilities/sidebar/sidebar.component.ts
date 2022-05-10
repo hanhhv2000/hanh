@@ -1,7 +1,7 @@
 import { Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { ApiservicesService } from 'src/app/services/api.service';
+//import { ApiservicesService } from 'src/app/services/api.service';
 
 import { ShareData } from 'src/app/pages/share-data';
 import { ShareDataService } from 'src/app/pages/share-data.service';
@@ -445,36 +445,40 @@ export class SidebarComponent implements OnInit {
   camList: any = [];
   opt_gv: any = {};
   opt: any = {};
-  camUrl: string;
+  //camUrl: string;
 
-  constructor(private apiservice: ApiservicesService, private router: Router, private ser: ShareDataService) {
-    this.ngAfterViewInit()
+  constructor(private ser: ShareDataService) {
+    //  this.ngAfterViewInit()
+
   }
   ShareData: ShareData;
   subscription: Subscription;
 
+  //camUrl = this.apiservice.APIUrl;
 
   ngOnInit(): void {
     //this.selected = 'mstyle_1_4';
     // this.subscription = this.ser.currentDetail.subscribe(message => this.ShareData = message);
     // this.refreshData();
-    // this.camUrl = this.apiservice.APIUrl;
+
     // console.log(this.camUrl);
-    // console.log('abcd');
+    console.log('abcd');
   }
   ngAfterViewInit() {
-    console.log('abcd');
-    this.camUrl = this.apiservice.APIUrl;
-    console.log(this.camUrl);
+    //  console.log(this.camUrl);
+    // console.log('abcd');
+    // console.log(this.apiservice.APIUrl);
+    // this.camUrl = this.apiservice.APIUrl;
+    // console.log(this.camUrl);
   }
 
-  refreshData() {
-    this.apiservice.httpCall(this.camUrl + 'meta', {}, {}, 'get').then(res => {
-      console.log(res);
-      this.camList = res;
-      //this.source.load(this.camList.data);
-    });
-  }
+  // refreshData() {
+  //   this.apiservice.httpCall(this.camUrl + 'meta', {}, {}, 'get').then(res => {
+  //     console.log(res);
+  //     this.camList = res;
+  //     //this.source.load(this.camList.data);
+  //   });
+  // }
 
   changeSelected(data, event): void {
     console.log(data);
@@ -490,7 +494,6 @@ export class SidebarComponent implements OnInit {
       case 'mid_1_4':
         {
           this.opt = {
-            //console.log(event);
             maxCols: 4,
             maxRows: 2,
             dashboard: [
@@ -501,9 +504,7 @@ export class SidebarComponent implements OnInit {
               { cols: 1, rows: 1, y: 1, x: 2 }
             ],
           }
-          //   console.log(dashboard);
-          //  dashboard
-          // console.log(this.opt);
+
           break;
         }
       case 'left_1_4':
@@ -1862,13 +1863,10 @@ export class SidebarComponent implements OnInit {
     new_data.cols = obj['maxCols'];
     new_data.rows = obj['maxRows'];
     new_data.dashboard = obj['dashboard'];
-    console.log(this.camUrl);
+    console.log(new_data);
     // this.ser.changeDetail(new_data);
     this.ser.currentDetail.next(new_data);
-    //event.Propagation();
-    //this.selected = true;
-    //  this.router.navigate(['/dashboard/display-cam']);
-    //console.log(this.selected);
+
   }
   ngOnDestroy() {
     this.subscription.unsubscribe();

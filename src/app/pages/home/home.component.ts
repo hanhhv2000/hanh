@@ -12,7 +12,7 @@ export class HomeComponent implements OnInit {
   constructor(private router: Router, private generalService: GeneralService) { }
 
   ngOnInit(): void {
-    console.log('Home')
+    //  console.log('Home')
     if (!this.generalService.isLogin)
       this.router.navigate(['/login'])
     else {
