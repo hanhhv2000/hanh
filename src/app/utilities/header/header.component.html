@@ -6,8 +6,8 @@
             </cds-icon>&nbsp;Layouts
             <!-- </span> -->
             <clr-vertical-nav-group-children *clrIfExpanded="true">
-                <!-- <app-sidebar></app-sidebar> -->
-                <clr-tree>
+                <app-sidebar></app-sidebar>
+                <!-- <clr-tree>
                     <clr-tree-node *ngFor="let directory of camList" [(clrExpanded)]="directory.expanded">
                         <cds-icon [attr.shape]="directory.icon" solid></cds-icon>
                         {{directory.name}}
@@ -25,7 +25,7 @@
                             </clr-tree-node>
                         </ng-template>
                     </clr-tree-node>
-                </clr-tree>
+                </clr-tree> -->
 
             </clr-vertical-nav-group-children>
         </clr-vertical-nav-group>

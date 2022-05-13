@@ -5,7 +5,7 @@ import '@cds/core/icon/register.js';
 import { ClarityIcons, userIcon } from '@cds/core/icon';
 import { ApiService } from 'src/app/services/api.service';
 import { Subscription } from 'rxjs';
-import { ShareData } from '../../share-data';
+import { resize_scr, ShareData, spiner_sig } from '../../share-data';
 import { ShareDataService } from '../../share-data.service';
 //import { AppComponent } from 'src/app/app.component';
 
@@ -30,6 +30,8 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
   styles: Style[] = [];
   selectedStyle: string;
   rb_value: number;
+  downloadingFile: boolean = true;
+  //signal :
   // options: GridsterConfig;
   data = [];
   //   {value: 'steak-0', viewValue: 'Steak'},
@@ -37,8 +39,10 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
   //   {value: 'tacos-2', viewValue: 'Tacos'},
   // ];
   constructor(private ser: ShareDataService) { }
-  sharedData: ShareData;
+  sharedData: ShareData = null;
   subscription: Subscription;
+  khoa: spiner_sig;
+  resize: resize_scr;
 
   options: GridsterConfig = {
     gridType: GridType.Fit,
@@ -77,7 +81,6 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
     //  console.log(this.apiservice.APIUrl);
     this.options.maxCols = 2;
     this.options.maxRows = 2;
-
     this.dashboard = [
       { cols: 1, rows: 1, y: 0, x: 0 },
       { cols: 1, rows: 1, y: 0, x: 1 },
@@ -85,25 +88,109 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
       { cols: 1, rows: 1, y: 1, x: 1 }
     ];
     // this.subscription = this.ser.currentDetail.subscribe((data) => (this.sharedData = data)  );
+    this.ReceiveData();
+    // this.subscription = this.ser.currentDetail.subscribe(data => {
+    //   this.sharedData = <any>data;
+    //   // console.log(this.sharedData);
+    //   this.options.maxCols = this.sharedData.cols;
+    //   this.options.maxRows = this.sharedData.rows;
+    //   this.dashboard = this.sharedData.dashboard;
+    //   this.playerConfig = this.sharedData.playerConfig;
+    //   this.downloadingFile = this.sharedData.complete;
+    //   // if (this.downloadingFile) {
+    //   //   this.hideloader();
+    //   // }
+    //   // var contentWindow: HTMLElement = document.querySelector("gridster"); //container of the grid
+    //   // this.col = Math.ceil(contentWindow.offsetWidth / 4);
+    //   // this.row = Math.ceil(contentWindow.offsetHeight / 4);
+    //   // console.log('width :' + contentWindow.offsetWidth + ', col:' + this.col + ',row:' + this.row);
+    //   if (this.options.api) {
+    //     this.options.api.optionsChanged();
+    //   }
+    // }
+    //});
+  }
+  ngAfterViewInit() {
+    // this.subscription = this.ser.currentDetail.subscribe(data => {
+    //   this.khoa = <any>data;
+    //   if (this.khoa.signal) {
+    //     this.downloadingFile = false;
+    //     //  this.ngOnInit();
+    //     this.GridDefault();
+    //   }
+    // });
+    // this.subscription = this.ser.currentDetail.subscribe(data => {
+    //   this.resize = <any>data;
+    //   // console.log(this.resize);
+    //   this.GridResize();
+    // });
+
+  }
+  ReceiveData() {
     this.subscription = this.ser.currentDetail.subscribe(data => {
-      this.sharedData = <any>data;
-      // console.log(this.sharedData);
-      this.options.maxCols = this.sharedData.cols;
-      this.options.maxRows = this.sharedData.rows;
-      this.dashboard = this.sharedData.dashboard;
-      this.playerConfig = this.sharedData.playerConfig;
-
-
-      // var contentWindow: HTMLElement = document.querySelector("gridster"); //container of the grid
-      // this.col = Math.ceil(contentWindow.offsetWidth / 4);
-      // this.row = Math.ceil(contentWindow.offsetHeight / 4);
-      // console.log('width :' + contentWindow.offsetWidth + ', col:' + this.col + ',row:' + this.row);
-      if (this.options.api) {
-        this.options.api.optionsChanged();
+      // console.log(this.data);
+      var s = Object.keys(data).find((key) => { return data[key] });
+      // console.log(s);
+      if (s === 'signal') {
+        this.khoa = <any>data;
+        if (this.khoa.signal) {
+          this.downloadingFile = false;
+          this.GridDefault();
+        }
+      } else if (s === 'tin_hieu') {
+        this.resize = <any>data;
+        // console.log(this.resize);
+        // if (this.resize.tin_hieu)
+        this.GridResize();
       }
-      // }
+      else {
+        // if (this.sharedData != null) {
+        //   this.sharedData = null;
+        // }
+        this.sharedData = <any>data;
+        console.log(this.sharedData);
+        this.GridData(this.sharedData);
+        //  console.log(this.sharedData);
+      }
     });
   }
+
+  GridResize(): void {
+    this.options.api.resize();
+    if (this.options.api) {
+      this.options.api.optionsChanged();
+    }
+  }
+  GridDefault() {
+    this.options.maxCols = 2;
+    this.options.maxRows = 2;
+    this.dashboard = [
+      { cols: 1, rows: 1, y: 0, x: 0 },
+      { cols: 1, rows: 1, y: 0, x: 1 },
+      { cols: 1, rows: 1, y: 1, x: 0 },
+      { cols: 1, rows: 1, y: 1, x: 1 }
+    ];
+    this.playerConfig = [];
+    if (this.options.api) {
+      this.options.api.optionsChanged();
+    }
+  }
+  GridData(datashare: ShareData) {
+    this.options.maxCols = datashare.cols;
+    this.options.maxRows = datashare.rows;
+    this.dashboard = datashare.dashboard;
+    if (this.options.api) {
+      this.options.api.optionsChanged();
+      this.playerConfig = [];
+      setTimeout(() => {
+        this.playerConfig = datashare.playerConfig;
+      }, 1000);
+    }
+  }
+  // private hideloader() {
+  //   document.getElementById('loading')
+  //     .style.display = 'none';
+  // }
   isOverflowing(el) {
     return (el.offsetWidth < el.scrollWidth);
   }
@@ -252,1335 +339,7 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
     this.dashboard.splice(this.dashboard.indexOf(item), 1);
   }
 
-  addItem() {
-    // debugger;
-    const item: GridsterItem = { cols: 2, rows: 2, y: 0, x: 2 };
-    this.dashboard.push(item);
-  }
-  addItem2x2() {
-    this.options.maxCols = 2;
-    this.options.maxRows = 2;
 
-    this.dashboard = [
-      { cols: 1, rows: 1, y: 0, x: 0 },
-      { cols: 1, rows: 1, y: 0, x: 1 },
-      { cols: 1, rows: 1, y: 1, x: 0 },
-      { cols: 1, rows: 1, y: 1, x: 1 }
-    ];
-    if (this.options.api) { this.options.api.optionsChanged(); }
-    // console.log(this.playerConfig);
-  }
-  addItem3x3() {
-    //  const item: GridsterItem = { cols: 2, rows: 2, y: 0, x: 2 };
-    //this.col = 6;
-    this.options.maxCols = 3;
-    this.options.maxRows = 3;
-    //if (this.options.api) { this.options.api.optionsChanged(); }
-    //  this.dashboard = [];
-    this.dashboard = [
-      { cols: 1, rows: 1, y: 0, x: 0 },
-      { cols: 1, rows: 1, y: 0, x: 1 },
-      { cols: 1, rows: 1, y: 0, x: 2 },
-      { cols: 1, rows: 1, y: 1, x: 0 },
-      { cols: 1, rows: 1, y: 1, x: 1 },
-      { cols: 1, rows: 1, y: 1, x: 2 },
-      { cols: 1, rows: 1, y: 2, x: 0 },
-      { cols: 1, rows: 1, y: 2, x: 1 },
-      { cols: 1, rows: 1, y: 2, x: 2 }
-    ];
-    if (this.options.api) { this.options.api.optionsChanged(); }
-  }
-  addItem3x4() {
-    //  const item: GridsterItem = { cols: 2, rows: 2, y: 0, x: 2 };
-    // this.col = 8;
-    this.options.maxCols = 4;
-    this.options.maxRows = 3;
-    //if (this.options.api) { this.options.api.optionsChanged(); }
-    //  this.dashboard = [];
-    this.dashboard = [
-      { cols: 1, rows: 1, y: 0, x: 0 },
-      { cols: 1, rows: 1, y: 0, x: 1 },
-      { cols: 1, rows: 1, y: 0, x: 2 },
-      { cols: 1, rows: 1, y: 0, x: 3 },
-      { cols: 1, rows: 1, y: 0, x: 0 },
-      { cols: 1, rows: 1, y: 0, x: 1 },
-      { cols: 1, rows: 1, y: 0, x: 2 },
-      { cols: 1, rows: 1, y: 0, x: 3 },
-      { cols: 1, rows: 1, y: 0, x: 0 },
-      { cols: 1, rows: 1, y: 0, x: 1 },
-      { cols: 1, rows: 1, y: 0, x: 2 },
-      { cols: 1, rows: 1, y: 0, x: 3 }
-    ];
-    if (this.options.api) { this.options.api.optionsChanged(); }
-  }
-  addItem4x3() {
-    //  const item: GridsterItem = { cols: 2, rows: 2, y: 0, x: 2 };
-    //this.col = 8;
-    this.options.maxCols = 3;
-    this.options.maxRows = 4;
-    //if (this.options.api) { this.options.api.optionsChanged(); }
-    //this.dashboard = [];
-    this.dashboard = [
-      { cols: 1, rows: 1, y: 0, x: 0 },
-      { cols: 1, rows: 1, y: 0, x: 1 },
-      { cols: 1, rows: 1, y: 0, x: 2 },
-      { cols: 1, rows: 1, y: 1, x: 0 },
-      { cols: 1, rows: 1, y: 1, x: 1 },
-      { cols: 1, rows: 1, y: 1, x: 2 },
-      { cols: 1, rows: 1, y: 2, x: 0 },
-      { cols: 1, rows: 1, y: 2, x: 1 },
-      { cols: 1, rows: 1, y: 2, x: 2 },
-      { cols: 1, rows: 1, y: 3, x: 0 },
-      { cols: 1, rows: 1, y: 3, x: 1 },
-      { cols: 1, rows: 1, y: 3, x: 2 }
-    ];
-    if (this.options.api) { this.options.api.optionsChanged(); }
-  }
-  addDefault() {
-    this.options.maxCols = 1;
-    this.options.maxRows = 1;
-    this.dashboard = [
-      { cols: 1, rows: 1, y: 0, x: 0 },
-    ];
-    if (this.options.api) { this.options.api.optionsChanged(); }
-  }
-  addItem4x4() {
-    // this.col = 8;
-    this.options.maxCols = 4;
-    this.options.maxRows = 4;
-
-    this.dashboard = [
-      { cols: 1, rows: 1, y: 0, x: 0 },
-      { cols: 1, rows: 1, y: 0, x: 1 },
-      { cols: 1, rows: 1, y: 0, x: 2 },
-      { cols: 1, rows: 1, y: 0, x: 3 },
-      { cols: 1, rows: 1, y: 1, x: 0 },
-      { cols: 1, rows: 1, y: 1, x: 1 },
-      { cols: 1, rows: 1, y: 1, x: 2 },
-      { cols: 1, rows: 1, y: 1, x: 3 },
-      { cols: 1, rows: 1, y: 2, x: 0 },
-      { cols: 1, rows: 1, y: 2, x: 1 },
-      { cols: 1, rows: 1, y: 2, x: 2 },
-      { cols: 1, rows: 1, y: 2, x: 3 },
-      { cols: 1, rows: 1, y: 3, x: 0 },
-      { cols: 1, rows: 1, y: 3, x: 1 },
-      { cols: 1, rows: 1, y: 3, x: 2 },
-      { cols: 1, rows: 1, y: 3, x: 3 }
-    ];
-    if (this.options.api) { this.options.api.optionsChanged(); }
-  }
-  addItem4x6() {
-    // this.col = 8;
-    // if (this.options.api) { this.options.api.optionsChanged(); }
-    // this.columnsChanged = true;
-    // this.col = 8;
-    this.options.maxCols = 6;
-    this.options.maxRows = 4;
-    this.dashboard = [
-      { cols: 1, rows: 1, y: 0, x: 0 },
-      { cols: 1, rows: 1, y: 0, x: 1 },
-      { cols: 1, rows: 1, y: 0, x: 2 },
-      { cols: 1, rows: 1, y: 0, x: 3 },
-      { cols: 1, rows: 1, y: 0, x: 4 },
-      { cols: 1, rows: 1, y: 0, x: 5 },
-      { cols: 1, rows: 1, y: 1, x: 0 },
-      { cols: 1, rows: 1, y: 1, x: 1 },
-      { cols: 1, rows: 1, y: 1, x: 2 },
-      { cols: 1, rows: 1, y: 1, x: 3 },
-      { cols: 1, rows: 1, y: 1, x: 4 },
-      { cols: 1, rows: 1, y: 1, x: 5 },
-      { cols: 1, rows: 1, y: 2, x: 0 },
-      { cols: 1, rows: 1, y: 2, x: 1 },
-      { cols: 1, rows: 1, y: 2, x: 2 },
-      { cols: 1, rows: 1, y: 2, x: 3 },
-      { cols: 1, rows: 1, y: 2, x: 4 },
-      { cols: 1, rows: 1, y: 2, x: 5 },
-      { cols: 1, rows: 1, y: 3, x: 0 },
-      { cols: 1, rows: 1, y: 3, x: 1 },
-      { cols: 1, rows: 1, y: 3, x: 2 },
-      { cols: 1, rows: 1, y: 3, x: 3 },
-      { cols: 1, rows: 1, y: 3, x: 4 },
-      { cols: 1, rows: 1, y: 3, x: 5 }
-    ];
-    if (this.options.api) { this.options.api.optionsChanged(); }
-  }
-  addItem5x5() {
-    this.options.maxCols = 5;
-    this.options.maxRows = 5;
-
-    // this.columnsChanged = true;
-    // this.col = 8;
-    this.dashboard = [
-      { cols: 1, rows: 1, y: 0, x: 0 },
-      { cols: 1, rows: 1, y: 0, x: 1 },
-      { cols: 1, rows: 1, y: 0, x: 2 },
-      { cols: 1, rows: 1, y: 0, x: 3 },
-      { cols: 1, rows: 1, y: 0, x: 4 },
-      { cols: 1, rows: 1, y: 1, x: 0 },
-      { cols: 1, rows: 1, y: 1, x: 1 },
-      { cols: 1, rows: 1, y: 1, x: 2 },
-      { cols: 1, rows: 1, y: 1, x: 3 },
-      { cols: 1, rows: 1, y: 1, x: 4 },
-      { cols: 1, rows: 1, y: 2, x: 0 },
-      { cols: 1, rows: 1, y: 2, x: 1 },
-      { cols: 1, rows: 1, y: 2, x: 2 },
-      { cols: 1, rows: 1, y: 2, x: 3 },
-      { cols: 1, rows: 1, y: 2, x: 4 },
-      { cols: 1, rows: 1, y: 3, x: 0 },
-      { cols: 1, rows: 1, y: 3, x: 1 },
-      { cols: 1, rows: 1, y: 3, x: 2 },
-      { cols: 1, rows: 1, y: 3, x: 3 },
-      { cols: 1, rows: 1, y: 3, x: 4 },
-      { cols: 1, rows: 1, y: 4, x: 0 },
-      { cols: 1, rows: 1, y: 4, x: 1 },
-      { cols: 1, rows: 1, y: 4, x: 2 },
-      { cols: 1, rows: 1, y: 4, x: 3 },
-      { cols: 1, rows: 1, y: 4, x: 4 },
-      // { cols: 2, rows: 1, y: 3, x: 1 },
-      // { cols: 2, rows: 1, y: 3, x: 2 },
-      // { cols: 2, rows: 1, y: 3, x: 3 },
-      // { cols: 2, rows: 1, y: 3, x: 4 },
-      // { cols: 2, rows: 1, y: 3, x: 5 },
-      // { cols: 2, rows: 1, y: 3, x: 6 },
-      // { cols: 2, rows: 1, y: 3, x: 7 }
-    ];
-    if (this.options.api) { this.options.api.optionsChanged(); }
-  }
-  addItem6x4() {
-    this.options.maxCols = 4;
-    this.options.maxRows = 6;
-
-    // this.columnsChanged = true;
-    // this.col = 8;
-    this.dashboard = [
-      { cols: 1, rows: 1, y: 0, x: 0 },
-      { cols: 1, rows: 1, y: 0, x: 1 },
-      { cols: 1, rows: 1, y: 0, x: 2 },
-      { cols: 1, rows: 1, y: 0, x: 3 },
-      { cols: 1, rows: 1, y: 1, x: 0 },
-      { cols: 1, rows: 1, y: 1, x: 1 },
-      { cols: 1, rows: 1, y: 1, x: 2 },
-      { cols: 1, rows: 1, y: 1, x: 3 },
-      { cols: 1, rows: 1, y: 2, x: 0 },
-      { cols: 1, rows: 1, y: 2, x: 1 },
-      { cols: 1, rows: 1, y: 2, x: 2 },
-      { cols: 1, rows: 1, y: 2, x: 3 },
-      { cols: 1, rows: 1, y: 3, x: 0 },
-      { cols: 1, rows: 1, y: 3, x: 1 },
-      { cols: 1, rows: 1, y: 3, x: 2 },
-      { cols: 1, rows: 1, y: 3, x: 3 },
-      { cols: 1, rows: 1, y: 4, x: 0 },
-      { cols: 1, rows: 1, y: 4, x: 1 },
-      { cols: 1, rows: 1, y: 4, x: 2 },
-      { cols: 1, rows: 1, y: 4, x: 3 },
-      { cols: 1, rows: 1, y: 5, x: 0 },
-      { cols: 1, rows: 1, y: 5, x: 1 },
-      { cols: 1, rows: 1, y: 5, x: 2 },
-      { cols: 1, rows: 1, y: 5, x: 3 },
-      // { cols: 1, rows: 1, y: 4, x: 4 },
-      // { cols: 2, rows: 1, y: 3, x: 1 },
-      // { cols: 2, rows: 1, y: 3, x: 2 },
-      // { cols: 2, rows: 1, y: 3, x: 3 },
-      // { cols: 2, rows: 1, y: 3, x: 4 },
-      // { cols: 2, rows: 1, y: 3, x: 5 },
-      // { cols: 2, rows: 1, y: 3, x: 6 },
-      // { cols: 2, rows: 1, y: 3, x: 7 }
-    ];
-    if (this.options.api) { this.options.api.optionsChanged(); }
-  }
-  addItem6x6() {
-    this.options.maxCols = 6;
-    this.options.maxRows = 6;
-
-    // this.columnsChanged = true;
-    // this.col = 8;
-    this.dashboard = [
-      { cols: 1, rows: 1, y: 0, x: 0 },
-      { cols: 1, rows: 1, y: 0, x: 1 },
-      { cols: 1, rows: 1, y: 0, x: 2 },
-      { cols: 1, rows: 1, y: 0, x: 3 },
-      { cols: 1, rows: 1, y: 0, x: 4 },
-      { cols: 1, rows: 1, y: 0, x: 5 },
-      { cols: 1, rows: 1, y: 1, x: 0 },
-      { cols: 1, rows: 1, y: 1, x: 1 },
-      { cols: 1, rows: 1, y: 1, x: 2 },
-      { cols: 1, rows: 1, y: 1, x: 3 },
-      { cols: 1, rows: 1, y: 1, x: 4 },
-      { cols: 1, rows: 1, y: 1, x: 5 },
-      { cols: 1, rows: 1, y: 2, x: 0 },
-      { cols: 1, rows: 1, y: 2, x: 1 },
-      { cols: 1, rows: 1, y: 2, x: 2 },
-      { cols: 1, rows: 1, y: 2, x: 3 },
-      { cols: 1, rows: 1, y: 2, x: 4 },
-      { cols: 1, rows: 1, y: 2, x: 5 },
-      { cols: 1, rows: 1, y: 3, x: 0 },
-      { cols: 1, rows: 1, y: 3, x: 1 },
-      { cols: 1, rows: 1, y: 3, x: 2 },
-      { cols: 1, rows: 1, y: 3, x: 3 },
-      { cols: 1, rows: 1, y: 3, x: 4 },
-      { cols: 1, rows: 1, y: 3, x: 5 },
-      { cols: 1, rows: 1, y: 4, x: 0 },
-      { cols: 1, rows: 1, y: 4, x: 1 },
-      { cols: 1, rows: 1, y: 4, x: 2 },
-      { cols: 1, rows: 1, y: 4, x: 3 },
-      { cols: 1, rows: 1, y: 4, x: 4 },
-      { cols: 1, rows: 1, y: 4, x: 5 },
-      { cols: 1, rows: 1, y: 5, x: 0 },
-      { cols: 1, rows: 1, y: 5, x: 1 },
-      { cols: 1, rows: 1, y: 5, x: 2 },
-      { cols: 1, rows: 1, y: 5, x: 3 },
-      { cols: 1, rows: 1, y: 5, x: 4 },
-      { cols: 1, rows: 1, y: 5, x: 5 },
-      // { cols: 2, rows: 1, y: 3, x: 1 },
-      // { cols: 2, rows: 1, y: 3, x: 2 },
-      // { cols: 2, rows: 1, y: 3, x: 3 },
-      // { cols: 2, rows: 1, y: 3, x: 4 },
-      // { cols: 2, rows: 1, y: 3, x: 5 },
-      // { cols: 2, rows: 1, y: 3, x: 6 },
-      // { cols: 2, rows: 1, y: 3, x: 7 }
-    ];
-    if (this.options.api) { this.options.api.optionsChanged(); }
-  }
-  addItem6x8() {
-    this.options.maxCols = 8;
-    this.options.maxRows = 6;
-
-    // this.columnsChanged = true;
-    // this.col = 8;
-    this.dashboard = [
-      { cols: 1, rows: 1, y: 0, x: 0 },
-      { cols: 1, rows: 1, y: 0, x: 1 },
-      { cols: 1, rows: 1, y: 0, x: 2 },
-      { cols: 1, rows: 1, y: 0, x: 3 },
-      { cols: 1, rows: 1, y: 0, x: 4 },
-      { cols: 1, rows: 1, y: 0, x: 5 },
-      { cols: 1, rows: 1, y: 0, x: 6 },
-      { cols: 1, rows: 1, y: 0, x: 7 },
-      { cols: 1, rows: 1, y: 1, x: 0 },
-      { cols: 1, rows: 1, y: 1, x: 1 },
-      { cols: 1, rows: 1, y: 1, x: 2 },
-      { cols: 1, rows: 1, y: 1, x: 3 },
-      { cols: 1, rows: 1, y: 1, x: 4 },
-      { cols: 1, rows: 1, y: 1, x: 5 },
-      { cols: 1, rows: 1, y: 1, x: 6 },
-      { cols: 1, rows: 1, y: 1, x: 7 },
-      { cols: 1, rows: 1, y: 2, x: 0 },
-      { cols: 1, rows: 1, y: 2, x: 1 },
-      { cols: 1, rows: 1, y: 2, x: 2 },
-      { cols: 1, rows: 1, y: 2, x: 3 },
-      { cols: 1, rows: 1, y: 2, x: 4 },
-      { cols: 1, rows: 1, y: 2, x: 5 },
-      { cols: 1, rows: 1, y: 2, x: 6 },
-      { cols: 1, rows: 1, y: 2, x: 7 },
-      { cols: 1, rows: 1, y: 3, x: 0 },
-      { cols: 1, rows: 1, y: 3, x: 1 },
-      { cols: 1, rows: 1, y: 3, x: 2 },
-      { cols: 1, rows: 1, y: 3, x: 3 },
-      { cols: 1, rows: 1, y: 3, x: 4 },
-      { cols: 1, rows: 1, y: 3, x: 5 },
-      { cols: 1, rows: 1, y: 3, x: 6 },
-      { cols: 1, rows: 1, y: 3, x: 7 },
-      { cols: 1, rows: 1, y: 4, x: 0 },
-      { cols: 1, rows: 1, y: 4, x: 1 },
-      { cols: 1, rows: 1, y: 4, x: 2 },
-      { cols: 1, rows: 1, y: 4, x: 3 },
-      { cols: 1, rows: 1, y: 4, x: 4 },
-      { cols: 1, rows: 1, y: 4, x: 5 },
-      { cols: 1, rows: 1, y: 4, x: 6 },
-      { cols: 1, rows: 1, y: 4, x: 7 },
-      { cols: 1, rows: 1, y: 5, x: 0 },
-      { cols: 1, rows: 1, y: 5, x: 1 },
-      { cols: 1, rows: 1, y: 5, x: 2 },
-      { cols: 1, rows: 1, y: 5, x: 3 },
-      { cols: 1, rows: 1, y: 5, x: 4 },
-      { cols: 1, rows: 1, y: 5, x: 5 },
-      { cols: 1, rows: 1, y: 5, x: 6 },
-      { cols: 1, rows: 1, y: 5, x: 7 },
-    ]
-    if (this.options.api) { this.options.api.optionsChanged(); }
-  }
-  addItem6x9() {
-    this.options.maxCols = 9;
-    this.options.maxRows = 6;
-
-    // this.columnsChanged = true;
-    // this.col = 8;
-    this.dashboard = [
-      { cols: 1, rows: 1, y: 0, x: 0 },
-      { cols: 1, rows: 1, y: 0, x: 1 },
-      { cols: 1, rows: 1, y: 0, x: 2 },
-      { cols: 1, rows: 1, y: 0, x: 3 },
-      { cols: 1, rows: 1, y: 0, x: 4 },
-      { cols: 1, rows: 1, y: 0, x: 5 },
-      { cols: 1, rows: 1, y: 0, x: 6 },
-      { cols: 1, rows: 1, y: 0, x: 7 },
-      { cols: 1, rows: 1, y: 0, x: 8 },
-      { cols: 1, rows: 1, y: 1, x: 0 },
-      { cols: 1, rows: 1, y: 1, x: 1 },
-      { cols: 1, rows: 1, y: 1, x: 2 },
-      { cols: 1, rows: 1, y: 1, x: 3 },
-      { cols: 1, rows: 1, y: 1, x: 4 },
-      { cols: 1, rows: 1, y: 1, x: 5 },
-      { cols: 1, rows: 1, y: 1, x: 6 },
-      { cols: 1, rows: 1, y: 1, x: 7 },
-      { cols: 1, rows: 1, y: 1, x: 8 },
-      { cols: 1, rows: 1, y: 2, x: 0 },
-      { cols: 1, rows: 1, y: 2, x: 1 },
-      { cols: 1, rows: 1, y: 2, x: 2 },
-      { cols: 1, rows: 1, y: 2, x: 3 },
-      { cols: 1, rows: 1, y: 2, x: 4 },
-      { cols: 1, rows: 1, y: 2, x: 5 },
-      { cols: 1, rows: 1, y: 2, x: 6 },
-      { cols: 1, rows: 1, y: 2, x: 7 },
-      { cols: 1, rows: 1, y: 2, x: 8 },
-      { cols: 1, rows: 1, y: 3, x: 0 },
-      { cols: 1, rows: 1, y: 3, x: 1 },
-      { cols: 1, rows: 1, y: 3, x: 2 },
-      { cols: 1, rows: 1, y: 3, x: 3 },
-      { cols: 1, rows: 1, y: 3, x: 4 },
-      { cols: 1, rows: 1, y: 3, x: 5 },
-      { cols: 1, rows: 1, y: 3, x: 6 },
-      { cols: 1, rows: 1, y: 3, x: 7 },
-      { cols: 1, rows: 1, y: 3, x: 8 },
-      { cols: 1, rows: 1, y: 4, x: 0 },
-      { cols: 1, rows: 1, y: 4, x: 1 },
-      { cols: 1, rows: 1, y: 4, x: 2 },
-      { cols: 1, rows: 1, y: 4, x: 3 },
-      { cols: 1, rows: 1, y: 4, x: 4 },
-      { cols: 1, rows: 1, y: 4, x: 5 },
-      { cols: 1, rows: 1, y: 4, x: 6 },
-      { cols: 1, rows: 1, y: 4, x: 7 },
-      { cols: 1, rows: 1, y: 4, x: 8 },
-      { cols: 1, rows: 1, y: 5, x: 0 },
-      { cols: 1, rows: 1, y: 5, x: 1 },
-      { cols: 1, rows: 1, y: 5, x: 2 },
-      { cols: 1, rows: 1, y: 5, x: 3 },
-      { cols: 1, rows: 1, y: 5, x: 4 },
-      { cols: 1, rows: 1, y: 5, x: 5 },
-      { cols: 1, rows: 1, y: 5, x: 6 },
-      { cols: 1, rows: 1, y: 5, x: 7 },
-      { cols: 1, rows: 1, y: 5, x: 8 },
-    ]
-    if (this.options.api) { this.options.api.optionsChanged(); }
-  }
-  onDataChange(event) {
-    // eslint-disable-next-line no-debugger
-    //  debugger;
-    this.rb_value = event;
-
-    console.log(this.rb_value);
-    let option = this.rb_value + '';
-    switch (option) {
-      case '1':
-        {
-          this.styles = [
-            { value: 'mid_1_4', viewValue: 'Middle' },
-            { value: 'left_1_4', viewValue: 'Left' },
-            { value: 'right_1_4', viewValue: 'Right' },
-          ];
-          break;
-        }
-      case '2':
-        {
-          this.styles = [
-            { value: 'botleft_1_5', viewValue: 'Bottom-Left' },
-            { value: 'botright_1_5', viewValue: 'Bottom-Right' },
-            { value: 'topleft_1_5', viewValue: 'Top-Left' },
-            { value: 'topright_1_5', viewValue: 'Top-Right' },
-          ];
-          this.selectedStyle = this.styles[0].value;
-          break;
-        }
-      case '3':
-        {
-          this.styles = [
-            { value: 'bot_left_conner', viewValue: 'Bottom-Left-Conner' },
-            { value: 'bot_right_conner', viewValue: 'Bottom-Right-Conner' },
-            { value: 'top_left_conner', viewValue: 'Top-Left-Conner' },
-            { value: 'top_right_conner', viewValue: 'Top-Right-Conner' },
-          ];
-          this.selectedStyle = this.styles[0].value;
-          break;
-        }
-      case '4':
-        {
-          this.styles = [
-            { value: 'bot_1_8', viewValue: 'Bottom' },
-            //   { value: 'bot_right', viewValue: 'Bottom-Right' },
-            { value: 'top_1_8', viewValue: 'Top' },
-            //    { value: 'top_right', viewValue: 'Top-Right' },
-          ];
-          this.selectedStyle = this.styles[0].value;
-          break;
-        }
-      case '5':
-        {
-          this.styles = [
-            { value: 'bottom_left_1_12', viewValue: 'Bottom-Left' },
-            { value: 'bottom_right_1_12', viewValue: 'Bottom-Right' },
-            { value: 'center_1_12', viewValue: 'Center' },
-            { value: 'top_left_1_12', viewValue: 'Top-Left' },
-            { value: 'top_right_1_12', viewValue: 'Top-Right' },
-          ];
-          this.selectedStyle = this.styles[0].value;
-          break;
-        }
-      case '6':
-        {
-          this.styles = [
-            { value: 'Top_Left_1_15', viewValue: 'Top-Left' },
-            { value: 'Top_Right_1_15', viewValue: 'Top-Right' },
-          ];
-          this.selectedStyle = this.styles[0].value;
-          break;
-        }
-      case '7':
-        {
-          this.styles = [
-            //  { value: '1_screen', viewValue: '1_colums_screen' },
-            { value: '2_Screens_Col', viewValue: '2_colums_screen' },
-            { value: '3_Screens_Col', viewValue: '3_colums_screen' },
-            { value: '4_Screens_Col', viewValue: '4_colums_screen' },
-            { value: '5_Screens_Col', viewValue: '5_colums_screen' },
-            { value: '6_Screens_Col', viewValue: '6_colums_screen' },
-            { value: '7_Screens_Col', viewValue: '7_colums_screen' },
-            //   { value: '8_screen', viewValue: '8_colums_screen' },
-          ];
-          this.selectedStyle = this.styles[0].value;
-          break;
-        }
-      case '8':
-        {
-          this.styles = [
-            //  { value: '1_screen', viewValue: '1_colums_screen' },
-            { value: '2_Screen_Row', viewValue: '2_rows_screen' },
-            { value: '3_Screen_Row', viewValue: '3_rows_screen' },
-            { value: '4_Screen_Row', viewValue: '4_rows_screen' },
-            { value: '5_Screen_Row', viewValue: '5_rows_screen' },
-            { value: '6_Screen_Row', viewValue: '6_rows_screen' },
-            { value: '7_Screen_Row', viewValue: '7_rows_screen' },
-            { value: '8_Screen_Row', viewValue: '8_rows_screen' },
-            { value: '9_Screen_Row', viewValue: '9_rows_screen' },
-            { value: '10_Screen_Row', viewValue: '10_rows_screen' },
-
-          ];
-          this.selectedStyle = this.styles[0].value;
-          break;
-        }
-      case '9':
-        {
-          this.styles = [
-            { value: 'Bottom_2_8', viewValue: 'Bottom-2-8' },
-            { value: 'Left_2_8', viewValue: 'Left-2-8' },
-            { value: 'Right_2_8', viewValue: 'Right-2-8' },
-            { value: 'Top_2_8', viewValue: 'Top-2-8' },
-            //  { value: 'top_right', viewValue: 'Top-Right' },
-          ];
-          this.selectedStyle = this.styles[0].value;
-          break;
-        }
-    }
-    //  console.log(this.styles)
-    if (this.options.api) { this.options.api.optionsChanged(); }
-
-  }
-  onSelectChange(event) {
-    //  console.log(event.value);
-    // this.dashboard = [];
-    console.log(event);
-    switch (event) {
-      case 'mid_1_4':
-        {
-          console.log(event);
-          this.options.maxCols = 4;
-          this.options.maxRows = 2;
-
-          this.dashboard = [
-            { cols: 1, rows: 1, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 1, x: 0 },
-            { cols: 2, rows: 2, y: 0, x: 1 },
-            { cols: 1, rows: 1, y: 0, x: 2 },
-            { cols: 1, rows: 1, y: 1, x: 2 }
-          ];
-          //   console.log(this.dashboard);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case 'left_1_4':
-        {
-          //    console.log(event.value);
-          this.options.maxCols = 4;
-          this.options.maxRows = 2;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 2, rows: 2, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 0, x: 2 },
-            { cols: 1, rows: 1, y: 0, x: 3 },
-            { cols: 1, rows: 1, y: 1, x: 2 },
-            { cols: 1, rows: 1, y: 1, x: 3 }
-          ];
-          // console.log(this.dashboard);
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case 'right_1_4':
-        {
-          //  console.log(event.value);
-          this.options.maxCols = 4;
-          this.options.maxRows = 2;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 1, rows: 1, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 0, x: 1 },
-            { cols: 1, rows: 1, y: 1, x: 0 },
-            { cols: 1, rows: 1, y: 1, x: 1 },
-            { cols: 2, rows: 2, y: 0, x: 2 }
-          ];
-          // console.log(this.dashboard);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case 'botleft_1_5':
-        {
-          //  console.log(event.value);
-          this.options.maxCols = 3;
-          this.options.maxRows = 3;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 1, rows: 1, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 0, x: 1 },
-            { cols: 1, rows: 1, y: 0, x: 2 },
-            { cols: 2, rows: 2, y: 1, x: 0 },
-            { cols: 1, rows: 1, y: 1, x: 1 },
-            { cols: 1, rows: 1, y: 2, x: 2 },
-          ];
-          //   console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case 'botright_1_5':
-        {
-          //console.log(event.value);
-          this.options.maxCols = 3;
-          this.options.maxRows = 3;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 1, rows: 1, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 0, x: 1 },
-            { cols: 1, rows: 1, y: 0, x: 2 },
-            { cols: 1, rows: 1, y: 1, x: 0 },
-            { cols: 2, rows: 2, y: 1, x: 1 },
-            { cols: 1, rows: 1, y: 2, x: 0 },
-          ];
-          //    console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case 'topleft_1_5':
-        {
-          //  console.log(event.value);
-          this.options.maxCols = 3;
-          this.options.maxRows = 3;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 2, rows: 2, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 0, x: 2 },
-            { cols: 1, rows: 1, y: 1, x: 4 },
-            { cols: 1, rows: 1, y: 2, x: 0 },
-            { cols: 1, rows: 1, y: 2, x: 2 },
-            { cols: 1, rows: 1, y: 2, x: 4 },
-          ];
-          //   console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case 'topright_1_5':
-        {
-          // console.log(event.value);
-          this.options.maxCols = 3;
-          this.options.maxRows = 3;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 1, rows: 1, y: 0, x: 0 },
-            { cols: 2, rows: 2, y: 0, x: 1 },
-            { cols: 1, rows: 1, y: 1, x: 0 },
-            { cols: 1, rows: 1, y: 2, x: 0 },
-            { cols: 1, rows: 1, y: 2, x: 1 },
-            { cols: 1, rows: 1, y: 2, x: 2 },
-          ];
-          // console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case 'bot_left_conner':
-        {
-          // console.log(event.value);
-          this.options.maxCols = 4;
-          this.options.maxRows = 4;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 1, rows: 1, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 0, x: 1 },
-            { cols: 1, rows: 1, y: 0, x: 2 },
-            { cols: 1, rows: 1, y: 0, x: 3 },
-            { cols: 3, rows: 3, y: 1, x: 0 },
-            { cols: 1, rows: 1, y: 1, x: 3 },
-            { cols: 1, rows: 1, y: 2, x: 3 },
-            { cols: 1, rows: 1, y: 3, x: 3 },
-          ];
-          //  console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case 'bot_right_conner':
-        {
-          //console.log(event.value);
-          this.options.maxCols = 4;
-          this.options.maxRows = 4;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 1, rows: 1, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 0, x: 1 },
-            { cols: 1, rows: 1, y: 0, x: 2 },
-            { cols: 1, rows: 1, y: 0, x: 3 },
-            { cols: 1, rows: 1, y: 1, x: 0 },
-            { cols: 3, rows: 3, y: 1, x: 1 },
-            { cols: 1, rows: 1, y: 2, x: 0 },
-            { cols: 1, rows: 1, y: 3, x: 0 },
-
-          ];
-          //   console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case 'top_left_conner':
-        {
-          // console.log(event.value);
-          this.options.maxCols = 4;
-          this.options.maxRows = 4;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 3, rows: 3, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 0, x: 3 },
-            { cols: 1, rows: 1, y: 1, x: 3 },
-            { cols: 1, rows: 1, y: 2, x: 3 },
-            { cols: 1, rows: 1, y: 3, x: 0 },
-            { cols: 1, rows: 1, y: 3, x: 1 },
-            { cols: 1, rows: 1, y: 3, x: 2 },
-            { cols: 1, rows: 1, y: 3, x: 3 },
-
-          ];
-          //  console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case 'top_right_conner':
-        {
-          // console.log(event.value);
-          this.options.maxCols = 4;
-          this.options.maxRows = 4;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-
-            { cols: 1, rows: 1, y: 0, x: 0 },
-            { cols: 3, rows: 3, y: 0, x: 1 },
-            { cols: 1, rows: 1, y: 1, x: 0 },
-            { cols: 1, rows: 1, y: 2, x: 0 },
-            { cols: 1, rows: 1, y: 3, x: 0 },
-            { cols: 1, rows: 1, y: 3, x: 1 },
-            { cols: 1, rows: 1, y: 3, x: 2 },
-            { cols: 1, rows: 1, y: 3, x: 3 },
-
-          ];
-          //  console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case 'bot_1_8':
-        {
-          //  console.log(event.value);
-          this.options.maxCols = 4;
-          this.options.maxRows = 6;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-
-            { cols: 1, rows: 1, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 0, x: 1 },
-            { cols: 1, rows: 1, y: 0, x: 2 },
-            { cols: 1, rows: 1, y: 0, x: 3 },
-            { cols: 1, rows: 1, y: 1, x: 0 },
-            { cols: 1, rows: 1, y: 1, x: 1 },
-            { cols: 1, rows: 1, y: 1, x: 2 },
-            { cols: 1, rows: 1, y: 1, x: 3 },
-            { cols: 4, rows: 4, y: 2, x: 0 },
-          ];
-          //console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case 'top_1_8':
-        {
-          //   console.log(event.value);
-          this.options.maxCols = 4;
-          this.options.maxRows = 6;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 4, rows: 4, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 4, x: 0 },
-            { cols: 1, rows: 1, y: 4, x: 1 },
-            { cols: 1, rows: 1, y: 4, x: 2 },
-            { cols: 1, rows: 1, y: 4, x: 3 },
-            { cols: 1, rows: 1, y: 5, x: 0 },
-            { cols: 1, rows: 1, y: 5, x: 1 },
-            { cols: 1, rows: 1, y: 5, x: 2 },
-            { cols: 1, rows: 1, y: 5, x: 3 },
-          ];
-          // console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case 'bottom_left_1_12':
-        {
-          //  console.log(event.value);
-          this.options.maxCols = 4;
-          this.options.maxRows = 4;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-
-            { cols: 1, rows: 1, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 0, x: 1 },
-            { cols: 1, rows: 1, y: 0, x: 2 },
-            { cols: 1, rows: 1, y: 0, x: 3 },
-            { cols: 1, rows: 1, y: 1, x: 0 },
-            { cols: 1, rows: 1, y: 1, x: 1 },
-            { cols: 1, rows: 1, y: 1, x: 2 },
-            { cols: 1, rows: 1, y: 1, x: 3 },
-            { cols: 2, rows: 2, y: 2, x: 0 },
-            { cols: 1, rows: 1, y: 2, x: 1 },
-            { cols: 1, rows: 1, y: 2, x: 1 },
-            { cols: 1, rows: 1, y: 3, x: 2 },
-            { cols: 1, rows: 1, y: 3, x: 3 },
-          ];
-          // console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case 'bottom_right_1_12':
-        {
-          //   console.log(event.value);
-          this.options.maxCols = 4;
-          this.options.maxRows = 4;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 1, rows: 1, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 0, x: 1 },
-            { cols: 1, rows: 1, y: 0, x: 2 },
-            { cols: 1, rows: 1, y: 0, x: 3 },
-            { cols: 1, rows: 1, y: 1, x: 0 },
-            { cols: 1, rows: 1, y: 1, x: 1 },
-            { cols: 1, rows: 1, y: 1, x: 2 },
-            { cols: 1, rows: 1, y: 1, x: 3 },
-            { cols: 1, rows: 1, y: 2, x: 0 },
-            { cols: 1, rows: 1, y: 2, x: 1 },
-            { cols: 2, rows: 2, y: 2, x: 2 },
-            { cols: 1, rows: 1, y: 3, x: 0 },
-            { cols: 1, rows: 1, y: 3, x: 1 },
-          ];
-          console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case 'center_1_12':
-        {
-          // console.log(event.value);
-          this.options.maxCols = 4;
-          this.options.maxRows = 4;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 1, rows: 1, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 0, x: 1 },
-            { cols: 1, rows: 1, y: 0, x: 2 },
-            { cols: 1, rows: 1, y: 0, x: 3 },
-            { cols: 1, rows: 1, y: 1, x: 0 },
-            { cols: 2, rows: 2, y: 1, x: 1 },
-            { cols: 1, rows: 1, y: 1, x: 3 },
-            { cols: 1, rows: 1, y: 2, x: 0 },
-            { cols: 1, rows: 1, y: 2, x: 3 },
-            { cols: 1, rows: 1, y: 3, x: 0 },
-            { cols: 1, rows: 1, y: 3, x: 1 },
-            { cols: 1, rows: 1, y: 3, x: 2 },
-            { cols: 1, rows: 1, y: 3, x: 3 },
-          ];
-          // console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case 'top_left_1_12':
-        {
-          console.log(event.value);
-          this.options.maxCols = 4;
-          this.options.maxRows = 4;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 2, rows: 2, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 0, x: 2 },
-            { cols: 1, rows: 1, y: 0, x: 3 },
-            { cols: 1, rows: 1, y: 1, x: 2 },
-            { cols: 1, rows: 1, y: 1, x: 3 },
-            { cols: 1, rows: 1, y: 2, x: 0 },
-            { cols: 1, rows: 1, y: 2, x: 1 },
-            { cols: 1, rows: 1, y: 2, x: 2 },
-            { cols: 1, rows: 1, y: 2, x: 3 },
-            { cols: 1, rows: 1, y: 3, x: 0 },
-            { cols: 1, rows: 1, y: 3, x: 1 },
-            { cols: 1, rows: 1, y: 3, x: 2 },
-            { cols: 1, rows: 1, y: 3, x: 3 },
-          ];
-          // console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case 'top_right_1_12':
-        {
-          //console.log(event.value);
-          this.options.maxCols = 4;
-          this.options.maxRows = 4;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-
-            { cols: 1, rows: 1, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 0, x: 1 },
-            { cols: 2, rows: 2, y: 0, x: 2 },
-            { cols: 1, rows: 1, y: 1, x: 0 },
-            { cols: 1, rows: 1, y: 1, x: 1 },
-            { cols: 1, rows: 1, y: 2, x: 0 },
-            { cols: 1, rows: 1, y: 2, x: 1 },
-            { cols: 1, rows: 1, y: 2, x: 2 },
-            { cols: 1, rows: 1, y: 2, x: 3 },
-            { cols: 1, rows: 1, y: 3, x: 0 },
-            { cols: 1, rows: 1, y: 3, x: 1 },
-            { cols: 1, rows: 1, y: 3, x: 2 },
-            { cols: 1, rows: 1, y: 3, x: 3 },
-          ];
-          //  console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case 'Top_Left_1_15':
-        {
-          // console.log(event.value);
-          this.options.maxCols = 6;
-          this.options.maxRows = 4;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 3, rows: 3, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 0, x: 3 },
-            { cols: 1, rows: 1, y: 0, x: 4 },
-            { cols: 1, rows: 1, y: 0, x: 5 },
-            { cols: 1, rows: 1, y: 1, x: 3 },
-            { cols: 1, rows: 1, y: 1, x: 4 },
-            { cols: 1, rows: 1, y: 1, x: 5 },
-            { cols: 1, rows: 1, y: 2, x: 3 },
-            { cols: 1, rows: 1, y: 2, x: 4 },
-            { cols: 1, rows: 1, y: 2, x: 5 },
-            { cols: 1, rows: 1, y: 3, x: 0 },
-            { cols: 1, rows: 1, y: 3, x: 1 },
-            { cols: 1, rows: 1, y: 3, x: 2 },
-            { cols: 1, rows: 1, y: 3, x: 3 },
-            { cols: 1, rows: 1, y: 3, x: 4 },
-            { cols: 1, rows: 1, y: 3, x: 5 },
-          ];
-          // console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case 'Top_Right_1_15':
-        {
-          console.log(event.value);
-          this.options.maxCols = 6;
-          this.options.maxRows = 4;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 1, rows: 1, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 0, x: 1 },
-            { cols: 1, rows: 1, y: 0, x: 2 },
-            { cols: 3, rows: 3, y: 0, x: 3 },
-            { cols: 1, rows: 1, y: 1, x: 0 },
-            { cols: 1, rows: 1, y: 1, x: 1 },
-            { cols: 1, rows: 1, y: 1, x: 2 },
-            { cols: 1, rows: 1, y: 2, x: 0 },
-            { cols: 1, rows: 1, y: 2, x: 1 },
-            { cols: 1, rows: 1, y: 2, x: 2 },
-            { cols: 1, rows: 1, y: 3, x: 0 },
-            { cols: 1, rows: 1, y: 3, x: 1 },
-            { cols: 1, rows: 1, y: 3, x: 2 },
-            { cols: 1, rows: 1, y: 3, x: 3 },
-            { cols: 1, rows: 1, y: 3, x: 4 },
-            { cols: 1, rows: 1, y: 3, x: 5 },
-          ];
-          //   console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case '2_Screens_Col':
-        {
-          // console.log(event.value);
-          this.options.maxCols = 1;
-          this.options.maxRows = 2;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 1, rows: 1, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 1, x: 0 },
-          ];
-          // console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case '3_Screens_Col':
-        {
-          //  console.log(event.value);
-          this.options.maxCols = 1;
-          this.options.maxRows = 3;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 1, rows: 1, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 1, x: 0 },
-            { cols: 1, rows: 1, y: 2, x: 0 },
-          ];
-          //    console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case '4_Screens_Col':
-        {
-          // console.log(event.value);
-          this.options.maxCols = 1;
-          this.options.maxRows = 4;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 1, rows: 1, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 1, x: 0 },
-            { cols: 1, rows: 1, y: 2, x: 0 },
-            { cols: 1, rows: 1, y: 3, x: 0 },
-          ];
-          console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case '5_Screens_Col':
-        {
-          //    console.log(event.value);
-          this.options.maxCols = 1;
-          this.options.maxRows = 5;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 1, rows: 1, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 1, x: 0 },
-            { cols: 1, rows: 1, y: 2, x: 0 },
-            { cols: 1, rows: 1, y: 3, x: 0 },
-            { cols: 1, rows: 1, y: 4, x: 0 },
-          ];
-          //   console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case '6_Screens_Col':
-        {
-          // console.log(event.value);
-          this.options.maxCols = 1;
-          this.options.maxRows = 6;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 1, rows: 1, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 1, x: 0 },
-            { cols: 1, rows: 1, y: 2, x: 0 },
-            { cols: 1, rows: 1, y: 3, x: 0 },
-            { cols: 1, rows: 1, y: 4, x: 0 },
-            { cols: 1, rows: 1, y: 5, x: 0 },
-          ];
-          // console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case '7_Screens_Col':
-        {
-          // console.log(event.value);
-          this.options.maxCols = 1;
-          this.options.maxRows = 7;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 1, rows: 1, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 1, x: 0 },
-            { cols: 1, rows: 1, y: 2, x: 0 },
-            { cols: 1, rows: 1, y: 3, x: 0 },
-            { cols: 1, rows: 1, y: 4, x: 0 },
-            { cols: 1, rows: 1, y: 5, x: 0 },
-            { cols: 1, rows: 1, y: 6, x: 0 },
-          ];
-          console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case '2_Screen_Row':
-        {
-          //   console.log(event.value);
-          this.options.maxCols = 2;
-          this.options.maxRows = 1;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 1, rows: 1, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 0, x: 1 },
-          ];
-          console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case '3_Screen_Row':
-        {
-          //    console.log(event.value);
-          this.options.maxCols = 3;
-          this.options.maxRows = 1;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 1, rows: 1, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 0, x: 1 },
-            { cols: 1, rows: 1, y: 0, x: 2 },
-          ];
-          //    console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case '4_Screen_Row':
-        {
-          //  console.log(event.value);
-          this.options.maxCols = 4;
-          this.options.maxRows = 1;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 1, rows: 1, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 0, x: 1 },
-            { cols: 1, rows: 1, y: 0, x: 2 },
-            { cols: 1, rows: 1, y: 0, x: 3 },
-          ];
-          //   console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case '5_Screen_Row':
-        {
-          //  console.log(event.value);
-          this.options.maxCols = 5;
-          this.options.maxRows = 1;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 1, rows: 1, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 0, x: 1 },
-            { cols: 1, rows: 1, y: 0, x: 2 },
-            { cols: 1, rows: 1, y: 0, x: 3 },
-            { cols: 1, rows: 1, y: 0, x: 4 },
-          ];
-          //  console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case '6_Screen_Row':
-        {
-          // console.log(event.value);
-          this.options.maxCols = 6;
-          this.options.maxRows = 1;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 1, rows: 1, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 0, x: 1 },
-            { cols: 1, rows: 1, y: 0, x: 2 },
-            { cols: 1, rows: 1, y: 0, x: 3 },
-            { cols: 1, rows: 1, y: 0, x: 4 },
-            { cols: 1, rows: 1, y: 0, x: 5 },
-
-          ];
-          //   console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case '7_Screen_Row':
-        {
-          // console.log(event.value);
-          this.options.maxCols = 7;
-          this.options.maxRows = 1;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 1, rows: 1, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 0, x: 1 },
-            { cols: 1, rows: 1, y: 0, x: 2 },
-            { cols: 1, rows: 1, y: 0, x: 3 },
-            { cols: 1, rows: 1, y: 0, x: 4 },
-            { cols: 1, rows: 1, y: 0, x: 5 },
-            { cols: 1, rows: 1, y: 0, x: 6 },
-          ];
-          //  console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case '8_Screen_Row':
-        {
-          //    console.log(event.value);
-          this.options.maxCols = 8;
-          this.options.maxRows = 1;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 1, rows: 1, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 0, x: 1 },
-            { cols: 1, rows: 1, y: 0, x: 2 },
-            { cols: 1, rows: 1, y: 0, x: 3 },
-            { cols: 1, rows: 1, y: 0, x: 4 },
-            { cols: 1, rows: 1, y: 0, x: 5 },
-            { cols: 1, rows: 1, y: 0, x: 6 },
-            { cols: 1, rows: 1, y: 0, x: 7 },
-          ];
-          //   console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case '9_Screen_Row':
-        {
-          //  console.log(event.value);
-          this.options.maxCols = 9;
-          this.options.maxRows = 1;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 1, rows: 1, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 0, x: 1 },
-            { cols: 1, rows: 1, y: 0, x: 2 },
-            { cols: 1, rows: 1, y: 0, x: 3 },
-            { cols: 1, rows: 1, y: 0, x: 4 },
-            { cols: 1, rows: 1, y: 0, x: 5 },
-            { cols: 1, rows: 1, y: 0, x: 6 },
-            { cols: 1, rows: 1, y: 0, x: 7 },
-            { cols: 1, rows: 1, y: 0, x: 8 },
-
-          ];
-          //  console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case '10_Screen_Row':
-        {
-          console.log(event.value);
-          this.options.maxCols = 10;
-          this.options.maxRows = 1;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 1, rows: 1, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 0, x: 1 },
-            { cols: 1, rows: 1, y: 0, x: 2 },
-            { cols: 1, rows: 1, y: 0, x: 3 },
-            { cols: 1, rows: 1, y: 0, x: 4 },
-            //    { cols: 1, rows: 1, y: 0, x: 5 },
-            { cols: 1, rows: 1, y: 0, x: 5 },
-            { cols: 1, rows: 1, y: 0, x: 6 },
-            { cols: 1, rows: 1, y: 0, x: 7 },
-            { cols: 1, rows: 1, y: 0, x: 8 },
-            { cols: 1, rows: 1, y: 0, x: 9 },
-          ];
-          console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case 'Bottom_2_8':
-        {
-          //   console.log(event.value);
-          this.options.maxCols = 4;
-          this.options.maxRows = 4;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 1, rows: 1, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 0, x: 1 },
-            { cols: 1, rows: 1, y: 0, x: 2 },
-            { cols: 1, rows: 1, y: 0, x: 3 },
-            { cols: 1, rows: 1, y: 1, x: 0 },
-            { cols: 1, rows: 1, y: 1, x: 1 },
-            { cols: 1, rows: 1, y: 1, x: 2 },
-            { cols: 1, rows: 1, y: 1, x: 3 },
-            { cols: 2, rows: 2, y: 2, x: 0 },
-            { cols: 2, rows: 2, y: 2, x: 2 },
-
-          ];
-          //       console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case 'Left_2_8':
-        {
-          this.options.maxCols = 4;
-          this.options.maxRows = 4;
-          this.dashboard = [
-            { cols: 2, rows: 2, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 0, x: 2 },
-            { cols: 1, rows: 1, y: 0, x: 3 },
-            { cols: 1, rows: 1, y: 1, x: 2 },
-            { cols: 1, rows: 1, y: 1, x: 3 },
-            { cols: 2, rows: 2, y: 2, x: 0 },
-            { cols: 1, rows: 1, y: 2, x: 2 },
-            { cols: 1, rows: 1, y: 2, x: 3 },
-            { cols: 1, rows: 1, y: 3, x: 2 },
-            { cols: 1, rows: 1, y: 3, x: 3 },
-          ];
-          //          console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case 'Right_2_8':
-        {
-          // console.log(event.value);
-          this.options.maxCols = 4;
-          this.options.maxRows = 4;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 1, rows: 1, y: 0, x: 0 },
-            { cols: 1, rows: 1, y: 0, x: 1 },
-            { cols: 2, rows: 2, y: 0, x: 2 },
-            { cols: 1, rows: 1, y: 1, x: 0 },
-            { cols: 1, rows: 1, y: 1, x: 1 },
-            { cols: 1, rows: 1, y: 2, x: 0 },
-            { cols: 1, rows: 1, y: 2, x: 1 },
-            { cols: 2, rows: 2, y: 2, x: 2 },
-            { cols: 1, rows: 1, y: 3, x: 0 },
-            { cols: 1, rows: 1, y: 3, x: 1 },
-          ];
-          //   console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case 'Top_2_8':
-        {
-          //  console.log(event.value);
-          this.options.maxCols = 4;
-          this.options.maxRows = 4;
-          //  if (this.options.api) { this.options.api.optionsChanged(); }
-          this.dashboard = [
-            { cols: 2, rows: 2, y: 0, x: 0 },
-            { cols: 2, rows: 2, y: 0, x: 2 },
-            { cols: 1, rows: 1, y: 2, x: 0 },
-            { cols: 1, rows: 1, y: 2, x: 1 },
-            { cols: 1, rows: 1, y: 2, x: 2 },
-            { cols: 1, rows: 1, y: 2, x: 3 },
-            { cols: 1, rows: 1, y: 3, x: 0 },
-            { cols: 1, rows: 1, y: 3, x: 1 },
-            //   { cols: 4, rows: 2, y: 2, x: 4 },
-            { cols: 1, rows: 1, y: 3, x: 2 },
-            { cols: 1, rows: 1, y: 3, x: 3 },
-          ];
-          //    console.log(this.options.maxCols + ',' + this.options.maxRows);
-          if (this.options.api) { this.options.api.optionsChanged(); }
-          break;
-        }
-      case 'chon':
-        {
-          alert("Lỗi");
-          break;
-        }
-    }
-  }
   checkValues(values) {
     //const result = false;
     if (this.playerConfig.length > values)

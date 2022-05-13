@@ -13,6 +13,10 @@ mat-drawer-content {
   height: 100%;
 }
 
+.content-area {
+  background-color: darkgray;
+}
+
 header {
   height: 30px !important;
 }

@@ -3,8 +3,9 @@ import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 //import { ApiservicesService } from 'src/app/services/api.service';
 
-import { ShareData } from 'src/app/pages/share-data';
+import { Config_Cam, ShareData, spiner_sig } from 'src/app/pages/share-data';
 import { ShareDataService } from 'src/app/pages/share-data.service';
+import { ApiService } from 'src/app/services/api.service';
 // import { Router } from '@angular/router';
 // import { GeneralService } from 'src/app/services/general.service';
 
@@ -445,40 +446,99 @@ export class SidebarComponent implements OnInit {
   camList: any = [];
   opt_gv: any = {};
   opt: any = {};
-  //camUrl: string;
+  objLayout: any = {};
+  configList: any = [];
+  CamUrlList: any = [];
+  responseData: any = [];
+  transferData: any = [];
+  preset: ShareData;
+  khoa: ShareData
 
-  constructor(private ser: ShareDataService) {
-    //  this.ngAfterViewInit()
-
+  //-----------------config Cam------------------------------
+  Cam_Config: Config_Cam = {
+    url: '',          //api/cameras/status?orgId=superorg
+    videoID: '',      //api/cameras/all?orgId=superorg
+    videoName: '',    //api/cameras/all?orgId=superorg
+    isPlayback: false,  //false
+    autoPlay: false,    //false
+    autoRestart: false, //false
+    service: 'hls',      //hls
+    isPTZ: false
   }
+  //--------------------------------------------------
+  camConfig: any = [];
+
+  constructor(private ser: ShareDataService, private api: ApiService) { }
+  camUrl = this.api.APIUrl;
   ShareData: ShareData;
   subscription: Subscription;
 
   //camUrl = this.apiservice.APIUrl;
 
-  ngOnInit(): void {
-    //this.selected = 'mstyle_1_4';
-    // this.subscription = this.ser.currentDetail.subscribe(message => this.ShareData = message);
-    // this.refreshData();
+  async ngOnInit() {
 
-    // console.log(this.camUrl);
-    console.log('abcd');
+    this.responseData = await this.refreshLayout();
+    this.camList = JSON.parse(this.responseData[0].metaValue);
+    // console.log(this.responseData);
+    //this.refreshLayout();
+    this.configList = await this.refreshConfig();
+    // console.log(this.configList);
+    this.CamUrlList = await this.refreshCamUrl();
+    //  console.log(this.CamUrlList);
+    this.transferData = await this.getcam_config(this.configList, this.CamUrlList);
+
+    //console.log(this.camConfig);
   }
+  public refreshLayout(): any {
+    return this.api.httpCall(this.camUrl + '/api/meta', {}, {}, 'get').then(res => {
+      // if (res[0].length > 0) {
+      // this.camList = JSON.parse(res[0].metaValue);
+      return res;
+
+    });
+  }
+  public refreshConfig(): any {
+    return this.api.httpCall(this.camUrl + this.api.apiLists.camToOrg, {}, {}, 'get').then(res => {
+      //this.configList = res;
+      // console.log(res);
+      return res;
+    });
+  }
+  public refreshCamUrl(): any {
+    return this.api.httpCall(this.camUrl + this.api.apiLists.camUrl, {}, {}, 'get').then(res => {
+      //this.CamUrlList = res;
+      return res;
+      //  console.log(res);
+    });
+  }
+  public getcam_config(api1: any, api2: any): any {
+    //   console.log(api1)
+    for (let i = 0; i < api1.length; i++) {
+      this.Cam_Config = {
+        url: '', videoID: '', videoName: '', isPlayback: false, autoPlay: false, autoRestart: false, service: 'hls',      //hls
+        isPTZ: false
+      }
+      for (let j = 0; j < api2.length; j++) {
+        if (api2[j].cameraId === api1[i].cameraId) {
+          this.Cam_Config.url = api2[j].hls.link; break;
+        }
+      }
+      this.Cam_Config.videoID = api1[i].cameraId;
+      this.Cam_Config.videoName = api1[i].cameraDescription;
+      this.Cam_Config.isPTZ = api1[i].ptz.enable == 0 ? false : true;
+      this.camConfig.push(this.Cam_Config);
+      // console.log(this.Cam_Config)
+    }
+    if (this.camConfig.length > 0) {
+      this.trans_sig_pin(true);
+      console.log(this.camConfig)
+    }
+    return this.camConfig;
+  }
+
   ngAfterViewInit() {
-    //  console.log(this.camUrl);
-    // console.log('abcd');
-    // console.log(this.apiservice.APIUrl);
-    // this.camUrl = this.apiservice.APIUrl;
-    // console.log(this.camUrl);
-  }
 
-  // refreshData() {
-  //   this.apiservice.httpCall(this.camUrl + 'meta', {}, {}, 'get').then(res => {
-  //     console.log(res);
-  //     this.camList = res;
-  //     //this.source.load(this.camList.data);
-  //   });
-  // }
+  }
 
   changeSelected(data, event): void {
     console.log(data);
@@ -1727,149 +1787,162 @@ export class SidebarComponent implements OnInit {
     return this.opt;
     // console.log(this.opt)
   }
-  playerConfig = [
-    {
-      url: 'rtsp://yte:ytehcm2021@222.253.44.154:554/cam/realmonitor?channel=15&subtype=0',
-      videoID: 'canvas0',
-      isPlayback: false,
-      autoPlay: false,
-      autoRestart: false
-    },
-    {
-      url: 'rtsp://yte:ytehcm2021@222.253.44.154:554/cam/realmonitor?channel=7&subtype=0',
-      videoID: 'canvas1',
-      isPlayback: false,
-      autoPlay: false,
-      autoRestart: false
-    },
-    {
-      url: 'http://10.70.123.62:80/streams/62384f657207160013116a54/stream/62384f657207160013116a54.m3u8',
-      videoID: 'canvas2',
-      isPlayback: false,
-      autoPlay: false,
-      autoRestart: false
-    },
-    {
-      url: 'http://10.70.123.62:80/streams/62384ff77207160013116a58/stream/62384ff77207160013116a58.m3u8',
-      videoID: 'canvas3',
-      isPlayback: false,
-      autoPlay: false,
-      autoRestart: false
-    },
-    {
-      url: 'rtsp://admin:vnpt2019@14.160.231.254:102/cam/realmonitor?channel=1&subtype=1&unicast=true&proto=Onvif',
-      videoID: 'canvas4',
-      isPlayback: false,
-      autoPlay: false,
-      autoRestart: false
-    },
-    {
-      url: 'rtsp://admin:vnpt2019@14.160.231.254:163/cam/realmonitor?channel=1&subtype=0&unicast=true&proto=Onvif',
-      videoID: 'canvas5',
-      isPlayback: false,
-      autoPlay: false,
-      autoRestart: false
-    },
-    {
-      url: 'http://10.70.123.28:8030/streams/623bd5d9340c8900126bf73d/stream/623bd5d9340c8900126bf73d.m3u8',
-      videoID: 'canvas6',
-      isPlayback: false,
-      autoPlay: false,
-      autoRestart: false
-    },
-    {
-      url: 'http://10.70.123.28:8030/streams/623bd66c340c8900126bf73e/stream/623bd66c340c8900126bf73e.m3u8',
-      videoID: 'canvas7',
-      isPlayback: false,
-      autoPlay: false,
-      autoRestart: false
-    },
-    {
-      url: 'rtsp://yte:ytehcm2021@222.253.44.154:554/cam/realmonitor?channel=15&subtype=0',
-      videoID: 'canvas8',
-      isPlayback: false,
-      autoPlay: false,
-      autoRestart: false
-    },
-    {
-      url: 'rtsp://yte:ytehcm2021@222.253.44.154:554/cam/realmonitor?channel=7&subtype=0',
-      videoID: 'canvas9',
-      isPlayback: false,
-      autoPlay: false,
-      autoRestart: false
-    },
-    {
-      url: 'http://10.70.123.62:80/streams/62384f657207160013116a54/stream/62384f657207160013116a54.m3u8',
-      videoID: 'canvas10',
-      isPlayback: false,
-      autoPlay: false,
-      autoRestart: false
-    },
-    {
-      url: 'rtsp://admin:vnpt2019@14.160.231.254:102/cam/realmonitor?channel=1&subtype=1&unicast=true&proto=Onvif',
-      videoID: 'canvas11',
-      isPlayback: false,
-      autoPlay: false,
-      autoRestart: false
-    },
-    {
-      url: 'rtsp://admin:vnpt2019@14.160.231.254:163/cam/realmonitor?channel=1&subtype=0&unicast=true&proto=Onvif',
-      videoID: 'canvas12',
-      isPlayback: false,
-      autoPlay: false,
-      autoRestart: false
-    },
-    {
-      url: 'http://10.70.123.28:8030/streams/623bd5d9340c8900126bf73d/stream/623bd5d9340c8900126bf73d.m3u8',
-      videoID: 'canvas13',
-      isPlayback: false,
-      autoPlay: false,
-      autoRestart: false
-    },
-    {
-      url: 'http://10.70.123.28:8030/streams/623bd66c340c8900126bf73e/stream/623bd66c340c8900126bf73e.m3u8',
-      videoID: 'canvas14',
-      isPlayback: false,
-      autoPlay: false,
-      autoRestart: false
-    },
-    {
-      url: 'http://10.70.123.28:8030/streams/623bd5d9340c8900126bf73d/stream/623bd5d9340c8900126bf73d.m3u8',
-      videoID: 'canvas15',
-      isPlayback: false,
-      autoPlay: false,
-      autoRestart: false
-    },
-    {
-      url: 'rtsp://yte:ytehcm2021@222.253.44.154:554/cam/realmonitor?channel=15&subtype=0',
-      videoID: 'canvas16',
-      isPlayback: false,
-      autoPlay: false,
-      autoRestart: false
-    },
-    {
-      url: 'rtsp://admin:12345q@z@ngabatanlap.cameraddns.net:1024/Streaming/Channels/01',
-      videoID: 'canvas17',
-      isPlayback: false,
-      autoPlay: false,
-      autoRestart: false
-    }
-  ];
-  openFile(directoryName: string, fileName: string) {
+  // playerConfig = [
+  //   {
+  //     url: 'rtsp://yte:ytehcm2021@222.253.44.154:554/cam/realmonitor?channel=15&subtype=0',
+  //     videoID: 'canvas0',
+  //     isPlayback: false,
+  //     autoPlay: false,
+  //     autoRestart: false
+  //   },
+  //   {
+  //     url: 'rtsp://yte:ytehcm2021@222.253.44.154:554/cam/realmonitor?channel=7&subtype=0',
+  //     videoID: 'canvas1',
+  //     isPlayback: false,
+  //     autoPlay: false,
+  //     autoRestart: false
+  //   },
+  //   {
+  //     url: 'http://10.70.123.62:80/streams/62384f657207160013116a54/stream/62384f657207160013116a54.m3u8',
+  //     videoID: 'canvas2',
+  //     isPlayback: false,
+  //     autoPlay: false,
+  //     autoRestart: false
+  //   },
+  //   {
+  //     url: 'http://10.70.123.62:80/streams/62384ff77207160013116a58/stream/62384ff77207160013116a58.m3u8',
+  //     videoID: 'canvas3',
+  //     isPlayback: false,
+  //     autoPlay: false,
+  //     autoRestart: false
+  //   },
+  //   {
+  //     url: 'rtsp://admin:vnpt2019@14.160.231.254:102/cam/realmonitor?channel=1&subtype=1&unicast=true&proto=Onvif',
+  //     videoID: 'canvas4',
+  //     isPlayback: false,
+  //     autoPlay: false,
+  //     autoRestart: false
+  //   },
+  //   {
+  //     url: 'rtsp://admin:vnpt2019@14.160.231.254:163/cam/realmonitor?channel=1&subtype=0&unicast=true&proto=Onvif',
+  //     videoID: 'canvas5',
+  //     isPlayback: false,
+  //     autoPlay: false,
+  //     autoRestart: false
+  //   },
+  //   {
+  //     url: 'http://10.70.123.28:8030/streams/623bd5d9340c8900126bf73d/stream/623bd5d9340c8900126bf73d.m3u8',
+  //     videoID: 'canvas6',
+  //     isPlayback: false,
+  //     autoPlay: false,
+  //     autoRestart: false
+  //   },
+  //   {
+  //     url: 'http://10.70.123.28:8030/streams/623bd66c340c8900126bf73e/stream/623bd66c340c8900126bf73e.m3u8',
+  //     videoID: 'canvas7',
+  //     isPlayback: false,
+  //     autoPlay: false,
+  //     autoRestart: false
+  //   },
+  //   {
+  //     url: 'rtsp://yte:ytehcm2021@222.253.44.154:554/cam/realmonitor?channel=15&subtype=0',
+  //     videoID: 'canvas8',
+  //     isPlayback: false,
+  //     autoPlay: false,
+  //     autoRestart: false
+  //   },
+  //   {
+  //     url: 'rtsp://yte:ytehcm2021@222.253.44.154:554/cam/realmonitor?channel=7&subtype=0',
+  //     videoID: 'canvas9',
+  //     isPlayback: false,
+  //     autoPlay: false,
+  //     autoRestart: false
+  //   },
+  //   {
+  //     url: 'http://10.70.123.62:80/streams/62384f657207160013116a54/stream/62384f657207160013116a54.m3u8',
+  //     videoID: 'canvas10',
+  //     isPlayback: false,
+  //     autoPlay: false,
+  //     autoRestart: false
+  //   },
+  //   {
+  //     url: 'rtsp://admin:vnpt2019@14.160.231.254:102/cam/realmonitor?channel=1&subtype=1&unicast=true&proto=Onvif',
+  //     videoID: 'canvas11',
+  //     isPlayback: false,
+  //     autoPlay: false,
+  //     autoRestart: false
+  //   },
+  //   {
+  //     url: 'rtsp://admin:vnpt2019@14.160.231.254:163/cam/realmonitor?channel=1&subtype=0&unicast=true&proto=Onvif',
+  //     videoID: 'canvas12',
+  //     isPlayback: false,
+  //     autoPlay: false,
+  //     autoRestart: false
+  //   },
+  //   {
+  //     url: 'http://10.70.123.28:8030/streams/623bd5d9340c8900126bf73d/stream/623bd5d9340c8900126bf73d.m3u8',
+  //     videoID: 'canvas13',
+  //     isPlayback: false,
+  //     autoPlay: false,
+  //     autoRestart: false
+  //   },
+  //   {
+  //     url: 'http://10.70.123.28:8030/streams/623bd66c340c8900126bf73e/stream/623bd66c340c8900126bf73e.m3u8',
+  //     videoID: 'canvas14',
+  //     isPlayback: false,
+  //     autoPlay: false,
+  //     autoRestart: false
+  //   },
+  //   {
+  //     url: 'http://10.70.123.28:8030/streams/623bd5d9340c8900126bf73d/stream/623bd5d9340c8900126bf73d.m3u8',
+  //     videoID: 'canvas15',
+  //     isPlayback: false,
+  //     autoPlay: false,
+  //     autoRestart: false
+  //   },
+  //   {
+  //     url: 'rtsp://yte:ytehcm2021@222.253.44.154:554/cam/realmonitor?channel=15&subtype=0',
+  //     videoID: 'canvas16',
+  //     isPlayback: false,
+  //     autoPlay: false,
+  //     autoRestart: false
+  //   },
+  //   {
+  //     url: 'rtsp://admin:12345q@z@ngabatanlap.cameraddns.net:1024/Streaming/Channels/01',
+  //     videoID: 'canvas17',
+  //     isPlayback: false,
+  //     autoPlay: false,
+  //     autoRestart: false
+  //   }
+  // ];
+  openFile(ten: string, fileName: string) {
 
     let new_data = new ShareData();
-    let obj = this.create_opt_camera(fileName);
-    new_data.playerConfig = this.playerConfig;
-    new_data.cols = obj['maxCols'];
-    new_data.rows = obj['maxRows'];
-    new_data.dashboard = obj['dashboard'];
+    this.objLayout = this.create_opt_camera(fileName);
+    // console.log(fileName);
+    new_data.playerConfig = this.transferData;
+    new_data.cols = this.objLayout['maxCols'];
+    new_data.rows = this.objLayout['maxRows'];
+    new_data.dashboard = this.objLayout['dashboard'];
+
+    // if (ten === 'OK')
+    //   new_data.complete = true;
+    // else
+    //   new_data.complete = false;
     console.log(new_data);
+    // this.preset = new_data;
     // this.ser.changeDetail(new_data);
     this.ser.currentDetail.next(new_data);
 
   }
+  private trans_sig_pin(sig: boolean) {
+    let new_sig = new spiner_sig();
+    new_sig.signal = sig;
+    this.ser.currentDetail.next(new_sig);
+    //console.log(new_sig);
+  }
   ngOnDestroy() {
-    this.subscription.unsubscribe();
+    //this.subscription.unsubscribe();
   }
   scrollTo(className: string): void {
 

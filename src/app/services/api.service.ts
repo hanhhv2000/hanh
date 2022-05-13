@@ -13,11 +13,13 @@ export class ApiService {
     camToOrg: '/api/cameras/all?orgId=superorg',
     camUrl: '/api/cameras/status?orgId=superorg'
   }
+
+
   APIUrl = 'http://10.70.123.6:8086';
 
   constructor(private generalService: GeneralService) {
   }
-  defaultTimeout = 10000
+  defaultTimeout = 20000
   httpCall(url, header, body, method) {
     // if (this.generalService.userData != null) {
     //   header['Authorization'] = 'Bearer ' + this.generalService.userData.token;

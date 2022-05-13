@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
-import { ApiService } from './services/api.service';
+//import { ApiService } from './services/api.service';
 import { GeneralService } from './services/general.service';
 
 @Component({
@@ -10,7 +10,9 @@ import { GeneralService } from './services/general.service';
 })
 
 export class AppComponent {
-  constructor(private router: Router, private generalService: GeneralService) { }
+  constructor(private router: Router, private generalService: GeneralService) {
+    
+   }
   headerAndFooter = true;
   sideBarOpen = false;
 

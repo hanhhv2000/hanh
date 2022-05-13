@@ -1,5 +1,5 @@
 <clr-tree>
-    <clr-tree-node *ngFor="let directory of rootDirectory" [(clrExpanded)]="directory.expanded">
+    <clr-tree-node *ngFor="let directory of camList" [(clrExpanded)]="directory.expanded">
         <cds-icon [attr.shape]="directory.icon" solid></cds-icon>
         {{directory.name}}
         <ng-template [(clrIfExpanded)]="directory.expanded">
