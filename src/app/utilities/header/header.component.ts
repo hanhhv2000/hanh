@@ -3,7 +3,7 @@ import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { Config_Cam, resize_scr, ShareData } from 'src/app/pages/share-data';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 //import { Button } from 'protractor';
-import { ApiService } from 'src/app/services/api.service';
+//import { ApiService } from 'src/app/services/api.service';
 import { GeneralService } from 'src/app/services/general.service';
 //import { GeneralService } from 'src/app/services/general.service';
 
@@ -23,54 +23,13 @@ export class HeaderComponent implements OnInit, AfterViewInit {
   // configList: any = [];
   // CamUrlList: any = [];
   // responseData: any = [];
-  constructor(private ser: ShareDataService, private generalService: GeneralService, private api: ApiService) { }
+  constructor(private ser: ShareDataService, private generalService: GeneralService) { }
 
 
   ngOnInit() {
 
   }
-  // public refreshLayout(): any {
-  //   return this.api.httpCall(this.camUrl + '/api/meta', {}, {}, 'get').then(res => {
-  //     // if (res[0].length > 0) {
-  //     // this.camList = JSON.parse(res[0].metaValue);
-  //     return res;
 
-  //   });
-  // }
-  // public refreshConfig(): any {
-  //   return this.api.httpCall(this.camUrl + this.api.apiLists.camToOrg, {}, {}, 'get').then(res => {
-  //     //this.configList = res;
-  //     // console.log(res);
-  //     return res;
-  //   });
-  // }
-  // public refreshCamUrl(): any {
-  //   return this.api.httpCall(this.camUrl + this.api.apiLists.camUrl, {}, {}, 'get').then(res => {
-  //     //this.CamUrlList = res;
-  //     return res;
-  //     //  console.log(res);
-  //   });
-  // }
-  // public getcam_config(api1: any, api2: any): any {
-  //   //   console.log(api1)
-  //   for (let i = 0; i < api1.length; i++) {
-  //     this.Cam_Config = {
-  //       url: '', videoID: '', videoName: '', isPlayback: false, autoPlay: false, autoRestart: false, service: 'hls',      //hls
-  //       isPTZ: false
-  //     }
-  //     for (let j = 0; j < api2.length; j++) {
-  //       if (api2[j].cameraId === api1[i].cameraId) {
-  //         this.Cam_Config.url = api2[j].hls.link; break;
-  //       }
-  //     }
-  //     this.Cam_Config.videoID = api1[i].cameraId;
-  //     this.Cam_Config.videoName = api1[i].cameraDescription;
-  //     this.Cam_Config.isPTZ = api1[i].ptz.enable == 0 ? false : true;
-  //     this.camConfig.push(this.Cam_Config);
-  //     // console.log(this.Cam_Config)
-  //   }
-  //   return this.camConfig;
-  // }
   logout() {
     // this.generalService.logout();
   }
@@ -91,7 +50,7 @@ export class HeaderComponent implements OnInit, AfterViewInit {
     else {
       tam1.setAttribute('direction', 'down');
     }
-    this.change_node();
+    // this.change_node();
     // }
   }
   private change_node() {
@@ -99,10 +58,9 @@ export class HeaderComponent implements OnInit, AfterViewInit {
     let node = document.getElementsByClassName('clr-treenode-caret-icon');
     let treenode = document.getElementsByClassName('clr-tree-node-content-container');
     let btnnode = document.getElementsByClassName('clr-treenode-caret');
-
-
+    const toggleButton = document.querySelectorAll(".clr-treenode-caret-icon");
     // console.log(treenode);
-    // console.log(node);
+    console.log(toggleButton);
 
     // Object.keys(node).forEach(function (key) {
     //   console.log(node[key]);
@@ -132,22 +90,19 @@ export class HeaderComponent implements OnInit, AfterViewInit {
     if (t === "true") {
       node[0].setAttribute('direction', 'right');
       if (str = 'ng-tns-c44-14') {
-        this.change_node();
+        //  this.change_node();
       }
     }
     else {
       node[0].setAttribute('direction', 'up');
     }
-    // console.log(ch);
-    // console.log(str);
-    // //console.log(treenode);
-    // console.log(event.target.className);
+
   }
   public onclick(event: any) {
 
     let tam = document.getElementsByTagName("BUTTON")[0];
     let tam1 = document.getElementsByTagName("CDS-ICON")[2];
-    //console.log(tam1);
+    console.log(event);
     this.type = tam.getAttribute('aria-expanded');
     // tam.addEventListener('click', this.onclick.bind(this));
     //  console.log(this.type);
@@ -160,17 +115,15 @@ export class HeaderComponent implements OnInit, AfterViewInit {
       tam1.setAttribute('direction', 'down');
       this.trans_sig_button(false);
     }
-    this.change_node();
+    //this.change_node();
 
   }
   private trans_sig_button(sig: boolean) {
-    let new_sig = new resize_scr();
-    new_sig.tin_hieu = sig;
-    this.ser.currentDetail.next(new_sig);
-
+    let newsig = new resize_scr();
+    newsig.tinhieu = sig;
+    this.ser.currentDetail.next(newsig);
+    //console.log(newsig.tinhieu);
   }
-
-
 
   public doExpand(event: any) {
     // console.log(event.target);

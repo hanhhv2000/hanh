@@ -515,8 +515,8 @@ export class IvmsplayerComponent implements OnInit {
     this.fullscreenBtn = document.querySelector(`.${this.config.videoID}-fullscreen`);
     if (this.config.isPTZ) {
       this.ptzControlGroup = document.querySelector(`.${this.config.videoID}-ptz-controls`);
-      this.ptzControlGroupLeft = document.querySelector(`.${this.config.videoID}-ptz-controls-left`);     
-      this.ptzControlGroupRight = document.querySelector(`.${this.config.videoID}-ptz-controls-right`); 
+      this.ptzControlGroupLeft = document.querySelector(`.${this.config.videoID}-ptz-controls-left`);
+      this.ptzControlGroupRight = document.querySelector(`.${this.config.videoID}-ptz-controls-right`);
     }
     this.playerPlaceholder = document.querySelector(`.${this.config.videoID}-player-placeholder`);
 
@@ -579,10 +579,9 @@ export class IvmsplayerComponent implements OnInit {
     } else if (this.player.msRequestFullscreen) {
       this.player.msRequestFullscreen();
     }
-    if(this.config.isPTZ && this.isPTZShown)
-    {
-      this.ptzControlGroupLeft.style.width = '20%';     
-      this.ptzControlGroupRight.style.width = '20%';  
+    if (this.config.isPTZ && this.isPTZShown) {
+      this.ptzControlGroupLeft.style.width = '20%';
+      this.ptzControlGroupRight.style.width = '20%';
     }
   }
   private exitFullscreen() {
@@ -593,12 +592,11 @@ export class IvmsplayerComponent implements OnInit {
       self.mozCancelFullScreen();
     } else if (self.webkitExitFullscreen) {
       self.webkitExitFullscreen();
-    }  
-    if(this.config.isPTZ && this.isPTZShown)
-    {
-      this.ptzControlGroupLeft.style.width = '35%';     
-      this.ptzControlGroupRight.style.width = '35%';  
-    } 
+    }
+    if (this.config.isPTZ && this.isPTZShown) {
+      this.ptzControlGroupLeft.style.width = '35%';
+      this.ptzControlGroupRight.style.width = '35%';
+    }
   }
   toggleFullscreen() {
     console.log('fullscreen click')
@@ -994,7 +992,10 @@ export class IvmsplayerComponent implements OnInit {
           this.statusIcon.style.backgroundColor = this.statusConfig.running.iconColor
           break;
         case "stop":
-          this.statusIcon.style.backgroundColor = this.statusConfig.stop.iconColor
+          try {
+            this.statusIcon.style.backgroundColor = this.statusConfig.stop.iconColor
+          } catch (error) {
+          }
           break;
         case "restarting":
           this.statusIcon.style.backgroundColor = this.statusConfig.restarting.iconColor

@@ -19,5 +19,8 @@ export class spiner_sig {
     signal: boolean;
 }
 export class resize_scr {
-    tin_hieu: boolean;
+    tinhieu: boolean;
+}
+export class change_icon {
+    sigchangeicon: boolean;
 }

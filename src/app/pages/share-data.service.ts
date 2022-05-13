@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Subject } from 'rxjs';
-import { resize_scr, ShareData, spiner_sig } from '../pages/share-data';
+import { change_icon, resize_scr, ShareData, spiner_sig } from '../pages/share-data';
 
 @Injectable({
   providedIn: 'root'
@@ -17,12 +17,16 @@ export class ShareDataService {
     signal: false
   }
   tinhieuData: resize_scr = {
-    tin_hieu: false
+    tinhieu: false
+  }
+  sigchangeIcon: change_icon = {
+    sigchangeicon: false
   }
 
   private detailSource = new BehaviorSubject<ShareData>(this.sharedData);
-  private detailSig = new BehaviorSubject<spiner_sig>(this.spinerData)
-  private detailTinhieu = new BehaviorSubject<resize_scr>(this.tinhieuData)
+  private detailSig = new BehaviorSubject<spiner_sig>(this.spinerData);
+  private detailTinhieu = new BehaviorSubject<resize_scr>(this.tinhieuData);
+  private detailSigChange = new BehaviorSubject<change_icon>(this.sigchangeIcon);
   // currentDetail = this.detailSource.asObservable();
   currentDetail = new Subject();
   constructor() { }

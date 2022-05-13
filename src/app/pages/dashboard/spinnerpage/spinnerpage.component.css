@@ -1,4 +1,11 @@
 #spin {
     text-align: center;
-   /* // background-color: darkgray; */
+    width: 100vw;
+    height: 100vh;
+    /* // background-color: darkgray; */
+}
+
+.spin-contain {
+    width: 100vw;
+    height: 100vh;
 }

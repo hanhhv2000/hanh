@@ -9,6 +9,7 @@ import { LoginComponent } from './pages/login/login.component';
 import { UtilitiesModule } from './utilities/utilities.module';
 import { FormsModule } from '@angular/forms';
 import { ClarityModule } from '@clr/angular';
+import { SpinnerpageComponent } from './pages/dashboard/spinnerpage/spinnerpage.component';
 // import { SidebarComponent } from './utilities/sidebar/sidebar.component';
 // import { HeaderComponent } from './utilities/header/header.component';
 
@@ -47,6 +48,7 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     AppComponent,
     HomeComponent,
     LoginComponent,
+    SpinnerpageComponent
     // SidebarComponent,
     // HeaderComponent
   ],

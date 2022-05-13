@@ -41,7 +41,7 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
   constructor(private ser: ShareDataService) { }
   sharedData: ShareData = null;
   subscription: Subscription;
-  khoa: spiner_sig;
+ // khoa: spiner_sig;
   resize: resize_scr;
 
   options: GridsterConfig = {
@@ -79,15 +79,16 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     //  console.log(this.apiservice.APIUrl);
-    this.options.maxCols = 2;
-    this.options.maxRows = 2;
-    this.dashboard = [
-      { cols: 1, rows: 1, y: 0, x: 0 },
-      { cols: 1, rows: 1, y: 0, x: 1 },
-      { cols: 1, rows: 1, y: 1, x: 0 },
-      { cols: 1, rows: 1, y: 1, x: 1 }
-    ];
+    // this.options.maxCols = 2;
+    // this.options.maxRows = 2;
+    // this.dashboard = [
+    //   { cols: 1, rows: 1, y: 0, x: 0 },
+    //   { cols: 1, rows: 1, y: 0, x: 1 },
+    //   { cols: 1, rows: 1, y: 1, x: 0 },
+    //   { cols: 1, rows: 1, y: 1, x: 1 }
+    // ];
     // this.subscription = this.ser.currentDetail.subscribe((data) => (this.sharedData = data)  );
+    this.GridDefault();
     this.ReceiveData();
     // this.subscription = this.ser.currentDetail.subscribe(data => {
     //   this.sharedData = <any>data;
@@ -104,9 +105,9 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
     //   // this.col = Math.ceil(contentWindow.offsetWidth / 4);
     //   // this.row = Math.ceil(contentWindow.offsetHeight / 4);
     //   // console.log('width :' + contentWindow.offsetWidth + ', col:' + this.col + ',row:' + this.row);
-    //   if (this.options.api) {
-    //     this.options.api.optionsChanged();
-    //   }
+    // if (this.options.api) {
+    //   this.options.api.optionsChanged();
+    // }
     // }
     //});
   }
@@ -128,34 +129,31 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
   }
   ReceiveData() {
     this.subscription = this.ser.currentDetail.subscribe(data => {
+      // this.data = <any>data
       // console.log(this.data);
       var s = Object.keys(data).find((key) => { return data[key] });
-      // console.log(s);
-      if (s === 'signal') {
-        this.khoa = <any>data;
-        if (this.khoa.signal) {
-          this.downloadingFile = false;
-          this.GridDefault();
-        }
-      } else if (s === 'tin_hieu') {
-        this.resize = <any>data;
-        // console.log(this.resize);
-        // if (this.resize.tin_hieu)
-        this.GridResize();
+      console.log(s);
+      // if (s === 'signal') {
+      //   this.khoa = <any>data;
+      //   if (this.khoa.signal) {
+      //     this.downloadingFile = false;
+      //     this.GridDefault();
+      //   }
+      // } 
+      if (s === 'playerConfig') {
+        this.sharedData = <any>data;
+        //  console.log(this.sharedData);
+        this.GridData(this.sharedData);
       }
       else {
-        // if (this.sharedData != null) {
-        //   this.sharedData = null;
-        // }
-        this.sharedData = <any>data;
-        console.log(this.sharedData);
-        this.GridData(this.sharedData);
         //  console.log(this.sharedData);
+        this.resize = <any>data;
+        this.GridResize();
       }
     });
   }
 
-  GridResize(): void {
+  GridResize() {
     this.options.api.resize();
     if (this.options.api) {
       this.options.api.optionsChanged();
@@ -170,7 +168,7 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
       { cols: 1, rows: 1, y: 1, x: 0 },
       { cols: 1, rows: 1, y: 1, x: 1 }
     ];
-    this.playerConfig = [];
+    // this.playerConfig = [];
     if (this.options.api) {
       this.options.api.optionsChanged();
     }
@@ -179,13 +177,10 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
     this.options.maxCols = datashare.cols;
     this.options.maxRows = datashare.rows;
     this.dashboard = datashare.dashboard;
+    this.playerConfig = datashare.playerConfig;
     if (this.options.api) {
       this.options.api.optionsChanged();
-      this.playerConfig = [];
-      setTimeout(() => {
-        this.playerConfig = datashare.playerConfig;
-      }, 1000);
-    }
+     }
   }
   // private hideloader() {
   //   document.getElementById('loading')

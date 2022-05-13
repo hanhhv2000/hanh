@@ -5,33 +5,38 @@
       </span>
     </clr-alert-item>
   </clr-alert> -->
-<clr-main-container class="main-container">
-  <clr-header class="header-6">
-    <div class="branding">
-      <a class="nav-link">
-        <clr-icon shape="home" size="24"></clr-icon>
-        <span class="title">Clarity</span>
-      </a>
-    </div>
-    <div class="header-nav">
-      <a href="javascript://" class="nav-link nav-icon">
-        <cds-icon shape="cloud"></cds-icon>
-      </a>
-      <a href="javascript://" class="active nav-link nav-icon">
-        <cds-icon shape="folder"></cds-icon>
-      </a>
-    </div>
-  </clr-header>
-  <div class="content-container">
-    <app-header *ngIf="headerAndFooter"></app-header>
-    <div class="content-area">
-      <router-outlet></router-outlet>
-    </div>
+<div id="contain">
+  <div id="spin" style="width: 100vw;height: 100vh; background: transparent;" [hidden]="!downloadingFile">
+    <app-spinnerpage class="spinner"></app-spinnerpage>
   </div>
-  <!-- <app-footer *ngIf="headerAndFooter"></app-footer> -->
-</clr-main-container>
-<!-- <app-header *ngIf="headerAndFooter"></app-header> -->
-
-
+  <div id="main">
+    <clr-main-container class="main-container">
+      <clr-header class="header-6">
+        <div class="branding">
+          <a class="nav-link">
+            <clr-icon shape="home" size="24"></clr-icon>
+            <span class="title">Clarity</span>
+          </a>
+        </div>
+        <div class="header-nav">
+          <a href="javascript://" class="nav-link nav-icon">
+            <cds-icon shape="cloud"></cds-icon>
+          </a>
+          <a href="javascript://" class="active nav-link nav-icon">
+            <cds-icon shape="folder"></cds-icon>
+          </a>
+        </div>
+      </clr-header>
+      <div class="content-container">
+        <app-header *ngIf="headerAndFooter"></app-header>
+        <div class="content-area">
+          <router-outlet></router-outlet>
+        </div>
+      </div>
+      <!-- <app-footer *ngIf="headerAndFooter"></app-footer> -->
+    </clr-main-container>
+    <!-- <app-header *ngIf="headerAndFooter"></app-header> -->
+  </div>
+</div>
 
 <!-- <app-footer *ngIf="headerAndFooter"></app-footer> -->

@@ -7,10 +7,11 @@
                 <cds-icon [attr.shape]="file.icon" solid></cds-icon> {{file.name}}
                 <ng-template [(clrIfExpanded)]="file.expanded">
                     <clr-tree-node *ngFor="let fil of file.files"
-                        (click)="openFile(fil.name, fil.style); activeNode=fil;$event.stopPropagation(); "
+                        (click)="openFile(fil.name, fil.style); activeNode=fil "
                         [ngClass]="{ 'background-highlight': activeNode === fil }">
                         <cds-icon [attr.shape]="fil.icon" solid></cds-icon>
                         {{fil.name}}
+                        
                     </clr-tree-node>
                 </ng-template>
             </clr-tree-node>

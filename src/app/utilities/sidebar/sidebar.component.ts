@@ -1,5 +1,5 @@
 import { Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/core';
-import { Router } from '@angular/router';
+//import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 //import { ApiservicesService } from 'src/app/services/api.service';
 
@@ -444,6 +444,7 @@ export class SidebarComponent implements OnInit {
 
   ];
   camList: any = [];
+  dashboardList: any = [];
   opt_gv: any = {};
   opt: any = {};
   objLayout: any = {};
@@ -478,8 +479,9 @@ export class SidebarComponent implements OnInit {
   async ngOnInit() {
 
     this.responseData = await this.refreshLayout();
-    this.camList = JSON.parse(this.responseData[0].metaValue);
-    // console.log(this.responseData);
+    this.camList = JSON.parse(this.responseData[1].metaValue);
+    this.dashboardList = JSON.parse(this.responseData[0].metaValue);
+    // console.log(this.dashboardList);
     //this.refreshLayout();
     this.configList = await this.refreshConfig();
     // console.log(this.configList);
@@ -518,6 +520,7 @@ export class SidebarComponent implements OnInit {
         url: '', videoID: '', videoName: '', isPlayback: false, autoPlay: false, autoRestart: false, service: 'hls',      //hls
         isPTZ: false
       }
+      if (api1[i].cameraDescription === 'P1_BV ND1') continue;
       for (let j = 0; j < api2.length; j++) {
         if (api2[j].cameraId === api1[i].cameraId) {
           this.Cam_Config.url = api2[j].hls.link; break;
@@ -531,7 +534,7 @@ export class SidebarComponent implements OnInit {
     }
     if (this.camConfig.length > 0) {
       this.trans_sig_pin(true);
-      console.log(this.camConfig)
+      //  console.log(this.camConfig)
     }
     return this.camConfig;
   }
@@ -1787,6 +1790,18 @@ export class SidebarComponent implements OnInit {
     return this.opt;
     // console.log(this.opt)
   }
+  get_opt_grid(file: string): any {
+    if (this.dashboardList.length > 0) {
+      for (let i = 0; i < this.dashboardList.length; i++) {
+        // console.log(this.dashboardList[i]);
+        if (this.dashboardList[i].Style === file) {
+          return this.dashboardList[i].Detail;
+          // break;
+        }
+      }
+
+    }
+  }
   // playerConfig = [
   //   {
   //     url: 'rtsp://yte:ytehcm2021@222.253.44.154:554/cam/realmonitor?channel=15&subtype=0',
@@ -1918,18 +1933,18 @@ export class SidebarComponent implements OnInit {
   openFile(ten: string, fileName: string) {
 
     let new_data = new ShareData();
-    this.objLayout = this.create_opt_camera(fileName);
+    this.objLayout = this.get_opt_grid(fileName); //this.create_opt_camera(fileName);
     // console.log(fileName);
     new_data.playerConfig = this.transferData;
     new_data.cols = this.objLayout['maxCols'];
     new_data.rows = this.objLayout['maxRows'];
     new_data.dashboard = this.objLayout['dashboard'];
-
+    //  this.get_opt_grid(fileName);
     // if (ten === 'OK')
     //   new_data.complete = true;
     // else
     //   new_data.complete = false;
-    console.log(new_data);
+    //console.log(new_data);
     // this.preset = new_data;
     // this.ser.changeDetail(new_data);
     this.ser.currentDetail.next(new_data);
@@ -1939,7 +1954,7 @@ export class SidebarComponent implements OnInit {
     let new_sig = new spiner_sig();
     new_sig.signal = sig;
     this.ser.currentDetail.next(new_sig);
-    //console.log(new_sig);
+    console.log(new_sig);
   }
   ngOnDestroy() {
     //this.subscription.unsubscribe();

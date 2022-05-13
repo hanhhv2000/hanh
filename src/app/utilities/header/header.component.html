@@ -7,31 +7,11 @@
             <!-- </span> -->
             <clr-vertical-nav-group-children *clrIfExpanded="true">
                 <app-sidebar></app-sidebar>
-                <!-- <clr-tree>
-                    <clr-tree-node *ngFor="let directory of camList" [(clrExpanded)]="directory.expanded">
-                        <cds-icon [attr.shape]="directory.icon" solid></cds-icon>
-                        {{directory.name}}
-                        <ng-template [(clrIfExpanded)]="directory.expanded">
-                            <clr-tree-node *ngFor="let file of directory.files" [(clrExpanded)]="file.expanded">
-                                <cds-icon [attr.shape]="file.icon" solid></cds-icon> {{file.name}}
-                                <ng-template [(clrIfExpanded)]="file.expanded">
-                                    <clr-tree-node *ngFor="let fil of file.files"
-                                        (click)="openFile(fil.name, fil.style); activeNode=fil;$event.stopPropagation(); "
-                                        [ngClass]="{ 'background-highlight': activeNode === fil }">
-                                        <cds-icon [attr.shape]="fil.icon" solid></cds-icon>
-                                        {{fil.name}}
-                                    </clr-tree-node>
-                                </ng-template>
-                            </clr-tree-node>
-                        </ng-template>
-                    </clr-tree-node>
-                </clr-tree> -->
-
             </clr-vertical-nav-group-children>
         </clr-vertical-nav-group>
         <!-- <div class="nav-divider"></div> -->
         <clr-vertical-nav-group>
-            <clr-icon shape="filter-grid-circle" class="is-solid"></clr-icon>Channels
+            <clr-icon shape="filter-grid-circle" class="is-solid"></clr-icon>&nbsp;Channels
             <clr-vertical-nav-group-children *clrIfExpanded="false">
                 <app-sidebar-cam></app-sidebar-cam>
             </clr-vertical-nav-group-children>
