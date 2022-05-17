@@ -796,6 +796,7 @@ export class IvmsplayerComponent implements OnInit {
   }
   ngOnDestroy() {
     console.log('Player is about to be removed')
+    this.renderContext.gl.getExtension('WEBGL_lose_context').loseContext();
     this.pauseVideo();
   }
   restartPlayer() {

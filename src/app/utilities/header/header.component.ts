@@ -1,5 +1,7 @@
 
+import { style } from '@angular/animations';
 import { AfterViewInit, Component, OnInit } from '@angular/core';
+import { Subscriber, Subscription } from 'rxjs';
 import { Config_Cam, resize_scr, ShareData } from 'src/app/pages/share-data';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 //import { Button } from 'protractor';
@@ -19,6 +21,8 @@ export class HeaderComponent implements OnInit, AfterViewInit {
   arr: [];
   selected: boolean = false;
   opt: any = {};
+  subscription: Subscription;
+  khoa: any = [];
   // camList: any = []
   // configList: any = [];
   // CamUrlList: any = [];
@@ -27,6 +31,17 @@ export class HeaderComponent implements OnInit, AfterViewInit {
 
 
   ngOnInit() {
+    this.subscription = this.ser.currentDetail.subscribe(data => {
+
+      // console.log('sdgf', data)
+      this.khoa = <any>data;
+      if (this.khoa.signal) {
+        //   this.downloadingFile = false;
+        //this.GridDefault();
+        // console.log(this.khoa.signal);
+        this.change_node();
+      }
+    });
 
   }
 
@@ -36,8 +51,9 @@ export class HeaderComponent implements OnInit, AfterViewInit {
   ngAfterViewInit() {
     const tam = document.getElementsByTagName("BUTTON")[0];
     let tam1 = document.getElementsByTagName("CDS-ICON")[2];
+    // let tam2 = document.getElementsByTagName("CDS-ICON")[3];
     // console.log(tam);
-    // console.log(tam1);
+    // console.log(tam2);
     tam1.setAttribute('shape', 'rewind');
     tam1.setAttribute('solid', 'true');
     this.type = tam.getAttribute('aria-expanded');
@@ -50,25 +66,33 @@ export class HeaderComponent implements OnInit, AfterViewInit {
     else {
       tam1.setAttribute('direction', 'down');
     }
-    // this.change_node();
+    this.change_node();
     // }
   }
   private change_node() {
-
     let node = document.getElementsByClassName('clr-treenode-caret-icon');
     let treenode = document.getElementsByClassName('clr-tree-node-content-container');
     let btnnode = document.getElementsByClassName('clr-treenode-caret');
-    const toggleButton = document.querySelectorAll(".clr-treenode-caret-icon");
-    // console.log(treenode);
-    console.log(toggleButton);
+    let divnode = document.getElementsByClassName('clr-treenode-content');
+    let savenode = document.getElementsByTagName('cds-tag');
+    console.log(savenode);
 
-    // Object.keys(node).forEach(function (key) {
-    //   console.log(node[key]);
-    // });
     for (var i = 0; i < node.length; i++) {
       let t = treenode[i].getAttribute('aria-expanded');
       node[i].setAttribute('shape', 'play');
       node[i].setAttribute('solid', 'true');
+      node[i].setAttribute('size', 'sm');
+      node[i].setAttribute('onmouseover', "this.style.color='#8faebd';")
+      node[i].setAttribute('onmouseout', "this.style.color='#f0f3f5';")
+      btnnode[i].setAttribute('style', 'height:26px');
+      divnode[i].setAttribute('style', 'height:26px');
+      // divnode[i].setAttribute('onmouseover', "this.style.visibility='visible';")
+
+      // divnode[i].addEventListener('onmouseover', (e) => {
+      //   console.log(e);
+      // });
+      divnode[i].setAttribute('onmouseout', "get_element($event);")
+      treenode[i].setAttribute('style', 'height: 26px');
       btnnode[i].addEventListener('click', this.btn_onclick.bind(this));
       if (t === "true") {
         node[i].setAttribute('direction', 'right');
@@ -77,29 +101,69 @@ export class HeaderComponent implements OnInit, AfterViewInit {
         node[i].setAttribute('direction', 'up');
       }
     }
+    let groupnode_icon = document.getElementsByClassName('nav-group-trigger-icon');
+    let groupnode = document.getElementsByClassName('nav-group-trigger');
+    for (let j = 0; j < groupnode.length; j++) {
+      let h = groupnode[j].getAttribute('aria-expanded');
+      console.log(h);
+      groupnode_icon[j].setAttribute('shape', 'play');
+      groupnode_icon[j].setAttribute('solid', 'true');
+      groupnode_icon[j].setAttribute('size', 'sm');
+      if (h === "true") {
+        groupnode_icon[j].setAttribute('direction', 'right');
+      }
+      else {
+        groupnode_icon[j].setAttribute('direction', 'up');
+      }
+    }
   }
   public btn_onclick(event: any) {
-    let str = event.target.className;
-    let s = str.indexOf('ng-tns');
-    str = str.substring(s);
-    //  let ch = 'clr-treenode-caret-icon' + ' ' + str;
+    let chuoi = event.target.className;
+    console.log(chuoi);
+    let s = chuoi.indexOf('ng-tns');
+    let str = chuoi.substring(s);
+    //console.log(str);
     let node = document.getElementsByClassName('clr-treenode-caret-icon' + ' ' + str);
     let treenode = document.getElementsByClassName('clr-tree-node-content-container' + ' ' + str);
+    let btnnode = document.getElementsByClassName('clr-treenode-caret' + ' ' + str);
     //'clr-treenode-caret-icon ng-tns-c44-15'
-    let t = treenode[0].getAttribute('aria-expanded');
-    if (t === "true") {
-      node[0].setAttribute('direction', 'right');
-      if (str = 'ng-tns-c44-14') {
-        //  this.change_node();
+    // console.log(treenode[0].textContent);
+    let tree_node = document.getElementsByClassName('node_children');
+    for (let i = 0; i < tree_node.length; i++) {
+      tree_node[i].setAttribute('style', 'height: 26px');
+      const t = tree_node[i].getElementsByTagName("div");
+      for (let j = 0; j < t.length - 1; j++) {
+        t[j].setAttribute('style', 'height: 26px');
+      }
+    }
+    // console.log(t);
+    if (chuoi === 'clr-treenode-caret-icon' + ' ' + str) {
+      let t = treenode[0].getAttribute('aria-expanded');
+      if (t === "true") {
+        node[0].setAttribute('direction', 'right');
+        if (treenode[0].textContent === ' Layout Templates ') {
+          this.change_node();
+        }
+      }
+      else {
+        node[0].setAttribute('direction', 'up');
       }
     }
     else {
-      node[0].setAttribute('direction', 'up');
+      let p_node = btnnode[0].parentElement.getAttribute('aria-expanded');
+      if (p_node === 'true') {
+        btnnode[0].firstElementChild.setAttribute('direction', 'right');
+        if (btnnode[0].parentElement.textContent === ' Layout Templates ') {
+          this.change_node();
+        }
+      }
+      else
+        btnnode[0].firstElementChild.setAttribute('direction', 'up');
     }
+
 
   }
   public onclick(event: any) {
-
     let tam = document.getElementsByTagName("BUTTON")[0];
     let tam1 = document.getElementsByTagName("CDS-ICON")[2];
     console.log(event);
@@ -115,7 +179,7 @@ export class HeaderComponent implements OnInit, AfterViewInit {
       tam1.setAttribute('direction', 'down');
       this.trans_sig_button(false);
     }
-    //this.change_node();
+    this.change_node();
 
   }
   private trans_sig_button(sig: boolean) {
@@ -123,6 +187,9 @@ export class HeaderComponent implements OnInit, AfterViewInit {
     newsig.tinhieu = sig;
     this.ser.currentDetail.next(newsig);
     //console.log(newsig.tinhieu);
+  }
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
   }
 
   public doExpand(event: any) {
@@ -150,5 +217,6 @@ export class HeaderComponent implements OnInit, AfterViewInit {
     //   tam1.setAttribute('direction', 'down');
     // }
   }
+
 
 }

@@ -25,12 +25,12 @@ export class AppComponent {
     this.isHeaderFooterDisplayable();
     this.subscription = this.ser.currentDetail.subscribe(data => {
 
-      console.log('sdgf', data)
+      // console.log('sdgf', data)
       this.khoa = <any>data;
       if (this.khoa.signal) {
         this.downloadingFile = false;
         //this.GridDefault();
-        console.log(this.khoa.signal);
+        // console.log(this.khoa.signal);
       }
     });
 

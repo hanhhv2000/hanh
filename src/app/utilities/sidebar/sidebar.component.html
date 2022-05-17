@@ -6,12 +6,15 @@
             <clr-tree-node *ngFor="let file of directory.files" [(clrExpanded)]="file.expanded">
                 <cds-icon [attr.shape]="file.icon" solid></cds-icon> {{file.name}}
                 <ng-template [(clrIfExpanded)]="file.expanded">
-                    <clr-tree-node *ngFor="let fil of file.files"
-                        (click)="openFile(fil.name, fil.style); activeNode=fil "
+                    <clr-tree-node *ngFor="let fil of file.files" class="node_children"
+                        (dblclick)="openFile(fil.name, fil.style); activeNode=fil "
                         [ngClass]="{ 'background-highlight': activeNode === fil }">
                         <cds-icon [attr.shape]="fil.icon" solid></cds-icon>
-                        {{fil.name}}
-                        
+                        {{fil.name}}&nbsp; &nbsp;
+                        <span (mouseover)="treeNodeOnHover($event)" hidden id="{{fil.style}}"
+                            (click)="saveLayout(fil.style);" style="font-size:16px;margin-top: -8px; ">
+                            ...
+                        </span>
                     </clr-tree-node>
                 </ng-template>
             </clr-tree-node>

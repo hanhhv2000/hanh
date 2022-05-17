@@ -1,4 +1,5 @@
 import { Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/core';
+import { targetIcon } from '@cds/core/icon';
 //import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 //import { ApiservicesService } from 'src/app/services/api.service';
@@ -476,25 +477,34 @@ export class SidebarComponent implements OnInit {
 
   //camUrl = this.apiservice.APIUrl;
 
+  style: string = '';
   async ngOnInit() {
-
-    this.responseData = await this.refreshLayout();
-    this.camList = JSON.parse(this.responseData[1].metaValue);
-    this.dashboardList = JSON.parse(this.responseData[0].metaValue);
+    // console.log(this.responseData);
+    if (this.responseData.length === 0) {
+      this.responseData = await this.refreshLayout();
+      this.camList = JSON.parse(this.responseData[1].metaValue);
+      this.dashboardList = JSON.parse(this.responseData[0].metaValue);
+      //  console.log(this.responseData);
+    } else {
+      this.camList = JSON.parse(this.responseData[1].metaValue);
+      this.dashboardList = JSON.parse(this.responseData[0].metaValue);
+    }
     // console.log(this.dashboardList);
     //this.refreshLayout();
-    this.configList = await this.refreshConfig();
-    // console.log(this.configList);
-    this.CamUrlList = await this.refreshCamUrl();
-    //  console.log(this.CamUrlList);
-    this.transferData = await this.getcam_config(this.configList, this.CamUrlList);
+    if (this.configList.length === 0) {
+      this.configList = await this.refreshConfig();
+    }
+    if (this.CamUrlList.length === 0) {
+      // console.log(this.configList);
+      this.CamUrlList = await this.refreshCamUrl();
+      //  console.log(this.CamUrlList);
+      this.transferData = await this.getcam_config(this.configList, this.CamUrlList);
+    }
 
     //console.log(this.camConfig);
   }
   public refreshLayout(): any {
     return this.api.httpCall(this.camUrl + '/api/meta', {}, {}, 'get').then(res => {
-      // if (res[0].length > 0) {
-      // this.camList = JSON.parse(res[0].metaValue);
       return res;
 
     });
@@ -1959,6 +1969,9 @@ export class SidebarComponent implements OnInit {
   ngOnDestroy() {
     //this.subscription.unsubscribe();
   }
+  saveLayout(LayoutName: string): any {
+    console.log('đang save: ' + LayoutName);
+  }
   scrollTo(className: string): void {
 
     const elementList = document.querySelectorAll('span' + className);
@@ -1978,4 +1991,14 @@ export class SidebarComponent implements OnInit {
   //     }
   //   }
   // }
+
+  get_element(e) {
+    console.log(e)
+  }
+  treeNodeOnHover(e) {
+
+    let tag = e.target;
+    tag.removeAttribute("hidden");
+    console.log(tag)
+  }
 }
