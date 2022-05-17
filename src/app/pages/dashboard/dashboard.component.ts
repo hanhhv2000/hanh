@@ -1,5 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { GridsterConfig, GridsterItem }  from 'angular-gridster2';
+import { Subscription } from 'rxjs';
+import { GeneralService } from 'src/app/services/general.service';
+import { ShareDataService } from '../share-data.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -10,19 +13,23 @@ export class DashboardComponent implements OnInit {
   options: GridsterConfig;
   dashboard: Array<GridsterItem>;
   data =[];
+
+
+  subscription: Subscription;
+  sideBarOpen = false;
+  downloadingFile: boolean = true;
+  khoa: any = [];
   
-  constructor() {   
+  constructor(private ser: ShareDataService) {   
+    this.subscription = this.ser.currentDetail.subscribe(data => {
+     this.khoa = <any>data;
+      if (this.khoa.signal) {
+        this.downloadingFile = false;
+        //this.GridDefault();
+        // console.log(this.khoa.signal);
+      }
+    });
   }
-
-  // public open(evt, link) {
-  //   evt.preventDefault();
-  //   window.nw.Shell.openExternal(link.url);
-  // }
-
-  // public openDevTools(evt) {
-  //   evt.preventDefault();
-  //   window.nw.Window.get().showDevTools();
-  // }
 
   itemChange(item, itemComponent) {
     console.info('itemChanged', item, itemComponent);
@@ -42,6 +49,10 @@ export class DashboardComponent implements OnInit {
       {cols: 2, rows: 1, y: 0, x: 0},
       {cols: 2, rows: 2, y: 0, x: 2}
     ];
+  }
+
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
   }
 
   changedOptions() {

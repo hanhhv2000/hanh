@@ -1996,9 +1996,22 @@ export class SidebarComponent implements OnInit {
     console.log(e)
   }
   treeNodeOnHover(e) {
+    let tag = e.fromElement;
+    let t = tag.classList
+    for (let i = 0; i < t.length; i++) {
+      if (t[i] === 'clr-treenode-content') {
 
-    let tag = e.target;
-    tag.removeAttribute("hidden");
-    console.log(tag)
+      }
+    }
+    //tag.removeAttribute("hidden");
+    //let t = tag[0].getElementsByTagName('span')
+    console.log(t)
+  }
+  treeNodeOutHover(e) {
+    let tag = e.fromElement;
+    let t = tag.classList;
+    //let t = tag[0].getElementsByTagName('span')
+    //tag.removeAttribute("hidden");
+    console.log(t)
   }
 }

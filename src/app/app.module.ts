@@ -66,11 +66,5 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
   ],
   providers: [],
   bootstrap: [AppComponent],
-  // exports: [
-  //   // IvmsplayerComponent,
-  //   HeaderComponent,
-  //   //  FooterComponent,
-  //   SidebarComponent
-  // ],
 })
 export class AppModule { }

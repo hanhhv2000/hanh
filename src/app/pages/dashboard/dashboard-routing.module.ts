@@ -6,25 +6,29 @@ import { DashboardComponent } from "./dashboard.component";
 import { DisplayCamComponent } from "./display-cam/display-cam.component";
 import { VideoComponent } from "./video/video.component";
 
+
 const routes: Routes = [
   {
     path: '',
-    data: { "link": "/dashboard" },
     component: DashboardComponent,
-  },
-  {
-    canActivate: [RouteGuardService],
-    path: 'video',
-    data: { "link": "/dashboard/video" },
-    component: VideoComponent,
-  },
-  {
-    canActivate: [RouteGuardService],
-    path: 'display-cam',
-    data: { "link": "/dashboard/display-cam" },
-    component: DisplayCamComponent,
+    data: { "link": "/dashboard" },
+    children: [
+      {
+        canActivate: [RouteGuardService],
+        path: 'video',
+        data: { "link": "/dashboard/video" },
+        component: VideoComponent,
+      },
+      {
+        canActivate: [RouteGuardService],
+        path: 'display-cam',
+        data: { "link": "/dashboard/display-cam" },
+        component: DisplayCamComponent,
+      }
+    ]
   }
 ];
+
 
 @NgModule({
   declarations: [],

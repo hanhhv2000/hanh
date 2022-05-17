@@ -12,28 +12,12 @@ import { GeneralService } from './services/general.service';
 })
 
 export class AppComponent {
-  constructor(private router: Router, private generalService: GeneralService, private ser: ShareDataService) {
+  constructor(private router: Router, private generalService: GeneralService) {
   }
-  subscription: Subscription;
   headerAndFooter = true;
-  sideBarOpen = false;
-  downloadingFile: boolean = true;
-  khoa: any = [];
 
   ngOnInit(): void {
     this.getSavedUserInfo();
-    this.isHeaderFooterDisplayable();
-    this.subscription = this.ser.currentDetail.subscribe(data => {
-
-      // console.log('sdgf', data)
-      this.khoa = <any>data;
-      if (this.khoa.signal) {
-        this.downloadingFile = false;
-        //this.GridDefault();
-        // console.log(this.khoa.signal);
-      }
-    });
-
   }
 
   async getSavedUserInfo() {
@@ -49,20 +33,4 @@ export class AppComponent {
       this.router.initialNavigation();
     }
   }
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
-  }
-  isHeaderFooterDisplayable() {
-    // this.router.events.subscribe((event) => {
-    //   if (event instanceof NavigationEnd) {
-    //     // console.log(event.url)
-    //     if (event.url.includes('dashboard')) {
-    //       this.headerAndFooter = true;
-    //     } else {
-    //       this.headerAndFooter = false;
-    //     }
-    //   }
-    // });
-  }
-
 }

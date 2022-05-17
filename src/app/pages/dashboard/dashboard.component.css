@@ -1,0 +1,53 @@
+.main-container {
+    width: 100%;
+    height: 100%;
+  
+  }
+  
+  #spin {
+    position: absolute;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+  }
+  
+  #main {
+    position: absolute;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+  }
+  
+  #contain {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .spinner {
+    top: 49%;
+    left: 59%;
+  }
+  
+  .content-area {
+    background-color: darkgray;
+  }
+  
+  header {
+    height: 30px !important;
+  }
+  
+  .content-container app-header {
+    background-color: #1b2a32;
+    color: #acbac3;
+  }
+  
+  div.content-area {
+    padding: 0 !important;
+    /* // height: 100%; */
+  }
+  
+  router-outlet {
+    height: 100%;
+  }
