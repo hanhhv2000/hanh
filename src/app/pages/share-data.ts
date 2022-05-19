@@ -24,3 +24,24 @@ export class resize_scr {
 export class change_icon {
     sigchangeicon: boolean;
 }
+export class share_layoutConfigCam {
+    cols: number;
+    rows: number;
+    dashboard: Array<any>;
+    playerConfig: Array<any>;
+    Name: string;
+    Id: string;
+    status: boolean;
+    //complete: boolean;
+}
+export class userInformation {
+    username: string;
+    name: string;
+    phoneNumber: string;
+    email: string;
+    orgId: string;
+    roleIds: Array<any>;
+    birthday: string;
+    userData: Object;
+    status: string;
+}

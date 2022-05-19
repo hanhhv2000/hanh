@@ -8,6 +8,7 @@ import { Subscription } from 'rxjs';
 import { resize_scr, ShareData, spiner_sig } from '../../share-data';
 import { ShareDataService } from '../../share-data.service';
 //import { AppComponent } from 'src/app/app.component';
+import { ToastrService } from 'ngx-toastr';
 
 interface Style {
   value: string;
@@ -38,10 +39,13 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
   //   {value: 'pizza-1', viewValue: 'Pizza'},
   //   {value: 'tacos-2', viewValue: 'Tacos'},
   // ];
-  constructor(private ser: ShareDataService) { }
+
+
+  constructor(private ser: ShareDataService, private toast: ToastrService) {
+  }
   sharedData: ShareData = null;
   subscription: Subscription;
- // khoa: spiner_sig;
+  // khoa: spiner_sig;
   resize: resize_scr;
 
   options: GridsterConfig = {
@@ -125,14 +129,18 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
     //   // console.log(this.resize);
     //   this.GridResize();
     // });
-
+    // console.log('cam done')
+    this.toast.success('hello', 'ok', {
+      // timeOut: 3000,
+      tapToDismiss: true
+    })
   }
   ReceiveData() {
     this.subscription = this.ser.currentDetail.subscribe(data => {
       // this.data = <any>data
       // console.log(this.data);
       var s = Object.keys(data).find((key) => { return data[key] });
-      console.log(s);
+      // console.log(s);
       // if (s === 'signal') {
       //   this.khoa = <any>data;
       //   if (this.khoa.signal) {
@@ -180,7 +188,7 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
     this.playerConfig = datashare.playerConfig;
     if (this.options.api) {
       this.options.api.optionsChanged();
-     }
+    }
   }
   // private hideloader() {
   //   document.getElementById('loading')

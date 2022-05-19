@@ -1,4 +1,4 @@
-<nav class="sidenav">
+<!-- <nav class="sidenav">
     <ul class="nav-list">
         <a class="nav-link">Link 1</a>
         <a class="nav-link">Link 2</a>
@@ -11,4 +11,13 @@
         <a class="nav-link active">Link 9</a>
         <a class="nav-link">Link 10</a>
     </ul>
-</nav>
+</nav> -->
+<ul cds-list>
+    <li *ngFor="let file of username">
+        <cds-icon shape="folder" solid></cds-icon>
+        {{file}}
+    </li>
+    <!-- <li>The five boxing wizards jump quickly</li>
+    <li>The five boxing wizards jump quickly</li>
+    <li>The five boxing wizards jump quickly</li> -->
+</ul>

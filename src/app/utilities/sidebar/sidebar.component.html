@@ -7,15 +7,15 @@
                 <cds-icon [attr.shape]="file.icon" solid></cds-icon> {{file.name}}
                 <ng-template [(clrIfExpanded)]="file.expanded">
                     <clr-tree-node *ngFor="let fil of file.files" class="node_children"
-                        (mouseover)="treeNodeOnHover($event)" (mouseout)="treeNodeOutHover($event)"
+                        (mouseover)="treeNodeOnHover($event,fil.style)" (mouseout)="treeNodeOutHover($event,fil.style)"
                         (dblclick)="openFile(fil.name, fil.style); activeNode=fil "
                         [ngClass]="{ 'background-highlight': activeNode === fil }">
                         <cds-icon [attr.shape]="fil.icon" solid></cds-icon>
-                        {{fil.name}}&nbsp; &nbsp;
-                        <span id="{{fil.style}}" (click)="saveLayout(fil.style);"
-                            style="font-size:16px;margin-top: -8px; visibility: hidden;">
-                            ...
-                        </span>
+                        {{fil.name}}&nbsp;&nbsp;
+                        <button class="{{fil.style}}" (click)="saveLayout(fil.style,fil.name);"
+                            style="font-size: large; height:25px; visibility: hidden;">
+                        </button>
+                        <!-- <cds-icon shape="bars" style="visibility: hidden;" class="{{fil.style}}"></cds-icon> -->
                     </clr-tree-node>
                 </ng-template>
             </clr-tree-node>

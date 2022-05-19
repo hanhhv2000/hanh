@@ -43,9 +43,12 @@
     "@clr/ui": "^12.0.15",
     "@webcomponents/webcomponentsjs": "^2.6.0",
     "angular-gridster2": "^12.1.1",
+    "angular-notifier": "^10.0.0",
     "axios": "^0.27.2",
     "fix-webm-duration": "^1.0.5",
     "moment": "^2.29.1",
+    "ngx-toastr": "^14.3.0",
+    "socket.io": "^4.5.1",
     "webchimera.js": "^0.2.7"
   },
   "devDependencies": {

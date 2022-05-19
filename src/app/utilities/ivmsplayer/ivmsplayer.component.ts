@@ -14,14 +14,14 @@ import fixWebmDuration from "fix-webm-duration";
 export class IvmsplayerComponent implements OnInit {
 
   @Input() config: {
-    url: string;          //api/cameras/status?orgId=superorg
-    videoID: string;      //api/cameras/all?orgId=superorg
-    videoName: string;    //api/cameras/all?orgId=superorg
-    isPlayback: boolean;  //false
-    autoPlay: boolean;    //false
-    autoRestart: boolean; //false
-    service: string;      //hls
-    isPTZ: boolean        //api/cameras/all?orgId=superorg
+    url: string;
+    videoID: string;
+    videoName: string;
+    isPlayback: boolean;
+    autoPlay: boolean;
+    autoRestart: boolean;
+    service: string;
+    isPTZ: boolean
   };
 
   //LIBRAY SETUP
@@ -95,13 +95,21 @@ export class IvmsplayerComponent implements OnInit {
   private controlIconSize = '15px';
   private isPTZShown = false
   private isPlayerInitialized = null
-
+  private playtimeNumber = 0;
+  private playtimeCounter = null;
+  private defaultRefreshPlayerTime = 3600000; 
   constructor(private el: ElementRef, private zone: NgZone, public host: ElementRef<HTMLElement>) { }
 
+  refreshPlayer() {
+    console.log('Player has run over ' + this.defaultRefreshPlayerTime)
+    this.pauseVideo();
+    setTimeout(() => {
+      this.togglePlay();
+    }, 5000);   
+  }
   ngOnInit(): void {
     this.setDefaultInput();
   }
-
   setDefaultInput() {
     if (this.config.autoPlay == null)
       this.config.autoPlay = false;
@@ -113,7 +121,7 @@ export class IvmsplayerComponent implements OnInit {
       this.config.isPlayback = false;
   }
 
-  ngAfterViewInit() {
+  styleSetup() {
     let self = this
     document.addEventListener("visibilitychange", function (this) {
       if (document.visibilityState === 'visible') {
@@ -487,10 +495,13 @@ export class IvmsplayerComponent implements OnInit {
    `;
 
     this.createStyle(style);
+  }
 
+  uiAndLibsBinding() {
     this.canvas = document.getElementById(this.config.videoID);
     // this.renderContext = window.nw.require("webgl-video-renderer").setupCanvas(this.canvas);
     this.renderContext = setupCanvas(this.canvas);
+    // console.log(this.renderContext.gl.getSupportedExtensions());
     console.log('Status of renderConetxt', this.renderContext)
     // this.renderer = window.nw.require("wcjs-renderer");
     // console.log('Status of render', this.renderer);
@@ -525,7 +536,11 @@ export class IvmsplayerComponent implements OnInit {
     setTimeout(() => {
       this.speedBtns = document.querySelectorAll(`.${this.config.videoID}-speed-item`);
     }, 1000);
+  }
 
+  ngAfterViewInit() {
+    this.styleSetup();
+    this.uiAndLibsBinding();
     if (this.config.autoPlay)
       this.togglePlay()
   }
@@ -651,6 +666,12 @@ export class IvmsplayerComponent implements OnInit {
       this.webChimeraPlayer.onStopped =
         function () {
           console.log('Player has been stopped ----------------');
+          if(self.playtimeCounter!=null && !self.config.isPlayback)
+          {
+            clearInterval(self.playtimeCounter);
+            self.playtimeNumber = 0;
+          }
+
           self.zone.run(() => {
             self.statusTxt = self.statusConfig.end.text
             self.changeStatusIconColor('end')
@@ -669,11 +690,22 @@ export class IvmsplayerComponent implements OnInit {
         }
       this.webChimeraPlayer.onPlaying =
         function () {
+
+          if(self.playtimeCounter !=null && !self.config.isPlayback)
+          {
+            clearInterval(self.playtimeCounter);
+            self.playtimeNumber = 0;          
+          }
+          self.playtimeCounter = setInterval(function(){
+            self.playtimeNumber+=1000;
+            if(self.playtimeNumber == self.defaultRefreshPlayerTime)
+            self.refreshPlayer();
+          }, 1000);
+
           console.log('Start Playing ------------------------------------');
           self.zone.run(() => {
             self.statusTxt = self.statusConfig.running.text
             self.changeStatusIconColor('running')
-
           });
           self.currentFrame = null;
           self.previousFrame = null;
@@ -684,7 +716,6 @@ export class IvmsplayerComponent implements OnInit {
             if (!self.config.isPlayback && self.config.autoRestart)
               self.checkInterval();
           }, 10000);
-
         }
       this.webChimeraPlayer.onEndReached = function () {
         console.log('End of file');
@@ -733,7 +764,12 @@ export class IvmsplayerComponent implements OnInit {
         }
       this.webChimeraPlayer.onPaused =
         function () {
-          console.log('Player đã paused do luồng bị ngừng nhưng hls vẫn chạy')
+          console.log('Player đã paused do luồng bị ngừng nhưng hls vẫn chạy');
+          if(self.playtimeCounter !=null && !self.config.isPlayback)
+          {
+            clearInterval(self.playtimeCounter);
+            self.playtimeNumber = 0;
+          }
         }
       this.webChimeraPlayer.onEncounteredError =
         function (error) {
@@ -787,7 +823,6 @@ export class IvmsplayerComponent implements OnInit {
       }
     }
     this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
-
   };
   private createStyle(style: string): void {
     const styleElement = document.createElement('style');
@@ -795,8 +830,12 @@ export class IvmsplayerComponent implements OnInit {
     this.el.nativeElement.appendChild(styleElement);
   }
   ngOnDestroy() {
-    console.log('Player is about to be removed')
-    this.renderContext.gl.getExtension('WEBGL_lose_context').loseContext();
+    console.log('Player is about to be removed');
+    try {
+      this.renderContext.gl.getExtension('WEBGL_lose_context').loseContext();
+    } catch (error) {
+      console.log(error)
+    }
     this.pauseVideo();
   }
   restartPlayer() {
@@ -996,6 +1035,7 @@ export class IvmsplayerComponent implements OnInit {
           try {
             this.statusIcon.style.backgroundColor = this.statusConfig.stop.iconColor
           } catch (error) {
+            console.log(error)
           }
           break;
         case "restarting":

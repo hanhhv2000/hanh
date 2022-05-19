@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Subject } from 'rxjs';
-import { change_icon, resize_scr, ShareData, spiner_sig } from '../pages/share-data';
+import { change_icon, resize_scr, ShareData, share_layoutConfigCam, spiner_sig, userInformation } from '../pages/share-data';
 
 @Injectable({
   providedIn: 'root'
@@ -22,6 +22,28 @@ export class ShareDataService {
   sigchangeIcon: change_icon = {
     sigchangeicon: false
   }
+  layoutConfigCam: share_layoutConfigCam = {
+    cols: 0,
+    rows: 0,
+    dashboard: [],
+    playerConfig: [],
+    Name: '',
+    Id: '',
+    status: false
+  }
+  userInfo: userInformation = {
+    username: '',
+    name: "",
+    phoneNumber: "",
+    email: "",
+    orgId: "",
+    roleIds: [],
+    birthday: "",
+    userData: {},
+    status: ""
+  }
+  tamLayout: any = [];
+
 
   private detailSource = new BehaviorSubject<ShareData>(this.sharedData);
   private detailSig = new BehaviorSubject<spiner_sig>(this.spinerData);
@@ -31,6 +53,7 @@ export class ShareDataService {
   currentDetail = new Subject();
   constructor() { }
 
+  //private layoutConfigCam = new <ShareData>this.sharedData
   changeDetail(sharedData: ShareData) {
     this.detailSource.next(sharedData);
   }

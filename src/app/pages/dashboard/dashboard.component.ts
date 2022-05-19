@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { GridsterConfig, GridsterItem }  from 'angular-gridster2';
+import { GridsterConfig, GridsterItem } from 'angular-gridster2';
 import { Subscription } from 'rxjs';
 import { GeneralService } from 'src/app/services/general.service';
 import { ShareDataService } from '../share-data.service';
@@ -12,21 +12,17 @@ import { ShareDataService } from '../share-data.service';
 export class DashboardComponent implements OnInit {
   options: GridsterConfig;
   dashboard: Array<GridsterItem>;
-  data =[];
-
-
+  data = [];
   subscription: Subscription;
   sideBarOpen = false;
   downloadingFile: boolean = true;
   khoa: any = [];
-  
-  constructor(private ser: ShareDataService) {   
+
+  constructor(private ser: ShareDataService) {
     this.subscription = this.ser.currentDetail.subscribe(data => {
-     this.khoa = <any>data;
+      this.khoa = <any>data;
       if (this.khoa.signal) {
         this.downloadingFile = false;
-        //this.GridDefault();
-        // console.log(this.khoa.signal);
       }
     });
   }
@@ -46,8 +42,8 @@ export class DashboardComponent implements OnInit {
     };
 
     this.dashboard = [
-      {cols: 2, rows: 1, y: 0, x: 0},
-      {cols: 2, rows: 2, y: 0, x: 2}
+      { cols: 2, rows: 1, y: 0, x: 0 },
+      { cols: 2, rows: 2, y: 0, x: 2 }
     ];
   }
 

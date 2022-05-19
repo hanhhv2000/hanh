@@ -88,14 +88,15 @@ export class HeaderComponent implements OnInit, AfterViewInit {
       divnode[i].setAttribute('style', 'height:26px');
       // divnode[i].setAttribute('onmouseover', "this.style.visibility='visible';")
 
-      // divnode[i].addEventListener('onmouseover', (e) => {
-      //   console.log(e);
-      // });
-      divnode[i].setAttribute('onmouseout', "get_element($event);")
+      // divnode[i].addEventListener('mouseover', function (e) {
+      //   console.log(e.target)
+      // }, false);
+      //  divnode[i].setAttribute('onmouseover', 'this.get_element(this)')
       treenode[i].setAttribute('style', 'height: 26px');
       btnnode[i].addEventListener('click', this.btn_onclick.bind(this));
       if (t === "true") {
         node[i].setAttribute('direction', 'right');
+        // console.log(node[i].classList);
       }
       else {
         node[i].setAttribute('direction', 'up');
@@ -105,7 +106,7 @@ export class HeaderComponent implements OnInit, AfterViewInit {
     let groupnode = document.getElementsByClassName('nav-group-trigger');
     for (let j = 0; j < groupnode.length; j++) {
       let h = groupnode[j].getAttribute('aria-expanded');
-      console.log(h);
+      // console.log(h);
       groupnode_icon[j].setAttribute('shape', 'play');
       groupnode_icon[j].setAttribute('solid', 'true');
       groupnode_icon[j].setAttribute('size', 'sm');
@@ -119,7 +120,7 @@ export class HeaderComponent implements OnInit, AfterViewInit {
   }
   public btn_onclick(event: any) {
     let chuoi = event.target.className;
-    console.log(chuoi);
+    //  console.log(chuoi);
     let s = chuoi.indexOf('ng-tns');
     let str = chuoi.substring(s);
     //console.log(str);
@@ -191,7 +192,10 @@ export class HeaderComponent implements OnInit, AfterViewInit {
   ngOnDestroy() {
     this.subscription.unsubscribe();
   }
-
+  get_element(e) {
+    let tag = e.classList;
+    console.log(tag)
+  }
   public doExpand(event: any) {
     // console.log(event.target);
     // let tam = document.getElementsByTagName("BUTTON")[0];

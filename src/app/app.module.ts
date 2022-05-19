@@ -36,6 +36,7 @@ import '@cds/core/radio/register.js';
 import '@clr/icons';
 import '@cds/core/select/register.js';
 
+import { ToastrModule } from 'ngx-toastr';
 
 //import { SidebarComponent } from './utilities/sidebar/sidebar.component';
 
@@ -60,6 +61,12 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     UtilitiesModule,
     FormsModule,
     ClarityModule,
+    ToastrModule.forRoot({
+      timeOut: 3000,
+      positionClass: 'toast-top-right',
+      preventDuplicates: true,
+
+    })
     //SidebarComponent
     //ClrFormsNextModule
     //ClarityIcons

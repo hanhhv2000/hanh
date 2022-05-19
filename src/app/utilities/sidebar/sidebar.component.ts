@@ -1,10 +1,12 @@
-import { Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/core';
-import { targetIcon } from '@cds/core/icon';
+import { Component, OnInit } from '@angular/core';
+//import * as console from 'console';
+import { ToastrService } from 'ngx-toastr';
+//import { targetIcon} from '@cds/core/icon';
 //import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 //import { ApiservicesService } from 'src/app/services/api.service';
 
-import { Config_Cam, ShareData, spiner_sig } from 'src/app/pages/share-data';
+import { Config_Cam, ShareData, share_layoutConfigCam, spiner_sig } from 'src/app/pages/share-data';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 // import { Router } from '@angular/router';
@@ -453,8 +455,11 @@ export class SidebarComponent implements OnInit {
   CamUrlList: any = [];
   responseData: any = [];
   transferData: any = [];
-  preset: ShareData;
+  preset: share_layoutConfigCam;
   khoa: ShareData
+  username: any = [];
+  data: any = [];
+
 
   //-----------------config Cam------------------------------
   Cam_Config: Config_Cam = {
@@ -467,10 +472,21 @@ export class SidebarComponent implements OnInit {
     service: 'hls',      //hls
     isPTZ: false
   }
+  // userInfo: any = {
+  //   "username": "super1",
+  //   "name": "test",
+  //   "phoneNumber": "0909897899",
+  //   "email": "hn162@yopmail.com",
+  //   "orgId": "superOrg",
+  //   "roleIds": ["super_admin"],
+  //   "birthday": "01/01/1990",
+  //   "userData": '',
+  //   "status": "mở"
+  // }
   //--------------------------------------------------
   camConfig: any = [];
 
-  constructor(private ser: ShareDataService, private api: ApiService) { }
+  constructor(private ser: ShareDataService, private api: ApiService, private toast: ToastrService, private shared: ShareDataService) { }
   camUrl = this.api.APIUrl;
   ShareData: ShareData;
   subscription: Subscription;
@@ -489,7 +505,8 @@ export class SidebarComponent implements OnInit {
       this.camList = JSON.parse(this.responseData[1].metaValue);
       this.dashboardList = JSON.parse(this.responseData[0].metaValue);
     }
-    // console.log(this.dashboardList);
+
+
     //this.refreshLayout();
     if (this.configList.length === 0) {
       this.configList = await this.refreshConfig();
@@ -500,7 +517,7 @@ export class SidebarComponent implements OnInit {
       //  console.log(this.CamUrlList);
       this.transferData = await this.getcam_config(this.configList, this.CamUrlList);
     }
-
+    await this.get_userData();
     //console.log(this.camConfig);
   }
   public refreshLayout(): any {
@@ -511,8 +528,6 @@ export class SidebarComponent implements OnInit {
   }
   public refreshConfig(): any {
     return this.api.httpCall(this.camUrl + this.api.apiLists.camToOrg, {}, {}, 'get').then(res => {
-      //this.configList = res;
-      // console.log(res);
       return res;
     });
   }
@@ -544,12 +559,28 @@ export class SidebarComponent implements OnInit {
     }
     if (this.camConfig.length > 0) {
       this.trans_sig_pin(true);
-      //  console.log(this.camConfig)
+      // console.log(this.camConfig)
     }
     return this.camConfig;
   }
 
+  private get_userData(): any {
+    this.api.httpCall(this.camUrl + this.api.apiLists.get_username, {}, {}, 'get').then(res => {
+      let obj = <any>res
+      delete obj.createdBy
+      delete obj.createdOn
+      delete obj.hashedPassword
+      delete obj.modifiedOn
+      this.shared.userInfo = obj;
+      //   console.log(this.username);
+      // console.log(this.layout);
+      //     console.log(this.shared.userInfo);
+      //    res;
+
+    });
+  }
   ngAfterViewInit() {
+    // console.log(this.shared.userInfo);
 
   }
 
@@ -1941,36 +1972,74 @@ export class SidebarComponent implements OnInit {
   //   }
   // ];
   openFile(ten: string, fileName: string) {
-
-    let new_data = new ShareData();
+    let new_data = new share_layoutConfigCam();
+    let tam_playCof: any = [];
+    let t: number = 0;
     this.objLayout = this.get_opt_grid(fileName); //this.create_opt_camera(fileName);
-    // console.log(fileName);
-    new_data.playerConfig = this.transferData;
+    if (this.objLayout['dashboard'].length <= this.transferData.length) {
+      t = this.objLayout['dashboard'].length;
+    }
+    else {
+      t = this.transferData.length;
+    }
+    for (let i = 0; i < t; i++) {
+      tam_playCof.push(this.transferData[i]);
+    }
+    new_data.playerConfig = tam_playCof;
     new_data.cols = this.objLayout['maxCols'];
     new_data.rows = this.objLayout['maxRows'];
     new_data.dashboard = this.objLayout['dashboard'];
-    //  this.get_opt_grid(fileName);
-    // if (ten === 'OK')
-    //   new_data.complete = true;
-    // else
-    //   new_data.complete = false;
-    //console.log(new_data);
-    // this.preset = new_data;
-    // this.ser.changeDetail(new_data);
+    new_data.Id = fileName;
+    new_data.Name = ten;
+    this.shared.layoutConfigCam = new_data;
+    //  console.log(this.preset);
+    // console.log(this.shared.layoutConfigCam);
     this.ser.currentDetail.next(new_data);
-
   }
   private trans_sig_pin(sig: boolean) {
     let new_sig = new spiner_sig();
     new_sig.signal = sig;
     this.ser.currentDetail.next(new_sig);
-    console.log(new_sig);
+    // console.log(new_sig);
   }
   ngOnDestroy() {
     //this.subscription.unsubscribe();
   }
-  saveLayout(LayoutName: string): any {
-    console.log('đang save: ' + LayoutName);
+  saveLayout(LayoutName: string, Name: string): any {
+    //console.log('đang save: ' + LayoutName);
+    let d: any = [];
+    d.push('super_admin');
+    this.data.push(this.shared.layoutConfigCam);
+    this.shared.userInfo['userData'] = JSON.stringify({ "data": this.data });
+    this.shared.userInfo.roleIds = d;
+    // this.userInfo['userData'].push(JSON.stringify(data));
+    let chuoi = JSON.stringify(this.shared.userInfo);
+    console.log(chuoi);
+    //console.log(data);
+
+    this.api.httpCall(this.camUrl + this.api.apiLists.tao_Layout, {}, chuoi, 'post').then(res => {
+
+      res
+      console.log(res);
+      //   // if (res['msg'] == "Successful") {
+      //   //   //  console.log(res['msg'])
+      //   //   this.toast.success('Tạo Layout mới thành công!', 'Thông báo', {
+      //   //     // timeOut: 3000,
+      //   //     tapToDismiss: true
+      //   //   })
+      //   // } else {
+      //   //   console.log(res['msg']);
+      //   //   this.toast.error('Tạo Layout không thành công!', 'Lỗi', {
+      //   //     // timeOut: 3000,
+      //   //     tapToDismiss: true
+      //   //   })
+      //   // }
+      //   //   //this.refreshSerrList();
+      //   // }).catch(err => {
+      //   //   // console.log('Lỗi hệ thống')
+      //   // //  this.toastrService.danger(err['error'], 'Thông báo', { duration: this.duration + 2000 })
+      //   //   console.log(err)
+    })
   }
   scrollTo(className: string): void {
 
@@ -1981,37 +2050,30 @@ export class SidebarComponent implements OnInit {
     // console.log(elementList_);
     // element.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-  // setFileActive(dir: any, fileName: string) {
-  //   dir.active = fileName === "";
-  //   for (const file of dir.files) {
-  //     if (file.name === fileName) {
-  //       file.active = true;
-  //     } else {
-  //       file.active = false;
-  //     }
-  //   }
+  // get_element(e) {
+  //   console.log(e)
   // }
-
-  get_element(e) {
-    console.log(e)
-  }
-  treeNodeOnHover(e) {
+  treeNodeOnHover(e, id) {
     let tag = e.fromElement;
-    let t = tag.classList
-    for (let i = 0; i < t.length; i++) {
-      if (t[i] === 'clr-treenode-content') {
+    let t = e.target.className;// tag.classList.value;
+    let s = t.indexOf('ng-tns');
+    let str = t.substring(s);
 
-      }
-    }
-    //tag.removeAttribute("hidden");
-    //let t = tag[0].getElementsByTagName('span')
-    console.log(t)
+    let c = document.getElementsByClassName(str + ' ' + id);
+    //  console.log(c);
+    if (c.length > 0)
+      c[0].setAttribute('style', 'visibility:visible');
+
   }
-  treeNodeOutHover(e) {
-    let tag = e.fromElement;
-    let t = tag.classList;
-    //let t = tag[0].getElementsByTagName('span')
-    //tag.removeAttribute("hidden");
-    console.log(t)
+  treeNodeOutHover(e, id) {
+    // let tag = e.fromElement;
+    let t = e.target.className;// tag.classList.value;
+    let s = t.indexOf('ng-tns');
+    let str = t.substring(s);
+
+    let c = document.getElementsByClassName(str + ' ' + id);
+    //  console.log(c);
+    if (c.length > 0)
+      c[0].setAttribute('style', 'visibility:hidden');
   }
 }
