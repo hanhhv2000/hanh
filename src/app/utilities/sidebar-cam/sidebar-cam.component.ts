@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { share_layoutConfigCam } from 'src/app/pages/share-data';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 
@@ -10,32 +11,79 @@ import { ApiService } from 'src/app/services/api.service';
 export class SidebarCamComponent implements OnInit {
   username: any = [];
   layout: any = [];
+  objLayout: any = [];
 
-  constructor(private api: ApiService, private shareData: ShareDataService) { }
+  constructor(private api: ApiService, private shareData: ShareDataService, private ser: ShareDataService) { }
   camUrl: string = this.api.APIUrl;
 
   ngOnInit(): void {
     // this.username = this.shareData.userInfo.userData;
     let data = this.shareData.userInfo.userData;
-    console.log(this.shareData.userInfo);
+    // console.log(this.shareData.userInfo);
 
+    const keys = Object.keys(data['data'][0]);
     console.log(data['data']);
-
+    console.log(keys);
+    for (let i = 0; i < data['data'].length; i++) {
+      this.username.push(data['data'][i]);
+    }
   }
-  // private get_userData(): any {
-  //   this.api.httpCall(this.camUrl + this.api.apiLists.get_username, {}, {}, 'get').then(res => {
-  //     let obj = <any>res
-  //     // this.username = Object.keys(obj.userData);
-  //     this.username.push(obj['userData']['metaId']);
-  //     this.layout.push(obj['userData']['metaValue']);
-  //     // break;
-  //     this.shareData.userInfo = obj;
-  //     console.log(this.username);
-  //     console.log(this.layout);
-  //     console.log(this.shareData.userInfo);
-  //     //    res;
+  LayoutToCam(id: string, ten: string, el) {
+    let new_data = new share_layoutConfigCam();
+    let cols = 0, rows = 0;
+    let dashboard: any = [];
+    // let ele = el.target.className;
+    // console.log(ele);
+    let element = document.getElementsByClassName(el.target.className);
+    // //  console.log(element);
+    element[0].addEventListener('mousedown', function (e) { e.preventDefault(); }, false);
+    // element[0].setAttribute('onmouseover', "this.style.cursor = pointer");
+    let layoutItem = this.shareData.userInfo.userData['data'];
+    let tam_playCof: any = [];
+    let t: number = 0;
+    for (let i = 0; i < layoutItem.length; i++) {
+      if (layoutItem[i].Id === id) {
+        dashboard = layoutItem[i].dashboard;
+        tam_playCof = layoutItem[i].playerConfig;
+        cols = layoutItem[i].cols;
+        rows = layoutItem[i].rows;
+        break
+      }
+    }
+    new_data.playerConfig = tam_playCof;
+    new_data.cols = cols;
+    new_data.rows = rows;
+    new_data.dashboard = dashboard;
+    new_data.Id = id;
+    new_data.Name = ten;
+    // this.shared.layoutConfigCam = new_data;
+    // console.log(new_data);
+    // // console.log(this.shared.layoutConfigCam);
+    this.ser.currentDetail.next(new_data);
+  }
+  onMouseDown(e: MouseEvent) {
+    if (e.detail > 1) e.preventDefault();
+  }
+  ListOnHover(e, Id) {
+    //  let tag = e.fromElement;
+    let t = e.target.className;// tag.classList.value;
+    let s = t.indexOf('ng-tns');
+    let str = t.substring(s);
 
-  //   });
-  // }
+    let c = document.getElementsByClassName(str + ' ' + Id);
+    console.log(t, str, c);
+    if (c.length > 0)
+      c[0].setAttribute('style', 'visibility:visible');
+  }
+  ListOutHover(e, Id) {
+    let t = e.target.className;// tag.classList.value;
+    let s = t.indexOf('ng-tns');
+    let str = t.substring(s);
+
+    let c = document.getElementsByClassName(str + ' ' + Id);
+    //  console.log(c);
+    if (c.length > 0)
+      c[0].setAttribute('style', 'visibility:hidden');
+  }
 
 }

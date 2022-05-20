@@ -1971,10 +1971,15 @@ export class SidebarComponent implements OnInit {
   //     autoRestart: false
   //   }
   // ];
-  openFile(ten: string, fileName: string) {
+  openFile(ten: string, fileName: string, ele) {
     let new_data = new share_layoutConfigCam();
     let tam_playCof: any = [];
     let t: number = 0;
+
+    let element = document.getElementsByClassName(ele.target.className);
+    console.log(element);
+    element[0].addEventListener('mousedown', function (e) { e.preventDefault(); }, false);
+
     this.objLayout = this.get_opt_grid(fileName); //this.create_opt_camera(fileName);
     if (this.objLayout['dashboard'].length <= this.transferData.length) {
       t = this.objLayout['dashboard'].length;

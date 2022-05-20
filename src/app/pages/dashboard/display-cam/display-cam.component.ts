@@ -138,7 +138,7 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
   ReceiveData() {
     this.subscription = this.ser.currentDetail.subscribe(data => {
       // this.data = <any>data
-      // console.log(this.data);
+      //  console.log(data);
       var s = Object.keys(data).find((key) => { return data[key] });
       // console.log(s);
       // if (s === 'signal') {

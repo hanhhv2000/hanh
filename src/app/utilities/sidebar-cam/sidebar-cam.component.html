@@ -13,9 +13,16 @@
     </ul>
 </nav> -->
 <ul cds-list>
-    <li *ngFor="let file of username">
+    <li *ngFor="let file of username" (mouseover)="ListOnHover($event,file.Id)"
+        (mouseout)="ListOutHover($event,file.Id)"
+        (dblclick)="LayoutToCam(file.Id, file.Name,$event); activeNode=file.Id"
+        [ngClass]="{ 'background-highlight': activeNode === file.Id }">
         <cds-icon shape="folder" solid></cds-icon>
-        {{file}}
+        {{file.Name}} &nbsp; &nbsp;
+        <button class="{{file.Id}}" (click)="saveLayout(file.Id, file.Name);"
+            style="font-size: large; height:25px; visibility: hidden;">
+            <cds-icon shape="folder" solid></cds-icon>
+        </button>
     </li>
     <!-- <li>The five boxing wizards jump quickly</li>
     <li>The five boxing wizards jump quickly</li>

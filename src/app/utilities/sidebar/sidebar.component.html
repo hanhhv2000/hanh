@@ -8,7 +8,7 @@
                 <ng-template [(clrIfExpanded)]="file.expanded">
                     <clr-tree-node *ngFor="let fil of file.files" class="node_children"
                         (mouseover)="treeNodeOnHover($event,fil.style)" (mouseout)="treeNodeOutHover($event,fil.style)"
-                        (dblclick)="openFile(fil.name, fil.style); activeNode=fil "
+                        (dblclick)="openFile(fil.name, fil.style,$event); activeNode=fil "
                         [ngClass]="{ 'background-highlight': activeNode === fil }">
                         <cds-icon [attr.shape]="fil.icon" solid></cds-icon>
                         {{fil.name}}&nbsp;&nbsp;

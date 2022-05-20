@@ -5,6 +5,11 @@
 
 }
 
-ul li {
+/* ul li {
     list-style: none;
+} */
+
+.background-highlight {
+    background: #737373;
+    border: 0px;
 }
