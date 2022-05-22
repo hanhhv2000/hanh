@@ -1,17 +1,3 @@
-<!-- <nav class="sidenav">
-    <ul class="nav-list">
-        <a class="nav-link">Link 1</a>
-        <a class="nav-link">Link 2</a>
-        <a class="nav-link active">Link 3</a>
-        <a class="nav-link">Link 4</a>
-        <a class="nav-link">Link 5</a>
-        <a class="nav-link">Link 6</a>
-        <a class="nav-link">Link 7</a>
-        <a class="nav-link">Link 8</a>
-        <a class="nav-link active">Link 9</a>
-        <a class="nav-link">Link 10</a>
-    </ul>
-</nav> -->
 <ul cds-list>
     <li *ngFor="let file of username" (mouseover)="ListOnHover($event,file.Id)"
         (mouseout)="ListOutHover($event,file.Id)"
@@ -19,12 +5,15 @@
         [ngClass]="{ 'background-highlight': activeNode === file.Id }">
         <cds-icon shape="folder" solid></cds-icon>
         {{file.Name}} &nbsp; &nbsp;
-        <button class="{{file.Id}}" (click)="saveLayout(file.Id, file.Name);"
+        <cds-icon-button size="sm" class="ng_{{file.Id}}" (click)="modal.open(file.Id, file.Name);"
+        style="visibility: hidden;">
+            <cds-icon shape="window-close"></cds-icon>
+        </cds-icon-button>
+        <!-- <button class="ng_{{file.Id}}" (click)="saveLayout(file.Id, file.Name);"
             style="font-size: large; height:25px; visibility: hidden;">
-            <cds-icon shape="folder" solid></cds-icon>
-        </button>
+            <cds-icon shape="window-close" solid></cds-icon>
+        </button> -->
     </li>
-    <!-- <li>The five boxing wizards jump quickly</li>
-    <li>The five boxing wizards jump quickly</li>
-    <li>The five boxing wizards jump quickly</li> -->
+  
 </ul>
+<!-- <app-confirm></app-confirm> -->

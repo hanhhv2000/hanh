@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { ConfirmComponent } from 'src/app/pages/dashboard/confirm/confirm.component';
 import { share_layoutConfigCam } from 'src/app/pages/share-data';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
@@ -15,19 +16,26 @@ export class SidebarCamComponent implements OnInit {
 
   constructor(private api: ApiService, private shareData: ShareDataService, private ser: ShareDataService) { }
   camUrl: string = this.api.APIUrl;
+  @ViewChild(ConfirmComponent) modal: ConfirmComponent;
 
   ngOnInit(): void {
     // this.username = this.shareData.userInfo.userData;
-    let data = this.shareData.userInfo.userData;
-    // console.log(this.shareData.userInfo);
+  //   let data = this.shareData.userInfo.userData;
+  //  // console.log(this.shareData.userInfo.userData);
 
-    const keys = Object.keys(data['data'][0]);
-    console.log(data['data']);
-    console.log(keys);
-    for (let i = 0; i < data['data'].length; i++) {
-      this.username.push(data['data'][i]);
-    }
+  //   const keys = Object.keys(data['data'][0]);
+  //  for (let i = 0; i < data['data'].length; i++) {
+  //     this.username.push(data['data'][i]);
+  //   }
+  this.refresh_userInfor();
   }
+refresh_userInfor(){
+  let data = this.shareData.userInfo.userData;
+  for (let i = 0; i < data['data'].length; i++) {
+    this.username.push(data['data'][i]);
+  }
+}
+
   LayoutToCam(id: string, ten: string, el) {
     let new_data = new share_layoutConfigCam();
     let cols = 0, rows = 0;
@@ -65,25 +73,23 @@ export class SidebarCamComponent implements OnInit {
     if (e.detail > 1) e.preventDefault();
   }
   ListOnHover(e, Id) {
-    //  let tag = e.fromElement;
-    let t = e.target.className;// tag.classList.value;
-    let s = t.indexOf('ng-tns');
-    let str = t.substring(s);
-
-    let c = document.getElementsByClassName(str + ' ' + Id);
-    console.log(t, str, c);
+    
+    let c = document.getElementsByClassName('ng_'+Id);
+    //console.log(t, str, c);
     if (c.length > 0)
       c[0].setAttribute('style', 'visibility:visible');
   }
   ListOutHover(e, Id) {
-    let t = e.target.className;// tag.classList.value;
-    let s = t.indexOf('ng-tns');
-    let str = t.substring(s);
-
-    let c = document.getElementsByClassName(str + ' ' + Id);
+    
+    let c = document.getElementsByClassName('ng_'+Id);
     //  console.log(c);
     if (c.length > 0)
       c[0].setAttribute('style', 'visibility:hidden');
   }
+  // deleteLayout(id,name)
+  // {
+
+  // }
+  
 
 }

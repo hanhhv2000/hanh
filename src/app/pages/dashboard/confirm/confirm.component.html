@@ -1,0 +1,26 @@
+<!-- <cds-demo popover [(clrModalOpen)]="show">
+    <cds-modal _demo-mode aria-labelledby="default-modal-title">
+        <cds-modal-header>
+            <h3 cds-text="section" cds-first-focus id="default-modal-title">Modal Example</h3>
+        </cds-modal-header>
+        <cds-modal-content>
+            <p cds-text="body">Bạn có chắc chắn xóa ?</p>
+        </cds-modal-content>
+        <cds-modal-actions>
+            <cds-button action="outline" (click)="cancel()">Cancel</cds-button>
+            <cds-button (click)="submit()">OK</cds-button>
+        </cds-modal-actions>
+    </cds-modal>
+</cds-demo> -->
+<clr-modal [(clrModalOpen)]="show">
+    <div class="modal-title">Edit user</div>
+
+    <div class="modal-body">
+        <p cds-text="body">Bạn có chắc chắn xóa ?</p>
+    </div>
+
+    <div class="modal-footer">
+        <button (click)="cancel()" class="btn btn-default">Cancel</button>
+        <button (click)="submit()" class="btn btn-primary">OK</button>
+    </div>
+</clr-modal>

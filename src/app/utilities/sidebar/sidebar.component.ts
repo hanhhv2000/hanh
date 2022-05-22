@@ -574,7 +574,7 @@ export class SidebarComponent implements OnInit {
       this.shared.userInfo = obj;
       //   console.log(this.username);
       // console.log(this.layout);
-      //     console.log(this.shared.userInfo);
+    //  console.log(this.shared.userInfo);
       //    res;
 
     });
@@ -1977,7 +1977,7 @@ export class SidebarComponent implements OnInit {
     let t: number = 0;
 
     let element = document.getElementsByClassName(ele.target.className);
-    console.log(element);
+   // console.log(element);
     element[0].addEventListener('mousedown', function (e) { e.preventDefault(); }, false);
 
     this.objLayout = this.get_opt_grid(fileName); //this.create_opt_camera(fileName);
@@ -2013,38 +2013,77 @@ export class SidebarComponent implements OnInit {
   saveLayout(LayoutName: string, Name: string): any {
     //console.log('đang save: ' + LayoutName);
     let d: any = [];
+    let tam :boolean =false;
+    let chuoi: string='';
+    let d_data:any ={};
     d.push('super_admin');
     this.data.push(this.shared.layoutConfigCam);
-    this.shared.userInfo['userData'] = JSON.stringify({ "data": this.data });
     this.shared.userInfo.roleIds = d;
-    // this.userInfo['userData'].push(JSON.stringify(data));
-    let chuoi = JSON.stringify(this.shared.userInfo);
-    console.log(chuoi);
-    //console.log(data);
+  //  console.log(this.shared.layoutConfigCam.Id);
+    if(this.shared.layoutConfigCam.Id !==''  ){
+        let prev_userData = this.shared.userInfo.userData['data'];
+        if(prev_userData !== undefined){
+              for(let i= 0; i< prev_userData.length;i++)
+              {
+                if(prev_userData[i].Name=== Name && prev_userData[i].Id=== LayoutName)
+                {
+                  tam = true;
+                //  console.log('Trùng');
+                  this.toast.info('Layout đã có trong danh sách', 'Thông báo', {
+                    // timeOut: 3000,
+                    tapToDismiss: true
+                  })
+                  break;
+                }
+              }
+              if(!tam){
+              const obj = Object.assign({}, this.shared.layoutConfigCam); // convert arr to obj
+              this.shared.userInfo.userData['data'].push(obj);
+              }
+            // chuoi = JSON.stringify(prev_userData.push(this.shared.layoutConfigCam));
+        }else
+        {
+        //  console.log(prev_userData);
+          this.shared.userInfo['userData'] = JSON.stringify({ "data": this.data });
+          
+        }
+        chuoi = JSON.stringify(this.shared.userInfo);
+        console.log(JSON.parse(chuoi));
+        console.log(chuoi);
+        this.save_layout(chuoi);
+         
+      } else
+      {
+        this.toast.info('Chưa chọn Camera Layout ! ', 'Thông báo', {
+          // timeOut: 3000,
+          tapToDismiss: true
+        })
+      }
 
+  }
+  save_layout(chuoi: any){
     this.api.httpCall(this.camUrl + this.api.apiLists.tao_Layout, {}, chuoi, 'post').then(res => {
-
       res
       console.log(res);
-      //   // if (res['msg'] == "Successful") {
-      //   //   //  console.log(res['msg'])
-      //   //   this.toast.success('Tạo Layout mới thành công!', 'Thông báo', {
-      //   //     // timeOut: 3000,
-      //   //     tapToDismiss: true
-      //   //   })
-      //   // } else {
-      //   //   console.log(res['msg']);
-      //   //   this.toast.error('Tạo Layout không thành công!', 'Lỗi', {
-      //   //     // timeOut: 3000,
-      //   //     tapToDismiss: true
-      //   //   })
-      //   // }
-      //   //   //this.refreshSerrList();
-      //   // }).catch(err => {
-      //   //   // console.log('Lỗi hệ thống')
-      //   // //  this.toastrService.danger(err['error'], 'Thông báo', { duration: this.duration + 2000 })
-      //   //   console.log(err)
-    })
+        if (res['msg'] == "Successful") {
+          //  console.log(res['msg'])
+          this.toast.success('Tạo Layout mới thành công!', 'Thông báo', {
+            // timeOut: 3000,
+            tapToDismiss: true
+          })
+        } else {
+          console.log(res['msg']);
+          this.toast.error('Tạo Layout không thành công!', 'Lỗi', {
+            // timeOut: 3000,
+            tapToDismiss: true
+          })
+        }
+          //this.refreshSerrList();
+        }).catch(err => {
+          // console.log('Lỗi hệ thống')
+        //  this.toastrService.danger(err['error'], 'Thông báo', { duration: this.duration + 2000 })
+          console.log(err)
+    });
   }
   scrollTo(className: string): void {
 
