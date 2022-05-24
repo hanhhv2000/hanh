@@ -21,12 +21,13 @@
             "aot": true,
             "assets": [
               "src/favicon.ico",
-              "src/assets"
+              "src/assets",
+              "src/app-config.json"
             ],
             "styles": [
-              "src/styles.css",
               "./node_modules/@clr/icons/clr-icons.min.css",
-              "./node_modules/@clr/ui/clr-ui-dark.min.css"
+              "./node_modules/@clr/ui/clr-ui-dark.min.css",
+              "src/styles.css"
             ],
             "scripts": [
               "./node_modules/@webcomponents/webcomponentsjs/custom-elements-es5-adapter.js",
