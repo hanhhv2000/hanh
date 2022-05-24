@@ -1,130 +1,76 @@
-ul li {
-  list-style: none;
-}
-
-.head {
-  clr-vertical-nav {
-    // background-color: #172227;
-    // //background-color: #1b2a32;
-    // color: #f0f3f5;
-    font-size: 10px;
-    height: 100%;
-    overflow: auto;
-    padding-top: 0px;
-
-
-    // clr-vertical-nav-group {
-    //   background-color: #4d4d4d;
-
-    // }
-
-
-    //@error position: absolute;
-    // clr-vertical-nav-group {
-    //   max-height: 350px;
-    // }
-  }
-
-  clr-vertical-nav-group-children {
-
-    max-height: auto !important;
-    height: 30vh;
-    overflow-y: scroll;
-    // background-color: #172227;
-    z-index: -11;
-    //-webkit-overflow-scrolling: touch;
-    position: inherit;
-    display: contents;
-    flex: 0 0 auto;
-    //  visibility: visible;
-
-    // top: 50;
-    // right: 50;
-    // bottom: 50;
-    // left: 50;
-
-    // overflow: auto;
-    //position: absolute;
-  }
-
-  // :host {
-  //   display: flex;
-  //   flex: 0 0 auto;
-  //   order: -1;
-  // }
-
-  // .clr-vertical-nav .nav-group-content .nav-icon {
-  //   margin-left: 0.2rem;
-  // }
-  clr-vertical-nav>button.myClass {
-    // background: #999999;
-    //display: flex;
-    // flex: 0 0 auto;
-
-    // color: #cccccc;
-    // background: #404040;
-    // text-align: right !important;
-    cds-icon.nav-trigger-icon {
-      float: right;
-      display: block;
-    }
-  }
-
-
-
-  // app-sidebar {
-  //   // position: relative;
-  //  // max-height: 300px !important;
-  //   overflow-y: scroll;
-  //   z-index: -111;
-  // }
-
-  //clr-vertical-nav-group {
-
-  //}
-
-  // cds-icon {
-  //   color: whitesmoke;
-  // }
-
-
-
-
-
-  // background-color: #172227;
-  // color: #acbac3;
-
-  // .nav-group-content.ng-tns-c51-12 {
-  //   background-color: dimgray;
-  // }
-}
-
-::-webkit-scrollbar {
-  width: 11px;
-  /* width of the entire scrollbar */
-}
-
-::-webkit-scrollbar-track {
-  background: #999999;
-  /* color of the tracking area */
-}
-
-::-webkit-scrollbar-thumb {
-  background-color: #333333;
-  /* color of the scroll thumb */
-  border-radius: 10px;
-  /* roundness of the scroll thumb */
-  border: 1px solid whitesmoke;
-  /* creates padding around scroll thumb */
-}
-
-// clr-vertical-nav {
-//   .nav-group-content {
-//     background-color: dimgray;
-//     color: #acbac3;
-//   }
+// header {
+//   height: 30px !important;
+// }
+// ul li {
+//   list-style: none;
 // }
 
-div.nav-content {
-  padding-top: 0px;
-}
+// .head {
+//   clr-vertical-nav {
+//     font-size: 10px;
+//     height: 100%;
+//     overflow: auto;
+//     padding-top: 0px;
+
+//   }
+
+//   clr-vertical-nav-group-children {
+
+//     max-height: auto !important;
+//     height: 30vh;
+//     overflow-y: scroll;
+//     // background-color: #172227;
+//     z-index: -11;
+//     //-webkit-overflow-scrolling: touch;
+//     position: inherit;
+//     display: contents;
+//     flex: 0 0 auto;
+
+//   }
+
+
+//   clr-vertical-nav>button.myClass {
+//     // background: #999999;
+//     //display: flex;
+//     // flex: 0 0 auto;
+
+//     // color: #cccccc;
+//     // background: #404040;
+//     // text-align: right !important;
+//     cds-icon.nav-trigger-icon {
+//       float: right;
+//       display: block;
+//     }
+//   }
+
+// }
+
+// ::-webkit-scrollbar {
+//   width: 11px;
+//   /* width of the entire scrollbar */
+// }
+
+// ::-webkit-scrollbar-track {
+//   background: #999999;
+//   /* color of the tracking area */
+// }
+
+// ::-webkit-scrollbar-thumb {
+//   background-color: #333333;
+//   /* color of the scroll thumb */
+//   border-radius: 10px;
+//   /* roundness of the scroll thumb */
+//   border: 1px solid whitesmoke;
+//   /* creates padding around scroll thumb */
+// }
+
+// // clr-vertical-nav {
+// //   .nav-group-content {
+// //     background-color: dimgray;
+// //     color: #acbac3;
+// //   }
+// // }
+
+// div.nav-content {
+//   padding-top: 0px;
+// }

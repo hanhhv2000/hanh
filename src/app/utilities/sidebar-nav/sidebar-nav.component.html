@@ -1,0 +1,25 @@
+<!-- <div class="head"> -->
+<clr-vertical-nav class="vertical-nav" [clrVerticalNavCollapsible]="true" [clrVerticalNavCollapsed]="false">
+    <clr-vertical-nav-group>
+        <clr-icon shape="folder">
+        </clr-icon>&nbsp;Layouts
+        <!-- </span> -->
+        <clr-vertical-nav-group-children *clrIfExpanded="true">
+            <app-sidebar></app-sidebar>
+        </clr-vertical-nav-group-children>
+    </clr-vertical-nav-group>
+    <!-- <div class="nav-divider"></div> -->
+    <clr-vertical-nav-group>
+        <clr-icon shape="filter-grid-circle"></clr-icon>&nbsp;Channels
+        <clr-vertical-nav-group-children *clrIfExpanded="false">
+            <app-sidebar-cam></app-sidebar-cam>
+        </clr-vertical-nav-group-children>
+    </clr-vertical-nav-group>
+    <!-- <clr-vertical-nav-group routerLinkActive="active">
+            <clr-icon shape="line-chart" clrVerticalNavIcon></clr-icon>Integrations
+            <clr-vertical-nav-group-children *clrIfExpanded="false">
+                <a clrVerticalNavLink>Providers</a>
+            </clr-vertical-nav-group-children>
+        </clr-vertical-nav-group> -->
+</clr-vertical-nav>
+<!-- </div> -->

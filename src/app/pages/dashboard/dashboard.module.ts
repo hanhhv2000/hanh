@@ -7,6 +7,7 @@ import { VideoComponent } from './video/video.component';
 import { FormsModule } from '@angular/forms';
 import { GridsterModule } from 'angular-gridster2';
 import { DisplayCamComponent } from './display-cam/display-cam.component';
+import { ModalModule } from 'angular-custom-modal';
 
 //import { SpinnerpageComponent } from './spinnerpage/spinnerpage.component';
 
@@ -22,7 +23,8 @@ import { DisplayCamComponent } from './display-cam/display-cam.component';
     UtilitiesModule,
     DashboardRouting,
     FormsModule,
-    GridsterModule
+    GridsterModule,
+    ModalModule
   ],
   providers: [
   ],

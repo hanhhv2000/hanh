@@ -17,7 +17,9 @@ export class DashboardComponent implements OnInit {
   sideBarOpen = false;
   downloadingFile: boolean = true;
   khoa: any = [];
-
+  insideHTML = `<p>
+  abcxyz
+</p>`
   constructor(private ser: ShareDataService) {
     this.subscription = this.ser.currentDetail.subscribe(data => {
       this.khoa = <any>data;
@@ -27,6 +29,10 @@ export class DashboardComponent implements OnInit {
     });
   }
 
+  closeModal(myModal) {
+    myModal.close();
+    console.log('abc');
+  }
   itemChange(item, itemComponent) {
     console.info('itemChanged', item, itemComponent);
   }

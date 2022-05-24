@@ -5,6 +5,13 @@
     </div> -->
 <!-- <app-spinnerpage class="spinner" *ngIf="downloadingFile===true; else elseGrid"></app-spinnerpage>
 <ng-template #elseGrid> -->
+
+<!-- <button (click)="this.modal.openModal()">OpenModal</button>
+<app-confirm-modal #confirmModal (modalConfirmBtnHit)="modalHit($event)" [modalContent]="modalContent"
+    [modalTitle]="modalTitle">
+</app-confirm-modal> -->
+
+
 <gridster [options]="options" style="min-height:100%;">
     <gridster-item [item]="item" *ngFor="let item of dashboard;let indexOfelement=index;">
         <!-- <gridster-item class="button-holder"> -->

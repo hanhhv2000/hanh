@@ -1,27 +1,22 @@
-<!-- <cds-demo popover [(clrModalOpen)]="show">
-    <cds-modal _demo-mode aria-labelledby="default-modal-title">
-        <cds-modal-header>
-            <h3 cds-text="section" cds-first-focus id="default-modal-title">Modal Example</h3>
-        </cds-modal-header>
-        <cds-modal-content>
-            <p cds-text="body">Bạn có chắc chắn xóa ?</p>
-        </cds-modal-content>
-        <cds-modal-actions>
-            <cds-button action="outline" (click)="cancel()">Cancel</cds-button>
-            <cds-button (click)="submit()">OK</cds-button>
-        </cds-modal-actions>
-    </cds-modal>
-</cds-demo> -->
-<clr-modal [clrModalSize]="'sm'" [(clrModalOpen)]="openModal">
-    <div class=" modal-title">Edit user</div>
-    <div class="modal-body">
-        <p cds-text="body">Bạn có chắc chắn xóa ?</p>
+<!-- <form novalidate #f="ngForm" (ngSubmit)="onSubmit();"> -->
+<clr-modal [(clrModalOpen)]="openModal">
+    <!-- <div class=" modal-title">Edit user</div>
+    <div class="modal-body"> -->
+    <div class="modal-title">Xác nhận</div>
+    <!-- <p>Bạn có chắc chắn xóa ?</p> -->
+    <!-- </div> -->
+    <div class="body">
+        <p>Bạn có chắc chắn xóa ?</p>
     </div>
+    <!-- <div class="modal-footer"> -->
     <div class="modal-footer">
-        <button (click)="openModal= false" class="btn btn-default">Cancel</button>
-        <button (click)="openModal= true" class="btn btn-primary">OK</button>
+        <p class="cam">Bạn có chắc chắn xóa ?</p>
+        <button type="button" (click)="ok()" class="btn btn-info-outline">Bỏ qua</button>
+        <button type="button" (click)="cancel()" class="btn btn-primary">Xác nhận</button>
     </div>
+    <!-- </div> -->
 </clr-modal>
+<!-- </form> -->
 <!-- <div class="main-container">
     <header class="header">
        <div class="branding">
@@ -51,3 +46,20 @@
 </cds-modal> -->
 <!--</div>
   </div> -->
+<!-- <div class="modal">
+    <div class="modal-header">
+        <div [innerHTML]="insideHTML"></div>
+    </div>
+
+    <div class="modal-body">
+        Rename {{oldname}}
+        <input type="text" (change)="newname = $event.target.value;" />
+        <div [innerHTML]="insideHTML"></div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)="ok()">OK</button>
+        <button type="button" (click)="cancel()">Cancel</button>
+    </div>
+
+</div> -->
+<!-- <div class="overlay"></div> -->

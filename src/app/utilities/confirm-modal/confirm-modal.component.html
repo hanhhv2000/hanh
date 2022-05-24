@@ -1,0 +1,16 @@
+<modal #myModal [closeOnOutsideClick]=false>
+
+    <ng-template #modalBody>
+        <div class="modal-header">
+            <h1 [innerHTML]="modalTitle"></h1>
+        </div>
+        <div class="modal-content">
+            <div [innerHTML]="modalContent"></div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-warning-outline" (click)="closeModal(myModal, false)">Hủy</button>
+            <button class="btn btn-outline" (click)="closeModal(myModal , true)">Đồng Ý</button>
+        </div>
+    </ng-template>
+
+</modal>

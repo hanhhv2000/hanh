@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CompactType, DisplayGrid, GridsterConfig, GridsterItem, GridsterItemComponentInterface, GridType } from 'angular-gridster2';
 import { Alert } from 'selenium-webdriver';
 import '@cds/core/icon/register.js';
@@ -9,6 +9,7 @@ import { resize_scr, ShareData, spiner_sig } from '../../share-data';
 import { ShareDataService } from '../../share-data.service';
 //import { AppComponent } from 'src/app/app.component';
 import { ToastrService } from 'ngx-toastr';
+import { ConfirmModalComponent } from 'src/app/utilities/confirm-modal/confirm-modal.component';
 
 interface Style {
   value: string;
@@ -22,6 +23,11 @@ interface Style {
 })
 export class DisplayCamComponent implements OnInit, OnDestroy {
   // options: GridsterConfig;
+
+
+  @ViewChild('confirmModal') modal: ConfirmModalComponent;
+  modalContent = 'Thông báo ABC';
+  modalTitle = "title"
   @Input() public resultList: Array<any> = [];
   dashboard: Array<GridsterItem> = [];
   playerConfig: any = [];
@@ -81,6 +87,9 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
     maxRows: this.row
   };
 
+  modalHit(e) {
+    console.log(e)
+  }
   ngOnInit() {
     //  console.log(this.apiservice.APIUrl);
     // this.options.maxCols = 2;

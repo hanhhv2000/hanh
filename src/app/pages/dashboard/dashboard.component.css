@@ -30,13 +30,11 @@
   left: 50%;
 }
 
-.content-area {
+/* .content-area {
   background-color: darkgray;
-}
+} */
 
-header {
-  height: 30px !important;
-}
+
 
 /* .content-container app-header {
   background-color: #1b2a32;
@@ -45,7 +43,7 @@ header {
 
 div.content-area {
   padding: 0 !important;
-  /* // height: 100%; */
+
 }
 
 router-outlet {

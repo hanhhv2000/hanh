@@ -8,19 +8,39 @@
         [ngClass]="{ 'background-highlight': activeNode === file.Id }">
         <cds-icon shape="folder" solid></cds-icon>
         {{file.Name}} &nbsp; &nbsp;
-        <cds-icon-button size="sm" class="ng_{{file.Id}}" (click)="modal.open();openmodal(file.Id);"
-            style="visibility: hidden;">
+        <cds-icon-button size="sm" class="ng_{{file.Id}}" (click)="this.modal.openModal()" style="visibility: hidden;">
             <cds-icon shape="window-close"></cds-icon>
         </cds-icon-button>
         <!-- <button class="ng_{{file.Id}}" (click)="saveLayout(file.Id, file.Name);"
             style="font-size: large; height:25px; visibility: hidden;">
             <cds-icon shape="window-close" solid></cds-icon>
         </button> -->
-
     </li>
-
 </ul>
+<!-- </div> -->
+<!-- <modal #myModal [closeOnOutsideClick]=false>
+            <h3 class="modal-title">I have a nice title</h3>
+            <div class="modal-body">
+                <div [innerHTML]="insideHTML"></div>
+            </div>
+           <ng-template #modalHeader>
+                <p>Component inside modal</p>
+            </ng-template> -->
+<!-- <ng-template #modalBody [(ngModel)]="insideHTML">
+                <div [innerHTML]="insideHTML"></div>
+            </ng-template> -->
+<!-- <ng-template #modalFooter> 
+            <div class="modal-footer">
+                <button (click)="closeModal(myModal)"></button>
+                <button (click)="closeModal(myModal)"></button>
+            </div>
+            </ng-template> 
+        </modal> -->
+<app-confirm-modal #confirmModal (modalConfirmBtnHit)="modalHit($event)" [modalContent]="modalContent"
+    [modalTitle]="modalTitle">
+</app-confirm-modal>
 <!-- <app-confirm [btnText]="'Close'"></app-confirm> -->
+
+<!-- </div>-->
 <!-- </div>
-    </div>
 </div> -->

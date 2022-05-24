@@ -1,0 +1,50 @@
+ul li {
+    list-style: none;
+}
+
+clr-vertical-nav.vertical-nav {
+    font-size: 10px;
+    height: 100%;
+    overflow: auto;
+    margin-top: 0px;
+}
+
+clr-vertical-nav-group-children {
+    max-height: auto !important;
+    height: 30vh;
+    overflow-y: scroll;
+    /* // background-color: #172227; */
+    z-index: -11;
+    /* //-webkit-overflow-scrolling: touch; */
+    position: inherit;
+    display: contents;
+    flex: 0 0 auto;
+    /* //  visibility: visible; */
+}
+
+
+
+::-webkit-scrollbar {
+    width: 11px;
+    /* width of the entire scrollbar */
+}
+
+::-webkit-scrollbar-track {
+    background: #999999;
+    /* color of the tracking area */
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #333333;
+    /* color of the scroll thumb */
+    border-radius: 10px;
+    /* roundness of the scroll thumb */
+    border: 1px solid whitesmoke;
+    /* creates padding around scroll thumb */
+}
+
+
+
+/* div.nav-content {
+    padding-top: 0px;
+} */

@@ -42,6 +42,7 @@
     "@clr/icons": "^12.0.12",
     "@clr/ui": "^12.0.15",
     "@webcomponents/webcomponentsjs": "^2.6.0",
+    "angular-custom-modal": "^1.2.0",
     "angular-gridster2": "^12.1.1",
     "angular-notifier": "^10.0.0",
     "axios": "^0.27.2",

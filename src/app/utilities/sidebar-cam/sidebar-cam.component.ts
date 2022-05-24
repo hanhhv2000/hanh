@@ -4,6 +4,8 @@ import { ConfirmComponent } from '../confirm/confirm.component';
 import { share_layoutConfigCam } from 'src/app/pages/share-data';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
+import { fromEvent, Observable, Subscription } from 'rxjs';
+import { ConfirmModalComponent } from '../confirm-modal/confirm-modal.component';
 //import { ClarityModalSer } from '@clr/angular';
 //import { DialogService } from 'dialog-service';
 
@@ -19,13 +21,24 @@ export class SidebarCamComponent implements OnInit {
   username: any = [];
   layout: any = [];
   objLayout: any = [];
-
+  insideHTML = `<p>
+  abcxyz
+</p>`
+  @ViewChild('confirmModal') modal: ConfirmModalComponent;
+  modalContent = `<h5> abcxyz</h5>`
+  modalTitle = `Thông báo`
+  openModal = false;
   constructor(private api: ApiService, private shareData: ShareDataService, private ser: ShareDataService) { }
   camUrl: string = this.api.APIUrl;
-  @ViewChild(ConfirmComponent) modal: ConfirmComponent;
+  @ViewChild(ConfirmComponent) modal1: ConfirmComponent;
   confirm = false;
+  name = "old name";
+
+  showIt = false;
 
   ngOnInit(): void {
+
+
     this.refresh_userInfor();
   }
   refresh_userInfor() {
@@ -96,11 +109,28 @@ export class SidebarCamComponent implements OnInit {
     // ).subscribe(result => console.log('Confirm:', result));
 
   }
+  // closeModal(myModal) {
+  //   myModal.close();
+  //   console.log('abc');
+  // }
   // closeModal(e) {
   //   this.showIt = false;
   // }
   // open(Id, Name) {
   //   this.showIt = true;
   // }
+
+
+  showModal() {
+    this.showIt = true;
+  }
+  closeModal(newName: string) {
+    this.showIt = false;
+    if (newName) this.name = newName;
+  }
+  modalHit(e) {
+    console.log(e)
+  }
+
 
 }

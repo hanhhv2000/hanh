@@ -41,6 +41,7 @@ import "@cds/core/alert/register.js";
 import "@cds/core/button/register.js";
 import "@cds/core/modal/register.js";
 import "@cds/core/tag/register.js";
+//import { SidebarNavComponent } from './pages/utilities/sidebar-nav/sidebar-nav.component';
 
 //import { SidebarComponent } from './utilities/sidebar/sidebar.component';
 
@@ -53,7 +54,8 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     AppComponent,
     HomeComponent,
     LoginComponent,
-    SpinnerpageComponent
+    SpinnerpageComponent,
+    // SidebarNavComponent
     // SidebarComponent,
     // HeaderComponent
   ],

@@ -2,10 +2,19 @@
   <div id="spin" style="width: 100vw;height: 100vh; background: transparent;" [hidden]="!downloadingFile">
     <app-spinnerpage class="spinner"></app-spinnerpage>
   </div>
-
+  <!-- <button (click)="myModal.open()">Raw HTML inside modal</button> -->
+  <!-- <modal #myModal [closeOnOutsideClick]=false>
+    <ng-template #modalBody>
+      <div [innerHTML]="insideHTML"></div>
+      <button (click)="closeModal(myModal)"></button>
+    </ng-template>
+  </modal> -->
   <div id="main">
-    <clr-main-container class="main-container">
-      <clr-header class="header-6">
+    <!-- <app-header></app-header> -->
+    <!-- <clr-main-container class="main-container"> -->
+    <div class="main-container">
+      <app-header></app-header>
+      <!-- <clr-header class="header-6">
         <div class="branding">
           <a class="nav-link">
             <clr-icon shape="home" size="24"></clr-icon>
@@ -20,13 +29,15 @@
             <cds-icon shape="folder"></cds-icon>
           </a>
         </div>
-      </clr-header>
+      </clr-header> -->
+
       <div class="content-container">
-        <app-header></app-header>
+        <app-sidebar-nav></app-sidebar-nav>
         <div class="content-area">
           <router-outlet></router-outlet>
         </div>
       </div>
-    </clr-main-container>
+      <!-- </clr-main-container> -->
+    </div>
   </div>
 </div>
