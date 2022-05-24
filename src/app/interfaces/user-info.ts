@@ -10,4 +10,5 @@ export interface IUserInfo {
   roleIds: string[];
   userData: any;
   status: string;
+  rememberMe: boolean;
 }

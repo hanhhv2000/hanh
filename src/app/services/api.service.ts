@@ -52,6 +52,7 @@ export class ApiService {
     private appConfig: AppConfigService,
     private auth: AuthService
   ) {
+    console.log('Api service .ctor');
     this.axiosCaller = axios.create({
       baseURL: this.appConfig.apiEndPoint,
       headers: {
@@ -69,7 +70,7 @@ export class ApiService {
       password: sha256(password),
     };
 
-    const result = await this.post(this.authUrls.login, data, false);
+    const result = await this.post(this.authUrls.login, data, '');
 
     return result.data;
   }
@@ -80,20 +81,25 @@ export class ApiService {
       otp,
     };
 
-    const result = await this.post(this.authUrls.verifyOtp, data, false);
+    const result = await this.post(this.authUrls.verifyOtp, data, '');
 
     return result.data;
   }
 
-  public async logout(username: string) {
-    const result = await this.post(this.authUrls.logout, { username });
+  public async logout(username: string, token: string = null) {
+    let result;
+
+    if (token) {
+    } else {
+      result = await this.post(this.authUrls.logout, { username });
+    }
 
     return result.data;
   }
 
   public async resetPassword(username: string) {
     const url = this.generateUrlWithParams(this.authUrls.resetPassword, username);
-    const result = await this.post(url, null, false);
+    const result = await this.post(url, null, '');
 
     return result.data;
   }
@@ -228,8 +234,8 @@ export class ApiService {
    * @param needToken {boolean} Send bearer token along with the request? Default: true
    * @returns Response body.
    */
-  private async post(url: string, data: any, needToken: boolean = true) {
-    return await this.axiosCaller.post(url, data, needToken ? this.getBearerHeader() : undefined);
+  private async post(url: string, data: any, token: string = null) {
+    return await this.axiosCaller.post(url, data, this.getBearerHeader(token));
   }
 
   /**
@@ -254,10 +260,21 @@ export class ApiService {
     return await this.axiosCaller.delete(url, this.getBearerHeader());
   }
 
-  private getBearerHeader() {
+  /**
+   * Generate axios headers' config.
+   *
+   * @param token {string}
+   * @returns Axios headers' config if token is not passed or passed as a not empty string.
+   * Otherwise, an empty string token mean no header config.
+   */
+  private getBearerHeader(token: string = null) {
+    if (token === '') {
+      return undefined;
+    }
+
     return {
       headers: {
-        authorization: `Bearer ${this.auth.userInfo.token}`,
+        authorization: `Bearer ${token || this.auth.userInfo.token}`,
       }
     };
   }

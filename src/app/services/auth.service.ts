@@ -9,13 +9,20 @@ import { IUserInfo } from '../interfaces/user-info';
   providedIn: 'root'
 })
 export class AuthService {
-  userInfo: IUserInfo;
+  userInfo: IUserInfo = null;
+  tokenToLogout: string = null;
+  userToLogout: string = null;
 
   constructor() {
-    this.loadSavedUserData();
+    console.log('Auth service .ctor');
+    this.loadUserSessionFromCache();
   }
 
-  public cacheUserInfo(data: any) {
+  /**
+   * @param data {any} This is an object, NOT STRING: { token, userInfo, rolePermission }
+   * @param rememberMe {boolean}
+   */
+  public saveUserSessionToCache(data: any, rememberMe: boolean) {
     const { token, userInfo, rolePermission } = data;
     const decodedToken: any = jwt_decode(token);
     const {
@@ -41,31 +48,45 @@ export class AuthService {
       roleIds: [...new Set<string>(rolePermission.map((rp: any) => rp.roleId))],
       userData,
       status,
+      rememberMe,
     };
 
     localStorage.setItem('userInfo', JSON.stringify(this.userInfo));
   }
 
-  public cacheUserData(userData: string) {
-    this.userInfo.userData = userData;
+  /**
+   * @param newUserData {any} This is an object or array, NOT STRING
+   */
+  public replaceUserDataInCache(newUserData: any) {
+    this.userInfo.userData = newUserData;
     localStorage.setItem('userInfo', JSON.stringify(this.userInfo));
   }
 
-  private loadSavedUserData() {
-    const userInfo = localStorage.getItem('userInfo');
+  private loadUserSessionFromCache() {
+    const cachedUserInfo = localStorage.getItem('userInfo');
 
-    if (userInfo) {
+    if (cachedUserInfo) {
       try {
-        this.userInfo = JSON.parse(userInfo);
+        this.userInfo = JSON.parse(cachedUserInfo);
 
-        // Clear user data if token expired
-        if (!this.userInfo.tokenExp || dayjs(this.userInfo.tokenExp * 1000).isBefore(dayjs())) {
-          this.userInfo = null;
-          localStorage.removeItem('userInfo');
+        const tokenExp = this.userInfo.tokenExp || 0;
+        const tokenIsExpired = dayjs(tokenExp * 1000).isBefore(dayjs());
+
+        if (tokenIsExpired) {
+          this.clearCache();
+        } else if (this.userInfo.rememberMe === false) { // I didn't want to be remembered
+          this.tokenToLogout = this.userInfo.token;
+          this.userToLogout = this.userInfo.userId;
+          this.clearCache();
         }
       } catch {
-        this.userInfo = null;
+        this.clearCache();
       }
     }
+  }
+
+  private clearCache() {
+    this.userInfo = null;
+    localStorage.removeItem('userInfo');
   }
 }

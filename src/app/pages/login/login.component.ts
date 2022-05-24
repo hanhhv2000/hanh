@@ -1,7 +1,9 @@
 import { AfterViewInit, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
 
 import { ApiService } from 'src/app/services/api.service';
+import { AppConfigService } from 'src/app/services/app-config.service';
 import { AuthService } from 'src/app/services/auth.service';
 import { environment } from 'src/environments/environment';
 
@@ -12,29 +14,26 @@ import { environment } from 'src/environments/environment';
 })
 export class LoginComponent implements AfterViewInit, OnInit {
   @ViewChild('txtUsername') usernameInputElement: ElementRef;
+  @ViewChild('txtPassword') passwordInputElement: ElementRef;
   @ViewChild('txtOtp') otpInputElement: ElementRef;
 
+  appTitle: string;
+  customerName: string;
   username: string;
   password: string;
+  rememberMe = false;
   otp: string;
-  showOtp: boolean;
-  showResetPass: boolean;
-  errorText: string;
-  spinnerVisible: boolean;
+  showOtp = false;
+  showResetPass = false;
+  spinnerVisible = false;
 
   constructor(
     private router: Router,
     private api: ApiService,
+    private appConfig: AppConfigService,
     private auth: AuthService,
-  ) {
-    this.username = environment.username;
-    this.password = environment.password;
-    this.otp = environment.otp;
-    this.showOtp = false;
-    this.showResetPass = false;
-    this.errorText = '';
-    this.spinnerVisible = false;
-  }
+    private toastr: ToastrService,
+  ) { }
 
   ngOnInit(): void {
     console.log('Login init');
@@ -42,6 +41,19 @@ export class LoginComponent implements AfterViewInit, OnInit {
     if (this.auth.userInfo) {
       console.log('User session still valid, navigating to dashboard...');
       this.router.navigate(['dashboard']);
+    } else {
+      this.appTitle = this.appConfig.appTitle;
+      this.customerName = this.appConfig.customerName;
+      this.username = environment.username;
+      this.password = environment.password;
+      this.otp = environment.otp;
+
+      if (this.auth.tokenToLogout && this.auth.userToLogout) {
+        this.api.logout(this.auth.userToLogout, this.auth.tokenToLogout);
+        console.log('Logout called');
+        this.auth.userToLogout = null;
+        this.auth.tokenToLogout = null;
+      }
     }
   }
 
@@ -53,52 +65,52 @@ export class LoginComponent implements AfterViewInit, OnInit {
 
   public async login() {
     if (this.username.trim() === '') {
-      this.errorText = 'Đăng nhập không thành công';
+      this.showWarning('Chưa nhập tên đăng nhập.');
       setTimeout(() => {
-        this.errorText = '';
-      }, 3000);
-    } else {
-      this.errorText = '';
+        this.usernameInputElement.nativeElement.focus();
+      }, 0);
+      return;
     }
 
     if (this.password === '') {
-      this.errorText = 'Đăng nhập không thành công';
-    } else {
-      this.errorText = '';
+      this.showWarning('Chưa nhập mật khẩu.');
+      setTimeout(() => {
+        this.passwordInputElement.nativeElement.focus();
+      }, 0);
+      return;
     }
 
-    if (this.errorText === '' && this.errorText === '') {
-      this.showSpinner();
+    this.showSpinner();
 
-      try {
-        const res = await this.api.login(this.username, this.password);
+    try {
+      const res = await this.api.login(this.username, this.password);
 
-        this.hideSpinner();
+      this.hideSpinner();
 
-        if (res.code === 1) {
-          this.errorText = '';
-          this.showOtp = true;
+      if (res.code === 1) {
+        this.showSuccess('Mã xác thực OTP đã được gửi đến số điện thoại của bạn.');
+        this.showOtp = true;
 
-          setTimeout(() => {
-            this.otpInputElement.nativeElement.focus();
-          }, 0);
-        } else {
-          this.errorText = 'Đăng nhập không thành công';
-        }
-      } catch (err) {
-        console.error('Login error:', err);
-        this.hideSpinner();
-        this.errorText = 'Đăng nhập không thành công';
+        setTimeout(() => {
+          this.otpInputElement.nativeElement.focus();
+        }, 0);
+      } else {
+        this.showError('Đăng nhập không thành công.');
       }
+    } catch (err) {
+      console.error('Login error:', err);
+      this.hideSpinner();
+      this.showError('Đăng nhập không thành công.');
     }
   }
 
   public async verifyOtp() {
     if (this.otp.trim() === '') {
-      this.errorText = 'Chưa nhập OTP';
+      this.showWarning('Chưa nhập OTP.');
+      setTimeout(() => {
+        this.otpInputElement.nativeElement.focus();
+      }, 0);
       return;
-    } else {
-      this.errorText = '';
     }
 
     this.showSpinner();
@@ -109,37 +121,25 @@ export class LoginComponent implements AfterViewInit, OnInit {
       this.hideSpinner();
 
       if (res.code === 1) {
-        this.errorText = '';
-        this.auth.cacheUserInfo(res.data);
+        this.auth.saveUserSessionToCache(res.data, this.rememberMe);
         this.router.navigate(['dashboard']);
       } else {
-        this.errorText = 'Xác thực OTP không thành công';
+        this.showError('Xác thực OTP không thành công.');
       }
     } catch (err) {
       console.error('Verify OTP error:', err);
       this.hideSpinner();
-      this.errorText = 'Xác thực OTP không thành công';
+      this.showError('Xác thực OTP không thành công.');
     }
-  }
-
-  public showResetPasswordPane() {
-    this.showResetPass = true;
-    this.errorText = '';
-
-    setTimeout(() => {
-      this.usernameInputElement.nativeElement.focus();
-    }, 0);
   }
 
   public async resetPassword() {
     if (this.username.trim() === '') {
-      this.errorText = 'Chưa nhập tên đăng nhập';
+      this.showWarning('Chưa nhập tên đăng nhập.');
       setTimeout(() => {
-        this.errorText = '';
-      }, 3000);
+        this.usernameInputElement.nativeElement.focus();
+      }, 0);
       return;
-    } else {
-      this.errorText = '';
     }
 
     this.showSpinner();
@@ -150,25 +150,32 @@ export class LoginComponent implements AfterViewInit, OnInit {
       this.hideSpinner();
 
       if (res.code === 1) {
-        this.errorText = '';
+        this.showSuccess('Mật khẩu mới đã được gửi đến số điện thoại và email của bạn.');
         this.showResetPass = false;
 
         setTimeout(() => {
           this.usernameInputElement.nativeElement.focus();
         }, 0);
       } else {
-        this.errorText = 'Đặt lại mật khẩu không thành công';
+        this.showError('Đặt lại mật khẩu không thành công.');
       }
     } catch (err) {
       console.error('Reset password error:', err);
       this.hideSpinner();
-      this.errorText = 'Đặt lại mật khẩu không thành công';
+      this.showError('Đặt lại mật khẩu không thành công.');
     }
+  }
+
+  public showResetPasswordPane() {
+    this.showResetPass = true;
+
+    setTimeout(() => {
+      this.usernameInputElement.nativeElement.focus();
+    }, 0);
   }
 
   public showLoginPane() {
     this.showResetPass = false;
-    this.errorText = '';
 
     setTimeout(() => {
       this.usernameInputElement.nativeElement.focus();
@@ -181,5 +188,17 @@ export class LoginComponent implements AfterViewInit, OnInit {
 
   private showSpinner() {
     this.spinnerVisible = true;
+  }
+
+  private showSuccess(text: string) {
+    this.toastr.success(text, 'Thông báo', { positionClass: 'toast-bottom-left' });
+  }
+
+  private showError(text: string) {
+    this.toastr.error(text, 'Lỗi', { positionClass: 'toast-bottom-left' });
+  }
+
+  private showWarning(text: string) {
+    this.toastr.warning(text, 'Thông báo', { positionClass: 'toast-bottom-left' });
   }
 }
