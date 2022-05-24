@@ -1,5 +1,5 @@
 import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -10,6 +10,7 @@ import { UtilitiesModule } from './utilities/utilities.module';
 import { FormsModule } from '@angular/forms';
 import { ClarityModule } from '@clr/angular';
 import { SpinnerpageComponent } from './pages/dashboard/spinnerpage/spinnerpage.component';
+
 // import { SidebarComponent } from './utilities/sidebar/sidebar.component';
 // import { HeaderComponent } from './utilities/header/header.component';
 
@@ -35,8 +36,11 @@ import '@cds/core/icon/register.js';
 import '@cds/core/radio/register.js';
 import '@clr/icons';
 import '@cds/core/select/register.js';
-
 import { ToastrModule } from 'ngx-toastr';
+import "@cds/core/alert/register.js";
+import "@cds/core/button/register.js";
+import "@cds/core/modal/register.js";
+import "@cds/core/tag/register.js";
 
 //import { SidebarComponent } from './utilities/sidebar/sidebar.component';
 
@@ -73,5 +77,6 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
   ],
   providers: [],
   bootstrap: [AppComponent],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class AppModule { }

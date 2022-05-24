@@ -1,8 +1,14 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { ConfirmComponent } from 'src/app/pages/dashboard/confirm/confirm.component';
+import { ConfirmComponent } from '../confirm/confirm.component';
+//import { ConfirmComponent } from 'src/app/pages/dashboard/confirm/confirm.component';
 import { share_layoutConfigCam } from 'src/app/pages/share-data';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
+//import { ClarityModalSer } from '@clr/angular';
+//import { DialogService } from 'dialog-service';
+
+
+
 
 @Component({
   selector: 'app-sidebar-cam',
@@ -17,24 +23,17 @@ export class SidebarCamComponent implements OnInit {
   constructor(private api: ApiService, private shareData: ShareDataService, private ser: ShareDataService) { }
   camUrl: string = this.api.APIUrl;
   @ViewChild(ConfirmComponent) modal: ConfirmComponent;
+  confirm = false;
 
   ngOnInit(): void {
-    // this.username = this.shareData.userInfo.userData;
-  //   let data = this.shareData.userInfo.userData;
-  //  // console.log(this.shareData.userInfo.userData);
-
-  //   const keys = Object.keys(data['data'][0]);
-  //  for (let i = 0; i < data['data'].length; i++) {
-  //     this.username.push(data['data'][i]);
-  //   }
-  this.refresh_userInfor();
+    this.refresh_userInfor();
   }
-refresh_userInfor(){
-  let data = this.shareData.userInfo.userData;
-  for (let i = 0; i < data['data'].length; i++) {
-    this.username.push(data['data'][i]);
+  refresh_userInfor() {
+    let data = this.shareData.userInfo.userData;
+    for (let i = 0; i < data['data'].length; i++) {
+      this.username.push(data['data'][i]);
+    }
   }
-}
 
   LayoutToCam(id: string, ten: string, el) {
     let new_data = new share_layoutConfigCam();
@@ -73,23 +72,35 @@ refresh_userInfor(){
     if (e.detail > 1) e.preventDefault();
   }
   ListOnHover(e, Id) {
-    
-    let c = document.getElementsByClassName('ng_'+Id);
+
+    let c = document.getElementsByClassName('ng_' + Id);
     //console.log(t, str, c);
     if (c.length > 0)
       c[0].setAttribute('style', 'visibility:visible');
   }
   ListOutHover(e, Id) {
-    
-    let c = document.getElementsByClassName('ng_'+Id);
+
+    let c = document.getElementsByClassName('ng_' + Id);
     //  console.log(c);
     if (c.length > 0)
       c[0].setAttribute('style', 'visibility:hidden');
   }
-  // deleteLayout(id,name)
-  // {
+  openmodal(id) {
+    // this.dialog.withConfirm(
+    //   title?: '',           // defaults to 'Confirm?'
+    //   options?: { 
+    //     content?: string 
+    //     acceptButton?: string   // defaults to 'Yes'
+    //     cancelButton?: string   // defaults to 'No
+    //     cancelMessage?: string 
+    // ).subscribe(result => console.log('Confirm:', result));
 
+  }
+  // closeModal(e) {
+  //   this.showIt = false;
   // }
-  
+  // open(Id, Name) {
+  //   this.showIt = true;
+  // }
 
 }

@@ -7,6 +7,7 @@ import { VideoComponent } from './video/video.component';
 import { FormsModule } from '@angular/forms';
 import { GridsterModule } from 'angular-gridster2';
 import { DisplayCamComponent } from './display-cam/display-cam.component';
+
 //import { SpinnerpageComponent } from './spinnerpage/spinnerpage.component';
 
 @NgModule({
@@ -14,7 +15,7 @@ import { DisplayCamComponent } from './display-cam/display-cam.component';
     DashboardComponent,
     VideoComponent,
     DisplayCamComponent,
-   // SpinnerpageComponent
+    // SpinnerpageComponent
   ],
   imports: [
     CommonModule,

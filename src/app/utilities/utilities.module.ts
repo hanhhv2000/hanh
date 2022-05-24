@@ -7,7 +7,11 @@ import { HeaderComponent } from './header/header.component';
 import { FooterComponent } from './footer/footer.component';
 import { SidebarComponent } from './sidebar/sidebar.component';
 import { ClarityModule } from '@clr/angular';
-import '@cds/core/icon/register.js';
+import { ConfirmComponent } from './confirm/confirm.component';
+// import '@cds/core/icon/register.js';
+// import '@cds/core/button/register.js';
+// import '@cds/core/modal/register.js';
+
 //import { ClarityIcons } from '@cds/core/icon';
 import {
   ClarityIcons,
@@ -41,10 +45,11 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
 @NgModule({
   declarations: [
     IvmsplayerComponent,
-     HeaderComponent,
+    HeaderComponent,
     FooterComponent,
-     SidebarComponent,
-    SidebarCamComponent
+    SidebarComponent,
+    SidebarCamComponent,
+    ConfirmComponent
   ],
   imports: [
     CommonModule,
@@ -56,7 +61,8 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     IvmsplayerComponent,
     HeaderComponent,
     FooterComponent,
-    SidebarComponent
+    SidebarComponent,
+    ConfirmComponent
   ],
   providers: []
 })

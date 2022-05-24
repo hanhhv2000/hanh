@@ -38,10 +38,10 @@ header {
   height: 30px !important;
 }
 
-.content-container app-header {
+/* .content-container app-header {
   background-color: #1b2a32;
   color: #acbac3;
-}
+} */
 
 div.content-area {
   padding: 0 !important;

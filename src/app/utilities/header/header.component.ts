@@ -74,8 +74,8 @@ export class HeaderComponent implements OnInit, AfterViewInit {
     let treenode = document.getElementsByClassName('clr-tree-node-content-container');
     let btnnode = document.getElementsByClassName('clr-treenode-caret');
     let divnode = document.getElementsByClassName('clr-treenode-content');
-    let savenode = document.getElementsByTagName('cds-tag');
-    console.log(savenode);
+    // let savenode = document.getElementsByTagName('cds-tag');
+    // console.log(savenode);
 
     for (var i = 0; i < node.length; i++) {
       let t = treenode[i].getAttribute('aria-expanded');
@@ -167,7 +167,7 @@ export class HeaderComponent implements OnInit, AfterViewInit {
   public onclick(event: any) {
     let tam = document.getElementsByTagName("BUTTON")[0];
     let tam1 = document.getElementsByTagName("CDS-ICON")[2];
-    console.log(event);
+    // console.log(event);
     this.type = tam.getAttribute('aria-expanded');
     // tam.addEventListener('click', this.onclick.bind(this));
     //  console.log(this.type);

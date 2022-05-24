@@ -130,10 +130,10 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
     //   this.GridResize();
     // });
     // console.log('cam done')
-    this.toast.success('hello', 'ok', {
-      // timeOut: 3000,
-      tapToDismiss: true
-    })
+    // this.toast.success('hello', 'ok', {
+    //   // timeOut: 3000,
+    //   tapToDismiss: true
+    // })
   }
   ReceiveData() {
     this.subscription = this.ser.currentDetail.subscribe(data => {

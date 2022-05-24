@@ -48,7 +48,7 @@ export class ApiService {
         axios.post(url, body, config)
           .then(function (response) {
             resolve(response.data.data);
-            //   console.log(response);
+            //console.log(response);
           })
           .catch(function (error) {
             reject(error)

@@ -4,50 +4,19 @@ ul li {
 
 .head {
   clr-vertical-nav {
-    background-color: #172227;
-    //background-color: #1b2a32;
-    color: #f0f3f5;
+    // background-color: #172227;
+    // //background-color: #1b2a32;
+    // color: #f0f3f5;
     font-size: 10px;
     height: 100%;
     overflow: auto;
     padding-top: 0px;
 
-    // position: fixed;
 
-    // z-index: 99999;
-    // position: relative;
-    // button.nav-trigger {
-    //   background-color: #737373;
-    //   color: #f0f3f5;
+    // clr-vertical-nav-group {
+    //   background-color: #4d4d4d;
+
     // }
-
-    clr-vertical-nav-group {
-      background-color: #4d4d4d;
-      //  position: fixed;
-
-      // .nav-group-content {
-      //   color: #f0f3f5;
-
-      //   button.nav-group-trigger {
-      //     div.nav-group-text.ng-tns-c51-12 {
-      //       color: #f0f3f5;
-      //       padding-left: 0px;
-      //       // span>clr-icon.nav-icon {
-      //       //   //.nav-group-trigger-icon {
-      //       //   margin-left: 0px;
-      //       //   //background-color: #1b2a32;
-
-      //       // }
-      //     }
-      //   }
-      // }
-
-      // .nav-group-text {
-      //   // background-color: #172227;
-      //   //background-color: #1b2a32;
-      //   color: #f0f3f5;
-      // }
-    }
 
 
     //@error position: absolute;
@@ -59,9 +28,9 @@ ul li {
   clr-vertical-nav-group-children {
 
     max-height: auto !important;
-    height: 35vh;
+    height: 30vh;
     overflow-y: scroll;
-    background-color: #172227;
+    // background-color: #172227;
     z-index: -11;
     //-webkit-overflow-scrolling: touch;
     position: inherit;
@@ -88,7 +57,7 @@ ul li {
   //   margin-left: 0.2rem;
   // }
   clr-vertical-nav>button.myClass {
-    background: #999999;
+    // background: #999999;
     //display: flex;
     // flex: 0 0 auto;
 

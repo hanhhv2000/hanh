@@ -1,22 +1,6 @@
 clr-tree {
-    background-color: #172227;
-    color: #cccccc;
-
-    // clr-tree-node {
-    //    // background-color: #172227;
-    //    // color: #f0f3f5;
-    //     //color: #FF333333;
-    // }
-
-    // clr-tree-node .clr-treenode-link:active {
-    //     text-decoration: none;
-    //     //color: #FF333333;
-    // }
-    // clr-tree-node {
-    //     min-height: 1.6rem;
-
-    //     height: 1.6rem;
-    // }
+    // background-color: #172227;
+    // color: #cccccc;
 
     .clr-treenode-link {
         min-height: auto !important;
@@ -26,24 +10,7 @@ clr-tree {
         //fon
     }
 
-    // clr-tree-node::-webkit-scrollbar {
-    //     width: 12px;
-    //     /* width of the entire scrollbar */
-    // }
 
-    // clr-tree-node::-webkit-scrollbar-track {
-    //     background: orange;
-    //     /* color of the tracking area */
-    // }
-
-    // clr-tree-node::-webkit-scrollbar-thumb {
-    //     background-color: blue;
-    //     /* color of the scroll thumb */
-    //     border-radius: 20px;
-    //     /* roundness of the scroll thumb */
-    //     border: 3px solid orange;
-    //     /* creates padding around scroll thumb */
-    // }
 
 }
 
@@ -59,60 +26,3 @@ clr-tree {
     // height: 26px;
     border: 0px;
 }
-
-
-
-
-// ::-webkit-scrollbar {
-//     width: 10px;
-// }
-
-// ::-webkit-scrollbar-track {
-//     background-color: darkgrey;
-// }
-
-// ::-webkit-scrollbar-thumb {
-//     box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
-// }
-
-// ::-webkit-scrollbar-thumb:hover {
-//     background-color: #a8bbbf;
-// }
-
-// .layer {
-//     height: 35px;
-// }
-
-// a:link {
-//     text-decoration: none;
-// }
-
-// a:visited {
-//     text-decoration: none;
-// }
-
-// a:hover {
-//     text-decoration: none;
-// }
-
-// .clr-treenode-link:active {
-//     text-decoration: none;
-//     // background-color: yellow;
-// }
-
-// .nav-group-content {
-//     background-color: ;
-// }
-// clr-tree-node {
-//     min-height: 30px !important;
-//     height: 30px;
-// }
-
-// div.clr-tree-node-content-container {
-//     height: 25px;
-// }
-
-//     button.clr-treenode-caret {
-//         height: 20px;
-//     }
-// }

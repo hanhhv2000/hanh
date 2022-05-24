@@ -1,0 +1,53 @@
+<!-- <cds-demo popover [(clrModalOpen)]="show">
+    <cds-modal _demo-mode aria-labelledby="default-modal-title">
+        <cds-modal-header>
+            <h3 cds-text="section" cds-first-focus id="default-modal-title">Modal Example</h3>
+        </cds-modal-header>
+        <cds-modal-content>
+            <p cds-text="body">Bạn có chắc chắn xóa ?</p>
+        </cds-modal-content>
+        <cds-modal-actions>
+            <cds-button action="outline" (click)="cancel()">Cancel</cds-button>
+            <cds-button (click)="submit()">OK</cds-button>
+        </cds-modal-actions>
+    </cds-modal>
+</cds-demo> -->
+<clr-modal [clrModalSize]="'sm'" [(clrModalOpen)]="openModal">
+    <div class=" modal-title">Edit user</div>
+    <div class="modal-body">
+        <p cds-text="body">Bạn có chắc chắn xóa ?</p>
+    </div>
+    <div class="modal-footer">
+        <button (click)="openModal= false" class="btn btn-default">Cancel</button>
+        <button (click)="openModal= true" class="btn btn-primary">OK</button>
+    </div>
+</clr-modal>
+<!-- <div class="main-container">
+    <header class="header">
+       <div class="branding">
+            <a class="nav-link">
+                <span class="title">Clarity</span>
+            </a>
+        </div>
+        <div class="header-nav">
+            <a class="active nav-link nav-text">Home</a>
+        </div> 
+    </header>
+    <div class="content-container">
+        <div class="content-area">-->
+<!-- <cds-modal size="sm">
+    <cds-modal-header>
+        <h3 class="modal-title">{{title}}</h3>
+    </cds-modal-header>
+    <cds-modal-content>
+        <cds-icon shape="folder" solid>
+        </cds-icon>
+        <p cds-text="body">{{chuoi}}</p>
+    </cds-modal-content>
+    <cds-modal-actions>
+        <cds-button action="outline" (click)="cancel()">Cancel</cds-button>
+        <cds-button (click)="submit()">OK</cds-button>
+    </cds-modal-actions>
+</cds-modal> -->
+<!--</div>
+  </div> -->

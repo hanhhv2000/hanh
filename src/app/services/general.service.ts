@@ -9,7 +9,7 @@ export class GeneralService {
   userData
   APIUrl = 'http://10.70.123.6:8086/api/';
   constructor(private router: Router) { }
-  token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySUQiOiJzdXBlcjEiLCJpYXQiOjE2NTI5NTQ0OTMsImV4cCI6MTY4NDUxMjA5M30.I-WPRRO7bYZzfNhp0OQeoTTcCmROGsq2ZYOoRrYmpEw';
+  token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySUQiOiJzdXBlcjEiLCJpYXQiOjE2NTMzNTc2MTYsImV4cCI6MTY4NDkxNTIxNn0.4LAWWVhs8eceDEFSpbOXRtCptsiPt6CRbX2JuXVVzNE';
   logout() {
     this.isLogin = false;
     localStorage.removeItem('userData');
