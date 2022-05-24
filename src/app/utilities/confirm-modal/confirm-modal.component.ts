@@ -20,6 +20,7 @@ export class ConfirmModalComponent implements OnInit {
 
   openModal() {
     this.modal.open();
+   // console.log(str);
   }
 
   closeModal(myModal, confirm) {

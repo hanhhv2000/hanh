@@ -25,14 +25,16 @@ export class SidebarCamComponent implements OnInit {
   abcxyz
 </p>`
   @ViewChild('confirmModal') modal: ConfirmModalComponent;
-  modalContent = `<h5> abcxyz</h5>`
-  modalTitle = `Thông báo`
+  modalContent = 'Chắc chắn xóa Layout này?';
+  modalTitle = 'Thông báo';
   openModal = false;
+  ansModal :boolean =false;
   constructor(private api: ApiService, private shareData: ShareDataService, private ser: ShareDataService) { }
   camUrl: string = this.api.APIUrl;
   @ViewChild(ConfirmComponent) modal1: ConfirmComponent;
   confirm = false;
   name = "old name";
+  tenLayout:string ='';
 
   showIt = false;
 
@@ -119,7 +121,11 @@ export class SidebarCamComponent implements OnInit {
   // open(Id, Name) {
   //   this.showIt = true;
   // }
-
+  deletelayout(s:string)
+  {
+    this.modal1.open(s);
+    this.tenLayout =s;
+  }
 
   showModal() {
     this.showIt = true;
@@ -129,8 +135,23 @@ export class SidebarCamComponent implements OnInit {
     if (newName) this.name = newName;
   }
   modalHit(e) {
-    console.log(e)
+    console.log(e);
+    this.ansModal = e;
   }
+  onclick(Id)
+  {
+    if(this.ansModal)
+    console.log(Id)
+  }
+  receiveChildData(e)
+  {
+    console.log(e);
+    console.log(this.tenLayout);
+    // if(e)
+    // {
+//xóa record
+    // }
 
+  }
 
 }

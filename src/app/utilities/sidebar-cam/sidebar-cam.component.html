@@ -8,7 +8,8 @@
         [ngClass]="{ 'background-highlight': activeNode === file.Id }">
         <cds-icon shape="folder" solid></cds-icon>
         {{file.Name}} &nbsp; &nbsp;
-        <cds-icon-button size="sm" class="ng_{{file.Id}}" (click)="this.modal.openModal()" style="visibility: hidden;">
+        <cds-icon-button size="sm" class="ng_{{file.Id}}" (click)="deletelayout(file.Id); " style="visibility: hidden;">
+            <!-- <cds-icon-button size="sm" class="ng_{{file.Id}}" (click)="this.modal.openModal(); onclick(file.Id)" style="visibility: hidden;"></cds-icon-button> -->
             <cds-icon shape="window-close"></cds-icon>
         </cds-icon-button>
         <!-- <button class="ng_{{file.Id}}" (click)="saveLayout(file.Id, file.Name);"
@@ -36,10 +37,10 @@
             </div>
             </ng-template> 
         </modal> -->
-<app-confirm-modal #confirmModal (modalConfirmBtnHit)="modalHit($event)" [modalContent]="modalContent"
+<!-- <app-confirm-modal #confirmModal (modalConfirmBtnHit)="modalHit($event)" [modalContent]="modalContent"
     [modalTitle]="modalTitle">
-</app-confirm-modal>
-<!-- <app-confirm [btnText]="'Close'"></app-confirm> -->
+</app-confirm-modal> -->
+<app-confirm [btnText]="'Close'" (onOK) = "receiveChildData($event)"></app-confirm>
 
 <!-- </div>-->
 <!-- </div>
