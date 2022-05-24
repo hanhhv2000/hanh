@@ -21,7 +21,7 @@ export class SidebarCamComponent implements OnInit {
   objLayout: any = [];
 
   constructor(private api: ApiService, private shareData: ShareDataService, private ser: ShareDataService) { }
-  camUrl: string = this.api.APIUrl;
+  // camUrl: string = this.api.APIUrl;
   @ViewChild(ConfirmComponent) modal: ConfirmComponent;
   confirm = false;
 
@@ -88,11 +88,11 @@ export class SidebarCamComponent implements OnInit {
   openmodal(id) {
     // this.dialog.withConfirm(
     //   title?: '',           // defaults to 'Confirm?'
-    //   options?: { 
-    //     content?: string 
+    //   options?: {
+    //     content?: string
     //     acceptButton?: string   // defaults to 'Yes'
     //     cancelButton?: string   // defaults to 'No
-    //     cancelMessage?: string 
+    //     cancelMessage?: string
     // ).subscribe(result => console.log('Confirm:', result));
 
   }
