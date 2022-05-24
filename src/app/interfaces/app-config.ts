@@ -3,4 +3,6 @@ export interface IAppConfig {
   ptzWsEndpoint: string;
   cameraStatusWsEndpoint: string;
   enableRestartHlsOnScheduler: boolean;
+  appTitle: string;
+  customerName: string;
 }

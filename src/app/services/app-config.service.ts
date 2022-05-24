@@ -11,6 +11,8 @@ export class AppConfigService {
   ptzWsEndpoint: string;
   cameraStatusWsEndpoint: string;
   enableRestartHlsOnScheduler: boolean;
+  appTitle: string;
+  customerName: string;
 
   constructor(
     private httpClient: HttpClient,
@@ -24,6 +26,8 @@ export class AppConfigService {
           this.ptzWsEndpoint = data.ptzWsEndpoint;
           this.cameraStatusWsEndpoint = data.cameraStatusWsEndpoint;
           this.enableRestartHlsOnScheduler = data.enableRestartHlsOnScheduler;
+          this.appTitle = data.appTitle;
+          this.customerName = data.customerName;
 
           resolve(this);
         });
