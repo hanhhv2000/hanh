@@ -287,7 +287,7 @@ export class ApiService {
    */
   private generateUrlWithParams(url: string, ...params: any[]) {
     for (let i = 0; i < params.length; i++) {
-      const regExp = new RegExp(`{${i + 1}}`);
+      const regExp = new RegExp(`\\{${i + 1}\\}`);
       url = url.replace(regExp, encodeURIComponent(params[i].toString()));
     }
 
