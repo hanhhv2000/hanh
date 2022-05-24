@@ -268,7 +268,7 @@ export class SidebarComponent implements OnInit {
       const res = await this.api.createOrUpdateUser(userId, name, phoneNumber, email, orgId, roleIds, birthday, newUserData, status);
 
       if (res.code === 1) {
-        this.auth.cacheUserData(newUserData);
+        this.auth.replaceUserDataInCache(newUserData);
         this.toast.success('Tạo Layout mới thành công!', 'Thông báo', {
           tapToDismiss: true
         });
