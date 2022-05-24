@@ -1,2 +1,74 @@
-
-    <button (click)="login()">Click To Login</button>
+<div class="login-wrapper">
+  <form class="login">
+    <section class="title">
+      <!-- <h3 class="welcome">Welcome to</h3> -->
+      iVMS
+      <!-- <h5 class="hint">Use your Company ID to sign in or create one now</h5> -->
+    </section>
+    <div class="login-group">
+      <!-- <clr-select-container>
+        <label>User Role</label>
+        <select clrSelect name="type" [(ngModel)]="form.type">
+          <option value="local">Local Users</option>
+          <option value="admin">Administrator</option>
+        </select>
+      </clr-select-container> -->
+      <clr-input-container *ngIf="!showOtp">
+        <label class="clr-sr-only">Username</label>
+        <input
+          #txtUsername
+          type="text"
+          name="username"
+          clrInput
+          placeholder="Tên đăng nhập"
+          [(ngModel)]="username"
+          (keyup.enter)="showResetPass ? resetPassword() : login()"
+          autocomplete="new-password" />
+      </clr-input-container>
+      <clr-password-container *ngIf="!(showOtp || showResetPass)">
+        <label class="clr-sr-only">Password</label>
+        <input
+          type="password"
+          name="password"
+          clrPassword
+          placeholder="Mật khẩu"
+          [(ngModel)]="password"
+          (keyup.enter)="login()"
+          autocomplete="new-password" />
+      </clr-password-container>
+      <clr-input-container *ngIf="showOtp">
+        <label class="clr-sr-only">OTP</label>
+        <input
+          #txtOtp
+          type="text"
+          name="otp"
+          clrInput
+          placeholder="OTP"
+          [(ngModel)]="otp"
+          (keyup.enter)="verifyOtp()"
+          autocomplete="new-password" />
+      </clr-input-container>
+      <!-- <clr-checkbox-wrapper>
+        <label>Remember me</label>
+        <input type="checkbox" name="rememberMe" clrCheckbox [(ngModel)]="form.rememberMe" />
+      </clr-checkbox-wrapper> -->
+      <div class="error" [class.active]="errorText !== ''">{{errorText}}</div>
+      <button *ngIf="!(showOtp || showResetPass)" type="button" class="btn btn-primary" (click)="login()">
+        Đăng nhập
+      </button>
+      <button *ngIf="showOtp" type="button" class="btn btn-primary" (click)="verifyOtp()">
+        Xác nhận mã OTP
+      </button>
+      <button *ngIf="showResetPass" type="button" class="btn btn-primary" (click)="resetPassword()">
+        Đặt lại mật khẩu
+      </button>
+      <a *ngIf="showResetPass && !showOtp" href="javascript://" class="signup" (click)="showLoginPane()">
+        Đăng nhập
+      </a>
+      <a *ngIf="!(showResetPass || showOtp)" href="javascript://" class="signup" (click)="showResetPasswordPane()">
+        Quên mật khẩu
+      </a>
+    </div>
+  </form>
+</div>
+<app-spinner [visible]="spinnerVisible"></app-spinner>

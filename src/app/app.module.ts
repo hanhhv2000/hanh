@@ -1,19 +1,19 @@
 import { BrowserModule } from '@angular/platform-browser';
-import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
+import { APP_INITIALIZER, CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FlexLayoutModule } from '@angular/flex-layout';
-import { HomeComponent } from './pages/home/home.component';
 import { LoginComponent } from './pages/login/login.component';
 import { UtilitiesModule } from './utilities/utilities.module';
 import { FormsModule } from '@angular/forms';
 import { ClarityModule } from '@clr/angular';
+import { SpinnerComponent } from './shared/components/spinner/spinner.component';
 import { SpinnerpageComponent } from './pages/dashboard/spinnerpage/spinnerpage.component';
-
 // import { SidebarComponent } from './utilities/sidebar/sidebar.component';
 // import { HeaderComponent } from './utilities/header/header.component';
-
+import { AppConfigService } from './services/app-config.service';
 
 // import { ClarityIcons } from '@cds/core/icon';
 //import '@clr/icons';
@@ -51,9 +51,9 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
 @NgModule({
   declarations: [
     AppComponent,
-    HomeComponent,
     LoginComponent,
-    SpinnerpageComponent
+    SpinnerpageComponent,
+    SpinnerComponent
     // SidebarComponent,
     // HeaderComponent
   ],
@@ -65,6 +65,7 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     UtilitiesModule,
     FormsModule,
     ClarityModule,
+    HttpClientModule,
     ToastrModule.forRoot({
       timeOut: 3000,
       positionClass: 'toast-top-right',
@@ -75,8 +76,15 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     //ClrFormsNextModule
     //ClarityIcons
   ],
-  providers: [],
+  providers: [
+    {
+      provide: APP_INITIALIZER,
+      useFactory: (appConfigService: AppConfigService) => () => appConfigService.load(),
+      deps: [AppConfigService, HttpClient],
+      multi: true
+    }
+  ],
   bootstrap: [AppComponent],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA]
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class AppModule { }
