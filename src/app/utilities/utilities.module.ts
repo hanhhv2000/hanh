@@ -37,7 +37,8 @@ import {
   lineChartIcon,
   dashboardIcon,
   fileIcon,
-  rewindIcon
+  rewindIcon,
+  plusCircleIcon
 } from '@cds/core/icon';
 import '@cds/core/alert/register.js';
 import { SidebarCamComponent } from './sidebar-cam/sidebar-cam.component';
@@ -45,7 +46,7 @@ import { ConfirmModalComponent } from './confirm-modal/confirm-modal.component';
 
 
 ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, userIcon, boltIcon,
-  fileIcon, rewindIcon,
+  fileIcon, rewindIcon,plusCircleIcon,
   sadFaceIcon, shieldIcon, certificateIcon, bugIcon, folderIcon, mapIcon,
   lineChartIcon,
   dashboardIcon);

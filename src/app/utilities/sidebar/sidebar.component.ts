@@ -301,10 +301,12 @@ export class SidebarComponent implements OnInit {
     let s = t.indexOf('ng-tns');
     let str = t.substring(s);
 
-    let c = document.getElementsByClassName(str + ' ' + id);
+    //let c = document.getElementsByClassName(str + ' ' + id);
+    let c = document.getElementById(id);
     //  console.log(c);
-    if (c.length > 0)
-      c[0].setAttribute('style', 'visibility:visible');
+   // if (c.length > 0)
+     // c[0].setAttribute('style', 'visibility:visible');
+     c.style.visibility = 'visible';
 
   }
   treeNodeOutHover(e, id) {
@@ -313,9 +315,11 @@ export class SidebarComponent implements OnInit {
     let s = t.indexOf('ng-tns');
     let str = t.substring(s);
 
-    let c = document.getElementsByClassName(str + ' ' + id);
+   // let c = document.getElementsByClassName(str + ' ' + id);
+    let c = document.getElementById(id);
+    c.style.visibility = 'hidden';
     //  console.log(c);
-    if (c.length > 0)
-      c[0].setAttribute('style', 'visibility:hidden');
+    // if (c.length > 0)
+    //   c[0].setAttribute('style', 'visibility:hidden');
   }
 }
