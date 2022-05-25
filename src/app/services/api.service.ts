@@ -41,6 +41,7 @@ export class ApiService {
 
   private userUrls = {
     common: '/auth/user',
+    commonWithUsername: '/auth/user/{1}',
     getAll: '/auth/users',
     changePassword: '/auth/user/{1}/password',
     changeOrganization: '/auth/user/{1}/organization/{2}',
@@ -209,6 +210,13 @@ export class ApiService {
       status,
     };
     const result = await this.post(this.userUrls.common, data);
+
+    return result.data;
+  }
+
+  public async getUserByUsername(username: string) {
+    const url = this.generateUrlWithParams(this.userUrls.commonWithUsername, username);
+    const result = await this.get(url);
 
     return result.data;
   }

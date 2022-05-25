@@ -5,6 +5,8 @@ import * as dayjs from 'dayjs';
 
 import { IUserInfo } from '../interfaces/user-info';
 
+const CACHE_ITEM_NAME = 'userInfo';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -51,7 +53,7 @@ export class AuthService {
       rememberMe,
     };
 
-    localStorage.setItem('userInfo', JSON.stringify(this.userInfo));
+    this.setCache();
   }
 
   /**
@@ -59,11 +61,35 @@ export class AuthService {
    */
   public replaceUserDataInCache(newUserData: any) {
     this.userInfo.userData = newUserData;
-    localStorage.setItem('userInfo', JSON.stringify(this.userInfo));
+    this.setCache();
+  }
+
+  /**
+   * @param newUserInfo {IUserInfo} All user infos get from DB:
+   *
+   * { userId, email, name, phoneNumber, orgId, birthday, roleIds, userData, status }
+   */
+  public updateUserInfoInCache(newUserInfo: IUserInfo) {
+    this.userInfo = {
+      userId: this.userInfo.userId,
+      email: newUserInfo.email,
+      name: newUserInfo.name,
+      phoneNumber: newUserInfo.phoneNumber,
+      orgId: newUserInfo.orgId,
+      birthday: newUserInfo.birthday,
+      token: this.userInfo.token,
+      tokenExp: this.userInfo.tokenExp,
+      roleIds: newUserInfo.roleIds,
+      userData: newUserInfo.userData,
+      status: newUserInfo.status,
+      rememberMe: this.userInfo.rememberMe,
+    };
+
+    this.setCache();
   }
 
   private loadUserSessionFromCache() {
-    const cachedUserInfo = localStorage.getItem('userInfo');
+    const cachedUserInfo = localStorage.getItem(CACHE_ITEM_NAME);
 
     if (cachedUserInfo) {
       try {
@@ -85,8 +111,12 @@ export class AuthService {
     }
   }
 
+  private setCache() {
+    localStorage.setItem(CACHE_ITEM_NAME, JSON.stringify(this.userInfo));
+  }
+
   private clearCache() {
     this.userInfo = null;
-    localStorage.removeItem('userInfo');
+    localStorage.removeItem(CACHE_ITEM_NAME);
   }
 }
