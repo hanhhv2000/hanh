@@ -135,11 +135,12 @@ export class SidebarComponent implements OnInit {
   private get_userData(): any {
     this.api.httpCall(this.camUrl + this.api.apiLists.get_username, {}, {}, 'get').then(res => {
       let obj = <any>res
-      // delete obj.createdBy
-      // delete obj.createdOn
-      // delete obj.hashedPassword
-      // delete obj.modifiedOn
+      delete obj.createdBy
+      delete obj.createdOn
+      delete obj.hashedPassword
+      delete obj.modifiedOn
       this.shared.userInfo = obj;
+      console.log(this.shared.userInfo);
     });
   }
   ngAfterViewInit() {
@@ -200,8 +201,9 @@ export class SidebarComponent implements OnInit {
     let new_sig = new spiner_sig();
     new_sig.signal = sig;
     this.ser.currentDetail.next(new_sig);
-    // console.log(new_sig);
+
   }
+
   ngOnDestroy() {
     //this.subscription.unsubscribe();
   }
@@ -267,6 +269,10 @@ export class SidebarComponent implements OnInit {
         });
       }
       this.get_userData();
+      setTimeout(() => {
+        this.trans_sig_pin(true);
+      }, 1000);
+
       //this.refreshSerrList();
     }).catch(err => {
       // console.log('Lỗi hệ thống')
@@ -291,6 +297,7 @@ export class SidebarComponent implements OnInit {
   treeNodeOnHover(e, id) {
     // let tag = e.fromElement;
     let t = e.target.className;// tag.classList.value;
+    console.log(t);
     let s = t.indexOf('ng-tns');
     let str = t.substring(s);
 

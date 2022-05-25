@@ -103,46 +103,10 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
     // this.subscription = this.ser.currentDetail.subscribe((data) => (this.sharedData = data)  );
     this.GridDefault();
     this.ReceiveData();
-    // this.subscription = this.ser.currentDetail.subscribe(data => {
-    //   this.sharedData = <any>data;
-    //   // console.log(this.sharedData);
-    //   this.options.maxCols = this.sharedData.cols;
-    //   this.options.maxRows = this.sharedData.rows;
-    //   this.dashboard = this.sharedData.dashboard;
-    //   this.playerConfig = this.sharedData.playerConfig;
-    //   this.downloadingFile = this.sharedData.complete;
-    //   // if (this.downloadingFile) {
-    //   //   this.hideloader();
-    //   // }
-    //   // var contentWindow: HTMLElement = document.querySelector("gridster"); //container of the grid
-    //   // this.col = Math.ceil(contentWindow.offsetWidth / 4);
-    //   // this.row = Math.ceil(contentWindow.offsetHeight / 4);
-    //   // console.log('width :' + contentWindow.offsetWidth + ', col:' + this.col + ',row:' + this.row);
-    // if (this.options.api) {
-    //   this.options.api.optionsChanged();
-    // }
-    // }
-    //});
+
   }
   ngAfterViewInit() {
-    // this.subscription = this.ser.currentDetail.subscribe(data => {
-    //   this.khoa = <any>data;
-    //   if (this.khoa.signal) {
-    //     this.downloadingFile = false;
-    //     //  this.ngOnInit();
-    //     this.GridDefault();
-    //   }
-    // });
-    // this.subscription = this.ser.currentDetail.subscribe(data => {
-    //   this.resize = <any>data;
-    //   // console.log(this.resize);
-    //   this.GridResize();
-    // });
-    // console.log('cam done')
-    // this.toast.success('hello', 'ok', {
-    //   // timeOut: 3000,
-    //   tapToDismiss: true
-    // })
+
   }
   ReceiveData() {
     this.subscription = this.ser.currentDetail.subscribe(data => {

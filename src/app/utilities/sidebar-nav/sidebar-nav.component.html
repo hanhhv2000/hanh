@@ -1,25 +1,38 @@
 <!-- <div class="head"> -->
-<clr-vertical-nav class="vertical-nav" [clrVerticalNavCollapsible]="true" [clrVerticalNavCollapsed]="false">
-    <clr-vertical-nav-group>
-        <clr-icon shape="folder">
-        </clr-icon>&nbsp;Layouts
-        <!-- </span> -->
+<clr-vertical-nav [clrVerticalNavCollapsible]="true">
+    <clr-vertical-nav-group routerLinkActive="active">
+        <!-- <clr-vertical-nav-group routerLinkActive="active"> -->
+        <!-- <clr-icon shape="user" clrVerticalNavIcon></clr-icon> -->
+        <clr-icon shape="folder" clrVerticalNavIcon></clr-icon>&nbsp;Layouts
+
+        <!-- Normal -->
         <clr-vertical-nav-group-children *clrIfExpanded="true">
             <app-sidebar></app-sidebar>
+
         </clr-vertical-nav-group-children>
     </clr-vertical-nav-group>
-    <!-- <div class="nav-divider"></div> -->
-    <clr-vertical-nav-group>
-        <clr-icon shape="filter-grid-circle"></clr-icon>&nbsp;Channels
+    <clr-vertical-nav-group routerLinkActive="active">
+        <clr-icon shape="bolt" clrVerticalNavIcon></clr-icon>
+        Favourite Layout
         <clr-vertical-nav-group-children *clrIfExpanded="false">
+            <!-- <clr-vertical-nav-group-children *clrIfExpanded="false"></clr-vertical-nav-group-children> -->
             <app-sidebar-cam></app-sidebar-cam>
         </clr-vertical-nav-group-children>
     </clr-vertical-nav-group>
-    <!-- <clr-vertical-nav-group routerLinkActive="active">
-            <clr-icon shape="line-chart" clrVerticalNavIcon></clr-icon>Integrations
-            <clr-vertical-nav-group-children *clrIfExpanded="false">
-                <a clrVerticalNavLink>Providers</a>
-            </clr-vertical-nav-group-children>
-        </clr-vertical-nav-group> -->
+    <clr-vertical-nav-group routerLinkActive="active">
+        <clr-icon shape="bars" clrVerticalNavIcon></clr-icon>
+        Camera Channel
+        <clr-vertical-nav-group-children>
+            <a clrVerticalNavLink routerLink="./electric/pikachu" routerLinkActive="active">
+                Pikachu
+            </a>
+            <a clrVerticalNavLink routerLink="./electric/raichu" routerLinkActive="active">
+                Raichu
+            </a>
+        </clr-vertical-nav-group-children>
+    </clr-vertical-nav-group>
+    <!-- <a clrVerticalNavLink routerLinkActive="active" routerLink="./credit">
+        <clr-icon shape="certificate" clrVerticalNavIcon></clr-icon>
+        Credit
+    </a> -->
 </clr-vertical-nav>
-<!-- </div> -->

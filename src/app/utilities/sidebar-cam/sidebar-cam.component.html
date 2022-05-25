@@ -1,23 +1,34 @@
 <!-- <div class="main-container">
     <div class="content-container">
         <div class="content-area"> -->
-<ul cds-list>
-    <li *ngFor="let file of username" (mouseover)="ListOnHover($event,file.Id)"
-        (mouseout)="ListOutHover($event,file.Id)"
-        (dblclick)="LayoutToCam(file.Id, file.Name,$event); activeNode=file.Id"
-        [ngClass]="{ 'background-highlight': activeNode === file.Id }">
-        <cds-icon shape="folder" solid></cds-icon>
-        {{file.Name}} &nbsp; &nbsp;
-        <cds-icon-button size="sm" class="ng_{{file.Id}}" (click)="deletelayout(file.Id); " style="visibility: hidden;">
-            <!-- <cds-icon-button size="sm" class="ng_{{file.Id}}" (click)="this.modal.openModal(); onclick(file.Id)" style="visibility: hidden;"></cds-icon-button> -->
-            <cds-icon shape="window-close"></cds-icon>
-        </cds-icon-button>
-        <!-- <button class="ng_{{file.Id}}" (click)="saveLayout(file.Id, file.Name);"
+<div>
+    <ul cds-list *ngIf="username.length>0">
+        <li *ngFor="let file of username" (mouseover)="ListOnHover($event,file.Id)"
+            (mouseout)="ListOutHover($event,file.Id)"
+            (dblclick)="LayoutToCam(file.Id, file.Name,$event); activeNode=file.Id"
+            [ngClass]="{ 'background-highlight': activeNode === file.Id }">
+            <!-- <div style="font-size: 0.7rem;"> -->
+            <cds-icon shape="folder" solid></cds-icon> {{file.Name}}
+
+            <!-- <button type="button" class="btn btn-icon btn-danger" class="ng_{{file.Id}}" title="Xóa layout"
+                (click)="deletelayout(file.Id);" style="visibility: hidden">
+                <clr-icon shape="trash"></clr-icon>
+            </button> -->
+            <cds-icon-button size="sm" status="danger" class="ng_{{file.Id}}" action="outline" title="Xóa layout"
+                (click)="deletelayout(file.Id);" style="visibility: hidden;">
+                <!-- <cds-icon-button size="sm" class="ng_{{file.Id}}" (click)="this.modal.openModal(); onclick(file.Id)" style="visibility: hidden;"></cds-icon-button>  -->
+                <clr-icon shape="trash" class="is-solid"></clr-icon>
+            </cds-icon-button>
+            <!-- </div> -->
+
+            <!-- </div> -->
+            <!-- <button class="ng_{{file.Id}}" (click)="saveLayout(file.Id, file.Name);"
             style="font-size: large; height:25px; visibility: hidden;">
             <cds-icon shape="window-close" solid></cds-icon>
         </button> -->
-    </li>
-</ul>
+        </li>
+    </ul>
+</div>
 <!-- </div> -->
 <!-- <modal #myModal [closeOnOutsideClick]=false>
             <h3 class="modal-title">I have a nice title</h3>
@@ -37,10 +48,10 @@
             </div>
             </ng-template> 
         </modal> -->
-<!-- <app-confirm-modal #confirmModal (modalConfirmBtnHit)="modalHit($event)" [modalContent]="modalContent"
+<app-confirm-modal #confirmModal (modalConfirmBtnHit)="modalHit($event)" [modalContent]="modalContent"
     [modalTitle]="modalTitle">
-</app-confirm-modal> -->
-<app-confirm [btnText]="'Close'" (onOK) = "receiveChildData($event)"></app-confirm>
+</app-confirm-modal>
+<!-- <app-confirm [btnText]="'Close'" (onOK)="receiveChildData($event)"></app-confirm> -->
 
 <!-- </div>-->
 <!-- </div>

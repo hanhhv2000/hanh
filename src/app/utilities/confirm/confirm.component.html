@@ -1,26 +1,28 @@
 <!-- <form novalidate #f="ngForm" (ngSubmit)="onSubmit();"> -->
-<!-- <clr-modal [(clrModalOpen)]="openModal"> -->
+<clr-modal [(clrModalOpen)]="openModal">
     <!-- <div class=" modal-title">Edit user</div>
     <div class="modal-body"> -->
- <div *ngIf="openModal" class="modal"> 
-    <div class="modal-content">
-    <div class="modal-header"><clr-icon shape="success-standard"  size="20" class="is-solid"></clr-icon>&nbsp; Xác nhận</div>
+    <!-- <div *ngIf="openModal" class="modal"> -->
+    <!-- <div class="modal-content"> -->
+    <h3 class="modal-header">
+        <clr-icon shape="success-standard" size="20" class="is-solid"></clr-icon>&nbsp; {{title}}
+    </h3>
 
     <!-- <p>Bạn có chắc chắn xóa ?</p> -->
     <!-- </div> -->
 
-    <div class="modal-body">
-        <p>Bạn có chắc chắn xóa ?</p>
-    </div>
+    <!--  <div class="modal-body"> -->
+    <!-- <h3 class="modal-body">{{chuoi}}</h3> -->
+    <!-- </div> --> -->
     <!-- <div class="modal-footer"> -->
     <div class="modal-footer">
-      <!-- //  <p class="cam">Bạn có chắc chắn xóa ?</p> -->
-        <button type="button" (click)= "cancel()" class="btn btn-info-outline">Bỏ qua</button>
-        <button type="button" (click)="ok()" class="btn btn-primary-outline">Xác nhận</button>
+        <!-- //  <p class="cam">Bạn có chắc chắn xóa ?</p> -->
+        <button type="button" (click)="cancel()" class="btn btn-info-outline">{{s}}</button>
+        <button type="button" (click)="ok()" class="btn btn-primary-outline">Đồng ý</button>
     </div>
-    </div>
- </div>
-<!-- </clr-modal> -->
+    <!-- </div> -->
+    <!-- </div> -->
+</clr-modal>
 <!-- </form> -->
 <!-- <div class="main-container">
     <header class="header">

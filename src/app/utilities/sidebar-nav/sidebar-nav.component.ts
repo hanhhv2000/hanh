@@ -22,6 +22,8 @@ export class SidebarNavComponent implements OnInit {
   // configList: any = [];
   // CamUrlList: any = [];
   // responseData: any = [];
+
+  isFavDataAvailable = false;
   constructor(private ser: ShareDataService, private generalService: GeneralService) { }
   //constructor() { }
 
@@ -43,11 +45,11 @@ export class SidebarNavComponent implements OnInit {
     // const tam = document.getElementsByTagName("BUTTON")[0];
     // let tam1 = document.getElementsByTagName("CDS-ICON")[2];
     // // let tam2 = document.getElementsByTagName("CDS-ICON")[3];
-    console.log(el.firstElementChild);
+    //console.log(el.firstElementChild);
     const tam = el.firstElementChild.getElementsByTagName("BUTTON")[0];
 
     this.type = el.firstElementChild.getAttribute('aria-expanded');
-    console.log(this.type);
+    //console.log(this.type);
     el.firstElementChild.addEventListener('click', this.on_click.bind(this));
     // tam1.setAttribute('shape', 'rewind');
     // tam1.setAttribute('solid', 'true');
@@ -188,7 +190,7 @@ export class SidebarNavComponent implements OnInit {
     // console.log(e);
     let treenode = document.getElementsByClassName(e.target.className);
     this.type = treenode[0].getAttribute('aria-expanded');
-    console.log(this.type);
+    //console.log(this.type);
     if (this.type === 'true') {
       // tam.className = 'myClass';
       // tam1.setAttribute('direction', 'up');

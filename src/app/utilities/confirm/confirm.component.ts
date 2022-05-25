@@ -17,7 +17,7 @@ export class ConfirmComponent implements OnInit {
 
   constructor() { }
   // @Input('openModal') openModal: boolean;
-  @Output() onOK :EventEmitter<boolean> = new EventEmitter();
+  @Output() onOK: EventEmitter<boolean> = new EventEmitter();
   title: string = 'Thông báo?';
   chuoi: string = 'Bạn có chắc chắn xóa ?';
   @Input() btnText = 'OK!';
@@ -26,11 +26,12 @@ export class ConfirmComponent implements OnInit {
   resizeSubscription$: Subscription;
   @Output() close = new EventEmitter<string>();
   newname = "";
-  d:any=[];
+  d: any = [];
   insideHTML = `<p>
   abcxyz
 </p>`
-  s = 'Bạn có chắc chắn xóa ?'
+  s = 'Bỏ qua';
+  x = 'Xác nhận';
   ngOnInit(): void {
     // this.resizeObservable$ = fromEvent('clr-modal', 'resize')
     // this.resizeSubscription$ = this.resizeObservable$.subscribe(evt => { });
@@ -39,11 +40,11 @@ export class ConfirmComponent implements OnInit {
 
   openModal = false;
   //btnText = 'OK!';
-  open(str:string) {
+  open(str: string) {
     this.openModal = true;
     // this.user = Object.create(user); // clone the user (we don't want to modify the original in the dialog)
-   // console.log(str);
-    this.newname =str;
+    // console.log(str);
+    this.newname = str;
     // setTimeout(() => {
     //   if (this.autofocus) {
     //     this.autofocus.setFocus();
@@ -51,19 +52,19 @@ export class ConfirmComponent implements OnInit {
     // }, 0.1);
   }
   ok() {
-     
+
     // this.d[0]='true';
     // this.d[1] =this.newname;
     this.onOK.emit(true);
-  //  console.log(this.d);
+    //  console.log(this.d);
     this.openModal = false;
   }
 
   cancel() {
-   // this.d[0]='true';
+    // this.d[0]='true';
     this.onOK.emit(false);
     this.openModal = false;
-   
+
     //this.close.emit(null);
   }
   // onSubmit() {
