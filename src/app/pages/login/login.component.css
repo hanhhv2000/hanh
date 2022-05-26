@@ -1,0 +1,106 @@
+/* * {
+  box-sizing: border-box;
+  color: #ecf0f5;
+}
+
+button.btn {
+  margin: 0;
+}
+
+.page {
+  background-color: #222d32;
+  font-family: 'Goldman', sans-serif;
+  height: 100%;
+  padding: 60px 0;
+  width: 100%;
+}
+
+.container {
+  margin: 0 auto;
+  width: 550px;
+}
+
+.login-box {
+  background-color: #1b2327;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+  padding: 20px 60px;
+}
+
+.title {
+  font-size: 48px;
+  letter-spacing: 8px;
+}
+
+.text-center {
+  text-align: center !important;
+}
+
+.login-label {
+  color: #65768b;
+  display: block;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+input {
+  border: none;
+  font-size: 20px;
+  letter-spacing: 2px;
+  padding-left: 0;
+  width: 100%;
+}
+
+input:focus {
+  border-color: inherit;
+  outline: 0;
+}
+
+input,
+input:focus {
+  background-color: #1a2226;
+  border-bottom: 2px solid #5894c6;
+}
+
+.btn-outline-primary {
+  border-color: #5894c6;
+  border-radius: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+  color: #5894c6;
+  letter-spacing: 1px;
+}
+
+.btn-outline-primary:hover {
+  background-color: #5894c6;
+}
+
+.error-label {
+  background-color: #ffff70;
+  color: #7a0000;
+  font-size: 13px;
+}
+
+.invisible {
+  visibility: hidden;
+}
+
+.float-left {
+  float: left;
+}
+
+.float-right {
+  float: right;
+}
+
+.clear-both {
+  clear: both;
+}
+
+.my-3 {
+  margin-bottom: 30px;
+  margin-top: 30px;
+}
+
+.btn-link {
+  font-size: 12px;
+  line-height: 36px;
+} */

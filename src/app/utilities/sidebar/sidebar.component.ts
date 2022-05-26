@@ -4,6 +4,7 @@ import { Subscription } from 'rxjs';
 import { Config_Cam, ShareData, share_layoutConfigCam, spiner_sig, userInformation } from 'src/app/pages/share-data';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
+import { AuthService } from 'src/app/services/auth.service';
 
 @Component({
   selector: 'app-sidebar',
@@ -54,8 +55,8 @@ export class SidebarComponent implements OnInit {
   //--------------------------------------------------
   camConfig: any = [];
 
-  constructor(private ser: ShareDataService, private api: ApiService, private toast: ToastrService, private shared: ShareDataService) { }
-  camUrl = this.api.APIUrl;
+  constructor(private ser: ShareDataService, private api: ApiService, private toast: ToastrService, private shared: ShareDataService, private auth: AuthService) { }
+  // camUrl = this.api.APIUrl;
   ShareData: ShareData;
   subscription: Subscription;
 
@@ -88,23 +89,17 @@ export class SidebarComponent implements OnInit {
     await this.get_userData();
     //console.log(this.camConfig);
   }
-  public refreshLayout(): any {
-    return this.api.httpCall(this.camUrl + '/api/meta', {}, {}, 'get').then(res => {
-      return res;
-
-    });
+  public async refreshLayout() {
+    const res = await this.api.getAllMeta();
+    return res.data;
   }
-  public refreshConfig(): any {
-    return this.api.httpCall(this.camUrl + this.api.apiLists.camToOrg, {}, {}, 'get').then(res => {
-      return res;
-    });
+  public async refreshConfig() {
+    const res = await this.api.getAllCamerasWithoutServicesStatus();
+    return res.data;
   }
-  public refreshCamUrl(): any {
-    return this.api.httpCall(this.camUrl + this.api.apiLists.camUrl, {}, {}, 'get').then(res => {
-      //this.CamUrlList = res;
-      return res;
-      //  console.log(res);
-    });
+  public async refreshCamUrl() {
+    const res = await this.api.getStatusOfAllCameras();
+    return res.data;
   }
   public getcam_config(api1: any, api2: any): any {
     //   console.log(api1)
@@ -133,15 +128,14 @@ export class SidebarComponent implements OnInit {
   }
 
   private get_userData(): any {
-    this.api.httpCall(this.camUrl + this.api.apiLists.get_username, {}, {}, 'get').then(res => {
-      let obj = <any>res
-      delete obj.createdBy
-      delete obj.createdOn
-      delete obj.hashedPassword
-      delete obj.modifiedOn
-      this.shared.userInfo = obj;
-      console.log(this.shared.userInfo);
-    });
+    // this.api.httpCall(this.camUrl + this.api.apiLists.get_username, {}, {}, 'get').then(res => {
+    //   let obj = <any>res
+    //   // delete obj.createdBy
+    //   // delete obj.createdOn
+    //   // delete obj.hashedPassword
+    //   // delete obj.modifiedOn
+    //   this.shared.userInfo = obj;
+    // });
   }
   ngAfterViewInit() {
     // console.log(this.shared.userInfo);
@@ -259,11 +253,23 @@ export class SidebarComponent implements OnInit {
     }
 
   }
-  save_layout(chuoi: any) {
-    // console.log(chuoi)
-    this.api.httpCall(this.camUrl + this.api.apiLists.tao_Layout, {}, chuoi, 'post').then(res => {
-      //console.log(res.data);
-      if (res !== null) {
+  async save_layout(newUserData: any) {
+    try {
+      const {
+        userId,
+        name,
+        phoneNumber,
+        email,
+        orgId,
+        roleIds,
+        birthday,
+        status,
+      } = this.auth.userInfo;
+
+      const res = await this.api.createOrUpdateUser(userId, name, phoneNumber, email, orgId, roleIds, birthday, newUserData, status);
+
+      if (res.code === 1) {
+        this.auth.replaceUserDataInCache(newUserData);
         this.toast.success('Tạo Layout mới thành công!', 'Thông báo', {
           tapToDismiss: true
         });
@@ -274,13 +280,31 @@ export class SidebarComponent implements OnInit {
       }, 1000);
 
       //this.refreshSerrList();
-    }).catch(err => {
+    }).catch (err => {
       // console.log('Lỗi hệ thống')
       //  this.toastrService.danger(err['error'], 'Thông báo', { duration: this.duration + 2000 })
       this.toast.error('Lỗi :' + err, 'Lỗi', {
         tapToDismiss: true
       });
-    });
+    }
+
+    // console.log(chuoi)
+    // this.api.httpCall(this.camUrl + this.api.apiLists.tao_Layout, {}, chuoi, 'post').then(res => {
+    //   //console.log(res.data);
+    //   if (res !== null) {
+    //     this.toast.success('Tạo Layout mới thành công!', 'Thông báo', {
+    //       tapToDismiss: true
+    //     });
+    //   }
+    //   this.get_userData();
+    //   //this.refreshSerrList();
+    // }).catch(err => {
+    //   // console.log('Lỗi hệ thống')
+    //   //  this.toastrService.danger(err['error'], 'Thông báo', { duration: this.duration + 2000 })
+    //   this.toast.error('Lỗi :' + err, 'Lỗi', {
+    //     tapToDismiss: true
+    //   });
+    // });
   }
   scrollTo(className: string): void {
 
