@@ -40,8 +40,8 @@ export class userInformation {
     phoneNumber: string;
     email: string;
     orgId: string;
-    roleIds: Array<any>;
+    roleIds: string[];
     birthday: string;
-    userData: Object;
+    userData: string;
     status: string;
 }

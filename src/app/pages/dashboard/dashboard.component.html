@@ -2,35 +2,11 @@
   <div id="spin" style="width: 100vw;height: 100vh; background: transparent;" [hidden]="!downloadingFile">
     <app-spinnerpage class="spinner"></app-spinnerpage>
   </div>
-  <!-- <button (click)="myModal.open()">Raw HTML inside modal</button> -->
-  <!-- <modal #myModal [closeOnOutsideClick]=false>
-    <ng-template #modalBody>
-      <div [innerHTML]="insideHTML"></div>
-      <button (click)="closeModal(myModal)"></button>
-    </ng-template>
-  </modal> -->
   <div id="main">
     <!-- <app-header></app-header> -->
     <!-- <clr-main-container class="main-container"> -->
     <div class="main-container">
       <app-header></app-header>
-      <!-- <clr-header class="header-6">
-        <div class="branding">
-          <a class="nav-link">
-            <clr-icon shape="home" size="24"></clr-icon>
-            <span class="title">Clarity</span>
-          </a>
-        </div>
-        <div class="header-nav">
-          <a href="javascript://" class="nav-link nav-icon">
-            <cds-icon shape="cloud"></cds-icon>
-          </a>
-          <a href="javascript://" class="active nav-link nav-icon">
-            <cds-icon shape="folder"></cds-icon>
-          </a>
-        </div>
-      </clr-header> -->
-
       <div class="content-container">
         <app-sidebar-nav></app-sidebar-nav>
         <div class="content-area">

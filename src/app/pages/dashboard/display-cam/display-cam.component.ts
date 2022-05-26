@@ -9,7 +9,6 @@ import { resize_scr, ShareData, spiner_sig } from '../../share-data';
 import { ShareDataService } from '../../share-data.service';
 //import { AppComponent } from 'src/app/app.component';
 import { ToastrService } from 'ngx-toastr';
-import { ConfirmModalComponent } from 'src/app/utilities/confirm-modal/confirm-modal.component';
 
 interface Style {
   value: string;
@@ -25,10 +24,10 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
   // options: GridsterConfig;
 
 
-  @ViewChild('confirmModal') modal: ConfirmModalComponent;
-  modalContent = 'Thông báo ABC';
-  modalTitle = "title"
-  @Input() public resultList: Array<any> = [];
+  // @ViewChild('confirmModal') modal: ConfirmModalComponent;
+  // modalContent = 'Thông báo ABC';
+  // modalTitle = "title"
+  // @Input() public resultList: Array<any> = [];
   dashboard: Array<GridsterItem> = [];
   playerConfig: any = [];
   default: Array<GridsterItem> = [];
@@ -56,11 +55,7 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
 
   options: GridsterConfig = {
     gridType: GridType.Fit,
-    // itemResizeCallback: (item: GridsterItem, itemComponent: GridsterItemComponentInterface) => {
-    //   this.updateSizeOnServer(item, itemComponent);},
-    // itemInitCallback: ((item: GridsterItem, itemComponent: GridsterItemComponentInterface) => {
-    //   window.dispatchEvent(new Event('resize'));  // to reisize respective charts 
-    // }),
+
     margin: 2,
     outerMargin: true,
     outerMarginTop: null,
@@ -101,19 +96,20 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
     //   { cols: 1, rows: 1, y: 1, x: 1 }
     // ];
     // this.subscription = this.ser.currentDetail.subscribe((data) => (this.sharedData = data)  );
-    this.GridDefault();
-    this.ReceiveData();
-
+    // this.GridDefault();
+    // this.ReceiveData();
+    console.log('dfhfjghjjgh');
   }
   ngAfterViewInit() {
-
+    this.GridDefault();
+    this.ReceiveData();
   }
   ReceiveData() {
     this.subscription = this.ser.currentDetail.subscribe(data => {
       // this.data = <any>data
-      //  console.log(data);
+      console.log(data);
       var s = Object.keys(data).find((key) => { return data[key] });
-      // console.log(s);
+      console.log(s);
       // if (s === 'signal') {
       //   this.khoa = <any>data;
       //   if (this.khoa.signal) {
@@ -150,6 +146,7 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
       { cols: 1, rows: 1, y: 1, x: 1 }
     ];
     // this.playerConfig = [];
+    console.log(this.dashboard);
     if (this.options.api) {
       this.options.api.optionsChanged();
     }
