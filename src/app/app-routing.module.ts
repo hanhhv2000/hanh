@@ -1,20 +1,25 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule, ExtraOptions } from '@angular/router';
+import { HomeComponent } from './pages/home/home.component';
 import { LoginComponent } from './pages/login/login.component';
 import { RouteGuardService } from './services/route-guard.service';
 
 const routes: Routes = [
   {
-    path: 'login',
-    component: LoginComponent,
+    path:'home',
+    component: HomeComponent
   },
   {
-    canActivate: [RouteGuardService],
-    path: 'dashboard',
-    loadChildren: () => import('./pages/dashboard/dashboard.module').then(m => m.DashboardModule),
+    path:'login',
+    component:LoginComponent
   },
-  { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
-  { path: '**', redirectTo: 'dashboard' },
+  {
+    canActivate:[RouteGuardService],
+    path:'dashboard',
+    loadChildren: () => import('./pages/dashboard/dashboard.module').then(m => m.DashboardModule)
+  },  
+  { path: '', redirectTo: 'home', pathMatch: 'full' },
+  { path: '**', redirectTo: 'home' }
 ];
 const config: ExtraOptions = {
   useHash: false,

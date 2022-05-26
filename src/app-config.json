@@ -1,8 +1,0 @@
-{
-  "apiEndPoint": "http://10.70.123.6:8086/api",
-  "ptzWsEndpoint": "ws://10.70.123.6:8200",
-  "cameraStatusWsEndpoint": "http://10.70.123.61:8770/camera_status",
-  "enableRestartHlsOnScheduler": false,
-  "appTitle": "iVMS",
-  "customerName": "VNPT IT2"
-}

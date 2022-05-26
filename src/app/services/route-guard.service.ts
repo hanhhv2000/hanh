@@ -1,32 +1,32 @@
 import { Injectable } from '@angular/core';
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
-import { AuthService } from './auth.service';
+import { GeneralService } from './general.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class RouteGuardService {
 
-  constructor(
-    private auth: AuthService,
-    private router: Router
-  ) { }
-
+  constructor(private generalService: GeneralService, private router: Router) { }
   canActivate(route: ActivatedRouteSnapshot) {
-    if (!this.auth.userInfo) {
+    // console.log(route.data)
+    if (!this.generalService.isLogin) {
+      alert('Bạn cần đăng nhập trước!')
       this.router.navigate(['login']);
       return false;
-    } else {
-      if (Object.keys(route.data).length === 0) {
-        return true;
-      } else {
+    }
+    else {
+      if (Object.keys(route.data).length === 0)
+        return true
+      else {
         // console.log(route.data.link)
-        // if (this.auth.checkIfUserHasRightToThisRoute(route.data.link)) {
-        //   return true;
-        // } else {
-        //   this.router.navigate(['home']);
-        //   return false;
-        // }
+        if (this.generalService.checkIfUserHasRightToThisRoute(route.data.link))
+          return true
+        else {
+          alert('Bạn không có quyền truy cập đường dẫn này!')
+          this.router.navigate(['/']);
+          return false
+        }
       }
     }
   }

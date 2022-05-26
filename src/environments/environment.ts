@@ -3,10 +3,7 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false,
-  username: 'super1',
-  password: 'Vnpt@123',
-  otp: 'super',
+  production: false
 };
 
 /*

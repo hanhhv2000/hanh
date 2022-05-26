@@ -39,7 +39,7 @@ export class ShareDataService {
     orgId: "",
     roleIds: [],
     birthday: "",
-    userData: '',
+    userData: {},
     status: ""
   }
   tamLayout: any = [];
