@@ -4,6 +4,7 @@ import { Subscription } from 'rxjs';
 import { Config_Cam, ShareData, share_layoutConfigCam, spiner_sig, userInformation } from 'src/app/pages/share-data';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
+import { AuthService } from 'src/app/services/auth.service';
 
 @Component({
   selector: 'app-sidebar',
@@ -54,8 +55,8 @@ export class SidebarComponent implements OnInit {
   //--------------------------------------------------
   camConfig: any = [];
 
-  constructor(private ser: ShareDataService, private api: ApiService, private toast: ToastrService, private shared: ShareDataService) { }
-  camUrl = this.api.APIUrl;
+  constructor(private ser: ShareDataService, private api: ApiService, private toast: ToastrService, private shared: ShareDataService, private auth: AuthService) { }
+  // camUrl = this.api.APIUrl;
   ShareData: ShareData;
   subscription: Subscription;
 
@@ -65,49 +66,44 @@ export class SidebarComponent implements OnInit {
   async ngOnInit() {
     // console.log(this.responseData);
     //  if (this.responseData.length === 0) {
-    this.responseData = await this.refreshLayout();
-    this.camList = JSON.parse(this.responseData[1].metaValue);
-    this.dashboardList = JSON.parse(this.responseData[0].metaValue);
-    //  console.log(this.responseData);
-    //  } else {
-    // this.camList = JSON.parse(this.responseData[1].metaValue);
-    // this.dashboardList = JSON.parse(this.responseData[0].metaValue);
-    //  }
-
+    await this.refreshLayout();
 
     //this.refreshLayout();
     //  if (this.configList.length === 0) {
-    this.configList = await this.refreshConfig();
+    await this.refreshConfig();
     //  }
     //  if (this.CamUrlList.length === 0) {
     // console.log(this.configList);
-    this.CamUrlList = await this.refreshCamUrl();
+    await this.refreshCamUrl();
+    await this.refreshCam();
     //  console.log(this.CamUrlList);
-    this.transferData = await this.getcam_config(this.configList, this.CamUrlList);
+    //await this.getcam_config(this.configList, this.CamUrlList);
     // }
-    await this.get_userData();
-    //console.log(this.camConfig);
+    // this.get_userData();
+    // console.log(this.transferData);
   }
-  public refreshLayout(): any {
-    return this.api.httpCall(this.camUrl + '/api/meta', {}, {}, 'get').then(res => {
-      return res;
+  public async refreshLayout() {
+    const res = await this.api.getAllMeta();
+    this.responseData = res.data;
+    this.camList = JSON.parse(res.data[1].metaValue);
+    this.dashboardList = JSON.parse(res.data[0].metaValue);
+    //console.log(this.responseData);
+    //return this.responseData;
+  }
+  public async refreshConfig() {
+    this.configList = await this.api.getAllCamerasWithoutServicesStatus();
+    //  console.log(this.configList);
+    //return res.data;
+  }
+  public async refreshCamUrl() {
+    this.CamUrlList = await this.api.getStatusOfAllCameras();
+  }
+  refreshCam() {
+    this.transferData = this.getcam_config(this.configList.data, this.CamUrlList.data);
 
-    });
-  }
-  public refreshConfig(): any {
-    return this.api.httpCall(this.camUrl + this.api.apiLists.camToOrg, {}, {}, 'get').then(res => {
-      return res;
-    });
-  }
-  public refreshCamUrl(): any {
-    return this.api.httpCall(this.camUrl + this.api.apiLists.camUrl, {}, {}, 'get').then(res => {
-      //this.CamUrlList = res;
-      return res;
-      //  console.log(res);
-    });
   }
   public getcam_config(api1: any, api2: any): any {
-    //   console.log(api1)
+
     for (let i = 0; i < api1.length; i++) {
       this.Cam_Config = {
         url: '', videoID: '', videoName: '', isPlayback: false, autoPlay: false, autoRestart: false, service: 'hls',      //hls
@@ -129,19 +125,45 @@ export class SidebarComponent implements OnInit {
       this.trans_sig_pin(true);
       // console.log(this.camConfig)
     }
+    //  console.log(this.camConfig);
     return this.camConfig;
   }
 
-  private get_userData(): any {
-    this.api.httpCall(this.camUrl + this.api.apiLists.get_username, {}, {}, 'get').then(res => {
-      let obj = <any>res
-      delete obj.createdBy
-      delete obj.createdOn
-      delete obj.hashedPassword
-      delete obj.modifiedOn
-      this.shared.userInfo = obj;
-      console.log(this.shared.userInfo);
-    });
+  // private get_userData(): any {
+  //   // this.api.httpCall(this.camUrl + this.api.apiLists.get_username, {}, {}, 'get').then(res => {
+  //   //   let obj = <any>res
+  //   //   // delete obj.createdBy
+  //   //   // delete obj.createdOn
+  //   //   // delete obj.hashedPassword
+  //   //   // delete obj.modifiedOn
+  //   //   this.shared.userInfo = obj;
+  //   // });
+  // }
+  private async get_userData() {
+
+    // const { userId, name, phoneNumber, email, orgId, roleIds, birthday, status, } = this.auth.userInfo;
+    try {
+      //  const username = this.auth.userInfo.userId;
+      const res = await this.api.getUserByUsername(this.auth.userInfo.userId);
+      if (res.code === 1) {
+        this.auth.replaceUserDataInCache(res.data.userData);
+        this.trans_sig_pin(true);
+      } else {
+        // this.auth.replaceUserDataInCache(, JSON.stringify(chuoi), status);
+        this.toast.info('Không tải được user !', 'Thông báo', {
+          tapToDismiss: true
+        });
+      }
+
+    } catch (err) {
+      this.toast.error('Lỗi :' + err, 'Lỗi', {
+        tapToDismiss: true
+      });
+    }
+    // receive(): any {
+    //   this.subscription = this.ser.currentDetail.subscribe(data => {
+    //     console.log(data);
+    //   })
   }
   ngAfterViewInit() {
     // console.log(this.shared.userInfo);
@@ -152,7 +174,6 @@ export class SidebarComponent implements OnInit {
     console.log(data);
     console.log(event);
   }
-
 
   get_opt_grid(file: string): any {
     if (this.dashboardList.length > 0) {
@@ -166,14 +187,13 @@ export class SidebarComponent implements OnInit {
 
     }
   }
-
   openFile(ten: string, fileName: string, ele) {
     let new_data = new share_layoutConfigCam();
     let tam_playCof: any = [];
     let t: number = 0;
 
     let element = document.getElementsByClassName(ele.target.className);
-    // console.log(element);
+    //console.log(element);
     element[0].addEventListener('mousedown', function (e) { e.preventDefault(); }, false);
 
     this.objLayout = this.get_opt_grid(fileName); //this.create_opt_camera(fileName);
@@ -196,11 +216,13 @@ export class SidebarComponent implements OnInit {
     //  console.log(this.preset);
     // console.log(this.shared.layoutConfigCam);
     this.ser.currentDetail.next(new_data);
+    // console.log(new_data);
   }
   private trans_sig_pin(sig: boolean) {
     let new_sig = new spiner_sig();
     new_sig.signal = sig;
     this.ser.currentDetail.next(new_sig);
+    //console.log(new_sig.signal);
 
   }
 
@@ -208,19 +230,15 @@ export class SidebarComponent implements OnInit {
     //this.subscription.unsubscribe();
   }
   saveLayout(LayoutName: string, Name: string): any {
-    let infor: userInformation = new userInformation;
-    let d: any = [];
+    let infor: any = this.auth.userInfo.userData;  //: userInformation = new userInformation;
+    let d: any;
     let tam: boolean = false;
-    let chuoi: string = '';
-    let d_data: any = {};
-    d.push('super-admin');
+
     this.data.push(this.shared.layoutConfigCam);
-    infor = this.shared.userInfo;
-    infor.roleIds = d;
-    //  console.log(this.shared.layoutConfigCam.Id);
+
     if (this.shared.layoutConfigCam.Id !== '') {
-      let prev_userData = infor.userData['data'];
-      if (prev_userData !== undefined) {
+      if (infor['data'] !== undefined) {
+        let prev_userData = infor['data'];
         for (let i = 0; i < prev_userData.length; i++) {
           if (prev_userData[i].Name === Name && prev_userData[i].Id === LayoutName) {
             tam = true;
@@ -229,8 +247,8 @@ export class SidebarComponent implements OnInit {
         }
         if (!tam) {
           const obj = Object.assign({}, this.shared.layoutConfigCam); // convert arr to obj
-          infor.userData['data'].push(obj);
-          infor.userData = JSON.stringify(this.shared.userInfo.userData);
+          infor['data'].push(obj);
+          // d = JSON.stringify(infor);
           this.save_layout(infor);
         }
         else {
@@ -245,10 +263,10 @@ export class SidebarComponent implements OnInit {
         Gọi api update user bằng biến tạm, ko dùng userinfo gốc.
         */
 
-        // chuoi = JSON.stringify(prev_userData.push(this.shared.layoutConfigCam));
+
       } else {
         //  console.log(prev_userData);
-        infor['userData'] = JSON.stringify({ "data": this.data });
+        infor = { "data": this.data };
         this.save_layout(infor);
       }
     } else {
@@ -259,28 +277,55 @@ export class SidebarComponent implements OnInit {
     }
 
   }
-  save_layout(chuoi: any) {
-    // console.log(chuoi)
-    this.api.httpCall(this.camUrl + this.api.apiLists.tao_Layout, {}, chuoi, 'post').then(res => {
-      //console.log(res.data);
-      if (res !== null) {
+  async save_layout(newUserData: any) {
+    try {
+      const { userId, name, phoneNumber, email, orgId, roleIds, birthday, status, } = this.auth.userInfo;
+
+      const res = await this.api.createOrUpdateUser(userId, name, phoneNumber, email, orgId, roleIds, birthday, JSON.stringify(newUserData), status);
+      console.log(res.code, res.msg);
+      if (res.code === 1) {
+        this.auth.replaceUserDataInCache(newUserData);
         this.toast.success('Tạo Layout mới thành công!', 'Thông báo', {
           tapToDismiss: true
         });
+        this.get_userData();
+        // setTimeout(() => {
+        //   this.trans_sig_pin(true);
+        // }, 1000);
       }
-      this.get_userData();
-      setTimeout(() => {
-        this.trans_sig_pin(true);
-      }, 1000);
+      else {
+        this.toast.info('Không tạo được layout !', 'Thông báo', {
+          tapToDismiss: true
+        });
+      }
+
 
       //this.refreshSerrList();
-    }).catch(err => {
+    } catch (err) {
       // console.log('Lỗi hệ thống')
       //  this.toastrService.danger(err['error'], 'Thông báo', { duration: this.duration + 2000 })
       this.toast.error('Lỗi :' + err, 'Lỗi', {
         tapToDismiss: true
       });
-    });
+    }
+
+    // console.log(chuoi)
+    // this.api.httpCall(this.camUrl + this.api.apiLists.tao_Layout, {}, chuoi, 'post').then(res => {
+    //   //console.log(res.data);
+    //   if (res !== null) {
+    //     this.toast.success('Tạo Layout mới thành công!', 'Thông báo', {
+    //       tapToDismiss: true
+    //     });
+    //   }
+    //   this.get_userData();
+    //   //this.refreshSerrList();
+    // }).catch(err => {
+    //   // console.log('Lỗi hệ thống')
+    //   //  this.toastrService.danger(err['error'], 'Thông báo', { duration: this.duration + 2000 })
+    //   this.toast.error('Lỗi :' + err, 'Lỗi', {
+    //     tapToDismiss: true
+    //   });
+    // });
   }
   scrollTo(className: string): void {
 
@@ -302,7 +347,7 @@ export class SidebarComponent implements OnInit {
     let str = t.substring(s);
 
     let d = document.getElementsByTagName('SPAN')[0];
-    console.log(d);
+    // console.log(d);
     let c = document.getElementById(id);
     //  console.log(c);
     // if (c.length > 0)

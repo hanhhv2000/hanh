@@ -42,6 +42,6 @@ export class userInformation {
     orgId: string;
     roleIds: string[];
     birthday: string;
-    userData: Object;
+    userData: string;
     status: string;
 }

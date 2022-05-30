@@ -12,7 +12,7 @@
                         [ngClass]="{ 'background-highlight': activeNode === fil }">
                         <!-- <div cds-layout="horizontal gap:sm"> -->
                         <cds-icon [attr.shape]="fil.icon" solid></cds-icon>
-                        <span style="cursor:default;"> {{fil.name}}&nbsp;&nbsp; </span>
+                        <span style="cursor:default;" onselectstart='return false;'> {{fil.name}}&nbsp;&nbsp; </span>
                         <!-- <button  id ="{{fil.style}}" class="btn btn-info-outline" (click)="saveLayout(fil.style,fil.name);"
                             style="font-size:small; height:25px; width: 25px; visibility: hidden;">
                         </button> -->

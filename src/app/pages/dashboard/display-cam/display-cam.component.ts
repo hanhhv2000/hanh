@@ -1,15 +1,19 @@
 import { Component, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CompactType, DisplayGrid, GridsterConfig, GridsterItem, GridsterItemComponentInterface, GridType } from 'angular-gridster2';
-import { Alert } from 'selenium-webdriver';
+//import { Alert } from 'selenium-webdriver';
 import '@cds/core/icon/register.js';
-import { ClarityIcons, userIcon } from '@cds/core/icon';
+//import { ClarityIcons, userIcon } from '@cds/core/icon';
 import { ApiService } from 'src/app/services/api.service';
 import { Subscription } from 'rxjs';
 import { resize_scr, ShareData, spiner_sig } from '../../share-data';
 import { ShareDataService } from '../../share-data.service';
-//import { AppComponent } from 'src/app/app.component';
 import { ToastrService } from 'ngx-toastr';
-import { ConfirmModalComponent } from 'src/app/utilities/confirm-modal/confirm-modal.component';
+import { FloatingActionButton } from 'ng-floating-action-menu';
+import { LayoutComponent } from 'src/app/modal/layout/layout.component';
+
+
+//import{ModalManager}
+
 
 interface Style {
   value: string;
@@ -23,12 +27,12 @@ interface Style {
 })
 export class DisplayCamComponent implements OnInit, OnDestroy {
   // options: GridsterConfig;
+  @ViewChild('myModal') myModal: LayoutComponent;
 
-
-  @ViewChild('confirmModal') modal: ConfirmModalComponent;
-  modalContent = 'Thông báo ABC';
-  modalTitle = "title"
-  @Input() public resultList: Array<any> = [];
+  // @ViewChild('confirmModal') modal: ConfirmModalComponent;
+  // modalContent = 'Thông báo ABC';
+  // modalTitle = "title"
+  // @Input() public resultList: Array<any> = [];
   dashboard: Array<GridsterItem> = [];
   playerConfig: any = [];
   default: Array<GridsterItem> = [];
@@ -46,21 +50,43 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
   //   {value: 'tacos-2', viewValue: 'Tacos'},
   // ];
 
-
+  config
+  buttons: Array<FloatingActionButton> = [
+    {
+      iconClass: 'ion-social-github',
+      label: 'Thêm user Layout',
+      onClick: function () {
+        this.myModal.open();
+      }
+    },
+    {
+      iconClass: 'ion-social-facebook',
+      label: 'follow me on facebook',
+      onClick: function () { }
+    },
+    {
+      iconClass: 'ion-social-linkedin',
+      label: 'linkedin',
+      onClick: function () { }
+    }
+  ];
   constructor(private ser: ShareDataService, private toast: ToastrService) {
+    this.config = {
+      placment: 'br',
+      effect: 'mfb-zoomin',
+      label: 'main button label',
+      iconClass: 'ion-plus-round',
+      activeIconClass: 'ion-close-round',
+      toggle: 'click',
+      buttons: this.buttons
+    };
   }
   sharedData: ShareData = null;
   subscription: Subscription;
-  // khoa: spiner_sig;
   resize: resize_scr;
 
   options: GridsterConfig = {
     gridType: GridType.Fit,
-    // itemResizeCallback: (item: GridsterItem, itemComponent: GridsterItemComponentInterface) => {
-    //   this.updateSizeOnServer(item, itemComponent);},
-    // itemInitCallback: ((item: GridsterItem, itemComponent: GridsterItemComponentInterface) => {
-    //   window.dispatchEvent(new Event('resize'));  // to reisize respective charts 
-    // }),
     margin: 2,
     outerMargin: true,
     outerMarginTop: null,
@@ -73,8 +99,6 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
     displayGrid: 'always',
     //   scrollVertical: true,
     disableScrollHorizontal: true,
-    // fixedColWidth: 105,
-    // fixedRowHeight: 105,
     resizable: {
       enabled: true
     },
@@ -91,29 +115,22 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
     console.log(e)
   }
   ngOnInit() {
-    //  console.log(this.apiservice.APIUrl);
-    // this.options.maxCols = 2;
-    // this.options.maxRows = 2;
-    // this.dashboard = [
-    //   { cols: 1, rows: 1, y: 0, x: 0 },
-    //   { cols: 1, rows: 1, y: 0, x: 1 },
-    //   { cols: 1, rows: 1, y: 1, x: 0 },
-    //   { cols: 1, rows: 1, y: 1, x: 1 }
-    // ];
-    // this.subscription = this.ser.currentDetail.subscribe((data) => (this.sharedData = data)  );
+
     this.GridDefault();
     this.ReceiveData();
-
+    // console.log('dfhfjghjjgh');
   }
   ngAfterViewInit() {
+    // this.GridDefault();
+    // this.ReceiveData();
 
   }
   ReceiveData() {
     this.subscription = this.ser.currentDetail.subscribe(data => {
       // this.data = <any>data
-      //  console.log(data);
+      // console.log(data);
       var s = Object.keys(data).find((key) => { return data[key] });
-      // console.log(s);
+      console.log(s);
       // if (s === 'signal') {
       //   this.khoa = <any>data;
       //   if (this.khoa.signal) {
@@ -121,7 +138,7 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
       //     this.GridDefault();
       //   }
       // } 
-      if (s === 'playerConfig') {
+      if (s === 'playerConfig' || s === 'dashboard') {
         this.sharedData = <any>data;
         //  console.log(this.sharedData);
         this.GridData(this.sharedData);
@@ -150,6 +167,7 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
       { cols: 1, rows: 1, y: 1, x: 1 }
     ];
     // this.playerConfig = [];
+    // console.log(this.dashboard);
     if (this.options.api) {
       this.options.api.optionsChanged();
     }
@@ -171,134 +189,7 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
     return (el.offsetWidth < el.scrollWidth);
   }
 
-  // playerConfig = [
-  //   {
-  //     url: 'rtsp://yte:ytehcm2021@222.253.44.154:554/cam/realmonitor?channel=15&subtype=0',
-  //     videoID: 'canvas0',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'rtsp://yte:ytehcm2021@222.253.44.154:554/cam/realmonitor?channel=7&subtype=0',
-  //     videoID: 'canvas1',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'http://10.70.123.62:80/streams/62384f657207160013116a54/stream/62384f657207160013116a54.m3u8',
-  //     videoID: 'canvas2',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'http://10.70.123.62:80/streams/62384ff77207160013116a58/stream/62384ff77207160013116a58.m3u8',
-  //     videoID: 'canvas3',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'rtsp://admin:vnpt2019@14.160.231.254:102/cam/realmonitor?channel=1&subtype=1&unicast=true&proto=Onvif',
-  //     videoID: 'canvas4',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'rtsp://admin:vnpt2019@14.160.231.254:163/cam/realmonitor?channel=1&subtype=0&unicast=true&proto=Onvif',
-  //     videoID: 'canvas5',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'http://10.70.123.28:8030/streams/623bd5d9340c8900126bf73d/stream/623bd5d9340c8900126bf73d.m3u8',
-  //     videoID: 'canvas6',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'http://10.70.123.28:8030/streams/623bd66c340c8900126bf73e/stream/623bd66c340c8900126bf73e.m3u8',
-  //     videoID: 'canvas7',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'rtsp://yte:ytehcm2021@222.253.44.154:554/cam/realmonitor?channel=15&subtype=0',
-  //     videoID: 'canvas8',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'rtsp://yte:ytehcm2021@222.253.44.154:554/cam/realmonitor?channel=7&subtype=0',
-  //     videoID: 'canvas9',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'http://10.70.123.62:80/streams/62384f657207160013116a54/stream/62384f657207160013116a54.m3u8',
-  //     videoID: 'canvas10',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'rtsp://admin:vnpt2019@14.160.231.254:102/cam/realmonitor?channel=1&subtype=1&unicast=true&proto=Onvif',
-  //     videoID: 'canvas11',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'rtsp://admin:vnpt2019@14.160.231.254:163/cam/realmonitor?channel=1&subtype=0&unicast=true&proto=Onvif',
-  //     videoID: 'canvas12',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'http://10.70.123.28:8030/streams/623bd5d9340c8900126bf73d/stream/623bd5d9340c8900126bf73d.m3u8',
-  //     videoID: 'canvas13',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'http://10.70.123.28:8030/streams/623bd66c340c8900126bf73e/stream/623bd66c340c8900126bf73e.m3u8',
-  //     videoID: 'canvas14',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'http://10.70.123.28:8030/streams/623bd5d9340c8900126bf73d/stream/623bd5d9340c8900126bf73d.m3u8',
-  //     videoID: 'canvas15',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'rtsp://yte:ytehcm2021@222.253.44.154:554/cam/realmonitor?channel=15&subtype=0',
-  //     videoID: 'canvas16',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'rtsp://admin:12345q@z@ngabatanlap.cameraddns.net:1024/Streaming/Channels/01',
-  //     videoID: 'canvas17',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   }
-  // ];
+
   changedOptions() {
     if (this.options.api && this.options.api.optionsChanged) {
       this.options.api.optionsChanged();

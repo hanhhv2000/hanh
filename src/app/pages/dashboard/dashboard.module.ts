@@ -8,6 +8,7 @@ import { FormsModule } from '@angular/forms';
 import { GridsterModule } from 'angular-gridster2';
 import { DisplayCamComponent } from './display-cam/display-cam.component';
 import { ModalModule } from 'angular-custom-modal';
+import { NgFloatingActionMenuModule } from 'ng-floating-action-menu';
 
 //import { SpinnerpageComponent } from './spinnerpage/spinnerpage.component';
 
@@ -24,7 +25,8 @@ import { ModalModule } from 'angular-custom-modal';
     DashboardRouting,
     FormsModule,
     GridsterModule,
-    ModalModule
+    ModalModule,
+    NgFloatingActionMenuModule
   ],
   providers: [
   ],

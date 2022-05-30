@@ -7,6 +7,8 @@ import { ApiService } from 'src/app/services/api.service';
 import { fromEvent, Observable, Subscription } from 'rxjs';
 import { ConfirmModalComponent } from '../confirm-modal/confirm-modal.component';
 import { ToastrService } from 'ngx-toastr';
+import { AuthService } from 'src/app/services/auth.service';
+//import { Console } from 'console';
 //import { ClarityModalSer } from '@clr/angular';
 //import { DialogService } from 'dialog-service';
 
@@ -30,8 +32,9 @@ export class SidebarCamComponent implements OnInit {
   modalTitle = 'Xác nhận';
   openModal = false;
   ansModal: boolean = false;
-  constructor(private api: ApiService, private shareData: ShareDataService, private ser: ShareDataService, private toast: ToastrService) { }
-  camUrl: string = this.api.APIUrl;
+  constructor(private api: ApiService, private shareData: ShareDataService
+    , private ser: ShareDataService, private toast: ToastrService, private auth: AuthService) { }
+  //camUrl: string = this.api.APIUrl;
   @ViewChild(ConfirmComponent) modal1: ConfirmComponent;
   confirm = false;
   name = "old name";
@@ -44,75 +47,124 @@ export class SidebarCamComponent implements OnInit {
     // let t = this.receive();
     // console.log(t);
     // if (t.signal) {
-    //   this.refresh_userInfor();
+    this.refresh_userInfor();
     // }
   }
-  ngAfterViewInit(): void {
-    this.refresh_userInfor();
-    let t = this.receive();
-    console.log(t);
+  async ngAfterViewInit() {
+    //  await
+    // const el = document.getElementsByTagName("CLR-BUTTON-GROUP")[0];
+    // const tam = el.firstElementChild.getElementsByTagName("BUTTON")[0];
+    //tam.addEventListener('click', this.btn_click.bind(this));
+    // const btn_group = document.getElementsByTagName("CLR-BUTTON-GROUP");
+    // for (var i = 0; i < btn_group.length; i++) {
+    //   let a = btn_group[i].firstElementChild.getElementsByTagName("DIV");
+    //   console.log(a);
+    //   //  a.setAttribute('style', 'width:28px;height:28px');
+    //   let b = btn_group[i].firstElementChild.getElementsByTagName("BUTTON")[0];
+    //   b.setAttribute('style', 'min-width:1.6rem; height:4vh;padding: 0px');
+    //   console.log(b);
+
+    // }
+    await this.refreshbutton();
+
+    this.subscription = this.ser.currentDetail.subscribe(data => {
+      var s = Object.keys(data).find((key) => { return data[key] });
+      console.log(s);
+      if (s === 'signal') {
+        this.username = [];
+        setTimeout(() => {
+          this.refresh_userInfor();
+        }, 1000);
+      }
+    })
   }
   refresh_userInfor() {
     this.username = [];
-    let data = this.shareData.userInfo.userData;
-    console.log(data);
+    let data: any = this.auth.userInfo.userData;
+    //console.log(data.userData);
     if (data['data'] !== undefined) {
       for (let i = 0; i < data['data'].length; i++) {
         this.username.push(data['data'][i]);
       }
-    } else {
-      this.get_userData();
     }
+    this.username.sort((a, b) => (a.Name > b.Name) ? 1 : ((b.Name > a.Name) ? -1 : 0));
+    // console.log(this.username.sort());
+    setTimeout(() => {
+      this.refreshbutton();
+    }, 1000);
 
+  }
+  refreshbutton() {
+    const btn_group = document.getElementsByTagName("CLR-BUTTON-GROUP");
+    for (var i = 0; i < btn_group.length; i++) {
+      let a = btn_group[i].getElementsByTagName("CDS-ICON")[0];
+      a.setAttribute('style', 'margin-top:-0.8rem;');
+      //  a.setAttribute('style', 'width:28px;height:28px');
+      let b = btn_group[i].firstElementChild.getElementsByTagName("BUTTON")[0];
+      b.setAttribute('style', 'min-width:1.5rem; height:4vh;padding: 0px');
+      btn_group[i].setAttribute('onmouseover', "this.style.color='#fffff';")
+      btn_group[i].setAttribute('onmouseout', "this.style.color='#f0f3f5';")
+      //console.log(b);
+    }
   }
 
   LayoutToCam(id: string, ten: string, el) {
     let new_data = new share_layoutConfigCam();
-    let cols = 0, rows = 0;
-    let dashboard: any = [];
+    // let cols = 0, rows = 0;
+    // let dashboard: any = [];
     // let ele = el.target.className;
     // console.log(ele);
     let element = document.getElementsByClassName(el.target.className);
     // //  console.log(element);
-    element[0].addEventListener('mousedown', function (e) { e.preventDefault(); }, false);
+    //element[0].addEventListener('mousedown', function (e) { e.preventDefault(); }, false);
     // element[0].setAttribute('onmouseover', "this.style.cursor = pointer");
-    let layoutItem = this.shareData.userInfo.userData['data'];
-    let tam_playCof: any = [];
-    let t: number = 0;
+    //let tam: any;
+    let layoutItem: any = this.auth.userInfo.userData['data'];
+    //console.log(layoutItem);
+    // let tam_playCof: any = [];
+    // let t: number = 0;
     for (let i = 0; i < layoutItem.length; i++) {
       if (layoutItem[i].Id === id) {
-        dashboard = layoutItem[i].dashboard;
-        tam_playCof = layoutItem[i].playerConfig;
-        cols = layoutItem[i].cols;
-        rows = layoutItem[i].rows;
-        break
+        new_data.dashboard = layoutItem[i].dashboard;
+        new_data.playerConfig = layoutItem[i].playerConfig;
+        new_data.cols = layoutItem[i].cols;
+        new_data.rows = layoutItem[i].rows;
+        new_data.Id = id;
+        new_data.Name = ten;
+        console.log(new_data);
+        break;
       }
     }
-    new_data.playerConfig = tam_playCof;
-    new_data.cols = cols;
-    new_data.rows = rows;
-    new_data.dashboard = dashboard;
-    new_data.Id = id;
-    new_data.Name = ten;
+    // new_data.playerConfig = tam_playCof;
+    // new_data.cols = cols;
+    // new_data.rows = rows;
+    // new_data.dashboard = dashboard;
+    // new_data.Id = id;
+    // new_data.Name = ten;
     // this.shared.layoutConfigCam = new_data;
     // console.log(new_data);
-    // // console.log(this.shared.layoutConfigCam);
+    // // // console.log(this.shared.layoutConfigCam);
     this.ser.currentDetail.next(new_data);
   }
   onMouseDown(e: MouseEvent) {
     if (e.detail > 1) e.preventDefault();
   }
   ListOnHover(e, Id) {
-    let c = document.getElementsByClassName('ng_' + Id);
-    //console.log(t, str, c);
-    if (c.length > 0)
-      c[0].setAttribute('style', 'visibility:visible');
+    // let c = document.getElementsByClassName('ng_' + Id);
+    // //console.log(t, str, c);
+    // if (c.length > 0)
+    //   c[0].setAttribute('style', 'visibility:visible');
+    let c = document.getElementById('ng_' + Id);
+    c.style.visibility = 'visible';
+
   }
   ListOutHover(e, Id) {
-    let c = document.getElementsByClassName('ng_' + Id);
-    //  console.log(c);
-    if (c.length > 0)
-      c[0].setAttribute('style', 'visibility:hidden');
+    // let c = document.getElementsByClassName('ng_' + Id);
+    // //  console.log(c);
+    // if (c.length > 0)
+    //   c[0].setAttribute('style', 'visibility:hidden');
+    let c = document.getElementById('ng_' + Id);
+    c.style.visibility = 'hidden';
   }
   openmodal(id) {
     // this.dialog.withConfirm(
@@ -139,9 +191,6 @@ export class SidebarCamComponent implements OnInit {
     if (newName) this.name = newName;
   }
   modalHit(e) {
-    // console.log(e);
-    //this.ansModal = e;
-    // console.log(this.tenLayout);
     if (e) {
       this.del_record(this.tenLayout);
     }
@@ -160,20 +209,11 @@ export class SidebarCamComponent implements OnInit {
   }
   del_record(LayoutName: string) {
     //let infor: userInformation = new userInformation;
-    let d: any = [];
+    //let d: any = [];
     let tam: boolean = false;
-    // let chuoi: string = '';
-    // let d_data: any = {};
-    d.push('super-admin');
-    // this.data.push(this.shareData.layoutConfigCam);
-    let infor: any = this.shareData.userInfo;
-    console.log(infor);
-    // if (infor.roleIds.length === 0) {
-    //console.log(this.shareData.userInfo);
-    // }
-    infor.roleIds.push('super-admin');
-    console.log(infor);
-    // if (this.shareData.layoutConfigCam.Id !== '') {
+
+    let infor: any = this.auth.userInfo;
+
     let prev_userData = infor.userData['data'];
     if (prev_userData !== undefined) {
       for (let i = 0; i < prev_userData.length; i++) {
@@ -184,13 +224,9 @@ export class SidebarCamComponent implements OnInit {
           break;
         }
       }
+      //  console.log(infor);
       if (tam) {
-        // const obj = Object.assign({}, this.shareData.layoutConfigCam); // convert arr to obj
-        // infor.userData['data'].push(obj);
-        infor.userData = JSON.stringify(infor.userData);
-        // let g = JSON.parse(prev_userData);
-        //  console.log(prev_userData);
-        this.save_layout(infor, LayoutName);
+        this.save_layout(infor.userData, LayoutName);
       }
       else {
         this.toast.info('Layout không có trong danh sách', 'Thông báo', {
@@ -210,55 +246,68 @@ export class SidebarCamComponent implements OnInit {
         // timeOut: 3000,
         tapToDismiss: true
       })
-      //  console.log(prev_userData);
-      // infor['userData'] = JSON.stringify({ "data": this.data });
-      // this.save_layout(infor);
+
     }
-    // } else {
-    //   this.toast.info('Chưa chọn Camera Layout ! ', 'Thông báo', {
-    //     // timeOut: 3000,
-    //     tapToDismiss: true
-    //   })
-    // }
   }
-  save_layout(chuoi: any, ten: string) {
-    // console.log(chuoi)
-    this.api.httpCall(this.camUrl + this.api.apiLists.tao_Layout, {}, chuoi, 'post').then(res => {
-      //console.log(res.data);
-      if (res !== null) {
-        this.toast.success('Xóa Layout ' + ten + ' thành công!', 'Thông báo', {
+  async save_layout(chuoi: any, ten: string) {
+    console.log(JSON.stringify(chuoi));
+    try {
+      const { userId, name, phoneNumber, email, orgId, roleIds, birthday, status, } = this.auth.userInfo;
+
+      const res = await this.api.createOrUpdateUser(userId, name, phoneNumber, email, orgId, roleIds, birthday, JSON.stringify(chuoi), status);
+
+      if (res.code === 1) {
+        // this.auth.replaceUserDataInCache(chuoi);
+        this.toast.success('Xóa Layout thành công!', 'Thông báo', {
+          tapToDismiss: true
+        });
+        this.get_userData();
+        this.username = [];
+        setTimeout(() => {
+          this.refresh_userInfor();
+        }, 1000);
+
+      }
+      else {
+        this.toast.info('Không xóa được layout !', 'Thông báo', {
           tapToDismiss: true
         });
       }
-      this.get_userData();
-      this.username = [];
-      setTimeout(() => {
-        this.refresh_userInfor();
-      }, 1000);
-      //this.refreshSerrList();
-    }).catch(err => {
+
+    } catch (err) {
       // console.log('Lỗi hệ thống')
       //  this.toastrService.danger(err['error'], 'Thông báo', { duration: this.duration + 2000 })
+      this.toast.error('Lỗi xóa Layout :' + err, 'Lỗi', {
+        tapToDismiss: true
+      });
+      // });
+    }
+  }
+  private async get_userData() {
+
+    // const { userId, name, phoneNumber, email, orgId, roleIds, birthday, status, } = this.auth.userInfo;
+    try {
+      //  const username = this.auth.userInfo.userId;
+      const res = await this.api.getUserByUsername(this.auth.userInfo.userId);
+      if (res.code === 1) {
+        this.auth.replaceUserDataInCache(res.data.userData);
+
+      } else {
+        // this.auth.replaceUserDataInCache(, JSON.stringify(chuoi), status);
+        this.toast.info('Không tải được user !', 'Thông báo', {
+          tapToDismiss: true
+        });
+      }
+
+    } catch (err) {
       this.toast.error('Lỗi :' + err, 'Lỗi', {
         tapToDismiss: true
       });
-    });
-  }
-  private get_userData(): any {
-    this.api.httpCall(this.camUrl + this.api.apiLists.get_username, {}, {}, 'get').then(res => {
-      let obj = <any>res
-      delete obj.createdBy
-      delete obj.createdOn
-      delete obj.hashedPassword
-      delete obj.modifiedOn
-      this.shareData.userInfo = obj;
-      console.log(this.shareData.userInfo);
-    });
-  }
-  receive(): any {
-    this.subscription = this.ser.currentDetail.subscribe(data => {
-      console.log(data);
-    })
+    }
+    // receive(): any {
+    //   this.subscription = this.ser.currentDetail.subscribe(data => {
+    //     console.log(data);
+    //   })
   }
 
 }

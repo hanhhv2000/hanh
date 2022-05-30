@@ -1,24 +1,41 @@
 <!-- <div class="main-container">
     <div class="content-container">
         <div class="content-area"> -->
-<div>
+<div class="list">
     <ul cds-list *ngIf="username.length>0">
         <li *ngFor="let file of username" (mouseover)="ListOnHover($event,file.Id)"
             (mouseout)="ListOutHover($event,file.Id)"
             (dblclick)="LayoutToCam(file.Id, file.Name,$event); activeNode=file.Id"
             [ngClass]="{ 'background-highlight': activeNode === file.Id }">
+            <div class="side_cam">
+                <div class="flex-item-left">
+                    <cds-icon shape="check" solid></cds-icon>
+                    <span style="cursor:default;height: 26px; width: 26px;" onselectstart='return false;'
+                        title="{{file.Name}}">&nbsp;&nbsp;{{file.Name}} </span>
+                </div>
+                <div class="flex-item-right">
+                    <clr-button-group [clrMenuPosition]="'bottom-right'"
+                        style="visibility: hidden; margin-right: 0px; height: 26px; width: 26px; font-size: 10px; "
+                        id="ng_{{file.Id}}">
+                        <clr-button class="btn" [clrInMenu]="true">Update</clr-button>
+                        <clr-button class="btn" [clrInMenu]="true" (click)="deletelayout(file.Id);">Delete</clr-button>
+                    </clr-button-group>
+                </div>
+            </div>
+
             <!-- <div style="font-size: 0.7rem;"> -->
-            <cds-icon shape="folder" solid></cds-icon> {{file.Name}}
+
 
             <!-- <button type="button" class="btn btn-icon btn-danger" class="ng_{{file.Id}}" title="Xóa layout"
                 (click)="deletelayout(file.Id);" style="visibility: hidden">
                 <clr-icon shape="trash"></clr-icon>
             </button> -->
+            <!-- <cds-icon shape="folder" solid></cds-icon> {{file.Name}}
             <cds-icon-button size="sm" status="danger" class="ng_{{file.Id}}" action="outline" title="Xóa layout"
                 (click)="deletelayout(file.Id);" style="visibility: hidden;">
-                <!-- <cds-icon-button size="sm" class="ng_{{file.Id}}" (click)="this.modal.openModal(); onclick(file.Id)" style="visibility: hidden;"></cds-icon-button>  -->
+
                 <clr-icon shape="trash" class="is-solid"></clr-icon>
-            </cds-icon-button>
+            </cds-icon-button> -->
             <!-- </div> -->
 
             <!-- </div> -->

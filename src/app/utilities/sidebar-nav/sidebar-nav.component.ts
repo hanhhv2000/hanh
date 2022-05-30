@@ -49,7 +49,7 @@ export class SidebarNavComponent implements OnInit {
     const tam = el.firstElementChild.getElementsByTagName("BUTTON")[0];
 
     this.type = el.firstElementChild.getAttribute('aria-expanded');
-    console.log(this.type);
+    //console.log(this.type);
     el.firstElementChild.addEventListener('click', this.on_click.bind(this));
     // tam1.setAttribute('shape', 'rewind');
     // tam1.setAttribute('solid', 'true');

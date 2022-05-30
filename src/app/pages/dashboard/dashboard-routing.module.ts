@@ -14,13 +14,7 @@ const routes: Routes = [
     data: { "link": "/dashboard" },
     children: [
       {
-        canActivate: [RouteGuardService],
-        path: 'video',
-        data: { "link": "/dashboard/video" },
-        component: VideoComponent,
-      },
-      {
-        canActivate: [RouteGuardService],
+        // canActivate: [RouteGuardService],
         path: 'display-cam',
         data: { "link": "/dashboard/display-cam" },
         component: DisplayCamComponent,
