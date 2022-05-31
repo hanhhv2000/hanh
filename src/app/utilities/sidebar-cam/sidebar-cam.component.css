@@ -116,3 +116,7 @@ span {
     -o-user-select: text;
     user-select: text;
 }
+
+.dropdown-menu.clr-button-group-menu.clr-popover-content.ng-star-inserted>.btn.ng-star-inserted {
+    font-size: small;
+}
