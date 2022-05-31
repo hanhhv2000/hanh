@@ -1,3 +1,6 @@
+<!-- <div>First name: {{user.firstName}}</div>
+<div>Last name: {{user.lastName}}</div>
+<button (click)="open_dialog()" class="btn btn-primary">test</button> -->
 <gridster [options]="options" style="min-height:100%;">
     <gridster-item [item]="item" *ngFor="let item of dashboard;let indexOfelement=index;">
         <!-- <gridster-item class="button-holder"> -->
@@ -13,10 +16,11 @@
 
 </gridster>
 <notifier-container></notifier-container>
-
+<app-layout #layoutModal (modalConfirmBtnHit)="layoutmodalHit($event)"></app-layout>
 <ng-floating-action-menu [placement]="config.placment" [effect]="config.effect" [label]="config.label"
     [iconClass]="config.iconClass" [activeIconClass]="config.activeIconClass" [toggle]="config.toggle"
     [buttons]="buttons">
 </ng-floating-action-menu>
+
 <!-- </ng-template> -->
 <!-- </div> -->

@@ -42,7 +42,10 @@ import "@cds/core/alert/register.js";
 import "@cds/core/button/register.js";
 import "@cds/core/modal/register.js";
 import "@cds/core/tag/register.js";
-import { LayoutComponent } from './modal/layout/layout.component';
+//import { LayoutComponent } from './modal/layout/layout.component';
+//import { AutofocusDirectiveDirective } from './autofocus-directive.directive';
+import { AutofocusDirective } from './pages/autofocus.directive';
+//import { FormsModule } from '@angular/forms';
 //import { SidebarNavComponent } from './pages/utilities/sidebar-nav/sidebar-nav.component';
 
 //import { SidebarComponent } from './utilities/sidebar/sidebar.component';
@@ -57,7 +60,9 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     LoginComponent,
     SpinnerpageComponent,
     SpinnerComponent,
-    LayoutComponent
+    //LayoutComponent,
+    //  AutofocusDirectiveDirective,
+    AutofocusDirective
     // SidebarComponent,
     // HeaderComponent
   ],

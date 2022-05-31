@@ -11,6 +11,7 @@ import { ConfirmComponent } from './confirm/confirm.component';
 import { ModalModule } from 'angular-custom-modal';
 import { FormsModule } from '@angular/forms';
 import { SidebarNavComponent } from './sidebar-nav/sidebar-nav.component';
+import { LayoutComponent } from './modal/layout/layout.component';
 //import {}
 //import { ClarityModule } from '@clr/angular';
 
@@ -46,7 +47,7 @@ import { ConfirmModalComponent } from './confirm-modal/confirm-modal.component';
 
 
 ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, userIcon, boltIcon,
-  fileIcon, rewindIcon,plusCircleIcon,
+  fileIcon, rewindIcon, plusCircleIcon,
   sadFaceIcon, shieldIcon, certificateIcon, bugIcon, folderIcon, mapIcon,
   lineChartIcon,
   dashboardIcon);
@@ -59,7 +60,8 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     SidebarCamComponent,
     ConfirmComponent,
     SidebarNavComponent,
-    ConfirmModalComponent
+    ConfirmModalComponent,
+    LayoutComponent
   ],
   imports: [
     CommonModule,
@@ -76,7 +78,8 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     SidebarComponent,
     ConfirmComponent,
     SidebarNavComponent,
-    ConfirmModalComponent
+    ConfirmModalComponent,
+    LayoutComponent
   ],
 
   providers: []

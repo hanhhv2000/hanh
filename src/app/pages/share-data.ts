@@ -45,3 +45,7 @@ export class userInformation {
     userData: string;
     status: string;
 }
+export class User {
+    firstName: string;
+    lastName: string;
+}

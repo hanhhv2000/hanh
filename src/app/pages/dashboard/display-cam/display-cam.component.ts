@@ -1,17 +1,20 @@
-import { Component, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CompactType, DisplayGrid, GridsterConfig, GridsterItem, GridsterItemComponentInterface, GridType } from 'angular-gridster2';
 //import { Alert } from 'selenium-webdriver';
 import '@cds/core/icon/register.js';
 //import { ClarityIcons, userIcon } from '@cds/core/icon';
 import { ApiService } from 'src/app/services/api.service';
 import { Subscription } from 'rxjs';
-import { resize_scr, ShareData, spiner_sig } from '../../share-data';
+import { resize_scr, ShareData, spiner_sig, User } from '../../share-data';
 import { ShareDataService } from '../../share-data.service';
 import { ToastrService } from 'ngx-toastr';
 import { FloatingActionButton } from 'ng-floating-action-menu';
-import { LayoutComponent } from 'src/app/modal/layout/layout.component';
-
-
+import { LayoutComponent } from 'src/app/utilities/modal/layout/layout.component';
+declare global {
+  interface Window {
+    display_cam_global_this: any;
+  }
+}
 //import{ModalManager}
 
 
@@ -25,9 +28,11 @@ interface Style {
   templateUrl: './display-cam.component.html',
   styleUrls: ['./display-cam.component.css']
 })
-export class DisplayCamComponent implements OnInit, OnDestroy {
+export class DisplayCamComponent implements OnInit, AfterViewInit, OnDestroy {
   // options: GridsterConfig;
-  @ViewChild('myModal') myModal: LayoutComponent;
+  //@ViewChild(LayoutComponent) mymodal: LayoutComponent;
+  @ViewChild('layoutModal') modal: LayoutComponent;
+  user: User = { firstName: "Joe", lastName: "Smith" };
 
   // @ViewChild('confirmModal') modal: ConfirmModalComponent;
   // modalContent = 'Thông báo ABC';
@@ -53,10 +58,11 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
   config
   buttons: Array<FloatingActionButton> = [
     {
-      iconClass: 'ion-social-github',
+      iconClass: 'ion-plus-round', // ion-social-github',
       label: 'Thêm user Layout',
       onClick: function () {
-        this.myModal.open();
+        // this.mymodal.open(this.user);
+        window.display_cam_global_this.modalHit();
       }
     },
     {
@@ -111,11 +117,11 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
     maxRows: this.row
   };
 
-  modalHit(e) {
-    console.log(e)
+  public modalHit(): void {
+    this.modal.open(this.user);
   }
   ngOnInit() {
-
+    window.display_cam_global_this = this;
     this.GridDefault();
     this.ReceiveData();
     // console.log('dfhfjghjjgh');
@@ -123,7 +129,11 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
   ngAfterViewInit() {
     // this.GridDefault();
     // this.ReceiveData();
-
+    // this.lay.on_OK.subscribe(user => {
+    //   this.user = user;
+    //   this.mymodal.close();
+    //   console.log(user);
+    // });
   }
   ReceiveData() {
     this.subscription = this.ser.currentDetail.subscribe(data => {
@@ -188,6 +198,10 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
   isOverflowing(el) {
     return (el.offsetWidth < el.scrollWidth);
   }
+  open_dialog() {
+    this.modal.open(this.user);
+    console.log(this.user);
+  }
 
 
   changedOptions() {
@@ -224,5 +238,8 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
   // }
   ngOnDestroy() {
     this.subscription.unsubscribe();
+  }
+  layoutmodalHit(e) {
+    console.log(e);
   }
 }
