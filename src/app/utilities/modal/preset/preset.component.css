@@ -1,0 +1,41 @@
+:host::ng-deep span.chu {
+    font: 16px bolder Georgia, serif;
+    text-transform: uppercase;
+    /*margin-top: 5px;*/
+    word-spacing: 3px;
+    letter-spacing: 1px;
+    /* color: white; */
+    color: darkcyan;
+
+    text-shadow: 1px 1px 2px #00000F;
+    margin-top: 0px;
+    /*text-shadow: 0px 0px 1px #003cb3;*/
+}
+
+.modal-branding {
+    /* // --backdrop-background: orange; */
+    /* --background: #444454; */
+    --border-color: #000000;
+    --close-icon-color: #eeeeee;
+    --close-icon-color-hover: #ffffff;
+    --content-box-shadow-color: rgba(0, 54, 77, 0.3);
+    /* --clr-modal-bg-color: var(--clr-color-neutral-0); */
+    --cds-them: rgba(0, 54, 77, 0.3);
+    --cds-global-typography-color-400: #ffffff;
+    --cds-global-typography-color-300: #ffffff;
+    --cds-global-typography-color-500: #ffffff;
+    --cds-alias-object-interaction-color: #d9d9d9;
+    --cds-alias-object-interaction-color-hover: #ffffff;
+}
+
+cds-modal-header {
+    --backdrop-background: darkcyan;
+}
+
+cds-modal-actions>cds-button {
+    margin: 0 10px 0 10px;
+}
+
+cds-modal-content {
+    color: #000000;
+}

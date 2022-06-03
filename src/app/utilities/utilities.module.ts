@@ -12,12 +12,8 @@ import { ModalModule } from 'angular-custom-modal';
 import { FormsModule } from '@angular/forms';
 import { SidebarNavComponent } from './sidebar-nav/sidebar-nav.component';
 import { LayoutComponent } from './modal/layout/layout.component';
-//import {}
-//import { ClarityModule } from '@clr/angular';
+//import { CoreModule } from '@app';
 
-// import '@cds/core/icon/register.js';
-// import '@cds/core/button/register.js';
-// import '@cds/core/modal/register.js';
 
 //import { ClarityIcons } from '@cds/core/icon';
 import {
@@ -39,15 +35,21 @@ import {
   dashboardIcon,
   fileIcon,
   rewindIcon,
-  plusCircleIcon
+  plusCircleIcon,
+  videoCameraIcon
 } from '@cds/core/icon';
 import '@cds/core/alert/register.js';
+import "@cds/core/modal/register";
+import "@cds/core/button/register";
+//import "@clr"
 import { SidebarCamComponent } from './sidebar-cam/sidebar-cam.component';
 import { ConfirmModalComponent } from './confirm-modal/confirm-modal.component';
+import { PresetComponent } from './modal/preset/preset.component';
+
 
 
 ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, userIcon, boltIcon,
-  fileIcon, rewindIcon, plusCircleIcon,
+  fileIcon, rewindIcon, plusCircleIcon, videoCameraIcon,
   sadFaceIcon, shieldIcon, certificateIcon, bugIcon, folderIcon, mapIcon,
   lineChartIcon,
   dashboardIcon);
@@ -61,7 +63,8 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     ConfirmComponent,
     SidebarNavComponent,
     ConfirmModalComponent,
-    LayoutComponent
+    LayoutComponent,
+    PresetComponent
   ],
   imports: [
     CommonModule,
@@ -69,7 +72,8 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     RouterModule,
     ClarityModule,
     ModalModule,
-    FormsModule
+    FormsModule,
+    //  CoreModule
   ],
   exports: [
     IvmsplayerComponent,
@@ -79,7 +83,8 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     ConfirmComponent,
     SidebarNavComponent,
     ConfirmModalComponent,
-    LayoutComponent
+    LayoutComponent,
+    PresetComponent
   ],
 
   providers: []

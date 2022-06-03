@@ -1,0 +1,8 @@
+.modal-header {
+    padding: 0 0 0rem;
+}
+
+.modal-dialog {
+    width: fit-content;
+    margin: 0 auto;
+}

@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ConfirmComponent } from '../confirm/confirm.component';
 //import { ConfirmComponent } from 'src/app/pages/dashboard/confirm/confirm.component';
-import { share_layoutConfigCam, userInformation } from 'src/app/pages/share-data';
+import { share_layoutConfigCam, spiner_sig, userInformation } from 'src/app/pages/share-data';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 import { fromEvent, Observable, Subscription } from 'rxjs';
@@ -42,15 +42,18 @@ export class SidebarCamComponent implements OnInit {
 
   showIt = false;
   subscription: Subscription;
+  ShareData: share_layoutConfigCam;
+  th: spiner_sig;
 
   ngOnInit(): void {
     // let t = this.receive();
     // console.log(t);
     // if (t.signal) {
     this.refresh_userInfor();
+    this.subscription = this.ser.currentDetail.subscribe(message => this.ShareData = message);
     // }
   }
-  async ngAfterViewInit() {
+  ngAfterViewInit() {
     //  await
     // const el = document.getElementsByTagName("CLR-BUTTON-GROUP")[0];
     // const tam = el.firstElementChild.getElementsByTagName("BUTTON")[0];
@@ -65,16 +68,17 @@ export class SidebarCamComponent implements OnInit {
     //   console.log(b);
 
     // }
-    await this.refreshbutton();
+    this.refreshbutton();
 
-    this.subscription = this.ser.currentDetail.subscribe(data => {
-      var s = Object.keys(data).find((key) => { return data[key] });
-      console.log(s);
-      if (s === 'signal') {
+    this.subscription = this.ser.currentSig.subscribe(data => {
+      // var s = Object.keys(data).find((key) => { return data[key] });
+      // console.log(s);
+      this.th = data;
+      if (this.th.signal === true) {
         this.username = [];
         setTimeout(() => {
           this.refresh_userInfor();
-        }, 1000);
+        }, 500);
       }
     })
   }
@@ -91,20 +95,28 @@ export class SidebarCamComponent implements OnInit {
     // console.log(this.username.sort());
     setTimeout(() => {
       this.refreshbutton();
-    }, 1000);
+    }, 200);
 
   }
   refreshbutton() {
     const btn_group = document.getElementsByTagName("CLR-BUTTON-GROUP");
     for (var i = 0; i < btn_group.length; i++) {
       let a = btn_group[i].getElementsByTagName("CDS-ICON")[0];
-      a.setAttribute('style', 'margin-top:-0.8rem;');
+      a.setAttribute('style', 'margin-top:-0.6rem;color : white');
       //  a.setAttribute('style', 'width:28px;height:28px');
       let b = btn_group[i].firstElementChild.getElementsByTagName("BUTTON")[0];
-      b.setAttribute('style', 'min-width:1.5rem; height:4vh;padding: 0px');
-      btn_group[i].setAttribute('onmouseover', "this.style.color='#fffff';")
-      btn_group[i].setAttribute('onmouseout', "this.style.color='#f0f3f5';")
-      //console.log(b);
+      b.setAttribute('style', 'min-width:1.5rem; height:4vh;padding: 0px;border:transparent;');
+      b.addEventListener("mouseenter", event => {
+        // b.classList.add("showToolTip");
+        b.setAttribute('style', 'min-width:1.5rem; height:4vh;padding: 0px;border:transparent; background: #cccccc;')
+      });
+      b.addEventListener("mouseleave", event => {
+        //   b.classList.remove("showToolTip");
+        b.setAttribute('style', 'min-width:1.5rem; height:4vh;padding: 0px;border:transparent;');
+      });
+      // b.setAttribute('onmouseover', "this.style.color='#cccccc';")
+      // b.setAttribute('onmouseout', "this.style.color='#f0f3f5';")
+      // console.log(b);
     }
   }
 
@@ -114,7 +126,7 @@ export class SidebarCamComponent implements OnInit {
     // let dashboard: any = [];
     // let ele = el.target.className;
     // console.log(ele);
-    let element = document.getElementsByClassName(el.target.className);
+    // let element = document.getElementsByClassName(el.target.className);
     // //  console.log(element);
     //element[0].addEventListener('mousedown', function (e) { e.preventDefault(); }, false);
     // element[0].setAttribute('onmouseover', "this.style.cursor = pointer");
@@ -131,7 +143,7 @@ export class SidebarCamComponent implements OnInit {
         new_data.rows = layoutItem[i].rows;
         new_data.Id = id;
         new_data.Name = ten;
-        console.log(new_data);
+        //  console.log(new_data);
         break;
       }
     }
@@ -144,7 +156,8 @@ export class SidebarCamComponent implements OnInit {
     // this.shared.layoutConfigCam = new_data;
     // console.log(new_data);
     // // // console.log(this.shared.layoutConfigCam);
-    this.ser.currentDetail.next(new_data);
+    //this.ser.currentDetail.next(new_data);
+    this.ser.changeDetail(new_data);
   }
   onMouseDown(e: MouseEvent) {
     if (e.detail > 1) e.preventDefault();
@@ -308,6 +321,9 @@ export class SidebarCamComponent implements OnInit {
     //   this.subscription = this.ser.currentDetail.subscribe(data => {
     //     console.log(data);
     //   })
+  }
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
   }
 
 }

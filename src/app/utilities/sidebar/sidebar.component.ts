@@ -41,46 +41,25 @@ export class SidebarComponent implements OnInit {
     service: 'hls',      //hls
     isPTZ: false
   }
-  // userInfo: any = {
-  //   "username": "super1",
-  //   "name": "test",
-  //   "phoneNumber": "0909897899",
-  //   "email": "hn162@yopmail.com",
-  //   "orgId": "superOrg",
-  //   "roleIds": ["super_admin"],
-  //   "birthday": "01/01/1990",
-  //   "userData": '',
-  //   "status": "mở"
-  // }
-  //--------------------------------------------------
+
   camConfig: any = [];
 
   constructor(private ser: ShareDataService, private api: ApiService, private toast: ToastrService, private shared: ShareDataService, private auth: AuthService) { }
   // camUrl = this.api.APIUrl;
-  ShareData: ShareData;
+  ShareData: share_layoutConfigCam;
   subscription: Subscription;
 
   //camUrl = this.apiservice.APIUrl;
 
   style: string = '';
   async ngOnInit() {
-    // console.log(this.responseData);
-    //  if (this.responseData.length === 0) {
-    await this.refreshLayout();
 
-    //this.refreshLayout();
-    //  if (this.configList.length === 0) {
+    await this.refreshLayout();
     await this.refreshConfig();
-    //  }
-    //  if (this.CamUrlList.length === 0) {
-    // console.log(this.configList);
-    await this.refreshCamUrl();
+    // await this.refreshCamUrl();
     await this.refreshCam();
-    //  console.log(this.CamUrlList);
-    //await this.getcam_config(this.configList, this.CamUrlList);
-    // }
-    // this.get_userData();
-    // console.log(this.transferData);
+
+    this.subscription = this.ser.currentDetail.subscribe(message => this.ShareData = message);
   }
   public async refreshLayout() {
     const res = await this.api.getAllMeta();
@@ -95,14 +74,14 @@ export class SidebarComponent implements OnInit {
     //  console.log(this.configList);
     //return res.data;
   }
-  public async refreshCamUrl() {
-    this.CamUrlList = await this.api.getStatusOfAllCameras();
-  }
+  // public async refreshCamUrl() {
+  //   this.CamUrlList = await this.api.getStatusOfAllCameras();
+  // }
   refreshCam() {
-    this.transferData = this.getcam_config(this.configList.data, this.CamUrlList.data);
+    this.transferData = this.getcam_config(this.configList.data);
 
   }
-  public getcam_config(api1: any, api2: any): any {
+  public getcam_config(api1: any): any {
 
     for (let i = 0; i < api1.length; i++) {
       this.Cam_Config = {
@@ -110,22 +89,26 @@ export class SidebarComponent implements OnInit {
         isPTZ: false
       }
       if (api1[i].cameraDescription === 'P1_BV ND1') continue;
-      for (let j = 0; j < api2.length; j++) {
-        if (api2[j].cameraId === api1[i].cameraId) {
-          this.Cam_Config.url = api2[j].hls.link; break;
-        }
+      // for (let j = 0; j < api2.length; j++) {
+      //   if (api2[j].cameraId === api1[i].cameraId) {
+      //     this.Cam_Config.url = api2[j].hls.link; break;
+      //   }
+      // }
+      // this.Cam_Config.url = api1[i].output.hls.link;
+      if (api1[i].output.hls.link !== "") {
+        this.Cam_Config.url = api1[i].output.hls.link;
+        this.Cam_Config.videoID = api1[i].cameraId;
+        this.Cam_Config.videoName = api1[i].cameraDescription;
+        this.Cam_Config.isPTZ = api1[i].ptz.enable == 0 ? false : true;
+        this.camConfig.push(this.Cam_Config);
       }
-      this.Cam_Config.videoID = api1[i].cameraId;
-      this.Cam_Config.videoName = api1[i].cameraDescription;
-      this.Cam_Config.isPTZ = api1[i].ptz.enable == 0 ? false : true;
-      this.camConfig.push(this.Cam_Config);
       // console.log(this.Cam_Config)
     }
     if (this.camConfig.length > 0) {
       this.trans_sig_pin(true);
       // console.log(this.camConfig)
     }
-    //  console.log(this.camConfig);
+    // console.log(this.camConfig);
     return this.camConfig;
   }
 
@@ -215,19 +198,20 @@ export class SidebarComponent implements OnInit {
     this.shared.layoutConfigCam = new_data;
     //  console.log(this.preset);
     // console.log(this.shared.layoutConfigCam);
-    this.ser.currentDetail.next(new_data);
+    // this.ser.currentDetail.next(new_data);
+    this.ser.changeDetail(new_data);
     // console.log(new_data);
   }
   private trans_sig_pin(sig: boolean) {
     let new_sig = new spiner_sig();
     new_sig.signal = sig;
-    this.ser.currentDetail.next(new_sig);
-    //console.log(new_sig.signal);
+    this.ser.changeSig(new_sig);
 
   }
 
   ngOnDestroy() {
-    //this.subscription.unsubscribe();
+    if (this.subscription)
+      this.subscription.unsubscribe();
   }
   saveLayout(LayoutName: string, Name: string): any {
     let infor: any = this.auth.userInfo.userData;  //: userInformation = new userInformation;

@@ -54,7 +54,6 @@ export class ConfirmComponent implements OnInit {
     // }, 0.1);
   }
   ok() {
-
     // this.d[0]='true';
     // this.d[1] =this.newname;
     this.onOK.emit(true);

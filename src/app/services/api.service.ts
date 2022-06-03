@@ -22,7 +22,7 @@ export class ApiService {
 
   private cameraUrls = {
     common: '/cameras',
-    getAllWithoutServicesStatus: '/cameras/all',
+    getAllWithoutServicesStatus: '/cameras',
     getStatus: '/cameras/status',
   };
 

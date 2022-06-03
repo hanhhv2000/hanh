@@ -39,10 +39,12 @@ export class LayoutComponent {
     }, 0.1);
   }
 
-  closeModal(layoutModal, e) {
-    // this.show = false;
+  close(layoutModal, t) {
+    if (t) {
+      this.bhit.emit(this.user);
+    }
+    this.user.firstName = '';
     layoutModal.close();
-    this.bhit.emit(this.user);
   }
 
   onKeyPress(event) {
@@ -51,8 +53,10 @@ export class LayoutComponent {
     }
   }
 
-  // onSubmit() {
-  //   this.on_OK.emit(this.user);
+  // onSubmit(layoutModal) {
+  //   this.bhit.emit(this.user);
+  //   this.user.firstName = '';
+  //   layoutModal.close();
   // }
 
 }

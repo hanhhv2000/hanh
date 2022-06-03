@@ -16,6 +16,7 @@ import { SpinnerpageComponent } from './pages/dashboard/spinnerpage/spinnerpage.
 import { AppConfigService } from './services/app-config.service';
 import { ModalModule } from 'angular-custom-modal';
 
+
 // import { ClarityIcons } from '@cds/core/icon';
 //import '@clr/icons';
 
@@ -45,6 +46,8 @@ import "@cds/core/tag/register.js";
 //import { LayoutComponent } from './modal/layout/layout.component';
 //import { AutofocusDirectiveDirective } from './autofocus-directive.directive';
 import { AutofocusDirective } from './pages/autofocus.directive';
+
+//import { PresetComponent } from './app/utilities/preset/preset.component';
 //import { FormsModule } from '@angular/forms';
 //import { SidebarNavComponent } from './pages/utilities/sidebar-nav/sidebar-nav.component';
 
@@ -60,11 +63,9 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     LoginComponent,
     SpinnerpageComponent,
     SpinnerComponent,
-    //LayoutComponent,
-    //  AutofocusDirectiveDirective,
-    AutofocusDirective
-    // SidebarComponent,
-    // HeaderComponent
+    AutofocusDirective,
+    //PresetComponent
+
   ],
   imports: [
     BrowserModule,
@@ -82,9 +83,7 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
 
     }),
     ModalModule
-    //SidebarComponent
-    //ClrFormsNextModule
-    //ClarityIcons
+
   ],
   providers: [
     {

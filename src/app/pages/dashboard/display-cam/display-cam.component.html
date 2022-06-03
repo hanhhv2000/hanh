@@ -7,8 +7,10 @@
         <app-ivmsplayer *ngIf="checkValues(indexOfelement) === true; else elseBlock"
             [config]="playerConfig[indexOfelement]"></app-ivmsplayer>
         <ng-template #elseBlock>
+
             <div>
-                <!-- <clr-icon shape="camera" size="45" title="Không có luồng rstp"></clr-icon> -->
+                <!-- <cds-icon shape="video-camera" solid ></cds-icon> -->
+                <!-- <clr-icon shape="video-camera" size="100" class="is-solid" title="Không có luồng rstp"></clr-icon> -->
                 <img src="../../../../assets/imgs/nocam.gif" alt="Girl in a jacket" width="100%" height="100%">
             </div>
         </ng-template>
@@ -21,6 +23,7 @@
     [iconClass]="config.iconClass" [activeIconClass]="config.activeIconClass" [toggle]="config.toggle"
     [buttons]="buttons">
 </ng-floating-action-menu>
+<app-preset></app-preset>
 
 <!-- </ng-template> -->
 <!-- </div> -->

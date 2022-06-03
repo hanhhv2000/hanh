@@ -7,20 +7,20 @@
                 <cds-icon [attr.shape]="file.icon" solid></cds-icon> {{file.name}}
                 <ng-template [(clrIfExpanded)]="file.expanded">
                     <clr-tree-node *ngFor="let fil of file.files" class="node_children"
-                        (mouseover)="treeNodeOnHover($event,fil.style)" (mouseout)="treeNodeOutHover($event,fil.style)"
                         (dblclick)="openFile(fil.name, fil.style,$event); activeNode=fil "
                         [ngClass]="{ 'background-highlight': activeNode === fil }">
                         <!-- <div cds-layout="horizontal gap:sm"> -->
                         <cds-icon [attr.shape]="fil.icon" solid></cds-icon>
-                        <span style="cursor:default;" onselectstart='return false;'> {{fil.name}}&nbsp;&nbsp; </span>
+                        <span style="cursor:default;height:28px;" onselectstart='return false;'>
+                            {{fil.name}}&nbsp;&nbsp; </span>
                         <!-- <button  id ="{{fil.style}}" class="btn btn-info-outline" (click)="saveLayout(fil.style,fil.name);"
                             style="font-size:small; height:25px; width: 25px; visibility: hidden;">
                         </button> -->
-                        <cds-icon-button size="sm" status="neutral" id="{{fil.style}}" action="solid"
+                        <!-- <cds-icon-button size="sm" status="neutral" id="{{fil.style}}" action="solid"
                             title="Thêm layout" (click)="saveLayout(fil.style,fil.name);" style="visibility: hidden;">
-                            <!-- <cds-icon-button size="sm" class="ng_{{file.Id}}" (click)="this.modal.openModal(); onclick(file.Id)" style="visibility: hidden;"></cds-icon-button>  -->
+                           
                             <cds-icon shape="plus-circle" size="sm" solid style="margin-right: 0px;"></cds-icon>
-                        </cds-icon-button>
+                        </cds-icon-button> -->
 
                         <!-- </div> -->
 
@@ -31,3 +31,4 @@
         </ng-template>
     </clr-tree-node>
 </clr-tree>
+<!-- (mouseover)="treeNodeOnHover($event,fil.style)" (mouseout)="treeNodeOutHover($event,fil.style)" -->

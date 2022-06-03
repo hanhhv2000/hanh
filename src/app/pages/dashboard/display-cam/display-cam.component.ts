@@ -5,11 +5,14 @@ import '@cds/core/icon/register.js';
 //import { ClarityIcons, userIcon } from '@cds/core/icon';
 import { ApiService } from 'src/app/services/api.service';
 import { Subscription } from 'rxjs';
-import { resize_scr, ShareData, spiner_sig, User } from '../../share-data';
+import { resize_scr, ShareData, share_layoutConfigCam, spiner_sig, User } from '../../share-data';
 import { ShareDataService } from '../../share-data.service';
 import { ToastrService } from 'ngx-toastr';
 import { FloatingActionButton } from 'ng-floating-action-menu';
 import { LayoutComponent } from 'src/app/utilities/modal/layout/layout.component';
+import { AuthService } from 'src/app/services/auth.service';
+import { PresetComponent } from 'src/app/utilities/modal/preset/preset.component';
+import { DialogService } from 'src/app/services/dialog.service';
 declare global {
   interface Window {
     display_cam_global_this: any;
@@ -32,12 +35,12 @@ export class DisplayCamComponent implements OnInit, AfterViewInit, OnDestroy {
   // options: GridsterConfig;
   //@ViewChild(LayoutComponent) mymodal: LayoutComponent;
   @ViewChild('layoutModal') modal: LayoutComponent;
-  user: User = { firstName: "Joe", lastName: "Smith" };
+  @ViewChild(PresetComponent) modalPreset: PresetComponent;
+  @ViewChild(PresetComponent) modalPrt: PresetComponent;
 
-  // @ViewChild('confirmModal') modal: ConfirmModalComponent;
-  // modalContent = 'Thông báo ABC';
-  // modalTitle = "title"
-  // @Input() public resultList: Array<any> = [];
+  // user: User = { firstName: "Joe", lastName: "Smith" };
+  user: User = { firstName: "", lastName: "" };
+
   dashboard: Array<GridsterItem> = [];
   playerConfig: any = [];
   default: Array<GridsterItem> = [];
@@ -47,6 +50,7 @@ export class DisplayCamComponent implements OnInit, AfterViewInit, OnDestroy {
   selectedStyle: string;
   rb_value: number;
   downloadingFile: boolean = true;
+  sig_resize: resize_scr;
   //signal :
   // options: GridsterConfig;
   data = [];
@@ -67,8 +71,10 @@ export class DisplayCamComponent implements OnInit, AfterViewInit, OnDestroy {
     },
     {
       iconClass: 'ion-social-facebook',
-      label: 'follow me on facebook',
-      onClick: function () { }
+      label: 'Cấu hình Preset',
+      onClick: function () {
+        window.display_cam_global_this.modalHitpreset();
+      }
     },
     {
       iconClass: 'ion-social-linkedin',
@@ -76,7 +82,7 @@ export class DisplayCamComponent implements OnInit, AfterViewInit, OnDestroy {
       onClick: function () { }
     }
   ];
-  constructor(private ser: ShareDataService, private toast: ToastrService) {
+  constructor(private ser: ShareDataService, private toast: ToastrService, private auth: AuthService, private api: ApiService, private dialog: DialogService) {
     this.config = {
       placment: 'br',
       effect: 'mfb-zoomin',
@@ -87,9 +93,11 @@ export class DisplayCamComponent implements OnInit, AfterViewInit, OnDestroy {
       buttons: this.buttons
     };
   }
-  sharedData: ShareData = null;
+  sharedData: share_layoutConfigCam = null;
   subscription: Subscription;
+  subscrption: Subscription;
   resize: resize_scr;
+  sig: spiner_sig;
 
   options: GridsterConfig = {
     gridType: GridType.Fit,
@@ -120,54 +128,97 @@ export class DisplayCamComponent implements OnInit, AfterViewInit, OnDestroy {
   public modalHit(): void {
     this.modal.open(this.user);
   }
-  ngOnInit() {
+  public modalHitpreset(): void {
+    this.modalPreset.open(this.user);
+    //this.onCustomConfirm();
+    // this.modalPrt.open();
+  }
+  async ngOnInit() {
     window.display_cam_global_this = this;
-    this.GridDefault();
-    this.ReceiveData();
+    await this.ReceiveData();
+    await this.GridResize();
+    await this.GridDefault();
+
     // console.log('dfhfjghjjgh');
   }
   ngAfterViewInit() {
-    // this.GridDefault();
-    // this.ReceiveData();
-    // this.lay.on_OK.subscribe(user => {
-    //   this.user = user;
-    //   this.mymodal.close();
-    //   console.log(user);
-    // });
-  }
-  ReceiveData() {
-    this.subscription = this.ser.currentDetail.subscribe(data => {
-      // this.data = <any>data
-      // console.log(data);
-      var s = Object.keys(data).find((key) => { return data[key] });
-      console.log(s);
-      // if (s === 'signal') {
-      //   this.khoa = <any>data;
-      //   if (this.khoa.signal) {
-      //     this.downloadingFile = false;
-      //     this.GridDefault();
-      //   }
-      // } 
-      if (s === 'playerConfig' || s === 'dashboard') {
-        this.sharedData = <any>data;
-        //  console.log(this.sharedData);
-        this.GridData(this.sharedData);
+    this.modal.bhit.subscribe(user => {
+      this.user = user;
+      if (this.user.firstName !== '') {
+        this.saveLayout(this.user.firstName);
+        // console.log(this.user.firstName);
       }
       else {
-        //  console.log(this.sharedData);
-        this.resize = <any>data;
-        this.GridResize();
+        this.toast.info('Tên layout không được để trống !', 'Thông báo', {
+          tapToDismiss: true
+        })
       }
+    });
+  }
+  ReceiveData() {
+    this.subscription = this.ser.currentDetail.subscribe(msg => {
+      this.sharedData = msg
+      this.GridData(this.sharedData);
+      //  console.log(this.sharedData);
+    });
+    //  console.log(this.subscription);
+    // if (this.sharedData !== null)
+    //   this.GridData(this.sharedData);
+    // this.subscription = this.ser.currentDetail.subscribe(data => {
+    //   // this.data = <any>data
+    //   // console.log(data);
+    //   var s = Object.keys(data).find((key) => { return data[key] });
+    //   console.log(s);
+    //   // if (s === 'signal') {
+    //   //   this.khoa = <any>data;
+    //   //   if (this.khoa.signal) {
+    //   //     this.downloadingFile = false;
+    //   //     this.GridDefault();
+    //   //   }
+    //   // } 
+    //   if (s === 'playerConfig' || s === 'dashboard') {
+    //     this.sharedData = <any>data;
+    //     //  console.log(this.sharedData);
+    //     //     this.GridData(this.sharedData);
+    //   }
+    //   else {
+    //     //  console.log(this.sharedData);
+    //     this.resize = <any>data;
+    //     this.GridResize();
+    //   }
+    // });
+  }
+  onCustomConfirm() {
+    console.log('abc')
+    this.dialog.confirm({
+      title: 'Delete item',
+      content: 'Are you sure you want to delete this <b>item</b>? The operation cannot be reverted',
+      acceptText: 'Delete',
+      acceptType: 'warning',
+      iconShape: null,
     });
   }
 
   GridResize() {
+    this.subscrption = this.ser.currenttinhieu.subscribe(msg => {
+      this.sig_resize = msg
+      //      console.log(this.sig_resize);
+      setTimeout(() => {
+        this.refresh_size(this.sig_resize);
+      }, 100);
+
+    });
+
+  }
+  refresh_size(s) {
+    console.log(s);
     this.options.api.resize();
     if (this.options.api) {
       this.options.api.optionsChanged();
     }
   }
   GridDefault() {
+
     this.options.maxCols = 2;
     this.options.maxRows = 2;
     this.dashboard = [
@@ -181,15 +232,18 @@ export class DisplayCamComponent implements OnInit, AfterViewInit, OnDestroy {
     if (this.options.api) {
       this.options.api.optionsChanged();
     }
+    // console.log(this.dashboard);
   }
-  GridData(datashare: ShareData) {
+  GridData(datashare: share_layoutConfigCam) {
     this.options.maxCols = datashare.cols;
     this.options.maxRows = datashare.rows;
     this.dashboard = datashare.dashboard;
     this.playerConfig = datashare.playerConfig;
+
     if (this.options.api) {
       this.options.api.optionsChanged();
     }
+
   }
   // private hideloader() {
   //   document.getElementById('loading')
@@ -202,8 +256,123 @@ export class DisplayCamComponent implements OnInit, AfterViewInit, OnDestroy {
     this.modal.open(this.user);
     console.log(this.user);
   }
+  saveLayout(ten: string): any {
+    let infor: any = this.auth.userInfo.userData;  //: userInformation = new userInformation;
+    let cam: any = this.sharedData;
+    let d: any;
+    let tam: boolean = false;
+    // console.log(cam);
+    // this.data.push(this.sharedData.layoutConfigCam);
+
+    if (cam.Id !== '') {
+      if (infor['data'] !== undefined) {
+        let prev_userData = infor['data'];
+        for (let i = 0; i < prev_userData.length; i++) {
+          if (prev_userData[i].Name === ten && prev_userData[i].Id === cam.Id) {
+            tam = true;
+            break;
+          }
+        }
+        if (!tam) {
+          cam.Name = ten;
+          cam.Id = cam.Id + '_' + ten;
+          const obj = Object.assign({}, cam); // convert arr to obj
+          infor['data'].push(obj);
+          // d = JSON.stringify(infor);
+          this.save_layout(infor);
+          //console.log(obj);
+        }
+        else {
+          this.toast.info('Layout đã có trong danh sách', 'Thông báo', {
+            tapToDismiss: true
+          })
+        }
+
+        /*
+        Login xong --> lưu lại object user từ api.
+        Khi update user --> cop userInfo ra biến tạm, điều chỉnh lại theo field của api update user. Sau đó stringtify chỉ porperty Userdata của userinfo.
+        Gọi api update user bằng biến tạm, ko dùng userinfo gốc.
+        */
 
 
+      } else {
+        //  console.log(prev_userData);
+        infor = { "data": this.data };
+        this.save_layout(infor);
+      }
+    } else {
+      this.toast.info('Chưa chọn Camera Layout ! ', 'Thông báo', {
+        // timeOut: 3000,
+        tapToDismiss: true
+      })
+    }
+
+  }
+  async save_layout(newUserData: any) {
+    try {
+      const { userId, name, phoneNumber, email, orgId, roleIds, birthday, status, } = this.auth.userInfo;
+      const res = await this.api.createOrUpdateUser(userId, name, phoneNumber, email, orgId, roleIds, birthday, JSON.stringify(newUserData), status);
+      //  console.log(res.code, res.msg);
+      if (res.code === 1) {
+        this.auth.replaceUserDataInCache(newUserData);
+        this.toast.success('Tạo Layout mới thành công!', 'Thông báo', {
+          tapToDismiss: true
+        });
+        this.get_userData();
+        // setTimeout(() => {
+        //   this.trans_sig_pin(true);
+        // }, 1000);
+      }
+      else {
+        this.toast.info('Không tạo được layout !', 'Thông báo', {
+          tapToDismiss: true
+        });
+      }
+
+
+      //this.refreshSerrList();
+    } catch (err) {
+      // console.log('Lỗi hệ thống')
+      //  this.toastrService.danger(err['error'], 'Thông báo', { duration: this.duration + 2000 })
+      this.toast.error('Lỗi :' + err, 'Lỗi', {
+        tapToDismiss: true
+      });
+    }
+
+
+  }
+  private async get_userData() {
+
+    // const { userId, name, phoneNumber, email, orgId, roleIds, birthday, status, } = this.auth.userInfo;
+    try {
+      //  const username = this.auth.userInfo.userId;
+      const res = await this.api.getUserByUsername(this.auth.userInfo.userId);
+      if (res.code === 1) {
+        this.auth.replaceUserDataInCache(res.data.userData);
+        this.trans_sig_pin(true);
+      } else {
+        // this.auth.replaceUserDataInCache(, JSON.stringify(chuoi), status);
+        this.toast.info('Không tải được user !', 'Thông báo', {
+          tapToDismiss: true
+        });
+      }
+
+    } catch (err) {
+      this.toast.error('Lỗi :' + err, 'Lỗi', {
+        tapToDismiss: true
+      });
+    }
+    // receive(): any {
+    //   this.subscription = this.ser.currentDetail.subscribe(data => {
+    //     console.log(data);
+    //   })
+  }
+  private trans_sig_pin(sig: boolean) {
+    let new_sig = new spiner_sig();
+    new_sig.signal = sig;
+    this.ser.changeSig(new_sig);
+
+  }
   changedOptions() {
     if (this.options.api && this.options.api.optionsChanged) {
       this.options.api.optionsChanged();
@@ -220,14 +389,14 @@ export class DisplayCamComponent implements OnInit, AfterViewInit, OnDestroy {
     this.dashboard.splice(this.dashboard.indexOf(item), 1);
   }
 
-
-  checkValues(values) {
+  checkValues(values: number) {
     //const result = false;
+    // console.log(values);
     if (this.playerConfig.length > values)
       return true;
     else
       return false;
-    //console.log(result);
+
     // return result;
 
   }
@@ -237,9 +406,14 @@ export class DisplayCamComponent implements OnInit, AfterViewInit, OnDestroy {
   //     });
   // }
   ngOnDestroy() {
-    this.subscription.unsubscribe();
+    if (this.subscription) {
+      this.subscription.unsubscribe();
+    }
+    if (this.subscrption) {
+      this.subscrption.unsubscribe();
+    }
   }
-  layoutmodalHit(e) {
-    console.log(e);
+  layoutmodalHit(element) {
+    console.log(element);
   }
 }
