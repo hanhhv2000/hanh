@@ -36,11 +36,11 @@ export class LoginComponent implements AfterViewInit, OnInit {
   ) { }
 
   ngOnInit(): void {
-    console.log('Login init');
+    console.log('Login component init');
 
     if (this.auth.userInfo) {
       console.log('User session still valid, navigating to dashboard...');
-      this.router.navigate(['dashboard']);
+      this.router.navigate(['dashboard/display-cam']);
     } else {
       this.appTitle = this.appConfig.appTitle;
       this.customerName = this.appConfig.customerName;
@@ -58,6 +58,7 @@ export class LoginComponent implements AfterViewInit, OnInit {
   }
 
   ngAfterViewInit(): void {
+    console.log(`Current route: ${this.router.url}`);
     setTimeout(() => {
       this.usernameInputElement.nativeElement.focus();
     }, 0);
@@ -122,7 +123,7 @@ export class LoginComponent implements AfterViewInit, OnInit {
 
       if (res.code === 1) {
         this.auth.saveUserSessionToCache(res.data, this.rememberMe);
-        this.router.navigate(['dashboard']);
+        this.router.navigate(['dashboard/display-cam']);
       } else {
         this.showError('Xác thực OTP không thành công.');
       }
