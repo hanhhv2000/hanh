@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 
 import { ApiService } from './services/api.service';
 import { AppConfigService } from './services/app-config.service';
 import { AuthService } from './services/auth.service';
+import { environment } from 'src/environments/environment';
 // import { CamStatusManagerService } from './services/cam-status-manager.service';
 
 @Component({
@@ -12,7 +13,7 @@ import { AuthService } from './services/auth.service';
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
-export class AppComponent implements OnInit {
+export class AppComponent implements AfterViewInit, OnInit {
 
   constructor(
     private router: Router,
@@ -69,4 +70,13 @@ export class AppComponent implements OnInit {
 
     this.router.initialNavigation();
   }
+
+  ngAfterViewInit() {
+    if (!environment.production) {
+      console.log(`Current route: ${this.router.url}`);
+      window.nw.Window.get().maximize();
+      window.nw.Window.get().showDevTools();
+    }
+  }
+
 }
