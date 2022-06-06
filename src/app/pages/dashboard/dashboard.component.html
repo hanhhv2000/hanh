@@ -1,7 +1,4 @@
 <div id="contain">
-  <div id="spin" style="width: 100vw;height: 100vh; background: transparent;" [hidden]="!downloadingFile">
-    <app-spinnerpage class="spinner"></app-spinnerpage>
-  </div>
   <div id="main">
     <!-- <app-header></app-header> -->
     <!-- <clr-main-container class="main-container"> -->
@@ -17,3 +14,5 @@
     </div>
   </div>
 </div>
+
+<app-spinner [visible]="downloadingFile"></app-spinner>
