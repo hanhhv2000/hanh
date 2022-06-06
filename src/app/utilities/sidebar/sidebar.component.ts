@@ -89,12 +89,7 @@ export class SidebarComponent implements OnInit {
         isPTZ: false
       }
       if (api1[i].cameraDescription === 'P1_BV ND1') continue;
-      // for (let j = 0; j < api2.length; j++) {
-      //   if (api2[j].cameraId === api1[i].cameraId) {
-      //     this.Cam_Config.url = api2[j].hls.link; break;
-      //   }
-      // }
-      // this.Cam_Config.url = api1[i].output.hls.link;
+
       if (api1[i].output.hls.link !== "") {
         this.Cam_Config.url = api1[i].output.hls.link;
         this.Cam_Config.videoID = api1[i].cameraId;

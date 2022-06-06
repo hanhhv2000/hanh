@@ -80,7 +80,7 @@ export class SidebarNavComponent implements OnInit {
     const el = document.getElementsByTagName("CLR-VERTICAL-NAV")[0];
     const tam = el.getElementsByTagName("BUTTON")[0];
     const el1 = document.getElementsByTagName("CLR-VERTICAL-NAV-GROUP")[1]
-    console.log(el1);
+    //console.log(el1);
     // const tam1 = tam.firstElementChild.getElementsByTagName("CDS-ICON")[0];
     tam.addEventListener('click', this.on_click.bind(this));
     // tam1.addEventListener('click', this.on_clickIcon.bind(this));

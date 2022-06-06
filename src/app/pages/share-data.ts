@@ -62,3 +62,10 @@ export interface ConfirmOptions {
     iconShape?: string;
     iconClass?: string;
 }
+export enum CameraStatusEnum {
+    started = 0,
+    running = 1,
+    stopped = 2,
+    scheduled = 3,
+    unavaliable = 4
+}

@@ -45,6 +45,7 @@ import "@cds/core/button/register";
 import { SidebarCamComponent } from './sidebar-cam/sidebar-cam.component';
 import { ConfirmModalComponent } from './confirm-modal/confirm-modal.component';
 import { PresetComponent } from './modal/preset/preset.component';
+import { ListAllCamComponent } from './list-all-cam/list-all-cam.component';
 
 
 
@@ -64,7 +65,8 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     SidebarNavComponent,
     ConfirmModalComponent,
     LayoutComponent,
-    PresetComponent
+    PresetComponent,
+    ListAllCamComponent
   ],
   imports: [
     CommonModule,
