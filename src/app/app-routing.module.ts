@@ -13,8 +13,8 @@ const routes: Routes = [
     path: 'dashboard',
     loadChildren: () => import('./pages/dashboard/dashboard.module').then(m => m.DashboardModule),
   },
-  { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
-  { path: '**', redirectTo: 'dashboard' },
+  { path: '', redirectTo: 'dashboard/display-cam', pathMatch: 'full' },
+  { path: '**', redirectTo: 'dashboard/display-cam' },
 ];
 const config: ExtraOptions = {
   useHash: false,
