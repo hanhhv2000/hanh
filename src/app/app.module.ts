@@ -7,9 +7,9 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FlexLayoutModule } from '@angular/flex-layout';
 import { LoginComponent } from './pages/login/login.component';
 import { UtilitiesModule } from './utilities/utilities.module';
+import { SharedModule } from './shared/shared.module';
 import { FormsModule } from '@angular/forms';
 import { ClarityModule } from '@clr/angular';
-import { SpinnerComponent } from './shared/components/spinner/spinner.component';
 import { SpinnerpageComponent } from './pages/dashboard/spinnerpage/spinnerpage.component';
 // import { SidebarComponent } from './utilities/sidebar/sidebar.component';
 // import { HeaderComponent } from './utilities/header/header.component';
@@ -37,10 +37,10 @@ import '@cds/core/radio/register.js';
 import '@clr/icons';
 import '@cds/core/select/register.js';
 import { ToastrModule } from 'ngx-toastr';
-import "@cds/core/alert/register.js";
-import "@cds/core/button/register.js";
-import "@cds/core/modal/register.js";
-import "@cds/core/tag/register.js";
+import '@cds/core/alert/register.js';
+import '@cds/core/button/register.js';
+import '@cds/core/modal/register.js';
+import '@cds/core/tag/register.js';
 //import { SidebarNavComponent } from './pages/utilities/sidebar-nav/sidebar-nav.component';
 
 //import { SidebarComponent } from './utilities/sidebar/sidebar.component';
@@ -54,7 +54,6 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     AppComponent,
     LoginComponent,
     SpinnerpageComponent,
-    SpinnerComponent
     // SidebarComponent,
     // HeaderComponent
   ],
@@ -64,6 +63,7 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     BrowserAnimationsModule,
     FlexLayoutModule,
     UtilitiesModule,
+    SharedModule,
     FormsModule,
     ClarityModule,
     HttpClientModule,

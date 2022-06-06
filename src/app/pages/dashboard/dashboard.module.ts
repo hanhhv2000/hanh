@@ -2,6 +2,7 @@ import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DashboardComponent } from './dashboard.component';
 import { UtilitiesModule } from 'src/app/utilities/utilities.module';
+import { SharedModule } from 'src/app/shared/shared.module';
 import { DashboardRouting } from './dashboard-routing.module';
 import { VideoComponent } from './video/video.component';
 import { FormsModule } from '@angular/forms';
@@ -21,6 +22,7 @@ import { ModalModule } from 'angular-custom-modal';
   imports: [
     CommonModule,
     UtilitiesModule,
+    SharedModule,
     DashboardRouting,
     FormsModule,
     GridsterModule,
@@ -29,6 +31,5 @@ import { ModalModule } from 'angular-custom-modal';
   providers: [
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
-
 })
 export class DashboardModule { }
