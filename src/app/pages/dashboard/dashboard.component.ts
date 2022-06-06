@@ -5,6 +5,7 @@ import { Subscription } from 'rxjs';
 import { GeneralService } from 'src/app/services/general.service';
 import { spiner_sig } from '../share-data';
 import { ShareDataService } from '../share-data.service';
+import { CamStatusManagerService } from 'src/app/services/cam-status-manager.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -23,7 +24,7 @@ export class DashboardComponent implements OnInit {
   insideHTML = `<p>
   abcxyz
 </p>`
-  constructor(private ser: ShareDataService, private router: Router) {
+  constructor(private ser: ShareDataService, private router: Router, private cammanager: CamStatusManagerService) {
     // this.subscription = this.ser.currentDetail.subscribe(data => {
     //   this.khoa = <any>data;
     //   if (this.khoa.signal) {
@@ -37,6 +38,7 @@ export class DashboardComponent implements OnInit {
         this.downloadingFile = false;
       }
     });
+
   }
 
   closeModal(myModal) {
@@ -52,6 +54,7 @@ export class DashboardComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.cammanager.startSocket();
     // this.options = {
     //   itemChangeCallback: this.itemChange,
     //   itemResizeCallback: this.itemResize,

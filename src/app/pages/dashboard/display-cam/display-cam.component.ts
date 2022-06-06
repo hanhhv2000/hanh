@@ -5,7 +5,7 @@ import '@cds/core/icon/register.js';
 //import { ClarityIcons, userIcon } from '@cds/core/icon';
 import { ApiService } from 'src/app/services/api.service';
 import { Subscription } from 'rxjs';
-import { resize_scr, ShareData, share_layoutConfigCam, spiner_sig, User } from '../../share-data';
+import { CameraStatusEnum, Config_Cam, resize_scr, ShareData, share_layoutConfigCam, spiner_sig, User } from '../../share-data';
 import { ShareDataService } from '../../share-data.service';
 import { ToastrService } from 'ngx-toastr';
 import { FloatingActionButton } from 'ng-floating-action-menu';
@@ -51,6 +51,8 @@ export class DisplayCamComponent implements OnInit, AfterViewInit, OnDestroy {
   rb_value: number;
   downloadingFile: boolean = true;
   sig_resize: resize_scr;
+  camList: any = [];
+  idx: any;
   //signal :
   // options: GridsterConfig;
   data = [];
@@ -102,28 +104,36 @@ export class DisplayCamComponent implements OnInit, AfterViewInit, OnDestroy {
   options: GridsterConfig = {
     gridType: GridType.Fit,
     margin: 2,
-    outerMargin: true,
-    outerMarginTop: null,
-    outerMarginRight: null,
-    outerMarginBottom: null,
-    outerMarginLeft: null,
+    // enableEmptyCellDrop: true,
+    // emptyCellDropCallback: this.drop,
     enableEmptyCellClick: true,
     useTransformPositioning: true,
-    //displayGrid: DisplayGrid.OnDragAndResize,
     displayGrid: 'always',
-    //   scrollVertical: true,
     disableScrollHorizontal: true,
+    disableScrollVertical: true,
     resizable: {
       enabled: true
     },
     draggable: {
       enabled: true,
+
     },
     swap: true,
     pushItems: true,
     maxCols: this.col,
     maxRows: this.row
   };
+  Cam_Config: Config_Cam = {
+    url: '',          //api/cameras/status?orgId=superorg
+    videoID: '',      //api/cameras/all?orgId=superorg
+    videoName: '',    //api/cameras/all?orgId=superorg
+    isPlayback: false,  //false
+    autoPlay: false,    //false
+    autoRestart: false, //false
+    service: 'hls',      //hls
+    isPTZ: false
+  }
+  camConfig: any = [];
 
   public modalHit(): void {
     this.modal.open(this.user);
@@ -138,8 +148,9 @@ export class DisplayCamComponent implements OnInit, AfterViewInit, OnDestroy {
     await this.ReceiveData();
     await this.GridResize();
     await this.GridDefault();
-
-    // console.log('dfhfjghjjgh');
+    // this.camList = await this.api.getAllCamerasWithoutServicesStatus();
+    this.playerConfig = Array(this.dashboard.length).fill('');
+    //console.log(this.camList);
   }
   ngAfterViewInit() {
     this.modal.bhit.subscribe(user => {
@@ -161,32 +172,7 @@ export class DisplayCamComponent implements OnInit, AfterViewInit, OnDestroy {
       this.GridData(this.sharedData);
       //  console.log(this.sharedData);
     });
-    //  console.log(this.subscription);
-    // if (this.sharedData !== null)
-    //   this.GridData(this.sharedData);
-    // this.subscription = this.ser.currentDetail.subscribe(data => {
-    //   // this.data = <any>data
-    //   // console.log(data);
-    //   var s = Object.keys(data).find((key) => { return data[key] });
-    //   console.log(s);
-    //   // if (s === 'signal') {
-    //   //   this.khoa = <any>data;
-    //   //   if (this.khoa.signal) {
-    //   //     this.downloadingFile = false;
-    //   //     this.GridDefault();
-    //   //   }
-    //   // } 
-    //   if (s === 'playerConfig' || s === 'dashboard') {
-    //     this.sharedData = <any>data;
-    //     //  console.log(this.sharedData);
-    //     //     this.GridData(this.sharedData);
-    //   }
-    //   else {
-    //     //  console.log(this.sharedData);
-    //     this.resize = <any>data;
-    //     this.GridResize();
-    //   }
-    // });
+
   }
   onCustomConfirm() {
     console.log('abc')
@@ -239,10 +225,10 @@ export class DisplayCamComponent implements OnInit, AfterViewInit, OnDestroy {
     this.options.maxRows = datashare.rows;
     this.dashboard = datashare.dashboard;
     this.playerConfig = datashare.playerConfig;
-
-    if (this.options.api) {
-      this.options.api.optionsChanged();
-    }
+    this.changedOptions();
+    // if (this.options.api) {
+    //   this.options.api.optionsChanged();
+    // }
 
   }
   // private hideloader() {
@@ -374,7 +360,7 @@ export class DisplayCamComponent implements OnInit, AfterViewInit, OnDestroy {
 
   }
   changedOptions() {
-    if (this.options.api && this.options.api.optionsChanged) {
+    if (this.options.api) {
       this.options.api.optionsChanged();
     }
   }
@@ -415,5 +401,105 @@ export class DisplayCamComponent implements OnInit, AfterViewInit, OnDestroy {
   }
   layoutmodalHit(element) {
     console.log(element);
+  }
+  drop(ev) {
+    ev.preventDefault();
+    // tạo array chứa camera(có chiều dài = dasboard).
+    var item = JSON.parse(ev.dataTransfer.getData("item"));
+    console.log(item, this.idx);
+    if (item.output.hls.enable && item.output.hls.status == CameraStatusEnum.running) {
+      setTimeout(() => {
+        this.addItem(item);
+      }, 500);
+    } else {
+      this.toast.info("Service HLS không kích hoạt", "Không xem được stream");
+    }
+
+    // this.addItem(item);
+  }
+  addItem(item) {
+    // let newItem: any;
+
+    // if (typeof item == "string") {
+    //   newItem = JSON.parse(item);
+    // } else {
+    //   newItem = item;
+    // }
+    // console.log(newItem);
+    if (this.isNewItem(item) === true) {
+      if (item.output.hls.enable && item.output.hls.status === 1) {
+        // this.dashboard.push({ cols: undefined, rows: undefined, y: 0, x: 0, data: newItem });
+        // let tam: Config_Cam ;
+        // ={
+        //   url: '',          //api/cameras/status?orgId=superorg
+        //       videoID: '',      //api/cameras/all?orgId=superorg
+        //       videoName: '',    //api/cameras/all?orgId=superorg
+        //       isPlayback: false,  //false
+        //       autoPlay: false,    //false
+        //       autoRestart: false, //false
+        //       service: 'hls',      //hls
+        //       isPTZ: false
+        // };
+        // // tam.url = item.output.hls.link;
+        // tam.videoID = item.cameraId;
+        // tam.videoName = item.cameraDescription;
+        // tam.autoPlay = false;
+        // tam.isPlayback = false;  //false
+        // // autoPlay: false=   //false
+        // tam.autoRestart = false, //false
+        //   tam.service = 'hls';      //hls
+        // tam.isPTZ = false
+        // this.playerConfig.push(this.Cam_Config);
+        // this.playerConfig =Array(this.dashboard.length).fill('');
+        // if (this.playerConfig.length === 0)
+        //   this.playerConfig = Array(this.dashboard.length).fill('');
+        //console.log(tam);
+        console.log(this.playerConfig);
+
+        this.playerConfig[this.idx] = {
+          url: item.output.hls.link,          //api/cameras/status?orgId=superorg
+          videoID: item.cameraId,      //api/cameras/all?orgId=superorg
+          videoName: item.cameraDescription,    //api/cameras/all?orgId=superorg
+          isPlayback: false,  //false
+          autoPlay: false,    //false
+          autoRestart: false, //false
+          service: 'hls',      //hls
+          isPTZ: false
+        };
+        //  this.playerConfig.push(this.Cam_Config);
+        console.log(this.playerConfig, this.idx);
+        // this.appData.localStorageSet("dashboard_data", this.dashboard);
+        // this.broadcast.broadcast("addItemToDashboardSuccess", newItem.cameraId);
+      } else {
+        this.toast.info("Không xem stream được", "Service HLS không được kích hoạt");
+      }
+    } else {
+      this.toast.info("Camera đã được thêm vào dashboard");
+    }
+
+  }
+
+  isNewItem(newItem): boolean {
+    let isNew = true;
+    this.playerConfig.forEach((item: any) => {
+      if (isNew == true && item.videoID == newItem.cameraId) {
+        isNew = false;
+      }
+    });
+    return isNew;
+  }
+  allowDrop(ev) {
+    ev.preventDefault();
+    console.log(ev)
+  }
+  ListOnHover(e, index) {
+    // let c = document.getElementsByClassName('ng_' + Id);
+    this.idx = '';
+    console.log(index);
+    this.idx = index;
+    // if (c.length > 0)
+    //   c[0].setAttribute('style', 'visibility:visible');
+
+
   }
 }

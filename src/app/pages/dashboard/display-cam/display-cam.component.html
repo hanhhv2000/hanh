@@ -1,13 +1,10 @@
-<!-- <div>First name: {{user.firstName}}</div>
-<div>Last name: {{user.lastName}}</div>
-<button (click)="open_dialog()" class="btn btn-primary">test</button> -->
-<gridster [options]="options" style="min-height:100%;">
-    <gridster-item [item]="item" *ngFor="let item of dashboard;let indexOfelement=index;">
+<gridster [options]="options" style="min-height:100%;" (drop)="drop($event)" (dragover)="allowDrop($event)">
+    <gridster-item [item]="item" *ngFor="let item of dashboard;let indexOfelement=index; "
+        (mouseover)="ListOnHover($event,indexOfelement)">
         <!-- <gridster-item class="button-holder"> -->
-        <app-ivmsplayer *ngIf="checkValues(indexOfelement) === true; else elseBlock"
+        <app-ivmsplayer *ngIf="playerConfig[indexOfelement] !== '' ; else elseBlock"
             [config]="playerConfig[indexOfelement]"></app-ivmsplayer>
         <ng-template #elseBlock>
-
             <div>
                 <!-- <cds-icon shape="video-camera" solid ></cds-icon> -->
                 <!-- <clr-icon shape="video-camera" size="100" class="is-solid" title="Không có luồng rstp"></clr-icon> -->
@@ -15,7 +12,6 @@
             </div>
         </ng-template>
     </gridster-item>
-
 </gridster>
 <notifier-container></notifier-container>
 <app-layout #layoutModal (modalConfirmBtnHit)="layoutmodalHit($event)"></app-layout>

@@ -325,5 +325,8 @@ export class SidebarCamComponent implements OnInit {
   ngOnDestroy() {
     this.subscription.unsubscribe();
   }
-
+  onDrag(ev, id) {
+    ev.dataTransfer.setData("id", JSON.stringify(id));
+    // console.log(ev, id, this.username);
+  }
 }
