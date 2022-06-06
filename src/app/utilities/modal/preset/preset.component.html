@@ -1,0 +1,149 @@
+<!-- <form novalidate #f="ngForm" (ngSubmit)="onSubmit();">
+    <clr-modal [(clrModalOpen)]="show">
+        <div class="modal-title">Edit user</div>
+        <h3 class="modal-header">
+            <clr-icon shape="success-standard" size="20" class="is-solid"></clr-icon>&nbsp; gfh
+        </h3>
+        <div class="modal-body">
+
+            <section class="form-block">
+                <div class="form-group ">
+                    <label>First name</label>
+                    <input type="text" name="firstName" autofocus *ngIf="user" [(ngModel)]="user.firstName"
+                        placeholder="first name" (keypress)="onKeyPress($event)" required>
+                </div>
+                <div class="form-group ">
+                    <label>Last name</label>
+                    <input type="text" name="lastName" *ngIf="user" [(ngModel)]="user.lastName" placeholder="last name"
+                        (keypress)="onKeyPress($event)" required>
+                </div>
+            </section>
+
+        </div>
+        <div class="modal-footer">
+            <button (click)="close()" class="btn btn-default">Cancel</button>
+            <button type="submit" class="btn btn-primary">OK</button>
+        </div>
+    </clr-modal>
+</form> -->
+<!-- <cds-demo popover cds-theme="dark"> -->
+<section cds-theme="dark" cds-layout="vertical gap:lg">
+    <cds-modal layout="vertical" control-width="shrink" *ngIf="comic" (closeChange)="comic = null"
+        class="modal-branding" aria-labelledby="custom-modal-title">
+        <cds-modal-header>
+            <span class="chu" cds-text="section" cds-first-focus id="custom-modal-title">{{title}} </span>
+        </cds-modal-header>
+        <cds-modal-content>
+            <!-- <form class="clr-form">
+                <div class="clr-form-control">
+                    <label>My name</label>
+                    <div class="clr-control-container">
+                        <div class="clr-input-wrapper">
+                            <input type="text" placeholder="Nhập vào tên layout !" name="firstName"
+                                [(ngModel)]="user.firstName" class="clr-input" />
+                        </div>
+                        <span class="clr-subtext">Helper Text</span>
+                    </div>
+                </div>
+            </form> -->
+            <!-- <form clrForm>
+                <clr-input-container>
+                    <label class="clr-col-8 clr-col-md-2">Tên</label>
+                    <input class="clr-col-8 clr-col-md-6" clrInput type="text" [(ngModel)]="user.firstName"
+                        name="example" required />
+                    <clr-control-helper>Helper text that shows while it is pristine and valid</clr-control-helper>
+                    <clr-control-error>Error message that appears after focus is lost and control is invalid
+                    </clr-control-error>
+                    <label class="clr-col-12 clr-col-md-4">Tên</label> 
+                    <input class="clr-col-12 clr-col-md-8" clrInput type="text" [(ngModel)]="user.firstName"
+                        name="example" required />
+                    <clr-control-helper>Helper text that shows while it is pristine and valid</clr-control-helper>
+                    <clr-control-error>Error message that appears after focus is lost and control is invalid
+                    </clr-control-error> 
+                </clr-input-container>
+            </form> -->
+            <form class="clr-form clr-form-compact">
+                <div class="clr-form-control clr-row">
+                    <label for="example" class="clr-control-label clr-col-12 clr-col-md-2">Label</label>
+                    <div class="clr-control-container clr-col-12 clr-col-md-10">
+                        <div class="clr-input-wrapper">
+                            <input type="text" id="example" placeholder="Example Input" class="clr-input">
+                            <clr-icon class="clr-validate-icon" shape="exclamation-circle"></clr-icon>
+                        </div>
+                        <span class="clr-subtext">Helper Text</span>
+                    </div>
+                    <label for="example" class="clr-control-label clr-col-12 clr-col-md-2">Label</label>
+                    <div class="clr-control-container clr-col-12 clr-col-md-10">
+                        <div class="clr-input-wrapper">
+                            <input type="text" id="example" placeholder="Example Input" class="clr-input">
+                            <clr-icon class="clr-validate-icon" shape="exclamation-circle"></clr-icon>
+                        </div>
+                        <span class="clr-subtext">Helper Text</span>
+                    </div>
+                </div>
+            </form>
+        </cds-modal-content>
+        <cds-modal-actions>
+            <cds-button action="outline">Cancel</cds-button>
+            <cds-button (click)="comic = null">Close</cds-button>
+        </cds-modal-actions>
+    </cds-modal>
+</section>
+<!-- </cds-demo> -->
+<!-- <clr-modal [(clrModalOpen)]="show">
+    <h3 class="modal-title">Delete order?</h3>
+    <div class="modal-body">This cannot be undone.</div>
+    <div class="modal-footer">
+        <button type="button" class="btn" (click)="show=false">Cancel</button>
+        <button type="button" class="btn" (click)="deleteOrder()">Delete</button>
+    </div>
+</clr-modal> -->
+<!-- <ng-container *ngIf="options$ | async as options">
+    <clr-modal [clrModalOpen]="options.open" [clrModalClosable]="false">
+        <h3 class="modal-title">
+            {{options.title}}
+        </h3>
+        <div class="modal-body" [innerHTML]="options.content"></div>
+        <div class="modal-footer">
+            <button *ngIf="options.cancelText" class="btn" (click)="close(false)">
+                {{options.cancelText}}
+            </button>
+            <button class="btn" [ngClass]="getAcceptClass(options.acceptType)" (click)="close(true)">
+                {{options.acceptText}}
+            </button>
+        </div>
+    </clr-modal>
+</ng-container> -->
+
+<!-- <clr-wizard #wizard [(clrWizardOpen)]="_open">
+    <clr-wizard-title>Skipping Page Two</clr-wizard-title>
+
+    <clr-wizard-button [type]="'cancel'">Cancel</clr-wizard-button>
+    <clr-wizard-button [type]="'previous'">Back</clr-wizard-button>
+    <clr-wizard-button [type]="'next'">Next</clr-wizard-button>
+    <clr-wizard-button [type]="'finish'">Finish</clr-wizard-button>
+
+    <clr-wizard-page (clrWizardPageCustomButton)="doCustomClick($event)">
+        <ng-template clrPageTitle>Title for page 1</ng-template>
+        <ng-template clrPageNavTitle>Step 1</ng-template>
+        <ng-template clrPageButtons>
+            <clr-wizard-button [type]="'custom-danger'">No</clr-wizard-button>
+            <clr-wizard-button [type]="'custom-next'">Yes</clr-wizard-button>
+        </ng-template>
+    </clr-wizard-page>
+
+    <clr-wizard-page *ngIf="stepTwoNo">
+        <ng-template clrPageTitle>Title for page 2 NO</ng-template>
+        <ng-template clrPageNavTitle>Step 2 No</ng-template>
+    </clr-wizard-page>
+
+    <clr-wizard-page *ngIf="stepTwoYes">
+        <ng-template clrPageTitle>Title for page 2 YES</ng-template>
+        <ng-template clrPageNavTitle>Step 2 Yes</ng-template>
+    </clr-wizard-page>
+
+    <clr-wizard-page>
+        <ng-template clrPageTitle>Title for page 3</ng-template>
+        <ng-template clrPageNavTitle>Step 3</ng-template>
+    </clr-wizard-page>
+</clr-wizard> -->

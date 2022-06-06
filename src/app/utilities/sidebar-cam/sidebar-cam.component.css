@@ -1,3 +1,15 @@
+.list {
+    margin: 0px;
+    width: 100% !important;
+    overflow-x: hidden;
+    overflow-y: hidden;
+}
+
+ul {
+    margin-left: 0px;
+    padding-left: 10px;
+}
+
 /* .sidenav {
     /* //position: fixed; */
 /* background-color: #172227;
@@ -5,15 +17,117 @@
 
 } */
 
-/* ul li {
+ul li {
     list-style: none;
-} */
+}
+
+.side_cam {
+    display: flex;
+    flex-wrap: nowrap;
+    max-width: 180px;
+    /* // text-overflow: ellipsis; */
+}
+
+.flex-item-left {
+    background-color: transparent;
+    padding: 1px;
+    font-size: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 90%;
+    /* width: 25px!important;
+  min-width: unset!important; */
+}
+
+.flex-item-right {
+    background-color: transparent;
+    margin-left: 0px;
+    font-size: 10px;
+    min-width: 1.5rem !important;
+    /* width: 25px!important;
+  min-width: unset!important; */
+    flex: 10%;
+}
+
+@media (max-width: 180px) {
+
+    .flex-item-right,
+    .flex-item-left {
+        flex: 100%;
+    }
+}
 
 .background-highlight {
     background: #737373;
     border: 0px;
 }
 
+div.btn-group.btn-outline-primary.btn-icon {
+    min-width: 1.5rem !important;
+    height: 4vh !important;
+    margin: 0px;
+
+
+}
+
+div.btn-group-overflow {
+    min-width: 1.5rem !important;
+    height: 4vh !important;
+}
+
+div.btn.dropdown-toggle {
+    min-width: 1.5rem !important;
+    height: 4vh !important;
+}
+
+div.flex-item-right {
+    min-width: 1.5rem !important;
+    height: 4vh !important;
+}
+
+div.flex-item-right:hover {
+    text-decoration: none;
+}
+
+/*
+button.btn.dropdown-toggle {
+    width: 25px !important;
+    height: 25px !important;
+    padding: 0px;
+} */
+
+div.dropdown-menu {
+    font-size: 10px;
+    margin: 0px;
+}
+
+.btn_group {
+    padding: 0px;
+    font-size: 10px;
+}
+
 /* cds-icon-button {
     float: right;
 } */
+span {
+    -webkit-user-select: text;
+    -khtml-user-select: text;
+    -moz-user-select: text;
+    -o-user-select: text;
+    user-select: text;
+}
+
+.dropdown-menu.clr-button-group-menu.clr-popover-content.ng-star-inserted>.btn.ng-star-inserted {
+    font-size: small;
+}
+
+.clr-icon-title {
+    font-size: 10px;
+}
+
+.showToolTip {
+    box-shadow: 10px 10px black;
+    background-color: #f0f3f5;
+    color: #cccccc;
+}

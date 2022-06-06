@@ -2,6 +2,8 @@ import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { GridsterConfig, GridsterItem } from 'angular-gridster2';
 import { Subscription } from 'rxjs';
+import { GeneralService } from 'src/app/services/general.service';
+import { spiner_sig } from '../share-data';
 import { ShareDataService } from '../share-data.service';
 
 @Component({
@@ -17,14 +19,22 @@ export class DashboardComponent implements AfterViewInit, OnInit {
   sideBarOpen = false;
   downloadingFile: boolean = true;
   khoa: any = [];
+  sig: spiner_sig;
   insideHTML = `<p>
   abcxyz
 </p>`
   constructor(private ser: ShareDataService, private router: Router) {
     console.log('Dashboard component constructor');
-    this.subscription = this.ser.currentDetail.subscribe(data => {
-      this.khoa = <any>data;
-      if (this.khoa.signal) {
+    // this.subscription = this.ser.currentDetail.subscribe(data => {
+    //   this.khoa = <any>data;
+    //   if (this.khoa.signal) {
+    //     this.downloadingFile = false;
+    //   }
+    // });
+    this.subscription = this.ser.currentSig.subscribe(msg => {
+      this.sig = msg
+      //   console.log(this.sig);
+      if (this.sig.signal) {
         this.downloadingFile = false;
       }
     });
@@ -43,15 +53,16 @@ export class DashboardComponent implements AfterViewInit, OnInit {
   }
 
   ngOnInit() {
-    this.options = {
-      itemChangeCallback: this.itemChange,
-      itemResizeCallback: this.itemResize,
-    };
+    // this.options = {
+    //   itemChangeCallback: this.itemChange,
+    //   itemResizeCallback: this.itemResize,
+    // };
 
-    this.dashboard = [
-      { cols: 2, rows: 1, y: 0, x: 0 },
-      { cols: 2, rows: 2, y: 0, x: 2 }
-    ];
+    // this.dashboard = [
+    //   { cols: 2, rows: 1, y: 0, x: 0 },
+    //   { cols: 2, rows: 2, y: 0, x: 2 }
+    // ];
+
   }
 
   ngAfterViewInit() {

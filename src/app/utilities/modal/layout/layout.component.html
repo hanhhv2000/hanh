@@ -1,0 +1,71 @@
+<!-- <form novalidate #f="ngForm" (ngSubmit)="onSubmit();">
+    <clr-modal [(clrModalOpen)]="show">
+        <div class="modal-title">Edit user</div>
+        <h3 class="modal-header">
+            <clr-icon shape="success-standard" size="20" class="is-solid"></clr-icon>&nbsp; {{title}}
+        </h3>
+        <div class="modal-body">
+           
+            <section class="form-block">
+                <div class="form-group ">
+                    <label>First name</label>
+                    <input type="text" name="firstName" autofocus *ngIf="user" [(ngModel)]="user.firstName"
+                        placeholder="first name" (keypress)="onKeyPress($event)" required>
+                </div>
+                <div class="form-group ">
+                    <label>Last name</label>
+                    <input type="text" name="lastName" *ngIf="user" [(ngModel)]="user.lastName" placeholder="last name"
+                        (keypress)="onKeyPress($event)" required>
+                </div>
+            </section>
+         
+        </div>
+        <div class="modal-footer">
+            <button (click)="close()" class="btn btn-default">Cancel</button>
+            <button type="submit" class="btn btn-primary">OK</button>
+        </div>
+    </clr-modal>
+</form> -->
+<form clrForm>
+    <modal #layoutModal [closeOnOutsideClick]=false>
+        <ng-template #modalHeader>
+            <div style="font-size:18px;">
+                <clr-icon shape="success-standard" size="18" class="is-solid"></clr-icon>&nbsp; Thêm mới Layout
+            </div>
+        </ng-template>
+        <ng-template #modalBody>
+            <!-- <clr-input-container> -->
+            <div class="form-group">
+                <!-- <clr-row> -->
+                <!-- <clr-col-8> -->
+                <!-- <label>First name</label> -->
+                <input clrInput placeholder="Nhập vào tên layout !" name="firstName" [(ngModel)]="user.firstName" />
+            </div>
+            <!-- </clr-col-8> -->
+            <!-- </clr-row> -->
+            <!-- </clr-input-container> -->
+            <!-- <clr-input-container>
+                <label>Last name</label>
+                <input clrInput autofocus placeholder="Fill me in, scotty!" name="lastName"
+                    [(ngModel)]="user.lastName" />
+            </clr-input-container> -->
+            <!-- <section class="form-block">
+                <div class="form-group ">
+                    <label for="firstName">First name</label>
+                    <input type="text" id="firstName" name="firstName" autofocus *ngIf="user"
+                        [(ngModel)]="user.firstName" placeholder="first name" (keypress)="onKeyPress($event)" required>
+                </div>
+                <div class="form-group ">
+                    <label for="lastName">Last name</label>
+                    <input type="text" id="lastName" name="lastName" *ngIf="user" [(ngModel)]="user.lastName"
+                        placeholder="last name" (keypress)="onKeyPress($event)" required>
+                </div>
+            </section> -->
+        </ng-template>
+        <ng-template #modalFooter>
+            <button class="btn btn-warning-outline" (click)="close(layoutModal,false);">Hủy</button>
+            <button class="btn btn-outline" (click)="close(layoutModal,true);">Đồng Ý</button>
+        </ng-template>
+        <!-- </div> -->
+    </modal>
+</form>

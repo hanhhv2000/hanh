@@ -4,7 +4,9 @@ import "@cds/core/button/register";
 import "@cds/core/modal/register";
 import "@cds/core/tag/register";
 import { fromEvent, Observable, Subscription } from 'rxjs';
+
 //import { Resizable } from 'angular-gridster2';
+
 
 
 
@@ -52,7 +54,6 @@ export class ConfirmComponent implements OnInit {
     // }, 0.1);
   }
   ok() {
-
     // this.d[0]='true';
     // this.d[1] =this.newname;
     this.onOK.emit(true);

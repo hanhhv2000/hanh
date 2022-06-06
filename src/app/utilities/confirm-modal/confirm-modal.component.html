@@ -1,25 +1,25 @@
 <modal #myModal [closeOnOutsideClick]=false>
-
-   
-        <!-- <div class="modal-header">
+    <!-- <div class="modal-header">
             <h1 [innerHTML]="modalTitle"></h1>
         </div> -->
-        <ng-template #modalHeader>
-            <div style="font-size: 20px;">
-                <clr-icon shape="success-standard"  size="20" class="is-solid"></clr-icon>&nbsp; {{modalTitle}}
-                <!-- <div [innerHTML]="modalTitle"></div> -->
-            </div>
-        </ng-template>
-        <ng-template #modalBody> <h5 [innerHTML]="modalContent"></h5></ng-template>
-        <!-- <div class="modal-content">
+    <ng-template #modalHeader>
+        <div style="font-size: 20px;">
+            <clr-icon shape="success-standard" size="20" class="is-solid"></clr-icon>&nbsp; {{modalTitle}}
+            <!-- <div [innerHTML]="modalTitle"></div> -->
+        </div>
+    </ng-template>
+    <ng-template #modalBody>
+        <h5 [innerHTML]="modalContent"></h5>
+    </ng-template>
+    <!-- <div class="modal-content">
             <div [innerHTML]="modalContent"></div>
         </div> -->
-        <!-- <div class="modal-footer"> -->
-            <ng-template #modalFooter>
-            <button class="btn btn-warning-outline" (click)="closeModal(myModal, false)">Hủy</button>
-            <button class="btn btn-outline" (click)="closeModal(myModal , true)">Đồng Ý</button>
-        </ng-template>
-        <!-- </div> -->
-   
+    <!-- <div class="modal-footer"> -->
+    <ng-template #modalFooter>
+        <button class="btn btn-warning-outline" (click)="closeModal(myModal,false)">Hủy</button>
+        <button class="btn btn-outline" (click)="closeModal(myModal , true)">Đồng Ý</button>
+    </ng-template>
+    <!-- </div> -->
+
 
 </modal>

@@ -1,15 +1,26 @@
 import { AfterViewInit, Component, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CompactType, DisplayGrid, GridsterConfig, GridsterItem, GridsterItemComponentInterface, GridType } from 'angular-gridster2';
-import { Alert } from 'selenium-webdriver';
+//import { Alert } from 'selenium-webdriver';
 import '@cds/core/icon/register.js';
-import { ClarityIcons, userIcon } from '@cds/core/icon';
+//import { ClarityIcons, userIcon } from '@cds/core/icon';
 import { ApiService } from 'src/app/services/api.service';
 import { Subscription } from 'rxjs';
-import { resize_scr, ShareData, spiner_sig } from '../../share-data';
+import { resize_scr, ShareData, share_layoutConfigCam, spiner_sig, User } from '../../share-data';
 import { ShareDataService } from '../../share-data.service';
-//import { AppComponent } from 'src/app/app.component';
 import { ToastrService } from 'ngx-toastr';
 import { Router } from '@angular/router';
+import { FloatingActionButton } from 'ng-floating-action-menu';
+import { LayoutComponent } from 'src/app/utilities/modal/layout/layout.component';
+import { AuthService } from 'src/app/services/auth.service';
+import { PresetComponent } from 'src/app/utilities/modal/preset/preset.component';
+import { DialogService } from 'src/app/services/dialog.service';
+declare global {
+  interface Window {
+    display_cam_global_this: any;
+  }
+}
+//import{ModalManager}
+
 
 interface Style {
   value: string;
@@ -23,12 +34,14 @@ interface Style {
 })
 export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   // options: GridsterConfig;
+  //@ViewChild(LayoutComponent) mymodal: LayoutComponent;
+  @ViewChild('layoutModal') modal: LayoutComponent;
+  @ViewChild(PresetComponent) modalPreset: PresetComponent;
+  @ViewChild(PresetComponent) modalPrt: PresetComponent;
 
+  // user: User = { firstName: "Joe", lastName: "Smith" };
+  user: User = { firstName: "", lastName: "" };
 
-  // @ViewChild('confirmModal') modal: ConfirmModalComponent;
-  // modalContent = 'Thông báo ABC';
-  // modalTitle = "title"
-  // @Input() public resultList: Array<any> = [];
   dashboard: Array<GridsterItem> = [];
   playerConfig: any = [];
   default: Array<GridsterItem> = [];
@@ -38,6 +51,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   selectedStyle: string;
   rb_value: number;
   downloadingFile: boolean = true;
+  sig_resize: resize_scr;
   //signal :
   // options: GridsterConfig;
   data = [];
@@ -46,21 +60,55 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   //   {value: 'tacos-2', viewValue: 'Tacos'},
   // ];
 
-
+  config
+  buttons: Array<FloatingActionButton> = [
+    {
+      iconClass: 'ion-plus-round', // ion-social-github',
+      label: 'Thêm user Layout',
+      onClick: function () {
+        // this.mymodal.open(this.user);
+        window.display_cam_global_this.modalHit();
+      }
+    },
+    {
+      iconClass: 'ion-social-facebook',
+      label: 'Cấu hình Preset',
+      onClick: function () {
+        window.display_cam_global_this.modalHitpreset();
+      }
+    },
+    {
+      iconClass: 'ion-social-linkedin',
+      label: 'linkedin',
+      onClick: function () { }
+    }
+  ];
   constructor(
     private router: Router,
     private ser: ShareDataService,
     private toast: ToastrService,
-  ) { }
-
-  sharedData: ShareData = null;
+    private auth: AuthService,
+    private api: ApiService,
+    private dialog: DialogService,
+  ) {
+    this.config = {
+      placment: 'br',
+      effect: 'mfb-zoomin',
+      label: 'main button label',
+      iconClass: 'ion-plus-round',
+      activeIconClass: 'ion-close-round',
+      toggle: 'click',
+      buttons: this.buttons
+    };
+  }
+  sharedData: share_layoutConfigCam = null;
   subscription: Subscription;
-  // khoa: spiner_sig;
+  subscrption: Subscription;
   resize: resize_scr;
+  sig: spiner_sig;
 
   options: GridsterConfig = {
     gridType: GridType.Fit,
-
     margin: 2,
     outerMargin: true,
     outerMarginTop: null,
@@ -73,8 +121,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     displayGrid: 'always',
     //   scrollVertical: true,
     disableScrollHorizontal: true,
-    // fixedColWidth: 105,
-    // fixedRowHeight: 105,
     resizable: {
       enabled: true
     },
@@ -87,62 +133,102 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     maxRows: this.row
   };
 
-  modalHit(e) {
-    console.log(e)
+  public modalHit(): void {
+    this.modal.open(this.user);
   }
-  ngOnInit() {
-    //  console.log(this.apiservice.APIUrl);
-    // this.options.maxCols = 2;
-    // this.options.maxRows = 2;
-    // this.dashboard = [
-    //   { cols: 1, rows: 1, y: 0, x: 0 },
-    //   { cols: 1, rows: 1, y: 0, x: 1 },
-    //   { cols: 1, rows: 1, y: 1, x: 0 },
-    //   { cols: 1, rows: 1, y: 1, x: 1 }
-    // ];
-    // this.subscription = this.ser.currentDetail.subscribe((data) => (this.sharedData = data)  );
-    // this.GridDefault();
-    // this.ReceiveData();
-    console.log('dfhfjghjjgh');
+  public modalHitpreset(): void {
+    this.modalPreset.open(this.user);
+    //this.onCustomConfirm();
+    // this.modalPrt.open();
+  }
+  async ngOnInit() {
+    window.display_cam_global_this = this;
+    await this.ReceiveData();
+    await this.GridResize();
+    await this.GridDefault();
+
+    // console.log('dfhfjghjjgh');
   }
   ngAfterViewInit() {
     console.log(`Current route: ${this.router.url}`);
-    this.GridDefault();
-    this.ReceiveData();
-  }
-  ReceiveData() {
-    this.subscription = this.ser.currentDetail.subscribe(data => {
-      // this.data = <any>data
-      console.log(data);
-      var s = Object.keys(data).find((key) => { return data[key] });
-      console.log(s);
-      // if (s === 'signal') {
-      //   this.khoa = <any>data;
-      //   if (this.khoa.signal) {
-      //     this.downloadingFile = false;
-      //     this.GridDefault();
-      //   }
-      // }
-      if (s === 'playerConfig') {
-        this.sharedData = <any>data;
-        //  console.log(this.sharedData);
-        this.GridData(this.sharedData);
+
+    this.modal.bhit.subscribe(user => {
+      this.user = user;
+      if (this.user.firstName !== '') {
+        this.saveLayout(this.user.firstName);
+        // console.log(this.user.firstName);
       }
       else {
-        //  console.log(this.sharedData);
-        this.resize = <any>data;
-        this.GridResize();
+        this.toast.info('Tên layout không được để trống !', 'Thông báo', {
+          tapToDismiss: true
+        })
       }
+    });
+  }
+  ReceiveData() {
+    this.subscription = this.ser.currentDetail.subscribe(msg => {
+      this.sharedData = msg
+      this.GridData(this.sharedData);
+      //  console.log(this.sharedData);
+    });
+    //  console.log(this.subscription);
+    // if (this.sharedData !== null)
+    //   this.GridData(this.sharedData);
+    // this.subscription = this.ser.currentDetail.subscribe(data => {
+    //   // this.data = <any>data
+    //   // console.log(data);
+    //   var s = Object.keys(data).find((key) => { return data[key] });
+    //   console.log(s);
+    //   // if (s === 'signal') {
+    //   //   this.khoa = <any>data;
+    //   //   if (this.khoa.signal) {
+    //   //     this.downloadingFile = false;
+    //   //     this.GridDefault();
+    //   //   }
+    //   // }
+    //   if (s === 'playerConfig' || s === 'dashboard') {
+    //     this.sharedData = <any>data;
+    //     //  console.log(this.sharedData);
+    //     //     this.GridData(this.sharedData);
+    //   }
+    //   else {
+    //     //  console.log(this.sharedData);
+    //     this.resize = <any>data;
+    //     this.GridResize();
+    //   }
+    // });
+  }
+  onCustomConfirm() {
+    console.log('abc')
+    this.dialog.confirm({
+      title: 'Delete item',
+      content: 'Are you sure you want to delete this <b>item</b>? The operation cannot be reverted',
+      acceptText: 'Delete',
+      acceptType: 'warning',
+      iconShape: null,
     });
   }
 
   GridResize() {
+    this.subscrption = this.ser.currenttinhieu.subscribe(msg => {
+      this.sig_resize = msg
+      //      console.log(this.sig_resize);
+      setTimeout(() => {
+        this.refresh_size(this.sig_resize);
+      }, 100);
+
+    });
+
+  }
+  refresh_size(s) {
+    console.log(s);
     this.options.api.resize();
     if (this.options.api) {
       this.options.api.optionsChanged();
     }
   }
   GridDefault() {
+
     this.options.maxCols = 2;
     this.options.maxRows = 2;
     this.dashboard = [
@@ -152,19 +238,22 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       { cols: 1, rows: 1, y: 1, x: 1 }
     ];
     // this.playerConfig = [];
-    console.log(this.dashboard);
+    // console.log(this.dashboard);
     if (this.options.api) {
       this.options.api.optionsChanged();
     }
+    // console.log(this.dashboard);
   }
-  GridData(datashare: ShareData) {
+  GridData(datashare: share_layoutConfigCam) {
     this.options.maxCols = datashare.cols;
     this.options.maxRows = datashare.rows;
     this.dashboard = datashare.dashboard;
     this.playerConfig = datashare.playerConfig;
+
     if (this.options.api) {
       this.options.api.optionsChanged();
     }
+
   }
   // private hideloader() {
   //   document.getElementById('loading')
@@ -173,135 +262,127 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   isOverflowing(el) {
     return (el.offsetWidth < el.scrollWidth);
   }
+  open_dialog() {
+    this.modal.open(this.user);
+    console.log(this.user);
+  }
+  saveLayout(ten: string): any {
+    let infor: any = this.auth.userInfo.userData;  //: userInformation = new userInformation;
+    let cam: any = this.sharedData;
+    let d: any;
+    let tam: boolean = false;
+    // console.log(cam);
+    // this.data.push(this.sharedData.layoutConfigCam);
 
-  // playerConfig = [
-  //   {
-  //     url: 'rtsp://yte:ytehcm2021@222.253.44.154:554/cam/realmonitor?channel=15&subtype=0',
-  //     videoID: 'canvas0',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'rtsp://yte:ytehcm2021@222.253.44.154:554/cam/realmonitor?channel=7&subtype=0',
-  //     videoID: 'canvas1',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'http://10.70.123.62:80/streams/62384f657207160013116a54/stream/62384f657207160013116a54.m3u8',
-  //     videoID: 'canvas2',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'http://10.70.123.62:80/streams/62384ff77207160013116a58/stream/62384ff77207160013116a58.m3u8',
-  //     videoID: 'canvas3',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'rtsp://admin:vnpt2019@14.160.231.254:102/cam/realmonitor?channel=1&subtype=1&unicast=true&proto=Onvif',
-  //     videoID: 'canvas4',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'rtsp://admin:vnpt2019@14.160.231.254:163/cam/realmonitor?channel=1&subtype=0&unicast=true&proto=Onvif',
-  //     videoID: 'canvas5',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'http://10.70.123.28:8030/streams/623bd5d9340c8900126bf73d/stream/623bd5d9340c8900126bf73d.m3u8',
-  //     videoID: 'canvas6',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'http://10.70.123.28:8030/streams/623bd66c340c8900126bf73e/stream/623bd66c340c8900126bf73e.m3u8',
-  //     videoID: 'canvas7',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'rtsp://yte:ytehcm2021@222.253.44.154:554/cam/realmonitor?channel=15&subtype=0',
-  //     videoID: 'canvas8',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'rtsp://yte:ytehcm2021@222.253.44.154:554/cam/realmonitor?channel=7&subtype=0',
-  //     videoID: 'canvas9',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'http://10.70.123.62:80/streams/62384f657207160013116a54/stream/62384f657207160013116a54.m3u8',
-  //     videoID: 'canvas10',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'rtsp://admin:vnpt2019@14.160.231.254:102/cam/realmonitor?channel=1&subtype=1&unicast=true&proto=Onvif',
-  //     videoID: 'canvas11',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'rtsp://admin:vnpt2019@14.160.231.254:163/cam/realmonitor?channel=1&subtype=0&unicast=true&proto=Onvif',
-  //     videoID: 'canvas12',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'http://10.70.123.28:8030/streams/623bd5d9340c8900126bf73d/stream/623bd5d9340c8900126bf73d.m3u8',
-  //     videoID: 'canvas13',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'http://10.70.123.28:8030/streams/623bd66c340c8900126bf73e/stream/623bd66c340c8900126bf73e.m3u8',
-  //     videoID: 'canvas14',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'http://10.70.123.28:8030/streams/623bd5d9340c8900126bf73d/stream/623bd5d9340c8900126bf73d.m3u8',
-  //     videoID: 'canvas15',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'rtsp://yte:ytehcm2021@222.253.44.154:554/cam/realmonitor?channel=15&subtype=0',
-  //     videoID: 'canvas16',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   },
-  //   {
-  //     url: 'rtsp://admin:12345q@z@ngabatanlap.cameraddns.net:1024/Streaming/Channels/01',
-  //     videoID: 'canvas17',
-  //     isPlayback: false,
-  //     autoPlay: false,
-  //     autoRestart: false
-  //   }
-  // ];
+    if (cam.Id !== '') {
+      if (infor['data'] !== undefined) {
+        let prev_userData = infor['data'];
+        for (let i = 0; i < prev_userData.length; i++) {
+          if (prev_userData[i].Name === ten && prev_userData[i].Id === cam.Id) {
+            tam = true;
+            break;
+          }
+        }
+        if (!tam) {
+          cam.Name = ten;
+          cam.Id = cam.Id + '_' + ten;
+          const obj = Object.assign({}, cam); // convert arr to obj
+          infor['data'].push(obj);
+          // d = JSON.stringify(infor);
+          this.save_layout(infor);
+          //console.log(obj);
+        }
+        else {
+          this.toast.info('Layout đã có trong danh sách', 'Thông báo', {
+            tapToDismiss: true
+          })
+        }
+
+        /*
+        Login xong --> lưu lại object user từ api.
+        Khi update user --> cop userInfo ra biến tạm, điều chỉnh lại theo field của api update user. Sau đó stringtify chỉ porperty Userdata của userinfo.
+        Gọi api update user bằng biến tạm, ko dùng userinfo gốc.
+        */
+
+
+      } else {
+        //  console.log(prev_userData);
+        infor = { "data": this.data };
+        this.save_layout(infor);
+      }
+    } else {
+      this.toast.info('Chưa chọn Camera Layout ! ', 'Thông báo', {
+        // timeOut: 3000,
+        tapToDismiss: true
+      })
+    }
+
+  }
+  async save_layout(newUserData: any) {
+    try {
+      const { userId, name, phoneNumber, email, orgId, roleIds, birthday, status, } = this.auth.userInfo;
+      const res = await this.api.createOrUpdateUser(userId, name, phoneNumber, email, orgId, roleIds, birthday, JSON.stringify(newUserData), status);
+      //  console.log(res.code, res.msg);
+      if (res.code === 1) {
+        this.auth.replaceUserDataInCache(newUserData);
+        this.toast.success('Tạo Layout mới thành công!', 'Thông báo', {
+          tapToDismiss: true
+        });
+        this.get_userData();
+        // setTimeout(() => {
+        //   this.trans_sig_pin(true);
+        // }, 1000);
+      }
+      else {
+        this.toast.info('Không tạo được layout !', 'Thông báo', {
+          tapToDismiss: true
+        });
+      }
+
+
+      //this.refreshSerrList();
+    } catch (err) {
+      // console.log('Lỗi hệ thống')
+      //  this.toastrService.danger(err['error'], 'Thông báo', { duration: this.duration + 2000 })
+      this.toast.error('Lỗi :' + err, 'Lỗi', {
+        tapToDismiss: true
+      });
+    }
+
+
+  }
+  private async get_userData() {
+
+    // const { userId, name, phoneNumber, email, orgId, roleIds, birthday, status, } = this.auth.userInfo;
+    try {
+      //  const username = this.auth.userInfo.userId;
+      const res = await this.api.getUserByUsername(this.auth.userInfo.userId);
+      if (res.code === 1) {
+        this.auth.replaceUserDataInCache(res.data.userData);
+        this.trans_sig_pin(true);
+      } else {
+        // this.auth.replaceUserDataInCache(, JSON.stringify(chuoi), status);
+        this.toast.info('Không tải được user !', 'Thông báo', {
+          tapToDismiss: true
+        });
+      }
+
+    } catch (err) {
+      this.toast.error('Lỗi :' + err, 'Lỗi', {
+        tapToDismiss: true
+      });
+    }
+    // receive(): any {
+    //   this.subscription = this.ser.currentDetail.subscribe(data => {
+    //     console.log(data);
+    //   })
+  }
+  private trans_sig_pin(sig: boolean) {
+    let new_sig = new spiner_sig();
+    new_sig.signal = sig;
+    this.ser.changeSig(new_sig);
+
+  }
   changedOptions() {
     if (this.options.api && this.options.api.optionsChanged) {
       this.options.api.optionsChanged();
@@ -318,14 +399,14 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     this.dashboard.splice(this.dashboard.indexOf(item), 1);
   }
 
-
-  checkValues(values) {
+  checkValues(values: number) {
     //const result = false;
+    // console.log(values);
     if (this.playerConfig.length > values)
       return true;
     else
       return false;
-    //console.log(result);
+
     // return result;
 
   }
@@ -335,6 +416,14 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   //     });
   // }
   ngOnDestroy() {
-    this.subscription.unsubscribe();
+    if (this.subscription) {
+      this.subscription.unsubscribe();
+    }
+    if (this.subscrption) {
+      this.subscrption.unsubscribe();
+    }
+  }
+  layoutmodalHit(element) {
+    console.log(element);
   }
 }

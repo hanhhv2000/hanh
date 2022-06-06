@@ -14,6 +14,8 @@ import { SpinnerpageComponent } from './pages/dashboard/spinnerpage/spinnerpage.
 // import { SidebarComponent } from './utilities/sidebar/sidebar.component';
 // import { HeaderComponent } from './utilities/header/header.component';
 import { AppConfigService } from './services/app-config.service';
+import { ModalModule } from 'angular-custom-modal';
+
 
 // import { ClarityIcons } from '@cds/core/icon';
 //import '@clr/icons';
@@ -41,6 +43,12 @@ import '@cds/core/alert/register.js';
 import '@cds/core/button/register.js';
 import '@cds/core/modal/register.js';
 import '@cds/core/tag/register.js';
+//import { LayoutComponent } from './modal/layout/layout.component';
+//import { AutofocusDirectiveDirective } from './autofocus-directive.directive';
+import { AutofocusDirective } from './pages/autofocus.directive';
+
+//import { PresetComponent } from './app/utilities/preset/preset.component';
+//import { FormsModule } from '@angular/forms';
 //import { SidebarNavComponent } from './pages/utilities/sidebar-nav/sidebar-nav.component';
 
 //import { SidebarComponent } from './utilities/sidebar/sidebar.component';
@@ -54,8 +62,9 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     AppComponent,
     LoginComponent,
     SpinnerpageComponent,
-    // SidebarComponent,
-    // HeaderComponent
+    AutofocusDirective,
+    //PresetComponent
+
   ],
   imports: [
     BrowserModule,
@@ -72,10 +81,9 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
       positionClass: 'toast-top-right',
       preventDuplicates: true,
 
-    })
-    //SidebarComponent
-    //ClrFormsNextModule
-    //ClarityIcons
+    }),
+    ModalModule
+
   ],
   providers: [
     {
