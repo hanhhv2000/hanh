@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CompactType, DisplayGrid, GridsterConfig, GridsterItem, GridsterItemComponentInterface, GridType } from 'angular-gridster2';
 import { Alert } from 'selenium-webdriver';
 import '@cds/core/icon/register.js';
@@ -9,6 +9,7 @@ import { resize_scr, ShareData, spiner_sig } from '../../share-data';
 import { ShareDataService } from '../../share-data.service';
 //import { AppComponent } from 'src/app/app.component';
 import { ToastrService } from 'ngx-toastr';
+import { Router } from '@angular/router';
 
 interface Style {
   value: string;
@@ -20,7 +21,7 @@ interface Style {
   templateUrl: './display-cam.component.html',
   styleUrls: ['./display-cam.component.css']
 })
-export class DisplayCamComponent implements OnInit, OnDestroy {
+export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   // options: GridsterConfig;
 
 
@@ -46,8 +47,12 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
   // ];
 
 
-  constructor(private ser: ShareDataService, private toast: ToastrService) {
-  }
+  constructor(
+    private router: Router,
+    private ser: ShareDataService,
+    private toast: ToastrService,
+  ) { }
+
   sharedData: ShareData = null;
   subscription: Subscription;
   // khoa: spiner_sig;
@@ -101,6 +106,7 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
     console.log('dfhfjghjjgh');
   }
   ngAfterViewInit() {
+    console.log(`Current route: ${this.router.url}`);
     this.GridDefault();
     this.ReceiveData();
   }
@@ -116,7 +122,7 @@ export class DisplayCamComponent implements OnInit, OnDestroy {
       //     this.downloadingFile = false;
       //     this.GridDefault();
       //   }
-      // } 
+      // }
       if (s === 'playerConfig') {
         this.sharedData = <any>data;
         //  console.log(this.sharedData);
