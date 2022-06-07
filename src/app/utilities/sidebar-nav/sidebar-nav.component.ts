@@ -90,10 +90,6 @@ export class SidebarNavComponent implements OnInit {
     let treenode = document.getElementsByClassName('clr-tree-node-content-container');
     let btnnode = document.getElementsByClassName('clr-treenode-caret');
     let divnode = document.getElementsByClassName('clr-treenode-content');
-    // let s = chuoi.indexOf('ng-tns');
-    //  let str = chuoi.substring(s);
-    // let savenode = document.getElementsByTagName('cds-tag');
-    // console.log(savenode);
 
     for (var i = 0; i < node.length; i++) {
       // let t = treenode[i].getAttribute('aria-expanded');
@@ -104,12 +100,6 @@ export class SidebarNavComponent implements OnInit {
       // node[i].setAttribute('onmouseout', "this.style.color='#f0f3f5';")
       btnnode[i].setAttribute('style', 'height:28px');
       divnode[i].setAttribute('style', 'height:28px');
-      // divnode[i].setAttribute('onmouseover', "this.style.visibility='visible';")
-
-      // divnode[i].addEventListener('mouseover', function (e) {
-      //   console.log(e.target)
-      // }, false);
-      //  divnode[i].setAttribute('onmouseover', 'this.get_element(this)')
       treenode[i].setAttribute('style', 'height: 28px');
       btnnode[i].addEventListener('click', this.btn_onclick.bind(this));
       //   if (t === "true") {

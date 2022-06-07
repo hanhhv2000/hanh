@@ -49,7 +49,7 @@ export class SidebarCamComponent implements OnInit {
     // let t = this.receive();
     // console.log(t);
     // if (t.signal) {
-    this.refresh_userInfor();
+    // this.refresh_userInfor();
     this.subscription = this.ser.currentDetail.subscribe(message => this.ShareData = message);
     // }
   }

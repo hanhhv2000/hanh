@@ -1,11 +1,9 @@
 <gridster [options]="options" style="min-height:100%;" (drop)="drop($event)" (dragover)="allowDrop($event)">
-    <gridster-item [item]="item" *ngFor="let item of dashboard;let indexOfelement=index; "
-        (mouseover)="ListOnHover($event,indexOfelement)">
+    <gridster-item [item]="item" *ngFor="let item of dashboard;let idx=index;" (mouseover)="ListOnHover($event,idx)">
         <!-- <gridster-item class="button-holder"> -->
-        <app-ivmsplayer *ngIf="playerConfig[indexOfelement] !== '' ; else elseBlock"
-            [config]="playerConfig[indexOfelement]"></app-ivmsplayer>
+        <app-ivmsplayer *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"></app-ivmsplayer>
         <ng-template #elseBlock>
-            <div>
+            <div style="height: 100%;">
                 <!-- <cds-icon shape="video-camera" solid ></cds-icon> -->
                 <!-- <clr-icon shape="video-camera" size="100" class="is-solid" title="Không có luồng rstp"></clr-icon> -->
                 <img src="../../../../assets/imgs/nocam.gif" alt="Girl in a jacket" width="100%" height="100%">

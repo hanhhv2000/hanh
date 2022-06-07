@@ -31,6 +31,14 @@
 }
 
 /* .content-area {
+  /* display: flex; */
+/* // overflow-y:hidden; */
+/* overflow: hidden; */
+/* width: 100%;
+  height: 100%; */
+/* } */
+
+/* .content-area {
   background-color: darkgray;
 } */
 

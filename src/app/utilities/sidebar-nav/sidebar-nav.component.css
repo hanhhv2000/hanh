@@ -1,6 +1,6 @@
-ul li {
+/* ul li {
     list-style: none;
-}
+} */
 
 clr-vertical-nav {
     font-size: 10px;
@@ -11,7 +11,7 @@ clr-vertical-nav {
 }
 
 clr-vertical-nav-group-children {
-    max-height: 25vh !important;
+    max-height: 22vh !important;
     /* //height: 30vh; */
     overflow-y: scroll;
     background-color: #21292b;
@@ -46,16 +46,16 @@ clr-vertical-nav-group-children {
     /* creates padding around scroll thumb */
 }
 
-.navbar {
+/* .navbar {
     min-width: 11.5rem !important;
     flex: 100%;
 }
 
-@media (max-width: 16.5rem) {
+@media (max-width: 180px) {
     .navbar {
         flex: 100%;
     }
-}
+} */
 
 
 
