@@ -184,7 +184,7 @@ export class SidebarComponent implements OnInit {
     for (let i = 0; i < t; i++) {
       tam_playCof.push(this.transferData[i]);
     }
-    new_data.playerConfig = tam_playCof;
+    new_data.playerConfig = [];// tam_playCof;
     new_data.cols = this.objLayout['maxCols'];
     new_data.rows = this.objLayout['maxRows'];
     new_data.dashboard = this.objLayout['dashboard'];

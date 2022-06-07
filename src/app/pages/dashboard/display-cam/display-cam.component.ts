@@ -170,7 +170,7 @@ export class DisplayCamComponent implements OnInit, AfterViewInit, OnDestroy {
     this.subscription = this.ser.currentDetail.subscribe(msg => {
       this.sharedData = msg
       this.GridData(this.sharedData);
-      //  console.log(this.sharedData);
+      console.log(this.sharedData);
     });
 
   }
