@@ -22,7 +22,7 @@ export class ApiService {
 
   private cameraUrls = {
     common: '/cameras',
-    getAllWithoutServicesStatus: '/cameras',
+    getAllWithoutServicesStatus: '/cameras/all',
     getStatus: '/cameras/status',
   };
 
@@ -53,7 +53,7 @@ export class ApiService {
     private appConfig: AppConfigService,
     private auth: AuthService
   ) {
-    console.log('Api service .ctor');
+    console.log('Api service constructor');
     this.axiosCaller = axios.create({
       baseURL: this.appConfig.apiEndPoint,
       headers: {
@@ -106,6 +106,16 @@ export class ApiService {
   }
 
   // ---------------------------------------- CAMERA APIS ----------------------------------------
+
+  public async getAllCameras(asTree: boolean) {
+    const query = {
+      orgId: this.auth.userInfo.orgId,
+      tree: asTree ? 1 : undefined,
+    };
+    const result = await this.get(this.cameraUrls.common, query);
+
+    return result.data;
+  }
 
   public async getAllCamerasWithoutServicesStatus() {
     const query = {

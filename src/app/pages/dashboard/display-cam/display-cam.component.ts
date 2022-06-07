@@ -8,6 +8,7 @@ import { Subscription } from 'rxjs';
 import { CameraStatusEnum, Config_Cam, resize_scr, ShareData, share_layoutConfigCam, spiner_sig, User } from '../../share-data';
 import { ShareDataService } from '../../share-data.service';
 import { ToastrService } from 'ngx-toastr';
+import { Router } from '@angular/router';
 import { FloatingActionButton } from 'ng-floating-action-menu';
 import { LayoutComponent } from 'src/app/utilities/modal/layout/layout.component';
 import { AuthService } from 'src/app/services/auth.service';
@@ -31,7 +32,7 @@ interface Style {
   templateUrl: './display-cam.component.html',
   styleUrls: ['./display-cam.component.css']
 })
-export class DisplayCamComponent implements OnInit, AfterViewInit, OnDestroy {
+export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   // options: GridsterConfig;
   //@ViewChild(LayoutComponent) mymodal: LayoutComponent;
   @ViewChild('layoutModal') modal: LayoutComponent;
@@ -84,7 +85,14 @@ export class DisplayCamComponent implements OnInit, AfterViewInit, OnDestroy {
       onClick: function () { }
     }
   ];
-  constructor(private ser: ShareDataService, private toast: ToastrService, private auth: AuthService, private api: ApiService, private dialog: DialogService) {
+  constructor(
+    private router: Router,
+    private ser: ShareDataService,
+    private toast: ToastrService,
+    private auth: AuthService,
+    private api: ApiService,
+    private dialog: DialogService,
+  ) {
     this.config = {
       placment: 'br',
       effect: 'mfb-zoomin',
@@ -153,6 +161,8 @@ export class DisplayCamComponent implements OnInit, AfterViewInit, OnDestroy {
     //console.log(this.camList);
   }
   ngAfterViewInit() {
+    console.log(`Current route: ${this.router.url}`);
+
     this.modal.bhit.subscribe(user => {
       this.user = user;
       if (this.user.firstName !== '') {
@@ -172,7 +182,6 @@ export class DisplayCamComponent implements OnInit, AfterViewInit, OnDestroy {
       this.GridData(this.sharedData);
       console.log(this.sharedData);
     });
-
   }
   onCustomConfirm() {
     console.log('abc')

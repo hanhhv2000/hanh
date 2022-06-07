@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { GridsterConfig, GridsterItem } from 'angular-gridster2';
 import { Subscription } from 'rxjs';
@@ -12,7 +12,7 @@ import { CamStatusManagerService } from 'src/app/services/cam-status-manager.ser
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.css']
 })
-export class DashboardComponent implements OnInit {
+export class DashboardComponent implements AfterViewInit, OnInit {
   options: GridsterConfig;
   dashboard: Array<GridsterItem>;
   data = [];
@@ -24,7 +24,8 @@ export class DashboardComponent implements OnInit {
   insideHTML = `<p>
   abcxyz
 </p>`
-  constructor(private ser: ShareDataService, private router: Router, private cammanager: CamStatusManagerService) {
+constructor(private ser: ShareDataService, private router: Router, private cammanager: CamStatusManagerService) {
+  console.log('Dashboard component constructor');
     // this.subscription = this.ser.currentDetail.subscribe(data => {
     //   this.khoa = <any>data;
     //   if (this.khoa.signal) {
@@ -66,9 +67,11 @@ export class DashboardComponent implements OnInit {
     // ];
 
   }
+
   ngAfterViewInit() {
-    this.router.navigate(['/dashboard/display-cam']);
+    console.log(`Current route: ${this.router.url}`);
   }
+
   ngOnDestroy() {
     this.subscription.unsubscribe();
   }

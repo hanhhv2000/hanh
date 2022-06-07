@@ -8,9 +8,12 @@ import { Component, Input, OnInit } from '@angular/core';
 export class SpinnerComponent implements OnInit {
   @Input() visible: boolean;
 
-  constructor() { }
+  constructor() {
+    console.log('Spinner component constructor');
+  }
 
   ngOnInit(): void {
+    console.log('Spinner component init');
   }
 
 }

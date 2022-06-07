@@ -70,7 +70,7 @@ export class SidebarComponent implements OnInit {
     //return this.responseData;
   }
   public async refreshConfig() {
-    this.configList = await this.api.getAllCamerasWithoutServicesStatus();
+    this.configList = await this.api.getAllCameras(false);
     //  console.log(this.configList);
     //return res.data;
   }
