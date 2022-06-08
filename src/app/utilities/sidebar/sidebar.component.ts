@@ -66,7 +66,7 @@ export class SidebarComponent implements OnInit {
     this.responseData = res.data;
     this.camList = JSON.parse(res.data[1].metaValue);
     this.dashboardList = JSON.parse(res.data[0].metaValue);
-    console.log(this.dashboardList);
+    //  console.log(this.dashboardList);
     //return this.responseData;
   }
   public async refreshConfig() {

@@ -59,7 +59,7 @@ ul li {
     border: 0px;
 }
 
-/* div.btn-group.btn-outline-primary.btn-icon {
+div.btn-group.btn-outline-primary.btn-icon {
     min-width: 1.5rem !important;
     height: 4vh !important;
     margin: 0px;
@@ -80,7 +80,7 @@ div.btn.dropdown-toggle {
 div.flex-item-right {
     min-width: 1.5rem !important;
     height: 4vh !important;
-} */
+}
 
 div.flex-item-right:hover {
     text-decoration: none;

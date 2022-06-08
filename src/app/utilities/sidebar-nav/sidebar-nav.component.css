@@ -28,7 +28,7 @@ clr-vertical-nav-group-children {
 
 
 ::-webkit-scrollbar {
-    width: 11px;
+    width: 8px;
     /* width of the entire scrollbar */
 }
 
@@ -40,7 +40,7 @@ clr-vertical-nav-group-children {
 ::-webkit-scrollbar-thumb {
     background-color: #333333;
     /* color of the scroll thumb */
-    border-radius: 10px;
+    border-radius: 5px;
     /* roundness of the scroll thumb */
     border: 1px solid whitesmoke;
     /* creates padding around scroll thumb */

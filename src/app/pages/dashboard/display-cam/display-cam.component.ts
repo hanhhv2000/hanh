@@ -15,6 +15,7 @@ import { AuthService } from 'src/app/services/auth.service';
 import { PresetComponent } from 'src/app/utilities/modal/preset/preset.component';
 import { DialogService } from 'src/app/services/dialog.service';
 import { CamStatusManagerService } from 'src/app/services/cam-status-manager.service';
+import { identifierModuleUrl } from '@angular/compiler';
 declare global {
   interface Window {
     display_cam_global_this: any;
@@ -187,12 +188,12 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     this.subscription = this.ser.currentDetail.subscribe(msg => {
       this.ccid.listOfCurrentCCID = [];
       this.ccid.queueOfRestartingCCID = [];
-      console.log('////////////////////////////////////////////')
-      console.log(this.ccid.listOfCurrentCCID, this.ccid.queueOfRestartingCCID)
+      // console.log('////////////////////////////////////////////')
+      // console.log(this.ccid.listOfCurrentCCID, this.ccid.queueOfRestartingCCID)
 
       this.sharedData = msg
       this.GridData(this.sharedData);
-      // console.log(this.sharedData);
+      console.log(this.sharedData);
     });
   }
   onCustomConfirm() {
@@ -212,7 +213,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       //      console.log(this.sig_resize);
       setTimeout(() => {
         this.refresh_size(this.sig_resize);
-      }, 1000);
+      }, 100);
 
     });
 
@@ -229,10 +230,10 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     this.options.maxCols = 2;
     this.options.maxRows = 2;
     this.dashboard = [
-      { cols: 1, rows: 1, y: 0, x: 0 },
-      { cols: 1, rows: 1, y: 0, x: 1 },
-      { cols: 1, rows: 1, y: 1, x: 0 },
-      { cols: 1, rows: 1, y: 1, x: 1 }
+      { cols: 1, rows: 1, y: 0, x: 0, id: 0 },
+      { cols: 1, rows: 1, y: 0, x: 1, id: 1 },
+      { cols: 1, rows: 1, y: 1, x: 0, id: 2 },
+      { cols: 1, rows: 1, y: 1, x: 1, id: 3 }
     ];
     this.playerConfig = Array(this.dashboard.length).fill('');
     // this.playerConfig = [];
@@ -247,6 +248,13 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     this.options.maxCols = datashare.cols;
     this.options.maxRows = datashare.rows;
     this.dashboard = datashare.dashboard;
+
+    for (let i = 0; i < this.dashboard.length; i++) {
+      this.dashboard[i].id = i;
+      // this.dashboard[i].cameraId = datashare.playerConfig.vide;
+      //this.dashboard[i].camId = datashare.playerConfig[];
+    }
+    console.log(this.dashboard);
 
     // if (datashare.playerConfig.length === 0)
     //   this.playerConfig = Array(this.dashboard.length).fill('');
@@ -439,8 +447,8 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     setTimeout(() => {
       this.addItem(item);
       this.ccid.listOfCurrentCCID.push(item.cameraId)
-      console.log(this.ccid.listOfCurrentCCID)
-    }, 1000);
+      // console.log(this.ccid.listOfCurrentCCID)
+    }, 300);
     // } else {
     //   this.toast.info("Service HLS không kích hoạt", "Không xem được stream");
     // }
@@ -449,18 +457,21 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   addItem(item) {
 
     if (this.isNewItem(item) === true) {
-      this.playerConfig[this.idx] = {
-        url: item.output.hls.link,          //api/cameras/status?orgId=superorg
-        videoID: item.cameraId,      //api/cameras/all?orgId=superorg
-        videoName: item.cameraDescription,    //api/cameras/all?orgId=superorg
-        isPlayback: false,  //false
-        autoPlay: false,    //false
-        autoRestart: false, //false
-        service: 'hls',      //hls
-        isPTZ: false
-      };
+      if (this.playerConfig[this.idx] === '') {
+        this.playerConfig[this.idx] = {
+          url: item.output.hls.link,          //api/cameras/status?orgId=superorg
+          videoID: item.cameraId,      //api/cameras/all?orgId=superorg
+          videoName: item.cameraDescription,    //api/cameras/all?orgId=superorg
+          isPlayback: false,  //false
+          autoPlay: false,    //false
+          autoRestart: false, //false
+          service: 'hls',      //hls
+          isPTZ: false
+        };
+      } else
+        this.toast.info("Layout đã có camera !");
       //  this.playerConfig.push(this.Cam_Config);
-      console.log(this.playerConfig, this.idx);
+      //console.log(this.playerConfig, this.idx);
 
     } else {
       this.toast.info("Camera đã được thêm vào dashboard");
@@ -478,12 +489,12 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   allowDrop(ev) {
     ev.preventDefault();
-    console.log(ev)
+    // console.log(ev)
   }
-  ListOnHover(e, index) {
+  ListOutHover(index) {
     // let c = document.getElementsByClassName('ng_' + Id);
     this.idx = '';
-    //  console.log(index);
+    // console.log(index);
     this.idx = index;
     // if (c.length > 0)
     //   c[0].setAttribute('style', 'visibility:visible');
@@ -494,4 +505,17 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     // console.log(item);
     return item.id;
   }
+  rmClick(index) {
+
+    console.log(this.playerConfig);
+    if (index > -1) {
+
+      let tam = this.playerConfig[index];
+      this.ccid.listOfCurrentCCID.splice(this.ccid.listOfCurrentCCID.indexOf(tam), 1);
+      this.playerConfig[index] = '';
+    }
+  }
+  // allowDrop(ev) {
+  //   ev.preventDefault();
+  // }
 }

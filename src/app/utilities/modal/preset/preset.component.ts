@@ -3,6 +3,7 @@ import { ClrWizard } from '@clr/angular';
 import { Observable, Subject } from 'rxjs';
 import { AutofocusDirective } from 'src/app/pages/autofocus.directive';
 import { ConfirmOptions, User } from 'src/app/pages/share-data';
+import { AuthService } from 'src/app/services/auth.service';
 import { DialogService } from 'src/app/services/dialog.service';
 //import { Wizard } from 'clarity-angular';
 
@@ -23,15 +24,17 @@ export class PresetComponent implements OnInit {
   // private optionsSubject$: Subject<ConfirmOptions> = new Subject<ConfirmOptions>();
   // options$: Observable<ConfirmOptions> = this.optionsSubject$.asObservable();
   comic = null;
+  username: any = [];
 
   options$: Observable<ConfirmOptions>;
 
-  constructor(private dialogService: DialogService) {
+  constructor(private dialogService: DialogService, private auth: AuthService) {
     this.options$ = this.dialogService.options$;
   }
   // constructor() { }
 
   ngOnInit(): void {
+    this.refresh_userInfor();
   }
   title = 'Cấu hình Preset';
   chuoi = 'Preset sẽ được cấu hình'
@@ -48,6 +51,22 @@ export class PresetComponent implements OnInit {
         this.autofocus.setFocus();
       }
     }, 0.1);
+  }
+  refresh_userInfor() {
+    this.username = [];
+    let data: any = this.auth.userInfo.userData;
+    //console.log(data.userData);
+    if (data['data'] !== undefined) {
+      for (let i = 0; i < data['data'].length; i++) {
+        this.username.push(data['data'][i]);
+      }
+    }
+    this.username.sort((a, b) => (a.Name > b.Name) ? 1 : ((b.Name > a.Name) ? -1 : 0));
+    // console.log(this.username.sort());
+    // setTimeout(() => {
+    //   this.refreshbutton();
+    // }, 200);
+
   }
 
   // close() {

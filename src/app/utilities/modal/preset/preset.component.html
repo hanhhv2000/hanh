@@ -34,35 +34,24 @@
             <span class="chu" cds-text="section" cds-first-focus id="custom-modal-title">{{title}} </span>
         </cds-modal-header>
         <cds-modal-content>
-            <!-- <form class="clr-form">
-                <div class="clr-form-control">
-                    <label>My name</label>
-                    <div class="clr-control-container">
-                        <div class="clr-input-wrapper">
-                            <input type="text" placeholder="Nhập vào tên layout !" name="firstName"
-                                [(ngModel)]="user.firstName" class="clr-input" />
-                        </div>
-                        <span class="clr-subtext">Helper Text</span>
-                    </div>
-                </div>
-            </form> -->
-            <!-- <form clrForm>
-                <clr-input-container>
-                    <label class="clr-col-8 clr-col-md-2">Tên</label>
-                    <input class="clr-col-8 clr-col-md-6" clrInput type="text" [(ngModel)]="user.firstName"
-                        name="example" required />
-                    <clr-control-helper>Helper text that shows while it is pristine and valid</clr-control-helper>
-                    <clr-control-error>Error message that appears after focus is lost and control is invalid
-                    </clr-control-error>
-                    <label class="clr-col-12 clr-col-md-4">Tên</label> 
-                    <input class="clr-col-12 clr-col-md-8" clrInput type="text" [(ngModel)]="user.firstName"
-                        name="example" required />
-                    <clr-control-helper>Helper text that shows while it is pristine and valid</clr-control-helper>
-                    <clr-control-error>Error message that appears after focus is lost and control is invalid
-                    </clr-control-error> 
-                </clr-input-container>
-            </form> -->
-            <form class="clr-form clr-form-compact">
+            <table class="table table-compact">
+                <thead>
+                    <tr>
+                        <th class="left">ID</th>
+                        <th>Name</th>
+                        <!-- <th>Likes Cookies</th>
+                        <th class="left">Fun to Play With</th> -->
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of username">
+                        <td class="left">{{item.Id}}</td>
+                        <td class="left">{{item.Name}}</td>
+                    </tr>
+
+                </tbody>
+            </table>
+            <!-- <form class="clr-form clr-form-compact">
                 <div class="clr-form-control clr-row">
                     <label for="example" class="clr-control-label clr-col-12 clr-col-md-2">Label</label>
                     <div class="clr-control-container clr-col-12 clr-col-md-10">
@@ -81,7 +70,7 @@
                         <span class="clr-subtext">Helper Text</span>
                     </div>
                 </div>
-            </form>
+            </form> -->
         </cds-modal-content>
         <cds-modal-actions>
             <cds-button action="outline">Cancel</cds-button>
