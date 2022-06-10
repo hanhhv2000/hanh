@@ -88,6 +88,11 @@ export class AuthService {
     this.setCache();
   }
 
+  public clearCache() {
+    this.userInfo = null;
+    localStorage.removeItem(CACHE_ITEM_NAME);
+  }
+
   private loadUserSessionFromCache() {
     const cachedUserInfo = localStorage.getItem(CACHE_ITEM_NAME);
 
@@ -113,10 +118,5 @@ export class AuthService {
 
   private setCache() {
     localStorage.setItem(CACHE_ITEM_NAME, JSON.stringify(this.userInfo));
-  }
-
-  private clearCache() {
-    this.userInfo = null;
-    localStorage.removeItem(CACHE_ITEM_NAME);
   }
 }
