@@ -48,11 +48,17 @@ export class LoginComponent implements AfterViewInit, OnInit {
       this.password = environment.password;
       this.otp = environment.otp;
 
+      // Log user out of last session b/c of NOT remember me
       if (this.auth.tokenToLogout && this.auth.userToLogout) {
-        this.api.logout(this.auth.userToLogout, this.auth.tokenToLogout);
-        console.log('Logout called');
-        this.auth.userToLogout = null;
-        this.auth.tokenToLogout = null;
+        try {
+          this.api.logout(this.auth.userToLogout, this.auth.tokenToLogout);
+          console.log('Logout called');
+        } catch (err) {
+          console.log('Log user out of last session failed!', JSON.stringify(err));
+        } finally {
+          this.auth.userToLogout = null;
+          this.auth.tokenToLogout = null;
+        }
       }
     }
   }
