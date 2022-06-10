@@ -1,0 +1,21 @@
+<clr-datagrid [(clrDgSelected)]="selected">
+    <clr-dg-action-bar>
+        <div class="form-group">
+            <input clrInput type="number" placeholder="Thời gian chuyển (phút)" name="input" [(ngModel)]="name" />
+        </div>
+    </clr-dg-action-bar>
+    <clr-dg-column [clrDgField]="'Name'">Tên</clr-dg-column>
+    <clr-dg-column [clrDgField]="'playerConfig.length'">Số lượng Camera</clr-dg-column>
+    <clr-dg-placeholder>We couldn't find any Preset!</clr-dg-placeholder>
+    <clr-dg-row *clrDgItems="let item of username" [clrDgItem]="item" [(clrDgSelected)]="item.selected">
+        <clr-dg-cell>{{item.Name}}</clr-dg-cell>
+        <clr-dg-cell>{{item.playerConfig.length}}</clr-dg-cell>
+    </clr-dg-row>
+    <clr-dg-footer cds-layout="vertical gap:lg">
+        <clr-dg-pagination #pagination [clrDgPageSize]="10">
+            {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
+            of {{pagination.totalItems}} Layouts
+        </clr-dg-pagination>
+    </clr-dg-footer>
+</clr-datagrid>
+<span *ngFor="let sel of selected" [item]="sel">{{sel.Id}}</span>

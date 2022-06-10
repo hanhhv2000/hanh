@@ -4,8 +4,8 @@
     /*margin-top: 5px;*/
     word-spacing: 3px;
     letter-spacing: 1px;
-    /* color: white; */
-    color: darkcyan;
+    color: white;
+    /* color: darkcyan; */
 
     text-shadow: 1px 1px 2px #00000F;
     margin-top: 0px;
@@ -13,29 +13,56 @@
 }
 
 .modal-branding {
-    /* // --backdrop-background: orange; */
-    /* --background: #444454; */
+    /* --backdrop-background: #000000; */
+    --background: #21333b;
     --border-color: #000000;
     --close-icon-color: #eeeeee;
     --close-icon-color-hover: #ffffff;
     --content-box-shadow-color: rgba(0, 54, 77, 0.3);
     /* --clr-modal-bg-color: var(--clr-color-neutral-0); */
     --cds-them: rgba(0, 54, 77, 0.3);
-    --cds-global-typography-color-400: #ffffff;
+    /* --cds-global-typography-color-400: #ffffff;
     --cds-global-typography-color-300: #ffffff;
-    --cds-global-typography-color-500: #ffffff;
+    --cds-global-typography-color-500: #ffffff;*/
+    --font-size: 10px;
     --cds-alias-object-interaction-color: #d9d9d9;
     --cds-alias-object-interaction-color-hover: #ffffff;
+
 }
 
 cds-modal-header {
     --backdrop-background: darkcyan;
 }
 
+cds-modal-actions {
+    margin-top: 20px;
+    text-transform: capitalize;
+}
+
 cds-modal-actions>cds-button {
     margin: 0 10px 0 10px;
+    text-transform: capitalize;
 }
 
 cds-modal-content {
-    color: #000000;
+    color: #ffffff;
+    font-size: 9px;
+    margin-bottom: 10px;
+
+}
+
+clr-datagrid {
+    width: 100% !important;
+    --background: #000000;
+}
+
+cds-modal-content {
+    --cds-them: rgba(0, 54, 77, 0.3);
+    --background: #000000;
+    /* font-size: 10px; */
+}
+
+clr-dg-action-bar {
+    --backdrop-background: #000000;
+    margin-top: 0px;
 }

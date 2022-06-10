@@ -1,0 +1,36 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { AuthService } from 'src/app/services/auth.service';
+
+@Component({
+  selector: 'app-childpreset',
+  templateUrl: './childpreset.component.html',
+  styleUrls: ['./childpreset.component.css']
+})
+export class ChildpresetComponent implements OnInit {
+  @Input() item: any = [];
+  username: any = [];
+  name: any = '';
+  selected: any = [];
+  constructor(private auth: AuthService) { }
+
+  ngOnInit(): void {
+    this.refresh_userInfor();
+  }
+
+  refresh_userInfor() {
+    this.username = [];
+    let data: any = this.auth.userInfo.userData;
+    //console.log(data.userData);
+    if (data['data'] !== undefined) {
+      for (let i = 0; i < data['data'].length; i++) {
+        this.username.push(data['data'][i]);
+      }
+    }
+    this.username.sort((a, b) => (a.Name > b.Name) ? 1 : ((b.Name > a.Name) ? -1 : 0));
+    // console.log(this.username);
+    // setTimeout(() => {
+    //   this.refreshbutton();
+    // }, 200);
+
+  }
+}

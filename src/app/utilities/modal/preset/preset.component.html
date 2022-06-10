@@ -27,57 +27,47 @@
     </clr-modal>
 </form> -->
 <!-- <cds-demo popover cds-theme="dark"> -->
-<section cds-theme="dark" cds-layout="vertical gap:lg">
-    <cds-modal layout="vertical" control-width="shrink" *ngIf="comic" (closeChange)="comic = null"
-        class="modal-branding" aria-labelledby="custom-modal-title">
-        <cds-modal-header>
-            <span class="chu" cds-text="section" cds-first-focus id="custom-modal-title">{{title}} </span>
-        </cds-modal-header>
-        <cds-modal-content>
-            <table class="table table-compact">
-                <thead>
-                    <tr>
-                        <th class="left">ID</th>
-                        <th>Name</th>
-                        <!-- <th>Likes Cookies</th>
-                        <th class="left">Fun to Play With</th> -->
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr *ngFor="let item of username">
-                        <td class="left">{{item.Id}}</td>
-                        <td class="left">{{item.Name}}</td>
-                    </tr>
-
-                </tbody>
-            </table>
-            <!-- <form class="clr-form clr-form-compact">
-                <div class="clr-form-control clr-row">
-                    <label for="example" class="clr-control-label clr-col-12 clr-col-md-2">Label</label>
-                    <div class="clr-control-container clr-col-12 clr-col-md-10">
-                        <div class="clr-input-wrapper">
-                            <input type="text" id="example" placeholder="Example Input" class="clr-input">
-                            <clr-icon class="clr-validate-icon" shape="exclamation-circle"></clr-icon>
-                        </div>
-                        <span class="clr-subtext">Helper Text</span>
-                    </div>
-                    <label for="example" class="clr-control-label clr-col-12 clr-col-md-2">Label</label>
-                    <div class="clr-control-container clr-col-12 clr-col-md-10">
-                        <div class="clr-input-wrapper">
-                            <input type="text" id="example" placeholder="Example Input" class="clr-input">
-                            <clr-icon class="clr-validate-icon" shape="exclamation-circle"></clr-icon>
-                        </div>
-                        <span class="clr-subtext">Helper Text</span>
-                    </div>
+<!-- <section popover cds-theme="dark"> -->
+<cds-modal _demo-mode class="modal-branding" size="lg" aria-labelledby="custom-modal-title" *ngIf="comic"
+    (closeChange)="comic = null">
+    <cds-modal-header>
+        <span class="chu" cds-text="section" cds-first-focus id="custom-modal-title">
+            <clr-icon shape="success-standard" size="18" class="is-solid"></clr-icon>&nbsp;{{title}}
+        </span>
+    </cds-modal-header>
+    <cds-modal-content cds-layout="vertical gap:lg">
+        <!-- <clr-datagrid [(clrDgSelected)]="selected" [clDgRowSelection]="true">
+            <clr-dg-action-bar>
+                <div class="form-group">
+                    <input clrInput type="number" placeholder="Thời gian chuyển (phút)" name="input"
+                        [(ngModel)]="name" />
                 </div>
-            </form> -->
-        </cds-modal-content>
-        <cds-modal-actions>
-            <cds-button action="outline">Cancel</cds-button>
-            <cds-button (click)="comic = null">Close</cds-button>
-        </cds-modal-actions>
-    </cds-modal>
-</section>
+            </clr-dg-action-bar>
+            <clr-dg-column [clrDgField]="'Name'">Tên</clr-dg-column>
+            <clr-dg-column [clrDgField]="'playerConfig.length'">Số lượng Camera</clr-dg-column>
+            <clr-dg-placeholder>We couldn't find any Preset!</clr-dg-placeholder>
+            <clr-dg-row *clrDgItems="let item of username" [clrDgItem]="item" [(clrDgSelected)]="item.selected">
+                <clr-dg-cell>{{item.Name}}</clr-dg-cell>
+                <clr-dg-cell>{{item.playerConfig.length}}</clr-dg-cell>
+            </clr-dg-row>
+            <clr-dg-footer cds-layout="vertical gap:lg">
+                <clr-dg-pagination #pagination [clrDgPageSize]="10">
+                    {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
+                    of {{pagination.totalItems}} Layouts
+                </clr-dg-pagination>
+            </clr-dg-footer>
+        </clr-datagrid> -->
+        <app-childpreset [item]="item"></app-childpreset>
+        <!-- <span *ngFor="let sel of selected" [Id]="sel.Id">{{sel.Id}}</span> -->
+    </cds-modal-content>
+    <cds-modal-actions cds-layout="horizontal gap:md">
+        <!-- <cds-button action="outline">Cancel</cds-button> -->
+        <cds-button (click)="getdata(item);comic = null" size="sm">
+            <cds-icon shape="user"></cds-icon>&nbsp;Áp dụng
+        </cds-button>
+    </cds-modal-actions>
+</cds-modal>
+<!-- </section> -->
 <!-- </cds-demo> -->
 <!-- <clr-modal [(clrModalOpen)]="show">
     <h3 class="modal-title">Delete order?</h3>

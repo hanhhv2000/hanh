@@ -25,6 +25,7 @@ export class PresetComponent implements OnInit {
   // options$: Observable<ConfirmOptions> = this.optionsSubject$.asObservable();
   comic = null;
   username: any = [];
+  item: any = [];
 
   options$: Observable<ConfirmOptions>;
 
@@ -34,12 +35,13 @@ export class PresetComponent implements OnInit {
   // constructor() { }
 
   ngOnInit(): void {
-    this.refresh_userInfor();
+    //this.refresh_userInfor();
+
   }
   title = 'Cấu hình Preset';
   chuoi = 'Preset sẽ được cấu hình'
   show = false;
-
+  selected = [];
   user: User;
 
   open(user: User) {
@@ -62,13 +64,16 @@ export class PresetComponent implements OnInit {
       }
     }
     this.username.sort((a, b) => (a.Name > b.Name) ? 1 : ((b.Name > a.Name) ? -1 : 0));
-    // console.log(this.username.sort());
+    console.log(this.username);
     // setTimeout(() => {
     //   this.refreshbutton();
     // }, 200);
 
   }
-
+  getdata(item: any) {
+    console.log(item);
+    console.log(this.item);
+  }
   // close() {
   //   this.show = false;
   // }

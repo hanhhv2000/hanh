@@ -46,6 +46,7 @@ import { SidebarCamComponent } from './sidebar-cam/sidebar-cam.component';
 import { ConfirmModalComponent } from './confirm-modal/confirm-modal.component';
 import { PresetComponent } from './modal/preset/preset.component';
 import { ListAllCamComponent } from './list-all-cam/list-all-cam.component';
+import { ChildpresetComponent } from './modal/childpreset/childpreset.component';
 
 
 
@@ -66,7 +67,8 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     ConfirmModalComponent,
     LayoutComponent,
     PresetComponent,
-    ListAllCamComponent
+    ListAllCamComponent,
+    ChildpresetComponent
   ],
   imports: [
     CommonModule,
@@ -86,7 +88,8 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     SidebarNavComponent,
     ConfirmModalComponent,
     LayoutComponent,
-    PresetComponent
+    PresetComponent,
+    ChildpresetComponent
   ],
 
   providers: []
