@@ -43,7 +43,7 @@ export class PresetComponent implements OnInit {
   show = false;
   selected = [];
   user: User;
-
+  message = '';
   open(user: User) {
     // this.show = true;
     this.comic = 'tttttttttttttttttttt';
@@ -73,6 +73,9 @@ export class PresetComponent implements OnInit {
   getdata(item: any) {
     console.log(item);
     console.log(this.item);
+  }
+  onMessageChange(item: any) {
+    console.log(item);
   }
   // close() {
   //   this.show = false;

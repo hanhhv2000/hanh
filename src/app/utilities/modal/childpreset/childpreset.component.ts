@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { AuthService } from 'src/app/services/auth.service';
 
 @Component({
@@ -8,15 +8,20 @@ import { AuthService } from 'src/app/services/auth.service';
 })
 export class ChildpresetComponent implements OnInit {
   @Input() item: any = [];
+  @Output() messageChanged: EventEmitter<any>;
   username: any = [];
   name: any = '';
   selected: any = [];
-  constructor(private auth: AuthService) { }
+  constructor(private auth: AuthService) {
+    this.messageChanged = new EventEmitter<any>();
+  }
 
   ngOnInit(): void {
     this.refresh_userInfor();
   }
-
+  ngAfterViewInit() {
+    this.messageChanged.next(this.selected);
+  }
   refresh_userInfor() {
     this.username = [];
     let data: any = this.auth.userInfo.userData;

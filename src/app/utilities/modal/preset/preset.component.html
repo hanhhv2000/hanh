@@ -57,8 +57,9 @@
                 </clr-dg-pagination>
             </clr-dg-footer>
         </clr-datagrid> -->
-        <app-childpreset [item]="item"></app-childpreset>
-        <!-- <span *ngFor="let sel of selected" [Id]="sel.Id">{{sel.Id}}</span> -->
+        Message: {{ message }}
+        <app-childpreset (messageChanged)="onMessageChange($event)"></app-childpreset>
+        <!-- <span *ngFor=" let sel of selected" [Id]="sel.Id">{{sel.Id}}</span> -->
     </cds-modal-content>
     <cds-modal-actions cds-layout="horizontal gap:md">
         <!-- <cds-button action="outline">Cancel</cds-button> -->
