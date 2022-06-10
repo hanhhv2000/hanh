@@ -19,7 +19,7 @@
   "scripts": {
     "ng": "ng",
     "start": "concurrently \"npm run start:web\" \"wait-on http://localhost:8964 && nw .\"",
-    "start:web": "ng serve --port=8964",
+    "start:web": "node --max-old-space-size=6144 ./node_modules/@angular/cli/bin/ng serve --port=8964",
     "build:win": "npm run build:clean && npm run build:ng && npm run build:nw_win",
     "build:linux": "npm run build:clean && npm run build:ng && npm run build:nw_linux",
     "build:clean": "rimraf ./dist-ng ./dist",
@@ -35,7 +35,14 @@
   "dependencies": {
     "@angular/animations": "^12.2.13",
     "@angular/cdk": "^12.2.13",
+    "@angular/common": "^12.2.3",
+    "@angular/compiler": "^12.2.3",
+    "@angular/core": "^12.2.3",
     "@angular/flex-layout": "^12.0.0-beta.35",
+    "@angular/forms": "^12.2.16",
+    "@angular/platform-browser": "^12.2.3",
+    "@angular/platform-browser-dynamic": "^12.2.3",
+    "@angular/router": "^12.2.3",
     "@cds/core": "^5.7.2",
     "@clr/angular": "^12.0.15",
     "@clr/icons": "^12.0.12",
@@ -51,7 +58,10 @@
     "moment": "^2.29.3",
     "ng-floating-action-menu": "0.0.3",
     "ngx-toastr": "^14.3.0",
-    "webchimera.js": "^0.2.7"
+    "rxjs": "^7.3.0",
+    "tslib": "^2.3.1",
+    "webchimera.js": "^0.2.7",
+    "zone.js": "^0.11.4"
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^12.2.3",
@@ -60,17 +70,9 @@
     "@angular-eslint/eslint-plugin-template": "12.3.1",
     "@angular-eslint/schematics": "12.3.1",
     "@angular-eslint/template-parser": "12.3.1",
-    "@angular/animations": "^12.2.3",
     "@angular/cli": "^12.2.3",
-    "@angular/common": "^12.2.3",
-    "@angular/compiler": "^12.2.3",
     "@angular/compiler-cli": "^12.2.3",
-    "@angular/core": "^12.2.3",
-    "@angular/forms": "^12.2.16",
     "@angular/language-service": "^12.2.3",
-    "@angular/platform-browser": "^12.2.3",
-    "@angular/platform-browser-dynamic": "^12.2.3",
-    "@angular/router": "^12.2.3",
     "@types/dom-mediacapture-record": "^1.0.11",
     "@types/jasmine": "^3.8.2",
     "@types/jasminewd2": "^2.0.10",
@@ -95,12 +97,9 @@
     "protractor": "^7.0.0",
     "resize-observer-polyfill": "^1.5.1",
     "rimraf": "^3.0.2",
-    "rxjs": "^7.3.0",
     "ts-node": "^10.2.1",
-    "tslib": "^2.3.1",
     "typescript": "4.3.x",
-    "wait-on": "^6.0.0",
-    "zone.js": "^0.11.4"
+    "wait-on": "^6.0.0"
   },
   "chromium-args": "--enable-spell-checking --child-clean-exit --enable-webgl --ignore-gpu-blacklist --disable-pinch",
   "build": {
