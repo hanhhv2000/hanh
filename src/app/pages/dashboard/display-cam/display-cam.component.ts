@@ -159,6 +159,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     window.display_cam_global_this = this;
 
     await this.ReceiveData();
+    await this.ReceivePreset();
     await this.GridResize();
     await this.GridDefault();
     // this.camList = await this.api.getAllCamerasWithoutServicesStatus();
@@ -182,19 +183,30 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         })
       }
     });
+    //this.ser.()
   }
   ReceiveData() {
 
     this.subscription = this.ser.currentDetail.subscribe(msg => {
       this.ccid.listOfCurrentCCID = [];
       this.ccid.queueOfRestartingCCID = [];
-      // console.log('////////////////////////////////////////////')
-      // console.log(this.ccid.listOfCurrentCCID, this.ccid.queueOfRestartingCCID)
-
       this.sharedData = msg
       this.GridData(this.sharedData);
       console.log(this.sharedData);
     });
+  }
+  ReceivePreset(){
+
+    this.ser.subscribe("transferDataPreset", msg => {
+      console.log(msg);
+    });
+    // this.subscription = this.ser.currentPreset.subscribe(msg => {
+    //   this.ccid.listOfCurrentCCID = [];
+    //   this.ccid.queueOfRestartingCCID = [];
+    // //  this.sharedData = msg
+    // //  this.GridData(this.sharedData);
+    //   console.log(msg[0]);
+    //});
   }
   onCustomConfirm() {
     console.log('abc')
@@ -254,7 +266,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       // this.dashboard[i].cameraId = datashare.playerConfig.vide;
       //this.dashboard[i].camId = datashare.playerConfig[];
     }
-    console.log(this.dashboard);
+  //  console.log(this.dashboard);
 
     // if (datashare.playerConfig.length === 0)
     //   this.playerConfig = Array(this.dashboard.length).fill('');
