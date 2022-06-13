@@ -11,7 +11,7 @@ export class ListAllCamComponent implements OnInit {
   constructor(private api: ApiService) { }
 
   async ngOnInit() {
-    this.camList = await this.api.getAllCamerasWithoutServicesStatus();
+    this.camList = await this.api.getAllCameras(false);
     this.camList = this.camList.data;
     console.log(this.camList);
   }
