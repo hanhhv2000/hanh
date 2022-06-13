@@ -11,6 +11,18 @@ body {
   font-size: 12px;
 }
 
-app-sidebar-nav {
-  background-color: #17242b;
+/* Override Clarity's styles */
+
+.clr-vertical-nav .nav-trigger+.nav-content {
+  overflow-y: hidden;
+  padding-top: 0;
+}
+
+button.nav-trigger:focus,
+button.nav-group-trigger:focus {
+  outline: none;
+}
+
+.clr-tree-node-content-container:hover {
+  background-color: #292f32;
 }
