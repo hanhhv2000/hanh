@@ -13,7 +13,7 @@ export class ChildpresetComponent implements OnInit {
   name: any = '';
   selected: any = [];
   constructor(private auth: AuthService) {
-  //  this.messageChanged = new EventEmitter<any>();
+    //  this.messageChanged = new EventEmitter<any>();
   }
 
   ngOnInit(): void {
@@ -21,7 +21,7 @@ export class ChildpresetComponent implements OnInit {
   }
   ngAfterViewInit() {
     this.messageChanged.next(this.selected);
-    console.log(this.selected);
+    // console.log(this.selected);
   }
   refresh_userInfor() {
     this.username = [];
@@ -39,7 +39,7 @@ export class ChildpresetComponent implements OnInit {
     // }, 200);
 
   }
-  selectionChanged(value :any){
+  selectionChanged(value: any) {
     console.log(value);
     this.messageChanged.next(value);
   }

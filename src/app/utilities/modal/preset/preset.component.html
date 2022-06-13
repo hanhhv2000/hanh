@@ -29,7 +29,7 @@
 <!-- <cds-demo popover cds-theme="dark"> -->
 <!-- <section popover cds-theme="dark"> -->
 <cds-modal _demo-mode class="modal-branding" size="lg" aria-labelledby="custom-modal-title" *ngIf="comic"
-    (closeChange)="comic = null">
+    (closeChange)="comic= null">
     <cds-modal-header>
         <span class="chu" cds-text="section" cds-first-focus id="custom-modal-title">
             <clr-icon shape="success-standard" size="18" class="is-solid"></clr-icon>&nbsp;{{title}}
@@ -58,15 +58,21 @@
             </clr-dg-footer>
         </clr-datagrid> -->
         <!-- Message: {{ message }} -->
-        <div class="form-group">
-            <input clrInput type="number" placeholder="Thời gian chuyển (phút)" name="input" [(ngModel)]="name" />
-        </div>
+        <!-- <div class="form-group">
+            <input clrInput type="number" placeholder="Nhập thời gian(giây) từ 1 đến 3600" name="input"
+                [(ngModel)]="name" />
+        </div> -->
+
+        <input clrInput type="number" placeholder="Nhập thời gian: từ 1 đến 3600(giây)" name="input"
+            [(ngModel)]="name" />
+
+
         <app-childpreset (messageChanged)="onMessageChange($event)"></app-childpreset>
         <!-- <span *ngFor=" let sel of selected" [Id]="sel.Id">{{sel.Id}}</span> -->
     </cds-modal-content>
     <cds-modal-actions cds-layout="horizontal gap:md">
         <!-- <cds-button action="outline">Cancel</cds-button> -->
-        <cds-button (click)="getdata();comic = null" size="sm">
+        <cds-button (click)="getdata();" size="sm">
             <cds-icon shape="user"></cds-icon>&nbsp;Áp dụng
         </cds-button>
     </cds-modal-actions>

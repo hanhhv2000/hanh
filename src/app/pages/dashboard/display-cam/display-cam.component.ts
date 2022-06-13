@@ -16,6 +16,8 @@ import { PresetComponent } from 'src/app/utilities/modal/preset/preset.component
 import { DialogService } from 'src/app/services/dialog.service';
 import { CamStatusManagerService } from 'src/app/services/cam-status-manager.service';
 import { identifierModuleUrl } from '@angular/compiler';
+import { SequenceComponent } from 'src/app/utilities/modal/sequence/sequence.component';
+//import { parse } from 'path';
 declare global {
   interface Window {
     display_cam_global_this: any;
@@ -39,7 +41,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   //@ViewChild(LayoutComponent) mymodal: LayoutComponent;
   @ViewChild('layoutModal') modal: LayoutComponent;
   @ViewChild(PresetComponent) modalPreset: PresetComponent;
-  @ViewChild(PresetComponent) modalPrt: PresetComponent;
+  @ViewChild(SequenceComponent) modalSeq: SequenceComponent;
 
   // user: User = { firstName: "Joe", lastName: "Smith" };
   user: User = { firstName: "", lastName: "" };
@@ -59,6 +61,10 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   //signal :
   // options: GridsterConfig;
   data = [];
+  timer = '';
+  timeLeft: number;
+  interval;
+  time = true;
 
 
   config;
@@ -80,8 +86,10 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     },
     {
       iconClass: 'ion-social-linkedin',
-      label: 'linkedin',
-      onClick: function () { }
+      label: 'Sequence',
+      onClick: function () {
+        window.display_cam_global_this.modalHitSequence();
+      }
     }
   ];
   constructor(
@@ -147,10 +155,15 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   public modalHit(): void {
     this.modal.open(this.user);
   }
+
   public modalHitpreset(): void {
     this.modalPreset.open(this.user);
     //this.onCustomConfirm();
     // this.modalPrt.open();
+  }
+  public modalHitSequence(): void {
+    this.modalSeq.open();
+    //  console.log(this.user)
   }
   static itemInit(item: GridsterItem, itemComponent: GridsterItemComponentInterface): void {
     console.info('itemInitialized', item, itemComponent);
@@ -162,6 +175,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     await this.ReceivePreset();
     await this.GridResize();
     await this.GridDefault();
+    //this.modalSeq.open();
     // this.camList = await this.api.getAllCamerasWithoutServicesStatus();
     //  console.log(this.dashboard, this.playerConfig);
     this.ccid.socketEvent.subscribe(data => {
@@ -169,7 +183,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     })
   }
   ngAfterViewInit() {
-    console.log(`Current route: ${this.router.url}`);
+    //  console.log(`Current route: ${this.router.url}`);
 
     this.modal.bhit.subscribe(user => {
       this.user = user;
@@ -195,11 +209,17 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       console.log(this.sharedData);
     });
   }
-  ReceivePreset(){
-
-    this.ser.subscribe("transferDataPreset", msg => {
-      console.log(msg);
+  ReceivePreset() {
+    this.subscription = this.ser.subscribe("transferDataPreset", msg => {
+      // console.log(msg);
+      if (msg !== null) {
+        this.time = false;
+        this.onClearPreset();
+        this.onShowPreset(msg['preset'][0]);
+        this.startTimer(msg['time'], msg['preset']);
+      }
     });
+
     // this.subscription = this.ser.currentPreset.subscribe(msg => {
     //   this.ccid.listOfCurrentCCID = [];
     //   this.ccid.queueOfRestartingCCID = [];
@@ -207,6 +227,37 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     // //  this.GridData(this.sharedData);
     //   console.log(msg[0]);
     //});
+  }
+  startTimer(time: any, preset: any) {
+    this.timeLeft = parseInt(time);
+    let i = 1;
+    this.interval = setInterval(() => {
+      if (this.timeLeft > 0) {
+        this.timeLeft--;
+      } else {
+        if (i < preset.length) {
+          this.onClearPreset();
+          this.onShowPreset(preset[i]);
+          this.timeLeft = parseInt(time);
+          i++;
+        }
+        else {
+          //  this.timeLeft = 0;
+          this.time = true;
+          clearInterval(this.interval);
+          this.interval.unsubscribe();
+
+          // this.ser.transferData('transferStopPreset');
+          // this.pauseTimer();
+        }
+      }
+    }, 1000)
+    // if (this.interval) {
+    //   clearInterval(this.interval);
+    // }
+  }
+  pauseTimer() {
+    clearInterval(this.interval);
   }
   onCustomConfirm() {
     console.log('abc')
@@ -266,11 +317,37 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       // this.dashboard[i].cameraId = datashare.playerConfig.vide;
       //this.dashboard[i].camId = datashare.playerConfig[];
     }
-  //  console.log(this.dashboard);
+    //  console.log(this.dashboard);
 
     // if (datashare.playerConfig.length === 0)
     //   this.playerConfig = Array(this.dashboard.length).fill('');
     // else
+    this.playerConfig = datashare.playerConfig;
+    //  this.changedOptions();
+    // console.log(this.dashboard, this.playerConfig);
+    if (this.options.api) {
+      this.options.api.optionsChanged();
+    }
+
+  }
+  onClearPreset() {
+    this.playerConfig = [];
+    this.options.maxCols = 0;
+    this.options.maxRows = 0;
+    this.dashboard = [];
+    //this.playerConfig = share.playerConfig;
+    //  this.changedOptions();
+    // console.log(this.dashboard, this.playerConfig);
+    if (this.options.api) {
+      this.options.api.optionsChanged();
+    }
+
+  }
+  onShowPreset(datashare: share_layoutConfigCam) {
+    this.playerConfig = [];
+    this.options.maxCols = datashare.cols;
+    this.options.maxRows = datashare.rows;
+    this.dashboard = datashare.dashboard;
     this.playerConfig = datashare.playerConfig;
     //  this.changedOptions();
     // console.log(this.dashboard, this.playerConfig);

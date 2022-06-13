@@ -24,7 +24,7 @@ ul li {
 .side_cam {
     display: flex;
     flex-wrap: nowrap;
-    max-width: 180px;
+    max-width: 220px;
     /* // text-overflow: ellipsis; */
 }
 
@@ -46,7 +46,7 @@ ul li {
     flex: 10%;
 }
 
-@media (max-width: 180px) {
+@media (max-width: 220px) {
 
     .flex-item-right,
     .flex-item-left {
