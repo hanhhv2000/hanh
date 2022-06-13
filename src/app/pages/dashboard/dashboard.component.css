@@ -49,3 +49,11 @@ div.content-area {
 router-outlet {
   height: 100%;
 }
+
+.content-container, app-sidebar-nav {
+  height: 100%;
+}
+
+app-sidebar-nav {
+  background-color: #17242b;
+}
