@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ListAllCamComponent } from './list-all-cam.component';
+import { CameraTreeListComponent } from './camera-tree-list.component';
 
-describe('ListAllCamComponent', () => {
-  let component: ListAllCamComponent;
-  let fixture: ComponentFixture<ListAllCamComponent>;
+describe('CameraTreeListComponent', () => {
+  let component: CameraTreeListComponent;
+  let fixture: ComponentFixture<CameraTreeListComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ListAllCamComponent ]
+      declarations: [ CameraTreeListComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(ListAllCamComponent);
+    fixture = TestBed.createComponent(CameraTreeListComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
