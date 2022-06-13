@@ -61,3 +61,11 @@ clr-vertical-nav-group-children {
 /* div.nav-content {
     padding-top: 0px;
 } */
+
+.navbar {
+    height: 100%;
+}
+
+.clr-vertical-nav .nav-group .nav-icon {
+    margin-left: .4rem;
+}
