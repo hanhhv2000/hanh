@@ -1,37 +1,25 @@
-<!-- <div class="head">
-    <clr-vertical-nav class="vertical-nav" [clrVerticalNavCollapsible]="true" [clrVerticalNavCollapsed]="false">
-        <clr-vertical-nav-group>
-           
-            <cds-icon shape="folder" solid>
-            </cds-icon>&nbsp;Layouts
-         
-            <clr-vertical-nav-group-children *clrIfExpanded="true">
-                <app-sidebar></app-sidebar>
-            </clr-vertical-nav-group-children>
-        </clr-vertical-nav-group>
-       
-        <clr-vertical-nav-group>
-            <cds-icon shape="filter-grid-circle" solid></cds-icon>&nbsp;Channels
-            <clr-vertical-nav-group-children *clrIfExpanded="false">
-                <app-sidebar-cam></app-sidebar-cam>
-            </clr-vertical-nav-group-children>
-        </clr-vertical-nav-group>
-       
-    </clr-vertical-nav>
-</div> -->
-<header class="header-6">
-    <div class="branding">
-        <a class="nav-link">
-            <clr-icon shape="home" size="24"></clr-icon>
-            <span class="title">Clarity</span>
+<header class="header-8">
+  <div class="header-nav">
+    <a routerLink="/dashboard/display-cam" class="nav-link nav-text" routerLinkActive="active">Live</a>
+    <a routerLink="/dashboard/playback" class="nav-link nav-text" routerLinkActive="active">Playback</a>
+  </div>
+  <div class="header-actions">
+    <clr-dropdown>
+      <button class="nav-icon-text" clrDropdownTrigger aria-label="toggle user menu">
+        <clr-icon shape="user" size="24"></clr-icon>
+        <span class="nav-text">{{username}}</span>
+        <clr-icon shape="caret down" size="16"></clr-icon>
+      </button>
+      <clr-dropdown-menu *clrIfOpen clrPosition="bottom-right">
+        <a routerLink="/" clrDropdownItem>
+          <clr-icon shape="key"></clr-icon>
+          Đổi mật khẩu
         </a>
-    </div>
-    <div class="header-nav">
-        <a href="javascript://" class="nav-link nav-icon">
-            <cds-icon shape="cloud"></cds-icon>
+        <a href="javascript://" (click)="logMeOut()" clrDropdownItem>
+          <clr-icon shape="logout"></clr-icon>
+          Đăng xuất
         </a>
-        <a href="javascript://" class="active nav-link nav-icon">
-            <cds-icon shape="folder"></cds-icon>
-        </a>
-    </div>
+      </clr-dropdown-menu>
+    </clr-dropdown>
+  </div>
 </header>
