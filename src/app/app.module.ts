@@ -1,58 +1,35 @@
-import { BrowserModule, Title } from '@angular/platform-browser';
-import { APP_INITIALIZER, CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { APP_INITIALIZER, CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
+import { FlexLayoutModule } from '@angular/flex-layout';
+import { FormsModule } from '@angular/forms';
+import { BrowserModule, Title } from '@angular/platform-browser';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { ClarityModule } from '@clr/angular';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { FlexLayoutModule } from '@angular/flex-layout';
-import { LoginComponent } from './pages/login/login.component';
-import { UtilitiesModule } from './utilities/utilities.module';
-import { SharedModule } from './shared/shared.module';
-import { FormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
 import { SpinnerpageComponent } from './pages/dashboard/spinnerpage/spinnerpage.component';
-// import { SidebarComponent } from './utilities/sidebar/sidebar.component';
-// import { HeaderComponent } from './utilities/header/header.component';
-import { AppConfigService } from './services/app-config.service';
+import { LoginComponent } from './pages/login/login.component';
+import { SharedModule } from './shared/shared.module';
+import { UtilitiesModule } from './utilities/utilities.module';
 import { ModalModule } from 'angular-custom-modal';
-
-
-// import { ClarityIcons } from '@cds/core/icon';
-//import '@clr/icons';
-
+import { AppConfigService } from './services/app-config.service';
 
 // AFTER: import the ClarityIcons API and any icon shapes you need
 import {
-  ClarityIcons,
-  homeIcon,
-  successStandardIcon,
-  infoStandardIcon,
-  imageIcon,
-  cameraIcon,
-  playIcon,
-  cloudIcon
+  cameraIcon, ClarityIcons, cloudIcon, homeIcon, imageIcon, infoStandardIcon, playIcon, successStandardIcon
 } from '@cds/core/icon';
 
 // AFTER: import the file that creates the cds-icon component
-import '@cds/core/icon/register.js';
-import '@cds/core/radio/register.js';
-import '@clr/icons';
-import '@cds/core/select/register.js';
-import { ToastrModule } from 'ngx-toastr';
 import '@cds/core/alert/register.js';
 import '@cds/core/button/register.js';
+import '@cds/core/icon/register.js';
 import '@cds/core/modal/register.js';
+import '@cds/core/radio/register.js';
+import '@cds/core/select/register.js';
 import '@cds/core/tag/register.js';
-//import { LayoutComponent } from './modal/layout/layout.component';
-//import { AutofocusDirectiveDirective } from './autofocus-directive.directive';
+import '@clr/icons';
+import { ToastrModule } from 'ngx-toastr';
 import { AutofocusDirective } from './pages/autofocus.directive';
-
-//import { PresetComponent } from './app/utilities/preset/preset.component';
-//import { FormsModule } from '@angular/forms';
-//import { SidebarNavComponent } from './pages/utilities/sidebar-nav/sidebar-nav.component';
-
-//import { SidebarComponent } from './utilities/sidebar/sidebar.component';
-
 
 // add the icons to the @cds/core ClarityIcons API
 ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, playIcon, cloudIcon);
@@ -63,8 +40,6 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     LoginComponent,
     SpinnerpageComponent,
     AutofocusDirective,
-    //PresetComponent
-
   ],
   imports: [
     BrowserModule,
@@ -80,17 +55,15 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
       timeOut: 3000,
       positionClass: 'toast-top-right',
       preventDuplicates: true,
-
     }),
-    ModalModule
-
+    ModalModule,
   ],
   providers: [
     {
       provide: APP_INITIALIZER,
       useFactory: (appConfigService: AppConfigService) => () => appConfigService.load(),
       deps: [AppConfigService, HttpClient],
-      multi: true
+      multi: true,
     },
     Title,
   ],

@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 
@@ -6,14 +6,13 @@ import { ApiService } from './services/api.service';
 import { AppConfigService } from './services/app-config.service';
 import { AuthService } from './services/auth.service';
 import { environment } from 'src/environments/environment';
-// import { CamStatusManagerService } from './services/cam-status-manager.service';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
-export class AppComponent implements AfterViewInit, OnInit {
+export class AppComponent implements OnInit {
 
   constructor(
     private router: Router,
@@ -21,13 +20,18 @@ export class AppComponent implements AfterViewInit, OnInit {
     private api: ApiService,
     private appConfig: AppConfigService,
     private auth: AuthService,
-    // private cammanager: CamStatusManagerService,
   ) { }
 
   async ngOnInit() {
     console.log('App init');
+
     this.titleService.setTitle(this.appConfig.appTitle);
-    // this.cammanager.startSocket();
+    window.nw?.Window?.get().maximize();
+
+    if (!environment.production) {
+      console.log(`Current route: ${this.router.url}`);
+      window.nw?.Window?.get().showDevTools();
+    }
 
     // Last session still valid, get latest user info and save to cache
     if (this.auth.userInfo) {
@@ -60,23 +64,18 @@ export class AppComponent implements AfterViewInit, OnInit {
           status,
         });
       } else { // Fail to get user info, logout for sure
-        this.api.logout(this.auth.userInfo.userId, this.auth.userInfo.token);
-        console.log('Fail to get user info, force logout last session');
-        this.auth.userToLogout = null;
-        this.auth.tokenToLogout = null;
-        this.auth.userInfo = null;
+        try {
+          console.log('Fail to get user info, force logout last session');
+          await this.api.logout(this.auth.userInfo.userId, this.auth.userInfo.token);
+        } catch (err) {
+          console.log(JSON.stringify(err));
+        } finally {
+          this.auth.clearCache();
+        }
       }
     }
 
     this.router.initialNavigation();
-  }
-
-  ngAfterViewInit() {
-    if (!environment.production) {
-      console.log(`Current route: ${this.router.url}`);
-      window.nw.Window.get().maximize();
-      window.nw.Window.get().showDevTools();
-    }
   }
 
 }
