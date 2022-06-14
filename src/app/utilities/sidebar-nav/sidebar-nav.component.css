@@ -12,8 +12,8 @@ clr-vertical-nav {
 clr-vertical-nav-group-children {
     max-height: 25vh !important;
     /* //height: 30vh; */
-    overflow-y: scroll;
-    background-color: #21292b;
+    overflow-y: auto;
+    background-color: #0f171c;
     z-index: -11;
     /* //-webkit-overflow-scrolling: touch; */
     position: inherit;
