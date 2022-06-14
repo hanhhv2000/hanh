@@ -35,42 +35,50 @@ export class AppComponent implements OnInit {
 
     // Last session still valid, get latest user info and save to cache
     if (this.auth.userInfo) {
-      const res = await this.api.getUserByUsername(this.auth.userInfo.userId);
+      try {
+        const res = await this.api.getUserByUsername(this.auth.userInfo.userId);
 
-      if (res.code === 1) {
-        console.log('Get latest user info, updating cache...');
+        if (res.code === 1) {
+          console.log('Get latest user info, updating cache...');
 
-        const {
-          username: userId,
-          email,
-          name,
-          phoneNumber,
-          orgId,
-          birthday,
-          roleIds,
-          userData,
-          status
-        } = res.data;
+          const {
+            username: userId,
+            email,
+            name,
+            phoneNumber,
+            orgId,
+            birthday,
+            roleIds,
+            userData,
+            status
+          } = res.data;
 
-        this.auth.updateUserInfoInCache({
-          userId,
-          email,
-          name,
-          phoneNumber,
-          orgId,
-          birthday,
-          roleIds,
-          userData,
-          status,
-        });
-      } else { // Fail to get user info, logout for sure
-        try {
-          console.log('Fail to get user info, force logout last session');
-          await this.api.logout(this.auth.userInfo.userId, this.auth.userInfo.token);
-        } catch (err) {
-          console.log(JSON.stringify(err));
-        } finally {
+          this.auth.updateUserInfoInCache({
+            userId,
+            email,
+            name,
+            phoneNumber,
+            orgId,
+            birthday,
+            roleIds,
+            userData,
+            status,
+          });
+        } else { // Fail to get user info, logout for sure
+          try {
+            console.log('Fail to get user info, force logout last session');
+            await this.api.logout(this.auth.userInfo.userId, this.auth.userInfo.token);
+          } catch (err) {
+            console.log(JSON.stringify(err));
+          } finally {
+            this.auth.clearCache();
+          }
+        }
+      } catch (e) {
+        if (e.response.status === 403) { // Token expired by server
           this.auth.clearCache();
+        } else {
+          throw e;
         }
       }
     }
