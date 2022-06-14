@@ -49,6 +49,11 @@ export class User {
     firstName: string;
     lastName: string;
 }
+export class Preset {
+    title?: string;
+    data: any;
+    time: number;
+}
 export type ConfirmType = 'confirm' | 'info' | 'success' | 'warning' | 'error';
 export type AcceptType = 'primary' | 'success' | 'warning' | 'danger';
 export interface ConfirmOptions {

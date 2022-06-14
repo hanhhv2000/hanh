@@ -4,6 +4,7 @@ import { Subscription } from 'rxjs';
 import { AutofocusDirective } from 'src/app/pages/autofocus.directive';
 import { User } from 'src/app/pages/share-data';
 import { ShareDataService } from 'src/app/pages/share-data.service';
+import { PresetComponent } from '../preset/preset.component';
 
 @Component({
   selector: 'app-sequence',
@@ -12,7 +13,8 @@ import { ShareDataService } from 'src/app/pages/share-data.service';
 })
 export class SequenceComponent implements OnInit {
   @ViewChild(AutofocusDirective) autofocus: AutofocusDirective;
-  comic = null;
+
+  seq = null;
   username: any = [];
   item: any = [];
   name: any;
@@ -23,7 +25,7 @@ export class SequenceComponent implements OnInit {
   ngOnInit(): void {
     //this.open();
   }
-  title = 'Cấu hình Preset';
+  title = 'Sequence';
   chuoi = 'Preset sẽ được cấu hình'
   show = false;
   selected = [];
@@ -31,7 +33,7 @@ export class SequenceComponent implements OnInit {
   message = '';
   open() {
     // this.show = true;
-    this.comic = 'tttttttttttttttttttt';
+    this.seq = 'tttttttttttttttttttt';
     // this.user = Object.create(user); // clone the user (we don't want to modify the original in the dialog)
     // setTimeout(() => {
     //   if (this.autofocus) {
@@ -45,12 +47,12 @@ export class SequenceComponent implements OnInit {
     if (this.name !== undefined || this.item.length > 0) {
       let tam = this.dataPreset(this.name, this.item);
       this.loaddata.transferData('transferDataPreset', tam);
-      this.comic = null;
+      this.seq = null;
       //this.loaddata.changePresets(this.item);//
     }
     else {
       this.toast.info('Chưa nhập thời gian hoặc chưa chọn Layout!');
-      this.comic = 'a';
+      this.seq = 'a';
     }
   }
   dataPreset(tg, data): object {

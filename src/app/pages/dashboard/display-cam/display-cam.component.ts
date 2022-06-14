@@ -214,8 +214,8 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       // console.log(msg);
       if (msg !== null) {
         this.time = false;
-        this.onClearPreset();
-        this.onShowPreset(msg['preset'][0]);
+        // this.onClearPreset();
+        // this.onShowPreset(msg['preset'][0]);
         this.startTimer(msg['time'], msg['preset']);
       }
     });
@@ -230,31 +230,43 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   startTimer(time: any, preset: any) {
     this.timeLeft = parseInt(time);
-    let i = 1;
+    let i = 0;
+    this.onClearPreset();
+    this.onShowPreset(preset[i]);
+    i++;
+
     this.interval = setInterval(() => {
       if (this.timeLeft > 0) {
+        //  if (this.timeLeft === parseInt(time)) {
+
+        //   }
         this.timeLeft--;
-      } else {
+      } else { //       this.timeLeft == 0
         if (i < preset.length) {
+          this.timeLeft = parseInt(time);
           this.onClearPreset();
           this.onShowPreset(preset[i]);
-          this.timeLeft = parseInt(time);
           i++;
         }
         else {
-          //  this.timeLeft = 0;
-          this.time = true;
-          clearInterval(this.interval);
-          this.interval.unsubscribe();
-
-          // this.ser.transferData('transferStopPreset');
-          // this.pauseTimer();
+          i = 0;
+          this.timeLeft = parseInt(time);
         }
+        //   this.time = true;
+        //   clearInterval(this.interval);
+        //   // this.interval.unsubscribe();
+        // }
       }
-    }, 1000)
+
+    }, 1000);
+
     // if (this.interval) {
     //   clearInterval(this.interval);
     // }
+  }
+  stopTimer() {
+    clearInterval(this.interval);
+    this.time = true;
   }
   pauseTimer() {
     clearInterval(this.interval);

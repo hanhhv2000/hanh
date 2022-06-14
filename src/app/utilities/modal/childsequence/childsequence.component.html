@@ -1,24 +1,43 @@
-<clr-datagrid (clrDgSelectedChange)="selectionChanged($event)">
-    <!-- <clr-dg-action-bar>
-      
-    </clr-dg-action-bar> -->
-    <clr-dg-column [style.width.%]="10">Sửa</clr-dg-column>
+<clr-datagrid (clrDgSelectedChange)="selectionChanged($event)" [(clrDgSingleSelected)]="selected">
+    <clr-dg-action-bar>
+        <div class="btn-group btn-outline-primary btn-sm">
+            <button id="edit" class="btn" (click)="onAdd()">
+                <clr-icon shape="plus-circle"></clr-icon>
+                Thêm
+            </button>
+            <button id="edit" class="btn btn-secondary" (click)="onEdit(selected)">
+                <clr-icon shape="note"></clr-icon>
+                Sửa
+            </button>
+            <button id="delete" class="btn btn-danger" (click)="onDelete(selected)">
+                <clr-icon shape="trash"></clr-icon>&nbsp;Xóa
+            </button>
+        </div>
+        <!-- <div cds-layout="horizontal gap:sm">
+            <cds-button>
+                <cds-icon shape="user"></cds-icon> click
+            </cds-button>
+            <cds-button action="outline">
+                <cds-icon shape="user"></cds-icon> click
+            </cds-button>
+        </div> -->
+    </clr-dg-action-bar>
+    <!-- <clr-dg-column *ngFor="let c of columns" [style.width.%]="c.width">{{c.name}}</clr-dg-column> -->
+    <!-- <clr-dg-column class="sua">Sửa</clr-dg-column> -->
     <clr-dg-column [clrDgField]="'Name'" class="width--ten">Tên</clr-dg-column>
     <clr-dg-column [clrDgField]="'playerConfig.length'" class="width--cam">Số lượng Camera</clr-dg-column>
-    <clr-dg-placeholder>We couldn't find any Preset!</clr-dg-placeholder>
-    <clr-dg-row *clrDgItems="let item of username" [clrDgItem]="item">
-        <clr-dg-cell [style.width.%]="10" style="padding:0px ; ">
+    <clr-dg-placeholder>Không tìm thấy dữ liệu Sequence !</clr-dg-placeholder>
+    <clr-dg-row *clrDgItems="let item of username" [clrDgItem]="item" [clrDgSelected]="selected">
+        <!-- <clr-dg-cell class="sua">
             <div cds-layout="horizontal gap:xs">
                 <cds-icon-button>
                     <cds-icon shape="user"></cds-icon>
                 </cds-icon-button>
             </div>
-            <!-- <button class="btn btn-sm btn-success" (click)="onLaunch(launch)" [disabled]="!canLaunch(launch)">
-                <clr-icon shape="upload"></clr-icon> 
-            </button> -->
-        </clr-dg-cell>
-        <clr-dg-cell>{{item.Name}}</clr-dg-cell>
-        <clr-dg-cell>{{item.playerConfig.length}}</clr-dg-cell>
+           
+        </clr-dg-cell> -->
+        <clr-dg-cell class="width--ten">{{item.Name}}</clr-dg-cell>
+        <clr-dg-cell class="width--cam">{{item.playerConfig.length}}</clr-dg-cell>
     </clr-dg-row>
     <clr-dg-footer cds-layout="vertical gap:lg">
         <clr-dg-pagination #pagination [clrDgPageSize]="10">
@@ -28,3 +47,4 @@
         </clr-dg-pagination>
     </clr-dg-footer>
 </clr-datagrid>
+<app-listpreset (msg)="onMsgChange($event)"></app-listpreset>

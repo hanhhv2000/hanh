@@ -49,6 +49,8 @@ import { ListAllCamComponent } from './list-all-cam/list-all-cam.component';
 import { ChildpresetComponent } from './modal/childpreset/childpreset.component';
 import { SequenceComponent } from './modal/sequence/sequence.component';
 import { ChildsequenceComponent } from './modal/childsequence/childsequence.component';
+import { ListpresetComponent } from './modal/listpreset/listpreset.component';
+import { ChildlistpresetComponent } from './modal/childlistpreset/childlistpreset.component';
 
 
 
@@ -72,7 +74,9 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     ListAllCamComponent,
     ChildpresetComponent,
     SequenceComponent,
-    ChildsequenceComponent
+    ChildsequenceComponent,
+    ListpresetComponent,
+    ChildlistpresetComponent
   ],
   imports: [
     CommonModule,

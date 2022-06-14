@@ -1,11 +1,37 @@
+clr-datagrid {
+    font-size: 10px;
+}
+
 .width--num {
     width: 5%;
 }
 
 .width--ten {
-    width: 80%;
+    width: 75% !important;
+    min-width: 75%;
+
 }
 
 .width--cam {
-    width: 15%;
+    width: 20%;
+    min-width: 20%;
+}
+
+.sua {
+    width: 5%;
+    min-width: 5%;
+    padding-top: 0px;
+    padding-bottom: 0px;
+}
+
+clr-dg-action-bar {
+    margin-top: 10px;
+}
+
+.btn>clr-icon {
+    color: aliceblue;
+}
+
+.btn {
+    color: aliceblue;
 }
