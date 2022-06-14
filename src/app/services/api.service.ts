@@ -26,6 +26,12 @@ export class ApiService {
     getStatus: '/cameras/status',
   };
 
+  private favoriteUrls = {
+    common: '/favorite',
+    commonById: '/favorite/{1}',
+    getAll: '/favorites',
+  };
+
   private metaUrls = {
     common: '/meta',
     commonById: '/meta/{1}',
@@ -37,6 +43,12 @@ export class ApiService {
     getAllWithPermissions: '/auth/roles/permissions',
     assignPermissionsToRole: '/auth/role/{1}/permissions',
     removePermissionFromRole: '/auth/role/{1}/permission/{2}',
+  };
+
+  private sequenceUrls = {
+    common: '/sequence',
+    commonById: '/sequence/{1}',
+    getAll: '/sequences',
   };
 
   private userUrls = {
@@ -135,6 +147,44 @@ export class ApiService {
     return result.data;
   }
 
+  // ---------------------------------------- FAVORITE APIS ----------------------------------------
+
+  public async createUpdateFavorite(
+    favoriteId: string,
+    favoriteName: string,
+    dashboard: string,
+    playerConfig: string,
+    maxCols: number,
+    maxRows: number,
+    status: number,
+  ) {
+    const data = {
+      favoriteId,
+      favoriteName,
+      dashboard,
+      playerConfig,
+      maxCols,
+      maxRows,
+      status,
+    };
+    const result = await this.post(this.favoriteUrls.common, data);
+
+    return result.data;
+  }
+
+  public async getAllFavorites() {
+    const result = await this.get(this.favoriteUrls.getAll);
+
+    return result.data;
+  }
+
+  public async deleteFavorite(favoriteId: string) {
+    const url = this.generateUrlWithParams(this.favoriteUrls.commonById, favoriteId);
+    const result = await this.delete(url);
+
+    return result.data;
+  }
+
   // ---------------------------------------- META APIS ----------------------------------------
 
   public async createMeta(metaId: string, metaValue: string) {
@@ -191,6 +241,42 @@ export class ApiService {
       tree: +isTree,
     };
     const result = await this.get(this.roleUrls.getAll, query);
+
+    return result.data;
+  }
+
+  // ---------------------------------------- SEQUENCE APIS ----------------------------------------
+
+  public async createUpdateSequence(
+    sequenceId: string,
+    sequenceName: string,
+    presets: string,
+    note: string,
+    time: number,
+    favoriteList: string[],
+  ) {
+    const data = {
+      sequenceId,
+      sequenceName,
+      presets,
+      note,
+      time,
+      favoriteList,
+    };
+    const result = await this.post(this.sequenceUrls.common, data);
+
+    return result.data;
+  }
+
+  public async getAllSequences() {
+    const result = await this.get(this.sequenceUrls.getAll);
+
+    return result.data;
+  }
+
+  public async deleteSequence(sequenceId: string) {
+    const url = this.generateUrlWithParams(this.sequenceUrls.commonById, sequenceId);
+    const result = await this.delete(url);
 
     return result.data;
   }

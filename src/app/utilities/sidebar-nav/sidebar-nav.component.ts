@@ -79,7 +79,7 @@ export class SidebarNavComponent implements OnInit {
   refresh_btn() {
     const el = document.getElementsByTagName("CLR-VERTICAL-NAV")[0];
     const tam = el.getElementsByTagName("BUTTON")[0];
-    const el1 = document.getElementsByTagName("CLR-VERTICAL-NAV-GROUP")[1]
+    // const el1 = document.getElementsByTagName("CLR-VERTICAL-NAV-GROUP")[1]
     //console.log(el1);
     // const tam1 = tam.firstElementChild.getElementsByTagName("CDS-ICON")[0];
     tam.addEventListener('click', this.on_click.bind(this));
@@ -90,10 +90,6 @@ export class SidebarNavComponent implements OnInit {
     let treenode = document.getElementsByClassName('clr-tree-node-content-container');
     let btnnode = document.getElementsByClassName('clr-treenode-caret');
     let divnode = document.getElementsByClassName('clr-treenode-content');
-    // let s = chuoi.indexOf('ng-tns');
-    //  let str = chuoi.substring(s);
-    // let savenode = document.getElementsByTagName('cds-tag');
-    // console.log(savenode);
 
     for (var i = 0; i < node.length; i++) {
       // let t = treenode[i].getAttribute('aria-expanded');
@@ -104,12 +100,6 @@ export class SidebarNavComponent implements OnInit {
       // node[i].setAttribute('onmouseout', "this.style.color='#f0f3f5';")
       btnnode[i].setAttribute('style', 'height:28px');
       divnode[i].setAttribute('style', 'height:28px');
-      // divnode[i].setAttribute('onmouseover', "this.style.visibility='visible';")
-
-      // divnode[i].addEventListener('mouseover', function (e) {
-      //   console.log(e.target)
-      // }, false);
-      //  divnode[i].setAttribute('onmouseover', 'this.get_element(this)')
       treenode[i].setAttribute('style', 'height: 28px');
       btnnode[i].addEventListener('click', this.btn_onclick.bind(this));
       //   if (t === "true") {
@@ -223,10 +213,10 @@ export class SidebarNavComponent implements OnInit {
     //  console.log(this.type);
     if (this.type === 'true') {
       //tam.className = 'myClass';
-      if (nod.classList.contains('preset')) {
-        nod.classList.remove('preset');
-        nod.classList.add('navbar');
-      }// tam1.setAttribute('direction', 'up');
+      // if (nod.classList.contains('preset')) {
+      //   nod.classList.remove('preset');
+      //   nod.classList.add('navbar');
+      // }// tam1.setAttribute('direction', 'up');
       this.trans_sig_button(true);
       //  node.a('navbar');
 
@@ -234,10 +224,10 @@ export class SidebarNavComponent implements OnInit {
     else {
       // tam1.setAttribute('direction', 'down');
       this.trans_sig_button(false);
-      if (node.classList.contains('navbar')) {
-        node.classList.remove('navbar');
-        node.classList.add('preset');
-      }
+      // if (node.classList.contains('navbar')) {
+      //   node.classList.remove('navbar');
+      //   node.classList.add('preset');
+      // }
       // node.removeAttribute('navbar');
     }
     //  this.change_node();

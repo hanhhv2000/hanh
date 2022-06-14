@@ -3,17 +3,19 @@
     border-bottom: 3px dashed green;
 } */
 gridster {
-  min-height: 100%;
-  max-width: 100%;
-  text-align: center;
-  position: relative;
+  /* min-height: 100%;
+  max-width: 100%; */
+  /* text-align: center; */
+  /* position: relative; */
+  background-color: #4d4d4d;
+
 }
 
-gridster-item div.button-holder {
+gridster-item {
   width: 100%;
   height: 100%;
   display: flex;
-  flex-direction: column;
+  /* flex-direction: column; */
   justify-content: center;
   align-items: center;
 }
@@ -36,15 +38,15 @@ router-outlet+* {
   margin-left: 16px;
 }*/
 
-gridster-item>div {
+/* gridster-item {
   width: 100%;
   height: 100%;
   display: flex;
   flex-direction: row;
   align-items: center;
   background-color: whitesmoke;
-  /* font-size: xx-large; */
-}
+  font-size: xx-large;
+} */
 
 gridster-item>div>clr-icon {
   margin: auto;
@@ -135,3 +137,47 @@ a.tooltip:hover span {
   margin: -75px 0 0 -75px;
   /* background-color: darkgrey; */
 }
+
+.clock-container {
+  font-size: 20px;
+  /*line-height:25px;*/
+  color: white;
+  height: 100%;
+  font-weight: 500;
+  /* border-radius: 50%; */
+}
+
+.clock,
+.clock2 {
+  top: 50%;
+  background-color: #3c434c;
+  width: 50%;
+  height: 100%;
+  margin-top: 5px;
+  padding: 0px;
+}
+
+.clock div,
+.clock2 div {
+  display: inline-block;
+  background-color: #b2bdcd;
+  width: 25%;
+  height: 100%;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.clock2 {
+  background-color: #cdd5dc;
+}
+
+.time {
+  width: 100% !important;
+  border-radius: 50% !important;
+  padding-top: 6px;
+  color: #0e161b;
+}
+
+/* :host {
+  font-family: Orbitron;
+} */

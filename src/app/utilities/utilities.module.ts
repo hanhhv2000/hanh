@@ -39,13 +39,15 @@ import {
   videoCameraIcon
 } from '@cds/core/icon';
 import '@cds/core/alert/register.js';
-import "@cds/core/modal/register";
-import "@cds/core/button/register";
-//import "@clr"
+import '@cds/core/modal/register';
+import '@cds/core/button/register';
 import { SidebarCamComponent } from './sidebar-cam/sidebar-cam.component';
 import { ConfirmModalComponent } from './confirm-modal/confirm-modal.component';
 import { PresetComponent } from './modal/preset/preset.component';
 import { CameraTreeListComponent } from './camera-tree-list/camera-tree-list.component';
+import { ChildpresetComponent } from './modal/childpreset/childpreset.component';
+import { SequenceComponent } from './modal/sequence/sequence.component';
+import { ChildsequenceComponent } from './modal/childsequence/childsequence.component';
 
 
 
@@ -66,7 +68,10 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     ConfirmModalComponent,
     LayoutComponent,
     PresetComponent,
-    CameraTreeListComponent
+    CameraTreeListComponent,
+    ChildpresetComponent,
+    SequenceComponent,
+    ChildsequenceComponent
   ],
   imports: [
     CommonModule,
@@ -86,7 +91,10 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     SidebarNavComponent,
     ConfirmModalComponent,
     LayoutComponent,
-    PresetComponent
+    PresetComponent,
+    ChildpresetComponent,
+    SequenceComponent,
+    ChildsequenceComponent
   ],
 
   providers: []

@@ -66,7 +66,7 @@ export class SidebarComponent implements OnInit {
     this.responseData = res.data;
     this.camList = JSON.parse(res.data[1].metaValue);
     this.dashboardList = JSON.parse(res.data[0].metaValue);
-    //console.log(this.responseData);
+    //  console.log(this.dashboardList);
     //return this.responseData;
   }
   public async refreshConfig() {
@@ -170,9 +170,9 @@ export class SidebarComponent implements OnInit {
     let tam_playCof: any = [];
     let t: number = 0;
 
-    let element = document.getElementsByClassName(ele.target.className);
-    //console.log(element);
-    element[0].addEventListener('mousedown', function (e) { e.preventDefault(); }, false);
+    // let element = document.getElementsByClassName(ele.target.className);
+    // //console.log(element);
+    // element[0].addEventListener('mousedown', function (e) { e.preventDefault(); }, false);
 
     this.objLayout = this.get_opt_grid(fileName); //this.create_opt_camera(fileName);
     if (this.objLayout['dashboard'].length <= this.transferData.length) {
@@ -184,14 +184,16 @@ export class SidebarComponent implements OnInit {
     for (let i = 0; i < t; i++) {
       tam_playCof.push(this.transferData[i]);
     }
-    new_data.playerConfig = [];// tam_playCof;
+    // new_data.playerConfig = [];// tam_playCof;
+
     new_data.cols = this.objLayout['maxCols'];
     new_data.rows = this.objLayout['maxRows'];
     new_data.dashboard = this.objLayout['dashboard'];
+    new_data.playerConfig = Array(new_data.dashboard.length).fill('');
     new_data.Id = fileName;
     new_data.Name = ten;
     this.shared.layoutConfigCam = new_data;
-    //  console.log(this.preset);
+    // console.log(new_data.dashboard, new_data.playerConfig);
     // console.log(this.shared.layoutConfigCam);
     // this.ser.currentDetail.next(new_data);
     this.ser.changeDetail(new_data);

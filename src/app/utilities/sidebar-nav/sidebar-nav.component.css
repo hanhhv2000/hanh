@@ -1,6 +1,6 @@
-ul li {
+/* ul li {
     list-style: none;
-}
+} */
 
 clr-vertical-nav {
     height: 100%;
@@ -10,7 +10,7 @@ clr-vertical-nav {
 }
 
 clr-vertical-nav-group-children {
-    max-height: 25vh !important;
+    max-height: 22vh !important;
     /* //height: 30vh; */
     overflow-y: auto;
     background-color: #0f171c;
@@ -27,7 +27,7 @@ clr-vertical-nav-group-children {
 
 
 ::-webkit-scrollbar {
-    width: 11px;
+    width: 8px;
     /* width of the entire scrollbar */
 }
 
@@ -39,22 +39,22 @@ clr-vertical-nav-group-children {
 ::-webkit-scrollbar-thumb {
     background-color: #333333;
     /* color of the scroll thumb */
-    border-radius: 10px;
+    border-radius: 5px;
     /* roundness of the scroll thumb */
     border: 1px solid whitesmoke;
     /* creates padding around scroll thumb */
 }
 
-.navbar {
+/* .navbar {
     min-width: 11.5rem !important;
     flex: 100%;
 }
 
-@media (max-width: 16.5rem) {
+@media (max-width: 180px) {
     .navbar {
         flex: 100%;
     }
-}
+} */
 
 
 

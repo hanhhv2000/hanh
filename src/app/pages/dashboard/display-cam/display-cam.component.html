@@ -1,18 +1,30 @@
 <gridster [options]="options" style="min-height:100%;" (drop)="drop($event)" (dragover)="allowDrop($event)">
-    <gridster-item [item]="item" *ngFor="let item of dashboard;let indexOfelement=index; "
-        (mouseover)="ListOnHover($event,indexOfelement)">
+    <gridster-item [item]="item" *ngFor="let item of dashboard;let idx=index;" (mouseover)="ListOutHover(item.id)">
         <!-- <gridster-item class="button-holder"> -->
-        <app-ivmsplayer *ngIf="playerConfig[indexOfelement] !== '' ; else elseBlock"
-            [config]="playerConfig[indexOfelement]"></app-ivmsplayer>
+        <app-ivmsplayer *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]">
+
+        </app-ivmsplayer>
         <ng-template #elseBlock>
-            <div>
+            <div style="height: 100%;">
                 <!-- <cds-icon shape="video-camera" solid ></cds-icon> -->
                 <!-- <clr-icon shape="video-camera" size="100" class="is-solid" title="Không có luồng rstp"></clr-icon> -->
                 <img src="../../../../assets/imgs/nocam.gif" alt="Girl in a jacket" width="100%" height="100%">
             </div>
         </ng-template>
+
+        <cds-icon shape="window-close" status="info" solid *ngIf="playerConfig[idx] !== ''" (click)="rmClick(item.id)"
+            style="width:10px; height:10px; background:#bfbfbf; position: absolute; top: 0; right: 0; z-index: 1000;">
+        </cds-icon>
+
     </gridster-item>
 </gridster>
+<!-- <div class="clock-container clock2">
+    <div class="time">{{date}}</div>
+</div> -->
+<div [hidden]="time" class="clock-container clock2"
+    style="width:40px; height:40px;  font-family: fantasy; background:transparent; position: absolute; top: 0; right: 0; z-index: 1000;">
+    <div class="time"> {{timeLeft}}</div>
+</div>
 <notifier-container></notifier-container>
 <app-layout #layoutModal (modalConfirmBtnHit)="layoutmodalHit($event)"></app-layout>
 <ng-floating-action-menu [placement]="config.placment" [effect]="config.effect" [label]="config.label"
@@ -20,6 +32,7 @@
     [buttons]="buttons">
 </ng-floating-action-menu>
 <app-preset></app-preset>
+<app-sequence></app-sequence>
 
 <!-- </ng-template> -->
 <!-- </div> -->
