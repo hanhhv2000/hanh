@@ -1,3 +1,8 @@
 .clr-tree-node {
   cursor: pointer;
 }
+
+.clr-tree-node:focus,
+:host ::ng-deep .clr-tree-node .clr-tree-node-content-container:focus {
+  outline: none;
+}

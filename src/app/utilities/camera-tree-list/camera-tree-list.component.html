@@ -2,7 +2,7 @@
   <clr-tree-node *ngFor="let group of cameraGroups" [(clrExpanded)]="group.expanded">
     <clr-icon shape="organization"></clr-icon>
     {{group.orgId}}
-    <clr-tree-node *ngFor="let camera of group.cameras">
+    <clr-tree-node *ngFor="let camera of group.cameras" draggable="true" (dragstart)="onDrag($event, camera)">
       <clr-icon shape="video-camera" size="12"></clr-icon>
       {{camera.cameraId}}
     </clr-tree-node>
