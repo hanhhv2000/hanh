@@ -1,0 +1,30 @@
+<cds-modal _demo-mode class="modal-branding" size="sm" aria-labelledby="custom-modal-title" *ngIf="list"
+    (closeChange)="list= null">
+    <cds-modal-header>
+        <span class="chu" cds-text="section" cds-first-focus id="custom-modal-title">
+            <clr-icon shape="success-standard" size="18" class="is-solid"></clr-icon>&nbsp;Xác nhận
+        </span>
+    </cds-modal-header>
+    <cds-modal-content cds-layout="horizontal gap:lg">
+
+        <clr-icon shape="times-circle" size="14" class="is-solid"></clr-icon>&nbsp; {{modalContent}}
+
+        <!-- <span *ngFor=" let sel of selected" [Id]="sel.Id">{{sel.Id}}</span> -->
+    </cds-modal-content>
+    <cds-modal-actions cds-layout="horizontal gap:md">
+        <!-- <cds-button action="outline">Cancel</cds-button> -->
+        <!-- <cds-button (click)="savedata();" size="sm">
+            <cds-icon shape="plus"></cds-icon>&nbsp;{{btn_title}}
+        </cds-button> -->
+        <div class="btn-group btn-outline-primary btn-sm" style="float:right ;">
+
+            <button id="edit" class="btn" (click)="list= null">
+                <clr-icon shape="vmw-app"></clr-icon>
+                Bỏ qua
+            </button>
+            <button id="delete" class="btn" (click)="onDelete();">
+                <clr-icon shape="success-standard"></clr-icon>&nbsp;Xác nhận
+            </button>
+        </div>
+    </cds-modal-actions>
+</cds-modal>

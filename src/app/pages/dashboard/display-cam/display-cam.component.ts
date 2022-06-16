@@ -8,15 +8,17 @@ import { Subscription } from 'rxjs';
 import { CameraStatusEnum, Config_Cam, resize_scr, ShareData, share_layoutConfigCam, spiner_sig, User } from '../../share-data';
 import { ShareDataService } from '../../share-data.service';
 import { ToastrService } from 'ngx-toastr';
-import { Router } from '@angular/router';
+//import { Router } from '@angular/router';
 import { FloatingActionButton } from 'ng-floating-action-menu';
 import { LayoutComponent } from 'src/app/utilities/modal/layout/layout.component';
 import { AuthService } from 'src/app/services/auth.service';
 import { PresetComponent } from 'src/app/utilities/modal/preset/preset.component';
 import { DialogService } from 'src/app/services/dialog.service';
 import { CamStatusManagerService } from 'src/app/services/cam-status-manager.service';
-import { identifierModuleUrl } from '@angular/compiler';
+//import { identifierModuleUrl } from '@angular/compiler';
 import { SequenceComponent } from 'src/app/utilities/modal/sequence/sequence.component';
+//import { stringify } from 'querystring';
+import { SequenceAppComponent } from 'src/app/utilities/modal/sequence-app/sequence-app.component';
 //import { parse } from 'path';
 declare global {
   interface Window {
@@ -42,6 +44,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   @ViewChild('layoutModal') modal: LayoutComponent;
   @ViewChild(PresetComponent) modalPreset: PresetComponent;
   @ViewChild(SequenceComponent) modalSeq: SequenceComponent;
+  @ViewChild(SequenceAppComponent) modalSeqApp: SequenceAppComponent;
 
   // user: User = { firstName: "Joe", lastName: "Smith" };
   user: User = { firstName: "", lastName: "" };
@@ -58,15 +61,13 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   sig_resize: resize_scr;
   camList: any = [];
   idx: any;
-  //signal :
+  //signal : 
   // options: GridsterConfig;
   data = [];
   timer = '';
   timeLeft: number;
   interval;
   time = true;
-
-
   config;
   buttons: Array<FloatingActionButton> = [
     {
@@ -90,10 +91,17 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       onClick: function () {
         window.display_cam_global_this.modalHitSequence();
       }
+    },
+    {
+      iconClass: 'ion-social-linkedin',
+      label: 'Thực hiện tuần tự Preset',
+      onClick: function () {
+        window.display_cam_global_this.modalHitSequenceApp();
+      }
     }
   ];
   constructor(
-    private router: Router,
+    // private router: Router,
     private ser: ShareDataService,
     private toast: ToastrService,
     private auth: AuthService,
@@ -104,7 +112,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     this.config = {
       placment: 'br',
       effect: 'mfb-zoomin',
-      label: 'main button label',
+      label: 'Nút chính',
       iconClass: 'ion-plus-round',
       activeIconClass: 'ion-close-round',
       toggle: 'click',
@@ -155,32 +163,26 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   public modalHit(): void {
     this.modal.open(this.user);
   }
-
   public modalHitpreset(): void {
     this.modalPreset.open(this.user);
-    //this.onCustomConfirm();
-    // this.modalPrt.open();
+
   }
   public modalHitSequence(): void {
     this.modalSeq.open();
-    //  console.log(this.user)
+  }
+  public modalHitSequenceApp(): void {
+    this.modalSeqApp.open();
   }
   static itemInit(item: GridsterItem, itemComponent: GridsterItemComponentInterface): void {
     console.info('itemInitialized', item, itemComponent);
   }
   async ngOnInit() {
     window.display_cam_global_this = this;
-
     await this.ReceiveData();
     await this.ReceivePreset();
     await this.GridResize();
     await this.GridDefault();
-    //this.modalSeq.open();
-    // this.camList = await this.api.getAllCamerasWithoutServicesStatus();
-    //  console.log(this.dashboard, this.playerConfig);
-    this.ccid.socketEvent.subscribe(data => {
 
-    })
   }
   ngAfterViewInit() {
     //  console.log(`Current route: ${this.router.url}`);
@@ -188,7 +190,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     this.modal.bhit.subscribe(user => {
       this.user = user;
       if (this.user.firstName !== '') {
-        this.saveLayout(this.user.firstName);
+        this.saveFavorite(this.user.firstName);
         // console.log(this.user.firstName);
       }
       else {
@@ -199,6 +201,30 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     });
     //this.ser.()
   }
+  async saveFavorite(ten: any) {
+    let id = this.sharedData.Id + '_' + this.ser.convertViToEn(ten);
+    //let dashboard = this.sharedData.dashboard;
+    try {
+      const res = await this.api.createUpdateFavorite(id, ten, JSON.stringify(this.sharedData.dashboard), JSON.stringify(this.sharedData.playerConfig), this.sharedData.cols, this.sharedData.rows, 1);
+      //console.log(res);
+      if (res.code === 1) {
+        this.toast.success('Tạo mới  thành công!', 'Thông báo', {
+          tapToDismiss: true
+        });
+        this.trans_sig_pin(true);
+      }
+      else
+        this.toast.info('Tạo mới không thành công!', 'Thông báo', {
+          tapToDismiss: true
+        });
+    }
+    catch (err) {
+      this.toast.error('Lỗi :' + err, 'Thông báo', {
+        tapToDismiss: true
+      });
+    }
+
+  }
   ReceiveData() {
 
     this.subscription = this.ser.currentDetail.subscribe(msg => {
@@ -206,7 +232,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.ccid.queueOfRestartingCCID = [];
       this.sharedData = msg
       this.GridData(this.sharedData);
-      console.log(this.sharedData);
+      // console.log(this.sharedData);
     });
   }
   ReceivePreset() {
@@ -214,8 +240,8 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       // console.log(msg);
       if (msg !== null) {
         this.time = false;
-        this.onClearPreset();
-        this.onShowPreset(msg['preset'][0]);
+        // this.onClearPreset();
+        // this.onShowPreset(msg['preset'][0]);
         this.startTimer(msg['time'], msg['preset']);
       }
     });
@@ -230,37 +256,48 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   startTimer(time: any, preset: any) {
     this.timeLeft = parseInt(time);
-    let i = 1;
+    let i = 0;
+    this.onClearPreset();
+    this.onShowPreset(preset[i]);
+    i++;
+
     this.interval = setInterval(() => {
       if (this.timeLeft > 0) {
         this.timeLeft--;
-      } else {
+      } else { //       this.timeLeft == 0
         if (i < preset.length) {
           this.onClearPreset();
-          this.onShowPreset(preset[i]);
-          this.timeLeft = parseInt(time);
-          i++;
+          setTimeout(() => {
+            this.timeLeft = parseInt(time);
+            this.onShowPreset(preset[i]);
+            i++;
+          }, 500);
         }
         else {
-          //  this.timeLeft = 0;
-          this.time = true;
-          clearInterval(this.interval);
-          this.interval.unsubscribe();
-
-          // this.ser.transferData('transferStopPreset');
-          // this.pauseTimer();
+          i = 0;
+          this.timeLeft = parseInt(time);
         }
+        //   this.time = true;
+        //   clearInterval(this.interval);
+        //   // this.interval.unsubscribe();
+        // }
       }
-    }, 1000)
+
+    }, 1000);
+
     // if (this.interval) {
     //   clearInterval(this.interval);
     // }
+  }
+  stopTimer() {
+    clearInterval(this.interval);
+    this.time = true;
   }
   pauseTimer() {
     clearInterval(this.interval);
   }
   onCustomConfirm() {
-    console.log('abc')
+    // console.log('abc')
     this.dialog.confirm({
       title: 'Delete item',
       content: 'Are you sure you want to delete this <b>item</b>? The operation cannot be reverted',
@@ -282,7 +319,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
 
   }
   refresh_size(s) {
-    console.log(s);
+    // console.log(s);
     this.options.api.resize();
     if (this.options.api) {
       this.options.api.optionsChanged();
@@ -313,9 +350,9 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     this.dashboard = datashare.dashboard;
 
     for (let i = 0; i < this.dashboard.length; i++) {
-      this.dashboard[i].id = i;
-      // this.dashboard[i].cameraId = datashare.playerConfig.vide;
-      //this.dashboard[i].camId = datashare.playerConfig[];
+      if (!('id' in this.dashboard[i]))
+        this.dashboard[i].id = i;
+
     }
     //  console.log(this.dashboard);
 
@@ -365,7 +402,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   open_dialog() {
     this.modal.open(this.user);
-    console.log(this.user);
+    //  console.log(this.user);
   }
   saveLayout(ten: string): any {
     let infor: any = this.auth.userInfo.userData;  //: userInformation = new userInformation;
@@ -491,7 +528,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   result(event: any) {
     this.data = event.value;
-    console.log(this.data);
+    // console.log(this.data);
   }
 
   removeItem($event: MouseEvent | TouchEvent, item): void {
@@ -531,7 +568,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     ev.preventDefault();
 
     var item = JSON.parse(ev.dataTransfer.getData("item"));
-    //  console.log(item, this.idx);
+
     // if (item.output.hls.enable && item.output.hls.status == CameraStatusEnum.running) {
     setTimeout(() => {
       this.addItem(item);
@@ -541,7 +578,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     // } else {
     //   this.toast.info("Service HLS không kích hoạt", "Không xem được stream");
     // }
-
+    // console.log(item, this.dashboard, this.playerConfig);
   }
   addItem(item) {
 
@@ -596,7 +633,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   rmClick(index) {
 
-    console.log(this.playerConfig);
+    // console.log(this.playerConfig);
     if (index > -1) {
 
       let tam = this.playerConfig[index];

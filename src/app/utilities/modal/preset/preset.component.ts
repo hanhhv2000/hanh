@@ -3,7 +3,7 @@ import { ClrWizard } from '@clr/angular';
 import { ToastrService } from 'ngx-toastr';
 import { Observable, Subject, Subscription } from 'rxjs';
 import { AutofocusDirective } from 'src/app/pages/autofocus.directive';
-import { ConfirmOptions, User } from 'src/app/pages/share-data';
+import { ConfirmOptions, Preset, User } from 'src/app/pages/share-data';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { AuthService } from 'src/app/services/auth.service';
 import { DialogService } from 'src/app/services/dialog.service';
@@ -56,6 +56,7 @@ export class PresetComponent implements OnInit {
   show = false;
   selected = [];
   user: User;
+  prt: Preset;
   message = '';
   open(user: User) {
     this.comic = 'tttttttttttttttttttt';
@@ -85,15 +86,14 @@ export class PresetComponent implements OnInit {
   getdata() {
     console.log(this.name);
     // console.log(this.item);
-    if (this.name !== undefined || this.item.length > 0) {
+    if (this.name === undefined || this.name === null || this.item.length === 0) {
+      this.toast.info('Chưa nhập thời gian hoặc chưa chọn Layout!');
+      this.comic = 'a';
+    }
+    else {
       let tam = this.dataPreset(this.name, this.item);
       this.loaddata.transferData('transferDataPreset', tam);
       this.comic = null;
-      //this.loaddata.changePresets(this.item);//
-    }
-    else {
-      this.toast.info('Chưa nhập thời gian hoặc chưa chọn Layout!');
-      this.comic = 'a';
     }
   }
   dataPreset(tg, data): object {
@@ -101,16 +101,13 @@ export class PresetComponent implements OnInit {
       time: tg,
       preset: data
     }
-    // item.time = tg;
-    //   console.log(item);
-    // item.preset = data;
+
     return item
   }
   onMessageChange(item: any) {
     this.item = [];
-
     this.item = item;
-    // console.log(this.item);
+    console.log(this.item);
   }
   // close() {
   //   this.show = false;

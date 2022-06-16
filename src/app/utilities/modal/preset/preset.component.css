@@ -7,7 +7,7 @@
     color: white;
     /* color: darkcyan; */
 
-    text-shadow: 1px 1px 2px #00000F;
+    text-shadow: 1px 1px 2px #aeaeb1;
     margin-top: 0px;
     /*text-shadow: 0px 0px 1px #003cb3;*/
 }
@@ -37,6 +37,7 @@ cds-modal-header {
 cds-modal-actions {
     margin-top: 20px;
     text-transform: capitalize;
+    padding-top: 20px;
 }
 
 cds-modal-actions>cds-button {
@@ -65,4 +66,17 @@ cds-modal-content {
 clr-dg-action-bar {
     --backdrop-background: #000000;
     margin-top: 0px;
+}
+
+.clr-form-control {
+    align-items: unset;
+}
+
+.clr-input {
+    width: 100%;
+
+}
+
+clr-input-container {
+    margin-top: 5px;
 }

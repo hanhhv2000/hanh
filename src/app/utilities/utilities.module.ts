@@ -36,7 +36,10 @@ import {
   fileIcon,
   rewindIcon,
   plusCircleIcon,
-  videoCameraIcon
+  videoCameraIcon,
+  plusIcon,
+  vmwAppIcon,
+  playIcon
 } from '@cds/core/icon';
 import '@cds/core/alert/register.js';
 import '@cds/core/modal/register';
@@ -48,11 +51,16 @@ import { CameraTreeListComponent } from './camera-tree-list/camera-tree-list.com
 import { ChildpresetComponent } from './modal/childpreset/childpreset.component';
 import { SequenceComponent } from './modal/sequence/sequence.component';
 import { ChildsequenceComponent } from './modal/childsequence/childsequence.component';
+import { ListpresetComponent } from './modal/listpreset/listpreset.component';
+import { ChildlistpresetComponent } from './modal/childlistpreset/childlistpreset.component';
+import { XacnhanComponent } from './modal/xacnhan/xacnhan.component';
+import { SequenceAppComponent } from './modal/sequence-app/sequence-app.component';
+import { SequenceAppChildComponent } from './modal/sequence-app-child/sequence-app-child.component';
 
 
 
 ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, userIcon, boltIcon,
-  fileIcon, rewindIcon, plusCircleIcon, videoCameraIcon,
+  fileIcon, rewindIcon, plusCircleIcon, videoCameraIcon, plusIcon, vmwAppIcon, playIcon,
   sadFaceIcon, shieldIcon, certificateIcon, bugIcon, folderIcon, mapIcon,
   lineChartIcon,
   dashboardIcon);
@@ -71,7 +79,12 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     CameraTreeListComponent,
     ChildpresetComponent,
     SequenceComponent,
-    ChildsequenceComponent
+    ChildsequenceComponent,
+    ListpresetComponent,
+    ChildlistpresetComponent,
+    XacnhanComponent,
+    SequenceAppComponent,
+    SequenceAppChildComponent
   ],
   imports: [
     CommonModule,
@@ -94,7 +107,9 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     PresetComponent,
     ChildpresetComponent,
     SequenceComponent,
-    ChildsequenceComponent
+    ChildsequenceComponent,
+    SequenceAppComponent,
+    SequenceAppChildComponent
   ],
 
   providers: []

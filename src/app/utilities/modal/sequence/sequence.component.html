@@ -1,20 +1,20 @@
-<cds-modal _demo-mode class="modal-branding" size="lg" aria-labelledby="custom-modal-title" *ngIf="comic"
-    (closeChange)="comic= null">
+<cds-modal _demo-mode class="modal-branding" size="lg" aria-labelledby="custom-modal-title" *ngIf="seq"
+    (closeChange)="seq= null">
     <cds-modal-header>
         <span class="chu" cds-text="section" cds-first-focus id="custom-modal-title">
             <clr-icon shape="success-standard" size="18" class="is-solid"></clr-icon>&nbsp;{{title}}
         </span>
     </cds-modal-header>
     <cds-modal-content cds-layout="vertical gap:lg">
-        <input clrInput type="number" placeholder="Nhập thời gian: từ 1 đến 3600(giây)" name="name"
-            [(ngModel)]="name" />
+        <!-- <input clrInput type="number" placeholder="Nhập thời gian: từ 1 đến 3600(giây)" name="name"
+            [(ngModel)]="name" /> -->
         <app-childsequence (messageChanged)="onMessageChange($event)"></app-childsequence>
         <!-- <span *ngFor=" let sel of selected" [Id]="sel.Id">{{sel.Id}}</span> -->
     </cds-modal-content>
     <cds-modal-actions cds-layout="horizontal gap:md">
         <!-- <cds-button action="outline">Cancel</cds-button> -->
-        <cds-button (click)="getdata();" size="sm">
-            <cds-icon shape="user"></cds-icon>&nbsp;Áp dụng
+        <cds-button (click)="seq= null" size="sm">
+            <cds-icon shape="user"></cds-icon>&nbsp; Close
         </cds-button>
     </cds-modal-actions>
 </cds-modal>

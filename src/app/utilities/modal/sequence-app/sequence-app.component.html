@@ -1,0 +1,34 @@
+<!-- <cds-modal _demo-mode class="modal-branding" size="lg" aria-labelledby="custom-modal-title" *ngIf="seqApp"
+    (closeChange)="seqApp = null">
+    <cds-modal-header>
+        <span class="chu" cds-text="section" cds-first-focus id="custom-modal-title">
+            <clr-icon shape="success-standard" size="18" class="is-solid"></clr-icon>&nbsp;sequence
+        </span>
+    </cds-modal-header>
+    <cds-modal-content cds-layout="vertical gap:lg">
+          <app-sequence-app-child (messageChanged)="onMessageChange($event)"></app-sequence-app-child>
+    </cds-modal-content>
+    <cds-modal-actions cds-layout="horizontal gap:lg">
+       
+        <cds-button (click)="seqApp = null" size="sm">
+            <cds-icon shape="user"></cds-icon>&nbsp; Áp dụng
+        </cds-button>
+    </cds-modal-actions>
+</cds-modal> -->
+<cds-modal _demo-mode class="modal-branding" size="lg" aria-labelledby="custom-modal-title" *ngIf="seq"
+    (closeChange)="seq= null">
+    <cds-modal-header>
+        <span class="chu" cds-text="section" cds-first-focus id="custom-modal-title">
+            <clr-icon shape="success-standard" size="18" class="is-solid"></clr-icon>&nbsp;{{title}}
+        </span>
+    </cds-modal-header>
+    <cds-modal-content cds-layout="vertical gap:lg">
+        <app-sequence-app-child (messageChanged)="onMessageChange($event)"></app-sequence-app-child>
+    </cds-modal-content>
+    <cds-modal-actions cds-layout="horizontal gap:md">
+        <!-- <cds-button action="outline">Cancel</cds-button> -->
+        <cds-button (click)="getdata()" size="sm">
+            <cds-icon shape="play" solid></cds-icon>&nbsp; Chạy tuần tự
+        </cds-button>
+    </cds-modal-actions>
+</cds-modal>
