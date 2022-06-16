@@ -1,0 +1,35 @@
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Preset } from 'src/app/pages/share-data';
+import { ApiService } from 'src/app/services/api.service';
+
+@Component({
+  selector: 'app-sequence-app-child',
+  templateUrl: './sequence-app-child.component.html',
+  styleUrls: ['./sequence-app-child.component.css']
+})
+export class SequenceAppChildComponent implements OnInit {
+  @Input() item: any = [];
+  @Output() messageChanged = new EventEmitter<any>();
+  sequencename: any = [];
+  name: any = '';
+  singleSelected: any = [];
+  preset: Preset;
+  seqId: string;
+  constructor(private api: ApiService) { }
+
+  ngOnInit(): void {
+    this.refresh_sequence();
+  }
+  async refresh_sequence() {
+    //this.sequencename = [];
+    const res = await this.api.getAllSequences();
+    // console.log(res);
+    this.sequencename = res['data'];
+
+  }
+  selectionChanged(value: any) {
+    // console.log(value);
+    this.messageChanged.next(value);
+  }
+
+}

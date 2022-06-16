@@ -70,17 +70,43 @@ export class SidebarCamComponent implements OnInit {
     // }
     this.refreshbutton();
 
+
     this.subscription = this.ser.currentSig.subscribe(data => {
       // var s = Object.keys(data).find((key) => { return data[key] });
-      // console.log(s);
+      //  console.log(data);
       this.th = data;
       if (this.th.signal === true) {
-        this.username = [];
+        // this.username = [];
         setTimeout(() => {
-          this.refresh_userInfor();
-        }, 500);
+          this.refreshFavorite();
+        }, 200);
+        //  this.refresh_userInfor();
       }
     })
+
+  }
+  async refreshFavorite() {
+    this.username = [];
+    const res = await this.api.getAllFavorites();
+
+    if (res['data'] !== undefined) {
+      for (let i = 0; i < res['data'].length; i++) {
+        let tam = new share_layoutConfigCam();
+        tam.Id = res['data'][i].favoriteId;
+        tam.Name = res['data'][i].favoriteName;
+        tam.cols = res['data'][i].maxCols;
+        tam.rows = res['data'][i].maxRows;
+        tam.dashboard = JSON.parse(res['data'][i].dashboard);
+        tam.playerConfig = JSON.parse(res['data'][i].playerConfig);
+        this.username.push(tam);
+      }
+      this.username.sort((a, b) => (a.Name > b.Name) ? 1 : ((b.Name > a.Name) ? -1 : 0));
+      // console.log(this.username.sort());
+      setTimeout(() => {
+        this.refreshbutton();
+      }, 300);
+    }
+    //console.log(this.username)
   }
   refresh_userInfor() {
     this.username = [];
@@ -96,7 +122,7 @@ export class SidebarCamComponent implements OnInit {
     setTimeout(() => {
       this.refreshbutton();
     }, 200);
-
+    // console.log(this.username)
   }
   refreshbutton() {
     const btn_group = document.getElementsByTagName("CLR-BUTTON-GROUP");
@@ -122,16 +148,8 @@ export class SidebarCamComponent implements OnInit {
 
   LayoutToCam(id: string, ten: string, el) {
     let new_data = new share_layoutConfigCam();
-    // let cols = 0, rows = 0;
-    // let dashboard: any = [];
-    // let ele = el.target.className;
-    // console.log(ele);
-    // let element = document.getElementsByClassName(el.target.className);
-    // //  console.log(element);
-    //element[0].addEventListener('mousedown', function (e) { e.preventDefault(); }, false);
-    // element[0].setAttribute('onmouseover', "this.style.cursor = pointer");
-    //let tam: any;
-    let layoutItem: any = this.auth.userInfo.userData['data'];
+
+    let layoutItem: any = this.username;
     //console.log(layoutItem);
     // let tam_playCof: any = [];
     // let t: number = 0;
@@ -147,16 +165,7 @@ export class SidebarCamComponent implements OnInit {
         break;
       }
     }
-    // new_data.playerConfig = tam_playCof;
-    // new_data.cols = cols;
-    // new_data.rows = rows;
-    // new_data.dashboard = dashboard;
-    // new_data.Id = id;
-    // new_data.Name = ten;
-    // this.shared.layoutConfigCam = new_data;
-    // console.log(new_data);
-    // // // console.log(this.shared.layoutConfigCam);
-    //this.ser.currentDetail.next(new_data);
+
     this.ser.changeDetail(new_data);
   }
   onMouseDown(e: MouseEvent) {
@@ -213,57 +222,78 @@ export class SidebarCamComponent implements OnInit {
       console.log(Id)
   }
   receiveChildData(e) {
-    console.log(e);
-    console.log(this.tenLayout);
+    // console.log(e);
+    //  console.log(this.tenLayout);
     if (e) {
       this.del_record(this.tenLayout);
     }
 
   }
-  del_record(LayoutName: string) {
-    //let infor: userInformation = new userInformation;
-    //let d: any = [];
-    let tam: boolean = false;
+  async del_record(LayoutName: string) {
 
-    let infor: any = this.auth.userInfo;
-
-    let prev_userData = infor.userData['data'];
-    if (prev_userData !== undefined) {
-      for (let i = 0; i < prev_userData.length; i++) {
-        if (prev_userData[i].Id === LayoutName) {
-          tam = true;
-          prev_userData.splice(i, 1);
-          infor.userData['data'] = prev_userData;
-          break;
-        }
-      }
-      //  console.log(infor);
-      if (tam) {
-        this.save_layout(infor.userData, LayoutName);
-      }
-      else {
-        this.toast.info('Layout không có trong danh sách', 'Thông báo', {
+    // let tam: boolean = false;
+    try {
+      const res = await this.api.deleteFavorite(LayoutName);
+      if (res.code === 1) {
+        this.toast.success('Xóa thành công!', 'Thông báo', {
           tapToDismiss: true
-        })
+        });
+        this.username = [];
+        setTimeout(() => {
+          this.refreshFavorite();
+        }, 1000);
       }
-
-      /*
-      Login xong --> lưu lại object user từ api.
-      Khi update user --> cop userInfo ra biến tạm, điều chỉnh lại theo field của api update user. Sau đó stringtify chỉ porperty Userdata của userinfo.
-      Gọi api update user bằng biến tạm, ko dùng userinfo gốc.
-      */
-
-      // chuoi = JSON.stringify(prev_userData.push(this.shared.layoutConfigCam));
-    } else {
-      this.toast.info('Chưa chọn Camera Layout ! ', 'Thông báo', {
-        // timeOut: 3000,
-        tapToDismiss: true
-      })
+      else
+        this.toast.info('Xóa không thành công!', 'Thông báo', {
+          tapToDismiss: true
+        });
 
     }
+    catch (err) {
+
+      this.toast.error('Lỗi :' + err, 'Lỗi', {
+        tapToDismiss: true
+      });
+    }
+    // let infor: any = this.username;
+
+    // let prev_userData = this.username;
+    // if (prev_userData !== undefined) {
+    //   for (let i = 0; i < prev_userData.length; i++) {
+    //     if (prev_userData[i].Id === LayoutName) {
+    //       tam = true;
+    //       prev_userData.splice(i, 1);
+    //     //  infor.userData['data'] = prev_userData;
+    //       break;
+    //     }
+    //   }
+    //   //  console.log(infor);
+    //   if (tam) {
+    //       this.save_layout(infor.userData, LayoutName);
+    //   }
+    //   else {
+    //     this.toast.info('Layout không có trong danh sách', 'Thông báo', {
+    //       tapToDismiss: true
+    //     })
+    //   }
+
+    /*
+    Login xong --> lưu lại object user từ api.
+    Khi update user --> cop userInfo ra biến tạm, điều chỉnh lại theo field của api update user. Sau đó stringtify chỉ porperty Userdata của userinfo.
+    Gọi api update user bằng biến tạm, ko dùng userinfo gốc.
+    */
+
+    // chuoi = JSON.stringify(prev_userData.push(this.shared.layoutConfigCam));
+    // } else {
+    //   this.toast.info('Chưa chọn Camera Layout ! ', 'Thông báo', {
+    //     // timeOut: 3000,
+    //     tapToDismiss: true
+    //   })
+
+    // }
   }
   async save_layout(chuoi: any, ten: string) {
-    console.log(JSON.stringify(chuoi));
+    //console.log(JSON.stringify(chuoi));
     try {
       const { userId, name, phoneNumber, email, orgId, roleIds, birthday, status, } = this.auth.userInfo;
 
@@ -323,7 +353,9 @@ export class SidebarCamComponent implements OnInit {
     //   })
   }
   ngOnDestroy() {
-    this.subscription.unsubscribe();
+    if (this.subscription) {
+      this.subscription.unsubscribe();
+    }
   }
   onDrag(ev, id) {
     ev.dataTransfer.setData("id", JSON.stringify(id));

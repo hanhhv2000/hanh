@@ -12,6 +12,7 @@ export class ChildpresetComponent implements OnInit {
   username: any = [];
   name: any = '';
   selected: any = [];
+
   constructor(private auth: AuthService) {
     //  this.messageChanged = new EventEmitter<any>();
   }
@@ -40,7 +41,7 @@ export class ChildpresetComponent implements OnInit {
 
   }
   selectionChanged(value: any) {
-    console.log(value);
+    //console.log(value);
     this.messageChanged.next(value);
   }
 }

@@ -1,4 +1,7 @@
+import { assertNotNull } from '@angular/compiler/src/output/output_ast';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { share_layoutConfigCam } from 'src/app/pages/share-data';
+import { ApiService } from 'src/app/services/api.service';
 import { AuthService } from 'src/app/services/auth.service';
 
 @Component({
@@ -12,16 +15,61 @@ export class ChildlistpresetComponent implements OnInit {
   username: any = [];
   name: any = '';
   selected: any = [];
-  constructor(private auth: AuthService) {
+  presetId: any = [];
+  constructor(private auth: AuthService, private api: ApiService) {
     //  this.messageChanged = new EventEmitter<any>();
   }
 
   ngOnInit(): void {
-    this.refresh_userInfor();
+    this.refreshFavorite();
+
+    // if (tam) {
+    // this.singleSelected = this.users[0];
+
+    //}
+    //this.selected = this.item['data'].favoriteList;
+    // this.selected = null;
+
   }
   ngAfterViewInit() {
     this.messageChanged.next(this.selected);
     // console.log(this.selected);
+  }
+  async refreshFavorite() {
+    this.username = [];
+    const res = await this.api.getAllFavorites();
+
+    if (res['data'] !== undefined) {
+      for (let i = 0; i < res['data'].length; i++) {
+        let tam = new share_layoutConfigCam();
+        tam.Id = res['data'][i].favoriteId;
+        tam.Name = res['data'][i].favoriteName;
+        tam.cols = res['data'][i].maxCols;
+        tam.rows = res['data'][i].maxRows;
+        tam.dashboard = JSON.parse(res['data'][i].dashboard);
+        tam.playerConfig = JSON.parse(res['data'][i].playerConfig);
+        this.username.push(tam);
+      }
+      this.username.sort((a, b) => (a.Name > b.Name) ? 1 : ((b.Name > a.Name) ? -1 : 0));
+      // console.log(this.username.sort());
+      // setTimeout(() => {
+      //   this.refreshbutton();
+      // }, 300);
+    }
+    let tam = this.item['data'].favoriteList;
+    //  console.log(this.item['data'].favoriteList);
+    if (tam !== null) {
+      this.username.forEach((el, idx) => {
+        //   console.log(el);
+        if (tam.includes(el.Id)) {
+          //let idx = this.username.indexOf(el.Id);
+          this.selected.push(this.username[idx]);
+          // console.log(idx);
+
+        }
+      })
+
+    }
   }
   refresh_userInfor() {
     this.username = [];
@@ -31,17 +79,17 @@ export class ChildlistpresetComponent implements OnInit {
       for (let i = 0; i < data['data'].length; i++) {
         this.username.push(data['data'][i]);
       }
+      this.username.sort((a, b) => (a.Name > b.Name) ? 1 : ((b.Name > a.Name) ? -1 : 0));
     }
-    this.username.sort((a, b) => (a.Name > b.Name) ? 1 : ((b.Name > a.Name) ? -1 : 0));
-    // console.log(this.username);
-    // setTimeout(() => {
-    //   this.refreshbutton();
-    // }, 200);
-
   }
   selectionChanged(value: any) {
-    // console.log(value);
-    this.messageChanged.next(value);
+    // console.log(value.Id);
+    this.presetId = [];
+    value.forEach(el => {
+      this.presetId.push(el.Id);
+    });
+    console.log(this.presetId);
+    this.messageChanged.next(this.presetId);
   }
 
 }

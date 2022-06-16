@@ -5,16 +5,24 @@
             <clr-icon shape="success-standard" size="18" class="is-solid"></clr-icon>&nbsp;{{title}}
         </span>
     </cds-modal-header>
-    <cds-modal-content cds-layout="vertical gap:lg">
-        <input clrInput type="number" placeholder="Nhập thời gian: từ 1 đến 3600(giây)" name="input"
-            [(ngModel)]="name" />
-        <app-childlistpreset (messageChanged)="onMessageChange($event)"></app-childlistpreset>
+    <cds-modal-content cds-layout="horizontal gap:lg">
+        <form class="clr-form">
+            <clr-input-container>
+                <input clrInput type="text" maxlength="32" placeholder="Nhập tên sequence" name="ten" [(ngModel)]="ten"
+                    size="45" />
+            </clr-input-container>
+            <clr-input-container>
+                <input clrInput type="number" maxlength="4" max=5 min=3600 placeholder="Nhập thời gian (giây)"
+                    name="time" [(ngModel)]="time" size="60" />
+            </clr-input-container>
+        </form>
+        <app-childlistpreset (messageChanged)="onMessageChange($event)" [item]="items"></app-childlistpreset>
         <!-- <span *ngFor=" let sel of selected" [Id]="sel.Id">{{sel.Id}}</span> -->
     </cds-modal-content>
     <cds-modal-actions cds-layout="horizontal gap:md">
         <!-- <cds-button action="outline">Cancel</cds-button> -->
         <cds-button (click)="savedata();" size="sm">
-            <cds-icon shape="user"></cds-icon>&nbsp;Lưu
+            <cds-icon shape="plus"></cds-icon>&nbsp;{{btn_title}}
         </cds-button>
     </cds-modal-actions>
 </cds-modal>

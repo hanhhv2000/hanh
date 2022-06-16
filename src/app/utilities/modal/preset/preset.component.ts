@@ -106,9 +106,8 @@ export class PresetComponent implements OnInit {
   }
   onMessageChange(item: any) {
     this.item = [];
-
     this.item = item;
-    // console.log(this.item);
+    console.log(this.item);
   }
   // close() {
   //   this.show = false;

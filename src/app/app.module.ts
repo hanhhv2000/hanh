@@ -17,10 +17,6 @@ import { AppConfigService } from './services/app-config.service';
 import { ModalModule } from 'angular-custom-modal';
 
 
-// import { ClarityIcons } from '@cds/core/icon';
-//import '@clr/icons';
-
-
 // AFTER: import the ClarityIcons API and any icon shapes you need
 import {
   ClarityIcons,
@@ -46,12 +42,6 @@ import '@cds/core/tag/register.js';
 //import { LayoutComponent } from './modal/layout/layout.component';
 //import { AutofocusDirectiveDirective } from './autofocus-directive.directive';
 import { AutofocusDirective } from './pages/autofocus.directive';
-
-//import { PresetComponent } from './app/utilities/preset/preset.component';
-//import { FormsModule } from '@angular/forms';
-//import { SidebarNavComponent } from './pages/utilities/sidebar-nav/sidebar-nav.component';
-
-//import { SidebarComponent } from './utilities/sidebar/sidebar.component';
 
 
 // add the icons to the @cds/core ClarityIcons API

@@ -1,17 +1,17 @@
-<clr-datagrid (clrDgSelectedChange)="selectionChanged($event)" [(clrDgSingleSelected)]="selected">
+<clr-datagrid (clrDgSelectedChange)="selectionChanged($event)">
     <clr-dg-action-bar>
         <div class="btn-group btn-outline-primary btn-sm">
             <button id="edit" class="btn" (click)="onAdd()">
                 <clr-icon shape="plus-circle"></clr-icon>
                 Thêm
             </button>
-            <button id="edit" class="btn btn-secondary" (click)="onEdit(selected)">
+            <!-- <button id="edit" class="btn btn-secondary" (click)="onEdit(selected)">
                 <clr-icon shape="note"></clr-icon>
                 Sửa
             </button>
             <button id="delete" class="btn btn-danger" (click)="onDelete(selected)">
                 <clr-icon shape="trash"></clr-icon>&nbsp;Xóa
-            </button>
+            </button> -->
         </div>
         <!-- <div cds-layout="horizontal gap:sm">
             <cds-button>
@@ -24,10 +24,11 @@
     </clr-dg-action-bar>
     <!-- <clr-dg-column *ngFor="let c of columns" [style.width.%]="c.width">{{c.name}}</clr-dg-column> -->
     <!-- <clr-dg-column class="sua">Sửa</clr-dg-column> -->
-    <clr-dg-column [clrDgField]="'Name'" class="width--ten">Tên</clr-dg-column>
-    <clr-dg-column [clrDgField]="'playerConfig.length'" class="width--cam">Số lượng Camera</clr-dg-column>
+    <clr-dg-column [clrDgField]="'sequenceName'" class="width--ten">Tên</clr-dg-column>
+    <clr-dg-column [clrDgField]="'time'" class="width--time">Thời gian</clr-dg-column>
+    <clr-dg-column [clrDgField]="'note'" class="width--note">Ghi chú</clr-dg-column>
     <clr-dg-placeholder>Không tìm thấy dữ liệu Sequence !</clr-dg-placeholder>
-    <clr-dg-row *clrDgItems="let item of username" [clrDgItem]="item" [clrDgSelected]="selected">
+    <clr-dg-row *clrDgItems="let item of sequencename" [clrDgItem]="item">
         <!-- <clr-dg-cell class="sua">
             <div cds-layout="horizontal gap:xs">
                 <cds-icon-button>
@@ -36,8 +37,17 @@
             </div>
            
         </clr-dg-cell> -->
-        <clr-dg-cell class="width--ten">{{item.Name}}</clr-dg-cell>
-        <clr-dg-cell class="width--cam">{{item.playerConfig.length}}</clr-dg-cell>
+        <clr-dg-action-overflow>
+            <button class="action-item" (click)="onEdit(item)">
+                <clr-icon shape="note"></clr-icon>&nbsp;Sửa
+            </button>
+            <button class="action-item" (click)="onDelete(item)">
+                <clr-icon shape="trash"></clr-icon>&nbsp;Xóa
+            </button>
+        </clr-dg-action-overflow>
+        <clr-dg-cell class="width--ten">{{item.sequenceName}}</clr-dg-cell>
+        <clr-dg-cell class="width--time">{{item.time}}</clr-dg-cell>
+        <clr-dg-cell class="width--note">{{item.note}}</clr-dg-cell>
     </clr-dg-row>
     <clr-dg-footer cds-layout="vertical gap:lg">
         <clr-dg-pagination #pagination [clrDgPageSize]="10">
@@ -48,3 +58,4 @@
     </clr-dg-footer>
 </clr-datagrid>
 <app-listpreset (msg)="onMsgChange($event)"></app-listpreset>
+<app-xacnhan (msgChanged)="onReceiceSignal($event)"></app-xacnhan>

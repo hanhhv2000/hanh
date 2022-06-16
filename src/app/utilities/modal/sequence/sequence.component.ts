@@ -2,9 +2,9 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { ToastrService } from 'ngx-toastr';
 import { Subscription } from 'rxjs';
 import { AutofocusDirective } from 'src/app/pages/autofocus.directive';
-import { User } from 'src/app/pages/share-data';
+//import { User } from 'src/app/pages/share-data';
 import { ShareDataService } from 'src/app/pages/share-data.service';
-import { PresetComponent } from '../preset/preset.component';
+//import { PresetComponent } from '../preset/preset.component';
 
 @Component({
   selector: 'app-sequence',
@@ -15,6 +15,7 @@ export class SequenceComponent implements OnInit {
   @ViewChild(AutofocusDirective) autofocus: AutofocusDirective;
 
   seq = null;
+  title = 'Sequence';
   username: any = [];
   item: any = [];
   name: any;
@@ -23,13 +24,13 @@ export class SequenceComponent implements OnInit {
     private toast: ToastrService,) { }
 
   ngOnInit(): void {
-    //this.open();
+
   }
-  title = 'Sequence';
-  chuoi = 'Preset sẽ được cấu hình'
-  show = false;
-  selected = [];
-  user: User;
+
+  // chuoi = 'Preset sẽ được cấu hình'
+  // show = false;
+  // selected = [];
+  // user: User;
   message = '';
   open() {
     // this.show = true;
@@ -67,7 +68,6 @@ export class SequenceComponent implements OnInit {
   }
   onMessageChange(item: any) {
     this.item = [];
-
     this.item = item;
     // console.log(this.item);
   }
