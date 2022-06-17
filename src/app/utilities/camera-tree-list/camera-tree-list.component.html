@@ -1,10 +1,16 @@
 <clr-tree>
   <clr-tree-node *ngFor="let group of cameraGroups" [(clrExpanded)]="group.expanded">
     <clr-icon shape="organization"></clr-icon>
-    {{group.orgId}}
+    <div>{{group.orgId}}</div>
+
     <clr-tree-node *ngFor="let camera of group.cameras" draggable="true" (dragstart)="onDrag($event, camera)">
-      <clr-icon shape="video-camera" size="12"></clr-icon>
-      {{camera.cameraId}}
+      <clr-icon shape="video-camera" [ngClass]="getHlsColorClass(camera)"></clr-icon>
+      <div class="camera-name" [title]="camera.cameraId">{{camera.cameraId}}</div>
+
+      <div class="status-wrapper">
+        <div class="status-indicator" [ngClass]="getRecordingAndWsColorClass(camera, 'recording')" title="File recording"></div>
+        <div class="status-indicator" [ngClass]="getRecordingAndWsColorClass(camera, 'ws')" title="Web socket streaming"></div>
+      </div>
     </clr-tree-node>
   </clr-tree-node>
 </clr-tree>

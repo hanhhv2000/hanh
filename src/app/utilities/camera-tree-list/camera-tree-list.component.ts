@@ -2,6 +2,20 @@ import { Component, OnInit } from '@angular/core';
 
 import { ApiService } from 'src/app/services/api.service';
 
+enum ColorClass {
+  on = 'on',
+  off = 'off',
+  retrying = 'retrying',
+  down = 'down',
+}
+
+enum HlsColorClass {
+  on = 'is-success is-solid',
+  off = 'is-inverse',
+  retrying = 'is-warning is-solid',
+  down = 'is-error is-solid',
+}
+
 @Component({
   selector: 'app-camera-tree-list',
   templateUrl: './camera-tree-list.component.html',
@@ -9,6 +23,8 @@ import { ApiService } from 'src/app/services/api.service';
 })
 export class CameraTreeListComponent implements OnInit {
   cameraGroups: any = [];
+  recordColorClass: string;
+  wsColorClass: string;
 
   constructor(
     private api: ApiService,
@@ -33,11 +49,54 @@ export class CameraTreeListComponent implements OnInit {
         });
       });
     }
+
+    this.recordColorClass = ColorClass.off;
+    this.wsColorClass = ColorClass.retrying;
   }
 
   onDrag(event: any, camera: any) {
     event.dataTransfer.setData('item', JSON.stringify(camera));
     console.log(event, camera);
+  }
+
+  getHlsColorClass(camera: any) {
+    switch (camera.output.hls?.status) {
+      case 1:
+        return HlsColorClass.on;
+
+      case 2:
+        return HlsColorClass.off;
+
+      case 3:
+        return HlsColorClass.retrying;
+
+      case 4:
+        return HlsColorClass.down;
+
+      default:
+        return HlsColorClass.off;
+    }
+  }
+
+  getRecordingAndWsColorClass(camera: any, type: string) {
+    const service = type === 'recording' ? camera.output.file : camera.output.ws;
+
+    switch (service?.status) {
+      case 1:
+        return ColorClass.on;
+
+      case 2:
+        return ColorClass.off;
+
+      case 3:
+        return ColorClass.retrying;
+
+      case 4:
+        return ColorClass.down;
+
+      default:
+        return ColorClass.off;
+    }
   }
 
 }

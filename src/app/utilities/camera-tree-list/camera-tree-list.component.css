@@ -6,3 +6,54 @@
 :host ::ng-deep .clr-tree-node .clr-tree-node-content-container:focus {
   outline: none;
 }
+
+:host ::ng-deep .clr-treenode-children .clr-treenode-content:hover .status-wrapper {
+  visibility: visible;
+}
+
+.camera-name {
+  margin-right: 4px;
+  text-overflow: ellipsis;
+  width: calc(100% - 44px);
+}
+
+.status-wrapper {
+  display: flex;
+  justify-content: space-around;
+  visibility: hidden;
+  width: 40px;
+}
+
+.status-indicator {
+  border-radius: 50%;
+  cursor: default;
+  height: 11px;
+  width: 11px;
+}
+
+.status-indicator:first-of-type {
+  margin-left: 3px;
+}
+
+.status-indicator:last-of-type {
+  margin-right: 3px;
+}
+
+.status-indicator.on {
+  background-color: #61b715;
+  border: 1px solid #61b715;
+}
+
+.status-indicator.off {
+  border: 1px solid #fff;
+}
+
+.status-indicator.retrying {
+  background-color: #fdd008;
+  border: 1px solid #fdd008;
+}
+
+.status-indicator.down {
+  background-color: #f55047;
+  border: 1px solid #f55047;
+}
