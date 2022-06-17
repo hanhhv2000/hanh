@@ -2,6 +2,8 @@ import { Injectable } from '@angular/core';
 import axios from 'axios';
 import { sha256 } from 'js-sha256';
 
+import { ICameraInfo } from '../interfaces/camera-info';
+
 import { AppConfigService } from './app-config.service';
 import { AuthService } from './auth.service';
 
@@ -22,8 +24,16 @@ export class ApiService {
 
   private cameraUrls = {
     common: '/cameras',
+    commonById: '/cameras/{1}',
     getAllWithoutServicesStatus: '/cameras/all',
     getStatus: '/cameras/status',
+  };
+
+  private cameraGroupUrls = {
+    common: '/camera-group',
+    commonById: '/camera-group/{1}',
+    getAll: '/camera-groups',
+    assignCamerasToGroup: '/camera-group/{1}/cameras',
   };
 
   private favoriteUrls = {
@@ -37,8 +47,21 @@ export class ApiService {
     commonById: '/meta/{1}',
   };
 
+  private organizationUrls = {
+    common: '/auth/organization',
+    commonById: '/auth/organization/{1}',
+    getAll: '/auth/organizations',
+  };
+
+  private permissionUrls = {
+    common: '/auth/permission',
+    commonById: '/auth/permission/{1}',
+    getAll: '/auth/permissions',
+  };
+
   private roleUrls = {
     common: '/auth/role',
+    commonById: '/auth/role/{1}',
     getAll: '/auth/roles',
     getAllWithPermissions: '/auth/roles/permissions',
     assignPermissionsToRole: '/auth/role/{1}/permissions',
@@ -119,6 +142,12 @@ export class ApiService {
 
   // ---------------------------------------- CAMERA APIS ----------------------------------------
 
+  public async createCamera(cameraInfo: ICameraInfo) {
+    const result = await this.post(this.cameraUrls.common, cameraInfo);
+
+    return result.data;
+  }
+
   public async getAllCameras(asTree: boolean) {
     const query = {
       orgId: this.auth.userInfo.orgId,
@@ -129,6 +158,10 @@ export class ApiService {
     return result.data;
   }
 
+  /**
+   * @deprecated Use getAllCameras instead.
+   * @returns Response body.
+   */
   public async getAllCamerasWithoutServicesStatus() {
     const query = {
       orgId: this.auth.userInfo.orgId,
@@ -138,11 +171,76 @@ export class ApiService {
     return result.data;
   }
 
+  /**
+   * @deprecated Use getAllCameras instead.
+   * @returns Response body.
+   */
   public async getStatusOfAllCameras() {
     const query = {
       orgId: this.auth.userInfo.orgId,
     };
     const result = await this.get(this.cameraUrls.getStatus, query);
+
+    return result.data;
+  }
+
+  public async updateCamera(cameraInfo: ICameraInfo) {
+    const url = this.generateUrlWithParams(this.cameraUrls.commonById, cameraInfo.cameraId);
+    const result = await this.put(url, cameraInfo);
+
+    return result.data;
+  }
+
+  public async deleteCamera(cameraId: string, force: boolean) {
+    const url = this.generateUrlWithParams(this.cameraUrls.commonById, cameraId);
+    const query = force ? { force } : null;
+    const result = await this.delete(url, query);
+
+    return result.data;
+  }
+
+  // ---------------------------------------- CAMERA GROUP APIS ----------------------------------------
+
+  public async createCameraGroup(name: string, description: string) {
+    const data = {
+      name,
+      description,
+    };
+    const result = await this.post(this.cameraGroupUrls.common, data);
+
+    return result.data;
+  }
+
+  public async getAllCameraGroups() {
+    const result = await this.get(this.cameraGroupUrls.getAll);
+
+    return result.data;
+  }
+
+  public async updateCameraGroup(groupId: string, name: string, description: string) {
+    const data = {
+      name,
+      description,
+    };
+    const url = this.generateUrlWithParams(this.cameraGroupUrls.commonById, groupId);
+    const result = await this.put(url, data);
+
+    return result.data;
+  }
+
+  public async assignCamerasToGroup(groupId: string, cameraIds: string[]) {
+    const data = {
+      cameraIds,
+    };
+    const url = this.generateUrlWithParams(this.cameraGroupUrls.assignCamerasToGroup, groupId);
+    const result = await this.put(url, data);
+
+    return result.data;
+  }
+
+  public async deleteCameraGroup(groupId: string) {
+    const url = this.generateUrlWithParams(this.cameraGroupUrls.commonById, groupId);
+    const result = await this.delete(url);
 
     return result.data;
   }
@@ -217,6 +315,114 @@ export class ApiService {
     return result.data;
   }
 
+  // ---------------------------------------- ORGANIZATION APIS ----------------------------------------
+
+  public async createOrganization(
+    organizationId: string,
+    parentCode: string,
+    description: string,
+    address: string,
+    lat: string,
+    lng: string
+  ) {
+    const data = {
+      orgId: organizationId,
+      parentCode,
+      orgDescription: description,
+      address,
+      lat,
+      lng,
+    };
+    const result = await this.post(this.organizationUrls.common, data);
+
+    return result.data;
+  }
+
+  public async getAllOrganizations() {
+    const result = await this.get(this.organizationUrls.getAll);
+
+    return result.data;
+  }
+
+  public async updateOrganization(
+    organizationId: string,
+    parentCode: string,
+    description: string,
+    address: string,
+    lat: string,
+    lng: string,
+    status: string
+  ) {
+    const data = {
+      parentCode,
+      orgDescription: description,
+      address,
+      lat,
+      lng,
+      status,
+    };
+    const url = this.generateUrlWithParams(this.organizationUrls.commonById, organizationId);
+    const result = await this.put(url, data);
+
+    return result.data;
+  }
+
+  public async deleteOrganization(organizationId: string) {
+    const url = this.generateUrlWithParams(this.organizationUrls.commonById, organizationId);
+    const result = await this.delete(url);
+
+    return result.data;
+  }
+
+  // ---------------------------------------- PERMISSION APIS ----------------------------------------
+
+  public async createPermission(
+    permissionId: string,
+    permissionDescription: string,
+    api: string,
+    assetType: string
+  ) {
+    const data = {
+      permissionId,
+      permissionDescription,
+      api,
+      assetType,
+    };
+    const result = await this.post(this.permissionUrls.common, data);
+
+    return result.data;
+  }
+
+  public async getAllPermissions() {
+    const result = await this.get(this.permissionUrls.getAll);
+
+    return result.data;
+  }
+
+  public async updatePermission(
+    permissionId: string,
+    permissionDescription: string,
+    api: string,
+    assetType: string
+  ) {
+    const data = {
+      permissionDescription,
+      api,
+      assetType,
+    };
+    const url = this.generateUrlWithParams(this.permissionUrls.commonById, permissionId);
+    const result = await this.put(url, data);
+
+    return result.data;
+  }
+
+  public async deletePermission(permissionId: string) {
+    const url = this.generateUrlWithParams(this.permissionUrls.commonById, permissionId);
+    const result = await this.delete(url);
+
+    return result.data;
+  }
+
   // ---------------------------------------- ROLE APIS ----------------------------------------
 
   public async createRole(
@@ -236,11 +442,29 @@ export class ApiService {
     return result.data;
   }
 
-  public async getAllRoles(isTree: boolean) {
+  public async getAllRoles(asTree: boolean) {
     const query = {
-      tree: +isTree,
+      tree: +asTree,
     };
     const result = await this.get(this.roleUrls.getAll, query);
+
+    return result.data;
+  }
+
+  public async updateRole(roleId: string, roleDescription: string, isDefault: boolean) {
+    const data = {
+      roleDescription,
+      isDefault,
+    };
+    const url = this.generateUrlWithParams(this.roleUrls.commonById, roleId);
+    const result = await this.put(url, data);
+
+    return result.data;
+  }
+
+  public async deleteRole(roleId: string) {
+    const url = this.generateUrlWithParams(this.roleUrls.commonById, roleId);
+    const result = await this.delete(url);
 
     return result.data;
   }
@@ -310,6 +534,15 @@ export class ApiService {
     return result.data;
   }
 
+  public async getAllUsers(asTree: boolean) {
+    const query = {
+      tree: +asTree,
+    };
+    const result = await this.get(this.userUrls.getAll, query);
+
+    return result.data;
+  }
+
   public async getUserByUsername(username: string) {
     const url = this.generateUrlWithParams(this.userUrls.commonWithUsername, username);
     const result = await this.get(url);
@@ -317,7 +550,27 @@ export class ApiService {
     return result.data;
   }
 
-  // ---------------------------------------- PRIVATE REGION ----------------------------------------
+  public async changePassword(username: string, oldPassword: string, newPassword: string) {
+    const data = {
+      oldPassword: sha256(oldPassword),
+      newPassword: sha256(newPassword),
+    };
+    const url = this.generateUrlWithParams(this.userUrls.changePassword, username);
+    const result = await this.put(url, data);
+
+    return result.data;
+  }
+
+  public async deleteUser(username: string) {
+    const url = this.generateUrlWithParams(this.userUrls.commonWithUsername, username);
+    const result = await this.delete(url);
+
+    return result.data;
+  }
+
+  /************************************************************************************************
+   *                                          PRIVATE REGION
+   ************************************************************************************************/
 
   /**
    * @param url {string}
@@ -385,7 +638,7 @@ export class ApiService {
 
   /**
    * @param query {any} { key1: value1, key2: value2, ... }
-   * @returns Query string
+   * @returns Query string `?key1=value1&key2=value2...`
    */
   private generateQueryString(query: any): string {
     const queryArr = [];
