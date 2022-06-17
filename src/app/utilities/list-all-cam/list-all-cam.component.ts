@@ -17,6 +17,7 @@ export class ListAllCamComponent implements OnInit {
   }
   onDrag(ev, item) {
     ev.dataTransfer.setData("item", JSON.stringify(item));
+    ev.dataTransfer.effectAllowed = "copyMove";
     //console.log(ev, item);
   }
 }

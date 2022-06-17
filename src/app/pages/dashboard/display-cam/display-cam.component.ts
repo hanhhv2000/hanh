@@ -1,25 +1,20 @@
-import { AfterViewInit, Component, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { CompactType, DisplayGrid, GridsterConfig, GridsterItem, GridsterItemComponentInterface, GridType } from 'angular-gridster2';
-//import { Alert } from 'selenium-webdriver';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { GridsterConfig, GridsterItem, GridsterItemComponentInterface, GridType } from 'angular-gridster2';
 import '@cds/core/icon/register.js';
-//import { ClarityIcons, userIcon } from '@cds/core/icon';
 import { ApiService } from 'src/app/services/api.service';
 import { Subscription } from 'rxjs';
-import { CameraStatusEnum, Config_Cam, resize_scr, ShareData, share_layoutConfigCam, spiner_sig, User } from '../../share-data';
+import { CameraStatusEnum, Config_Cam, resize_scr, share_layoutConfigCam, spiner_sig, User } from '../../share-data';
 import { ShareDataService } from '../../share-data.service';
 import { ToastrService } from 'ngx-toastr';
-//import { Router } from '@angular/router';
 import { FloatingActionButton } from 'ng-floating-action-menu';
 import { LayoutComponent } from 'src/app/utilities/modal/layout/layout.component';
 import { AuthService } from 'src/app/services/auth.service';
-import { PresetComponent } from 'src/app/utilities/modal/preset/preset.component';
+//import { PresetComponent } from 'src/app/utilities/modal/preset/preset.component';
 import { DialogService } from 'src/app/services/dialog.service';
 import { CamStatusManagerService } from 'src/app/services/cam-status-manager.service';
-//import { identifierModuleUrl } from '@angular/compiler';
-import { SequenceComponent } from 'src/app/utilities/modal/sequence/sequence.component';
-//import { stringify } from 'querystring';
+//import { SequenceComponent } from 'src/app/utilities/modal/sequence/sequence.component';
 import { SequenceAppComponent } from 'src/app/utilities/modal/sequence-app/sequence-app.component';
-//import { parse } from 'path';
+
 declare global {
   interface Window {
     display_cam_global_this: any;
@@ -42,8 +37,8 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   // options: GridsterConfig;
   //@ViewChild(LayoutComponent) mymodal: LayoutComponent;
   @ViewChild('layoutModal') modal: LayoutComponent;
-  @ViewChild(PresetComponent) modalPreset: PresetComponent;
-  @ViewChild(SequenceComponent) modalSeq: SequenceComponent;
+  // @ViewChild(PresetComponent) modalPreset: PresetComponent;
+  // @ViewChild(SequenceComponent) modalSeq: SequenceComponent;
   @ViewChild(SequenceAppComponent) modalSeqApp: SequenceAppComponent;
 
   // user: User = { firstName: "Joe", lastName: "Smith" };
@@ -78,23 +73,23 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         window.display_cam_global_this.modalHit();
       }
     },
+    // {
+    //   iconClass: 'ion-social-facebook',
+    //   label: 'Cấu hình Preset',
+    //   onClick: function () {
+    //     window.display_cam_global_this.modalHitpreset();
+    //   }
+    // },
+    // {
+    //   iconClass: 'ion-refresh',
+    //   label: 'Sequence',
+    //   onClick: function () {
+    //     window.display_cam_global_this.modalHitSequence();
+    //   }
+    // },
     {
-      iconClass: 'ion-social-facebook',
-      label: 'Cấu hình Preset',
-      onClick: function () {
-        window.display_cam_global_this.modalHitpreset();
-      }
-    },
-    {
-      iconClass: 'ion-social-linkedin',
-      label: 'Sequence',
-      onClick: function () {
-        window.display_cam_global_this.modalHitSequence();
-      }
-    },
-    {
-      iconClass: 'ion-social-linkedin',
-      label: 'Thực hiện tuần tự Preset',
+      iconClass: 'ion-loop',
+      label: 'Thực hiện Sequence',
       onClick: function () {
         window.display_cam_global_this.modalHitSequenceApp();
       }
@@ -115,7 +110,8 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       label: 'Nút chính',
       iconClass: 'ion-plus-round',
       activeIconClass: 'ion-close-round',
-      toggle: 'click',
+      toggle: 'hover',
+      // toggle: 'click',
       buttons: this.buttons
     };
   }
@@ -163,13 +159,13 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   public modalHit(): void {
     this.modal.open(this.user);
   }
-  public modalHitpreset(): void {
-    this.modalPreset.open(this.user);
+  // public modalHitpreset(): void {
+  //   this.modalPreset.open(this.user);
 
-  }
-  public modalHitSequence(): void {
-    this.modalSeq.open();
-  }
+  // }
+  // public modalHitSequence(): void {
+  //   this.modalSeq.open();
+  // }
   public modalHitSequenceApp(): void {
     this.modalSeqApp.open();
   }
@@ -182,6 +178,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     await this.ReceivePreset();
     await this.GridResize();
     await this.GridDefault();
+    await this.UpdateFavoriteLayout();
 
   }
   ngAfterViewInit() {
@@ -200,6 +197,13 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       }
     });
     //this.ser.()
+  }
+  UpdateFavoriteLayout() {
+    this.subscription = this.ser.subscribe("UpdateFavoriteLayout", msg => {
+      if (msg !== null || msg !== undefined) {
+        console.log(msg)
+      }
+    });
   }
   async saveFavorite(ten: any) {
     let id = this.sharedData.Id + '_' + this.ser.convertViToEn(ten);
@@ -231,6 +235,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.ccid.listOfCurrentCCID = [];
       this.ccid.queueOfRestartingCCID = [];
       this.sharedData = msg
+      this.onClearPreset();
       this.GridData(this.sharedData);
       // console.log(this.sharedData);
     });
@@ -240,8 +245,11 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       // console.log(msg);
       if (msg !== null) {
         this.time = false;
-        // this.onClearPreset();
-        // this.onShowPreset(msg['preset'][0]);
+        this.ser.transferData('transferTimer', true);
+        setTimeout(() => {
+          this.refresh_size();
+        }, 300);
+        //   this.refresh_size();
         this.startTimer(msg['time'], msg['preset']);
       }
     });
@@ -266,21 +274,14 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         this.timeLeft--;
       } else { //       this.timeLeft == 0
         if (i < preset.length) {
-          this.onClearPreset();
-          setTimeout(() => {
-            this.timeLeft = parseInt(time);
-            this.onShowPreset(preset[i]);
-            i++;
-          }, 500);
-        }
-        else {
-          i = 0;
           this.timeLeft = parseInt(time);
+          this.onClearPreset();
+          this.onShowPreset(preset[i]);
+          i++;
+          if (i > preset.length - 1)
+            i = 0;
         }
-        //   this.time = true;
-        //   clearInterval(this.interval);
-        //   // this.interval.unsubscribe();
-        // }
+
       }
 
     }, 1000);
@@ -291,6 +292,11 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   stopTimer() {
     clearInterval(this.interval);
+    this.onClearPreset();
+    this.GridDefault();
+    this.ser.transferData('transferTimer', false);
+    this.refresh_size();
+
     this.time = true;
   }
   pauseTimer() {
@@ -312,13 +318,13 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.sig_resize = msg
       //      console.log(this.sig_resize);
       setTimeout(() => {
-        this.refresh_size(this.sig_resize);
-      }, 100);
+        this.refresh_size();
+      }, 500);
 
     });
 
   }
-  refresh_size(s) {
+  refresh_size() {
     // console.log(s);
     this.options.api.resize();
     if (this.options.api) {
@@ -564,11 +570,10 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   layoutmodalHit(element) {
     console.log(element);
   }
-  drop(ev) {
+  drop(ev, target) {
     ev.preventDefault();
-
+    //  console.log(target);
     var item = JSON.parse(ev.dataTransfer.getData("item"));
-
     // if (item.output.hls.enable && item.output.hls.status == CameraStatusEnum.running) {
     setTimeout(() => {
       this.addItem(item);
@@ -613,18 +618,26 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     });
     return isNew;
   }
-  allowDrop(ev) {
+  allowDrop(ev, idx) {
     ev.preventDefault();
-    // console.log(ev)
+    ev.dataTransfer.dropEffect = "copy"
+    this.idx = '';
+    // console.log(index);
+    this.idx = idx;
+    console.log(idx)
+  }
+  allow_Drop(ev) {
+    ev.preventDefault();
+    // console.log(idx)
   }
   ListOutHover(index) {
     // let c = document.getElementsByClassName('ng_' + Id);
-    this.idx = '';
+    // this.idx = '';
+    // // console.log(index);
+    // this.idx = index;
+    // // if (c.length > 0)
+    // //   c[0].setAttribute('style', 'visibility:visible');
     // console.log(index);
-    this.idx = index;
-    // if (c.length > 0)
-    //   c[0].setAttribute('style', 'visibility:visible');
-
 
   }
   trackBy(index: number, item: GridsterItem) {

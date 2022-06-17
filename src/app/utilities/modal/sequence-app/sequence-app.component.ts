@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ToastrService } from 'ngx-toastr';
 import { share_layoutConfigCam } from 'src/app/pages/share-data';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
@@ -16,15 +17,12 @@ export class SequenceAppComponent implements OnInit {
   sequenceApp = [];
   time: number;
   sequenceName: string;
-  constructor(private api: ApiService, private loaddata: ShareDataService) { }
+  constructor(private api: ApiService, private loaddata: ShareDataService, private toast: ToastrService) { }
 
   ngOnInit(): void {
-    //  console.log('asgdfh')
     this.refreshFavorite();
   }
   open() {
-    // this.show = true;
-    // console.log('asgdfh');
     this.seq = 't';
 
   }
@@ -49,19 +47,20 @@ export class SequenceAppComponent implements OnInit {
 
   }
   getdata() {
-
-    this.preset.forEach((el, idx) => {
-      //   console.log(el);
-      if (this.sequenceList.includes(el.Id)) {
-        //let idx = this.username.indexOf(el.Id);
-        // this.selected.push(this.preset[idx]);
-        this.sequenceApp.push(el);
-      }
-    })
-    console.log(this.sequenceApp);
-    let tam = this.dataPreset(this.time, this.sequenceApp);
-    this.loaddata.transferData('transferDataPreset', tam);
-    this.seq = null;
+    if (this.sequenceName !== undefined) {
+      this.preset.forEach((el, idx) => {
+        if (this.sequenceList.includes(el.Id)) {
+          this.sequenceApp.push(el);
+        }
+      })
+      let tam = this.dataPreset(this.time, this.sequenceApp);
+      this.loaddata.transferData('transferDataPreset', tam);
+      this.seq = null;
+    }
+    else
+      this.toast.info('Chưa chọn Sequence để thực hiện!', 'Thông báo', {
+        tapToDismiss: true
+      })
     //}
   }
   dataPreset(tg, data): object {
@@ -69,7 +68,6 @@ export class SequenceAppComponent implements OnInit {
       time: tg,
       preset: data
     }
-
     return item
   }
   onMessageChange(e: any) {
@@ -78,7 +76,9 @@ export class SequenceAppComponent implements OnInit {
       this.sequenceList = e.favoriteList;
       this.time = e.time;
       this.sequenceName = e.sequenceName;
-      // console.log(t);
+      // console.log(this.sequenceName);
     }
+    // console.log(this.sequenceName);
+
   }
 }

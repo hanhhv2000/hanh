@@ -1,5 +1,6 @@
-<gridster [options]="options" style="min-height:100%;" (drop)="drop($event)" (dragover)="allowDrop($event)">
-    <gridster-item [item]="item" *ngFor="let item of dashboard;let idx=index;" (mouseover)="ListOutHover(item.id)">
+<gridster [options]="options" style="min-height:100%;" (drop)="drop($event,this)" (dragover)="allow_Drop($event)">
+    <gridster-item [item]="item" *ngFor="let item of dashboard;let idx=index;" (mouseover)="ListOutHover(item.id)"
+        (dragover)="allowDrop($event,idx)">
         <!-- <gridster-item class="button-holder"> -->
         <app-ivmsplayer *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]">
 
@@ -30,7 +31,7 @@
     [buttons]="buttons">
 </ng-floating-action-menu>
 <app-preset></app-preset>
-<app-sequence></app-sequence>
+<!-- <app-sequence></app-sequence> -->
 <app-sequence-app></app-sequence-app>
 
 <!-- </ng-template> -->

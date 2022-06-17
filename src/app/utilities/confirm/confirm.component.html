@@ -1,72 +1,28 @@
-<!-- <form novalidate #f="ngForm" (ngSubmit)="onSubmit();"> -->
-<clr-modal [(clrModalOpen)]="openModal">
-    <!-- <div class=" modal-title">Edit user</div>
-    <div class="modal-body"> -->
-    <!-- <div *ngIf="openModal" class="modal"> -->
-    <!-- <div class="modal-content"> -->
-    <h3 class="modal-header">
-        <clr-icon shape="success-standard" size="20" class="is-solid"></clr-icon>&nbsp; {{title}}
-    </h3>
-
-    <!-- <p>Bạn có chắc chắn xóa ?</p> -->
-    <!-- </div> -->
-
-    <!--  <div class="modal-body"> -->
-    <!-- <h3 class="modal-body">{{chuoi}}</h3> -->
-    <!-- </div> --> -->
-    <!-- <div class="modal-footer"> -->
-    <div class="modal-footer">
-        <!-- //  <p class="cam">Bạn có chắc chắn xóa ?</p> -->
-        <button type="button" (click)="cancel()" class="btn btn-info-outline">{{s}}</button>
-        <button type="button" (click)="ok()" class="btn btn-primary-outline">Đồng ý</button>
-    </div>
-    <!-- </div> -->
-    <!-- </div> -->
-</clr-modal>
-<!-- </form> -->
-<!-- <div class="main-container">
-    <header class="header">
-       <div class="branding">
-            <a class="nav-link">
-                <span class="title">Clarity</span>
-            </a>
-        </div>
-        <div class="header-nav">
-            <a class="active nav-link nav-text">Home</a>
-        </div> 
-    </header>
-    <div class="content-container">
-        <div class="content-area">-->
-<!-- <cds-modal size="sm">
+<cds-modal _demo-mode class="modal-branding" size="md" aria-labelledby="custom-modal-title" *ngIf="list"
+    (closeChange)="list= null">
     <cds-modal-header>
-        <h3 class="modal-title">{{title}}</h3>
+        <span class="chu" cds-text="section" cds-first-focus id="custom-modal-title">
+            <clr-icon shape="success-standard" size="18" class="is-solid"></clr-icon>&nbsp;Cập nhật
+        </span>
     </cds-modal-header>
-    <cds-modal-content>
-        <cds-icon shape="folder" solid>
-        </cds-icon>
-        <p cds-text="body">{{chuoi}}</p>
+    <cds-modal-content cds-layout="horizontal gap:lg">
+        <form class="clr-form">
+            <clr-input-container>
+                <input clrInput type="text" maxlength="32" placeholder="Nhập tên favorite Layout" name="ten"
+                    [(ngModel)]="ten" size="45" />
+            </clr-input-container>
+
+        </form>
     </cds-modal-content>
-    <cds-modal-actions>
-        <cds-button action="outline" (click)="cancel()">Cancel</cds-button>
-        <cds-button (click)="submit()">OK</cds-button>
+    <cds-modal-actions cds-layout="horizontal gap:md">
+        <div class="btn-group btn-outline-primary btn-sm" style="float:right ;">
+            <button id="edit" class="btn" (click)="list= null">
+                <clr-icon shape="vmw-app"></clr-icon>
+                Bỏ qua
+            </button>
+            <button id="delete" class="btn" (click)="onUpdate();">
+                <clr-icon shape="success-standard"></clr-icon>&nbsp;OK
+            </button>
+        </div>
     </cds-modal-actions>
-</cds-modal> -->
-<!--</div>
-  </div> -->
-<!-- <div class="modal">
-    <div class="modal-header">
-        <div [innerHTML]="insideHTML"></div>
-    </div>
-
-    <div class="modal-body">
-        Rename {{oldname}}
-        <input type="text" (change)="newname = $event.target.value;" />
-        <div [innerHTML]="insideHTML"></div>
-    </div>
-    <div class="modal-footer">
-        <button type="button" (click)="ok()">OK</button>
-        <button type="button" (click)="cancel()">Cancel</button>
-    </div>
-
-</div> -->
-<!-- <div class="overlay"></div> -->
+</cds-modal>

@@ -1,6 +1,7 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { Preset } from 'src/app/pages/share-data';
 import { ApiService } from 'src/app/services/api.service';
+import { SequenceComponent } from '../sequence/sequence.component';
 
 @Component({
   selector: 'app-sequence-app-child',
@@ -10,6 +11,7 @@ import { ApiService } from 'src/app/services/api.service';
 export class SequenceAppChildComponent implements OnInit {
   @Input() item: any = [];
   @Output() messageChanged = new EventEmitter<any>();
+  @ViewChild(SequenceComponent) modalSeq: SequenceComponent;
   sequencename: any = [];
   name: any = '';
   singleSelected: any = [];
@@ -21,15 +23,16 @@ export class SequenceAppChildComponent implements OnInit {
     this.refresh_sequence();
   }
   async refresh_sequence() {
-    //this.sequencename = [];
     const res = await this.api.getAllSequences();
-    // console.log(res);
     this.sequencename = res['data'];
 
   }
   selectionChanged(value: any) {
     // console.log(value);
     this.messageChanged.next(value);
+  }
+  onAdd() {
+    this.modalSeq.open();
   }
 
 }

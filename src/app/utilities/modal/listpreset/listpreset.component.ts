@@ -82,7 +82,7 @@ export class ListpresetComponent implements OnInit {
 
 
   }
-  async savedata() {
+  async savedataSequence() {
 
     // console.log(str);
     if (this.ten === undefined || this.ten === null || this.item.length === 0 || this.time === null) {
@@ -96,13 +96,13 @@ export class ListpresetComponent implements OnInit {
         const res = await this.api.createUpdateSequence(str, this.ten, '', '', parseInt(this.time), this.item);
         //console.log(res);
         if (res.code === 1) {
-          this.toast.success('Tạo mới thành công', 'Thông báo', {
+          this.toast.success(this.title + ' thành công !', 'Thông báo', {
             tapToDismiss: true
           });
           this.msg.emit(true);
         }
         else
-          this.toast.info('Tạo mới không thành công!', 'Thông báo', {
+          this.toast.info(this.title + ' không thành công!', 'Thông báo', {
             tapToDismiss: true
           });
       }

@@ -4,11 +4,9 @@ import "@cds/core/button/register";
 import "@cds/core/modal/register";
 import "@cds/core/tag/register";
 import { fromEvent, Observable, Subscription } from 'rxjs';
+import { ShareDataService } from 'src/app/pages/share-data.service';
 
 //import { Resizable } from 'angular-gridster2';
-
-
-
 
 @Component({
   selector: 'app-confirm',
@@ -17,7 +15,7 @@ import { fromEvent, Observable, Subscription } from 'rxjs';
 })
 export class ConfirmComponent implements OnInit {
 
-  constructor() { }
+  constructor(private load: ShareDataService) { }
   // @Input('openModal') openModal: boolean;
   @Output() onOK: EventEmitter<boolean> = new EventEmitter();
   title: string = 'Thông báo?';
@@ -29,29 +27,23 @@ export class ConfirmComponent implements OnInit {
   @Output() close = new EventEmitter<string>();
   newname = "";
   d: any = [];
-  insideHTML = `<p>
-  abcxyz
-</p>`
-  s = 'Bỏ qua';
-  x = 'Xác nhận';
+  list = null;
+  ten: string = '';
+  favoriteList: any;
+  IdLayout: string = '';
   ngOnInit(): void {
-    // this.resizeObservable$ = fromEvent('clr-modal', 'resize')
-    // this.resizeSubscription$ = this.resizeObservable$.subscribe(evt => { });
-    //this.newname = this.oldname;
+
   }
 
   openModal = false;
   //btnText = 'OK!';
-  open(str: string) {
-    this.openModal = true;
-    // this.user = Object.create(user); // clone the user (we don't want to modify the original in the dialog)
-    // console.log(str);
-    this.newname = str;
-    // setTimeout(() => {
-    //   if (this.autofocus) {
-    //     this.autofocus.setFocus();
-    //   }
-    // }, 0.1);
+  open(lst: any) {
+    this.list = 'u';
+    //this.newname = str;
+    console.log(lst);
+    this.ten = lst.Name;
+    this.IdLayout = lst.Id;
+    this.favoriteList = lst;
   }
   ok() {
     // this.d[0]='true';
@@ -67,6 +59,9 @@ export class ConfirmComponent implements OnInit {
     this.openModal = false;
 
     //this.close.emit(null);
+  }
+  onUpdate() {
+    this.load.transferData('UpdateFavoriteLayout', this.favoriteList);
   }
   // onSubmit() {
   //   this.onOK.emit(true);

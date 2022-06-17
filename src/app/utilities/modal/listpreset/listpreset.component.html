@@ -21,8 +21,11 @@
     </cds-modal-content>
     <cds-modal-actions cds-layout="horizontal gap:md">
         <!-- <cds-button action="outline">Cancel</cds-button> -->
-        <cds-button (click)="savedata();" size="sm">
+        <cds-button (click)="savedataSequence();" size="sm">
             <cds-icon shape="plus"></cds-icon>&nbsp;{{btn_title}}
+        </cds-button>
+        <cds-button (click)="lst= null" size="sm">
+            <cds-icon shape="window-close"></cds-icon>&nbsp;Đóng
         </cds-button>
     </cds-modal-actions>
 </cds-modal>
