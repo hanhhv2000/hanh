@@ -39,7 +39,7 @@ import {
   videoCameraIcon,
   plusIcon,
   vmwAppIcon,
-  playIcon
+  playIcon,storageIcon
 } from '@cds/core/icon';
 import '@cds/core/alert/register.js';
 import "@cds/core/modal/register";
@@ -61,7 +61,7 @@ import { SequenceAppChildComponent } from './modal/sequence-app-child/sequence-a
 
 
 ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, userIcon, boltIcon,
-  fileIcon, rewindIcon, plusCircleIcon, videoCameraIcon, plusIcon, vmwAppIcon, playIcon,
+  fileIcon, rewindIcon, plusCircleIcon, videoCameraIcon, plusIcon, vmwAppIcon, playIcon,storageIcon,
   sadFaceIcon, shieldIcon, certificateIcon, bugIcon, folderIcon, mapIcon,
   lineChartIcon,
   dashboardIcon);

@@ -577,16 +577,15 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     // if (item.output.hls.enable && item.output.hls.status == CameraStatusEnum.running) {
     setTimeout(() => {
       this.addItem(item);
-      this.ccid.listOfCurrentCCID.push(item.cameraId)
+      this.ccid.listOfCurrentCCID.push(item.cameraId);
       // console.log(this.ccid.listOfCurrentCCID)
-    }, 300);
+    }, 100);
     // } else {
     //   this.toast.info("Service HLS không kích hoạt", "Không xem được stream");
     // }
     // console.log(item, this.dashboard, this.playerConfig);
   }
   addItem(item) {
-
     if (this.isNewItem(item) === true) {
       if (this.playerConfig[this.idx] === '') {
         this.playerConfig[this.idx] = {
@@ -645,10 +644,8 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     return item.id;
   }
   rmClick(index) {
-
-    // console.log(this.playerConfig);
+   console.log(index);
     if (index > -1) {
-
       let tam = this.playerConfig[index];
       this.ccid.listOfCurrentCCID.splice(this.ccid.listOfCurrentCCID.indexOf(tam), 1);
       this.playerConfig[index] = '';

@@ -26,6 +26,7 @@ export class ListpresetComponent implements OnInit {
   max: number = 3600;
   min: number = 5
   subscription: Subscription;
+  shape :string;
 
   //options$: Observable<ConfirmOptions>;
 
@@ -56,6 +57,7 @@ export class ListpresetComponent implements OnInit {
     this.lst = 'tttttttttttttttttttt';
     this.title = prt.title;
     this.btn_title = prt.btn_title;
+    this.shape = prt.shape;
     this.prt = Object.create(prt); // clone the user (we don't want to modify the original in the dialog)
     // console.log(prt);
     if (prt !== null) {
@@ -63,6 +65,8 @@ export class ListpresetComponent implements OnInit {
       this.ten = prt['data'].sequenceName;
       this.time = parseInt(prt['data'].time);
     }
+    // else
+    // this.shape ='storage';
     setTimeout(() => {
       if (this.autofocus) {
         this.autofocus.setFocus();

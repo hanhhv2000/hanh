@@ -64,7 +64,9 @@ export class ChildsequenceComponent implements OnInit {
       title: 'Sửa sequence',
       data: e,
       time: e['time'],
-      btn_title: 'Cập nhật'
+      btn_title: 'Cập nhật',
+      shape :'storage'
+
     }
     this.preset = tam;
     this.modalPreset.open(this.preset);
@@ -74,7 +76,8 @@ export class ChildsequenceComponent implements OnInit {
       title: 'Thêm mới sequence',
       data: [],
       time: 0,
-      btn_title: 'Lưu'
+      btn_title: 'Lưu',
+      shape :'plus'
     }
     this.preset = tam;
     this.modalPreset.open(this.preset);

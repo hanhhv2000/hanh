@@ -13,7 +13,7 @@
             </div>
         </ng-template>
 
-        <cds-icon shape="window-close" status="info" solid *ngIf="playerConfig[idx] !== ''" (click)="rmClick(item.id)"
+        <cds-icon shape="window-close" status="info" solid *ngIf="playerConfig[idx] !== ''" (click)="rmClick(idx)"
             style="width:10px; height:10px; background:#bfbfbf; position: absolute; top: 0; right: 0; z-index: 1000;">
         </cds-icon>
 
