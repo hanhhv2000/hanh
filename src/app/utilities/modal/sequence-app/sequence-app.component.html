@@ -9,13 +9,13 @@
         <app-sequence-app-child (messageChanged)="onMessageChange($event)"></app-sequence-app-child>
     </cds-modal-content>
     <cds-modal-actions cds-layout="horizontal gap:md">
-        <!-- <cds-button action="outline">Cancel</cds-button> -->
-
-        <cds-button (click)="seq= null" size="sm" class="btn-outline-primary">
-            <cds-icon shape="window-close"></cds-icon>&nbsp; Đóng
-        </cds-button>
-        <cds-button (click)="getdata()" size="sm">
-            <cds-icon shape="play" solid></cds-icon>&nbsp; Chạy tuần tự
-        </cds-button>
+        <div style="float:right ;">
+            <button (click)="seq= null" class="btn btn-info btn-sm">
+                <cds-icon shape="window-close" status="info" solid></cds-icon>&nbsp;Đóng
+            </button>
+            <button (click)="getdata()" class="btn btn-success btn-sm">
+                <cds-icon shape="play" solid status="warning" solid></cds-icon>&nbsp;Chạy tuần tự
+            </button>
+        </div>
     </cds-modal-actions>
 </cds-modal>

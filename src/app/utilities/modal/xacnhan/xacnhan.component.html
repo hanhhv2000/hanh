@@ -7,23 +7,19 @@
     </cds-modal-header>
     <cds-modal-content cds-layout="horizontal gap:lg">
 
-        <clr-icon shape="warning-standard" size="14" class="is-solid"></clr-icon>&nbsp; {{modalContent}}
+        <cds-icon shape="warning-standard" size="md" solid status="warning"></cds-icon>&nbsp;
+        {{modalContent}}
 
         <!-- <span *ngFor=" let sel of selected" [Id]="sel.Id">{{sel.Id}}</span> -->
     </cds-modal-content>
     <cds-modal-actions cds-layout="horizontal gap:md">
-        <!-- <cds-button action="outline">Cancel</cds-button> -->
-        <!-- <cds-button (click)="savedata();" size="sm">
-            <cds-icon shape="plus"></cds-icon>&nbsp;{{btn_title}}
-        </cds-button> -->
-        <div class="btn-group btn-outline-primary btn-sm" style="float:right ;">
-
-            <button id="edit" class="btn" (click)="list= null">
-                <clr-icon shape="vmw-app"></clr-icon>
+        <div style="float:right ;">
+            <button id="edit" class="btn btn-info btn-sm" (click)="list= null">
+                <cds-icon shape="vmw-app" status="info" solid></cds-icon>
                 Bỏ qua
             </button>
-            <button id="delete" class="btn" (click)="onDelete();">
-                <clr-icon shape="success-standard"></clr-icon>&nbsp;Xác nhận
+            <button id="delete" class="btn btn-success btn-sm" (click)="onDelete();">
+                <cds-icon shape="success-standard" status="warning" solid></cds-icon>&nbsp;Đồng ý
             </button>
         </div>
     </cds-modal-actions>

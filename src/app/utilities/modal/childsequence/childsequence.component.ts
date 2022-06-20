@@ -2,9 +2,9 @@ import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angu
 import { ToastrService } from 'ngx-toastr';
 import { Preset, User } from 'src/app/pages/share-data';
 import { ApiService } from 'src/app/services/api.service';
-import { AuthService } from 'src/app/services/auth.service';
+//import { AuthService } from 'src/app/services/auth.service';
 import { ListpresetComponent } from '../listpreset/listpreset.component';
-import { PresetComponent } from '../preset/preset.component';
+//import { PresetComponent } from '../preset/preset.component';
 import { XacnhanComponent } from '../xacnhan/xacnhan.component';
 
 @Component({
@@ -61,11 +61,11 @@ export class ChildsequenceComponent implements OnInit {
   onEdit(e) {
     // console.log(e);
     let tam: Preset = {
-      title: 'Sửa sequence',
+      title: 'Cập nhật sequence',
       data: e,
       time: e['time'],
       btn_title: 'Cập nhật',
-      shape :'storage'
+      shape: 'storage'
 
     }
     this.preset = tam;
@@ -77,7 +77,7 @@ export class ChildsequenceComponent implements OnInit {
       data: [],
       time: 0,
       btn_title: 'Lưu',
-      shape :'plus'
+      shape: 'plus'
     }
     this.preset = tam;
     this.modalPreset.open(this.preset);

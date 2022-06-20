@@ -43,13 +43,19 @@ cds-modal-actions {
 cds-modal-actions>cds-button {
     margin: 0 10px 0 10px;
     text-transform: capitalize;
+
 }
+
+/* cds-button {
+    padding: 0rem;
+} */
 
 cds-modal-content {
     color: #ffffff;
     font-size: 9px;
     margin-bottom: 10px;
-
+    --cds-them: rgba(0, 54, 77, 0.3);
+    --background: #000000;
 }
 
 clr-datagrid {
@@ -57,11 +63,11 @@ clr-datagrid {
     --background: #000000;
 }
 
-cds-modal-content {
+/* cds-modal-content {
     --cds-them: rgba(0, 54, 77, 0.3);
     --background: #000000;
-    /* font-size: 10px; */
-}
+   
+} */
 
 clr-dg-action-bar {
     --backdrop-background: #000000;
@@ -74,9 +80,16 @@ clr-dg-action-bar {
 
 .clr-input {
     width: 100%;
-
 }
 
 clr-input-container {
     margin-top: 5px;
+}
+
+.btn {
+    color: aliceblue;
+}
+
+.btn>cds-icon {
+    color: aliceblue;
 }

@@ -49,6 +49,7 @@ cds-modal-actions {
 cds-modal-actions>cds-button {
     margin: 0 10px 0 10px;
     text-transform: capitalize;
+
 }
 
 /* cds-modal-content {
@@ -57,9 +58,9 @@ cds-modal-actions>cds-button {
     margin-bottom: 10px;
 
 } */
-.btn>clr-icon {
+/* .btn>clr-icon {
     color: aliceblue;
-}
+} */
 
 .btn {
     color: aliceblue;

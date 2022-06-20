@@ -11,6 +11,7 @@
     <!-- <clr-dg-column *ngFor="let c of columns" [style.width.%]="c.width">{{c.name}}</clr-dg-column> -->
     <!-- <clr-dg-column class="sua">Sửa</clr-dg-column> -->
     <clr-dg-column [clrDgField]="'sequenceName'" class="width--ten">Tên</clr-dg-column>
+    <clr-dg-column [clrDgField]="'favoriteList.length'" class="width--time">Số preset</clr-dg-column>
     <clr-dg-column [clrDgField]="'time'" class="width--time">Thời gian</clr-dg-column>
     <clr-dg-column [clrDgField]="'note'" class="width--note">Ghi chú</clr-dg-column>
     <clr-dg-placeholder>Không tìm thấy dữ liệu Sequence !</clr-dg-placeholder>
@@ -25,6 +26,7 @@
             </button>
         </clr-dg-action-overflow>
         <clr-dg-cell class="width--ten">{{item.sequenceName}}</clr-dg-cell>
+        <clr-dg-cell class="width--preset">{{item.favoriteList.length}}</clr-dg-cell>
         <clr-dg-cell class="width--time">{{item.time}}</clr-dg-cell>
         <clr-dg-cell class="width--note">{{item.note}}</clr-dg-cell>
     </clr-dg-row>

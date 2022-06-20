@@ -12,20 +12,23 @@
                     size="45" />
             </clr-input-container>
             <clr-input-container>
-                <input clrInput type="number" maxlength="4" max=5 min=3600 placeholder="Nhập thời gian (giây)"
-                    name="time" [(ngModel)]="time" size="60" />
+                <input clrInput type="number" maxlength="4" max=3600 min=5
+                    placeholder="Nhập thời gian (s) min = 5, max=3600" name="time" [(ngModel)]="time" size="60" />
             </clr-input-container>
         </form>
         <app-childlistpreset (messageChanged)="onMessageChange($event)" [item]="items"></app-childlistpreset>
         <!-- <span *ngFor=" let sel of selected" [Id]="sel.Id">{{sel.Id}}</span> -->
     </cds-modal-content>
     <cds-modal-actions cds-layout="horizontal gap:md">
-        <!-- <cds-button action="outline">Cancel</cds-button> -->
-        <cds-button (click)="savedataSequence();" size="sm">
-            <cds-icon shape="{{shape}}"></cds-icon>&nbsp;{{btn_title}}
-        </cds-button>
-        <cds-button (click)="lst= null" size="sm" class="btn-outline-primary">
-            <cds-icon shape="window-close"></cds-icon>&nbsp;Đóng
-        </cds-button>
+        <div style="float:right;">
+            <button id="close" class="btn btn-info btn-sm" (click)="lst= null">
+                <cds-icon shape="window-close" status="info" solid></cds-icon>&nbsp;Đóng
+            </button>
+            <!-- <cds-button action="outline">Cancel</cds-button> -->
+            <button id="save" class="btn btn-primary btn-sm" (click)="savedataSequence();">
+                <cds-icon shape="{{shape}}" status="warning" solid></cds-icon>&nbsp;{{btn_title}}
+            </button>
+
+        </div>
     </cds-modal-actions>
 </cds-modal>

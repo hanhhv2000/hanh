@@ -7,15 +7,21 @@ clr-datagrid {
 }
 
 .width--ten {
-    width: 50% !important;
-    min-width: 50%;
+    width: 40% !important;
+    min-width: 40%;
 
+}
+
+.width--preset {
+    width: 15%;
+    min-width: 15%;
+    text-align: right;
 }
 
 .width--time {
     width: 15%;
     min-width: 15%;
-    text-align: center;
+    text-align: right;
 }
 
 .width--note {
