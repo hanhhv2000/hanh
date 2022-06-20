@@ -1,6 +1,11 @@
 <clr-datagrid [clrDgSingleSelected]="singleSelected" (clrDgSingleSelectedChange)="selectionChanged($event)">
     <clr-dg-action-bar>
-
+        <div class="btn-group btn-outline-primary btn-sm">
+            <button id="edit" class="btn" (click)="onAdd()">
+                <clr-icon shape="plus-circle"></clr-icon>
+                Thêm mới Sequence
+            </button>
+        </div>
     </clr-dg-action-bar>
     <!-- <clr-dg-column *ngFor="let c of columns" [style.width.%]="c.width">{{c.name}}</clr-dg-column> -->
     <!-- <clr-dg-column class="sua">Sửa</clr-dg-column> -->
@@ -23,5 +28,6 @@
         </clr-dg-pagination>
     </clr-dg-footer>
 </clr-datagrid>
+<app-sequence></app-sequence>
 <!-- <app-listpreset (msg)="onMsgChange($event)"></app-listpreset>
 <app-xacnhan (msgChanged)="onReceiceSignal($event)"></app-xacnhan> -->

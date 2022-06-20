@@ -1,87 +1,61 @@
-.overlay {
-    /* detach from document */
-    position: fixed;
+.modal-branding {
+    /* --backdrop-background: #000000; */
+    --background: #21333b;
+    --border-color: #000000;
+    --close-icon-color: #eeeeee;
+    --close-icon-color-hover: #ffffff;
+    --content-box-shadow-color: rgba(0, 54, 77, 0.3);
+    /* --clr-modal-bg-color: var(--clr-color-neutral-0); */
+    --cds-them: rgba(0, 54, 77, 0.3);
+    /* --cds-global-typography-color-400: #ffffff;
+    --cds-global-typography-color-300: #ffffff;
+    --cds-global-typography-color-500: #ffffff;*/
+    --font-size: 10px;
+    --cds-alias-object-interaction-color: #d9d9d9;
+    --cds-alias-object-interaction-color-hover: #ffffff;
 
-    /* ensure in front of rest of page except modal */
-    z-index: 1000;
-
-    /* fill screen to catch mice */
-    top: 0;
-    left: 0;
-    width: 9999px;
-    height: 9999px;
-
-    /* dim screen 20% -- alter to taste */
-    opacity: 0.2;
-    background-color: black;
 }
 
-clr-modal {
-    padding: 0px;
-    max-height: calc(100vh - 225px);
+cds-modal-content {
+    --cds-them: rgba(0, 54, 77, 0.3);
+    --background: #000000;
+    /* font-size: 10px; */
+    margin: 20px 0 10px 0;
+    color: #c2d1f0;
+    font-size: 14px;
+    /* min-width: 400px; */
 }
 
-.modal-title {
-    font-size: smaller;
-    padding: 0px;
+cds-modal-actions {
+    margin-top: 20px;
+    text-transform: capitalize;
+    padding-top: 20px;
 }
 
-.modal {
-    /* detach from rest of the document */
-    position: fixed;
-    /* center */
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-
-    /* ensure in front of rest of page -- increase as needed */
-    z-index: 1001;
-
-    /* visual illusion of being in front -- alter to taste */
-    box-shadow: rgba(0, 0, 0, 0.4) 10px 10px 4px;
-
-    /* visual illusion of being a solid object -- alter to taste */
-    background-color: lightblue;
-    border: 1px solid darkblue;
-
-
-    /* visual preference of don't crowd the contents -- alter to taste */
-    /* padding: 10px; */
+cds-modal-actions>cds-button {
+    margin: 0 10px 0 10px;
+    text-transform: capitalize;
 }
 
-p {
-    margin-top: -30px;
-    margin-right: 128px;
+
+.btn>clr-icon {
+    color: aliceblue;
 }
 
-/* .modal-content {
-    color: #333;
-    background-color: #fff;
-     padding: 25px; 
+.btn {
+    color: aliceblue;
 }
 
-.modal-header {
-    display: flex;
-    padding-bottom: 14px;
-}
+:host::ng-deep span.chu {
+    font: 16px bolder Georgia, serif;
+    text-transform: uppercase;
+    /*margin-top: 5px;*/
+    word-spacing: 3px;
+    letter-spacing: 1px;
+    color: white;
+    /* color: darkcyan; */
 
-.modal-header>h2 {
-    flex: 1;
+    text-shadow: 1px 1px 2px #aeaeb1;
+    margin-top: 0px;
+    /*text-shadow: 0px 0px 1px #003cb3;*/
 }
-
-.modal-header .close {
-    background-color: #fff;
-    font-weight: 100;
-    font-size: 2.5rem;
-    border: 0;
-    border-radius: 999px;
-    padding: 0;
-    margin: 0;
-    line-height: 1rem;
-    height: 4rem;
-    width: 4rem;
-}
-
-.modal-header .close:hover {
-    background-color: #ccc;
-} */

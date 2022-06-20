@@ -8,6 +8,7 @@ import { fromEvent, Observable, Subscription } from 'rxjs';
 import { ConfirmModalComponent } from '../confirm-modal/confirm-modal.component';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from 'src/app/services/auth.service';
+import { XacnhanComponent } from '../modal/xacnhan/xacnhan.component';
 //import { Console } from 'console';
 //import { ClarityModalSer } from '@clr/angular';
 //import { DialogService } from 'dialog-service';
@@ -28,6 +29,7 @@ export class SidebarCamComponent implements OnInit {
   abcxyz
 </p>`
   @ViewChild('confirmModal') modal: ConfirmModalComponent;
+  @ViewChild(XacnhanComponent) modalconfirm: XacnhanComponent;
   modalContent = 'Chắc chắn xóa Layout này?';
   modalTitle = 'Xác nhận';
   openModal = false;
@@ -35,7 +37,7 @@ export class SidebarCamComponent implements OnInit {
   constructor(private api: ApiService, private shareData: ShareDataService
     , private ser: ShareDataService, private toast: ToastrService, private auth: AuthService) { }
   //camUrl: string = this.api.APIUrl;
-  @ViewChild(ConfirmComponent) modal1: ConfirmComponent;
+  @ViewChild(ConfirmComponent) modalUpdate: ConfirmComponent;
   confirm = false;
   name = "old name";
   tenLayout: string = '';
@@ -54,26 +56,8 @@ export class SidebarCamComponent implements OnInit {
     // }
   }
   ngAfterViewInit() {
-    //  await
-    // const el = document.getElementsByTagName("CLR-BUTTON-GROUP")[0];
-    // const tam = el.firstElementChild.getElementsByTagName("BUTTON")[0];
-    //tam.addEventListener('click', this.btn_click.bind(this));
-    // const btn_group = document.getElementsByTagName("CLR-BUTTON-GROUP");
-    // for (var i = 0; i < btn_group.length; i++) {
-    //   let a = btn_group[i].firstElementChild.getElementsByTagName("DIV");
-    //   console.log(a);
-    //   //  a.setAttribute('style', 'width:28px;height:28px');
-    //   let b = btn_group[i].firstElementChild.getElementsByTagName("BUTTON")[0];
-    //   b.setAttribute('style', 'min-width:1.6rem; height:4vh;padding: 0px');
-    //   console.log(b);
-
-    // }
     this.refreshbutton();
-
-
     this.subscription = this.ser.currentSig.subscribe(data => {
-      // var s = Object.keys(data).find((key) => { return data[key] });
-      //  console.log(data);
       this.th = data;
       if (this.th.signal === true) {
         // this.username = [];
@@ -148,11 +132,7 @@ export class SidebarCamComponent implements OnInit {
 
   LayoutToCam(id: string, ten: string, el) {
     let new_data = new share_layoutConfigCam();
-
     let layoutItem: any = this.username;
-    //console.log(layoutItem);
-    // let tam_playCof: any = [];
-    // let t: number = 0;
     for (let i = 0; i < layoutItem.length; i++) {
       if (layoutItem[i].Id === id) {
         new_data.dashboard = layoutItem[i].dashboard;
@@ -165,46 +145,39 @@ export class SidebarCamComponent implements OnInit {
         break;
       }
     }
-
     this.ser.changeDetail(new_data);
   }
   onMouseDown(e: MouseEvent) {
     if (e.detail > 1) e.preventDefault();
   }
   ListOnHover(e, Id) {
-    // let c = document.getElementsByClassName('ng_' + Id);
-    // //console.log(t, str, c);
-    // if (c.length > 0)
-    //   c[0].setAttribute('style', 'visibility:visible');
+
     let c = document.getElementById('ng_' + Id);
     c.style.visibility = 'visible';
 
   }
   ListOutHover(e, Id) {
-    // let c = document.getElementsByClassName('ng_' + Id);
-    // //  console.log(c);
-    // if (c.length > 0)
-    //   c[0].setAttribute('style', 'visibility:hidden');
+
     let c = document.getElementById('ng_' + Id);
     c.style.visibility = 'hidden';
   }
   openmodal(id) {
-    // this.dialog.withConfirm(
-    //   title?: '',           // defaults to 'Confirm?'
-    //   options?: { 
-    //     content?: string 
-    //     acceptButton?: string   // defaults to 'Yes'
-    //     cancelButton?: string   // defaults to 'No
-    //     cancelMessage?: string 
-    // ).subscribe(result => console.log('Confirm:', result));
+
 
   }
-
+  updateLayout(ev: any) {
+    this.modalUpdate.open(ev);
+  }
   deletelayout(s: string) {
-    this.modal.openModal();
+    // this.modal.openModal();
+    this.modalconfirm.open('favorite layout : ' + s);
     this.tenLayout = s;
   }
-
+  onReceiceSignal(e: any) {
+    if (e) {
+      this.del_record(this.tenLayout);
+    }
+  }
   showModal() {
     this.showIt = true;
   }
@@ -230,7 +203,6 @@ export class SidebarCamComponent implements OnInit {
 
   }
   async del_record(LayoutName: string) {
-
     // let tam: boolean = false;
     try {
       const res = await this.api.deleteFavorite(LayoutName);
@@ -357,8 +329,8 @@ export class SidebarCamComponent implements OnInit {
       this.subscription.unsubscribe();
     }
   }
-  onDrag(ev, id) {
-    ev.dataTransfer.setData("id", JSON.stringify(id));
-    // console.log(ev, id, this.username);
-  }
+  // onDrag(ev, id) {
+  //   ev.dataTransfer.setData("id", JSON.stringify(id));
+  //   // console.log(ev, id, this.username);
+  // }
 }

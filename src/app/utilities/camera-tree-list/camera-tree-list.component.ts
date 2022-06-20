@@ -56,6 +56,7 @@ export class CameraTreeListComponent implements OnInit {
 
   onDrag(event: any, camera: any) {
     event.dataTransfer.setData('item', JSON.stringify(camera));
+    event.dataTransfer.effectAllowed = 'copyMove';
     console.log(event, camera);
   }
 

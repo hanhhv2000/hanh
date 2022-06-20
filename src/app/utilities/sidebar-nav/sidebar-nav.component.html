@@ -1,20 +1,20 @@
-<!-- <div class="navbar"> -->
 <clr-vertical-nav [clrVerticalNavCollapsible]="true" [(clrVerticalNavCollapsed)]="collapsed">
     <clr-vertical-nav-group>
         <clr-icon shape="grid-view" clrVerticalNavIcon></clr-icon>
         Layouts
 
         <!-- Normal -->
-        <clr-vertical-nav-group-children *clrIfExpanded="true">
+        <clr-vertical-nav-group-children>
+            <!-- <clr-vertical-nav-group-children *clrIfExpanded="true"> -->
             <app-sidebar></app-sidebar>
         </clr-vertical-nav-group-children>
     </clr-vertical-nav-group>
 
-    <clr-vertical-nav-group>
+    <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="doExpand($event)">
         <clr-icon shape="heart" clrVerticalNavIcon></clr-icon>
         Favourite Layout
 
-        <clr-vertical-nav-group-children *clrIfExpanded="true">
+        <clr-vertical-nav-group-children>
             <app-sidebar-cam></app-sidebar-cam>
         </clr-vertical-nav-group-children>
     </clr-vertical-nav-group>
@@ -23,9 +23,8 @@
         <clr-icon shape="video-camera" clrVerticalNavIcon></clr-icon>
         Danh Sách Camera
 
-        <clr-vertical-nav-group-children *clrIfExpanded="true">
+        <clr-vertical-nav-group-children>
             <app-camera-tree-list></app-camera-tree-list>
         </clr-vertical-nav-group-children>
     </clr-vertical-nav-group>
 </clr-vertical-nav>
-<!-- </div> -->
