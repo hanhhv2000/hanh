@@ -15,6 +15,7 @@ import { CamStatusManagerService } from 'src/app/services/cam-status-manager.ser
 import { SequenceComponent } from 'src/app/utilities/modal/sequence/sequence.component';
 import { SequenceAppComponent } from 'src/app/utilities/modal/sequence-app/sequence-app.component';
 import { ConfirmComponent } from 'src/app/utilities/confirm/confirm.component';
+//import {Ivms}
 
 declare global {
   interface Window {
@@ -104,6 +105,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     private api: ApiService,
     private dialog: DialogService,
     private ccid: CamStatusManagerService
+
   ) {
     this.config = {
       placment: 'br',
@@ -181,7 +183,8 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   async ngOnInit() {
     this.ccid.socketEvent.subscribe(data => {
-
+      console.log(data);
+      console.log(this.playerConfig);
     });
     window.display_cam_global_this = this;
     await this.ReceiveData();

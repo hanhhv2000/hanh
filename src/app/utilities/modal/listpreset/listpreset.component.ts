@@ -35,12 +35,8 @@ export class ListpresetComponent implements OnInit {
     private toast: ToastrService,
     private api: ApiService,
     private cvTen: ShareDataService
-
-
   ) {
   }
-  // constructor() { }
-
   ngOnInit(): void {
 
   }
