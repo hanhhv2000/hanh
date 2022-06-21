@@ -6,23 +6,40 @@ body {
 }
 
 body {
-  margin: 0;
   font-family: Roboto, "Helvetica Neue", sans-serif;
   font-size: 12px;
+  margin: 0;
+}
+
+::-webkit-scrollbar {
+  width: .5rem;
+}
+
+::-webkit-scrollbar-track {
+  background: #6c7b84;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #333a3e;
+  border-radius: 5px;
+  border: 1px solid #49545a;
 }
 
 /* Override Clarity's styles */
 
-.clr-vertical-nav .nav-trigger+.nav-content {
-  overflow-y: hidden;
-  padding-top: 0;
-}
-
-button.nav-trigger:focus,
-button.nav-group-trigger:focus {
+/* Disable blue outline */
+.nav-trigger:focus,
+.nav-group-trigger:focus,
+.clr-tree-node:focus,
+.clr-tree-node-content-container:focus {
   outline: none;
 }
 
+.clr-tree-node {
+  cursor: pointer;
+}
+
+/* Change item's background color when mouse over tree item */
 .clr-tree-node-content-container:hover {
   background-color: #292f32;
 }
