@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { ConfirmComponent } from '../confirm/confirm.component';
 //import { ConfirmComponent } from 'src/app/pages/dashboard/confirm/confirm.component';
 import { share_layoutConfigCam, spiner_sig, userInformation } from 'src/app/pages/share-data';
@@ -22,6 +22,8 @@ import { XacnhanComponent } from '../modal/xacnhan/xacnhan.component';
   styleUrls: ['./sidebar-cam.component.css']
 })
 export class SidebarCamComponent implements OnInit {
+  @Input() height: number;
+
   username: any = [];
   layout: any = [];
   objLayout: any = [];

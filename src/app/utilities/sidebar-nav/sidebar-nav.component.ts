@@ -1,15 +1,16 @@
-import { Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnInit, QueryList, ViewChildren } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { resize_scr } from 'src/app/pages/share-data';
 import { ShareDataService } from 'src/app/pages/share-data.service';
-import { GeneralService } from 'src/app/services/general.service';
 
 @Component({
   selector: 'app-sidebar-nav',
   templateUrl: './sidebar-nav.component.html',
   styleUrls: ['./sidebar-nav.component.css']
 })
-export class SidebarNavComponent implements OnInit {
+export class SidebarNavComponent implements AfterViewInit, OnInit {
+  @ViewChildren('clrVerticalNav', { read: ElementRef }) verticalNavChildren!: QueryList<ElementRef>;
+
   type: any;
   class_: any;
   icon: any;
@@ -22,24 +23,56 @@ export class SidebarNavComponent implements OnInit {
   sig: resize_scr;
   collapsed = false;
   collapseNav = false;
-
   isFavDataAvailable = false;
-  constructor(private ser: ShareDataService, private generalService: GeneralService) { }
-  //constructor() { }
+
+  sidebarHeight: number;
+  sidebarExpandedGroupCount = 0;
+  sidebarAllGroupsHeaderHeight: number;
+  sidebarGroupContentHeight: number;
+
+  constructor(
+    private hostElement: ElementRef,
+    private ser: ShareDataService,
+  ) { }
+
   ngOnInit(): void {
 
     this.subscription = this.ser.currenttinhieu.subscribe(message => this.sig = message);
     // this.collapsed = true;
   }
+
   ngAfterViewInit() {
+    const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
+    const clrVerticalNavGroups = clrVerticalNav.getElementsByTagName('clr-vertical-nav-group');
+    const groupHeaderHeight = clrVerticalNav.getElementsByClassName('nav-group-content')[0].offsetHeight;
+    const navToggleButtons = clrVerticalNav.getElementsByClassName('nav-trigger');
+    let groupCount = clrVerticalNavGroups.length;
+
+    if (navToggleButtons.length > 0) {
+      groupCount++;
+    }
+
+    this.sidebarAllGroupsHeaderHeight = groupHeaderHeight * groupCount;
+
+    for (const group of clrVerticalNavGroups) {
+      if (group.classList.contains('is-expanded')) {
+        this.sidebarExpandedGroupCount++;
+      }
+    }
+
+    this.calculateSidebarHeight();
+    this.calculateGroupHeight();
+
     setTimeout(() => {
       this.refresh_btn();
       this.change_node();
     }, 1000);
+
     this.subscription = this.ser.subscribe("transferTimer", msg => {
       this.collapsed = msg
     })
   }
+
   refresh_btn() {
     const el = document.getElementsByTagName("CLR-VERTICAL-NAV")[0];
     const tam = el.getElementsByTagName("BUTTON")[0];
@@ -136,7 +169,29 @@ export class SidebarNavComponent implements OnInit {
     let tag = e.classList;
     console.log(tag)
   }
-  doExpand(e: any) {
-    console.log(e);
+
+  navGroupToggled(isExpanded: boolean) {
+    if (isExpanded) {
+      this.sidebarExpandedGroupCount++;
+    } else {
+      this.sidebarExpandedGroupCount--;
+    }
+
+    this.calculateGroupHeight();
+  }
+
+  onWindowResize(event) {
+    this.calculateSidebarHeight();
+    this.calculateGroupHeight();
+  }
+
+  private calculateSidebarHeight() {
+    const styles = getComputedStyle(this.hostElement.nativeElement);
+    this.sidebarHeight = parseInt(styles.height, 10);
+  }
+
+  private calculateGroupHeight() {
+    const allGroupsContentHeight = this.sidebarHeight - this.sidebarAllGroupsHeaderHeight;
+    this.sidebarGroupContentHeight = Math.floor(allGroupsContentHeight / this.sidebarExpandedGroupCount);
   }
 }

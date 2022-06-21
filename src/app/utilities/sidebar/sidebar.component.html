@@ -1,23 +1,25 @@
-<clr-tree>
+<div class="tree-wrapper" [ngStyle]="{'height.px': height}">
+  <clr-tree>
     <clr-tree-node *ngFor="let directory of camList" [(clrExpanded)]="directory.expanded">
-        <cds-icon [attr.shape]="directory.icon" solid></cds-icon>
-        {{directory.name}}
-        <ng-template [(clrIfExpanded)]="directory.expanded">
-            <clr-tree-node *ngFor="let file of directory.files" [(clrExpanded)]="file.expanded">
-                <cds-icon [attr.shape]="file.icon" solid></cds-icon> {{file.name}}
-                <ng-template [(clrIfExpanded)]="file.expanded">
-                    <clr-tree-node *ngFor="let fil of file.files" class="node_children"
-                        (dblclick)="openFile(fil.name, fil.style,$event); activeNode=fil "
-                        [ngClass]="{ 'background-highlight': activeNode === fil }">
-                        <!-- <div cds-layout="horizontal gap:sm"> -->
-                        <cds-icon [attr.shape]="fil.icon" solid></cds-icon>
-                        <span style="cursor:default;height:28px;" onselectstart='return false;'>
-                            {{fil.name}}&nbsp;&nbsp; </span>
+      <cds-icon [attr.shape]="directory.icon" solid></cds-icon>
+      {{directory.name}}
+      <ng-template [(clrIfExpanded)]="directory.expanded">
+        <clr-tree-node *ngFor="let file of directory.files" [(clrExpanded)]="file.expanded">
+          <cds-icon [attr.shape]="file.icon" solid></cds-icon> {{file.name}}
+          <ng-template [(clrIfExpanded)]="file.expanded">
+            <clr-tree-node *ngFor="let fil of file.files" class="node_children"
+              (dblclick)="openFile(fil.name, fil.style,$event); activeNode=fil "
+              [ngClass]="{ 'background-highlight': activeNode === fil }">
+              <!-- <div cds-layout="horizontal gap:sm"> -->
+              <cds-icon [attr.shape]="fil.icon" solid></cds-icon>
+              <span style="cursor:default;height:28px;" onselectstart='return false;'>
+                {{fil.name}}&nbsp;&nbsp; </span>
 
-                    </clr-tree-node>
-                </ng-template>
             </clr-tree-node>
-        </ng-template>
+          </ng-template>
+        </clr-tree-node>
+      </ng-template>
     </clr-tree-node>
-</clr-tree>
+  </clr-tree>
+</div>
 <!-- (mouseover)="treeNodeOnHover($event,fil.style)" (mouseout)="treeNodeOutHover($event,fil.style)" -->

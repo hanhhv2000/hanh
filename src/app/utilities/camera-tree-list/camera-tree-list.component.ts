@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 
 import { ApiService } from 'src/app/services/api.service';
 
@@ -10,10 +10,10 @@ enum ColorClass {
 }
 
 enum HlsColorClass {
-  on = 'is-success is-solid',
-  off = 'is-inverse',
-  retrying = 'is-warning is-solid',
-  down = 'is-error is-solid',
+  on = 'on is-solid',
+  off = '',
+  retrying = 'retrying is-solid',
+  down = 'down is-solid',
 }
 
 @Component({
@@ -22,6 +22,8 @@ enum HlsColorClass {
   styleUrls: ['./camera-tree-list.component.css']
 })
 export class CameraTreeListComponent implements OnInit {
+  @Input() height: number;
+
   cameraGroups: any = [];
   recordColorClass: string;
   wsColorClass: string;
@@ -32,8 +34,6 @@ export class CameraTreeListComponent implements OnInit {
 
   async ngOnInit() {
     const result = await this.api.getAllCameras(false);
-
-    console.log(result);
 
     if (result.code === 1) {
       const cameras = result.data;
@@ -57,25 +57,15 @@ export class CameraTreeListComponent implements OnInit {
   onDrag(event: any, camera: any) {
     event.dataTransfer.setData('item', JSON.stringify(camera));
     event.dataTransfer.effectAllowed = 'copyMove';
-    console.log(event, camera);
   }
 
   getHlsColorClass(camera: any) {
     switch (camera.output.hls?.status) {
-      case 1:
-        return HlsColorClass.on;
-
-      case 2:
-        return HlsColorClass.off;
-
-      case 3:
-        return HlsColorClass.retrying;
-
-      case 4:
-        return HlsColorClass.down;
-
-      default:
-        return HlsColorClass.off;
+      case 1: return HlsColorClass.on;
+      case 2: return HlsColorClass.off;
+      case 3: return HlsColorClass.retrying;
+      case 4: return HlsColorClass.down;
+      default: return HlsColorClass.off;
     }
   }
 
@@ -83,21 +73,20 @@ export class CameraTreeListComponent implements OnInit {
     const service = type === 'recording' ? camera.output.file : camera.output.ws;
 
     switch (service?.status) {
-      case 1:
-        return ColorClass.on;
-
-      case 2:
-        return ColorClass.off;
-
-      case 3:
-        return ColorClass.retrying;
-
-      case 4:
-        return ColorClass.down;
-
-      default:
-        return ColorClass.off;
+      case 1: return ColorClass.on;
+      case 2: return ColorClass.off;
+      case 3: return ColorClass.retrying;
+      case 4: return ColorClass.down;
+      default: return ColorClass.off;
     }
+  }
+
+  showCameraModal(camera: any) {
+    console.log(camera);
+  }
+
+  nodeExpandedChange(event: any, orgId: string) {
+    this.cameraGroups.find((g: any) => g.orgId === orgId).expanded = event;
   }
 
 }

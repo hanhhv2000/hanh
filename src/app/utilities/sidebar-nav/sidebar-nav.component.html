@@ -1,30 +1,30 @@
-<clr-vertical-nav [clrVerticalNavCollapsible]="true" [(clrVerticalNavCollapsed)]="collapsed">
-    <clr-vertical-nav-group>
-        <clr-icon shape="grid-view" clrVerticalNavIcon></clr-icon>
-        Layouts
+<clr-vertical-nav #clrVerticalNav [clrVerticalNavCollapsible]="true" [(clrVerticalNavCollapsed)]="collapsed"
+  (window:resize)="onWindowResize($event)">
+  <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)">
+    <clr-icon shape="grid-view" clrVerticalNavIcon></clr-icon>
+    Layouts
 
-        <!-- Normal -->
-        <clr-vertical-nav-group-children>
-            <!-- <clr-vertical-nav-group-children *clrIfExpanded="true"> -->
-            <app-sidebar></app-sidebar>
-        </clr-vertical-nav-group-children>
-    </clr-vertical-nav-group>
+    <!-- Normal -->
+    <clr-vertical-nav-group-children *clrIfExpanded="true">
+      <app-sidebar [height]="sidebarGroupContentHeight"></app-sidebar>
+    </clr-vertical-nav-group-children>
+  </clr-vertical-nav-group>
 
-    <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="doExpand($event)">
-        <clr-icon shape="heart" clrVerticalNavIcon></clr-icon>
-        Favourite Layout
+  <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)">
+    <clr-icon shape="heart" clrVerticalNavIcon></clr-icon>
+    Favourite Layout
 
-        <clr-vertical-nav-group-children>
-            <app-sidebar-cam></app-sidebar-cam>
-        </clr-vertical-nav-group-children>
-    </clr-vertical-nav-group>
+    <clr-vertical-nav-group-children *clrIfExpanded="true">
+      <app-sidebar-cam [height]="sidebarGroupContentHeight"></app-sidebar-cam>
+    </clr-vertical-nav-group-children>
+  </clr-vertical-nav-group>
 
-    <clr-vertical-nav-group routerLinkActive="active">
-        <clr-icon shape="video-camera" clrVerticalNavIcon></clr-icon>
-        Danh Sách Camera
+  <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)">
+    <clr-icon shape="video-camera" clrVerticalNavIcon></clr-icon>
+    Danh Sách Camera
 
-        <clr-vertical-nav-group-children>
-            <app-camera-tree-list></app-camera-tree-list>
-        </clr-vertical-nav-group-children>
-    </clr-vertical-nav-group>
+    <clr-vertical-nav-group-children *clrIfExpanded="true">
+      <app-camera-tree-list [height]="sidebarGroupContentHeight"></app-camera-tree-list>
+    </clr-vertical-nav-group-children>
+  </clr-vertical-nav-group>
 </clr-vertical-nav>

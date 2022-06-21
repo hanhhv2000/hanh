@@ -1,10 +1,14 @@
-.clr-tree-node {
-  cursor: pointer;
+:host {
+  display: block;
 }
 
-.clr-tree-node:focus,
-:host ::ng-deep .clr-tree-node .clr-tree-node-content-container:focus {
-  outline: none;
+.tree-wrapper {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+:host ::ng-deep .clr-tree-node .clr-treenode-children[style] {
+  overflow: hidden !important;
 }
 
 :host ::ng-deep .clr-treenode-children .clr-treenode-content:hover .status-wrapper {
@@ -12,48 +16,74 @@
 }
 
 .camera-name {
-  margin-right: 4px;
+  overflow: hidden;
   text-overflow: ellipsis;
-  width: calc(100% - 44px);
+  white-space: nowrap;
+  width: 7.2rem;
+}
+
+:host ::ng-deep .clr-treenode-children .clr-treenode-content:hover .camera-name {
+  width: 4.5rem;
 }
 
 .status-wrapper {
+  align-items: center;
   display: flex;
   justify-content: space-around;
   visibility: hidden;
-  width: 40px;
+  width: 3rem;
 }
 
 .status-indicator {
   border-radius: 50%;
   cursor: default;
-  height: 11px;
-  width: 11px;
+  height: .5rem;
+  width: .5rem;
 }
 
-.status-indicator:first-of-type {
-  margin-left: 3px;
+.status-indicator:first-of-type, .more-button {
+  margin-left: .2rem;
 }
 
-.status-indicator:last-of-type {
-  margin-right: 3px;
+.more-button {
+  margin-right: .2rem;
+}
+
+.more-button:hover {
+  color: #59ae13;
+}
+
+.more-button clr-icon {
+  margin-right: 0;
 }
 
 .status-indicator.on {
-  background-color: #61b715;
-  border: 1px solid #61b715;
+  background-color: #3ef456;
+  border: 1px solid #3ef456;
 }
 
 .status-indicator.off {
-  border: 1px solid #fff;
+  border: 1px solid #9e9494;
 }
 
 .status-indicator.retrying {
-  background-color: #fdd008;
-  border: 1px solid #fdd008;
+  background-color: #777d21;
+  border: 1px solid #777d21;
 }
 
 .status-indicator.down {
-  background-color: #f55047;
-  border: 1px solid #f55047;
+  background-color: #9b0808;
+  border: 1px solid #9b0808;
+}
+
+clr-icon.on {
+  fill: #3ef456;
+}
+
+clr-icon.retrying {
+  fill: #777d21;
+}
+
+clr-icon.down {
+  fill: #9b0808;
 }

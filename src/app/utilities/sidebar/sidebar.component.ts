@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { ToastrService } from 'ngx-toastr';
 import { Subscription } from 'rxjs';
 import { Config_Cam, ShareData, share_layoutConfigCam, spiner_sig, userInformation } from 'src/app/pages/share-data';
@@ -12,6 +12,8 @@ import { AuthService } from 'src/app/services/auth.service';
   styleUrls: ['./sidebar.component.scss']
 })
 export class SidebarComponent implements OnInit {
+  @Input() height: number;
+
   // @Output() public found = new EventEmitter<any>();
   selected: boolean = false;
 
