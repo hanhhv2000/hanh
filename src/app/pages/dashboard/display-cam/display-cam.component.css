@@ -1,7 +1,9 @@
+/* $main-color: #E40A5D ''; */
 /* gridster {
     border-top: 3px dashed green;
     border-bottom: 3px dashed green;
 } */
+
 gridster {
   min-height: 100%;
   min-width: 100%;
@@ -20,6 +22,147 @@ gridster-item {
   align-items: center;
 }
 
+ng-floating-action-menu {
+  --main-color: #E40A5D;
+  --button-text-color: #f1f1f1;
+  --button-box-shadow: 0 0 4px rgba(0, 0, 0, .14), 0 4px 8px rgba(0, 0, 0, .28);
+  /* // labels colors */
+  --label-text-color: rgba(255, 255, 255, 0.8);
+  /* // labels background */
+  --label-background-color: rgba(0, 0, 0, .4);
+  /* EFFECTS ---------------------------*/
+
+  /* // which effects must be made available in the css */
+  --effects-zoomin: true;
+  --effects-slidein: true;
+  --effects-fountain: true;
+  --main-button-size: 56px;
+  --child_button_size: 56px;
+  --border-distance: 25px;
+  /* // font-size for the icons */
+  --icons-font-size: 18px;
+  /* // font-size for labels */
+  --labels-font-size: 14px;
+  /* // font-weight for labels */
+  --labels-font-weight: normal;
+  /* // top & bottom padding for the labels */
+  --labels-padding-vertical: 4px;
+  /* // left & right padding for the labels */
+  --labels-padding-horizontal: 10px;
+  /* // space between buttons */
+  --button-space: 70px;
+  /* // space between button and label */
+  --button-label-space: 70px;
+
+}
+
+.mfb-component {
+  box-sizing: border-box;
+  margin: var(--border-distance);
+  position: fixed;
+  white-space: nowrap;
+  z-index: 30;
+  /* // this padding is really needed  only if the element is an <ul>
+  // otherwise it can probably be ditched. */
+  padding-left: 0;
+  list-style: none;
+
+  /* // make sure that everything inside this component
+  // inherits the same box-sizing */
+  /* * , *:before, *:after {
+    box-sizing: inherit;
+  } */
+}
+
+/* .mfb-component--tl{
+  @extend .mfb-component;
+  left: 0; top: 0;
+}
+.mfb-component--tr{
+  @extend .mfb-component;
+  right: 0; top: 0;
+}
+.mfb-component--bl{
+  @extend .mfb-component;
+  left: 0; bottom: 0;
+}
+.mfb-component--br{
+  @extend .mfb-component;
+  right: 0; bottom: 0;
+} */
+
+.mfb-component__icon {
+  position: absolute;
+  font-size: 14px;
+  text-align: center;
+  line-height: 14px;
+  width: 100%;
+}
+
+/* .mfb-component__list{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  ul  li {
+    display: block;
+    position : absolute;
+    top: 0;
+    right: (var (--main-button-size) - var(--child_button_size + 2)) / 2;
+    padding: 10px + (var(--main-button-size) - var(--child_button_size)) / 2 0;
+    margin: -(10px + (var(--main-button-size - var(--child_button_size)) / 2) 0;
+  }
+} */
+.mfb-component__wrap {
+  /* // this double declaration adds some padding to the main button
+  // to expand the area that triggers the hover state. The equal, negative
+  // margin evens out the distance form the borders so that the button
+  // does not shift out of position. */
+  padding: var(--border-distance);
+  margin: - var(--border-distance);
+}
+
+.mfb-component__button--main {
+  /* @extend .mfb-component__button; */
+  height: var(--main-button-size);
+  width: var(--main-button-size);
+  z-index: 20;
+}
+
+.mfb-component__main-icon--active,
+.mfb-component__main-icon--resting {
+  /* @extend .mfb-component__icon; */
+  -webkit-transform: scale(1) rotate(360deg);
+  transform: scale(1) rotate(360deg);
+  -webkit-transition: -webkit-transform 150ms cubic-bezier(.4, 0, 1, 1);
+  transition: transform 150ms cubic-bezier(.4, 0, 1, 1);
+}
+
+/* // the icons for the main button */
+.mfb-component__child-icon,
+.mfb-component__child-icon {
+  /* @extend .mfb-component__icon; */
+  line-height: var(--child_button_size);
+  font-size: 18 / 56 * var(--child_button_size);
+}
+
+.mfb-component__main-icon--active {
+  opacity: 0;
+}
+
+/* [data-mfb-toggle="hover"]:hover,
+[data-mfb-state="open"]{
+  .mfb-component__icon {
+    -webkit-transform: scale(1) rotate(0deg);
+    transform: scale(1) rotate(0deg);
+  }
+} */
+
+/* .mfb-component__button--main{
+  @extend %mfb-component__button;
+  height: .$main-button-size;
+  width: $main-button-size;
+  z-index: 20;
+} */
 /* .example-button-row {
   display: table-cell;
   width: 900px;

@@ -48,9 +48,10 @@ export class ChildlistpresetComponent implements OnInit {
       //   this.refreshbutton();
       // }, 300);
     }
-    let tam = this.item['data'].favoriteList;
+
     //  console.log(this.item['data'].favoriteList);
-    if (tam !== null) {
+    if (this.item['data'].length !== 0) {
+      let tam = this.item['data'].favoriteList;
       this.username.forEach((el, idx) => {
         //   console.log(el);
         if (tam.includes(el.Id)) {

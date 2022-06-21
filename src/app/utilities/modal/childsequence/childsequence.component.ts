@@ -64,7 +64,7 @@ export class ChildsequenceComponent implements OnInit {
       title: 'Cập nhật sequence',
       data: e,
       time: e['time'],
-      btn_title: 'Cập nhật',
+      btn_title: 'Đồng ý',
       shape: 'storage'
 
     }

@@ -60,14 +60,14 @@ export class ListpresetComponent implements OnInit {
     this.btn_title = prt.btn_title;
     this.shape = prt.shape;
     this.prt = Object.create(prt); // clone the user (we don't want to modify the original in the dialog)
-    console.log(prt);
+    // console.log(prt);
     if (prt.time !== 0) {
       this.items = prt;
       this.ten = prt['data'].sequenceName;
       this.time = prt.time;
     }
     else {
-      this.time = 5;
+      this.time = 10;
       this.ten = '';
       this.items = '';
     }
@@ -91,13 +91,19 @@ export class ListpresetComponent implements OnInit {
 
   }
   async savedataSequence() {
-    // console.log(str);
+    let str = '';
     if (this.ten === undefined || this.ten === null || this.item.length === 0 || this.time === null) {
-      this.toast.info('Chưa nhập thời gian hoặc chưa chọn Layout!');
+      this.toast.info('Chưa nhập thời gian hoặc chưa chọn Layout!', 'Thông báo', {
+        tapToDismiss: true
+      });
       this.lst = 'a';
     }
     else {
-      let str = this.cvTen.convertViToEn(this.ten, false);
+      if (this.prt['data'].length === 0)
+        str = this.cvTen.convertViToEn(this.ten, false);
+      else
+        str = this.prt['data'].sequenceId
+      // console.log(this.prt );
       try {
         const res = await this.api.createUpdateSequence(str, this.ten, '', '', parseInt(this.time), this.item);
         //console.log(res);

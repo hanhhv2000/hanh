@@ -49,6 +49,7 @@ export class ConfirmComponent implements OnInit {
     }
     else {
       this.title = 'Thêm favorite layout';
+      this.ten = '';
     }
     this.favoriteList = lst;
   }

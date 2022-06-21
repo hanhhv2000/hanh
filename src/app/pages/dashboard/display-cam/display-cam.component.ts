@@ -68,7 +68,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   buttons: Array<FloatingActionButton> = [
     {
       iconClass: 'ion-plus-round', // ion-social-github',
-      label: 'Thêm user Layout',
+      label: 'Thêm các nền camera sở thích',
       onClick: function () {
         // this.mymodal.open(this.user);
         window.display_cam_global_this.modalHit();
@@ -82,15 +82,15 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     //   }
     // },
     {
-      iconClass: 'ion-refresh',
-      label: 'Quản lý Sequence',
+      iconClass: 'ion-clipboard',
+      label: 'Quản lý các nền camera',
       onClick: function () {
         window.display_cam_global_this.modalHitSequence();
       }
     },
     {
       iconClass: 'ion-loop',
-      label: 'Thực hiện Sequence',
+      label: 'Thực hiện tuần tự nền camera',
       onClick: function () {
         window.display_cam_global_this.modalHitSequenceApp();
       }
@@ -180,6 +180,9 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     console.info('itemInitialized', item, itemComponent);
   }
   async ngOnInit() {
+    this.ccid.socketEvent.subscribe(data => {
+
+    });
     window.display_cam_global_this = this;
     await this.ReceiveData();
     await this.ReceivePreset();
@@ -197,7 +200,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   UpdateFavoriteLayout() {
     this.subscription = this.ser.subscribe("UpdateFavoriteLayout", msg => {
       if (msg !== null || msg !== undefined) {
-        //  console.log(msg)
+        console.log(msg)
         let data = msg;
         if (data.Name !== '') {
           this.saveFavorite(data);
@@ -229,7 +232,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       id = favoritelist.Id;
       str = 'Cập nhật ';
     }
-    //let dashboard = this.sharedData.dashboard;
+    console.log(this.sharedData);
     try {
       const res = await this.api.createUpdateFavorite(id, favoritelist.Name, JSON.stringify(this.sharedData.dashboard), JSON.stringify(this.sharedData.playerConfig), this.sharedData.cols, this.sharedData.rows, 1);
       //console.log(res);
@@ -256,10 +259,13 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.ccid.listOfCurrentCCID = [];
       this.ccid.queueOfRestartingCCID = [];
       this.sharedData = msg
-      this.onClearPreset();
-      this.GridData(this.sharedData);
       if (this.interval) {
-        this.stopTimer();
+        this.toast.info('Đang chạy tuần tự, để thực hiện việc này vui lòng tắt chạy tuần tự !', 'Thông báo', {
+          tapToDismiss: true
+        });
+      } else {
+        this.onClearPreset();
+        this.GridData(this.sharedData);
       }
 
     });
@@ -267,23 +273,28 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   ReceivePreset() {
     this.subscription = this.ser.subscribe("transferDataPreset", msg => {
       console.log(msg);
-      if (msg !== null) {
-        //   this.refresh_size();
-        if (msg['preset'].length > 0) {
-          this.time = false;
-          this.ser.transferData('transferTimer', true);
-          setTimeout(() => {
-            this.refresh_size();
-          }, 300);
-          this.startTimer(msg['time'], msg['preset']);
-        }
-        else {
-          this.toast.info('Sequence không có Preset!', 'Thông báo');
-          this.time = true;
-          if (this.interval) {
-            this.stopTimer();
+      if (this.interval) {
+        this.toast.info('Đang chạy tuần tự, vui lòng tắt thao tác này !', 'Thông báo', {
+          tapToDismiss: true
+        });
+      } else {
+        if (msg !== null) {
+          if (msg['preset'].length > 0) {
+            this.time = false;
+            this.ser.transferData('transferTimer', true);
+            setTimeout(() => {
+              this.refresh_size();
+            }, 300);
+            this.startTimer(msg['time'], msg['preset']);
           }
-          return false;
+          else {
+            this.toast.info('Sequence không có Preset!', 'Thông báo');
+            this.time = true;
+            if (this.interval) {
+              this.stopTimer();
+            }
+            return false;
+          }
         }
       }
     });
@@ -348,7 +359,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       iconShape: null,
     });
   }
-
   GridResize() {
     this.subscription = this.ser.currenttinhieu.subscribe(msg => {
       this.sig_resize = msg
@@ -368,20 +378,30 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     }
   }
   GridDefault() {
+    if (this.interval) {
+      this.toast.info('Đang chạy tuần tự, để thực hiện việc này vui lòng tắt chạy tuần tự !', 'Thông báo', {
+        tapToDismiss: true
+      });
+    } else {
+      this.options.maxCols = 2;
+      this.options.maxRows = 2;
+      this.dashboard = [
+        { cols: 1, rows: 1, y: 0, x: 0, id: 0 },
+        { cols: 1, rows: 1, y: 0, x: 1, id: 1 },
+        { cols: 1, rows: 1, y: 1, x: 0, id: 2 },
+        { cols: 1, rows: 1, y: 1, x: 1, id: 3 }
+      ];
+      this.playerConfig = Array(this.dashboard.length).fill('');
+      this.sharedData.dashboard = this.dashboard;
+      this.sharedData.cols = this.options.maxCols;
+      this.sharedData.rows = this.options.maxRows;
+      this.sharedData.playerConfig = this.playerConfig;
 
-    this.options.maxCols = 2;
-    this.options.maxRows = 2;
-    this.dashboard = [
-      { cols: 1, rows: 1, y: 0, x: 0, id: 0 },
-      { cols: 1, rows: 1, y: 0, x: 1, id: 1 },
-      { cols: 1, rows: 1, y: 1, x: 0, id: 2 },
-      { cols: 1, rows: 1, y: 1, x: 1, id: 3 }
-    ];
-    this.playerConfig = Array(this.dashboard.length).fill('');
-    // this.playerConfig = [];
-    // console.log(this.dashboard);
-    if (this.options.api) {
-      this.options.api.optionsChanged();
+      // this.playerConfig = [];
+      // console.log(this.dashboard);
+      if (this.options.api) {
+        this.options.api.optionsChanged();
+      }
     }
     // console.log(this.dashboard);
   }
@@ -423,10 +443,14 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   onShowPreset(datashare: share_layoutConfigCam) {
     this.playerConfig = [];
+    this.ccid.listOfCurrentCCID = [];
+    this.ccid.queueOfRestartingCCID = [];
+
     this.options.maxCols = datashare.cols;
     this.options.maxRows = datashare.rows;
     this.dashboard = datashare.dashboard;
     this.playerConfig = datashare.playerConfig;
+    this.addCCID(datashare.playerConfig);
     //  this.changedOptions();
     // console.log(this.dashboard, this.playerConfig);
     if (this.options.api) {
@@ -593,21 +617,26 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   drop(ev, target) {
     ev.preventDefault();
-    //  console.log(target);
-    var item = JSON.parse(ev.dataTransfer.getData("item"));
-    // if (item.output.hls.enable && item.output.hls.status == CameraStatusEnum.running) {
-    setTimeout(() => {
-      this.addItem(item);
-      this.ccid.listOfCurrentCCID.push(item.cameraId)
-      // console.log(this.ccid.listOfCurrentCCID)
-    }, 300);
-    // } else {
-    //   this.toast.info("Service HLS không kích hoạt", "Không xem được stream");
-    // }
-    // console.log(item, this.dashboard, this.playerConfig);
+    if (this.interval) {
+      this.toast.info('Đang chạy tuần tự, để thực hiện việc này vui lòng tắt chạy tuần tự !', 'Thông báo', {
+        tapToDismiss: true
+      });
+    } else {
+      //  console.log(target);
+      var item = JSON.parse(ev.dataTransfer.getData("item"));
+      // if (item.output.hls.enable && item.output.hls.status == CameraStatusEnum.running) {
+      setTimeout(() => {
+        this.addItem(item);
+        this.ccid.listOfCurrentCCID.push(item.cameraId);
+        // console.log(this.ccid.listOfCurrentCCID)
+      }, 300);
+      // } else {
+      //   this.toast.info("Service HLS không kích hoạt", "Không xem được stream");
+      // }
+      // console.log(item, this.dashboard, this.playerConfig);
+    }
   }
   addItem(item) {
-
     if (this.isNewItem(item) === true) {
       if (this.playerConfig[this.idx] === '') {
         this.playerConfig[this.idx] = {
@@ -666,10 +695,8 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     return item.id;
   }
   rmClick(index) {
-
     // console.log(this.playerConfig);
     if (index > -1) {
-
       let tam = this.playerConfig[index];
       this.ccid.listOfCurrentCCID.splice(this.ccid.listOfCurrentCCID.indexOf(tam), 1);
       this.playerConfig[index] = '';

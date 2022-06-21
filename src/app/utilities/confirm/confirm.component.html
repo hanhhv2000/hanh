@@ -8,8 +8,9 @@
     <cds-modal-content cds-layout="horizontal gap:lg">
         <form class="clr-form">
             <clr-input-container>
-                <input clrInput type="text" maxlength="32" placeholder="Nhập tên favorite Layout" name="ten"
-                    [(ngModel)]="ten" size="45" />
+                <input clrInput type="text" maxlength="32"
+                    placeholder="Nhập tên favorite Layout chiều dài max : 32 ký tự" name="ten" [(ngModel)]="ten"
+                    size="45" />
             </clr-input-container>
 
         </form>
@@ -20,7 +21,7 @@
                 <clr-icon shape="vmw-app" status="info" solid></clr-icon>
                 Bỏ qua
             </button>
-            <button id="delete" class="btn btn-success btn-sm" (click)="onUpdateCreate();">
+            <button id="delete" class="btn btn-info btn-sm" (click)="onUpdateCreate();">
                 <clr-icon shape="success-standard" status="warning" solid></clr-icon>&nbsp;Đồng ý
             </button>
         </div>
