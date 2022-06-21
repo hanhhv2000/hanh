@@ -1,4 +1,4 @@
-<gridster [options]="options" style="min-height:100%;" (drop)="drop($event,this)" (dragover)="allow_Drop($event)">
+<gridster [options]="options" (drop)="drop($event,this)" (dragover)="allow_Drop($event)">
     <gridster-item [item]="item" *ngFor="let item of dashboard;let idx=index;" (mouseover)="ListOutHover(item.id)"
         (dragover)="allowDrop($event,idx)">
         <!-- <gridster-item class="button-holder"> -->
@@ -13,8 +13,8 @@
             </div>
         </ng-template>
 
-        <cds-icon shape="window-close" status="info" solid *ngIf="playerConfig[idx] !== ''" (click)="rmClick(idx)"
-            style="width:10px; height:10px; background:#bfbfbf; position: absolute; top: 0; right: 0; z-index: 1000;">
+        <cds-icon shape="window-close" solid *ngIf="playerConfig[idx] !== ''" (click)="rmClick(idx)" size="md"
+            style="background:transparent; --color: white ; position: absolute; top: 0; right: 0; z-index: 1000;">
         </cds-icon>
 
     </gridster-item>
@@ -31,8 +31,10 @@
     [buttons]="buttons">
 </ng-floating-action-menu>
 <app-preset></app-preset>
-<!-- <app-sequence></app-sequence> -->
+<app-sequence></app-sequence>
 <app-sequence-app></app-sequence-app>
+<app-confirm></app-confirm>
+
 
 <!-- </ng-template> -->
 <!-- </div> -->

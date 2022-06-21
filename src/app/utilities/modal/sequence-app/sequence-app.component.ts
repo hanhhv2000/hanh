@@ -43,10 +43,11 @@ export class SequenceAppComponent implements OnInit {
       }
 
     }
-    console.log(this.preset);
+    // console.log(this.preset);
 
   }
   getdata() {
+    this.sequenceApp = [];
     if (this.sequenceName !== undefined) {
       this.preset.forEach((el, idx) => {
         if (this.sequenceList.includes(el.Id)) {
@@ -56,6 +57,7 @@ export class SequenceAppComponent implements OnInit {
       let tam = this.dataPreset(this.time, this.sequenceApp);
       this.loaddata.transferData('transferDataPreset', tam);
       this.seq = null;
+      console.log(tam);
     }
     else
       this.toast.info('Chưa chọn Sequence để thực hiện!', 'Thông báo', {

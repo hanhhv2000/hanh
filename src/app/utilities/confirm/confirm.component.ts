@@ -4,6 +4,7 @@ import "@cds/core/button/register";
 import "@cds/core/modal/register";
 import "@cds/core/tag/register";
 import { fromEvent, Observable, Subscription } from 'rxjs';
+import { share_layoutConfigCam } from 'src/app/pages/share-data';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 
 //import { Resizable } from 'angular-gridster2';
@@ -18,7 +19,7 @@ export class ConfirmComponent implements OnInit {
   constructor(private load: ShareDataService) { }
   // @Input('openModal') openModal: boolean;
   @Output() onOK: EventEmitter<boolean> = new EventEmitter();
-  title: string = 'Thông báo?';
+  title: string = '';
   chuoi: string = 'Bạn có chắc chắn xóa ?';
   @Input() btnText = 'OK!';
   @Input() oldname = "";
@@ -31,6 +32,7 @@ export class ConfirmComponent implements OnInit {
   ten: string = '';
   favoriteList: any;
   IdLayout: string = '';
+  // title :string ='';
   ngOnInit(): void {
 
   }
@@ -38,11 +40,17 @@ export class ConfirmComponent implements OnInit {
   openModal = false;
   //btnText = 'OK!';
   open(lst: any) {
+
     this.list = 'u';
-    //this.newname = str;
-    console.log(lst);
-    this.ten = lst.Name;
-    this.IdLayout = lst.Id;
+    if (lst.Id !== '') {
+      this.ten = lst.Name;
+      this.IdLayout = lst.Id;
+      this.title = 'Sửa favorite layout';
+    }
+    else {
+      this.title = 'Thêm favorite layout';
+      this.ten = '';
+    }
     this.favoriteList = lst;
   }
   ok() {
@@ -60,20 +68,23 @@ export class ConfirmComponent implements OnInit {
 
     //this.close.emit(null);
   }
-  onUpdate() {
-    this.load.transferData('UpdateFavoriteLayout', this.favoriteList);
+  onUpdateCreate() {
+    let favlist: share_layoutConfigCam = new share_layoutConfigCam();
+    if (this.favoriteList !== null || this.favoriteList !== undefined) {
+      favlist.Id = this.favoriteList.Id;
+      favlist.Name = this.ten;
+      favlist.dashboard = this.favoriteList.dashboard;
+      favlist.playerConfig = this.favoriteList.playerConfig;
+    } else {
+      favlist.Id = '';
+      favlist.Name = this.ten;
+      favlist.dashboard = [];
+      favlist.playerConfig = [];
+    }
+    this.load.transferData('UpdateFavoriteLayout', favlist);
+    this.list = null;
   }
-  // onSubmit() {
-  //   this.onOK.emit(true);
-  // }
-  // cancel() {
-  //   this.onOK.emit(null);
-  // }
-  // str: string = 'OK';
 
-  // submit() {
-  //   this.onOK.emit(true);
-  // }
   ngOnDestroy() {
     this.resizeSubscription$.unsubscribe();
   }

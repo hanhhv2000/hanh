@@ -2,26 +2,27 @@
     (closeChange)="list= null">
     <cds-modal-header>
         <span class="chu" cds-text="section" cds-first-focus id="custom-modal-title">
-            <clr-icon shape="success-standard" size="18" class="is-solid"></clr-icon>&nbsp;Cập nhật
+            <clr-icon shape="success-standard" size="18" class="is-solid"></clr-icon>&nbsp;{{title}}
         </span>
     </cds-modal-header>
     <cds-modal-content cds-layout="horizontal gap:lg">
         <form class="clr-form">
             <clr-input-container>
-                <input clrInput type="text" maxlength="32" placeholder="Nhập tên favorite Layout" name="ten"
-                    [(ngModel)]="ten" size="45" />
+                <input clrInput type="text" maxlength="32"
+                    placeholder="Nhập tên favorite Layout chiều dài max : 32 ký tự" name="ten" [(ngModel)]="ten"
+                    size="45" />
             </clr-input-container>
 
         </form>
     </cds-modal-content>
     <cds-modal-actions cds-layout="horizontal gap:md">
-        <div class="btn-group btn-outline-primary btn-sm" style="float:right ;">
-            <button id="edit" class="btn" (click)="list= null">
-                <clr-icon shape="vmw-app"></clr-icon>
+        <div style="float:right ;">
+            <button id="edit" class="btn btn-info btn-sm" (click)="list= null">
+                <clr-icon shape="vmw-app" status="info" solid></clr-icon>
                 Bỏ qua
             </button>
-            <button id="delete" class="btn" (click)="onUpdate();">
-                <clr-icon shape="success-standard"></clr-icon>&nbsp;OK
+            <button id="delete" class="btn btn-info btn-sm" (click)="onUpdateCreate();">
+                <clr-icon shape="success-standard" status="warning" solid></clr-icon>&nbsp;Đồng ý
             </button>
         </div>
     </cds-modal-actions>

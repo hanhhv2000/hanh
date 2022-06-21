@@ -26,7 +26,7 @@ export class ListpresetComponent implements OnInit {
   max: number = 3600;
   min: number = 5
   subscription: Subscription;
-  shape :string;
+  shape: string;
 
   //options$: Observable<ConfirmOptions>;
 
@@ -35,12 +35,8 @@ export class ListpresetComponent implements OnInit {
     private toast: ToastrService,
     private api: ApiService,
     private cvTen: ShareDataService
-
-
   ) {
   }
-  // constructor() { }
-
   ngOnInit(): void {
 
   }
@@ -54,19 +50,23 @@ export class ListpresetComponent implements OnInit {
   message = '';
   items: any;
   open(prt: Preset) {
+
     this.lst = 'tttttttttttttttttttt';
     this.title = prt.title;
     this.btn_title = prt.btn_title;
     this.shape = prt.shape;
     this.prt = Object.create(prt); // clone the user (we don't want to modify the original in the dialog)
     // console.log(prt);
-    if (prt !== null) {
+    if (prt.time !== 0) {
       this.items = prt;
       this.ten = prt['data'].sequenceName;
-      this.time = parseInt(prt['data'].time);
+      this.time = prt.time;
     }
-    // else
-    // this.shape ='storage';
+    else {
+      this.time = 10;
+      this.ten = '';
+      this.items = '';
+    }
     setTimeout(() => {
       if (this.autofocus) {
         this.autofocus.setFocus();
@@ -87,15 +87,19 @@ export class ListpresetComponent implements OnInit {
 
   }
   async savedataSequence() {
-
-    // console.log(str);
+    let str = '';
     if (this.ten === undefined || this.ten === null || this.item.length === 0 || this.time === null) {
-      this.toast.info('Chưa nhập thời gian hoặc chưa chọn Layout!');
+      this.toast.info('Chưa nhập thời gian hoặc chưa chọn Layout!', 'Thông báo', {
+        tapToDismiss: true
+      });
       this.lst = 'a';
     }
     else {
-
-      let str = this.cvTen.convertViToEn(this.ten, false);
+      if (this.prt['data'].length === 0)
+        str = this.cvTen.convertViToEn(this.ten, false);
+      else
+        str = this.prt['data'].sequenceId
+      // console.log(this.prt );
       try {
         const res = await this.api.createUpdateSequence(str, this.ten, '', '', parseInt(this.time), this.item);
         //console.log(res);
@@ -130,19 +134,5 @@ export class ListpresetComponent implements OnInit {
     this.item = item;
 
   }
-  // convertViToEn(str, toUpperCase = false): string {
-  //   str = str.toLowerCase();
-  //   str = str.replace(/à|á|ạ|ả|ã|â|ầ|ấ|ậ|ẩ|ẫ|ă|ằ|ắ|ặ|ẳ|ẵ/g, "a");
-  //   str = str.replace(/è|é|ẹ|ẻ|ẽ|ê|ề|ế|ệ|ể|ễ/g, "e");
-  //   str = str.replace(/ì|í|ị|ỉ|ĩ/g, "i");
-  //   str = str.replace(/ò|ó|ọ|ỏ|õ|ô|ồ|ố|ộ|ổ|ỗ|ơ|ờ|ớ|ợ|ở|ỡ/g, "o");
-  //   str = str.replace(/ù|ú|ụ|ủ|ũ|ư|ừ|ứ|ự|ử|ữ/g, "u");
-  //   str = str.replace(/ỳ|ý|ỵ|ỷ|ỹ/g, "y");
-  //   str = str.replace(/đ/g, "d");
-  //   // Some system encode vietnamese combining accent as individual utf-8 characters
-  //   str = str.replace(/\u0300|\u0301|\u0303|\u0309|\u0323/g, ""); // Huyền sắc hỏi ngã nặng
-  //   str = str.replace(/\u02C6|\u0306|\u031B/g, ""); // Â, Ê, Ă, Ơ, Ư
-  //   str = str.replace(/\s/g, '');
-  //   return toUpperCase ? str.toUpperCase() : str;
-  // }
+
 }

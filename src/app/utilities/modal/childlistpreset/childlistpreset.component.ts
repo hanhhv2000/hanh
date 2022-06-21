@@ -1,4 +1,4 @@
-import { assertNotNull } from '@angular/compiler/src/output/output_ast';
+//import { assertNotNull } from '@angular/compiler/src/output/output_ast';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { share_layoutConfigCam } from 'src/app/pages/share-data';
 import { ApiService } from 'src/app/services/api.service';
@@ -22,14 +22,6 @@ export class ChildlistpresetComponent implements OnInit {
 
   ngOnInit(): void {
     this.refreshFavorite();
-
-    // if (tam) {
-    // this.singleSelected = this.users[0];
-
-    //}
-    //this.selected = this.item['data'].favoriteList;
-    // this.selected = null;
-
   }
   ngAfterViewInit() {
     this.messageChanged.next(this.selected);
@@ -56,9 +48,10 @@ export class ChildlistpresetComponent implements OnInit {
       //   this.refreshbutton();
       // }, 300);
     }
-    let tam = this.item['data'].favoriteList;
+
     //  console.log(this.item['data'].favoriteList);
-    if (tam !== null) {
+    if (this.item['data'].length !== 0) {
+      let tam = this.item['data'].favoriteList;
       this.username.forEach((el, idx) => {
         //   console.log(el);
         if (tam.includes(el.Id)) {
@@ -88,7 +81,7 @@ export class ChildlistpresetComponent implements OnInit {
     value.forEach(el => {
       this.presetId.push(el.Id);
     });
-    console.log(this.presetId);
+    //  console.log(this.presetId);
     this.messageChanged.next(this.presetId);
   }
 
