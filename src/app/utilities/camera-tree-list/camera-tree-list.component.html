@@ -1,6 +1,7 @@
 <div class="tree-wrapper" [ngStyle]="{'height.px': height}">
   <clr-tree>
-    <clr-tree-node *ngFor="let group of cameraGroups" [(clrExpanded)]="group.expanded" (clrExpandedChange)="nodeExpandedChange($event, group.orgId)">
+    <clr-tree-node *ngFor="let group of cameraGroups" [(clrExpanded)]="group.expanded"
+      (clrExpandedChange)="nodeExpandedChange($event, group.orgId)" (click)="onNodeClick($event, group.orgId)">
       <clr-icon shape="organization"></clr-icon>
       <div>{{group.orgId}}</div>
 
@@ -21,3 +22,26 @@
     </clr-tree-node>
   </clr-tree>
 </div>
+
+<cds-modal size="lg" *ngIf="cameraModalVisible" (closeChange)="closeModal()">
+  <cds-modal-header>
+    <h3 cds-text="title">
+      <clr-icon shape="video-camera" size="18" class="is-solid"></clr-icon>
+      Thông Tin Camera
+    </h3>
+    <!-- <span class="chu" cds-text="section" cds-first-focus id="custom-modal-title">
+      <clr-icon shape="success-standard" size="18" class="is-solid"></clr-icon>&nbsp;{{title}}
+    </span> -->
+  </cds-modal-header>
+
+  <cds-modal-content>
+    Hi
+  </cds-modal-content>
+
+  <cds-modal-actions>
+    <cds-button action="solid" status="inverse">
+      <cds-icon shape="window-close"></cds-icon>
+      Đóng
+    </cds-button>
+  </cds-modal-actions>
+</cds-modal>

@@ -7,9 +7,9 @@
   overflow-y: auto;
 }
 
-:host ::ng-deep .clr-tree-node .clr-treenode-children[style] {
+/* :host ::ng-deep .clr-tree-node .clr-treenode-children[style] {
   overflow: hidden !important;
-}
+} */
 
 :host ::ng-deep .clr-treenode-children .clr-treenode-content:hover .status-wrapper {
   visibility: visible;

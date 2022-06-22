@@ -35,7 +35,7 @@ body {
   outline: none;
 }
 
-.clr-tree-node {
+.clr-tree-node-content-container[aria-expanded] {
   cursor: pointer;
 }
 

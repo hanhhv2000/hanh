@@ -27,6 +27,7 @@ export class CameraTreeListComponent implements OnInit {
   cameraGroups: any = [];
   recordColorClass: string;
   wsColorClass: string;
+  cameraModalVisible = false;
 
   constructor(
     private api: ApiService,
@@ -82,11 +83,36 @@ export class CameraTreeListComponent implements OnInit {
   }
 
   showCameraModal(camera: any) {
-    console.log(camera);
+    this.cameraModalVisible = true;
   }
 
   nodeExpandedChange(event: any, orgId: string) {
     this.cameraGroups.find((g: any) => g.orgId === orgId).expanded = event;
+  }
+
+  onNodeClick(event: any, orgId: string) {
+    const clickedElement = event.target;
+    const clickedGroup = this.cameraGroups.find((g: any) => g.orgId === orgId);
+
+    if (this.isElementHasClass(clickedElement, 'clr-treenode-content')
+      && this.isElementHasClass(clickedElement.previousElementSibling, 'clr-treenode-caret')) {
+      clickedGroup.expanded = !clickedGroup.expanded;
+    } else if (this.isElementHasClass(clickedElement.parentElement, 'clr-treenode-content')
+      && this.isElementHasClass(clickedElement.parentElement.previousElementSibling, 'clr-treenode-caret')) {
+      clickedGroup.expanded = !clickedGroup.expanded;
+    }
+  }
+
+  closeModal() {
+    this.cameraModalVisible = false;
+  }
+
+  private isElementHasClass(element: any, className: string) {
+    if (element) {
+      return element.classList.contains(className);
+    } else {
+      return false;
+    }
   }
 
 }

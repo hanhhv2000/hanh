@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IvmsplayerComponent } from './ivmsplayer/ivmsplayer.component';
 import { FlexLayoutModule } from '@angular/flex-layout';
@@ -112,7 +112,7 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     SequenceAppComponent,
     SequenceAppChildComponent
   ],
-
-  providers: []
+  providers: [],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class UtilitiesModule { }
