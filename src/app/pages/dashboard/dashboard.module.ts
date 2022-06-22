@@ -11,14 +11,11 @@ import { DisplayCamComponent } from './display-cam/display-cam.component';
 import { ModalModule } from 'angular-custom-modal';
 import { NgFloatingActionMenuModule } from 'ng-floating-action-menu';
 
-//import { SpinnerpageComponent } from './spinnerpage/spinnerpage.component';
-
 @NgModule({
   declarations: [
     DashboardComponent,
     VideoComponent,
     DisplayCamComponent,
-    // SpinnerpageComponent
   ],
   imports: [
     CommonModule,

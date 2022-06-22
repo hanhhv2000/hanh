@@ -7,7 +7,6 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ClarityModule } from '@clr/angular';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { SpinnerpageComponent } from './pages/dashboard/spinnerpage/spinnerpage.component';
 import { LoginComponent } from './pages/login/login.component';
 import { SharedModule } from './shared/shared.module';
 import { UtilitiesModule } from './utilities/utilities.module';
@@ -38,7 +37,6 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
   declarations: [
     AppComponent,
     LoginComponent,
-    SpinnerpageComponent,
     AutofocusDirective,
   ],
   imports: [
