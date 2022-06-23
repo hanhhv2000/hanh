@@ -40,7 +40,8 @@ import {
   plusIcon,
   vmwAppIcon,
   playIcon, storageIcon,
-  warningStandardIcon
+  warningStandardIcon,
+  noteIcon, trashIcon
 } from '@cds/core/icon';
 import '@cds/core/alert/register.js';
 import '@cds/core/modal/register';
@@ -62,7 +63,7 @@ import { SequenceAppChildComponent } from './modal/sequence-app-child/sequence-a
 
 ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, userIcon, boltIcon,
   fileIcon, rewindIcon, plusCircleIcon, videoCameraIcon, plusIcon, vmwAppIcon, playIcon, storageIcon,
-  sadFaceIcon, shieldIcon, certificateIcon, bugIcon, folderIcon, mapIcon, warningStandardIcon,
+  sadFaceIcon, shieldIcon, certificateIcon, bugIcon, folderIcon, mapIcon, warningStandardIcon, noteIcon, trashIcon,
   lineChartIcon,
   dashboardIcon);
 @NgModule({

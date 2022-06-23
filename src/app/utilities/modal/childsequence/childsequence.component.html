@@ -19,10 +19,10 @@
 
         <clr-dg-action-overflow>
             <button class="action-item" (click)="onEdit(item)">
-                <clr-icon shape="note"></clr-icon>&nbsp;Sửa
+                <cds-icon shape="note" status="info"></cds-icon>&nbsp;Sửa
             </button>
             <button class="action-item" (click)="onDelete(item)">
-                <clr-icon shape="trash"></clr-icon>&nbsp;Xóa
+                <cds-icon shape="trash" status="danger"></cds-icon>&nbsp;Xóa
             </button>
         </clr-dg-action-overflow>
         <clr-dg-cell class="width--ten">{{item.sequenceName}}</clr-dg-cell>

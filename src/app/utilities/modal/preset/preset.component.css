@@ -1,5 +1,6 @@
 :host::ng-deep span.chu {
-    font: 16px bolder Georgia, serif;
+    /* font: 16px bolder Georgia, serif; */
+    font: 13px;
     text-transform: uppercase;
     /*margin-top: 5px;*/
     word-spacing: 3px;

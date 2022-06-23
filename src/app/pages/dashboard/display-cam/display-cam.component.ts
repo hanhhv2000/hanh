@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { GridsterConfig, GridsterItem, GridsterItemComponentInterface, GridType } from 'angular-gridster2';
 import '@cds/core/icon/register.js';
 import { ApiService } from 'src/app/services/api.service';
@@ -43,8 +43,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   @ViewChild(ConfirmComponent) modalfavList: ConfirmComponent;
   @ViewChild(SequenceComponent) modalSeq: SequenceComponent;
   @ViewChild(SequenceAppComponent) modalSeqApp: SequenceAppComponent;
-  @ViewChild(IvmsplayerComponent) IvmsPlayer: IvmsplayerComponent;
-
+  @ViewChildren(IvmsplayerComponent) listOfPlayers: QueryList<IvmsplayerComponent>;
   // user: User = { firstName: "Joe", lastName: "Smith" };
   user: User = { firstName: "", lastName: "" };
 
@@ -186,10 +185,17 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   async ngOnInit() {
     this.ccid.socketEvent.subscribe(data => {
       console.log(data);
-      console.log(data['value'].cameraId + '-play-btn');
+      //  console.log(data['value'].cameraId + '-play-btn');
       if (data['value'].rtsp['status'] === '1') {
-        let nodebtn = document.getElementsByClassName(data['value'].cameraId + '-play-btn');
-        console.log(nodebtn);
+        // let nodebtn = document.getElementsByClassName(data['value'].cameraId + '-play-btn');
+        // console.log(nodebtn);
+        this.listOfPlayers.forEach(player => {
+          console.log(player['config'].videoID);
+          if (data['value'].cameraId === player['config'].videoID) {
+            player.restartPlayer();
+            console.log('đã restart luồng : ' + player['config'].url);
+          }
+        });
       }
       // this.IvmsPlayer.restartPlayer();
     });
@@ -713,6 +719,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     if (index > -1) {
       let tam = this.playerConfig[index];
       this.ccid.listOfCurrentCCID.splice(this.ccid.listOfCurrentCCID.indexOf(tam), 1);
+      this.ccid.queueOfRestartingCCID[index] = '';
       this.playerConfig[index] = '';
     }
   }

@@ -15,7 +15,7 @@ export class SequenceComponent implements OnInit {
   @ViewChild(AutofocusDirective) autofocus: AutofocusDirective;
 
   seq = null;
-  title = 'Sequence';
+  title = 'Thông tin quản lý Sequence';
   username: any = [];
   item: any = [];
   name: any;
@@ -27,10 +27,6 @@ export class SequenceComponent implements OnInit {
 
   }
 
-  // chuoi = 'Preset sẽ được cấu hình'
-  // show = false;
-  // selected = [];
-  // user: User;
   message = '';
   open() {
     // this.show = true;
