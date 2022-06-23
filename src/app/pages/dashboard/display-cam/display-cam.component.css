@@ -11,7 +11,6 @@ gridster {
   /* text-align: center; */
   /* position: relative; */
   background-color: #4d4d4d;
-
 }
 
 gridster-item {
@@ -22,7 +21,7 @@ gridster-item {
   align-items: center;
 }
 
-ng-floating-action-menu {
+:host {
   --main-color: #E40A5D;
   --button-text-color: #f1f1f1;
   --button-box-shadow: 0 0 4px rgba(0, 0, 0, .14), 0 4px 8px rgba(0, 0, 0, .28);

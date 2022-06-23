@@ -15,6 +15,7 @@ import { CamStatusManagerService } from 'src/app/services/cam-status-manager.ser
 import { SequenceComponent } from 'src/app/utilities/modal/sequence/sequence.component';
 import { SequenceAppComponent } from 'src/app/utilities/modal/sequence-app/sequence-app.component';
 import { ConfirmComponent } from 'src/app/utilities/confirm/confirm.component';
+import { IvmsplayerComponent } from 'src/app/utilities/ivmsplayer/ivmsplayer.component';
 //import {Ivms}
 
 declare global {
@@ -42,6 +43,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   @ViewChild(ConfirmComponent) modalfavList: ConfirmComponent;
   @ViewChild(SequenceComponent) modalSeq: SequenceComponent;
   @ViewChild(SequenceAppComponent) modalSeqApp: SequenceAppComponent;
+  @ViewChild(IvmsplayerComponent) IvmsPlayer: IvmsplayerComponent;
 
   // user: User = { firstName: "Joe", lastName: "Smith" };
   user: User = { firstName: "", lastName: "" };
@@ -184,7 +186,12 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   async ngOnInit() {
     this.ccid.socketEvent.subscribe(data => {
       console.log(data);
-      console.log(this.playerConfig);
+      console.log(data['value'].cameraId + '-play-btn');
+      if (data['value'].rtsp['status'] === '1') {
+        let nodebtn = document.getElementsByClassName(data['value'].cameraId + '-play-btn');
+        console.log(nodebtn);
+      }
+      // this.IvmsPlayer.restartPlayer();
     });
     window.display_cam_global_this = this;
     await this.ReceiveData();
@@ -640,6 +647,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     }
   }
   addItem(item) {
+    console.log(item);
     if (this.isNewItem(item) === true) {
       if (this.playerConfig[this.idx] === '') {
         this.playerConfig[this.idx] = {
@@ -653,15 +661,18 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
           isPTZ: false
         };
       } else
-        this.toast.info("Layout đã có camera !");
+        this.toast.info("Layout đã có camera !", 'Thông báo', {
+          tapToDismiss: true
+        });
       //  this.playerConfig.push(this.Cam_Config);
       //console.log(this.playerConfig, this.idx);
 
     } else {
-      this.toast.info("Camera đã được thêm vào dashboard");
+      this.toast.info("Camera đã được thêm vào dashboard", 'Thông báo', {
+        tapToDismiss: true
+      });
     }
   }
-
   isNewItem(newItem): boolean {
     let isNew = true;
     this.playerConfig.forEach((item: any) => {

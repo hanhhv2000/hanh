@@ -27,7 +27,6 @@ export class SidebarNavComponent implements OnInit {
   constructor(private ser: ShareDataService, private generalService: GeneralService) { }
   //constructor() { }
   ngOnInit(): void {
-
     this.subscription = this.ser.currenttinhieu.subscribe(message => this.sig = message);
     // this.collapsed = true;
   }
@@ -55,13 +54,11 @@ export class SidebarNavComponent implements OnInit {
     for (var i = 0; i < node.length; i++) {
       btnnode[i].setAttribute('style', 'height:28px');
       divnode[i].setAttribute('style', 'height:28px');
-      treenode[i].setAttribute('style', 'height: 28px');
+      treenode[i].setAttribute('style', 'height:28px');
       btnnode[i].addEventListener('click', this.btn_onclick.bind(this));
-
     }
   }
   public btn_onclick(event: any) {
-
     let tree_node = document.getElementsByClassName('node_children');
     for (let i = 0; i < tree_node.length; i++) {
       tree_node[i].setAttribute('style', 'height: 28px');
@@ -70,10 +67,7 @@ export class SidebarNavComponent implements OnInit {
         t[j].setAttribute('style', 'height: 28px');
       }
     }
-
-
   }
-
   private trans_sig_button(sig: boolean) {
     let newsig = new resize_scr();
     newsig.tinhieu = sig;
