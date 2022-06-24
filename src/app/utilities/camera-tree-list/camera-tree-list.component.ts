@@ -1,5 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 
+import { ICameraInfo } from 'src/app/interfaces/camera-info';
+
 import { ApiService } from 'src/app/services/api.service';
 
 enum ColorClass {
@@ -28,6 +30,7 @@ export class CameraTreeListComponent implements OnInit {
   recordColorClass: string;
   wsColorClass: string;
   cameraModalVisible = false;
+  selectedCamera: ICameraInfo;
 
   constructor(
     private api: ApiService,
@@ -70,7 +73,7 @@ export class CameraTreeListComponent implements OnInit {
     }
   }
 
-  getRecordingAndWsColorClass(camera: any, type: string) {
+  getServiceColorClass(camera: any, type: string) {
     const service = type === 'recording' ? camera.output.file : camera.output.ws;
 
     switch (service?.status) {
@@ -83,6 +86,7 @@ export class CameraTreeListComponent implements OnInit {
   }
 
   showCameraModal(camera: any) {
+    this.selectedCamera = camera;
     this.cameraModalVisible = true;
   }
 

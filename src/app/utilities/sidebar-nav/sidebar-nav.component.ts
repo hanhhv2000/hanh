@@ -186,6 +186,6 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
 
   private calculateGroupHeight() {
     const allGroupsContentHeight = this.sidebarHeight - this.sidebarAllGroupsHeaderHeight;
-    this.sidebarGroupContentHeight = Math.floor(allGroupsContentHeight / this.sidebarExpandedGroupCount);
+    this.sidebarGroupContentHeight = Math.floor(allGroupsContentHeight / this.sidebarExpandedGroupCount) - 1;
   }
 }
