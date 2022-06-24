@@ -14,14 +14,15 @@ import fixWebmDuration from "fix-webm-duration";
 export class IvmsplayerComponent implements OnInit {
 
   @Input() config: {
-    url: string;
-    videoID: string;
-    videoName: string;
-    isPlayback: boolean;
-    autoPlay: boolean;
-    autoRestart: boolean;
-    service: string;
-    isPTZ: boolean
+    url: string,
+    videoID: string,
+    videoName: string,
+    isPlayback: boolean,
+    autoPlay: boolean,
+    autoRestart: boolean,
+    service: string,
+    isPTZ: boolean,
+    codec: string
   };
 
   //LIBRAY SETUP
@@ -32,7 +33,6 @@ export class IvmsplayerComponent implements OnInit {
   private rendererOption = {
     fallbackRenderer: true
   }
-  private cronManager
   //ELEMENT SELECTORS
   private player
   private playBtn
@@ -97,7 +97,7 @@ export class IvmsplayerComponent implements OnInit {
   private isPlayerInitialized = null
   private playtimeNumber = 0;
   private playtimeCounter = null;
-  private defaultRefreshPlayerTime = 3600000; 
+  private defaultRefreshPlayerTime = 3600000;
   constructor(private el: ElementRef, private zone: NgZone, public host: ElementRef<HTMLElement>) { }
 
   refreshPlayer() {
@@ -105,7 +105,7 @@ export class IvmsplayerComponent implements OnInit {
     this.pauseVideo();
     setTimeout(() => {
       this.togglePlay();
-    }, 5000);   
+    }, 5000);
   }
   ngOnInit(): void {
     this.setDefaultInput();
@@ -119,6 +119,8 @@ export class IvmsplayerComponent implements OnInit {
       this.config.isPTZ = false;
     if (this.config.isPlayback == null)
       this.config.isPlayback = false;
+    if (this.config.codec == null)
+      this.config.codec = 'h264';
   }
 
   styleSetup() {
@@ -221,7 +223,7 @@ export class IvmsplayerComponent implements OnInit {
     .${this.config.videoID}-player-status-txt{
       max-width:60%;
       position: absolute;
-      top: 5px;
+      top: 2%;
       left: 10px;
       color: whitesmoke;
       font-weight:bold;
@@ -232,6 +234,19 @@ export class IvmsplayerComponent implements OnInit {
       overflow: hidden; 
       white-space: nowrap;
     }
+    .${this.config.videoID}-player-codec-txt{
+      max-width:60%;
+      position: absolute;
+      top: 10%;
+      left: 10px;
+      color: whitesmoke;
+      font-weight:bold;
+      font-size: 1.2em;
+      vertical-align : middle;
+      text-overflow: ellipsis; 
+      overflow: hidden; 
+      white-space: nowrap;
+    }    
     .${this.config.videoID}-player:fullscreen {
       padding-bottom: 100vh;
     }
@@ -542,7 +557,12 @@ export class IvmsplayerComponent implements OnInit {
     this.styleSetup();
     this.uiAndLibsBinding();
     if (this.config.autoPlay)
-      this.togglePlay()
+    {
+      let randomNumber = Math.floor(Math.random() * 5) + 1;
+      setTimeout(() => {
+        this.togglePlay();
+      }, randomNumber*1000);
+    }
   }
 
   //PLAYER FUNCTIONS
@@ -666,8 +686,7 @@ export class IvmsplayerComponent implements OnInit {
       this.webChimeraPlayer.onStopped =
         function () {
           console.log('Player has been stopped ----------------');
-          if(self.playtimeCounter!=null && !self.config.isPlayback)
-          {
+          if (self.playtimeCounter != null && !self.config.isPlayback) {
             clearInterval(self.playtimeCounter);
             self.playtimeNumber = 0;
           }
@@ -691,15 +710,14 @@ export class IvmsplayerComponent implements OnInit {
       this.webChimeraPlayer.onPlaying =
         function () {
 
-          if(self.playtimeCounter !=null && !self.config.isPlayback)
-          {
+          if (self.playtimeCounter != null && !self.config.isPlayback) {
             clearInterval(self.playtimeCounter);
-            self.playtimeNumber = 0;          
+            self.playtimeNumber = 0;
           }
-          self.playtimeCounter = setInterval(function(){
-            self.playtimeNumber+=1000;
-            if(self.playtimeNumber == self.defaultRefreshPlayerTime)
-            self.refreshPlayer();
+          self.playtimeCounter = setInterval(function () {
+            self.playtimeNumber += 1000;
+            if (self.playtimeNumber == self.defaultRefreshPlayerTime)
+              self.refreshPlayer();
           }, 1000);
 
           console.log('Start Playing ------------------------------------');
@@ -765,8 +783,7 @@ export class IvmsplayerComponent implements OnInit {
       this.webChimeraPlayer.onPaused =
         function () {
           console.log('Player đã paused do luồng bị ngừng nhưng hls vẫn chạy');
-          if(self.playtimeCounter !=null && !self.config.isPlayback)
-          {
+          if (self.playtimeCounter != null && !self.config.isPlayback) {
             clearInterval(self.playtimeCounter);
             self.playtimeNumber = 0;
           }

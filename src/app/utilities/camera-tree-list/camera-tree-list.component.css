@@ -41,7 +41,8 @@
   width: .5rem;
 }
 
-.status-indicator:first-of-type, .more-button {
+.status-indicator:first-of-type,
+.more-button {
   margin-left: .2rem;
 }
 

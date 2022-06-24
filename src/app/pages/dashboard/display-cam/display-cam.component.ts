@@ -185,15 +185,21 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   async ngOnInit() {
     this.ccid.socketEvent.subscribe(data => {
       console.log(data);
+      let t = '';
       //  console.log(data['value'].cameraId + '-play-btn');
-      if (data['value'].rtsp['status'] === '1') {
+      if (data['service'] === 'HLS')
+        t = data['service'].hls['status'];
+      else
+        t = data['value'].rtsp['status'];
+
+      if (t === '1' && data['service'] === 'HLS') {
         // let nodebtn = document.getElementsByClassName(data['value'].cameraId + '-play-btn');
         // console.log(nodebtn);
         this.listOfPlayers.forEach(player => {
           console.log(player['config'].videoID);
           if (data['value'].cameraId === player['config'].videoID) {
             player.restartPlayer();
-            console.log('đã restart luồng : ' + player['config'].url);
+            console.log('đã restart luồng : ' + player['config'].videoID + '-' + player['config'].url);
           }
         });
       }
@@ -649,7 +655,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       // } else {
       //   this.toast.info("Service HLS không kích hoạt", "Không xem được stream");
       // }
-      // console.log(item, this.dashboard, this.playerConfig);
+      console.log(item);
     }
   }
   addItem(item) {

@@ -1,36 +1,37 @@
 <div class="tree-wrapper" [ngStyle]="{'height.px': height}">
-  <div class="list">
-    <ul cds-list *ngIf="username.length>0">
-      <li *ngFor="let file of username" (mouseover)="ListOnHover($event,file.Id)"
-        (mouseout)="ListOutHover($event,file.Id)"
-        (dblclick)="LayoutToCam(file.Id, file.Name,$event); activeNode=file.Id"
-        [ngClass]="{ 'background-highlight': activeNode === file.Id }">
-        <div class="side_cam">
-          <div class="flex-item-left">
-            <cds-icon shape="video-camera" solid></cds-icon>
-            <span style="cursor:default;height: 26px; width: 26px;" onselectstart='return false;'
-              title="{{file.Name}}">&nbsp;&nbsp;{{file.Name}} </span>
-          </div>
-          <div class="flex-item-right">
-            <clr-button-group [clrMenuPosition]="'bottom-right'"
-              style="visibility: hidden; margin-right: 0px; height: 26px; width: 26px; font-size: 10px; "
-              id="ng_{{file.Id}}">
-              <clr-button class="btn" [clrInMenu]="true" (click)="updateLayout(file);">Update</clr-button>
-              <clr-button class="btn" [clrInMenu]="true" (click)="deletelayout(file.Id);">Delete
-              </clr-button>
-            </clr-button-group>
-          </div>
-
+  <ul cds-list *ngIf="username.length > 0">
+    <li *ngFor="let file of username" (mouseover)="ListOnHover($event,file.Id)"
+      (mouseout)="ListOutHover($event,file.Id)" (dblclick)="LayoutToCam(file.Id, file.Name,$event); activeNode=file.Id"
+      [ngClass]="{ 'background-highlight': activeNode === file.Id }">
+      <div class="side_cam">
+        <div class="flex-item-left">
+          <cds-icon shape="video-camera" status="info" solid></cds-icon>
+          <span style="cursor:default;height: 26px; width: 26px;" onselectstart='return false;'
+            title="{{file.Name}}">&nbsp;&nbsp;{{file.Name}} </span>
+        </div>
+        <div class="flex-item-right">
+          <clr-button-group [clrMenuPosition]="'bottom-right'"
+            style="visibility: hidden; margin-right: 0px; height: 26px; width: 26px; font-size: 10px; "
+            id="ng_{{file.Id}}">
+            <clr-button class="btn" [clrInMenu]="true" (click)="updateLayout(file);">
+              <cds-icon shape="note" status="info"></cds-icon>&nbsp; Update
+            </clr-button>
+            <clr-button class="btn" [clrInMenu]="true" (click)="deletelayout(file.Id);">
+              <cds-icon shape="trash" status="danger"></cds-icon>&nbsp; Delete
+            </clr-button>
+          </clr-button-group>
         </div>
 
+      </div>
 
-      </li>
-    </ul>
-  </div>
+
+    </li>
+  </ul>
+
 </div>
 
-<app-confirm-modal #confirmModal (modalConfirmBtnHit)="modalHit($event)" [modalContent]="modalContent"
-  [modalTitle]="modalTitle">
-</app-confirm-modal>
+<!-- <app-confirm-modal #confirmModal (modalConfirmBtnHit)="modalHit($event)" [modalContent]="modalContent"
+  [modalTitle]="modalTitle"> -->
+<!-- </app-confirm-modal> -->
 <app-xacnhan (msgChanged)="onReceiceSignal($event)"></app-xacnhan>
 <app-confirm (msgUpdateChanged)="onReceiceSignal($event)"></app-confirm>

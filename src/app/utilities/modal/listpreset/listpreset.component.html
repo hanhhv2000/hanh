@@ -2,7 +2,8 @@
     (closeChange)="lst= null">
     <cds-modal-header>
         <span class="chu" cds-text="section" cds-first-focus id="custom-modal-title">
-            <clr-icon shape="success-standard" size="18" class="is-solid"></clr-icon>&nbsp;{{title}}
+            <cds-icon shape="{{shapeTitle}}" status="info">
+            </cds-icon>&nbsp;{{title}}
         </span>
     </cds-modal-header>
     <cds-modal-content cds-layout="horizontal gap:lg">

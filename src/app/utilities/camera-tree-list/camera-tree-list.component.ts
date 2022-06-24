@@ -48,6 +48,7 @@ export class CameraTreeListComponent implements OnInit {
           cameras: camerasInOrg,
           expanded: false,
         });
+        //  console.log(this.cameraGroups);
       });
     }
 

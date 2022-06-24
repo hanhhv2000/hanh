@@ -37,11 +37,12 @@ import {
   rewindIcon,
   plusCircleIcon,
   videoCameraIcon,
-  plusIcon,
+  plusIcon, recycleIcon,
   vmwAppIcon,
   playIcon, storageIcon,
   warningStandardIcon,
-  noteIcon, trashIcon
+  noteIcon, trashIcon,
+  cogIcon, gridViewIcon, objectsIcon, wrenchIcon
 } from '@cds/core/icon';
 import '@cds/core/alert/register.js';
 import '@cds/core/modal/register';
@@ -58,13 +59,14 @@ import { ChildlistpresetComponent } from './modal/childlistpreset/childlistprese
 import { XacnhanComponent } from './modal/xacnhan/xacnhan.component';
 import { SequenceAppComponent } from './modal/sequence-app/sequence-app.component';
 import { SequenceAppChildComponent } from './modal/sequence-app-child/sequence-app-child.component';
+import { IvmsplayerVideoJSComponent } from './ivmsplayer_videojs/ivmsplayer_videojs.component';
 
 
 
 ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, userIcon, boltIcon,
   fileIcon, rewindIcon, plusCircleIcon, videoCameraIcon, plusIcon, vmwAppIcon, playIcon, storageIcon,
   sadFaceIcon, shieldIcon, certificateIcon, bugIcon, folderIcon, mapIcon, warningStandardIcon, noteIcon, trashIcon,
-  lineChartIcon,
+  lineChartIcon, cogIcon, gridViewIcon, objectsIcon, wrenchIcon, recycleIcon,
   dashboardIcon);
 @NgModule({
   declarations: [
@@ -86,7 +88,8 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     ChildlistpresetComponent,
     XacnhanComponent,
     SequenceAppComponent,
-    SequenceAppChildComponent
+    SequenceAppChildComponent,
+    IvmsplayerVideoJSComponent
   ],
   imports: [
     CommonModule,
@@ -111,7 +114,8 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     SequenceComponent,
     ChildsequenceComponent,
     SequenceAppComponent,
-    SequenceAppChildComponent
+    SequenceAppChildComponent,
+    IvmsplayerVideoJSComponent
   ],
   providers: [],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

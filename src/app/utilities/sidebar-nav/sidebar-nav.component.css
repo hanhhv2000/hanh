@@ -7,6 +7,7 @@ clr-vertical-nav-group-children {
   background-color: #0f171c;
   overflow-x: hidden;
   overflow-y: auto;
+  /* z-index: -1; */
 }
 
 .clr-vertical-nav .nav-group .nav-icon {

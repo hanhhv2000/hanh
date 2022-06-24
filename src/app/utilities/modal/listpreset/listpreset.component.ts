@@ -49,12 +49,14 @@ export class ListpresetComponent implements OnInit {
   prt: Preset;
   message = '';
   items: any;
+  shapeTitle: string;
   open(prt: Preset) {
 
     this.lst = 'tttttttttttttttttttt';
     this.title = prt.title;
     this.btn_title = prt.btn_title;
     this.shape = prt.shape;
+    this.shapeTitle = prt.shapeTitle;
     this.prt = Object.create(prt); // clone the user (we don't want to modify the original in the dialog)
     // console.log(prt);
     if (prt.time !== 0) {

@@ -54,7 +54,8 @@ export class Preset {
     data?: any;
     time?: number;
     btn_title?: string;
-    shape? :string;
+    shape?: string;
+    shapeTitle?: string;
 }
 export type ConfirmType = 'confirm' | 'info' | 'success' | 'warning' | 'error';
 export type AcceptType = 'primary' | 'success' | 'warning' | 'danger';
