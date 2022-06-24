@@ -1,13 +1,12 @@
-/* You can add global styles to this file, and also import other style files */
-
 html,
 body {
+  --text-color: #eaedf0;
   height: 100%;
 }
 
 body {
   font-family: Roboto, "Helvetica Neue", sans-serif;
-  font-size: 12px;
+  font-size: .6rem;
   margin: 0;
 }
 
@@ -21,11 +20,13 @@ body {
 
 ::-webkit-scrollbar-thumb {
   background-color: #333a3e;
-  border-radius: 5px;
+  border-radius: .25rem;
   border: 1px solid #49545a;
 }
 
-/* Override Clarity's styles */
+/**************************************************************************************
+ * Override Clarity-Angular's styles
+ **************************************************************************************/
 
 /* Disable blue outline */
 .nav-trigger:focus,
@@ -42,4 +43,31 @@ body {
 /* Change item's background color when mouse over tree item */
 .clr-tree-node-content-container:hover {
   background-color: #292f32;
+}
+
+/**************************************************************************************
+ * Override Clarity-Core's styles
+ **************************************************************************************/
+
+cds-modal {
+  --background: #21333b;
+  --border-color: #253941;
+  --cds-alias-object-interaction-color: var(--text-color);
+  --cds-alias-object-interaction-color-hover: #fff;
+}
+
+cds-modal-header, cds-modal-content {
+  color: var(--text-color);
+}
+
+cds-modal cds-modal-header .chu {
+  letter-spacing: .05rem;
+  text-shadow: 1px 1px 2px #aeaeb1;
+  text-transform: uppercase;
+  word-spacing: .2rem;
+}
+
+cds-modal-actions {
+  padding-top: 1.2rem;
+  text-transform: uppercase;
 }
