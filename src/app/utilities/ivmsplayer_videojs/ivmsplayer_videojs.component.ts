@@ -1,0 +1,933 @@
+/// <reference types="@types/dom-mediacapture-record" />
+
+import { Component, ElementRef, Input, OnInit, NgZone } from '@angular/core';
+import * as moment from 'moment';
+import fixWebmDuration from "fix-webm-duration";
+declare var videojs: any;
+@Component({
+  selector: 'app-ivmsplayer-videojs',
+  templateUrl: './ivmsplayer_videojs.component.html',
+  styleUrls: ['./ivmsplayer_videojs.component.css']
+})
+export class IvmsplayerVideoJSComponent implements OnInit {
+
+  @Input() config: {
+    url: string,
+    videoID: string,
+    videoName: string,
+    isPlayback: boolean,
+    autoPlay: boolean,
+    autoRestart: boolean,
+    service: string,
+    isPTZ: boolean,
+    codec: string
+  };
+
+  //LIBRAY SETUP
+  private canvas
+  private html5Video
+  private canvasAfterReady
+  
+  //ELEMENT SELECTORS
+  private player
+  private playBtn
+  private resetBtn
+  private recordBtn
+  private snapshotBtn
+  private fullscreenBtn
+  private fullscreen = false;
+  private progressSlider
+  private progressFill
+  private textCurrent
+  private textTotal
+  private speedBtns
+  private videoStream
+  private mediaRecorder
+  private recordedChunk
+  private statusIcon
+  public statusTxt = ''
+  private statusConfig = {
+    "loading": {
+      iconColor: "yellow",
+      text: "Đang tải dữ liệu..."
+    },
+    "end": {
+      iconColor: "red",
+      text: "Luồng đã kết thúc..."
+    },
+    "running": {
+      iconColor: "green",
+      text: "Luồng đang chạy..."
+    },
+    "stop": {
+      iconColor: "red",
+      text: "Luồng đang tạm dừng ..."
+    },
+    "restarting": {
+      iconColor: "blue",
+      text: "Luồng đang khởi động lại ..."
+    }
+  }
+  private ptzControlGroup
+  private playerPlaceholder
+  private ptzControlGroupLeft
+  private ptzControlGroupRight
+  private currentTimeUpdateInterval
+  //STATUS CONTROLLERS
+  private initSetup = false
+  private fps
+  private fpsCounter = 0;
+  private currentTime = 0;
+  private cssStringVar = null
+  private isRecording = false
+  private frameRecevingTime = null
+  private frameCheckTimeout = null
+  private currentFrame = null
+  private previousFrame = null
+  private currentSnapshot = null
+  private playerStopIntentionally = false
+  private windowHasFocus = true
+  private controlIconSize = '15px';
+  private isPTZShown = false
+  private isPlayerInitialized = null
+  private playtimeNumber = 0;
+  private playtimeCounter = null;
+  private defaultRefreshPlayerTime = 3600000;
+
+  constructor(private el: ElementRef, private zone: NgZone, public host: ElementRef<HTMLElement>) { }
+
+  refreshPlayer() {
+    console.log('Player has run over ' + this.defaultRefreshPlayerTime)
+    this.pauseVideo();
+    setTimeout(() => {
+      this.togglePlay();
+    }, 5000);
+  }
+  ngOnInit(): void {
+    this.setDefaultInput();
+  }
+  setDefaultInput() {
+    if (this.config.autoPlay == null)
+      this.config.autoPlay = false;
+    if (this.config.autoRestart == null)
+      this.config.autoRestart = false
+    if (this.config.isPTZ == null)
+      this.config.isPTZ = false;
+    if (this.config.isPlayback == null)
+      this.config.isPlayback = false;
+      if (this.config.codec == null)
+      this.config.codec = 'h264';
+  }
+
+  styleSetup() {
+    let self = this
+    document.addEventListener("visibilitychange", function (this) {
+      if (document.visibilityState === 'visible') {
+        console.log('has focus');
+        self.windowHasFocus = true
+      } else {
+        console.log('lost focus');
+        self.windowHasFocus = false
+      }
+    });
+
+    let style: string = `
+    .${this.config.videoID}-player-status-icon {
+      width:${this.controlIconSize};
+      height:${this.controlIconSize};
+      background-color:red;
+      border-radius: 50%;
+      border: whitesmoke 2px solid;
+      display:inline-block;
+      vertical-align : middle;
+      margin-right: 5px;
+    }
+    .${this.config.videoID}-speed-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      margin-right: 20px;
+      text-align: center;
+      color: whitesmoke;
+    }
+    .${this.config.videoID}-speed-list li {
+      color: whitesmoke;
+      padding: 5px;
+      cursor: pointer;
+    }
+    .${this.config.videoID}-speed-list li:hover,
+    .${this.config.videoID}-speed-list li.${this.config.videoID}-active {
+      color: whitesmoke;
+      font-weight: bold;
+    }
+    .${this.config.videoID}-time {
+      position: absolute;
+      right: 30px;
+      bottom: 100%;
+      padding-bottom: 14px;
+      color: whitesmoke;
+    }
+    .${this.config.videoID}-progress {
+      height: 8px;
+      width: calc(100% - 40px);
+      background: rgba(60, 60, 60, 0.6);
+      margin: auto;
+      border-radius: 6px;
+      position: absolute;
+      left: 20px;
+      bottom: 100%;
+      transition: height 0.1s ease-in-out;
+      cursor: pointer;
+    }
+    .${this.config.videoID}-progress:hover {
+      height: 10px;
+    }
+    .${this.config.videoID}-progress-filled {
+      background-color: #a8dab5;
+      width: 0%;
+      height: 100%;
+      border-radius: 6px;
+      transition: all 0.1s; 
+    }
+    .${this.config.videoID}-player-container {
+      padding: 0px;
+      width: 100%;
+      height: 100%;
+      margin: auto;
+    }    
+    .${this.config.videoID}-player {
+      width: 100%;
+      height: 100%;
+      box-shadow: 0px 10px 0px -3px rgba(0, 0, 0, 0.2);
+      position: relative;
+      overflow: hidden;
+      background: #000000;
+    }
+    .${this.config.videoID}-player-placeholder{
+      width:100%;
+      height:100%;
+      position: absolute;
+      z-index:2;
+     }
+     #${this.config.videoID}-canvas-wraper{
+      width:100%;
+      height:100%;
+      position: absolute;
+      z-index:0;
+     }
+     #${this.config.videoID}{
+      width:100%;
+      height:100%;
+      position: absolute;
+      z-index:1;
+     }
+    .${this.config.videoID}-player-placeholder>img{
+      width:100%;
+      height:100%;
+      opacity:0.5;
+      object-fit: cover;
+    }
+    .${this.config.videoID}-player-status-txt{
+      max-width:60%;
+      position: absolute;
+      top: 2%;
+      left: 10px;
+      color: whitesmoke;
+      font-weight:bold;
+      font-size: 1.2em;
+      vertical-align : middle;
+      text-overflow: ellipsis; 
+      overflow: hidden; 
+      white-space: nowrap;
+      z-index: 3;
+    }
+    .${this.config.videoID}-player-codec-txt{
+      max-width:60%;
+      position: absolute;
+      top: 10%;
+      left: 10px;
+      color: whitesmoke;
+      font-weight:bold;
+      font-size: 1.2em;
+      vertical-align : middle;
+      text-overflow: ellipsis; 
+      overflow: hidden; 
+      white-space: nowrap;
+      z-index: 3
+    }  
+    .${this.config.videoID}-player:fullscreen {
+      padding-bottom: 100vh;
+    }
+    .${this.config.videoID}-player:-webkit-full-screen {
+      padding-bottom: 100vh;
+    }
+    .${this.config.videoID}-player:-moz-full-screen {
+      padding-bottom: 100vh;
+    }
+    .${this.config.videoID}-player:-ms-fullscreen  {
+      padding-bottom: 100vh;
+    }
+    .${this.config.videoID}-ptz-controls {
+      padding: 0 10px 0 10px;
+      position: absolute;
+      bottom: 62px;
+      width: 100%;
+      height: 35%;
+      box-sizing: border-box;
+      background: none;
+      opacity: 0.5;
+      display:flex;
+      flex-direction: row; 
+      justify-content: space-between; 
+      visibility: hidden; 
+      z-index:4     
+    }
+    .${this.config.videoID}-ptz-controls-left {
+      background-color: whitesmoke;
+      opacity: 0.5;
+      border-radius: 50%;
+      height:100%;
+      width:35%;
+    }
+    .${this.config.videoID}-ptz-controls-left-top {      
+      height:30%;
+      width: 100%;
+      display:flex;      
+    }
+    .${this.config.videoID}-ptz-controls-left-top>img {      
+      width: ${this.controlIconSize};
+      height: ${this.controlIconSize};  
+      margin:auto;
+      cursor: pointer;
+     }
+    .${this.config.videoID}-ptz-controls-left-middle {
+      height:40%;
+      width: 100%;
+      display:flex;
+      flex-direction:row;
+    }
+    .${this.config.videoID}-ptz-controls-left-middle>img {      
+      width: ${this.controlIconSize};
+      height: ${this.controlIconSize};  
+      margin:auto;
+      cursor: pointer;
+     }
+    .${this.config.videoID}-ptz-controls-left-bottom {
+      height:30%;
+      width: 100%;
+      display:flex;   
+    }
+    .${this.config.videoID}-ptz-controls-left-bottom>img {      
+      width: ${this.controlIconSize};
+      height: ${this.controlIconSize};
+      margin:auto;
+      cursor: pointer;
+     }
+    .${this.config.videoID}-ptz-controls-right {
+      background-color: whitesmoke;
+      opacity: 0.5;
+      border-radius: 5%;
+      height:100%;
+      width:35%;
+    }
+    .${this.config.videoID}-ptz-controls-right-top {      
+      height:50%;
+      width: 100%;
+      display:flex;      
+    }
+    .${this.config.videoID}-ptz-controls-right-bottom {      
+      height:50%;
+      width: 100%;
+    }
+    .${this.config.videoID}-ptz-controls-right-bottom>label {      
+      font-weight:bold;
+    }
+    .${this.config.videoID}-ptz-controls-right-bottom>div {      
+      text-align: center;
+    }
+    .${this.config.videoID}-ptz-controls-right-bottom>div>input {      
+      cursor: pointer;
+    }
+    .${this.config.videoID}-ptz-controls-right-top>img {      
+      width: 20px;
+      height: 20px;  
+      margin:auto;
+      cursor: pointer;
+     }
+    .${this.config.videoID}-controls {
+      padding: 0;
+      position: absolute;
+      z-index: 2;
+      bottom: -80px;
+      width: 100%;
+      height: 48px;
+      box-sizing: border-box;
+      background: linear-gradient(
+        180deg,
+        rgba(37, 37, 37, 0) 10%,
+        rgba(37, 37, 37, 0.6) 80%
+      );
+      transition: all 0.2s ease-in 5s;
+    }
+
+    .${this.config.videoID}-player:hover .${this.config.videoID}-controls {
+      bottom: 0;
+      transition: all 0.2s ease-out;
+    }
+    
+    .${this.config.videoID}-controls-main {
+      width: calc(100% - 40px);
+      margin: auto;
+      height: 100%;
+      display: flex;
+      justify-content: space-between;
+    }
+    .${this.config.videoID}-controls-left,
+    .${this.config.videoID}-controls-right {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .${this.config.videoID}-controls-left {
+      margin-left: 10px;
+    }
+    .${this.config.videoID}-controls-right {
+      margin-right: 10px;
+      justify-content: flex-end;
+    }
+    .${this.config.videoID}-ptzSwitchBtn{
+      width: ${this.controlIconSize};
+      height: ${this.controlIconSize};  
+      cursor: pointer; 
+      margin-right:15px;
+    }
+    .${this.config.videoID}-snapshot-btn
+    {
+      width: ${this.controlIconSize};
+      height: ${this.controlIconSize};  
+      cursor: pointer; 
+      margin-left: 15px;  
+    }
+    .${this.config.videoID}-snapshot-btn-shake {
+      animation: ${this.config.videoID}-snapshot-btn-shake-animation 1s infinite;
+      -webkit-animation: ${this.config.videoID}-snapshot-btn-shake-animation 1s infinite;
+    }
+    @keyframes ${this.config.videoID}-snapshot-btn-shake-animation {
+      0% { transform: translate(1px, 1px) rotate(0deg); }
+      10% { transform: translate(-1px, -2px) rotate(-1deg); }
+      20% { transform: translate(-3px, 0px) rotate(1deg); }
+      30% { transform: translate(3px, 2px) rotate(0deg); }
+      40% { transform: translate(1px, -1px) rotate(1deg); }
+      50% { transform: translate(-1px, 2px) rotate(-1deg); }
+      60% { transform: translate(-3px, 1px) rotate(0deg); }
+      70% { transform: translate(3px, 1px) rotate(-1deg); }
+      80% { transform: translate(-1px, -1px) rotate(1deg); }
+      90% { transform: translate(1px, 2px) rotate(0deg); }
+      100% { transform: translate(1px, -2px) rotate(-1deg); }
+    }
+    .${this.config.videoID}-reset-btn
+    {
+      width: ${this.controlIconSize};
+      height: ${this.controlIconSize};  
+      cursor: pointer; 
+      margin-left: 15px;  
+    }
+    .${this.config.videoID}-reset-btn-rotation {
+      animation: ${this.config.videoID}-reset-btn-rotation-animation 2s infinite linear;
+      -webkit-animation: ${this.config.videoID}-reset-btn-rotation-animation 2s infinite linear;
+    }
+    @keyframes ${this.config.videoID}-reset-btn-rotation-animation {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(359deg);
+      }
+    }
+    .${this.config.videoID}-record-btn
+    {
+      width: ${this.controlIconSize};
+      height: ${this.controlIconSize};  
+      cursor: pointer;
+    }
+    .${this.config.videoID}-record-btn-blink {
+      animation: ${this.config.videoID}-record-btn-blink-animation 1s steps(5, start) infinite;
+      -webkit-animation: ${this.config.videoID}-record-btn-blink-animation 1s steps(5, start) infinite;
+    }
+    @keyframes ${this.config.videoID}-record-btn-blink-animation {
+      to {
+        visibility: hidden;
+      }
+    }
+    @-webkit-keyframes ${this.config.videoID}-record-btn-blink-animation {
+      to {
+        visibility: hidden;
+      }
+    }
+    .${this.config.videoID}-play-btn {
+      width: ${this.controlIconSize};
+      height: ${this.controlIconSize};
+      position: relative;
+      margin: auto;
+      transform: rotate(-90deg) scale(0.8);
+      transition: -webkit-clip-path 0.3s ease-in 0.1s, shape-inside 0.3s ease-in 0.1s,
+        transform 0.8s cubic-bezier(0.85, -0.25, 0.25, 1.425);
+        cursor: pointer;
+    }
+    .${this.config.videoID}-play-btn.${this.config.videoID}-paused {
+      transform: rotate(0deg);
+    }
+    .${this.config.videoID}-play-btn:before,
+    .${this.config.videoID}-play-btn:after {
+      content: "";
+      position: absolute;
+      background: white;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      transition: inherit;
+    }
+    .${this.config.videoID}-play-btn:before {
+      -webkit-clip-path: polygon(0 10%, 100% 10%, 100% 40%, 0 40%);
+      shape-inside: polygon(0 10%, 100% 10%, 100% 40%, 0 40%);
+    }
+    .${this.config.videoID}-play-btn:after {
+      -webkit-clip-path: polygon(0 60%, 100% 60%, 100% 90%, 0 90%);
+      shape-inside: polygon(0 60%, 100% 60%, 100% 90%, 0 90%);
+    }
+    .${this.config.videoID}-play-btn.${this.config.videoID}-paused:before {
+      -webkit-clip-path: polygon(10% 0, 90% 51%, 90% 51%, 10% 51%);
+      shape-inside: polygon(0 0, 100% 51%, 100% 51%, 0 51%);
+    }
+    .${this.config.videoID}-play-btn.${this.config.videoID}-paused:after {
+      -webkit-clip-path: polygon(10% 49.5%, 80% 49.5%, 90% 49.5%, 10% 100%);
+      shape-inside: polygon(10% 49.5%, 80% 49.5%, 90% 49.5%, 10% 100%);
+    }
+    ${this.config.videoID}-button:focus {
+      outline: none;
+    }
+    .${this.config.videoID}-fullscreen {
+      display: flex;
+      justify-content: center;
+      cursor: pointer;
+      padding-bottom: 5px;
+      height:${this.controlIconSize};
+      width:${this.controlIconSize};
+    }
+   `;
+    this.createStyle(style);
+  }
+
+  uiAndLibsBinding() {
+    let self = this
+    this.canvas = videojs(`${this.config.videoID}`);
+    this.canvas.ready(function () {
+      self.canvasAfterReady = this;
+    });
+    this.html5Video = document.getElementById(`${this.config.videoID}`)
+    console.log(this.html5Video)
+    //ELEMENT SELECTORS
+    this.progressSlider = document.querySelector(`.${this.config.videoID}-progress`);
+    this.progressFill = document.querySelector(`.${this.config.videoID}-progress-filled`);
+    this.textCurrent = document.querySelector(`.${this.config.videoID}-time-current`);
+    this.textTotal = document.querySelector(`.${this.config.videoID}-time-total`);
+    this.player = document.querySelector(`.${this.config.videoID}-player`);
+    this.playBtn = document.querySelector(`.${this.config.videoID}-play-btn`);
+    this.resetBtn = document.querySelector(`.${this.config.videoID}-reset-btn`);
+    this.recordBtn = document.querySelector(`.${this.config.videoID}-record-btn`);
+    this.snapshotBtn = document.querySelector(`.${this.config.videoID}-snapshot-btn`);
+    this.fullscreenBtn = document.querySelector(`.${this.config.videoID}-fullscreen`);
+    if (this.config.isPTZ) {
+      this.ptzControlGroup = document.querySelector(`.${this.config.videoID}-ptz-controls`);
+      this.ptzControlGroupLeft = document.querySelector(`.${this.config.videoID}-ptz-controls-left`);
+      this.ptzControlGroupRight = document.querySelector(`.${this.config.videoID}-ptz-controls-right`);
+    }
+    this.playerPlaceholder = document.querySelector(`.${this.config.videoID}-player-placeholder`);
+    this.cssStringVar = this.config.videoID + '-speed-item' + " " + this.config.videoID + '-active';
+    setTimeout(() => {
+      this.speedBtns = document.querySelectorAll(`.${this.config.videoID}-speed-item`);
+    }, 1000);
+  }
+
+  ngAfterViewInit() {
+    this.styleSetup();
+    this.uiAndLibsBinding();
+    if (this.config.autoPlay)
+    {
+      let randomNumber = Math.floor(Math.random() * 5) + 1;
+      setTimeout(() => {
+        this.togglePlay();
+      }, randomNumber*1000);
+    }
+  }
+
+  //PLAYER FUNCTIONS
+  setSpeed(e, rate) {
+    console.log(rate)
+    this.speedBtns.forEach(speedBtn => {
+      speedBtn.classList.remove(`${this.config.videoID}-active`)
+    }
+    );
+    document.getElementById(e.srcElement.id).classList.add(`${this.config.videoID}-active`)
+    this.canvasAfterReady.playbackRate(rate)
+  }
+  private neatTime(time) {
+    var minutes = Math.floor(time / 60000);
+    var seconds = Number(((time % 60000) / 1000).toFixed(0));
+    return (
+      seconds == 60 ?
+        (minutes + 1) + ":00" :
+        minutes + ":" + (seconds < 10 ? "0" : "") + seconds
+    );
+  }
+  private updateProgress() {
+    let currenTime = this.canvasAfterReady.currentTime()
+    this.progressFill.style.width = `${currenTime / this.canvasAfterReady.duration() * 100}%`;
+  }
+  setProgress(e) {
+    const newTime = e.offsetX / this.progressSlider.offsetWidth;
+    console.log(newTime)
+    this.progressFill.style.width = `${newTime * 100}%`;
+    this.canvasAfterReady.currentTime(Math.round(newTime * this.canvasAfterReady.duration()));
+  }
+  togglePlay() {
+    if (!this.canvas.paused()) {
+      this.pauseVideo()
+    } else {
+      this.playVideo()
+    }
+  }
+  private launchIntoFullscreen() {
+    if (this.player.requestFullscreen) {
+      this.player.requestFullscreen();
+    } else if (this.player.mozRequestFullScreen) {
+      this.player.mozRequestFullScreen();
+    } else if (this.player.webkitRequestFullscreen) {
+      this.player.webkitRequestFullscreen();
+    } else if (this.player.msRequestFullscreen) {
+      this.player.msRequestFullscreen();
+    }
+    if (this.config.isPTZ && this.isPTZShown) {
+      this.ptzControlGroupLeft.style.width = '20%';
+      this.ptzControlGroupRight.style.width = '20%';
+    }
+  }
+  private exitFullscreen() {
+    let self = <any>document;
+    if (self.exitFullscreen) {
+      self.exitFullscreen();
+    } else if (self.mozCancelFullScreen) {
+      self.mozCancelFullScreen();
+    } else if (self.webkitExitFullscreen) {
+      self.webkitExitFullscreen();
+    }
+    if (this.config.isPTZ && this.isPTZShown) {
+      this.ptzControlGroupLeft.style.width = '35%';
+      this.ptzControlGroupRight.style.width = '35%';
+    }
+  }
+  toggleFullscreen() {
+    console.log('fullscreen click')
+    this.fullscreen ? this.exitFullscreen() : this.launchIntoFullscreen()
+    this.fullscreen = !this.fullscreen;
+  }
+  private checkInterval() {
+    console.log('Chạy Timeout check luồng')
+    if (this.previousFrame == null && this.currentFrame != null) {
+      //Lần đầu tiên, nếu chưa lưu previous frame thì skip phần check
+      this.previousFrame = new Uint8ClampedArray(this.currentFrame);
+      this.frameCheckTimeout = setTimeout(this.checkInterval.bind(this), 10000);
+    }
+    else {
+      if (this.currentFrame != null && this.previousFrame != null) {
+        if (!this.typedArraysAreEqual(this.previousFrame, this.currentFrame)) {
+          this.previousFrame = new Uint8ClampedArray(this.currentFrame);
+          this.frameCheckTimeout = setTimeout(this.checkInterval.bind(this), 10000);
+        }
+        else {
+          console.log('Frame cuối đã lưu và lastest giống nhau --> Player đã stop nhận frame. ' + `Restart lại player ${this.config.videoID} lúc ${new Date().toString()}`)
+          this.restartPlayer()
+        }
+      }
+    }
+  }
+  private typedArraysAreEqual(a, b) {
+    if (a.byteLength !== b.byteLength) return false;
+    return a.every((val, i) => val === b[i]);
+  }
+  //EVENT LISTENERS
+  videoEnded() {
+    let self = this;
+    console.log('End of file');
+    if (self.config.isPlayback) {
+      self.playBtn.classList.toggle(`${self.config.videoID}-paused`);
+      self.progressFill.style.width = `100%`;
+      self.currentTime = 0;
+      self.fpsCounter = 0;
+    }
+  }
+  videoPaused() {
+    let self = this;
+    console.log('Player đã paused do luồng bị ngừng nhưng hls vẫn chạy');
+    if (self.playtimeCounter != null && !self.config.isPlayback) {
+      clearInterval(self.playtimeCounter);
+      self.playtimeNumber = 0;
+    }
+    if (this.currentTimeUpdateInterval != null)
+      clearInterval(this.currentTimeUpdateInterval)
+  }
+  videoIsPlaying() {
+    console.log('Video is Playing')
+    let self = this;
+    if (this.currentTimeUpdateInterval != null)
+      clearInterval(this.currentTimeUpdateInterval);
+
+    this.currentTimeUpdateInterval = setInterval(function () {
+      let whereYouAt = self.canvasAfterReady.currentTime();
+      let minutes = Math.floor(whereYouAt / 60);
+      let seconds = Math.round(whereYouAt - (minutes * 60))
+      if (seconds < 10)
+        self.textCurrent.innerHTML = `${minutes}:0${seconds}`
+      else
+        self.textCurrent.innerHTML = `${minutes}:${seconds}`
+
+      if (self.isPlayerInitialized == null) {
+        self.playerPlaceholder.style.visibility = "hidden";
+        self.isPlayerInitialized = true
+      }
+
+      // self.currentFrame = frame
+      self.frameRecevingTime = moment().valueOf();
+      if (self.config.isPlayback) {
+        if (!self.initSetup) {
+          self.initSetup = true
+          self.textTotal.innerHTML = ' / ' + self.neatTime(Math.round(self.canvasAfterReady.duration()) * 1000);
+          self.fps = 24
+        }
+        self.fpsCounter += 1;
+        if (self.fpsCounter == self.fps) {
+          self.currentTime += 1000;
+          self.fpsCounter = 0;
+
+        }
+        self.updateProgress();
+      }
+
+      if (self.playtimeCounter != null && !self.config.isPlayback) {
+        clearInterval(self.playtimeCounter);
+        self.playtimeNumber = 0;
+      }
+      self.playtimeCounter = setInterval(function () {
+        self.playtimeNumber += 1000;
+        if (self.playtimeNumber == self.defaultRefreshPlayerTime)
+          self.refreshPlayer();
+      }, 1000);
+
+      self.zone.run(() => {
+        self.statusTxt = self.statusConfig.running.text
+        self.changeStatusIconColor('running')
+      });
+      self.currentFrame = null;
+      self.previousFrame = null;
+      if (self.frameCheckTimeout != null)
+        clearTimeout(self.frameCheckTimeout)
+
+      setTimeout(() => {
+        if (!self.config.isPlayback && self.config.autoRestart)
+          self.checkInterval();
+      }, 10000);
+
+    }.bind(this), 1000);
+
+  }
+  videoDoneLoadingMeta() {
+    console.log('Meta')
+    console.log(this.canvasAfterReady.duration())
+  }
+  playVideo() {
+    if (this.config.isPlayback) {
+      if (this.currentTime > 0) {
+        this.html5Video.currentTime = this.currentTime;
+        this.canvas.play();
+      }
+      else {
+        this.progressFill.style.width = `0%`;
+        this.canvas.play();
+      }
+    }
+    else
+      this.canvas.play();
+
+    this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
+  }
+  pauseVideo() {
+    this.statusTxt = this.statusConfig.stop.text
+    this.changeStatusIconColor('stop')
+
+    if (this.frameCheckTimeout != null)
+      clearTimeout(this.frameCheckTimeout);
+
+    if (!this.canvas.paused()) {
+      console.log('Stop hit!')
+      this.playerStopIntentionally = true;
+      this.canvas.pause()
+    }
+    this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
+  };
+
+  private createStyle(style: string): void {
+    const styleElement = document.createElement('style');
+    styleElement.appendChild(document.createTextNode(style));
+    this.el.nativeElement.appendChild(styleElement);
+  }
+  ngOnDestroy() {
+    console.log('Player is about to be removed');
+    videojs(this.html5Video).dispose();
+  }
+  restartPlayer() {
+    this.statusTxt = this.statusConfig.restarting.text
+    this.changeStatusIconColor('restarting')
+
+    this.frameRecevingTime = null
+    if (this.frameCheckTimeout != null)
+      clearTimeout(this.frameCheckTimeout)
+
+    console.log('Restart Hit --------------')
+    this.resetBtn.classList.add(`${this.config.videoID}-reset-btn-rotation`);
+
+    // if (!this.playBtn.classList.contains(`${this.config.videoID}-paused`))
+    //   this.playBtn.classList.add(`${this.config.videoID}-paused`)
+
+    if (this.config.isPlayback) {
+      this.progressFill.style.width = `100%`;
+      this.currentTime = 0;
+      this.fpsCounter = 0;
+    }
+
+    this.pauseVideo();
+
+    setTimeout(() => {
+      this.playVideo();
+    }, 1000);
+
+    setTimeout(() => {
+      this.resetBtn.classList.remove(`${this.config.videoID}-reset-btn-rotation`);
+    }, 3000);
+  }
+  recordPlayback() {
+    if (!this.isRecording && !this.canvas.paused()) {
+      this.isRecording = true;
+      let startTime
+
+      this.recordBtn.classList.add(`${this.config.videoID}-record-btn-blink`);
+      let videosrc = document.querySelector(`#${this.config.videoID} video`);
+      this.videoStream = (videosrc as any).captureStream ? (videosrc as any).captureStream(30) : (videosrc as any).mozCaptureStream(30);
+      this.mediaRecorder = new MediaRecorder(this.videoStream);
+
+      let self = this;
+      this.recordedChunk = [];
+      this.mediaRecorder.ondataavailable = function (e) {
+        self.recordedChunk.push(e.data);
+      };
+
+      this.mediaRecorder.onstop = function (e) {
+        let duration = Date.now() - startTime;
+
+        let a = document.createElement("a") as HTMLAnchorElement;
+        document.body.appendChild(a);
+        a.setAttribute('style', 'display: none;');
+
+        let blobHasNoTime = new Blob(self.recordedChunk, { 'type': 'video/webm' });
+
+        fixWebmDuration(blobHasNoTime, duration, { logger: false })
+          .then(function (fixedBlob) {
+            let videoURL = URL.createObjectURL(fixedBlob);
+            a.href = videoURL;
+            a.download = new Date().toLocaleTimeString();
+            a.click();
+            window.URL.revokeObjectURL(videoURL);
+            self.recordedChunk = [];
+          });
+      };
+      this.mediaRecorder.start();
+      startTime = Date.now();
+    }
+    else {
+      if (this.mediaRecorder != null) {
+        this.mediaRecorder.stop();
+        this.mediaRecorder = null;
+        this.videoStream = null;
+      }
+      this.isRecording = false;
+      this.recordBtn.classList.remove(`${this.config.videoID}-record-btn-blink`)
+    }
+
+  }
+
+  public snapshotTaking() {
+    this.canvasAfterReady.pause()
+    let canvas = document.getElementById(this.config.videoID + '-canvas-wraper') as HTMLCanvasElement;
+    let videosrc = document.querySelector(`#${this.config.videoID} video`) as HTMLVideoElement;
+    canvas.width = videosrc.videoWidth;
+    canvas.height = videosrc.videoHeight;
+    let context = canvas.getContext('2d');
+    context.drawImage(videosrc, 0, 0, videosrc.videoWidth, videosrc.videoHeight);
+    let a = document.createElement("a") as HTMLAnchorElement;
+    a.setAttribute('style', 'display: none;');
+    a.href = canvas.toDataURL('image/png', 1.0);
+    a.download = new Date().toLocaleTimeString();
+    a.click();
+    a.remove();
+    setTimeout(() => {
+      this.canvasAfterReady.play()
+    }, 2000);
+  }
+
+  changeImgSource(event, newSrc) {
+    event.target.src = newSrc;
+  }
+  changeStatusIconColor(status) {
+    setTimeout(() => {
+      if (this.statusIcon == null) {
+        this.statusIcon = document.querySelector(`.${this.config.videoID}-player-status-icon`);
+      }
+      switch (status) {
+        case "loading":
+          this.statusIcon.style.backgroundColor = this.statusConfig.loading.iconColor
+          break;
+        case "end":
+          this.statusIcon.style.backgroundColor = this.statusConfig.end.iconColor
+          break;
+        case "running":
+          this.statusIcon.style.backgroundColor = this.statusConfig.running.iconColor
+          break;
+        case "stop":
+          try {
+            this.statusIcon.style.backgroundColor = this.statusConfig.stop.iconColor
+          } catch (error) {
+            console.log(error)
+          }
+          break;
+        case "restarting":
+          this.statusIcon.style.backgroundColor = this.statusConfig.restarting.iconColor
+          break;
+        default:
+          this.statusIcon.style.backgroundColor = "red"
+      }
+    }, 500);
+
+  }
+  togglePTZMode() {
+    if (this.isPTZShown) {
+      this.isPTZShown = false;
+      this.ptzControlGroup.style.visibility = "hidden";
+    }
+    else {
+      this.isPTZShown = true;
+      this.ptzControlGroup.style.visibility = "visible";
+    }
+  }
+}

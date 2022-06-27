@@ -36,7 +36,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.subscription = this.ser.currenttinhieu.subscribe(message => this.sig = message);
+    // this.subscription = this.ser.currenttinhieu.subscribe(message => this.sig = message);
     // this.collapsed = true;
   }
 
@@ -46,13 +46,13 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     const groupHeaderHeight = clrVerticalNav.getElementsByClassName('nav-group-content')[0].offsetHeight;
     const navToggleButtons = clrVerticalNav.getElementsByClassName('nav-trigger');
     let groupCount = clrVerticalNavGroups.length;
-
+    console.log(clrVerticalNav, navToggleButtons);
     if (navToggleButtons.length > 0) {
       groupCount++;
     }
 
     this.sidebarAllGroupsHeaderHeight = groupHeaderHeight * groupCount;
-
+    console.log(groupCount, groupHeaderHeight);
     for (const group of clrVerticalNavGroups) {
       if (group.classList.contains('is-expanded')) {
         this.sidebarExpandedGroupCount++;
@@ -65,7 +65,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     setTimeout(() => {
       this.refresh_btn();
       this.change_node();
-    }, 1000);
+    }, 500);
 
     this.subscription = this.ser.subscribe("transferTimer", msg => {
       this.collapsed = msg
@@ -181,7 +181,9 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
 
   private calculateSidebarHeight() {
     const styles = getComputedStyle(this.hostElement.nativeElement);
+
     this.sidebarHeight = parseInt(styles.height, 10);
+    console.log(styles, this.sidebarHeight);
   }
 
   private calculateGroupHeight() {

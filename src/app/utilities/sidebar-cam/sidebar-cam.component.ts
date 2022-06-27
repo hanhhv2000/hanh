@@ -1,19 +1,13 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { ConfirmComponent } from '../confirm/confirm.component';
-//import { ConfirmComponent } from 'src/app/pages/dashboard/confirm/confirm.component';
 import { share_layoutConfigCam, spiner_sig, userInformation } from 'src/app/pages/share-data';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
-import { fromEvent, Observable, Subscription } from 'rxjs';
+import { Subscription } from 'rxjs';
 import { ConfirmModalComponent } from '../confirm-modal/confirm-modal.component';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from 'src/app/services/auth.service';
 import { XacnhanComponent } from '../modal/xacnhan/xacnhan.component';
-//import { Console } from 'console';
-//import { ClarityModalSer } from '@clr/angular';
-//import { DialogService } from 'dialog-service';
-
-
 
 
 @Component({
@@ -23,74 +17,54 @@ import { XacnhanComponent } from '../modal/xacnhan/xacnhan.component';
 })
 export class SidebarCamComponent implements OnInit {
   @Input() height: number;
-
-  username: any = [];
-  layout: any = [];
-  objLayout: any = [];
-  insideHTML = `<p>
-  abcxyz
-</p>`
   @ViewChild('confirmModal') modal: ConfirmModalComponent;
   @ViewChild(XacnhanComponent) modalconfirm: XacnhanComponent;
-  modalContent = 'Chắc chắn xóa Layout này?';
-  modalTitle = 'Xác nhận';
-  openModal = false;
-  ansModal: boolean = false;
-  constructor(private api: ApiService, private shareData: ShareDataService
-    , private ser: ShareDataService, private toast: ToastrService, private auth: AuthService) { }
-  //camUrl: string = this.api.APIUrl;
   @ViewChild(ConfirmComponent) modalUpdate: ConfirmComponent;
-  confirm = false;
-  name = "old name";
+  username: any = [];
+  layout: any = [];
   tenLayout: string = '';
-
-  showIt = false;
-  subscription: Subscription;
+  private subscription: Subscription = new Subscription();
   ShareData: share_layoutConfigCam;
-  th: spiner_sig;
-
+  //th: spiner_sig;
+  constructor(private api: ApiService, private ser: ShareDataService, private toast: ToastrService, private auth: AuthService) { }
   ngOnInit(): void {
-    // let t = this.receive();
-    // console.log(t);
-    // if (t.signal) {
-    // this.refresh_userInfor();
-    this.subscription = this.ser.currentDetail.subscribe(message => this.ShareData = message);
-    // }
-  }
-  ngAfterViewInit() {
-    this.refreshbutton();
     this.subscription = this.ser.currentSig.subscribe(data => {
-      this.th = data;
-      if (this.th.signal === true) {
-        // this.username = [];
-        setTimeout(() => {
-          this.refreshFavorite();
-        }, 200);
-        //  this.refresh_userInfor();
+      //this.th = data;
+      if (data.signal) {
+        this.refreshFavorite();
       }
     })
 
   }
+  ngAfterViewInit() {
+
+  }
   async refreshFavorite() {
     this.username = [];
-    const res = await this.api.getAllFavorites();
-
-    if (res['data'] !== undefined) {
-      for (let i = 0; i < res['data'].length; i++) {
-        let tam = new share_layoutConfigCam();
-        tam.Id = res['data'][i].favoriteId;
-        tam.Name = res['data'][i].favoriteName;
-        tam.cols = res['data'][i].maxCols;
-        tam.rows = res['data'][i].maxRows;
-        tam.dashboard = JSON.parse(res['data'][i].dashboard);
-        tam.playerConfig = JSON.parse(res['data'][i].playerConfig);
-        this.username.push(tam);
+    try {
+      const res = await this.api.getAllFavorites();
+      // console.log(res)
+      if (res['code'] === 1) {
+        res['data'].forEach(d => {
+          let tam = new share_layoutConfigCam();
+          tam.Id = d.favoriteId;
+          tam.Name = d.favoriteName;
+          tam.cols = d.maxCols;
+          tam.rows = d.maxRows;
+          tam.dashboard = JSON.parse(d.dashboard);
+          tam.playerConfig = JSON.parse(d.playerConfig);
+          this.username.push(tam);
+        })
+        this.username.sort((a, b) => (a.Name > b.Name) ? 1 : ((b.Name > a.Name) ? -1 : 0));
+        // console.log(this.username.sort());
+        setTimeout(() => {
+          this.refreshbutton();
+        }, 200);
       }
-      this.username.sort((a, b) => (a.Name > b.Name) ? 1 : ((b.Name > a.Name) ? -1 : 0));
-      // console.log(this.username.sort());
-      setTimeout(() => {
-        this.refreshbutton();
-      }, 300);
+    } catch (err) {
+      this.toast.error('Lỗi load data: ' + err, 'Lỗi', {
+        tapToDismiss: true
+      })
     }
     //console.log(this.username)
   }
@@ -105,9 +79,9 @@ export class SidebarCamComponent implements OnInit {
     }
     this.username.sort((a, b) => (a.Name > b.Name) ? 1 : ((b.Name > a.Name) ? -1 : 0));
     // console.log(this.username.sort());
-    setTimeout(() => {
-      this.refreshbutton();
-    }, 200);
+    // setTimeout(() => {
+    //   this.refreshbutton();
+    // }, 200);
     // console.log(this.username)
   }
   refreshbutton() {
@@ -115,20 +89,14 @@ export class SidebarCamComponent implements OnInit {
     for (var i = 0; i < btn_group.length; i++) {
       let a = btn_group[i].getElementsByTagName("CDS-ICON")[0];
       a.setAttribute('style', 'margin-top:-0.6rem;color : white');
-      //  a.setAttribute('style', 'width:28px;height:28px');
       let b = btn_group[i].firstElementChild.getElementsByTagName("BUTTON")[0];
       b.setAttribute('style', 'min-width:1.5rem; height:4vh;padding: 0px;border:transparent;');
       b.addEventListener("mouseenter", event => {
-        // b.classList.add("showToolTip");
         b.setAttribute('style', 'min-width:1.5rem; height:4vh;padding: 0px;border:transparent; background: #cccccc;')
       });
       b.addEventListener("mouseleave", event => {
-        //   b.classList.remove("showToolTip");
         b.setAttribute('style', 'min-width:1.5rem; height:4vh;padding: 0px;border:transparent;');
       });
-      // b.setAttribute('onmouseover', "this.style.color='#cccccc';")
-      // b.setAttribute('onmouseout', "this.style.color='#f0f3f5';")
-      // console.log(b);
     }
   }
 
@@ -181,11 +149,11 @@ export class SidebarCamComponent implements OnInit {
     }
   }
   showModal() {
-    this.showIt = true;
+    // this.showIt = true;
   }
   closeModal(newName: string) {
-    this.showIt = false;
-    if (newName) this.name = newName;
+    // this.showIt = false;
+    // if (newName) this.name = newName;
   }
   modalHit(e) {
     if (e) {
@@ -193,8 +161,8 @@ export class SidebarCamComponent implements OnInit {
     }
   }
   onclick(Id) {
-    if (this.ansModal)
-      console.log(Id)
+    // if (this.ansModal)
+    console.log(Id)
   }
   receiveChildData(e) {
     // console.log(e);
@@ -215,7 +183,7 @@ export class SidebarCamComponent implements OnInit {
         this.username = [];
         setTimeout(() => {
           this.refreshFavorite();
-        }, 1000);
+        }, 500);
       }
       else
         this.toast.info('Xóa không thành công!', 'Thông báo', {
@@ -229,42 +197,7 @@ export class SidebarCamComponent implements OnInit {
         tapToDismiss: true
       });
     }
-    // let infor: any = this.username;
 
-    // let prev_userData = this.username;
-    // if (prev_userData !== undefined) {
-    //   for (let i = 0; i < prev_userData.length; i++) {
-    //     if (prev_userData[i].Id === LayoutName) {
-    //       tam = true;
-    //       prev_userData.splice(i, 1);
-    //     //  infor.userData['data'] = prev_userData;
-    //       break;
-    //     }
-    //   }
-    //   //  console.log(infor);
-    //   if (tam) {
-    //       this.save_layout(infor.userData, LayoutName);
-    //   }
-    //   else {
-    //     this.toast.info('Layout không có trong danh sách', 'Thông báo', {
-    //       tapToDismiss: true
-    //     })
-    //   }
-
-    /*
-    Login xong --> lưu lại object user từ api.
-    Khi update user --> cop userInfo ra biến tạm, điều chỉnh lại theo field của api update user. Sau đó stringtify chỉ porperty Userdata của userinfo.
-    Gọi api update user bằng biến tạm, ko dùng userinfo gốc.
-    */
-
-    // chuoi = JSON.stringify(prev_userData.push(this.shared.layoutConfigCam));
-    // } else {
-    //   this.toast.info('Chưa chọn Camera Layout ! ', 'Thông báo', {
-    //     // timeOut: 3000,
-    //     tapToDismiss: true
-    //   })
-
-    // }
   }
   async save_layout(chuoi: any, ten: string) {
     //console.log(JSON.stringify(chuoi));
@@ -328,6 +261,7 @@ export class SidebarCamComponent implements OnInit {
   }
   ngOnDestroy() {
     if (this.subscription) {
+      // console.log(this.subscription)
       this.subscription.unsubscribe();
     }
   }

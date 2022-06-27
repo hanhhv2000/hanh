@@ -24,18 +24,19 @@ ul li {
 .side_cam {
     display: flex;
     flex-wrap: nowrap;
-    max-width: 220px;
+    /* // max-width: 220px; */
     /* // text-overflow: ellipsis; */
 }
 
 .flex-item-left {
     background-color: transparent;
     padding: 1px;
-    font-size: 10px;
+    /* font-size: 10px; */
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     flex: 90%;
+    margin-top: 5px;
 }
 
 .flex-item-right {

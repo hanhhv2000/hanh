@@ -11,7 +11,7 @@ import { ApiService } from 'src/app/services/api.service';
 })
 export class SequenceAppComponent implements OnInit {
   seq = null;
-  title = 'sequence';
+  title = 'Thực hiện sequense';
   preset = [];
   sequenceList = [];
   sequenceApp = [];

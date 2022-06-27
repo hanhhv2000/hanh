@@ -1,4 +1,4 @@
-<div [class]="config.videoID + '-player-container'"> 
+<div [class]="config.videoID + '-player-container'">
 
   <div [class]="config.videoID + '-player'">
     <span [class]="config.videoID + '-player-status-txt'">
@@ -7,11 +7,10 @@
           <div [class]="config.videoID + '-player-status-icon'"></div>
         </abbr></span>
       {{config.videoName}}</span>
-
+    <span [class]="config.videoID + '-player-codec-txt'">
+      {{config.codec}}</span>
     <div [class]="config.videoID + '-player-placeholder'">
-        <img
-        src="../../../assets/imgs/nocam.gif"
-        (error)="changeImgSource($event, 'assets/imgs/nocam.gif')" />
+      <img src="../../../assets/imgs/nocam.gif" (error)="changeImgSource($event, 'assets/imgs/nocam.gif')" />
     </div>
 
     <canvas [attr.id]="config.videoID" style="width: 100%;
@@ -47,7 +46,8 @@
               <input checked="checked" type="radio" id="age2" name="age" value="60">
               <label for="age2">Medium</label>
               <input type="radio" id="age3" name="age" value="100">
-              <label for="age3">Fast</label></div>            
+              <label for="age3">Fast</label>
+            </div>
           </div>
         </div>
       </div>

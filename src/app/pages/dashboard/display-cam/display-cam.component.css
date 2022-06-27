@@ -21,7 +21,7 @@ gridster-item {
   align-items: center;
 }
 
-:host {
+:host ng-floating-action-menu {
   --main-color: #E40A5D;
   --button-text-color: #f1f1f1;
   --button-box-shadow: 0 0 4px rgba(0, 0, 0, .14), 0 4px 8px rgba(0, 0, 0, .28);
@@ -316,7 +316,7 @@ a.tooltip:hover span {
 .time {
   width: 100% !important;
   border-radius: 50% !important;
-  padding-top: 6px;
+  padding-top: 9px;
   color: #0e161b;
 }
 

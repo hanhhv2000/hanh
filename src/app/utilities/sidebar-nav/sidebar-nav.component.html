@@ -2,7 +2,7 @@
   (window:resize)="onWindowResize($event)">
   <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)">
     <clr-icon shape="grid-view" clrVerticalNavIcon></clr-icon>
-    Layouts
+    Danh sách Layout thông thường
 
     <!-- Normal -->
     <clr-vertical-nav-group-children *clrIfExpanded="true">
@@ -12,7 +12,7 @@
 
   <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)">
     <clr-icon shape="heart" clrVerticalNavIcon></clr-icon>
-    Favourite Layout
+    Danh sách Preset người dùng
 
     <clr-vertical-nav-group-children *clrIfExpanded="true">
       <app-sidebar-cam [height]="sidebarGroupContentHeight"></app-sidebar-cam>

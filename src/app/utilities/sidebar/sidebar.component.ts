@@ -13,10 +13,8 @@ import { AuthService } from 'src/app/services/auth.service';
 })
 export class SidebarComponent implements OnInit {
   @Input() height: number;
-
   // @Output() public found = new EventEmitter<any>();
   selected: boolean = false;
-
   camList: any = [];
   dashboardList: any = [];
   opt_gv: any = {};
@@ -109,16 +107,7 @@ export class SidebarComponent implements OnInit {
     return this.camConfig;
   }
 
-  // private get_userData(): any {
-  //   // this.api.httpCall(this.camUrl + this.api.apiLists.get_username, {}, {}, 'get').then(res => {
-  //   //   let obj = <any>res
-  //   //   // delete obj.createdBy
-  //   //   // delete obj.createdOn
-  //   //   // delete obj.hashedPassword
-  //   //   // delete obj.modifiedOn
-  //   //   this.shared.userInfo = obj;
-  //   // });
-  // }
+
   private async get_userData() {
 
     // const { userId, name, phoneNumber, email, orgId, roleIds, birthday, status, } = this.auth.userInfo;

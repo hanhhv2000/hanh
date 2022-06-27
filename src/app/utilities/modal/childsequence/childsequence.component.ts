@@ -65,7 +65,8 @@ export class ChildsequenceComponent implements OnInit {
       data: e,
       time: e['time'],
       btn_title: 'Đồng ý',
-      shape: 'storage'
+      shape: 'storage',
+      shapeTitle: 'wrench'
 
     }
     this.preset = tam;
@@ -77,7 +78,8 @@ export class ChildsequenceComponent implements OnInit {
       data: [],
       time: 0,
       btn_title: 'Lưu',
-      shape: 'plus'
+      shape: 'plus',
+      shapeTitle: 'plus-circle'
     }
     this.preset = tam;
     this.modalPreset.open(this.preset);

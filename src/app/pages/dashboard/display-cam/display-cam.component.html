@@ -5,6 +5,7 @@
         <app-ivmsplayer *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]">
 
         </app-ivmsplayer>
+        <!-- <app-ivmsplayer-videojs></app-ivmsplayer-videojs> -->
         <ng-template #elseBlock>
             <div style="height: 100%;">
                 <!-- <cds-icon shape="video-camera" solid ></cds-icon> -->
@@ -25,7 +26,7 @@
     <div class="time"> {{timeLeft}}</div>
 </div>
 <notifier-container></notifier-container>
-<app-layout #layoutModal (modalConfirmBtnHit)="layoutmodalHit($event)"></app-layout>
+<!-- <app-layout #layoutModal (modalConfirmBtnHit)="layoutmodalHit($event)"></app-layout> -->
 <ng-floating-action-menu [placement]="config.placment" [effect]="config.effect" [label]="config.label"
     [iconClass]="config.iconClass" [activeIconClass]="config.activeIconClass" [toggle]="config.toggle"
     [buttons]="buttons">

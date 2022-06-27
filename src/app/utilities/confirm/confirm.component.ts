@@ -32,6 +32,7 @@ export class ConfirmComponent implements OnInit {
   ten: string = '';
   favoriteList: any;
   IdLayout: string = '';
+  shapeTitle: string;
   // title :string ='';
   ngOnInit(): void {
 
@@ -46,10 +47,12 @@ export class ConfirmComponent implements OnInit {
       this.ten = lst.Name;
       this.IdLayout = lst.Id;
       this.title = 'Sửa favorite layout';
+      this.shapeTitle = 'wrench';
     }
     else {
       this.title = 'Thêm favorite layout';
       this.ten = '';
+      this.shapeTitle = 'plus-circle'
     }
     this.favoriteList = lst;
   }
