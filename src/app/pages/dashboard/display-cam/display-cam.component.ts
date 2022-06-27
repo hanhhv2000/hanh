@@ -262,7 +262,8 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         this.toast.success(str + 'thành công!', 'Thông báo', {
           tapToDismiss: true
         });
-        this.trans_sig_pin(true);
+        //  this.trans_sig_pin(true);
+        this.ser.transferData('UpdateFavoriteLayoutComplete', true);
       }
       else
         this.toast.info(str + 'không thành công!', 'Thông báo', {

@@ -51,3 +51,7 @@ clr-dg-action-bar {
 clr-dg-action-overflow>button {
     font-size: 0.60rem;
 }
+
+clr-dg-action-overflow>button {
+    font-size: 12px;
+}

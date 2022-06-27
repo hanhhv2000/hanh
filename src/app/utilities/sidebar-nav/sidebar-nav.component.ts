@@ -84,12 +84,12 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     let btnnode = document.getElementsByClassName('clr-treenode-caret');
     let divnode = document.getElementsByClassName('clr-treenode-content');
 
-    for (var i = 0; i < node.length; i++) {
-      btnnode[i].setAttribute('style', 'height:28px');
-      divnode[i].setAttribute('style', 'height:28px');
-      treenode[i].setAttribute('style', 'height:28px');
-      btnnode[i].addEventListener('click', this.btn_onclick.bind(this));
-    }
+    // for (var i = 0; i < node.length; i++) {
+    //   btnnode[i].setAttribute('style', 'height:28px');
+    //   divnode[i].setAttribute('style', 'height:28px');
+    //   treenode[i].setAttribute('style', 'height:28px');
+    //   btnnode[i].addEventListener('click', this.btn_onclick.bind(this));
+    // }
   }
   public btn_onclick(event: any) {
     let tree_node = document.getElementsByClassName('node_children');
