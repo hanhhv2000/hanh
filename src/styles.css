@@ -54,13 +54,17 @@ cds-modal {
   --border-color: #253941;
   --cds-alias-object-interaction-color: var(--text-color);
   --cds-alias-object-interaction-color-hover: #fff;
+  font-family: inherit;
+  font-size: inherit;
 }
 
-cds-modal-header, cds-modal-content {
+cds-modal-header, cds-modal-content, cds-modal-actions {
   color: var(--text-color);
+  font-size: inherit;
 }
 
 cds-modal cds-modal-header .chu {
+  font-size: .8rem;
   letter-spacing: .05rem;
   text-shadow: 1px 1px 2px #aeaeb1;
   text-transform: uppercase;
