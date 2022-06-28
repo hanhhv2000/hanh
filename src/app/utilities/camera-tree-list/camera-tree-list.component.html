@@ -25,78 +25,112 @@
 
 <cds-modal size="lg" *ngIf="cameraModalVisible" (closeChange)="closeModal()">
   <cds-modal-header>
-    <span class="chu" cds-text="section" cds-first-focus id="custom-modal-title">
+    <span class="chu" cds-text="section">
       <clr-icon shape="video-camera" size="17" class="is-solid"></clr-icon>
       Thông Tin Camera
     </span>
   </cds-modal-header>
 
   <cds-modal-content>
-    <form clrForm clrLayout="vertical">
-      <clr-input-container>
-        <label>Mã camera</label>
-        <input clrInput type="text" [value]="selectedCamera.cameraId" readonly />
-      </clr-input-container>
+    <form class="clr-form clr-form-compact">
+      <div class="clr-form-control">
+        <label class="clr-control-label">Mã camera</label>
+        <div class="clr-control-container">
+          <div class="clr-input-wrapper">
+            <input class="clr-input" type="text" [value]="selectedCamera.cameraId" readonly />
+          </div>
+        </div>
+      </div>
 
-      <clr-input-container>
-        <label>Tên camera</label>
-        <input clrInput type="text" [value]="selectedCamera.cameraDescription" readonly />
-      </clr-input-container>
+      <div class="clr-form-control">
+        <label class="clr-control-label">Tên camera</label>
+        <div class="clr-control-container">
+          <div class="clr-input-wrapper">
+            <input class="clr-input" type="text" [value]="selectedCamera.cameraDescription" readonly />
+          </div>
+        </div>
+      </div>
 
-      <clr-checkbox-container clrInline>
-        <label>Dịch vụ đã khởi tạo</label>
+      <div class="clr-form-control">
+        <label class="clr-control-label">RTSP nguồn</label>
+        <div class="clr-control-container">
+          <div class="clr-input-wrapper">
+            <textarea class="clr-input" readonly>{{selectedCamera.input.rtsp}}</textarea>
+          </div>
+        </div>
+      </div>
 
-        <clr-checkbox-wrapper>
-          <input type="checkbox" clrCheckbox value="rtsp" name="chkServices"
-            [checked]="selectedCamera.output.rtsp?.enable ? true : false" disabled />
-          <label>RTSP restream</label>
-        </clr-checkbox-wrapper>
+      <div class="clr-form-control clr-form-control-disabled">
+        <label class="clr-control-label">Codec nguồn</label>
 
-        <clr-checkbox-wrapper>
-          <input type="checkbox" clrCheckbox value="ptz" name="chkServices"
-            [checked]="selectedCamera.ptz.enable ? true : false" disabled />
-          <label>PTZ</label>
-        </clr-checkbox-wrapper>
+        <div class="clr-control-container clr-control-inline radio-container">
+          <div class="clr-radio-wrapper">
+            <input type="radio" class="clr-radio" value="H264" name="sourceCodec"
+              [checked]="selectedCamera.input.codec === 'H264' ? true : false" disabled />
+            <label class="clr-control-label">H264</label>
+          </div>
 
-        <clr-checkbox-wrapper>
-          <input type="checkbox" clrCheckbox value="hls" name="chkServices"
-            [checked]="selectedCamera.output.hls?.enable ? true : false" disabled />
-          <label>HLS restream</label>
-        </clr-checkbox-wrapper>
+          <div class="clr-radio-wrapper">
+            <input type="radio" class="clr-radio" value="H265" name="sourceCodec"
+              [checked]="selectedCamera.input.codec === 'H265' ? true : false" disabled />
+            <label class="clr-control-label">H265</label>
+          </div>
+        </div>
+      </div>
 
-        <clr-checkbox-wrapper>
-          <input type="checkbox" clrCheckbox value="recording" name="chkServices"
-            [checked]="selectedCamera.output.file?.enable ? true : false" disabled />
-          <label>Recording</label>
-        </clr-checkbox-wrapper>
+      <div class="clr-form-control clr-form-control-disabled">
+        <label class="clr-control-label">Dịch vụ đã khởi tạo</label>
 
-        <clr-checkbox-wrapper>
-          <input type="checkbox" clrCheckbox value="ws" name="chkServices"
-            [checked]="selectedCamera.output.ws?.enable ? true : false" disabled />
-          <label>WebSocket restream</label>
-        </clr-checkbox-wrapper>
-      </clr-checkbox-container>
+        <div class="clr-control-container clr-control-inline checkbox-container">
+          <!-- <div class="clr-checkbox-wrapper">
+            <input type="checkbox" class="clr-checkbox" value="rtsp" name="chkServices"
+              [checked]="selectedCamera.output.rtsp?.enable ? true : false" disabled />
+            <label class="clr-control-label">RTSP restream</label>
+          </div>
 
-      <clr-input-container>
-        <label>RTSP nguồn</label>
-        <input clrInput type="text" [value]="selectedCamera.input.rtsp" readonly />
-      </clr-input-container>
+          <div class="clr-checkbox-wrapper">
+            <input type="checkbox" class="clr-checkbox" value="ptz" name="chkServices"
+              [checked]="selectedCamera.ptz.enable ? true : false" disabled />
+            <label class="clr-control-label">PTZ</label>
+          </div> -->
 
-      <clr-radio-container clrInline>
-        <label>Chuẩn mã hóa nguồn — Codec</label>
+          <div class="clr-checkbox-wrapper">
+            <input type="checkbox" class="clr-checkbox" value="hls" name="chkServices"
+              [checked]="selectedCamera.output.hls?.enable ? true : false" disabled />
+            <label class="clr-control-label">HLS restream</label>
+          </div>
 
-        <clr-radio-wrapper>
-          <input type="radio" clrRadio value="H264" name="sourceCodec"
-            [checked]="selectedCamera.input.codec === 'H264' ? true : false" disabled />
-          <label>H264</label>
-        </clr-radio-wrapper>
+          <div class="clr-checkbox-wrapper">
+            <input type="checkbox" class="clr-checkbox" value="recording" name="chkServices"
+              [checked]="selectedCamera.output.file?.enable ? true : false" disabled />
+            <label class="clr-control-label">Recording</label>
+          </div>
 
-        <clr-radio-wrapper>
-          <input type="radio" clrRadio value="H265" name="sourceCodec"
-            [checked]="selectedCamera.input.codec === 'H265' ? true : false" disabled />
-          <label>H265</label>
-        </clr-radio-wrapper>
-      </clr-radio-container>
+          <div class="clr-checkbox-wrapper">
+            <input type="checkbox" class="clr-checkbox" value="ws" name="chkServices"
+              [checked]="selectedCamera.output.ws?.enable ? true : false" disabled />
+            <label class="clr-control-label">WebSocket restream</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="clr-form-control" *ngIf="selectedCamera.output.hls?.enable">
+        <label class="clr-control-label">Link stream HLS</label>
+        <div class="clr-control-container">
+          <div class="clr-input-wrapper">
+            <textarea class="clr-input" readonly>{{selectedCamera.output.hls?.link}}</textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="clr-form-control" *ngIf="selectedCamera.output.ws?.enable">
+        <label class="clr-control-label">Link stream WebSocket</label>
+        <div class="clr-control-container">
+          <div class="clr-input-wrapper">
+            <textarea class="clr-input" readonly>{{selectedCamera.output.ws?.link}}</textarea>
+          </div>
+        </div>
+      </div>
     </form>
   </cds-modal-content>
 </cds-modal>

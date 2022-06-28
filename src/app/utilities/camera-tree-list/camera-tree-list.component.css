@@ -87,33 +87,63 @@ clr-icon.down {
 
 /* --------------------------------- CAMERA MODAL --------------------------------- */
 
-.clr-form {
-  padding: 0;
+input.clr-input[readonly] {
+  background-color: #37474e;
+  border-radius: .2rem;
+  padding: .8rem;
+  width: 33rem;
 }
 
-.clr-form-control {
-  margin-top: .8rem;
+textarea.clr-input {
+  background-color: #37474e;
+  border-radius: .2rem;
+  height: 2.3rem;
+  max-height: none;
+  padding: .4rem .8rem;
+  resize: none;
+  width: 33rem;
 }
 
-.clr-form-control:first-of-type {
-  margin-top: .4rem;
+.checkbox-container {
+  max-width: 33rem;
 }
 
-.clr-input[readonly] {
-  padding-left: 0;
-  padding-right: 0;
+.clr-control-container.checkbox-container,
+.clr-control-container.radio-container {
+  background-color: #37474e;
+  border-radius: .2rem;
+  padding: .2rem .8rem;
 }
 
-/* clr-checkbox-container.clr-form-control {
-  margin-top: .2rem;
+.clr-form-compact .clr-form-control>.clr-control-label {
+  min-width: 3rem;
+  width: 7rem;
 }
- */
-.clr-checkbox-wrapper input[name=chkServices][disabled]+.clr-control-label,
-.clr-radio-wrapper input[name=sourceCodec][disabled]+.clr-control-label {
+
+.clr-input-wrapper {
+  max-height: none;
+}
+
+.clr-control-inline .clr-radio-wrapper,
+.clr-control-inline .clr-checkbox-wrapper {
+  margin-right: 1rem;
+}
+
+.clr-control-inline .clr-radio-wrapper:last-of-type,
+.clr-control-inline .clr-checkbox-wrapper:last-of-type {
+  margin-right: 0;
+}
+
+input[type=checkbox][disabled]+.clr-control-label,
+input[type=radio][disabled]+.clr-control-label {
   cursor: not-allowed;
 }
 
-input[name=chkServices]+.clr-control-label,
-input[name=sourceCodec]+.clr-control-label {
-  margin-right: 1rem;
+.clr-form-control-disabled,
+.clr-form-control-disabled .clr-control-label,
+.clr-form-control-disabled label,
+.clr-form-control,
+.clr-form-control .clr-control-label,
+.clr-form-control label {
+  color: var(--text-color);
 }
