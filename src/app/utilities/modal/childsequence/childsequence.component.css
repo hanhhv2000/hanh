@@ -48,9 +48,9 @@ clr-dg-action-bar {
     color: aliceblue;
 }
 
-clr-dg-action-overflow>button {
+/* clr-dg-action-overflow>button {
     font-size: 0.60rem;
-}
+} */
 
 clr-dg-action-overflow>button {
     font-size: 12px;

@@ -46,13 +46,13 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     const groupHeaderHeight = clrVerticalNav.getElementsByClassName('nav-group-content')[0].offsetHeight;
     const navToggleButtons = clrVerticalNav.getElementsByClassName('nav-trigger');
     let groupCount = clrVerticalNavGroups.length;
-    console.log(clrVerticalNav, navToggleButtons);
+    // console.log(clrVerticalNav, navToggleButtons);
     if (navToggleButtons.length > 0) {
       groupCount++;
     }
 
     this.sidebarAllGroupsHeaderHeight = groupHeaderHeight * groupCount;
-    console.log(groupCount, groupHeaderHeight);
+    // console.log(groupCount, groupHeaderHeight);
     for (const group of clrVerticalNavGroups) {
       if (group.classList.contains('is-expanded')) {
         this.sidebarExpandedGroupCount++;
@@ -64,8 +64,8 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
 
     setTimeout(() => {
       this.refresh_btn();
-      this.change_node();
-    }, 500);
+      // this.change_node();
+    }, 200);
 
     this.subscription = this.ser.subscribe("transferTimer", msg => {
       this.collapsed = msg

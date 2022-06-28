@@ -42,7 +42,7 @@ import {
   playIcon, storageIcon,
   warningStandardIcon,
   noteIcon, trashIcon,
-  cogIcon, gridViewIcon, objectsIcon, wrenchIcon
+  cogIcon, gridViewIcon, objectsIcon, wrenchIcon, atomIcon
 } from '@cds/core/icon';
 import '@cds/core/alert/register.js';
 import '@cds/core/modal/register';
@@ -66,7 +66,7 @@ import { IvmsplayerVideoJSComponent } from './ivmsplayer_videojs/ivmsplayer_vide
 ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, userIcon, boltIcon,
   fileIcon, rewindIcon, plusCircleIcon, videoCameraIcon, plusIcon, vmwAppIcon, playIcon, storageIcon,
   sadFaceIcon, shieldIcon, certificateIcon, bugIcon, folderIcon, mapIcon, warningStandardIcon, noteIcon, trashIcon,
-  lineChartIcon, cogIcon, gridViewIcon, objectsIcon, wrenchIcon, recycleIcon,
+  lineChartIcon, cogIcon, gridViewIcon, objectsIcon, wrenchIcon, recycleIcon, atomIcon,
   dashboardIcon);
 @NgModule({
   declarations: [

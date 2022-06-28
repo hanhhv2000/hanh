@@ -28,8 +28,8 @@ export class SidebarCamComponent implements OnInit {
   //th: spiner_sig;
   constructor(private api: ApiService, private ser: ShareDataService, private toast: ToastrService, private auth: AuthService) { }
   ngOnInit(): void {
-    if (this.username.length === 0)
-      this.refreshFavorite();
+    //if (this.username.length === 0)
+    this.refreshFavorite();
     this.subscription = this.ser.subscribe('UpdateFavoriteLayoutComplete', data => {
       //this.th = data;
       if (data) {
@@ -93,71 +93,18 @@ export class SidebarCamComponent implements OnInit {
       a.setAttribute('style', 'color : white');
       let b = btn_group[i].firstElementChild.getElementsByTagName("BUTTON")[0];
       b.setAttribute('style', 'min-width:1.8rem;padding: 0px;border: none;outline: none;');
-      // b.addEventListener("mouseenter", event => {
-      //   b.setAttribute('style', 'min-width:1.8rem;padding: 0px;border: none;outline: none; cursor: default')
-      // });
-      // b.addEventListener("mouseleave", event => {
-      //   b.setAttribute('style', 'min-width:1.8rem;padding: 0px;border: none;outline: none;');
-      // });
-      // let d = b.getAttribute('aria-expanded');
-      // console.log(d);
       b.addEventListener('click', this.onClickButton.bind(this));
 
-      // if (d === 'true') {
-      //   let e = document.getElementsByClassName('dropdown-menu clr-button-group-menu clr-popover-content ng-star-inserted')[0];
-      //   console.log(e)
-      //   // let f = e.getElementsByTagName('button');
-      //   // for (let j = 0; j < f.length; j++) {
-      //   //   f[j].setAttribute('style', 'font-size: 12px');
-      //   // }
-      // }
     }
 
-    // const btn_group = document.getElementsByTagName("CLR-BUTTON-GROUP");
-    // for (var i = 0; i < btn_group.length; i++) {
-    //   // let c = btn_group[i].firstElementChild.className
-    //   let a = btn_group[i].getElementsByTagName("CDS-ICON")[0];
-    //   a.setAttribute('style', 'color : white');
-    //   let b = btn_group[i].firstElementChild.getElementsByTagName("BUTTON")[0];
-    //   b.setAttribute('style', 'min-width:1.8rem;padding: 0px;border: none;outline: none;');
-    //   // let d = btn_group[idx].getElementsByClassName(c)[0];
-    //   // d.setAttribute('style', 'min-width:1.8rem;padding: 0px;border: none;outline: none;');
-    //   console.log(b);
-    //   b.addEventListener("mouseenter", event => {
-    //     b.setAttribute('style', 'min-width:1.8rem;padding: 0px;border: none;outline: none;')
-    //   });
-    //   b.addEventListener("mouseleave", event => {
-    //     b.setAttribute('style', 'min-width:1.8rem;padding: 0px;border: none;outline: none;');
-    //   });
-    //   let d = b.getAttribute('aria-expanded');
-    //   if (d) {
-    //     let e = document.getElementsByClassName('dropdown-menu clr-button-group-menu clr-popover-content ng-star-inserted')[0];
-    //     //console.log(e)
-    //     let f = e.getElementsByTagName('button');
-    //     for (let j = 0; j < f.length; j++) {
-    //       f[j].setAttribute('style', 'font-size: 12px');
-    //     }
-    //   }
-    //   // d.addEventListener('click', this.onClickButton.bind(this));
-    //   // b.addEventListener("mouseenter", event => {
-    //   //   b.setAttribute('style', 'min-width:1.8rem;padding: 0px;border:0px; background: #cccccc;')
-    //   // });
-    //   // b.addEventListener("mouseleave", event => {
-    //   //   b.setAttribute('style', 'min-width:1.8rem;padding: 0px;border:0px;');
-    //   // });
-    // }
+
   }
   onClickButton(btn) {
-    // console.log(btn.target)
-    // if (btn.target.tagName === 'BUTTON') {
-    //   let t = btn.target.getAttribute('aria-expanded')
-    //   console.log(t)
-    // }
     setTimeout(() => {
       let e = document.getElementsByClassName('dropdown-menu clr-button-group-menu clr-popover-content ng-star-inserted')[0];
       if (e !== undefined) {
         let f = e.getElementsByTagName('BUTTON');
-        console.log(f)
+        // console.log(f)
         for (let j = 0; j < f.length; j++) {
           f[j].setAttribute('style', 'font-size: 12px;color:azure');
         }
