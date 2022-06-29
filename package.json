@@ -100,7 +100,7 @@
     "typescript": "4.3.x",
     "wait-on": "^6.0.0"
   },
-  "chromium-args": "--enable-spell-checking --child-clean-exit --enable-webgl --ignore-gpu-blacklist --disable-pinch",
+  "chromium-args": "--enable-spell-checking --child-clean-exit --enable-webgl --ignore-gpu-blacklist --disable-pinch --max-active-webgl-contexts=16 --enable-experimental-web-platform-features",
   "build": {
     "nwVersion": "0.18.7",
     "nwFlavor": "sdk",

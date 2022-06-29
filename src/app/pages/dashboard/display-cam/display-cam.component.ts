@@ -37,7 +37,7 @@ interface Style {
   styleUrls: ['./display-cam.component.css']
 })
 export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
-  // options: GridsterConfig;
+  //options: GridsterConfig;
   //@ViewChild(LayoutComponent) mymodal: LayoutComponent;
   @ViewChild('layoutModal') modal: LayoutComponent;
   @ViewChild(ConfirmComponent) modalfavList: ConfirmComponent;

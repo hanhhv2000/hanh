@@ -7,7 +7,6 @@
       "projectType": "application",
       "schematics": {},
       "root": "",
-      "sourceRoot": "src",
       "prefix": "app",
       "architect": {
         "build": {
@@ -21,8 +20,7 @@
             "aot": true,
             "assets": [
               "src/favicon.ico",
-              "src/assets",
-              "src/app-config.json"
+              "src/assets"
             ],
             "styles": [
               "./node_modules/@clr/icons/clr-icons.min.css",
