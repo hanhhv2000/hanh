@@ -74,7 +74,7 @@ export class DashboardComponent implements AfterViewInit, OnInit {
   }
 
   ngOnDestroy() {
-    this.subscription.unsubscribe();
+    // this.subscription.unsubscribe();
   }
 
   changedOptions() {

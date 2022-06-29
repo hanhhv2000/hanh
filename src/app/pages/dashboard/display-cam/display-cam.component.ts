@@ -226,6 +226,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     await this.GridResize();
     await this.GridDefault();
     await this.UpdateFavoriteLayout();
+    await this.DeleteFavoriteLayout();
 
   }
   ngAfterViewInit() {
@@ -233,6 +234,13 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     if (this.interval) {
       this.stopTimer();
     }
+  }
+  DeleteFavoriteLayout() {
+    this.subscription = this.ser.subscribe("DeleteFavoriteSuccess", msg => {
+      if (msg) {
+        this.GridDefault();
+      }
+    });
   }
   UpdateFavoriteLayout() {
     this.subscription = this.ser.subscribe("UpdateFavoriteLayout", msg => {
@@ -269,9 +277,9 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       id = favoritelist.Id;
       str = 'Cập nhật ';
     }
-    console.log(this.sharedData);
+    console.log(this.playerConfig);
     try {
-      const res = await this.api.createUpdateFavorite(id, favoritelist.Name, JSON.stringify(this.sharedData.dashboard), JSON.stringify(this.sharedData.playerConfig), this.sharedData.cols, this.sharedData.rows, 1);
+      const res = await this.api.createUpdateFavorite(id, favoritelist.Name, JSON.stringify(this.sharedData.dashboard), JSON.stringify(this.playerConfig), this.sharedData.cols, this.sharedData.rows, 1);
       //console.log(res);
       if (res.code === 1) {
         this.toast.success(str + 'thành công!', 'Thông báo', {
@@ -294,7 +302,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   ReceiveData() {
     this.subscription = this.ser.currentDetail.subscribe(msg => {
-
       this.sharedData = msg
       if (this.interval) {
         this.toast.info('Đang chạy tuần tự, để thực hiện việc này vui lòng tắt chạy tuần tự !', 'Thông báo', {
@@ -464,7 +471,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     if (this.options.api) {
       this.options.api.optionsChanged();
     }
-    console.log(this.ccid.listOfCurrentCCID);
+    // console.log(this.ccid.listOfCurrentCCID);
   }
   addCCID(config: any) {
     config.forEach(id => {
@@ -687,7 +694,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     }
   }
   addItem(item) {
-    console.log(item);
+    //   console.log(item);
     // let so = 4;
 
     if (this.isNewItem(item) === true) {
@@ -708,7 +715,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
           tapToDismiss: true
         });
       //  this.playerConfig.push(this.Cam_Config);
-      console.log(this.playerConfig);
+      //  console.log(this.playerConfig);
 
     } else {
       this.toast.info("Camera đã được thêm vào dashboard", 'Thông báo', {
@@ -759,6 +766,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.ccid.queueOfRestartingCCID[index] = '';
       this.playerConfig[index] = '';
     }
+    //console.log(this.playerConfig);
   }
   // allowDrop(ev) {
   //   ev.preventDefault();

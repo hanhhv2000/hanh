@@ -59,7 +59,7 @@ export class ChildsequenceComponent implements OnInit {
     }
   }
   onEdit(e) {
-    // console.log(e);
+    console.log(e);
     let tam: Preset = {
       title: 'Cập nhật sequence',
       data: e,
