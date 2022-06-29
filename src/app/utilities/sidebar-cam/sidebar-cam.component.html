@@ -1,25 +1,50 @@
 <div class="tree-wrapper" [ngStyle]="{'height.px': height}">
   <ul cds-list *ngIf="username.length > 0">
-    <li *ngFor="let file of username" (mouseover)="ListOnHover($event,file.Id)"
-      (mouseout)="ListOutHover($event,file.Id)" (dblclick)="LayoutToCam(file.Id, file.Name,$event); activeNode=file.Id"
+    <li *ngFor="let file of username ;let idx=index;" (mouseover)="ListOnHover(idx,file.Id)"
+      (mouseout)="ListOutHover(idx,file.Id)" (dblclick)="LayoutToCam(file.Id, file.Name,$event); activeNode=file.Id"
       [ngClass]="{ 'background-highlight': activeNode === file.Id }">
       <div class="side_cam">
         <div class="flex-item-left">
-          <cds-icon shape="video-camera" status="info" solid></cds-icon>
-          <span style="cursor:default;height: 26px; width: 26px;" onselectstart='return false;'
-            title="{{file.Name}}">&nbsp;&nbsp;{{file.Name}} </span>
+          <cds-icon shape="video-camera" solid></cds-icon>
+          <span style="cursor:default;" onselectstart='return false;' title="{{file.Name}}">&nbsp;&nbsp;{{file.Name}}
+          </span>
         </div>
         <div class="flex-item-right">
-          <clr-button-group [clrMenuPosition]="'bottom-right'"
-            style="visibility: hidden; margin-right: 0px; height: 26px; width: 26px; font-size: 10px; "
+          <clr-button-group [clrMenuPosition]="'bottom-right'" class="btn-icon" style="visibility: hidden;"
             id="ng_{{file.Id}}">
             <clr-button class="btn" [clrInMenu]="true" (click)="updateLayout(file);">
-              <cds-icon shape="note" status="info"></cds-icon>&nbsp; Update
+              <cds-icon shape="note" status="info"></cds-icon>&nbsp; Sửa
             </clr-button>
             <clr-button class="btn" [clrInMenu]="true" (click)="deletelayout(file.Id);">
-              <cds-icon shape="trash" status="danger"></cds-icon>&nbsp; Delete
+              <cds-icon shape="trash" status="danger"></cds-icon>&nbsp; Xóa
             </clr-button>
           </clr-button-group>
+          <!-- <div class="btn-group btn-primary btn-icon"> -->
+          <!-- <button class="btn">
+                <clr-icon shape="home"></clr-icon>
+                <span class="clr-icon-title">Home</span>
+            </button>
+            <button class="btn">
+                <clr-icon shape="cog"></clr-icon>
+                <span class="clr-icon-title">Settings</span>
+            </button> -->
+          <!-- <div class="btn-group-overflow">
+              <button class="btn dropdown-toggle" data-toggle="dropdown">
+                <clr-icon shape="ellipsis-horizontal"></clr-icon>
+              </button>
+              <div class="dropdown-menu">
+                <button class="btn">
+                  <clr-icon shape="user"></clr-icon>
+                  <span class="clr-icon-title">User</span>
+                </button>
+                <button class="btn">
+                  <clr-icon shape="cloud"></clr-icon>
+                  <span class="clr-icon-title">Cloud</span>
+                </button>
+              </div>
+            </div>
+          </div> -->
+
         </div>
 
       </div>

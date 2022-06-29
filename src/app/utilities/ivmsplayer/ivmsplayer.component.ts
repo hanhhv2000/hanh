@@ -556,12 +556,11 @@ export class IvmsplayerComponent implements OnInit {
   ngAfterViewInit() {
     this.styleSetup();
     this.uiAndLibsBinding();
-    if (this.config.autoPlay)
-    {
+    if (this.config.autoPlay) {
       let randomNumber = Math.floor(Math.random() * 5) + 1;
       setTimeout(() => {
         this.togglePlay();
-      }, randomNumber*1000);
+      }, randomNumber * 1000);
     }
   }
 
@@ -746,6 +745,7 @@ export class IvmsplayerComponent implements OnInit {
       }
       this.webChimeraPlayer.onFrameReady =
         function (frame) {
+          // console.log('Frame từ cam ' + self.config.videoID)
           // console.log(frame)
           // if (self.frameRecevingTime == null)
           if (self.isPlayerInitialized == null) {
