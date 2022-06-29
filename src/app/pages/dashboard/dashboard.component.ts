@@ -25,7 +25,6 @@ export class DashboardComponent implements AfterViewInit, OnInit {
   abcxyz
 </p>`
   constructor(private ser: ShareDataService, private router: Router, private cammanager: CamStatusManagerService) {
-    console.log('Dashboard component constructor');
     // this.subscription = this.ser.currentDetail.subscribe(data => {
     //   this.khoa = <any>data;
     //   if (this.khoa.signal) {

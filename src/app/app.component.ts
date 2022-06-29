@@ -23,7 +23,7 @@ export class AppComponent implements OnInit {
   ) { }
 
   async ngOnInit() {
-    console.log('App init');
+    // console.log('App init');
 
     this.titleService.setTitle(this.appConfig.appTitle);
     window.nw?.Window?.get().maximize();

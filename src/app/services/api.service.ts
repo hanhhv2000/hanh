@@ -88,7 +88,6 @@ export class ApiService {
     private appConfig: AppConfigService,
     private auth: AuthService
   ) {
-    console.log('Api service constructor');
     this.axiosCaller = axios.create({
       baseURL: this.appConfig.apiEndPoint,
       headers: {

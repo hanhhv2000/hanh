@@ -16,7 +16,6 @@ export class AuthService {
   userToLogout: string = null;
 
   constructor() {
-    console.log('Auth service constructor');
     this.loadUserSessionFromCache();
   }
 
