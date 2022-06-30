@@ -12,6 +12,7 @@ import { ModalModule } from 'angular-custom-modal';
 import { FormsModule } from '@angular/forms';
 import { SidebarNavComponent } from './sidebar-nav/sidebar-nav.component';
 import { LayoutComponent } from './modal/layout/layout.component';
+import { ClrDialogModule } from 'clr-dialog'
 //import { CoreModule } from '@app';
 
 
@@ -89,7 +90,8 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     XacnhanComponent,
     SequenceAppComponent,
     SequenceAppChildComponent,
-    IvmsplayerVideoJSComponent
+    IvmsplayerVideoJSComponent,
+
   ],
   imports: [
     CommonModule,
@@ -98,6 +100,7 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     ClarityModule,
     ModalModule,
     FormsModule,
+    ClrDialogModule
     //  CoreModule
   ],
   exports: [
@@ -119,5 +122,6 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
   ],
   providers: [],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  entryComponents: [SequenceComponent]
 })
 export class UtilitiesModule { }

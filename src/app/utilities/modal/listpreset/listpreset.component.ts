@@ -6,6 +6,12 @@ import { Preset, User } from 'src/app/pages/share-data';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 import { AuthService } from 'src/app/services/auth.service';
+import { baseStyles } from '@cds/core/internal';
+import { html, LitElement } from 'lit';
+import "@cds/core/alert/register";
+import "@cds/core/button/register";
+import "@cds/core/modal/register";
+import "@cds/core/tag/register";
 
 @Component({
   selector: 'app-listpreset',
@@ -136,5 +142,18 @@ export class ListpresetComponent implements OnInit {
     this.item = item;
 
   }
+  static get styles() {
+    return [baseStyles];
+  }
+  // render() {
+  //   return this.hasAttribute('cds-layout')
+  //     ? html`<slot></slot>`
+  //     : html`<div cds-layout="horizontal gap:xs align:right"><slot></slot></div>`;
+  // }
+  // connectedCallback() {
+  //   super.connectedCallback();
+  //   this.setAttribute('slot', 'modal-actions');
+  // }
 
 }
+

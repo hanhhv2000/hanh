@@ -1,5 +1,7 @@
 clr-datagrid {
-    font-size: 0.60rem;
+    font-size: 0.5rem;
+    color: aliceblue;
+    overflow: hidden;
 }
 
 .width--num {
@@ -7,8 +9,8 @@ clr-datagrid {
 }
 
 .width--ten {
-    width: 40% !important;
-    min-width: 40%;
+    width: 30% !important;
+    min-width: 30%;
 
 }
 
@@ -25,16 +27,10 @@ clr-datagrid {
 }
 
 .width--note {
-    width: 30%;
-    min-width: 30%;
+    width: 40%;
+    min-width: 40%;
 }
 
-.sua {
-    width: 5%;
-    min-width: 5%;
-    padding-top: 0px;
-    padding-bottom: 0px;
-}
 
 clr-dg-action-bar {
     margin-top: 10px;
