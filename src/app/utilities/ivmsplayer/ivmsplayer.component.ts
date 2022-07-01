@@ -108,7 +108,6 @@ export class IvmsplayerComponent implements OnInit {
     }, 5000);
   }
   ngOnInit(): void {
-    this.setDefaultInput();
   }
   setDefaultInput() {
     if (this.config.autoPlay == null)
@@ -554,6 +553,7 @@ export class IvmsplayerComponent implements OnInit {
   }
 
   ngAfterViewInit() {
+    this.setDefaultInput();
     this.styleSetup();
     this.uiAndLibsBinding();
     if (this.config.autoPlay) {

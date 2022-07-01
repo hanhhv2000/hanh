@@ -161,10 +161,6 @@ export class SidebarComponent implements OnInit {
     let tam_playCof: any = [];
     let t: number = 0;
 
-    // let element = document.getElementsByClassName(ele.target.className);
-    // //console.log(element);
-    // element[0].addEventListener('mousedown', function (e) { e.preventDefault(); }, false);
-
     this.objLayout = this.get_opt_grid(fileName); //this.create_opt_camera(fileName);
     if (this.objLayout['dashboard'].length <= this.transferData.length) {
       t = this.objLayout['dashboard'].length;
@@ -180,7 +176,7 @@ export class SidebarComponent implements OnInit {
     new_data.cols = this.objLayout['maxCols'];
     new_data.rows = this.objLayout['maxRows'];
     new_data.dashboard = this.objLayout['dashboard'];
-    new_data.playerConfig = Array(new_data.dashboard.length).fill('');
+    new_data.playerConfig = []; // this.objLayout['dashboard']; //Array(new_data.dashboard.length).fill('');
     new_data.Id = fileName;
     new_data.Name = ten;
     this.shared.layoutConfigCam = new_data;

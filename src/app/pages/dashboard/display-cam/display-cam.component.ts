@@ -70,7 +70,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   buttons: Array<FloatingActionButton> = [
     {
       iconClass: 'ion-plus-round', // ion-social-github',
-      label: 'Thêm các preset camera sở thích',
+      label: 'Thêm các preset camera',
       onClick: function () {
         // this.mymodal.open(this.user);
         window.display_cam_global_this.modalHit();
@@ -85,14 +85,14 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     // },
     {
       iconClass: 'ion-clipboard',
-      label: 'Quản lý các tuần tự của camera',
+      label: 'Quản lý các sequence camera',
       onClick: function () {
         window.display_cam_global_this.modalHitSequence();
       }
     },
     {
       iconClass: 'ion-loop',
-      label: 'Thực hiện tuần tự camera',
+      label: 'Thực hiện tuần tự sequence camera',
       onClick: function () {
         window.display_cam_global_this.modalHitSequenceApp();
       }
@@ -186,14 +186,21 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   private arrLiveStreams = [
     'http://10.70.39.46:88/streams/62abf280c752d4001238f12a/stream/62abf280c752d4001238f12a.m3u8',
     'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
+    'rtsp://admin:vnpt2019@14.160.231.254:158/cam/realmonitor?channel=1&subtype=0&unicast=true&proto=Onvif',
+    'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
+    'http://10.70.39.46:88/streams/62abf2c3c752d4001238f133/stream/62abf2c3c752d4001238f133.m3u8',
+    'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
+    'rtsp://yq1:abcd$1234@14.241.248.157:1554/unicast/c43/s0/live',
+    'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
+    'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
+    'rtsp://admin:vnpt2019@14.160.231.254:163/cam/realmonitor?channel=1&subtype=0&unicast=true&proto=Onvif',
+    'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
+    'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
     'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
     'http://10.70.39.46:88/streams/62abf2c3c752d4001238f133/stream/62abf2c3c752d4001238f133.m3u8',
     'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
     'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
-    'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
-    'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
-    'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
-    'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
+
   ]
 
 
@@ -462,12 +469,19 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       if (!('id' in this.dashboard[i]))
         this.dashboard[i].id = i;
     }
-    // this.playerConfig = datashare.playerConfig;
-    datashare.playerConfig.forEach(d => {
-      setTimeout(() => {
-        this.playerConfig.push(d)
-      }, 100);
-    })
+
+    if (datashare.playerConfig.length > 0)
+      datashare.playerConfig.forEach(d => {
+        setTimeout(() => {
+          this.playerConfig.push(d)
+        }, 100);
+      })
+    else {
+      // Array(new_data.dashboard.length).fill('');
+      this.playerConfig = Array(this.dashboard.length).fill(''); //datashare.playerConfig; 
+    }
+
+    console.log(this.playerConfig);
     if (this.options.api) {
       this.options.api.optionsChanged();
     }

@@ -23,4 +23,26 @@
             </button>
         </div>
     </cds-modal-actions>
-</cds-modal>
+</cds-modal> -->
+<clr-modal [clrModalOpen]="true" [clrModalSize]="'md'">
+    <div class="modal-title">
+        <span class="chu">
+            <cds-icon shape="success-standard" size="md" status="info"></cds-icon>&nbsp;Xác nhận
+            <!-- <cds-icon shape="grid-view" size="sm" status="info"></cds-icon>&nbsp;{{title}} -->
+        </span>
+    </div>
+    <div class="modal-body">
+        <cds-icon shape="warning-standard" size="sm" solid status="warning"></cds-icon>&nbsp;
+        {{modalContent}}
+        <!-- <app-childsequence (messageChanged)="onMessageChange($event)"></app-childsequence> -->
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-info btn-sm" clrDialogClose>
+            <cds-icon shape="vmw-app" status="info" solid></cds-icon>
+            Bỏ qua
+        </button>
+        <button type="button" class="btn btn-info btn-sm" [clrDialogClose]="'true'">
+            <cds-icon shape="success-standard" status="warning" solid></cds-icon>&nbsp;Đồng ý
+        </button>
+    </div>
+</clr-modal>
