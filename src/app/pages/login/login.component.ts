@@ -64,7 +64,7 @@ export class LoginComponent implements AfterViewInit, OnInit {
   }
 
   ngAfterViewInit(): void {
-    console.log(`Current route: ${this.router.url}`);
+    console.debug(`Current route: ${this.router.url}`);
     setTimeout(() => {
       this.usernameInputElement.nativeElement.focus();
     }, 0);
