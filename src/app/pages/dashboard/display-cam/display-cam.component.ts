@@ -59,7 +59,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   sig_resize: resize_scr;
   camList: any = [];
   idx: any;
-  //signal : 
+  //signal :
   // options: GridsterConfig;
   data = [];
   timer = '';
@@ -198,7 +198,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
 
 
   async ngOnInit() {
-    this.ccid.socketEvent.subscribe(data => {
+    this.ccid.socketEventWithFilter.subscribe(data => {
       //  console.log(data);
       let t = '';
       //  console.log(data['value'].cameraId + '-play-btn');
@@ -229,7 +229,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
 
   }
   ngAfterViewInit() {
-    //  console.log(`Current route: ${this.router.url}`);
+    //  console.debug(`Current route: ${this.router.url}`);
     if (this.interval) {
       this.stopTimer();
     }

@@ -6,7 +6,8 @@ declare var io: any
 })
 export class CamStatusManagerService {
 
-  socketEvent = new Subject();
+  socketEventWithFilter = new Subject();
+  socketEventWithNoFilter = new Subject();
   socket
   socketStatus = 0;
   listOfCurrentCCID = []
@@ -25,14 +26,16 @@ export class CamStatusManagerService {
       this.queuingOperation();
     });
     this.socket.on('response', function (data) {
+      self.socketEventWithNoFilter.next(data);
       if (self.listOfCurrentCCID.length > 0 && self.listOfCurrentCCID.includes(data.key)) {
         //check to see if the current list of ccid matchs the data recieved
         try {
           let service = data.value[`${data.service.toLowerCase()}`]
-          if (service.enable == 1 && service.status == 1)
-            self.queueOfRestartingCCID.push(data);
-          else {
-            self.socketEvent.next(data);
+          if(service.enable == 1 && service.status == 1)
+          self.queueOfRestartingCCID.push(data);
+          else
+          {
+            self.socketEventWithFilter.next(data);
             self.removeFromQueue(data.key);
           }
         } catch (error) {
@@ -43,25 +46,30 @@ export class CamStatusManagerService {
     this.socket.io.on("close", () => {
       console.log('Socket has been closed');
       this.socketStatus = 0;
-      if (this.queueLoop != null) {
+      if(this.queueLoop!=null)
+      {
         clearInterval(this.queueLoop);
-        this.queueLoop = null;
+        this.queueLoop=null;
       }
     });
     this.socket.io.on("error", () => {
       console.log('Socket has failed to connect');
       this.socketStatus = 0;
-      if (this.queueLoop != null) {
+      if(this.queueLoop!=null)
+      {
         clearInterval(this.queueLoop);
         this.queueLoop = null;
       }
     });
   }
 
-  removeFromQueue(key) {
-    for (let i = 0; i < this.queueOfRestartingCCID.length; ++i) {
-      if (key == this.queueOfRestartingCCID[i].key) {
-        this.queueOfRestartingCCID = this.queueOfRestartingCCID.splice(i, 1);
+  removeFromQueue(key)
+  {
+    for(let i=0;i<this.queueOfRestartingCCID.length;++i)
+    {
+      if(key == this.queueOfRestartingCCID[i].key)
+      {
+        this.queueOfRestartingCCID = this.queueOfRestartingCCID.splice(i,1);
         break;
       }
     }
@@ -69,8 +77,9 @@ export class CamStatusManagerService {
 
   queuingOperation() {
     this.queueLoop = setInterval(() => {
-      if (this.queueOfRestartingCCID.length > 0) {
-        this.socketEvent.next(this.queueOfRestartingCCID[0]);
+      if(this.queueOfRestartingCCID.length>0)
+      {
+        this.socketEventWithFilter.next(this.queueOfRestartingCCID[0]);
         this.queueOfRestartingCCID.shift();
       }
     }, this.queueInterval);
