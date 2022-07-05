@@ -1,14 +1,21 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { ToastrService } from 'ngx-toastr';
 
 import { ICameraInfo } from 'src/app/interfaces/camera-info';
 
 import { ApiService } from 'src/app/services/api.service';
+import { CamStatusManagerService } from 'src/app/services/cam-status-manager.service';
 
 enum ColorClass {
   on = 'on',
   off = 'off',
   retrying = 'retrying',
   down = 'down',
+}
+
+enum ServiceBlockColorClass {
+  on = 'status-on',
+  off = 'status-off',
 }
 
 enum HlsColorClass {
@@ -18,22 +25,24 @@ enum HlsColorClass {
   down = 'down is-solid',
 }
 
+type ServiceName = 'hls' | 'ptz' | 'recording' | 'rtsp' | 'ws';
+
 @Component({
   selector: 'app-camera-tree-list',
   templateUrl: './camera-tree-list.component.html',
   styleUrls: ['./camera-tree-list.component.css']
 })
-export class CameraTreeListComponent implements OnInit {
+export class CameraTreeListComponent implements OnDestroy, OnInit {
   @Input() height: number;
 
   cameraGroups: any = [];
-  recordColorClass: string;
-  wsColorClass: string;
   cameraModalVisible = false;
   selectedCamera: ICameraInfo;
 
   constructor(
+    private toastr: ToastrService,
     private api: ApiService,
+    private cameraStatus: CamStatusManagerService,
   ) { }
 
   async ngOnInit() {
@@ -54,8 +63,15 @@ export class CameraTreeListComponent implements OnInit {
       });
     }
 
-    this.recordColorClass = ColorClass.off;
-    this.wsColorClass = ColorClass.retrying;
+    this.cameraStatus.socketEventWithNoFilter.subscribe({
+      next: (data: any) => {
+        console.log('Socket received in camera tree', JSON.stringify(data, null, 2));
+      },
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.cameraStatus.socketEventWithNoFilter.unsubscribe();
   }
 
   onDrag(event: any, camera: any) {
@@ -85,6 +101,31 @@ export class CameraTreeListComponent implements OnInit {
     }
   }
 
+  getServiceBlockColorClass(service: ServiceName) {
+    switch (service) {
+      case 'hls':
+        if (this.selectedCamera.output.hls?.enable) {
+          return ServiceBlockColorClass.on;
+        }
+
+        return ServiceBlockColorClass.off;
+
+      case 'recording':
+        if (this.selectedCamera.output.file?.enable) {
+          return ServiceBlockColorClass.on;
+        }
+
+        return ServiceBlockColorClass.off;
+
+      case 'ws':
+        if (this.selectedCamera.output.ws?.enable) {
+          return ServiceBlockColorClass.on;
+        }
+
+        return ServiceBlockColorClass.off;
+    }
+  }
+
   showCameraModal(camera: any) {
     this.selectedCamera = camera;
     this.cameraModalVisible = true;
@@ -111,12 +152,110 @@ export class CameraTreeListComponent implements OnInit {
     this.cameraModalVisible = false;
   }
 
+  async activateService(serviceName: ServiceName) {
+    switch (serviceName) {
+      case 'hls':
+        try {
+          await this.api.activateHls(this.selectedCamera.cameraId, 'H264');
+          await this.refreshCamera(this.selectedCamera.cameraId);
+          this.toastr.success('Kích hoạt dịch vụ HLS streaming thành công');
+        } catch {
+          this.toastr.error('Không kích hoạt được dịch vụ HLS streaming', 'Lỗi');
+        }
+
+        break;
+
+      case 'recording':
+        try {
+          await this.api.activateRecording(this.selectedCamera.cameraId);
+          await this.refreshCamera(this.selectedCamera.cameraId);
+          this.toastr.success('Kích hoạt dịch vụ recording thành công');
+        } catch {
+          this.toastr.error('Không kích hoạt được dịch vụ recording', 'Lỗi');
+        }
+
+        break;
+
+      case 'ws':
+        try {
+          await this.api.activateWs(this.selectedCamera.cameraId);
+          await this.refreshCamera(this.selectedCamera.cameraId);
+          this.toastr.success('Kích hoạt dịch vụ WebSocket streaming thành công');
+        } catch {
+          this.toastr.error('Không kích hoạt được dịch vụ WebSocket streaming', 'Lỗi');
+        }
+
+        break;
+    }
+  }
+
+  async deactivateService(serviceName: ServiceName) {
+    switch (serviceName) {
+      case 'hls':
+        try {
+          await this.api.deactivateHls(this.selectedCamera.cameraId);
+          await this.refreshCamera(this.selectedCamera.cameraId);
+          this.toastr.success('Hủy kích hoạt dịch vụ HLS streaming thành công');
+        } catch {
+          this.toastr.error('Không hủy kích hoạt được dịch vụ HLS streaming', 'Lỗi');
+        }
+
+        break;
+
+      case 'recording':
+        try {
+          await this.api.deactivateRecording(this.selectedCamera.cameraId);
+          await this.refreshCamera(this.selectedCamera.cameraId);
+          this.toastr.success('Hủy kích hoạt dịch vụ recording thành công');
+        } catch {
+          this.toastr.error('Không hủy kích hoạt được dịch vụ recording', 'Lỗi');
+        }
+
+        break;
+
+      case 'ws':
+        try {
+          await this.api.deactivateWs(this.selectedCamera.cameraId);
+          await this.refreshCamera(this.selectedCamera.cameraId);
+          this.toastr.success('Hủy kích hoạt dịch vụ WebSocket streaming thành công');
+        } catch {
+          this.toastr.error('Không hủy kích hoạt được dịch vụ WebSocket streaming', 'Lỗi');
+        }
+
+        break;
+    }
+  }
+
   private isElementHasClass(element: any, className: string) {
     if (element) {
       return element.classList.contains(className);
     } else {
       return false;
     }
+  }
+
+  private refreshCamera(cameraId: string) {
+    return new Promise(async resolve => {
+      try {
+        const result = await this.api.getCameraById(cameraId);
+
+        if (result.code === 1) {
+          const newCamera = result.data;
+          const group = this.cameraGroups.find((g: any) => g.orgId === newCamera.organizationIds[0]);
+
+          if (group) {
+            const cameraIndex = group.cameras.findIndex((c: ICameraInfo) => c.cameraId === newCamera.cameraId);
+            group.cameras[cameraIndex] = newCamera;
+            this.selectedCamera = newCamera;
+            resolve(1);
+          }
+        }
+
+        resolve(0);
+      } catch (err) {
+        resolve(0);
+      }
+    });
   }
 
 }

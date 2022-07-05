@@ -52,63 +52,53 @@
 
       <div class="clr-form-control">
         <label class="clr-control-label">RTSP nguồn</label>
-        <div class="clr-control-container">
-          <div class="clr-input-wrapper">
-            <textarea class="clr-input" readonly>{{selectedCamera.input.rtsp}}</textarea>
-          </div>
+        <div class="clr-control-container clr-control-inline source-container">
+          <textarea class="clr-input" readonly>{{selectedCamera.input.rtsp}}</textarea>
+          <span class="label label-warning">{{selectedCamera.input.codec}}</span>
         </div>
       </div>
 
       <div class="clr-form-control clr-form-control-disabled">
-        <label class="clr-control-label">Codec nguồn</label>
+        <label class="clr-control-label">Dịch vụ</label>
 
-        <div class="clr-control-container clr-control-inline radio-container">
-          <div class="clr-radio-wrapper">
-            <input type="radio" class="clr-radio" value="H264" name="sourceCodec"
-              [checked]="selectedCamera.input.codec === 'H264' ? true : false" disabled />
-            <label class="clr-control-label">H264</label>
+        <div class="clr-control-container clr-control-inline">
+          <div class="service-block" [ngClass]="getServiceBlockColorClass('hls')">
+            <label>HLS restream</label>
+            <span class="service-status">{{selectedCamera.output.hls?.enable === 1 ? 'Đã kích hoạt' : 'Chưa kích hoạt'}}</span>
+            <button type="button" class="btn btn-sm" (click)="activateService('hls')"
+              *ngIf="selectedCamera.output.hls?.enable === 0 || selectedCamera.output.hls?.status === 2">
+              Kích hoạt
+            </button>
+            <button type="button" class="btn btn-sm" (click)="deactivateService('hls')"
+              *ngIf="selectedCamera.output.hls?.enable && selectedCamera.output.hls?.status !== 2">
+              Hủy kích hoạt
+            </button>
           </div>
 
-          <div class="clr-radio-wrapper">
-            <input type="radio" class="clr-radio" value="H265" name="sourceCodec"
-              [checked]="selectedCamera.input.codec === 'H265' ? true : false" disabled />
-            <label class="clr-control-label">H265</label>
-          </div>
-        </div>
-      </div>
-
-      <div class="clr-form-control clr-form-control-disabled">
-        <label class="clr-control-label">Dịch vụ đã khởi tạo</label>
-
-        <div class="clr-control-container clr-control-inline checkbox-container">
-          <!-- <div class="clr-checkbox-wrapper">
-            <input type="checkbox" class="clr-checkbox" value="rtsp" name="chkServices"
-              [checked]="selectedCamera.output.rtsp?.enable ? true : false" disabled />
-            <label class="clr-control-label">RTSP restream</label>
+          <div class="service-block" [ngClass]="getServiceBlockColorClass('recording')">
+            <label>Recording</label>
+            <span class="service-status">{{selectedCamera.output.file?.enable === 1 ? 'Đã kích hoạt' : 'Chưa kích hoạt'}}</span>
+            <button type="button" class="btn btn-sm" (click)="activateService('recording')"
+              *ngIf="selectedCamera.output.file?.enable === 0 || selectedCamera.output.file?.status === 2">
+              Kích hoạt
+            </button>
+            <button type="button" class="btn btn-sm" (click)="deactivateService('recording')"
+              *ngIf="selectedCamera.output.file?.enable && selectedCamera.output.file?.status !== 2">
+              Hủy kích hoạt
+            </button>
           </div>
 
-          <div class="clr-checkbox-wrapper">
-            <input type="checkbox" class="clr-checkbox" value="ptz" name="chkServices"
-              [checked]="selectedCamera.ptz.enable ? true : false" disabled />
-            <label class="clr-control-label">PTZ</label>
-          </div> -->
-
-          <div class="clr-checkbox-wrapper">
-            <input type="checkbox" class="clr-checkbox" value="hls" name="chkServices"
-              [checked]="selectedCamera.output.hls?.enable ? true : false" disabled />
-            <label class="clr-control-label">HLS restream</label>
-          </div>
-
-          <div class="clr-checkbox-wrapper">
-            <input type="checkbox" class="clr-checkbox" value="recording" name="chkServices"
-              [checked]="selectedCamera.output.file?.enable ? true : false" disabled />
-            <label class="clr-control-label">Recording</label>
-          </div>
-
-          <div class="clr-checkbox-wrapper">
-            <input type="checkbox" class="clr-checkbox" value="ws" name="chkServices"
-              [checked]="selectedCamera.output.ws?.enable ? true : false" disabled />
-            <label class="clr-control-label">WebSocket restream</label>
+          <div class="service-block" [ngClass]="getServiceBlockColorClass('ws')">
+            <label>WebSocket restream</label>
+            <span class="service-status">{{selectedCamera.output.ws?.enable === 1 ? 'Đã kích hoạt' : 'Chưa kích hoạt'}}</span>
+            <button type="button" class="btn btn-sm" (click)="activateService('ws')"
+              *ngIf="selectedCamera.output.ws?.enable === 0 || selectedCamera.output.ws?.status === 2">
+              Kích hoạt
+            </button>
+            <button type="button" class="btn btn-sm" (click)="deactivateService('ws')"
+              *ngIf="selectedCamera.output.ws?.enable && selectedCamera.output.ws?.status !== 2">
+              Hủy kích hoạt
+            </button>
           </div>
         </div>
       </div>
