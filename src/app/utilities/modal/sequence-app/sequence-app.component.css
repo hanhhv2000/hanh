@@ -11,4 +11,14 @@
     text-shadow: 1px 1px 2px #aeaeb1;
     margin-top: 0px;
     /*text-shadow: 0px 0px 1px #003cb3;*/
+
+}
+
+span>cds-icon {
+    fill: aliceblue;
+}
+
+.btn {
+    color: aliceblue;
+    outline: none;
 }

@@ -13,25 +13,16 @@ import { CamStatusManagerService } from 'src/app/services/cam-status-manager.ser
   styleUrls: ['./dashboard.component.css']
 })
 export class DashboardComponent implements AfterViewInit, OnInit {
-  options: GridsterConfig;
-  dashboard: Array<GridsterItem>;
-  data = [];
+
   subscription: Subscription;
   sideBarOpen = false;
   downloadingFile: boolean = true;
   khoa: any = [];
   sig: spiner_sig;
-  insideHTML = `<p>
-  abcxyz
-</p>`
-  constructor(private ser: ShareDataService, private router: Router, private cammanager: CamStatusManagerService) {
+
+  constructor(private ser: ShareDataService, private router: Router) {
     console.log('Dashboard component constructor');
-    // this.subscription = this.ser.currentDetail.subscribe(data => {
-    //   this.khoa = <any>data;
-    //   if (this.khoa.signal) {
-    //     this.downloadingFile = false;
-    //   }
-    // });
+
     this.subscription = this.ser.currentSig.subscribe(msg => {
       this.sig = msg
       //   console.log(this.sig);
@@ -42,29 +33,19 @@ export class DashboardComponent implements AfterViewInit, OnInit {
 
   }
 
-  closeModal(myModal) {
-    myModal.close();
-    console.log('abc');
-  }
-  itemChange(item, itemComponent) {
-    console.info('itemChanged', item, itemComponent);
-  }
+  // closeModal(myModal) {
+  //   myModal.close();
+  //   console.log('abc');
+  // }
+  // itemChange(item, itemComponent) {
+  //   console.info('itemChanged', item, itemComponent);
+  // }
 
-  itemResize(item, itemComponent) {
-    console.info('itemResized', item, itemComponent);
-  }
+  // itemResize(item, itemComponent) {
+  //   console.info('itemResized', item, itemComponent);
+  // }
 
   ngOnInit() {
-    this.cammanager.startSocket();
-    // this.options = {
-    //   itemChangeCallback: this.itemChange,
-    //   itemResizeCallback: this.itemResize,
-    // };
-
-    // this.dashboard = [
-    //   { cols: 2, rows: 1, y: 0, x: 0 },
-    //   { cols: 2, rows: 2, y: 0, x: 2 }
-    // ];
 
   }
 
@@ -74,19 +55,21 @@ export class DashboardComponent implements AfterViewInit, OnInit {
   }
 
   ngOnDestroy() {
-    this.subscription.unsubscribe();
+    if (this.subscription) {
+      this.subscription.unsubscribe();
+    }
   }
 
   changedOptions() {
-    this.options.api.optionsChanged();
+    // this.options.api.optionsChanged();
   }
 
   removeItem(item) {
-    this.dashboard.splice(this.dashboard.indexOf(item), 1);
+    // this.dashboard.splice(this.dashboard.indexOf(item), 1);
   }
 
-  handleResults(searchObj) {
-    this.data = searchObj;
-    console.log(this.data);
-  }
+  // handleResults(searchObj) {
+  //   this.data = searchObj;
+  //   console.log(this.data);
+  // }
 }

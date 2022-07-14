@@ -66,7 +66,7 @@ export class SidebarComponent implements OnInit {
     this.responseData = res.data;
     this.camList = JSON.parse(res.data[1].metaValue);
     this.dashboardList = JSON.parse(res.data[0].metaValue);
-    //  console.log(this.dashboardList);
+    //console.log(this.dashboardList, this.camList);
     //return this.responseData;
   }
   public async refreshConfig() {
@@ -106,8 +106,6 @@ export class SidebarComponent implements OnInit {
     // console.log(this.camConfig);
     return this.camConfig;
   }
-
-
   private async get_userData() {
 
     // const { userId, name, phoneNumber, email, orgId, roleIds, birthday, status, } = this.auth.userInfo;
@@ -161,11 +159,8 @@ export class SidebarComponent implements OnInit {
     let tam_playCof: any = [];
     let t: number = 0;
 
-    // let element = document.getElementsByClassName(ele.target.className);
-    // //console.log(element);
-    // element[0].addEventListener('mousedown', function (e) { e.preventDefault(); }, false);
-
     this.objLayout = this.get_opt_grid(fileName); //this.create_opt_camera(fileName);
+    //  console.log(this.objLayout);
     if (this.objLayout['dashboard'].length <= this.transferData.length) {
       t = this.objLayout['dashboard'].length;
     }
@@ -180,15 +175,17 @@ export class SidebarComponent implements OnInit {
     new_data.cols = this.objLayout['maxCols'];
     new_data.rows = this.objLayout['maxRows'];
     new_data.dashboard = this.objLayout['dashboard'];
-    new_data.playerConfig = Array(new_data.dashboard.length).fill('');
+    new_data.playerConfig = [];
     new_data.Id = fileName;
     new_data.Name = ten;
     this.shared.layoutConfigCam = new_data;
+    // console.log(new_data);
     // console.log(new_data.dashboard, new_data.playerConfig);
     // console.log(this.shared.layoutConfigCam);
     // this.ser.currentDetail.next(new_data);
-    this.ser.changeDetail(new_data);
-    // console.log(new_data);
+    this.ser.transferData('Layout', new_data);
+    // this.ser.changeDetail(new_data);
+
   }
   private trans_sig_pin(sig: boolean) {
     let new_sig = new spiner_sig();

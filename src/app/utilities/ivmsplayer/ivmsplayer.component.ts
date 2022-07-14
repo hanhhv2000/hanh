@@ -556,12 +556,11 @@ export class IvmsplayerComponent implements OnInit {
   ngAfterViewInit() {
     this.styleSetup();
     this.uiAndLibsBinding();
-    if (this.config.autoPlay)
-    {
+    if (this.config.autoPlay) {
       let randomNumber = Math.floor(Math.random() * 5) + 1;
       setTimeout(() => {
         this.togglePlay();
-      }, randomNumber*1000);
+      }, randomNumber * 1000);
     }
   }
 
@@ -588,6 +587,16 @@ export class IvmsplayerComponent implements OnInit {
   private updateProgress() {
     this.progressFill.style.width = `${this.currentTime / this.webChimeraPlayer.input.length * 100}%`;
     this.textCurrent.innerHTML = `${this.neatTime(this.currentTime)} / `;
+  }
+  seekTime(time) {
+    //time input is in seconds
+    time = time * 1000;
+    if (this.webChimeraPlayer != null && time<this.webChimeraPlayer.input.length) {
+      let percentage = Math.floor(time * 100 / this.webChimeraPlayer.input.length);
+      this.progressFill.style.width = `${percentage}%`;
+      this.webChimeraPlayer.input.time = time;
+      this.currentTime = time;
+    }
   }
   setProgress(e) {
     const newTime = e.offsetX / this.progressSlider.offsetWidth;
@@ -1040,28 +1049,28 @@ export class IvmsplayerComponent implements OnInit {
       if (this.statusIcon == null) {
         this.statusIcon = document.querySelector(`.${this.config.videoID}-player-status-icon`);
       }
-      switch (status) {
-        case "loading":
-          this.statusIcon.style.backgroundColor = this.statusConfig.loading.iconColor
-          break;
-        case "end":
-          this.statusIcon.style.backgroundColor = this.statusConfig.end.iconColor
-          break;
-        case "running":
-          this.statusIcon.style.backgroundColor = this.statusConfig.running.iconColor
-          break;
-        case "stop":
-          try {
+      try {
+        switch (status) {
+          case "loading":
+            this.statusIcon.style.backgroundColor = this.statusConfig.loading.iconColor
+            break;
+          case "end":
+            this.statusIcon.style.backgroundColor = this.statusConfig.end.iconColor
+            break;
+          case "running":
+            this.statusIcon.style.backgroundColor = this.statusConfig.running.iconColor
+            break;
+          case "stop":
             this.statusIcon.style.backgroundColor = this.statusConfig.stop.iconColor
-          } catch (error) {
-            console.log(error)
-          }
-          break;
-        case "restarting":
-          this.statusIcon.style.backgroundColor = this.statusConfig.restarting.iconColor
-          break;
-        default:
-          this.statusIcon.style.backgroundColor = "red"
+            break;
+          case "restarting":
+            this.statusIcon.style.backgroundColor = this.statusConfig.restarting.iconColor
+            break;
+          default:
+            this.statusIcon.style.backgroundColor = "red"
+        }
+      } catch (error) {
+        console.log(error)
       }
     }, 500);
 

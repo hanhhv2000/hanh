@@ -16,7 +16,7 @@ import "@cds/core/tag/register";
 @Component({
   selector: 'app-listpreset',
   templateUrl: './listpreset.component.html',
-  styleUrls: ['./../preset/preset.component.css']
+  styleUrls: ['./../preset/preset.component.css', './listpreset.component.css']
 })
 export class ListpresetComponent implements OnInit {
   @ViewChild(AutofocusDirective) autofocus: AutofocusDirective;

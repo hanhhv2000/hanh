@@ -142,11 +142,11 @@ export class SidebarCamComponent implements OnInit {
         new_data.rows = layoutItem[i].rows;
         new_data.Id = id;
         new_data.Name = ten;
-        //  console.log(new_data);
+        //console.log(new_data);
         break;
       }
     }
-    this.ser.changeDetail(new_data);
+    this.ser.transferData('Layout', new_data);
   }
   onMouseDown(e: MouseEvent) {
     if (e.detail > 1) e.preventDefault();

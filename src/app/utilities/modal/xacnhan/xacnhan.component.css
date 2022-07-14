@@ -65,3 +65,7 @@ cds-modal-actions>cds-button {
 .btn {
     color: aliceblue;
 }
+
+span>cds-icon {
+    fill: aliceblue;
+}

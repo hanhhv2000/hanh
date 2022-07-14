@@ -1,0 +1,446 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { GridsterConfig, GridsterItem, GridType } from 'angular-gridster2';
+import { ClrDialogService } from 'clr-dialog';
+import { ToastrService } from 'ngx-toastr';
+import { Subscription } from 'rxjs';
+import { CamStatusManagerService } from 'src/app/services/cam-status-manager.service';
+import { resize_scr, share_layoutConfigCam, spiner_sig } from '../../share-data';
+import { ShareDataService } from '../../share-data.service';
+import { VideoCellType } from 'ngx-video-timeline/lib/timeline.component';
+//import { NgxVideoTimelineComponent } from 'ngx-video-timeline';
+
+@Component({
+  selector: 'app-playback',
+  templateUrl: './playback.component.html',
+  styleUrls: ['./playback.component.css']
+})
+export class PlaybackComponent implements OnInit {
+  @Input() borderColor: string;
+
+  // color of canvas backgraound
+  // @Input() bgColor: string;
+  dashboard: Array<GridsterItem> = [];
+  playerConfig: any = [];
+  default: Array<GridsterItem> = [];
+  col: number = 4;
+  row: number = 4;
+  //styles: Style[] = [];
+  selectedStyle: string;
+  rb_value: number;
+  downloadingFile: boolean = true;
+  sig_resize: resize_scr;
+  camList: any = [];
+  idx: any;
+  sharedData: share_layoutConfigCam = null;
+  private subscription: Subscription;
+  resize: resize_scr;
+  sig: spiner_sig;
+  lst: share_layoutConfigCam;
+
+  title = 'ngx-video-timeline';
+
+  speed: number;
+  canvasHeight: number;
+  startTimeThreshold: number | string | Date;
+  endTimeThreshold: number | string | Date;
+  videoCells: VideoCellType[];
+  playTime: Date;
+  isPlayClick: boolean;
+  bgColor: string;
+
+  options: GridsterConfig = {
+    gridType: GridType.Fit,
+    margin: 2,
+    //initCallback: DisplayCamComponent.itemInit,
+    enableEmptyCellDrop: true,
+    dropOverItems: false,
+    //  emptyCellDropCallback: this.drop,
+    enableEmptyCellClick: true,
+    useTransformPositioning: true,
+    displayGrid: 'always',
+    disableScrollHorizontal: true,
+    disableScrollVertical: true,
+    resizable: {
+      enabled: true
+    },
+    draggable: {
+      enabled: true,
+    },
+    swap: true,
+    pushItems: true,
+    maxCols: this.col,
+    maxRows: this.row
+  };
+  private arrLiveStreams = [
+    'https://s3.amazonaws.com/x265.org/video/Tractor_500kbps_x265.mp4',
+    'http://10.70.39.46:88/streams/62abf280c752d4001238f12a/stream/62abf280c752d4001238f12a.m3u8',
+    'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
+    'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
+    'http://10.70.39.46:88/streams/62abf2c3c752d4001238f133/stream/62abf2c3c752d4001238f133.m3u8',
+    'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
+    'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
+    'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
+    'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
+    'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
+    'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
+    'http://10.70.39.46:88/streams/62abf2c3c752d4001238f133/stream/62abf2c3c752d4001238f133.m3u8',
+    'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
+    'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
+  ]
+  private arrvideo = [{
+    "record_id": "612f1f43b6dbcd0013ecf2ac",
+    "tag": "Interval_300",
+    "created_time": 1630685100179,
+    "updated_time": 1630685100179,
+    "tagged_time": 1630685100179,
+    "available": 1,
+    "name": "ire_612f1f43b6dbcd0013ecf2ac_2021-09-03T16-00-00.mp4",
+    "video_id": "613247ac978b7c0012341120",
+    "url_download": "http://10.70.123.62:80/files/download/getFile?name=ire_612f1f43b6dbcd0013ecf2ac_2021-09-03T16-00-00.mp4&hash=ad05e16dbb2d01862f739c5af4edecbc&qtime=1630685252508",
+    "url_ajax": "http://10.70.123.62:80/files/download/getFileAjax?name=ire_612f1f43b6dbcd0013ecf2ac_2021-09-03T16-00-00.mp4&hash=ad05e16dbb2d01862f739c5af4edecbc&qtime=1630685252508"
+  }]
+
+  constructor(
+    private ser: ShareDataService,
+    private toast: ToastrService,
+    private ccid: CamStatusManagerService,
+    private video: ShareDataService
+  ) {
+    this.speed = 1;
+    this.isPlayClick = false;
+    this.canvasHeight = 80;
+    this.startTimeThreshold = new Date();
+    this.endTimeThreshold = new Date(new Date().getTime() + (3 * 3600 * 1000));
+    this.videoCells = [];
+    this.playTime = new Date();
+    this.bgColor = 'white';
+  }
+  ngOnInit() {
+    this.ReceiveData();
+    this.GridResize();
+    this.GridDefault();
+  }
+  ngAfterViewInit() {
+
+
+
+  }
+  ReceiveData() {
+    this.subscription = this.ser.subscribe('Layout', msg => {
+      // this.subscription = this.ser.currentDetail.subscribe(msg => {
+      this.sharedData = msg
+      console.log(msg);
+      this.onClearPreset();
+      this.GridData(this.sharedData);
+      // }
+    });
+  }
+  onClearPreset() {
+    this.playerConfig = [];
+    this.options.maxCols = 0;
+    this.options.maxRows = 0;
+    //  this.dashboard = [];
+    //this.playerConfig = share.playerConfig;
+    //  this.changedOptions();
+    // console.log(this.dashboard, this.playerConfig);
+    if (this.options.api) {
+      this.options.api.optionsChanged();
+    }
+
+  }
+  GridData(datashare: share_layoutConfigCam) {
+    //console.log(datashare);
+    // this.addCCID(datashare.playerConfig);
+    // console.log(this.ccid.listOfCurrentCCID);
+    this.playerConfig = [];
+    this.options.maxCols = datashare.cols;
+    this.options.maxRows = datashare.rows;
+    this.dashboard = datashare.dashboard;
+
+    for (let i = 0; i < this.dashboard.length; i++) {
+      if (!('id' in this.dashboard[i]))
+        this.dashboard[i].id = i;
+    }
+    if (datashare.playerConfig.length > 0)
+      datashare.playerConfig.forEach(d => {
+        setTimeout(() => {
+          this.playerConfig.push(d)
+        }, 100);
+      });
+    else {
+      this.playerConfig = Array(this.dashboard.length).fill('');
+    }
+    // this.playerConfig = datashare.playerConfig;
+    if (this.options.api) {
+      this.options.api.optionsChanged();
+    }
+  }
+  ReceivePreset() {
+    this.subscription = this.ser.subscribe("transferDataPreset", msg => {
+      // console.log(msg);
+      // if (this.interval) {
+      //   this.toast.info('Đang chạy tuần tự, vui lòng tắt thao tác này !', 'Thông báo', {
+      //     tapToDismiss: true
+      //   });
+      // } else {
+      // if (msg !== null) {
+      //   if (msg['preset'].length > 0) {
+      //     this.time = false;
+      //     this.ser.transferData('transferTimer', true);
+      //     setTimeout(() => {
+      //       this.refresh_size();
+      //     }, 300);
+      //     this.startTimer(msg['time'], msg['preset']);
+      //   }
+      //   else {
+      //     this.toast.info('Sequence không có Preset!', 'Thông báo');
+      //     this.time = true;
+      //     if (this.interval) {
+      //       this.stopTimer();
+      //     }
+      //     return false;
+      //   }
+      //  }
+      // }
+    });
+
+    // this.subscription = this.ser.currentPreset.subscribe(msg => {
+    //   this.ccid.listOfCurrentCCID = [];
+    //   this.ccid.queueOfRestartingCCID = [];
+    // //  this.sharedData = msg
+    // //  this.GridData(this.sharedData);
+    //   console.log(msg[0]);
+    //});
+  }
+  GridResize() {
+    this.subscription = this.ser.currenttinhieu.subscribe(msg => {
+      this.sig_resize = msg
+      //  console.log(msg);
+      setTimeout(() => {
+        this.refresh_size();
+      }, 10);
+
+    });
+
+  }
+  refresh_size() {
+    // console.log(s);
+    this.options.api.resize();
+    if (this.options.api) {
+      this.options.api.optionsChanged();
+    }
+  }
+  GridDefault() {
+    // if (this.interval) {
+    //   this.toast.info('Đang chạy tuần tự, để thực hiện việc này vui lòng tắt chạy tuần tự !', 'Thông báo', {
+    //     tapToDismiss: true
+    //   });
+    // } else {
+    this.ser.transferData('Playback', true);
+    this.options.maxCols = 2;
+    this.options.maxRows = 2;
+    this.dashboard = [
+      { cols: 1, rows: 1, y: 0, x: 0, id: 0 },
+      { cols: 1, rows: 1, y: 0, x: 1, id: 1 },
+      { cols: 1, rows: 1, y: 1, x: 0, id: 2 },
+      { cols: 1, rows: 1, y: 1, x: 1, id: 3 }
+    ];
+    this.playerConfig = Array(this.dashboard.length).fill('');
+    // this.sharedData.dashboard = this.dashboard;
+    // this.sharedData.cols = this.options.maxCols;
+    // this.sharedData.rows = this.options.maxRows;
+    // this.sharedData.playerConfig = this.playerConfig;
+    // console.log(this.dashboard);
+    if (this.options.api) {
+      this.options.api.optionsChanged();
+    }
+
+  }
+  drop(ev, target) {
+    ev.preventDefault();
+
+    var item = JSON.parse(ev.dataTransfer.getData("item"));
+    // if (item.output.hls.enable && item.output.hls.status == CameraStatusEnum.running) {
+    setTimeout(() => {
+      this.addItem(item);
+      //  this.videoCells.push('https://s3.amazonaws.com/x265.org/video/Tractor_500kbps_x265.mp4')
+      this.ccid.listOfCurrentCCID.push(item.cameraId);
+      // console.log(this.ccid.listOfCurrentCCID)
+    }, 100);
+    // } else {
+    //   this.toast.info("Service HLS không kích hoạt", "Không xem được stream");
+    // }
+    //  console.log(item);
+    //}
+  }
+  addItem(item) {
+    console.log(item);
+    // let so = 4;
+
+    if (this.isNewItem(item) === true) {
+      if (this.playerConfig[this.idx] === '') {
+        this.playerConfig[this.idx] = {
+          url: item.output.hls.link, //this.arrLiveStreams[this.idx], //          //api/cameras/status?orgId=superorg
+          videoID: item.cameraId,      //api/cameras/all?orgId=superorg
+          videoName: item.cameraDescription,    //api/cameras/all?orgId=superorg
+          isPlayback: false,  //false
+          autoPlay: true,    //false
+          autoRestart: false, //false
+          service: 'hls',      //hls
+          isPTZ: false
+        };
+        //  so--;
+      } else
+        this.toast.info("Layout đã có camera !", 'Thông báo', {
+          tapToDismiss: true
+        });
+      //  this.playerConfig.push(this.Cam_Config);
+      //  console.log(this.playerConfig);
+
+    } else {
+      this.toast.info("Camera đã được thêm vào dashboard", 'Thông báo', {
+        tapToDismiss: true
+      });
+    }
+  }
+  isNewItem(newItem): boolean {
+    let isNew = true;
+    this.playerConfig.forEach((item: any) => {
+      if (isNew == true && item.videoID == newItem.cameraId) {
+        isNew = false;
+      }
+    });
+    return isNew;
+  }
+  allowDrop(ev, idx) {
+    ev.preventDefault();
+    ev.dataTransfer.dropEffect = "copy"
+    this.idx = '';
+    // console.log(index);
+    this.idx = idx;
+    // console.log(idx)
+  }
+  allow_Drop(ev) {
+    ev.preventDefault();
+    // console.log(idx)
+  }
+  ngOnDestroy(): void {
+    if (this.subscription) {
+      this.subscription.unsubscribe();
+    }
+
+  }
+  onPlay(): void {
+    this.isPlayClick = true;
+    this.startTimeThreshold = new Date().getTime() - 1 * 3600 * 1000;
+  }
+  onPause(): void {
+    this.isPlayClick = false;
+    // this.endTimeThreshold = new Date().getTime() + 1 * 3600 * 1000;
+  }
+
+  onPlayClick(date: number): void {
+    console.log(new Date(date));
+    // this.canvasHeight = 60;
+  }
+
+  selectedTime(date: any): void {
+    this.playTime = date.value;
+  }
+
+  changeVideo(): void {
+    this.videoCells = [
+      {
+        beginTime: new Date().getTime() - 1 * 3600 * 1000,
+        endTime: new Date().getTime() + 1 * 3600 * 1000,
+        style: {
+          background: '#f3e5e4'
+        }
+      }
+    ];
+  }
+  onDragStart(): void {
+
+  }
+  onFiredata(e): void {
+    console.log(e);
+    let timeCreate = [];
+    this.arrvideo.forEach(d => {
+      timeCreate.push(d.created_time);
+      //  timeCreate.push(d.);dfsdfkcji
+    })
+    // var d = Date.parse(e.currentDatePick);
+    // let d1 = timeCreate[0];
+    let tam = new Date(timeCreate[0]);
+    const time = this.formatTime(tam);
+    // let test = this.formatDate(tam);
+    // console.log(d1, test, time, tam);
+    let t1 = new Date(e.currentDatePick);
+    let t2 = this.getTimeAsNumberOfMinutes(e.currentTimePick);
+    //let t = e.currentDatePick.split('-').join(',') + ',' + e.currentTimePick.split(':').join(',') + ',' + '00';
+    //  let test1 = this.formatDateTime(t);
+    let t = new Date(tam.getFullYear(), tam.getMonth(), tam.getDate());
+    let time1 = new Date(t1.getFullYear(), t1.getMonth(), t1.getDate());
+    console.log(t, t2, time, time1);
+    if (t.toDateString() === time1.toDateString()) {
+      console.log('Ngày giống nhau !');
+    }
+    else
+      console.log('Ngày khác nhau !');
+
+  }
+
+  padTo2Digits(num): string {
+    return num.toString().padStart(2, '0');
+  }
+
+  formatDate(date): string {
+    return [
+      date.getFullYear(),
+      this.month2digits(date.getMonth() + 1),
+      this.month2digits(date.getDate()),
+    ].join('-');
+  }
+  formatTime(date): string {
+    return [
+      date.getHours(),
+      date.getMinutes() < 10 ? '0' + date.getMinutes() : date.getMinutes(),
+      date.getSeconds() === '' ? '00' : date.getSeconds() == 0 ? '00' : date.getSeconds()].join(':')
+  }
+
+  formatDateTime(date): string {
+    return [
+      date.getFullYear(),
+      date.getMonth() + 1,
+      date.getDate(),
+      date.getHours(),
+      date.getMinutes() < 10 ? '0' + date.getMinutes() : date.getMinutes(),
+      date.getSeconds() === '' ? '00' : date.getSeconds() == 0 ? '00' : date.getSeconds()].join(',')
+
+    // ].join('/') + ' ' +
+    //   [
+    //     date.getHours(),
+    //     date.getMinutes(),
+    //     date.getSeconds()].join(':');
+
+  }
+  month2digits(month): string {
+    return (month < 10 ? '0' : '') + month;
+  }
+  getTimeAsNumberOfMinutes(time): number {
+    var timeParts = time.split(":");
+
+    var timeInMinutes = (timeParts[0] * 60) + timeParts[1];
+
+    return Number(timeInMinutes);
+  }
+  rmClick(index) {
+    // console.log(this.playerConfig);
+    if (index > -1) {
+      let tam = this.playerConfig[index];
+      this.ccid.listOfCurrentCCID.splice(this.ccid.listOfCurrentCCID.indexOf(tam), 1);
+      this.ccid.queueOfRestartingCCID[index] = '';
+      this.playerConfig[index] = '';
+    }
+  }
+}
