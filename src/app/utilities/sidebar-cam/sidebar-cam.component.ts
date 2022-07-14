@@ -26,10 +26,11 @@ export class SidebarCamComponent implements OnInit {
   private subscription: Subscription = new Subscription();
   ShareData: share_layoutConfigCam;
   //th: spiner_sig;
-  constructor(private api: ApiService, private ser: ShareDataService, private toast: ToastrService, private auth: AuthService) { }
+  constructor(private api: ApiService, private ser: ShareDataService, private toast: ToastrService
+    , private auth: AuthService) { }
   ngOnInit(): void {
-    //if (this.username.length === 0)
-    this.refreshFavorite();
+    if (this.username.length === 0)
+      this.refreshFavorite();
     this.subscription = this.ser.subscribe('UpdateFavoriteLayoutComplete', data => {
       //this.th = data;
       if (data) {
@@ -127,6 +128,7 @@ export class SidebarCamComponent implements OnInit {
         new_data.rows = layoutItem[i].rows;
         new_data.Id = id;
         new_data.Name = ten;
+        new_data.status = true;
         //  console.log(new_data);
         break;
       }
@@ -203,10 +205,12 @@ export class SidebarCamComponent implements OnInit {
         this.toast.success('Xóa thành công!', 'Thông báo', {
           tapToDismiss: true
         });
+        this.ser.transferData('DeleteFavoriteSuccess', true);
         this.username = [];
         setTimeout(() => {
           this.refreshFavorite();
-        }, 500);
+        }, 300);
+
       }
       else
         this.toast.info('Xóa không thành công!', 'Thông báo', {

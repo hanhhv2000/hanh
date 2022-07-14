@@ -21,7 +21,11 @@ gridster-item {
   align-items: center;
 }
 
-:host ng-floating-action-menu {
+.ion-close-round {
+  background: blue;
+}
+
+:host {
   --main-color: #E40A5D;
   --button-text-color: #f1f1f1;
   --button-box-shadow: 0 0 4px rgba(0, 0, 0, .14), 0 4px 8px rgba(0, 0, 0, .28);
@@ -37,7 +41,7 @@ gridster-item {
   --effects-fountain: true;
   --main-button-size: 56px;
   --child_button_size: 56px;
-  --border-distance: 25px;
+  --border-distance: 45px;
   /* // font-size for the icons */
   --icons-font-size: 18px;
   /* // font-size for labels */
@@ -92,9 +96,9 @@ gridster-item {
 
 .mfb-component__icon {
   position: absolute;
-  font-size: 14px;
+  font-size: 14px !important;
   text-align: center;
-  line-height: 14px;
+  line-height: 14px !important;
   width: 100%;
 }
 
@@ -111,7 +115,7 @@ gridster-item {
     margin: -(10px + (var(--main-button-size - var(--child_button_size)) / 2) 0;
   }
 } */
-.mfb-component__wrap {
+li.mfb-component__wrap {
   /* // this double declaration adds some padding to the main button
   // to expand the area that triggers the hover state. The equal, negative
   // margin evens out the distance form the borders so that the button
@@ -122,8 +126,8 @@ gridster-item {
 
 .mfb-component__button--main {
   /* @extend .mfb-component__button; */
-  height: var(--main-button-size);
-  width: var(--main-button-size);
+  height: 24px;
+  width: 24px;
   z-index: 20;
 }
 

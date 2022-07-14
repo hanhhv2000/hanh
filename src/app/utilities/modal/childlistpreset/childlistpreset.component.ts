@@ -63,6 +63,7 @@ export class ChildlistpresetComponent implements OnInit {
       })
 
     }
+    console.log(this.selected);
   }
   refresh_userInfor() {
     this.username = [];

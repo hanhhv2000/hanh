@@ -37,7 +37,7 @@ interface Style {
   styleUrls: ['./display-cam.component.css']
 })
 export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
-  // options: GridsterConfig;
+  //options: GridsterConfig;
   //@ViewChild(LayoutComponent) mymodal: LayoutComponent;
   @ViewChild('layoutModal') modal: LayoutComponent;
   @ViewChild(ConfirmComponent) modalfavList: ConfirmComponent;
@@ -70,7 +70,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   buttons: Array<FloatingActionButton> = [
     {
       iconClass: 'ion-plus-round', // ion-social-github',
-      label: 'Thêm các preset camera sở thích',
+      label: 'Thêm các preset camera',
       onClick: function () {
         // this.mymodal.open(this.user);
         window.display_cam_global_this.modalHit();
@@ -85,14 +85,14 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     // },
     {
       iconClass: 'ion-clipboard',
-      label: 'Quản lý các tuần tự của camera',
+      label: 'Quản lý các sequence camera',
       onClick: function () {
         window.display_cam_global_this.modalHitSequence();
       }
     },
     {
       iconClass: 'ion-loop',
-      label: 'Thực hiện tuần tự camera',
+      label: 'Thực hiện tuần tự sequence camera',
       onClick: function () {
         window.display_cam_global_this.modalHitSequenceApp();
       }
@@ -186,14 +186,21 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   private arrLiveStreams = [
     'http://10.70.39.46:88/streams/62abf280c752d4001238f12a/stream/62abf280c752d4001238f12a.m3u8',
     'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
+    'rtsp://admin:vnpt2019@14.160.231.254:158/cam/realmonitor?channel=1&subtype=0&unicast=true&proto=Onvif',
+    'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
+    'http://10.70.39.46:88/streams/62abf2c3c752d4001238f133/stream/62abf2c3c752d4001238f133.m3u8',
+    'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
+    'rtsp://yq1:abcd$1234@14.241.248.157:1554/unicast/c43/s0/live',
+    'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
+    'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
+    'rtsp://admin:vnpt2019@14.160.231.254:163/cam/realmonitor?channel=1&subtype=0&unicast=true&proto=Onvif',
+    'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
+    'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
     'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
     'http://10.70.39.46:88/streams/62abf2c3c752d4001238f133/stream/62abf2c3c752d4001238f133.m3u8',
     'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
     'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
-    'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
-    'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
-    'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
-    'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
+
   ]
 
 
@@ -226,6 +233,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     await this.GridResize();
     await this.GridDefault();
     await this.UpdateFavoriteLayout();
+    await this.DeleteFavoriteLayout();
 
   }
   ngAfterViewInit() {
@@ -233,6 +241,13 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     if (this.interval) {
       this.stopTimer();
     }
+  }
+  DeleteFavoriteLayout() {
+    this.subscription = this.ser.subscribe("DeleteFavoriteSuccess", msg => {
+      if (msg) {
+        this.GridDefault();
+      }
+    });
   }
   UpdateFavoriteLayout() {
     this.subscription = this.ser.subscribe("UpdateFavoriteLayout", msg => {
@@ -269,9 +284,9 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       id = favoritelist.Id;
       str = 'Cập nhật ';
     }
-    console.log(this.sharedData);
+    console.log(this.playerConfig);
     try {
-      const res = await this.api.createUpdateFavorite(id, favoritelist.Name, JSON.stringify(this.sharedData.dashboard), JSON.stringify(this.sharedData.playerConfig), this.sharedData.cols, this.sharedData.rows, 1);
+      const res = await this.api.createUpdateFavorite(id, favoritelist.Name, JSON.stringify(this.sharedData.dashboard), JSON.stringify(this.playerConfig), this.sharedData.cols, this.sharedData.rows, 1);
       //console.log(res);
       if (res.code === 1) {
         this.toast.success(str + 'thành công!', 'Thông báo', {
@@ -294,7 +309,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   ReceiveData() {
     this.subscription = this.ser.currentDetail.subscribe(msg => {
-
       this.sharedData = msg
       if (this.interval) {
         this.toast.info('Đang chạy tuần tự, để thực hiện việc này vui lòng tắt chạy tuần tự !', 'Thông báo', {
@@ -455,16 +469,23 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       if (!('id' in this.dashboard[i]))
         this.dashboard[i].id = i;
     }
-    // this.playerConfig = datashare.playerConfig;
-    datashare.playerConfig.forEach(d => {
-      setTimeout(() => {
-        this.playerConfig.push(d)
-      }, 100);
-    })
+
+    if (datashare.playerConfig.length > 0)
+      datashare.playerConfig.forEach(d => {
+        setTimeout(() => {
+          this.playerConfig.push(d)
+        }, 100);
+      })
+    else {
+      // Array(new_data.dashboard.length).fill('');
+      this.playerConfig = Array(this.dashboard.length).fill(''); //datashare.playerConfig; 
+    }
+
+    console.log(this.playerConfig);
     if (this.options.api) {
       this.options.api.optionsChanged();
     }
-    console.log(this.ccid.listOfCurrentCCID);
+    // console.log(this.ccid.listOfCurrentCCID);
   }
   addCCID(config: any) {
     config.forEach(id => {
@@ -687,7 +708,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     }
   }
   addItem(item) {
-    console.log(item);
+    //   console.log(item);
     // let so = 4;
 
     if (this.isNewItem(item) === true) {
@@ -708,7 +729,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
           tapToDismiss: true
         });
       //  this.playerConfig.push(this.Cam_Config);
-      console.log(this.playerConfig);
+      //  console.log(this.playerConfig);
 
     } else {
       this.toast.info("Camera đã được thêm vào dashboard", 'Thông báo', {
@@ -759,6 +780,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.ccid.queueOfRestartingCCID[index] = '';
       this.playerConfig[index] = '';
     }
+    //console.log(this.playerConfig);
   }
   // allowDrop(ev) {
   //   ev.preventDefault();

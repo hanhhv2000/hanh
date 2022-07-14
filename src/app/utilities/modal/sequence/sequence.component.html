@@ -1,4 +1,4 @@
-<cds-modal _demo-mode class="modal-branding" size="lg" aria-labelledby="custom-modal-title" *ngIf="seq"
+<!-- <cds-modal _demo-mode class="modal-branding" size="lg" aria-labelledby="custom-modal-title" *ngIf="seq"
     (closeChange)="seq= null">
     <cds-modal-header>
         <span class="chu" cds-text="section" cds-first-focus id="custom-modal-title">
@@ -6,17 +6,33 @@
         </span>
     </cds-modal-header>
     <cds-modal-content cds-layout="vertical gap:lg">
-        <!-- <input clrInput type="number" placeholder="Nhập thời gian: từ 1 đến 3600(giây)" name="name"
-            [(ngModel)]="name" /> -->
+        
         <app-childsequence (messageChanged)="onMessageChange($event)"></app-childsequence>
-        <!-- <span *ngFor=" let sel of selected" [Id]="sel.Id">{{sel.Id}}</span> -->
     </cds-modal-content>
     <cds-modal-actions cds-layout="horizontal gap:md">
-        <!-- <cds-button action="outline">Cancel</cds-button> -->
         <div style="float:right ;">
             <button (click)="seq= null" class="btn btn-info btn-sm">
                 <cds-icon shape="window-close" status="info" solid></cds-icon>&nbsp; Đóng
             </button>
         </div>
     </cds-modal-actions>
-</cds-modal>
+</cds-modal> -->
+
+<clr-modal [clrModalOpen]="true" [clrModalSize]="'lg'">
+    <div class="modal-title">
+        <span class="chu">
+            <cds-icon shape="grid-view" size="sm" status="info"></cds-icon>&nbsp;{{title}}
+        </span>
+    </div>
+    <div class="modal-body">
+        <app-childsequence (messageChanged)="onMessageChange($event)"></app-childsequence>
+    </div>
+    <div class="modal-footer">
+        <!-- <button type="button" class="btn btn-info btn-sm" clrDialogClose>
+
+        </button> -->
+        <button type="button" class="btn btn-info btn-sm" [clrDialogClose]="'thisIsTheResult'" style="outline: none;">
+            <cds-icon shape="window-close" status="info" solid></cds-icon>&nbsp;Đóng
+        </button>
+    </div>
+</clr-modal>

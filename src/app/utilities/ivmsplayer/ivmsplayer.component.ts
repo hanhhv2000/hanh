@@ -108,7 +108,6 @@ export class IvmsplayerComponent implements OnInit {
     }, 5000);
   }
   ngOnInit(): void {
-    this.setDefaultInput();
   }
   setDefaultInput() {
     if (this.config.autoPlay == null)
@@ -554,6 +553,7 @@ export class IvmsplayerComponent implements OnInit {
   }
 
   ngAfterViewInit() {
+    this.setDefaultInput();
     this.styleSetup();
     this.uiAndLibsBinding();
     if (this.config.autoPlay) {
@@ -604,14 +604,16 @@ export class IvmsplayerComponent implements OnInit {
     }
   }
   private launchIntoFullscreen() {
-    if (this.player.requestFullscreen) {
-      this.player.requestFullscreen();
-    } else if (this.player.mozRequestFullScreen) {
-      this.player.mozRequestFullScreen();
-    } else if (this.player.webkitRequestFullscreen) {
-      this.player.webkitRequestFullscreen();
-    } else if (this.player.msRequestFullscreen) {
-      this.player.msRequestFullscreen();
+    let container = document.querySelector(`.${this.config.videoID}-player-container`);
+
+    if (container.requestFullscreen) {
+      container.requestFullscreen();
+    } else if ((container as any).mozRequestFullScreen) {
+      (container as any).mozRequestFullScreen();
+    } else if ((container as any).webkitRequestFullscreen) {
+      (container as any).webkitRequestFullscreen();
+    } else if ((container as any).msRequestFullscreen) {
+      (container as any).msRequestFullscreen();
     }
     if (this.config.isPTZ && this.isPTZShown) {
       this.ptzControlGroupLeft.style.width = '20%';
