@@ -42,6 +42,14 @@ export class ApiService {
     getAll: '/favorites',
   };
 
+  private hlsStreamUrls = {
+    activate: '/restreaming/activate',
+    deactivate: '/restreaming/deactivate',
+    start: '/restreaming/start',
+    stop: '/restreaming/stop',
+    restart: '/restreaming/restart',
+  };
+
   private metaUrls = {
     common: '/meta',
     commonById: '/meta/{1}',
@@ -57,6 +65,14 @@ export class ApiService {
     common: '/auth/permission',
     commonById: '/auth/permission/{1}',
     getAll: '/auth/permissions',
+  };
+
+  private recordingUrls = {
+    activate: '/recording/activate',
+    deactivate: '/recording/deactivate',
+    start: '/recording/start',
+    stop: '/recording/stop',
+    restart: '/recording/restart',
   };
 
   private roleUrls = {
@@ -84,11 +100,23 @@ export class ApiService {
     assignMultipleRolesToUser: '/auth/user/{1}/roles',
   };
 
+  private videoUrls = {
+    common: '/videos',
+    getPlaybackLink: '/videos/link',
+    search: '/videos/search',
+  };
+
+  private webSocketStreamUrls = {
+    activate: '/ws-streaming/activate',
+    deactivate: '/ws-streaming/deactivate',
+    start: '/ws-streaming/start',
+    stop: '/ws-streaming/stop',
+  };
+
   constructor(
     private appConfig: AppConfigService,
     private auth: AuthService
   ) {
-    console.log('Api service constructor');
     this.axiosCaller = axios.create({
       baseURL: this.appConfig.apiEndPoint,
       headers: {
@@ -180,6 +208,13 @@ export class ApiService {
       orgId: this.auth.userInfo.orgId,
     };
     const result = await this.get(this.cameraUrls.getStatus, query);
+
+    return result.data;
+  }
+
+  public async getCameraById(cameraId: string) {
+    const url = this.generateUrlWithParams(this.cameraUrls.commonById, cameraId);
+    const result = await this.get(url);
 
     return result.data;
   }
@@ -279,6 +314,55 @@ export class ApiService {
   public async deleteFavorite(favoriteId: string) {
     const url = this.generateUrlWithParams(this.favoriteUrls.commonById, favoriteId);
     const result = await this.delete(url);
+
+    return result.data;
+  }
+
+  // ---------------------------------------- HLS STREAM APIS ----------------------------------------
+
+  public async activateHls(cameraId: string, codec: 'H264' | 'H265') {
+    const data = {
+      cameraId,
+      codec,
+    };
+    const result = await this.post(this.hlsStreamUrls.activate, data);
+
+    return result.data;
+  }
+
+  public async deactivateHls(cameraId: string) {
+    const data = {
+      cameraId,
+    };
+    const result = await this.post(this.hlsStreamUrls.deactivate, data);
+
+    return result.data;
+  }
+
+  public async startHls(cameraId: string, codec: string) {
+    const data = {
+      cameraId,
+      codec,
+    };
+    const result = await this.post(this.hlsStreamUrls.start, data);
+
+    return result.data;
+  }
+
+  public async stopHls(cameraId: string) {
+    const data = {
+      cameraId,
+    };
+    const result = await this.post(this.hlsStreamUrls.stop, data);
+
+    return result.data;
+  }
+
+  public async restartHls(cameraId: string) {
+    const data = {
+      cameraId,
+    };
+    const result = await this.post(this.hlsStreamUrls.restart, data);
 
     return result.data;
   }
@@ -419,6 +503,57 @@ export class ApiService {
   public async deletePermission(permissionId: string) {
     const url = this.generateUrlWithParams(this.permissionUrls.commonById, permissionId);
     const result = await this.delete(url);
+
+    return result.data;
+  }
+
+  // ---------------------------------------- RECORDING APIS ----------------------------------------
+
+  public async activateRecording(cameraId: string, interval?: number, output?: string) {
+    const data = {
+      cameraId,
+      interval,
+      output,
+    };
+    const result = await this.post(this.recordingUrls.activate, data);
+
+    return result.data;
+  }
+
+  public async deactivateRecording(cameraId: string) {
+    const data = {
+      cameraId,
+    };
+    const result = await this.post(this.recordingUrls.deactivate, data);
+
+    return result.data;
+  }
+
+  public async startRecording(cameraId: string, interval?: number, output?: string) {
+    const data = {
+      cameraId,
+      interval,
+      output,
+    };
+    const result = await this.post(this.recordingUrls.start, data);
+
+    return result.data;
+  }
+
+  public async stopRecording(cameraId: string) {
+    const data = {
+      cameraId,
+    };
+    const result = await this.post(this.recordingUrls.stop, data);
+
+    return result.data;
+  }
+
+  public async restartRecording(cameraId: string) {
+    const data = {
+      cameraId,
+    };
+    const result = await this.post(this.recordingUrls.restart, data);
 
     return result.data;
   }
@@ -564,6 +699,69 @@ export class ApiService {
   public async deleteUser(username: string) {
     const url = this.generateUrlWithParams(this.userUrls.commonWithUsername, username);
     const result = await this.delete(url);
+
+    return result.data;
+  }
+
+  // ---------------------------------------- VIDEO APIS ----------------------------------------
+
+  public async getPlaybackLink(cameraId: string, videoId: string) {
+    const query = {
+      ccid: cameraId,
+      id: videoId,
+    };
+    const result = await this.get(this.videoUrls.getPlaybackLink, query);
+
+    return result.data;
+  }
+
+  public async searchVideo(cameraId: string, offset?: number, limit?: number, startTime?: number, endTime?: number) {
+    const query = {
+      cameraId,
+      offset,
+      limit,
+      startTime,
+      endTime,
+    };
+    const result = await this.get(this.videoUrls.search, query);
+
+    return result.data;
+  }
+
+  // ---------------------------------------- WEBSOCKET STREAM APIS ----------------------------------------
+
+  public async activateWs(cameraId: string) {
+    const data = {
+      cameraId,
+    };
+    const result = await this.post(this.webSocketStreamUrls.activate, data);
+
+    return result.data;
+  }
+
+  public async deactivateWs(cameraId: string) {
+    const data = {
+      cameraId,
+    };
+    const result = await this.post(this.webSocketStreamUrls.deactivate, data);
+
+    return result.data;
+  }
+
+  public async startWs(cameraId: string) {
+    const data = {
+      cameraId,
+    };
+    const result = await this.post(this.webSocketStreamUrls.start, data);
+
+    return result.data;
+  }
+
+  public async stopWs(cameraId: string) {
+    const data = {
+      cameraId,
+    };
+    const result = await this.post(this.webSocketStreamUrls.stop, data);
 
     return result.data;
   }

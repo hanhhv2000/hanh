@@ -89,6 +89,5 @@ export class ConfirmComponent implements OnInit {
   }
 
   ngOnDestroy() {
-    this.resizeSubscription$.unsubscribe();
   }
 }

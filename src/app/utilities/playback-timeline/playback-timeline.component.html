@@ -1,0 +1,71 @@
+<div class="range">
+  <p style="margin: 0px ; font-size: 10px;"><span style="color:#488aff; margin-left: 10px;">◉</span><span
+      style="font-weight: bold; color: #e08a8a;">&nbsp;Ngày
+      :</span><input id="datePicker" [(ngModel)]="currentDatePick" (ngModelChange)="datePickChange()" type="date" />
+    <span style="color:#488aff; margin-right: 5px; margin-left: 15px;">◉</span><span
+      *ngIf="config.isDisplayTimePickLabel"><span style="font-weight: bold; color: #e08a8a;font-size: 10px; ">Thời
+        gian:</span>
+      {{displayTimeLabel}}</span>
+  </p>
+  <!-- <form clrForm>
+    <div class="clr-row">
+      <div class="clr-col-lg-4 clr-col-12">
+        <span style="color:#488aff; margin-right: 5px;">◉</span><span
+          style="font-weight: bold; color: #e08a8a;">Ngày:</span>
+        <input id="datePicker" [(ngModel)]="currentDatePick" (ngModelChange)="datePickChange()" type="date" />
+      </div>
+      <div class="clr-col-lg-4 clr-col-12">
+        <span style="color:#488aff; margin-right: 5px; margin-left: 15px;">◉</span><span
+          *ngIf="config.isDisplayTimePickLabel">
+          <span style="font-weight: bold; color: #e08a8a;">Thời gian:</span> {{displayTimeLabel}}
+        </span>
+      </div>
+    </div> -->
+
+
+  <!-- <div class="clr-row">
+      <div class="clr-col-lg-12 clr-col-12"> -->
+  <div id="timeLineContainer">
+    <span (click)="goDate('previous')" class="dateNavBtn">&#8249;</span>
+    <!-- <div id="timeLine" (mouseover)='onTimelineHover()' (mouseout)='onTimelineHoverOut()'> -->
+    <div id="timeLine">
+      <input (wheel)="slideOnWheel($event)" [(ngModel)]="currentTimePick" (change)="timePickChange()" id="myrange"
+        type="range" min="-1" max="24" step="0.1">
+      <!-- <input (wheel)="slideOnWheel($event)" [(ngModel)]="currentTimePick" (change)="timePickChange()" id="myrange"
+        (mousemove)="onmousemove($event)" type="range" clrRange min="-1" max="24" step="0.1"> -->
+      <div class="ticks">
+        <span style="visibility: hidden;" class="tick">-0.1</span>
+        <span class="tick">12am</span>
+        <span class="tick">1am</span>
+        <span class="tick">2am</span>
+        <span class="tick">3am</span>
+        <span class="tick">4am</span>
+        <span class="tick">5am</span>
+        <span class="tick">6am</span>
+        <span class="tick">7am</span>
+        <span class="tick">8am</span>
+        <span class="tick">9am</span>
+        <span class="tick">10am</span>
+        <span class="tick">11am</span>
+        <span class="tick">12pm</span>
+        <span class="tick">13pm</span>
+        <span class="tick">14pm</span>
+        <span class="tick">15pm</span>
+        <span class="tick">16pm</span>
+        <span class="tick">17pm</span>
+        <span class="tick">18pm</span>
+        <span class="tick">19pm</span>
+        <span class="tick">20pm</span>
+        <span class="tick">21pm</span>
+        <span class="tick">22pm</span>
+        <span class="tick">23pm</span>
+        <span style="visibility: hidden;" class="tick">24</span>
+      </div>
+    </div>
+
+    <span (click)="goDate('next')" class="dateNavBtn">&#8250;</span>
+    <!-- </div>
+      </div> -->
+  </div>
+  <!-- </form> -->
+</div>

@@ -77,3 +77,15 @@ export enum CameraStatusEnum {
     scheduled = 3,
     unavaliable = 4
 }
+export class video {
+    record_id?: string;
+    tag?: string;
+    created_time?: number;
+    updated_time?: number;
+    tagged_time?: number;
+    available?: boolean;
+    name?: string;
+    video_id?: string;
+    url_download?: string;
+    url_ajax?: string;
+}

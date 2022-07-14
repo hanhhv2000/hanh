@@ -1,4 +1,4 @@
-<cds-modal _demo-mode class="modal-branding" size="lg" aria-labelledby="custom-modal-title" *ngIf="seq"
+<!-- <cds-modal _demo-mode class="modal-branding" size="lg" aria-labelledby="custom-modal-title" *ngIf="seq"
     (closeChange)="seq= null">
     <cds-modal-header>
         <span class="chu" cds-text="section" cds-first-focus id="custom-modal-title">
@@ -18,4 +18,24 @@
             </button>
         </div>
     </cds-modal-actions>
-</cds-modal>
+</cds-modal> -->
+
+<clr-modal [clrModalOpen]="true" [clrModalSize]="'lg'">
+    <div class="modal-title">
+        <span class="chu">
+            <cds-icon shape="recycle" size="md" status="info"></cds-icon>&nbsp;{{title}}
+        </span>
+    </div>
+    <div class="modal-body">
+        <!-- <app-childsequence (messageChanged)="onMessageChange($event)"></app-childsequence> -->
+        <app-sequence-app-child (messageChanged)="onMessageChange($event)"></app-sequence-app-child>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-info btn-sm" clrDialogClose>
+            <cds-icon shape="times-circle"></cds-icon>&nbsp;Đóng
+        </button>
+        <button type="button" class="btn btn-info btn-sm" (click)="getdata()" [clrDialogClose]="true">
+            <cds-icon shape="play" solid status="warning" solid></cds-icon>&nbsp;Chạy tuần tự
+        </button>
+    </div>
+</clr-modal>

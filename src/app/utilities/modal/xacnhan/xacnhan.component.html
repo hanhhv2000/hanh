@@ -1,4 +1,4 @@
-<cds-modal _demo-mode class="modal-branding" size="md" aria-labelledby="custom-modal-title" *ngIf="list"
+<!-- <cds-modal _demo-mode class="modal-branding" size="md" aria-labelledby="custom-modal-title" *ngIf="list"
     (closeChange)="list= null">
     <cds-modal-header>
         <span class="chu" cds-text="section" cds-first-focus id="custom-modal-title">
@@ -10,7 +10,7 @@
         <cds-icon shape="warning-standard" size="md" solid status="warning"></cds-icon>&nbsp;
         {{modalContent}}
 
-        <!-- <span *ngFor=" let sel of selected" [Id]="sel.Id">{{sel.Id}}</span> -->
+    
     </cds-modal-content>
     <cds-modal-actions cds-layout="horizontal gap:md">
         <div style="float:right ;">
@@ -27,7 +27,7 @@
 <clr-modal [clrModalOpen]="true" [clrModalSize]="'md'">
     <div class="modal-title">
         <span class="chu">
-            <cds-icon shape="success-standard" size="md" status="info"></cds-icon>&nbsp;Xác nhận
+            <cds-icon shape="success-standard" size="md" status="warning"></cds-icon>&nbsp;Xác nhận
             <!-- <cds-icon shape="grid-view" size="sm" status="info"></cds-icon>&nbsp;{{title}} -->
         </span>
     </div>

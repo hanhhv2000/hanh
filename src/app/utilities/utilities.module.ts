@@ -1,4 +1,4 @@
-import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, LOCALE_ID, NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IvmsplayerComponent } from './ivmsplayer/ivmsplayer.component';
 import { FlexLayoutModule } from '@angular/flex-layout';
@@ -12,37 +12,20 @@ import { ModalModule } from 'angular-custom-modal';
 import { FormsModule } from '@angular/forms';
 import { SidebarNavComponent } from './sidebar-nav/sidebar-nav.component';
 import { LayoutComponent } from './modal/layout/layout.component';
+import { ClrDialogModule } from 'clr-dialog';
+import { NgxVideoTimelineModule } from 'ngx-video-timeline';
+// import { registerLocaleData } from '@angular/common';
+// import localeEn from '@angular/common/locales/en-GB';
 //import { CoreModule } from '@app';
 
-
+//registerLocaleData(localeEn);
 //import { ClarityIcons } from '@cds/core/icon';
 import {
-  ClarityIcons,
-  homeIcon,
-  successStandardIcon,
-  infoStandardIcon,
-  imageIcon,
-  cameraIcon,
-  userIcon,
-  boltIcon,
-  sadFaceIcon,
-  bugIcon,
-  shieldIcon,
-  certificateIcon,
-  folderIcon,
-  mapIcon,
-  lineChartIcon,
-  dashboardIcon,
-  fileIcon,
-  rewindIcon,
-  plusCircleIcon,
-  videoCameraIcon,
-  plusIcon, recycleIcon,
-  vmwAppIcon,
-  playIcon, storageIcon,
-  warningStandardIcon,
-  noteIcon, trashIcon,
-  cogIcon, gridViewIcon, objectsIcon, wrenchIcon, atomIcon
+  ClarityIcons, homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon,
+  userIcon, boltIcon, sadFaceIcon, bugIcon, shieldIcon, certificateIcon, folderIcon,
+  mapIcon, lineChartIcon, dashboardIcon, fileIcon, rewindIcon, plusCircleIcon, videoCameraIcon,
+  plusIcon, recycleIcon, vmwAppIcon, playIcon, storageIcon, warningStandardIcon, noteIcon, trashIcon,
+  cogIcon, gridViewIcon, objectsIcon, wrenchIcon, atomIcon, inboxIcon, timesCircleIcon, pauseIcon, shuffleIcon
 } from '@cds/core/icon';
 import '@cds/core/alert/register.js';
 import '@cds/core/modal/register';
@@ -60,6 +43,8 @@ import { XacnhanComponent } from './modal/xacnhan/xacnhan.component';
 import { SequenceAppComponent } from './modal/sequence-app/sequence-app.component';
 import { SequenceAppChildComponent } from './modal/sequence-app-child/sequence-app-child.component';
 import { IvmsplayerVideoJSComponent } from './ivmsplayer_videojs/ivmsplayer_videojs.component';
+import { SidebarplaybackComponent } from './playback/sidebarplayback/sidebarplayback.component';
+import { PlaybackTimelineComponent } from './playback-timeline/playback-timeline.component';
 
 
 
@@ -67,57 +52,27 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
   fileIcon, rewindIcon, plusCircleIcon, videoCameraIcon, plusIcon, vmwAppIcon, playIcon, storageIcon,
   sadFaceIcon, shieldIcon, certificateIcon, bugIcon, folderIcon, mapIcon, warningStandardIcon, noteIcon, trashIcon,
   lineChartIcon, cogIcon, gridViewIcon, objectsIcon, wrenchIcon, recycleIcon, atomIcon,
-  dashboardIcon);
+  dashboardIcon, inboxIcon, timesCircleIcon, pauseIcon, shuffleIcon);
 @NgModule({
   declarations: [
-    IvmsplayerComponent,
-    HeaderComponent,
-    FooterComponent,
-    SidebarComponent,
-    SidebarCamComponent,
-    ConfirmComponent,
-    SidebarNavComponent,
-    ConfirmModalComponent,
-    LayoutComponent,
-    PresetComponent,
-    CameraTreeListComponent,
-    ChildpresetComponent,
-    SequenceComponent,
-    ChildsequenceComponent,
-    ListpresetComponent,
-    ChildlistpresetComponent,
-    XacnhanComponent,
-    SequenceAppComponent,
-    SequenceAppChildComponent,
-    IvmsplayerVideoJSComponent
+    IvmsplayerComponent, HeaderComponent, FooterComponent, SidebarComponent, SidebarCamComponent,
+    ConfirmComponent, SidebarNavComponent, ConfirmModalComponent, LayoutComponent, PresetComponent,
+    CameraTreeListComponent, ChildpresetComponent, SequenceComponent, ChildsequenceComponent, ListpresetComponent,
+    ChildlistpresetComponent, XacnhanComponent, SequenceAppComponent, SequenceAppChildComponent, IvmsplayerVideoJSComponent,
+    SidebarplaybackComponent, PlaybackTimelineComponent
   ],
   imports: [
-    CommonModule,
-    FlexLayoutModule,
-    RouterModule,
-    ClarityModule,
-    ModalModule,
-    FormsModule,
+    CommonModule, FlexLayoutModule, RouterModule, ClarityModule, ModalModule, FormsModule, ClrDialogModule, NgxVideoTimelineModule
     //  CoreModule
   ],
   exports: [
-    IvmsplayerComponent,
-    HeaderComponent,
-    FooterComponent,
-    SidebarComponent,
-    ConfirmComponent,
-    SidebarNavComponent,
-    ConfirmModalComponent,
-    LayoutComponent,
-    PresetComponent,
-    ChildpresetComponent,
-    SequenceComponent,
-    ChildsequenceComponent,
-    SequenceAppComponent,
-    SequenceAppChildComponent,
-    IvmsplayerVideoJSComponent
+    IvmsplayerComponent, HeaderComponent, FooterComponent, SidebarComponent, ConfirmComponent, SidebarNavComponent,
+    ConfirmModalComponent, LayoutComponent, PresetComponent, ChildpresetComponent, SequenceComponent,
+    ChildsequenceComponent, SequenceAppComponent, SequenceAppChildComponent, IvmsplayerVideoJSComponent, PlaybackTimelineComponent
   ],
   providers: [],
+  // providers: [{ provide: LOCALE_ID, useValue: 'en-GB' }],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  entryComponents: [SequenceComponent]
 })
 export class UtilitiesModule { }

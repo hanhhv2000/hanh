@@ -10,7 +10,6 @@ import { ShareDataService } from 'src/app/pages/share-data.service';
 })
 export class SidebarNavComponent implements AfterViewInit, OnInit {
   @ViewChildren('clrVerticalNav', { read: ElementRef }) verticalNavChildren!: QueryList<ElementRef>;
-
   type: any;
   class_: any;
   icon: any;
@@ -24,9 +23,11 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
   collapsed = false;
   collapseNav = false;
   isFavDataAvailable = false;
-
+  visible = true;
+  //cam : boolean;
+  prst: boolean = true;
   sidebarHeight: number;
-  sidebarExpandedGroupCount = 0;
+  sidebarExpandedGroupCount: number;
   sidebarAllGroupsHeaderHeight: number;
   sidebarGroupContentHeight: number;
 
@@ -35,22 +36,63 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     private ser: ShareDataService,
   ) { }
 
-  ngOnInit(): void {
-    // this.subscription = this.ser.currenttinhieu.subscribe(message => this.sig = message);
-    // this.collapsed = true;
+  ngOnInit() {
+    console.log('Dashboard init');
+
+  }
+  playback() {
+    // let tam: any = [];
+    this.subscription = this.ser.subscribe('Playback', d => {
+      if (d) {
+        this.prst = false;
+        setTimeout(() => {
+          this.refresh_navbar();
+        }, 100);
+
+      }
+    });
+  }
+  live() {
+    // let tam: any = [];
+    this.subscription = this.ser.subscribe('Live', d => {
+      //   console.log(d);
+      if (d) {
+        this.prst = true;
+        setTimeout(() => {
+          this.refresh_navbar();
+        }, 100);
+      }
+    })
+
   }
 
   ngAfterViewInit() {
+    this.refresh_navbar();
+    this.playback();
+    this.live();
+    setTimeout(() => {
+      this.refresh_btn();
+    }, 200);
+
+    this.subscription = this.ser.subscribe("transferTimer", msg => {
+      this.collapsed = msg
+    })
+  }
+
+  refresh_navbar() {
+    this.sidebarExpandedGroupCount = 0;
     const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
+    // const clr = clrVerticalNav.getElementsByClassName('nav-group-content')
     const clrVerticalNavGroups = clrVerticalNav.getElementsByTagName('clr-vertical-nav-group');
     const groupHeaderHeight = clrVerticalNav.getElementsByClassName('nav-group-content')[0].offsetHeight;
     const navToggleButtons = clrVerticalNav.getElementsByClassName('nav-trigger');
     let groupCount = clrVerticalNavGroups.length;
-    // console.log(clrVerticalNav, navToggleButtons);
+    // console.log(navToggleButtons);
+    // console.log('groupHeaderHeight: ' + groupHeaderHeight);
     if (navToggleButtons.length > 0) {
       groupCount++;
     }
-
+    // console.log('groupCount: ' + groupCount);
     this.sidebarAllGroupsHeaderHeight = groupHeaderHeight * groupCount;
     // console.log(groupCount, groupHeaderHeight);
     for (const group of clrVerticalNavGroups) {
@@ -58,18 +100,10 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
         this.sidebarExpandedGroupCount++;
       }
     }
-
+    // console.log('sidebarExpandedGroupCount: ' + this.sidebarExpandedGroupCount);
     this.calculateSidebarHeight();
     this.calculateGroupHeight();
-
-    setTimeout(() => {
-      this.refresh_btn();
-      // this.change_node();
-    }, 200);
-
-    this.subscription = this.ser.subscribe("transferTimer", msg => {
-      this.collapsed = msg
-    })
+    //}
   }
 
   refresh_btn() {
@@ -170,7 +204,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     } else {
       this.sidebarExpandedGroupCount--;
     }
-
+    // console.log(this.sidebarExpandedGroupCount);
     this.calculateGroupHeight();
   }
 
@@ -181,15 +215,14 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
 
   private calculateSidebarHeight() {
     const styles = getComputedStyle(this.hostElement.nativeElement);
-
     this.sidebarHeight = parseInt(styles.height, 10);
-    console.log(styles, this.sidebarHeight);
+    // console.log('sidebarHeight: ' + this.sidebarHeight, styles);
   }
 
   private calculateGroupHeight() {
     const allGroupsContentHeight = this.sidebarHeight - this.sidebarAllGroupsHeaderHeight;
     this.sidebarGroupContentHeight = Math.floor(allGroupsContentHeight / this.sidebarExpandedGroupCount - 10);
-    console.log(allGroupsContentHeight);
-    console.log(this.sidebarGroupContentHeight);
+    // console.log('allGroupsContentHeight: ' + allGroupsContentHeight);
+    //console.log('sidebarGroupContentHeight: ' + this.sidebarGroupContentHeight);
   }
 }

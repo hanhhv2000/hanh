@@ -27,7 +27,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   private canvas
   private html5Video
   private canvasAfterReady
-  
+
   //ELEMENT SELECTORS
   private player
   private playBtn
@@ -115,7 +115,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       this.config.isPTZ = false;
     if (this.config.isPlayback == null)
       this.config.isPlayback = false;
-      if (this.config.codec == null)
+    if (this.config.codec == null)
       this.config.codec = 'h264';
   }
 
@@ -555,12 +555,11 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   ngAfterViewInit() {
     this.styleSetup();
     this.uiAndLibsBinding();
-    if (this.config.autoPlay)
-    {
+    if (this.config.autoPlay) {
       let randomNumber = Math.floor(Math.random() * 5) + 1;
       setTimeout(() => {
         this.togglePlay();
-      }, randomNumber*1000);
+      }, randomNumber * 1000);
     }
   }
 
@@ -587,9 +586,19 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     let currenTime = this.canvasAfterReady.currentTime()
     this.progressFill.style.width = `${currenTime / this.canvasAfterReady.duration() * 100}%`;
   }
+  seekTime(time)
+  {
+    //time input is in seconds
+    if(this.canvasAfterReady!=null && time<=this.canvasAfterReady.duration())
+    {
+      let percentage= Math.floor(time*100/this.canvasAfterReady.duration());
+      this.progressFill.style.width = `${percentage}%`;
+      this.canvasAfterReady.currentTime(time);
+    }
+  }
   setProgress(e) {
     const newTime = e.offsetX / this.progressSlider.offsetWidth;
-    console.log(newTime)
+    console.log('newTime ', Math.round(newTime * this.canvasAfterReady.duration()))
     this.progressFill.style.width = `${newTime * 100}%`;
     this.canvasAfterReady.currentTime(Math.round(newTime * this.canvasAfterReady.duration()));
   }
@@ -713,7 +722,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         if (self.fpsCounter == self.fps) {
           self.currentTime += 1000;
           self.fpsCounter = 0;
-
         }
         self.updateProgress();
       }
@@ -764,6 +772,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       this.canvas.play();
 
     this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
+
   }
   pauseVideo() {
     this.statusTxt = this.statusConfig.stop.text
@@ -896,29 +905,30 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       if (this.statusIcon == null) {
         this.statusIcon = document.querySelector(`.${this.config.videoID}-player-status-icon`);
       }
-      switch (status) {
-        case "loading":
-          this.statusIcon.style.backgroundColor = this.statusConfig.loading.iconColor
-          break;
-        case "end":
-          this.statusIcon.style.backgroundColor = this.statusConfig.end.iconColor
-          break;
-        case "running":
-          this.statusIcon.style.backgroundColor = this.statusConfig.running.iconColor
-          break;
-        case "stop":
-          try {
+      try {
+        switch (status) {
+          case "loading":
+            this.statusIcon.style.backgroundColor = this.statusConfig.loading.iconColor
+            break;
+          case "end":
+            this.statusIcon.style.backgroundColor = this.statusConfig.end.iconColor
+            break;
+          case "running":
+            this.statusIcon.style.backgroundColor = this.statusConfig.running.iconColor
+            break;
+          case "stop":
             this.statusIcon.style.backgroundColor = this.statusConfig.stop.iconColor
-          } catch (error) {
-            console.log(error)
-          }
-          break;
-        case "restarting":
-          this.statusIcon.style.backgroundColor = this.statusConfig.restarting.iconColor
-          break;
-        default:
-          this.statusIcon.style.backgroundColor = "red"
+            break;
+          case "restarting":
+            this.statusIcon.style.backgroundColor = this.statusConfig.restarting.iconColor
+            break;
+          default:
+            this.statusIcon.style.backgroundColor = "red"
+        }
+      } catch (error) {
+        console.log(error)
       }
+      
     }, 500);
 
   }

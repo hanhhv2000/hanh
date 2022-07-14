@@ -1,4 +1,5 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Inject, OnInit, Output } from '@angular/core';
+import { ClrDialogRef, CLR_DIALOG_DATA } from 'clr-dialog';
 import { Subscription } from 'rxjs';
 
 @Component({
@@ -15,7 +16,12 @@ export class XacnhanComponent implements OnInit {
   name: any;
   modalContent: string;
   subscription: Subscription;
-  constructor() { }
+  content: string;
+  constructor(@Inject(CLR_DIALOG_DATA) public data, public dialogRef: ClrDialogRef<XacnhanComponent>) {
+    this.content = data.content;
+    // console.log(this.content);
+    this.modalContent = 'Chắc chắn xóa ' + this.content + ' này ?'
+  }
 
   ngOnInit(): void {
 

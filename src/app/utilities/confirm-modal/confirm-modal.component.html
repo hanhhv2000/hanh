@@ -1,23 +1,25 @@
-<modal #myModal [closeOnOutsideClick]=false>
-    <!-- <div class="modal-header">
-            <h1 [innerHTML]="modalTitle"></h1>
-        </div> -->
-    <ng-template #modalHeader>
+<!-- <modal #myModal [closeOnOutsideClick]=false>
+     <ng-template #modalHeader>
         <div style="font-size: 20px;">
             <clr-icon shape="success-standard" size="20" class="is-solid"></clr-icon>&nbsp; {{modalTitle}}
-            <!-- <div [innerHTML]="modalTitle"></div> -->
-        </div>
+                 </div>
     </ng-template>
     <ng-template #modalBody>
         <h5 [innerHTML]="modalContent"></h5>
     </ng-template>
-    <!-- <div class="modal-content">
-            <div [innerHTML]="modalContent"></div>
-        </div> -->
-    <!-- <div class="modal-footer"> -->
-    <ng-template #modalFooter>
+      <ng-template #modalFooter>
         <button class="btn btn-warning-outline" (click)="closeModal(myModal,false)">Hủy</button>
         <button class="btn btn-outline" (click)="closeModal(myModal , true)">Đồng Ý</button>
     </ng-template>
-    <!-- </div> -->
-</modal>
+    
+</modal> -->
+<clr-modal [(clrModalOpen)]="basic">
+    <h3 class="modal-title">I have a nice title</h3>
+    <div class="modal-body">
+        <p>But not much to say...</p>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-outline" (click)="basic = false">Cancel</button>
+        <button type="button" class="btn btn-primary" (click)="basic = false">Ok</button>
+    </div>
+</clr-modal>
