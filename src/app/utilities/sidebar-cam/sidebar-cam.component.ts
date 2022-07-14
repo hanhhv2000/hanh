@@ -8,6 +8,7 @@ import { ConfirmModalComponent } from '../confirm-modal/confirm-modal.component'
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from 'src/app/services/auth.service';
 import { XacnhanComponent } from '../modal/xacnhan/xacnhan.component';
+import { ClrDialogService } from 'clr-dialog';
 
 
 @Component({
@@ -25,9 +26,12 @@ export class SidebarCamComponent implements OnInit {
   tenLayout: string = '';
   private subscription: Subscription = new Subscription();
   ShareData: share_layoutConfigCam;
+  dialogResult: string;
   //th: spiner_sig;
-  constructor(private api: ApiService, private ser: ShareDataService, private toast: ToastrService
-    , private auth: AuthService) { }
+  constructor(private api: ApiService, private ser: ShareDataService,
+    private toast: ToastrService,
+    private auth: AuthService,
+    private _clrDialogService: ClrDialogService) { }
   ngOnInit(): void {
     if (this.username.length === 0)
       this.refreshFavorite();
@@ -37,7 +41,17 @@ export class SidebarCamComponent implements OnInit {
         this.refreshFavorite();
       }
     })
-
+  }
+  openDialog(s: string) {
+    const dialogRef = this._clrDialogService.open(XacnhanComponent, { data: { content: s } });
+    // Handle the dialog result
+    dialogRef.afterClosed().subscribe(result => {
+      this.dialogResult = result;
+      console.log(this.dialogResult);
+      if (this.dialogResult) {
+        this.del_record(this.tenLayout);
+      }
+    });
   }
   ngAfterViewInit() {
 
@@ -69,7 +83,7 @@ export class SidebarCamComponent implements OnInit {
         tapToDismiss: true
       })
     }
-    //console.log(this.username)
+    // console.log(this.username)
   }
   refresh_userInfor() {
     this.username = [];
@@ -128,12 +142,11 @@ export class SidebarCamComponent implements OnInit {
         new_data.rows = layoutItem[i].rows;
         new_data.Id = id;
         new_data.Name = ten;
-        new_data.status = true;
-        //  console.log(new_data);
+        //console.log(new_data);
         break;
       }
     }
-    this.ser.changeDetail(new_data);
+    this.ser.transferData('Layout', new_data);
   }
   onMouseDown(e: MouseEvent) {
     if (e.detail > 1) e.preventDefault();
@@ -144,7 +157,7 @@ export class SidebarCamComponent implements OnInit {
     const btn_group = document.getElementsByTagName("CLR-BUTTON-GROUP");
     //  for (var i = 0; i < btn_group.length; i++) {
     let a = btn_group[e].getElementsByTagName("CDS-ICON")[0];
-    a.setAttribute('style', 'color : white');
+    //a.setAttribute('style', 'color : white');
     let b = btn_group[e].firstElementChild.getElementsByTagName("BUTTON")[0];
     b.setAttribute('style', 'min-width:1.8rem;padding: 0px;border: none;outline: none;');
     b.addEventListener('click', this.onClickButton.bind(this));
@@ -165,7 +178,7 @@ export class SidebarCamComponent implements OnInit {
   }
   deletelayout(s: string) {
     // this.modal.openModal();
-    this.modalconfirm.open('favorite layout : ' + s);
+    this.openDialog('favorite layout : ' + s);
     this.tenLayout = s;
   }
   onReceiceSignal(e: any) {

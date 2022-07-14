@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { ClrDialogService } from 'clr-dialog';
 import { ToastrService } from 'ngx-toastr';
 import { Preset, User } from 'src/app/pages/share-data';
 import { ApiService } from 'src/app/services/api.service';
@@ -17,12 +18,14 @@ export class ChildsequenceComponent implements OnInit {
   @Output() messageChanged = new EventEmitter<any>();
   @ViewChild(ListpresetComponent) modalPreset: ListpresetComponent;
   @ViewChild(XacnhanComponent) modalXacnhan: XacnhanComponent;
+
+
   sequencename: any = [];
   name: any = '';
   selected: any = [];
   preset: Preset;
   seqId: string;
-
+  dialogResult: string;
   columns = [
     { name: 'Sửa', width: '10' },
     { name: 'Tên', width: '65' },
@@ -30,16 +33,27 @@ export class ChildsequenceComponent implements OnInit {
     // { name: 'Name', width: '20' },
     // { name: 'Description', width: '45' }
   ];
-  constructor(private toast: ToastrService, private api: ApiService) { }
+  constructor(private toast: ToastrService, private api: ApiService, private _clrDialogService: ClrDialogService) { }
 
   ngOnInit(): void {
     this.refresh_userInfor();
 
   }
+  openDialog(s: string) {
+    const dialogRef = this._clrDialogService.open(XacnhanComponent, { data: { content: s } });
+    // Handle the dialog result
+    dialogRef.afterClosed().subscribe(result => {
+      this.dialogResult = result;
+      console.log(this.dialogResult);
+      if (this.dialogResult) {
+        this.ondeleteSequence(this.seqId);
+      }
+    });
+  }
   async refresh_userInfor() {
     //this.sequencename = [];
     const res = await this.api.getAllSequences();
-    // console.log(res);
+    console.log(res);
     this.sequencename = res['data'];
 
   }
@@ -51,7 +65,7 @@ export class ChildsequenceComponent implements OnInit {
     //console.log(e);
     let tam = 'sequence : ' + e.sequenceName;
     this.seqId = e.sequenceId;
-    this.modalXacnhan.open(tam);
+    this.openDialog(tam);
   };
   onMsgChange(item: any) {
     if (item) {
@@ -78,7 +92,7 @@ export class ChildsequenceComponent implements OnInit {
       data: [],
       time: 0,
       btn_title: 'Lưu',
-      shape: 'plus',
+      shape: 'inbox',
       shapeTitle: 'plus-circle'
     }
     this.preset = tam;

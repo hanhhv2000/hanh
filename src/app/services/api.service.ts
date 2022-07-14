@@ -100,6 +100,12 @@ export class ApiService {
     assignMultipleRolesToUser: '/auth/user/{1}/roles',
   };
 
+  private videoUrls = {
+    common: '/videos',
+    getPlaybackLink: '/videos/link',
+    search: '/videos/search',
+  };
+
   private webSocketStreamUrls = {
     activate: '/ws-streaming/activate',
     deactivate: '/ws-streaming/deactivate',
@@ -693,6 +699,31 @@ export class ApiService {
   public async deleteUser(username: string) {
     const url = this.generateUrlWithParams(this.userUrls.commonWithUsername, username);
     const result = await this.delete(url);
+
+    return result.data;
+  }
+
+  // ---------------------------------------- VIDEO APIS ----------------------------------------
+
+  public async getPlaybackLink(cameraId: string, videoId: string) {
+    const query = {
+      ccid: cameraId,
+      id: videoId,
+    };
+    const result = await this.get(this.videoUrls.getPlaybackLink, query);
+
+    return result.data;
+  }
+
+  public async searchVideo(cameraId: string, offset?: number, limit?: number, startTime?: number, endTime?: number) {
+    const query = {
+      cameraId,
+      offset,
+      limit,
+      startTime,
+      endTime,
+    };
+    const result = await this.get(this.videoUrls.search, query);
 
     return result.data;
   }

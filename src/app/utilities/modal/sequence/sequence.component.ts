@@ -1,4 +1,5 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, Inject, OnInit, ViewChild } from '@angular/core';
+import { ClrDialogRef, CLR_DIALOG_DATA } from 'clr-dialog';
 import { ToastrService } from 'ngx-toastr';
 import { Subscription } from 'rxjs';
 import { AutofocusDirective } from 'src/app/pages/autofocus.directive';
@@ -9,19 +10,22 @@ import { ShareDataService } from 'src/app/pages/share-data.service';
 @Component({
   selector: 'app-sequence',
   templateUrl: './sequence.component.html',
-  styleUrls: ['./../preset/preset.component.css']
+  styleUrls: ['./sequence.component.css']
 })
 export class SequenceComponent implements OnInit {
   @ViewChild(AutofocusDirective) autofocus: AutofocusDirective;
-
+  basic = false;
   seq = null;
   title = 'Thông tin quản lý Sequence';
   username: any = [];
   item: any = [];
   name: any;
+  content: string;
   subscription: Subscription;
   constructor(private loaddata: ShareDataService,
-    private toast: ToastrService,) { }
+    private toast: ToastrService, @Inject(CLR_DIALOG_DATA) public data, public dialogRef: ClrDialogRef<SequenceComponent>) {
+    this.content = data.content;
+  }
 
   ngOnInit(): void {
 
@@ -30,13 +34,8 @@ export class SequenceComponent implements OnInit {
   message = '';
   open() {
     // this.show = true;
-    this.seq = 'tttttttttttttttttttt';
-    // this.user = Object.create(user); // clone the user (we don't want to modify the original in the dialog)
-    // setTimeout(() => {
-    //   if (this.autofocus) {
-    //     this.autofocus.setFocus();
-    //   }
-    // }, 0.1);
+    //   this.seq = 'tttttttttttttttttttt';
+    this.basic = true;
   }
   getdata() {
     // console.log(this.name);

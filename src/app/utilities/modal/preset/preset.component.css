@@ -1,5 +1,72 @@
+:host::ng-deep span.chu {
+    /* font: 16px bolder Georgia, serif; */
+    font-size: 13px;
+    text-transform: uppercase;
+    /*margin-top: 5px;*/
+    word-spacing: 3px;
+    letter-spacing: 1px;
+    color: white;
+    /* color: darkcyan; */
+
+    text-shadow: 1px 1px 2px #aeaeb1;
+    margin-top: 0px;
+    /*text-shadow: 0px 0px 1px #003cb3;*/
+}
+
+.modal-branding {
+    /* --backdrop-background: #000000; */
+    --background: #21333b;
+    --border-color: #000000;
+    --close-icon-color: #eeeeee;
+    --close-icon-color-hover: #ffffff;
+    --content-box-shadow-color: rgba(0, 54, 77, 0.3);
+    /* --clr-modal-bg-color: var(--clr-color-neutral-0); */
+    /* --cds-them: rgba(0, 54, 77, 0.3); */
+    /* --cds-global-typography-color-400: #ffffff;
+    --cds-global-typography-color-300: #ffffff;
+    --cds-global-typography-color-500: #ffffff;*/
+    /* // --font-size: 10px; */
+    --cds-alias-object-interaction-color: #d9d9d9;
+    --cds-alias-object-interaction-color-hover: #ffffff;
+    /* // --max-height: 23.5rem; */
+    /* --content-overflow: auto; */
+    /* --tablet-max-height: 25vh; */
+    /* --max-height: 65vh; */
+    /* --width: calc(8 * #{$cds-global-space-14}); */
+}
+
+cds-modal-header {
+    --backdrop-background: darkcyan;
+    font-size: 13px;
+}
+
+cds-modal-actions {
+    margin-top: 20px;
+    text-transform: capitalize;
+    padding-top: 20px;
+}
+
+cds-modal-actions>cds-button {
+    margin: 0 10px 0 10px;
+    text-transform: capitalize;
+
+}
+
+/* cds-button {
+    padding: 0rem;
+} */
+
+cds-modal-content {
+    color: #ffffff;
+    font-size: 9px;
+    /* margin-bottom: 10px; */
+    /* --cds-them: rgba(0, 54, 77, 0.3);
+    --background: #000000; */
+}
+
 clr-datagrid {
     width: 100% !important;
+    font-size: 10px;
     --background: #000000;
 }
 

@@ -12,7 +12,7 @@ export class ConfirmModalComponent implements OnInit {
 
   @Output('modalConfirmBtnHit') btnHit = new EventEmitter<boolean>();
   @ViewChild('myModal') modal: ModalComponent;
-
+  basic = false;
   constructor() { }
 
   ngOnInit(): void {
@@ -20,7 +20,7 @@ export class ConfirmModalComponent implements OnInit {
 
   openModal() {
     this.modal.open();
-   // console.log(str);
+    // console.log(str);
   }
 
   closeModal(myModal, confirm) {

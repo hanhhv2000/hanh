@@ -40,7 +40,7 @@ export class CamStatusManagerService {
           }
         } catch (error) {
           console.log(error);
-        }
+        }       
       }
     });
     this.socket.io.on("close", () => {

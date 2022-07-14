@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Inject, OnInit } from '@angular/core';
+import { ClrDialogRef, CLR_DIALOG_DATA } from 'clr-dialog';
 import { ToastrService } from 'ngx-toastr';
 import { share_layoutConfigCam } from 'src/app/pages/share-data';
 import { ShareDataService } from 'src/app/pages/share-data.service';
@@ -7,7 +8,7 @@ import { ApiService } from 'src/app/services/api.service';
 @Component({
   selector: 'app-sequence-app',
   templateUrl: './sequence-app.component.html',
-  styleUrls: ['./../preset/preset.component.css']
+  styleUrls: ['./sequence-app.component.css']
 })
 export class SequenceAppComponent implements OnInit {
   seq = null;
@@ -17,7 +18,17 @@ export class SequenceAppComponent implements OnInit {
   sequenceApp = [];
   time: number;
   sequenceName: string;
-  constructor(private api: ApiService, private loaddata: ShareDataService, private toast: ToastrService) { }
+  content: string;
+  Signal: string;
+  constructor(private api: ApiService, private loaddata: ShareDataService,
+    private toast: ToastrService,
+    @Inject(CLR_DIALOG_DATA) public data,
+    public dialogRef: ClrDialogRef<SequenceAppComponent>) {
+    this.content = data.content;
+    // if (this.content) {
+    //   this.getdata();
+    // }
+  }
 
   ngOnInit(): void {
     this.refreshFavorite();
@@ -56,14 +67,16 @@ export class SequenceAppComponent implements OnInit {
       })
       let tam = this.dataPreset(this.time, this.sequenceApp);
       this.loaddata.transferData('transferDataPreset', tam);
-      this.seq = null;
-      console.log(tam);
+      //this.seq = null;
+      // this.Signal = 'false';
     }
-    else
+    else {
       this.toast.info('Chưa chọn Sequence để thực hiện!', 'Thông báo', {
         tapToDismiss: true
-      })
-    //}
+      });
+      // this.Signal = 'true';
+
+    }
   }
   dataPreset(tg, data): object {
     let item: object = {
