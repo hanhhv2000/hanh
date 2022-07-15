@@ -4,9 +4,11 @@ import { ClrDialogService } from 'clr-dialog';
 import { ToastrService } from 'ngx-toastr';
 import { Subscription } from 'rxjs';
 import { CamStatusManagerService } from 'src/app/services/cam-status-manager.service';
-import { resize_scr, share_layoutConfigCam, spiner_sig } from '../../share-data';
+import { fileCamList, fileVideoList, resize_scr, share_layoutConfigCam, spiner_sig } from '../../share-data';
 import { ShareDataService } from '../../share-data.service';
 import { VideoCellType } from 'ngx-video-timeline/lib/timeline.component';
+import { ApiService } from 'src/app/services/api.service';
+import * as dayjs from 'dayjs';
 //import { NgxVideoTimelineComponent } from 'ngx-video-timeline';
 
 @Component({
@@ -36,7 +38,7 @@ export class PlaybackComponent implements OnInit {
   resize: resize_scr;
   sig: spiner_sig;
   lst: share_layoutConfigCam;
-
+  FileCamList: any = [];
   title = 'ngx-video-timeline';
 
   speed: number;
@@ -47,6 +49,14 @@ export class PlaybackComponent implements OnInit {
   playTime: Date;
   isPlayClick: boolean;
   bgColor: string;
+  cameraId: string
+  offset: number;
+  limit: number;
+  startTime: number;
+  endTime: number;
+  currentDatePick: string;
+  currentTimePick: string
+
 
   options: GridsterConfig = {
     gridType: GridType.Fit,
@@ -104,7 +114,8 @@ export class PlaybackComponent implements OnInit {
     private ser: ShareDataService,
     private toast: ToastrService,
     private ccid: CamStatusManagerService,
-    private video: ShareDataService
+    private video: ShareDataService,
+    private apivideolist: ApiService
   ) {
     this.speed = 1;
     this.isPlayClick = false;
@@ -122,8 +133,46 @@ export class PlaybackComponent implements OnInit {
   }
   ngAfterViewInit() {
 
-
-
+  }
+  async refreshFileCamList(Id: string) {
+    this.FileCamList = [];
+    try {
+      const res = await this.apivideolist.searchVideo(Id);
+      // console.log(res)
+      if (res['code'] === 1) {
+        // console.log(res['data'])
+        res['data'].forEach(d => {
+          let t = this.getCompareTwoDate(this.getDateWithowTimeFromDate(d.created_time), Date.parse(this.currentDatePick));
+          //   console.log(this.currentTimePick + ':' + '00', new Date(d.start_time).toLocaleTimeString('it-IT'), new Date(d.end_time).toLocaleTimeString('it-IT'));
+          let t1 = this.getCompareTwoTimes(new Date(d.start_time).toLocaleTimeString('it-IT'), this.currentTimePick + ':' + '00')
+          // if (t1 === 0)
+          //   console.log(d)
+          if (t) {
+            if (t1 === 0) {
+              let tam = new fileVideoList();
+              tam.record_id = d.record_id;
+              tam.start_time = d.start_time;
+              tam.end_time = d.end_time;
+              tam.created_time = d.created_time;
+              tam.video_id = d.video_id;
+              tam.url_download = d.url_download;
+              tam.url_ajax = d.url_ajax;
+              this.FileCamList.push(tam);
+            }
+          }
+        })
+        //   this.username.sort((a, b) => (a.Name > b.Name) ? 1 : ((b.Name > a.Name) ? -1 : 0));
+        // console.log(this.username.sort());
+        // setTimeout(() => {
+        //   this.refreshbutton();
+        // }, 350);
+      }
+    } catch (err) {
+      this.toast.error('Lỗi load data: ' + err, 'Lỗi', {
+        tapToDismiss: true
+      })
+    }
+    //  console.log(this.FileCamList);
   }
   ReceiveData() {
     this.subscription = this.ser.subscribe('Layout', msg => {
@@ -177,40 +226,9 @@ export class PlaybackComponent implements OnInit {
   }
   ReceivePreset() {
     this.subscription = this.ser.subscribe("transferDataPreset", msg => {
-      // console.log(msg);
-      // if (this.interval) {
-      //   this.toast.info('Đang chạy tuần tự, vui lòng tắt thao tác này !', 'Thông báo', {
-      //     tapToDismiss: true
-      //   });
-      // } else {
-      // if (msg !== null) {
-      //   if (msg['preset'].length > 0) {
-      //     this.time = false;
-      //     this.ser.transferData('transferTimer', true);
-      //     setTimeout(() => {
-      //       this.refresh_size();
-      //     }, 300);
-      //     this.startTimer(msg['time'], msg['preset']);
-      //   }
-      //   else {
-      //     this.toast.info('Sequence không có Preset!', 'Thông báo');
-      //     this.time = true;
-      //     if (this.interval) {
-      //       this.stopTimer();
-      //     }
-      //     return false;
-      //   }
-      //  }
-      // }
+
     });
 
-    // this.subscription = this.ser.currentPreset.subscribe(msg => {
-    //   this.ccid.listOfCurrentCCID = [];
-    //   this.ccid.queueOfRestartingCCID = [];
-    // //  this.sharedData = msg
-    // //  this.GridData(this.sharedData);
-    //   console.log(msg[0]);
-    //});
   }
   GridResize() {
     this.subscription = this.ser.currenttinhieu.subscribe(msg => {
@@ -258,7 +276,6 @@ export class PlaybackComponent implements OnInit {
   }
   drop(ev, target) {
     ev.preventDefault();
-
     var item = JSON.parse(ev.dataTransfer.getData("item"));
     // if (item.output.hls.enable && item.output.hls.status == CameraStatusEnum.running) {
     setTimeout(() => {
@@ -270,32 +287,38 @@ export class PlaybackComponent implements OnInit {
     // } else {
     //   this.toast.info("Service HLS không kích hoạt", "Không xem được stream");
     // }
-    //  console.log(item);
+    console.log(item);
     //}
   }
   addItem(item) {
-    console.log(item);
+    console.log(item['cameraId']);
     // let so = 4;
-
+    let Id = item['cameraId'];
     if (this.isNewItem(item) === true) {
-      if (this.playerConfig[this.idx] === '') {
-        this.playerConfig[this.idx] = {
-          url: item.output.hls.link, //this.arrLiveStreams[this.idx], //          //api/cameras/status?orgId=superorg
-          videoID: item.cameraId,      //api/cameras/all?orgId=superorg
-          videoName: item.cameraDescription,    //api/cameras/all?orgId=superorg
-          isPlayback: false,  //false
-          autoPlay: true,    //false
-          autoRestart: false, //false
-          service: 'hls',      //hls
-          isPTZ: false
-        };
-        //  so--;
-      } else
-        this.toast.info("Layout đã có camera !", 'Thông báo', {
-          tapToDismiss: true
-        });
+      //Lấy file theo ngày và giờ
+      this.refreshFileCamList(Id);
+      let fileVideo = this.FileCamList;
+      // if (this.playerConfig[this.idx] === '') {
+      //   // if (this.FileCamList.length > 0) {
+      //   let fileVideo = this.FileCamList;
+      //   this.playerConfig[this.idx] = {
+      //     url: fileVideo[0].url_ajax, //this.arrLiveStreams[this.idx], //          //api/cameras/status?orgId=superorg
+      //     videoID: item.cameraId,      //api/cameras/all?orgId=superorg
+      //     videoName: item.cameraDescription,    //api/cameras/all?orgId=superorg
+      //     isPlayback: false,  //false
+      //     autoPlay: false,    //false
+      //     autoRestart: false, //false
+      //     service: 'hls',      //hls
+      //     isPTZ: false
+      //   };
+      //   // }
+      //   //  so--;
+      // } else
+      //   this.toast.info("Layout đã có camera !", 'Thông báo', {
+      //     tapToDismiss: true
+      //   });
       //  this.playerConfig.push(this.Cam_Config);
-      //  console.log(this.playerConfig);
+      console.log(this.playerConfig, fileVideo);
 
     } else {
       this.toast.info("Camera đã được thêm vào dashboard", 'Thông báo', {
@@ -338,16 +361,13 @@ export class PlaybackComponent implements OnInit {
     this.isPlayClick = false;
     // this.endTimeThreshold = new Date().getTime() + 1 * 3600 * 1000;
   }
-
   onPlayClick(date: number): void {
     console.log(new Date(date));
     // this.canvasHeight = 60;
   }
-
   selectedTime(date: any): void {
     this.playTime = date.value;
   }
-
   changeVideo(): void {
     this.videoCells = [
       {
@@ -363,7 +383,15 @@ export class PlaybackComponent implements OnInit {
 
   }
   onFiredata(e): void {
-    console.log(e);
+    // console.log(e);
+    // let a = dayjs(e.currentDatePick).get('date');
+    // let b = Date.parse(e.currentDatePick);
+    this.currentDatePick = '';
+    this.currentTimePick = ''
+    this.currentDatePick = e.currentDatePick;
+    this.currentTimePick = e.currentTimePick;
+    //  let c = Date.parse('1/1/1999')
+    //  console.log(a, b, c);
     let timeCreate = [];
     this.arrvideo.forEach(d => {
       timeCreate.push(d.created_time);
@@ -372,21 +400,24 @@ export class PlaybackComponent implements OnInit {
     // var d = Date.parse(e.currentDatePick);
     // let d1 = timeCreate[0];
     let tam = new Date(timeCreate[0]);
-    const time = this.formatTime(tam);
+    // const time = this.formatTime(tam);
     // let test = this.formatDate(tam);
     // console.log(d1, test, time, tam);
-    let t1 = new Date(e.currentDatePick);
-    let t2 = this.getTimeAsNumberOfMinutes(e.currentTimePick);
+    // let t1 = new Date(e.currentDatePick);
+    // let t2 = this.getTimeAsNumberOfMinutes(e.currentTimePick);
     //let t = e.currentDatePick.split('-').join(',') + ',' + e.currentTimePick.split(':').join(',') + ',' + '00';
     //  let test1 = this.formatDateTime(t);
-    let t = new Date(tam.getFullYear(), tam.getMonth(), tam.getDate());
-    let time1 = new Date(t1.getFullYear(), t1.getMonth(), t1.getDate());
-    console.log(t, t2, time, time1);
-    if (t.toDateString() === time1.toDateString()) {
-      console.log('Ngày giống nhau !');
-    }
-    else
-      console.log('Ngày khác nhau !');
+    // let t = new Date(tam.getFullYear(), tam.getMonth(), tam.getDate());
+    // let t1 = tam.toLocaleTimeString('it-IT');
+    // let t2 = this.getDateWithowTimeFromDate(timeCreate[0]);
+    // console.log(this.getDateWithowTimeFromDate(d.created_time))
+    // let time1 = new Date(t1.getFullYear(), t1.getMonth(), t1.getDate());
+    // console.log(timeCreate[0], tam, t1, t2);
+    // if (t.toDateString() === time1.toDateString()) {
+    //   console.log('Ngày giống nhau !');
+    // }
+    // else
+    //   console.log('Ngày khác nhau !');
 
   }
 
@@ -429,10 +460,38 @@ export class PlaybackComponent implements OnInit {
   }
   getTimeAsNumberOfMinutes(time): number {
     var timeParts = time.split(":");
-
     var timeInMinutes = (timeParts[0] * 60) + timeParts[1];
-
     return Number(timeInMinutes);
+  }
+  getCompareTwoDate(date1: number, date2: number): boolean {
+    let t1 = date1;
+    let t2 = date2;
+    if (t1 === t2)
+      return true;
+    else
+      return false;
+  }
+  getCompareTwoTimes(time1: any, time2: any): number {
+    let t1 = time1.split(":");
+    var t2 = time2.split(":");
+    let toTalSeconds1 = parseInt(t1[0] * 3600 + t1[1] * 60 + t1[2]);
+    let toTalSeconds2 = parseInt(t2[0] * 3600 + t2[1] * 60 + t2[2]);
+    if (toTalSeconds1 === toTalSeconds2)
+      return 0;
+    else if (toTalSeconds1 > toTalSeconds2)
+      return 1;
+    else
+      return -1;
+  }
+  getTimeFromDate(dat: Date): string {
+    return dat.toLocaleTimeString('it-IT');
+  }
+  getDateWithowTimeFromDate(n: number): number {
+    let tam = new Date(n);
+    let t = new Date(tam.getFullYear(), tam.getMonth(), tam.getDate());
+    // console.log(this.formatDate(t), Date.parse(this.formatDate(t)), this.currentDatePick, Date.parse(this.currentDatePick));
+    return Date.parse(this.formatDate(t));
+
   }
   rmClick(index) {
     // console.log(this.playerConfig);

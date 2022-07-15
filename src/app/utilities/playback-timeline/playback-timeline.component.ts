@@ -35,7 +35,7 @@ export class PlaybackTimelineComponent implements OnInit {
     });
   }
   timePickChange() {
-    console.log(this.currentTimePick)
+    //   console.log(this.currentTimePick)
     this.zone.run(() => {
       if (this.currentTimePick > 23.9) {
         this.goDate('next');
@@ -57,7 +57,7 @@ export class PlaybackTimelineComponent implements OnInit {
   ngOnInit(): void {
     this.currentTimePick = this.config.startTime;
     this.setTimeLabel();
-
+    // console.log(this.displayTimeLabel, this.currentDatePick)
     // console.log(this.currentDatePick);
   }
   //ngAfterViewInit
@@ -104,13 +104,16 @@ export class PlaybackTimelineComponent implements OnInit {
   }
 
   ngAfterViewInit() {
+    this.currentTimePick = this.config.startTime;
     this.slider = document.getElementById('timeLine') as HTMLInputElement;
     // const clrVerticalNav = this.verticalNavChildren;
     // console.log(clrVerticalNav)
     setTimeout(() => {
-      const rangeInput = document.getElementsByTagName("input");
-      console.log(this.slider, rangeInput);
-    }, 1000);
+      //   const rangeInput = document.getElementsByTagName("input");
+      //   //  console.log(this.slider, rangeInput);
+      this.emitChangeValue();
+    }, 500);
+
 
   }
   splitNumber(num) {
