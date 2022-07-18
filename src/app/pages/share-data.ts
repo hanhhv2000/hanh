@@ -89,3 +89,25 @@ export class video {
     url_download?: string;
     url_ajax?: string;
 }
+export class fileCamList {
+    cameraId: string;
+    offset?: number;
+    limit?: number;
+    startTime?: number;
+    endTime?: number
+}
+export class dTimeVideo {
+    isScrollable: boolean;
+    isDisplayTimePickLabel: boolean;
+    startTime: number
+}
+export class fileVideoList {
+    record_id: string;
+    start_time?: number;
+    end_time?: number;
+    created_time?: number;
+    name?: string;
+    video_id?: string;
+    url_download?: string;
+    url_ajax?: string;
+}

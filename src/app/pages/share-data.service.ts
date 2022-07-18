@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, filter, map, Subject, Subscription } from 'rxjs';
-import { change_icon, resize_scr, ShareData, share_layoutConfigCam, spiner_sig, userInformation, video } from '../pages/share-data';
+import { change_icon, dTimeVideo, fileCamList, resize_scr, ShareData, share_layoutConfigCam, spiner_sig, userInformation, video } from '../pages/share-data';
 
 interface MessageInfor {
   type: string;
@@ -61,6 +61,14 @@ export class ShareDataService {
     video_id: '',
     url_download: '',
     url_ajax: ''
+  }
+  filecamlist: fileCamList = {
+    cameraId: '', offset: 0, limit: 1000, startTime: 0, endTime: 0
+  }
+  dateTimeVideo: dTimeVideo = {
+    isScrollable: true,
+    isDisplayTimePickLabel: true,
+    startTime: 12
   }
   tamLayout: any = [];
   private handlerInfor = new Subject<MessageInfor>();
