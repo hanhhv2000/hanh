@@ -61,8 +61,8 @@ export class SidebarCamComponent implements OnInit {
     try {
       const res = await this.api.getAllFavorites();
       // console.log(res)
-      if (res['code'] === 1) {
-        res['data'].forEach(d => {
+      if (res.code === 1) {
+        res.data.forEach(d => {
           let tam = new share_layoutConfigCam();
           tam.Id = d.favoriteId;
           tam.Name = d.favoriteName;

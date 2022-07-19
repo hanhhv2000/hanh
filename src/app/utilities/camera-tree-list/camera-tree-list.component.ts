@@ -38,8 +38,9 @@ export class CameraTreeListComponent implements OnInit {
 
     if (result.code === 1) {
       const cameras = result.data;
+      //  console.log(cameras)
       const organizationIds = [...new Set(cameras.map((c: any) => c.organizationIds).flat())];
-
+      // console.log(organizationIds)
       organizationIds.forEach((orgId: string) => {
         const camerasInOrg = cameras.filter((c: any) => c.organizationIds.includes(orgId));
 
@@ -48,8 +49,9 @@ export class CameraTreeListComponent implements OnInit {
           cameras: camerasInOrg,
           expanded: false,
         });
-        //  console.log(this.cameraGroups);
+
       });
+      //  console.log(this.cameraGroups);
     }
 
     this.recordColorClass = ColorClass.off;

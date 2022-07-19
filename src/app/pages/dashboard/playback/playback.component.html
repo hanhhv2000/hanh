@@ -4,8 +4,9 @@
             <app-ivmsplayer *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]">
             </app-ivmsplayer>
             <ng-template #elseBlock>
-                <div style="height: 100%;">
-                    <img src="../../../../assets/imgs/nocam.gif" alt="Girl in a jacket" width="100%" height="100%">
+                <div style="height: 100%;width:100%">
+                    <img src="../../../../assets/imgs/nocam.gif" alt="Girl in a jacket"
+                        style="height: 100%; width: calc(100% - 150px);">
                 </div>
             </ng-template>
             <cds-icon shape="window-close" solid *ngIf="playerConfig[idx] !== ''" (click)="rmClick(idx)" size="md"
