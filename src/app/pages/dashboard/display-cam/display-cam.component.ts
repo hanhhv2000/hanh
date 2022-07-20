@@ -219,6 +219,9 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   ]
   ngOnInit() {
     window.display_cam_global_this = this;
+    // this.listOfPlayers.forEach(player => {
+    //   console.log(player);
+    // })
     this.ccid.socketEventWithFilter.subscribe(data => {
       console.log(data);
       let t = '';
@@ -433,7 +436,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       //      console.log(this.sig_resize);
       setTimeout(() => {
         this.refresh_size();
-      }, 10);
+      }, 200);
 
     });
 
@@ -474,7 +477,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     }
   }
   GridData(datashare: share_layoutConfigCam) {
-    console.log(datashare);
+    // console.log(datashare);
     this.addCCID(datashare.playerConfig);
     // console.log(this.ccid.listOfCurrentCCID);
     this.playerConfig = [];

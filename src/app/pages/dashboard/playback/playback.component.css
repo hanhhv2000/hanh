@@ -1,8 +1,8 @@
 .grid-height {
   display: flex;
   align-items: stretch;
-  height: 76%;
-  min-height: 64vh;
+  height: 79%;
+  min-height: 65vh;
 }
 
 .canvas-box {
@@ -34,3 +34,19 @@
       }
     }
   } */
+
+.btn {
+  color: aliceblue;
+  outline: none;
+}
+
+.btn>cds-icon {
+  fill: aliceblue;
+}
+
+.btn_access {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 5px;
+}

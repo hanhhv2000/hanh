@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, QueryList, ViewChildren } from '@angular/core';
 import { GridsterConfig, GridsterItem, GridType } from 'angular-gridster2';
 import { ClrDialogService } from 'clr-dialog';
 import { ToastrService } from 'ngx-toastr';
@@ -9,6 +9,8 @@ import { ShareDataService } from '../../share-data.service';
 import { VideoCellType } from 'ngx-video-timeline/lib/timeline.component';
 import { ApiService } from 'src/app/services/api.service';
 import * as dayjs from 'dayjs';
+import { IvmsplayerComponent } from 'src/app/utilities/ivmsplayer/ivmsplayer.component';
+
 //import { NgxVideoTimelineComponent } from 'ngx-video-timeline';
 
 @Component({
@@ -18,6 +20,7 @@ import * as dayjs from 'dayjs';
 })
 export class PlaybackComponent implements OnInit {
   @Input() borderColor: string;
+  @ViewChildren(IvmsplayerComponent) listOfPlayers: QueryList<IvmsplayerComponent>;
 
   // color of canvas backgraound
   // @Input() bgColor: string;
@@ -82,34 +85,34 @@ export class PlaybackComponent implements OnInit {
     maxCols: this.col,
     maxRows: this.row
   };
-  private arrLiveStreams = [
-    'https://s3.amazonaws.com/x265.org/video/Tractor_500kbps_x265.mp4',
-    'http://10.70.39.46:88/streams/62abf280c752d4001238f12a/stream/62abf280c752d4001238f12a.m3u8',
-    'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
-    'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
-    'http://10.70.39.46:88/streams/62abf2c3c752d4001238f133/stream/62abf2c3c752d4001238f133.m3u8',
-    'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
-    'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
-    'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
-    'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
-    'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
-    'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
-    'http://10.70.39.46:88/streams/62abf2c3c752d4001238f133/stream/62abf2c3c752d4001238f133.m3u8',
-    'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
-    'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
-  ]
-  private arrvideo = [{
-    "record_id": "612f1f43b6dbcd0013ecf2ac",
-    "tag": "Interval_300",
-    "created_time": 1630685100179,
-    "updated_time": 1630685100179,
-    "tagged_time": 1630685100179,
-    "available": 1,
-    "name": "ire_612f1f43b6dbcd0013ecf2ac_2021-09-03T16-00-00.mp4",
-    "video_id": "613247ac978b7c0012341120",
-    "url_download": "http://10.70.123.62:80/files/download/getFile?name=ire_612f1f43b6dbcd0013ecf2ac_2021-09-03T16-00-00.mp4&hash=ad05e16dbb2d01862f739c5af4edecbc&qtime=1630685252508",
-    "url_ajax": "http://10.70.123.62:80/files/download/getFileAjax?name=ire_612f1f43b6dbcd0013ecf2ac_2021-09-03T16-00-00.mp4&hash=ad05e16dbb2d01862f739c5af4edecbc&qtime=1630685252508"
-  }]
+  // private arrLiveStreams = [
+  //   'https://s3.amazonaws.com/x265.org/video/Tractor_500kbps_x265.mp4',
+  //   'http://10.70.39.46:88/streams/62abf280c752d4001238f12a/stream/62abf280c752d4001238f12a.m3u8',
+  //   'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
+  //   'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
+  //   'http://10.70.39.46:88/streams/62abf2c3c752d4001238f133/stream/62abf2c3c752d4001238f133.m3u8',
+  //   'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
+  //   'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
+  //   'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
+  //   'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
+  //   'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
+  //   'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
+  //   'http://10.70.39.46:88/streams/62abf2c3c752d4001238f133/stream/62abf2c3c752d4001238f133.m3u8',
+  //   'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
+  //   'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
+  // ]
+  // private arrvideo = [{
+  //   "record_id": "612f1f43b6dbcd0013ecf2ac",
+  //   "tag": "Interval_300",
+  //   "created_time": 1630685100179,
+  //   "updated_time": 1630685100179,
+  //   "tagged_time": 1630685100179,
+  //   "available": 1,
+  //   "name": "ire_612f1f43b6dbcd0013ecf2ac_2021-09-03T16-00-00.mp4",
+  //   "video_id": "613247ac978b7c0012341120",
+  //   "url_download": "http://10.70.123.62:80/files/download/getFile?name=ire_612f1f43b6dbcd0013ecf2ac_2021-09-03T16-00-00.mp4&hash=ad05e16dbb2d01862f739c5af4edecbc&qtime=1630685252508",
+  //   "url_ajax": "http://10.70.123.62:80/files/download/getFileAjax?name=ire_612f1f43b6dbcd0013ecf2ac_2021-09-03T16-00-00.mp4&hash=ad05e16dbb2d01862f739c5af4edecbc&qtime=1630685252508"
+  // }]
 
   constructor(
     private ser: ShareDataService,
@@ -132,19 +135,19 @@ export class PlaybackComponent implements OnInit {
     this.GridResize();
     this.GridDefault();
   }
-  ngAfterViewInit() {
-
+  async ngAfterViewInit() {
+    //  console.log(this.listOfPlayers);
+    await this.listOfPlayers.forEach(player => {
+      console.log(player['config'].videoID)
+    })
   }
   public refreshFileCamList(Id: string) {
     return new Promise(async resolve => {
       this.FileCamList = [];
-      // if (this.FileCamList.length > 0)
-      //   this.FileCamList.splice(0, this.FileCamList.length);
       try {
         const res = await this.apivideolist.searchVideo(Id);
         // console.log(res)
         if (res.code === 1) {
-
           res.data.forEach(d => {
             let t = this.getCompareTwoDate(this.getDateWithowTimeFromDate(d.created_time), Date.parse(this.currentDatePick));
             let t1 = this.getCompareTwoTimes(new Date(d.start_time).toLocaleTimeString('it-IT'), this.currentTimePick + ':' + '00')
@@ -158,15 +161,11 @@ export class PlaybackComponent implements OnInit {
                 tam.video_id = d.video_id;
                 tam.url_download = d.url_download;
                 tam.url_ajax = d.url_ajax;
-                // setTimeout(() => {
                 this.FileCamList.push(tam);
-                //  }, 500);
-                //    console.log(tam);
               }
             }
           })
         }
-
         resolve(true);
       } catch (err) {
         this.toast.error('Lỗi load data: ' + err, 'Lỗi', {
@@ -174,8 +173,6 @@ export class PlaybackComponent implements OnInit {
         })
         resolve(true);
       }
-      //  return this.FileCamList[0]
-      // console.log(this.FileCamList);
     });
   }
   public refreshFileVideoList(cameraId: string, videoId: string) {
@@ -313,16 +310,12 @@ export class PlaybackComponent implements OnInit {
     // } else {
     //   this.toast.info("Service HLS không kích hoạt", "Không xem được stream");
     // }
-    console.log(item);
+    //   console.log(item);
     //}
   }
   async addItem(item) {
-    // console.log(item);
-    // let so = 4;
     let Id = item['cameraId'];
     if (this.isNewItem(item) === true) {
-      //Lấy file theo ngày và giờ
-      //  setTimeout(() => {
       await this.refreshFileCamList(Id);
       console.log(this.FileCamList.length);
       if (this.FileCamList.length > 0) {
@@ -333,7 +326,7 @@ export class PlaybackComponent implements OnInit {
             videoID: item.cameraId,      //api/cameras/all?orgId=superorg
             videoName: item.cameraDescription,    //api/cameras/all?orgId=superorg
             isPlayback: true,  //false
-            autoPlay: true,    //false
+            autoPlay: false,    //false
             autoRestart: false, //false
             service: 'hls',      //hls
             isPTZ: false
@@ -384,12 +377,38 @@ export class PlaybackComponent implements OnInit {
 
   }
   onPlay(): void {
-    this.isPlayClick = true;
-    this.startTimeThreshold = new Date().getTime() - 1 * 3600 * 1000;
+    // this.isPlayClick = true;
+    // this.startTimeThreshold = new Date().getTime() - 1 * 3600 * 1000;
+    if (this.chkItemArrEmpty(this.playerConfig)) {
+      this.listOfPlayers.forEach(player => {
+        this.playerConfig.forEach(d => {
+          if (player['config'].videoID === d.videoID)
+            player.playVideo();
+        })
+      });
+    }
+    else
+      this.toast.info("Camera chưa được thêm vào dashboard", 'Thông báo', {
+        tapToDismiss: true
+      });
+
   }
   onPause(): void {
     this.isPlayClick = false;
     // this.endTimeThreshold = new Date().getTime() + 1 * 3600 * 1000;
+    // console.log(this.playerConfig);
+    if (this.chkItemArrEmpty(this.playerConfig)) {
+      this.listOfPlayers.forEach(player => {
+        this.playerConfig.forEach(d => {
+          if (player['config'].videoID === d.videoID)
+            player.pauseVideo();
+        })
+      })
+    }
+    else
+      this.toast.info("Camera chưa được thêm vào dashboard", 'Thông báo', {
+        tapToDismiss: true
+      });
   }
   onPlayClick(date: number): void {
     console.log(new Date(date));
@@ -398,16 +417,21 @@ export class PlaybackComponent implements OnInit {
   selectedTime(date: any): void {
     this.playTime = date.value;
   }
-  changeVideo(): void {
-    this.videoCells = [
-      {
-        beginTime: new Date().getTime() - 1 * 3600 * 1000,
-        endTime: new Date().getTime() + 1 * 3600 * 1000,
-        style: {
-          background: '#f3e5e4'
-        }
-      }
-    ];
+  onRemoveVideo(): void {
+    if (this.chkItemArrEmpty(this.playerConfig)) {
+      this.listOfPlayers.forEach(player => {
+        this.playerConfig.forEach((d, idx) => {
+          if (player['config'].videoID === d.videoID) {
+            player.pauseVideo();
+            this.rmClick(idx);
+          }
+        })
+      });
+    }
+    else
+      this.toast.info("Camera chưa được thêm vào dashboard", 'Thông báo', {
+        tapToDismiss: true
+      });
   }
   onDragStart(): void {
 
@@ -422,33 +446,9 @@ export class PlaybackComponent implements OnInit {
     this.currentTimePick = e.currentTimePick;
     //  let c = Date.parse('1/1/1999')
     //  console.log(a, b, c);
-    let timeCreate = [];
-    this.arrvideo.forEach(d => {
-      timeCreate.push(d.created_time);
-      //  timeCreate.push(d.);dfsdfkcji
-    })
-    // var d = Date.parse(e.currentDatePick);
-    // let d1 = timeCreate[0];
-    let tam = new Date(timeCreate[0]);
-    // const time = this.formatTime(tam);
-    // let test = this.formatDate(tam);
-    // console.log(d1, test, time, tam);
-    // let t1 = new Date(e.currentDatePick);
-    // let t2 = this.getTimeAsNumberOfMinutes(e.currentTimePick);
-    //let t = e.currentDatePick.split('-').join(',') + ',' + e.currentTimePick.split(':').join(',') + ',' + '00';
-    //  let test1 = this.formatDateTime(t);
-    // let t = new Date(tam.getFullYear(), tam.getMonth(), tam.getDate());
-    // let t1 = tam.toLocaleTimeString('it-IT');
-    // let t2 = this.getDateWithowTimeFromDate(timeCreate[0]);
-    // console.log(this.getDateWithowTimeFromDate(d.created_time))
-    // let time1 = new Date(t1.getFullYear(), t1.getMonth(), t1.getDate());
-    // console.log(timeCreate[0], tam, t1, t2);
-    // if (t.toDateString() === time1.toDateString()) {
-    //   console.log('Ngày giống nhau !');
-    // }
-    // else
-    //   console.log('Ngày khác nhau !');
+    // let timeCreate = [];
 
+    // let tam = new Date(timeCreate[0]);
   }
 
   padTo2Digits(num): string {
@@ -504,7 +504,7 @@ export class PlaybackComponent implements OnInit {
   getCompareTwoTimes(time1: any, time2: any): number {
     let t1 = time1.split(":");
     var t2 = time2.split(":");
-    //console.log(time1, time2)
+    console.log(time1, time2)
     let toTalSeconds1 = parseInt(t1[0] * 3600 + t1[1]);
     let toTalSeconds2 = parseInt(t2[0] * 3600 + t2[1]);
     if (toTalSeconds1 === toTalSeconds2)
@@ -532,5 +532,15 @@ export class PlaybackComponent implements OnInit {
       this.ccid.queueOfRestartingCCID[index] = '';
       this.playerConfig[index] = '';
     }
+  }
+  chkItemArrEmpty(arr): boolean {
+    let kq = false
+    arr.forEach(d => {
+      if (d !== '') {
+        kq = true;
+      }
+    })
+    return kq;
+
   }
 }
