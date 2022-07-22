@@ -1,5 +1,6 @@
 import { Component, ElementRef, EventEmitter, Input, NgZone, OnInit, Output, QueryList, ViewChildren, ViewEncapsulation } from '@angular/core';
 import * as moment from 'moment';
+import { ShareDataService } from 'src/app/pages/share-data.service';
 
 @Component({
   selector: 'app-playback-timeline',
@@ -27,15 +28,15 @@ export class PlaybackTimelineComponent implements OnInit {
   placeholder: string
   displayTimeLabel = ''
   date: Date;
-  constructor(private zone: NgZone) { }
+  constructor(private zone: NgZone, private sharedData: ShareDataService) { }
   emitChangeValue() {
     this.dataChange.emit({
       currentTimePick: this.displayTimeLabel,
       currentDatePick: this.currentDatePick
     });
   }
-  timePickChange() {
-    //   console.log(this.currentTimePick)
+  timePickChange(time: any) {
+    console.log(time)
     this.zone.run(() => {
       if (this.currentTimePick > 23.9) {
         this.goDate('next');
@@ -62,7 +63,7 @@ export class PlaybackTimelineComponent implements OnInit {
   }
   //ngAfterViewInit
   setTimeLabel() {
-    this.displayTimeLabel = this.splitNumber(this.currentTimePick)[0] + ':' + (this.splitNumber(this.currentTimePick)[1] * 100 * 60 / 100 < 10 ? '0' + this.splitNumber(this.currentTimePick)[1] * 100 * 60 / 100 : this.splitNumber(this.currentTimePick)[1] * 100 * 60 / 100)
+    this.displayTimeLabel = this.splitNumber(this.currentTimePick)[0] + ':' + (this.splitNumber(this.currentTimePick)[1] * 10 * 60 / 10 < 10 ? '0' + this.splitNumber(this.currentTimePick)[1] * 10 * 60 / 10 : this.splitNumber(this.currentTimePick)[1] * 10 * 60 / 10)
   }
   // onTimelineHover() {
   //   let container = document.getElementsByClassName("content-area")[0] as HTMLElement;
@@ -73,11 +74,13 @@ export class PlaybackTimelineComponent implements OnInit {
   //   container.style.overflowY = 'auto'
   // }
   slideOnWheel(e) {
+    // console.log(e)
     let self = this;
     if (this.config.isScrollable) {
       if (e.deltaY < 0) {
         self.zone.run(() => {
           let res = parseFloat((self.currentTimePick + 0.1).toFixed(1))
+          console.log(res)
           if (res <= 23.9)
             self.currentTimePick = res
           else {
@@ -144,5 +147,66 @@ export class PlaybackTimelineComponent implements OnInit {
   }
   month2digits(month): string {
     return (month < 10 ? '0' : '') + month;
+  }
+
+  onPlay(): void {
+    this.sharedData.transferData("eventBtnGroup", "Play");
+    // this.isPlayClick = true;
+    // this.startTimeThreshold = new Date().getTime() - 1 * 3600 * 1000;
+    // if (this.chkItemArrEmpty(this.playerConfig)) {
+    //   this.listOfPlayers.forEach(player => {
+    //     this.playerConfig.forEach(d => {
+    //       if (player['config'].videoID === d.videoID)
+    //         player.playVideo();
+    //     })
+    //   });
+    // }
+    // else
+    //   this.toast.info("Camera chưa được thêm vào dashboard", 'Thông báo', {
+    //     tapToDismiss: true
+    //   });
+
+  }
+  onPause(): void {
+    this.sharedData.transferData("eventBtnGroup", "Pause");
+    // this.isPlayClick = false;
+    // // this.endTimeThreshold = new Date().getTime() + 1 * 3600 * 1000;
+    // // console.log(this.playerConfig);
+    // if (this.chkItemArrEmpty(this.playerConfig)) {
+    //   this.listOfPlayers.forEach(player => {
+    //     this.playerConfig.forEach(d => {
+    //       if (player['config'].videoID === d.videoID)
+    //         player.pauseVideo();
+    //     })
+    //   })
+    // }
+    // else
+    //   this.toast.info("Camera chưa được thêm vào dashboard", 'Thông báo', {
+    //     tapToDismiss: true
+    //   });
+  }
+  onPlayClick(date: number): void {
+    console.log(new Date(date));
+    // this.canvasHeight = 60;
+  }
+  selectedTime(date: any): void {
+    // this.playTime = date.value;
+  }
+  onRemoveVideo(): void {
+    this.sharedData.transferData("eventBtnGroup", "Remove");
+    //   if (this.chkItemArrEmpty(this.playerConfig)) {
+    //     this.listOfPlayers.forEach(player => {
+    //       this.playerConfig.forEach((d, idx) => {
+    //         if (player['config'].videoID === d.videoID) {
+    //           player.pauseVideo();
+    //           this.rmClick(idx);
+    //         }
+    //       })
+    //     });
+    //   }
+    //   else
+    //     this.toast.info("Camera chưa được thêm vào dashboard", 'Thông báo', {
+    //       tapToDismiss: true
+    //     });
   }
 }

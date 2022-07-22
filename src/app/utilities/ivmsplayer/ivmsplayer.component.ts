@@ -5,7 +5,7 @@ import { setupCanvas } from '../../../assets/web-gl-render.js';
 import { bind, getFps, rendererClear } from '../../../assets/wcjs-render.js';
 import * as moment from 'moment';
 import fixWebmDuration from "fix-webm-duration";
-
+declare var Panzoom
 @Component({
   selector: 'app-ivmsplayer',
   templateUrl: './ivmsplayer.component.html',
@@ -26,6 +26,7 @@ export class IvmsplayerComponent implements OnInit {
   };
 
   //LIBRAY SETUP
+  private panzoom
   private canvas
   private renderContext
   private webChimeraPlayer
@@ -98,6 +99,7 @@ export class IvmsplayerComponent implements OnInit {
   private playtimeNumber = 0;
   private playtimeCounter = null;
   private defaultRefreshPlayerTime = 3600000;
+
   constructor(private el: ElementRef, private zone: NgZone, public host: ElementRef<HTMLElement>) { }
 
   refreshPlayer() {
@@ -108,6 +110,7 @@ export class IvmsplayerComponent implements OnInit {
     }, 5000);
   }
   ngOnInit(): void {
+    this.setDefaultInput();
   }
   setDefaultInput() {
     if (this.config.autoPlay == null)
@@ -228,12 +231,13 @@ export class IvmsplayerComponent implements OnInit {
       font-weight:bold;
       font-size: 1.2em;
       vertical-align : middle;
-
+      z-index: 9999;
       text-overflow: ellipsis; 
       overflow: hidden; 
       white-space: nowrap;
     }
     .${this.config.videoID}-player-codec-txt{
+      z-index: 9999;
       max-width:60%;
       position: absolute;
       top: 10%;
@@ -245,7 +249,28 @@ export class IvmsplayerComponent implements OnInit {
       text-overflow: ellipsis; 
       overflow: hidden; 
       white-space: nowrap;
-    }    
+    }  
+    .${this.config.videoID}-player-zoom-btns{
+      z-index: 9999;
+      position: absolute;
+      top: 19%;
+      left: 5px;
+      height:25%;
+      width:40px;
+      padding-top: 5px;
+      padding-bottom: 5px;
+      border: solid 1px whitesmoke;
+      border-radius:15px;
+    }
+    .${this.config.videoID}-player-zoom-btns div{
+      text-align: center;
+      cursor: pointer;
+      width:100%;
+      height:33%;
+      font-weight: bold;
+      font-size: 1.5rem;
+      color: whitesmoke;
+    }   
     .${this.config.videoID}-player:fullscreen {
       padding-bottom: 100vh;
     }
@@ -510,9 +535,29 @@ export class IvmsplayerComponent implements OnInit {
 
     this.createStyle(style);
   }
-
+  zoomin() {
+    if (this.panzoom != null)
+      this.panzoom.zoomIn()
+  }
+  zoomout() {
+    if (this.panzoom != null)
+      this.panzoom.zoomOut()
+  }
+  resetZoom() {
+    if (this.panzoom != null)
+      this.panzoom.reset()
+  }
+  getPlayerStatus()
+  {
+    if (!this.webChimeraPlayer.playing) {
+      return false
+    } else {
+      return true
+    }
+  }
   uiAndLibsBinding() {
     this.canvas = document.getElementById(this.config.videoID);
+    this.panzoom = Panzoom(this.canvas)
     // this.renderContext = window.nw.require("webgl-video-renderer").setupCanvas(this.canvas);
     this.renderContext = setupCanvas(this.canvas);
     // console.log(this.renderContext.gl.getSupportedExtensions());
@@ -553,7 +598,6 @@ export class IvmsplayerComponent implements OnInit {
   }
 
   ngAfterViewInit() {
-    this.setDefaultInput();
     this.styleSetup();
     this.uiAndLibsBinding();
     if (this.config.autoPlay) {
@@ -591,7 +635,7 @@ export class IvmsplayerComponent implements OnInit {
   seekTime(time) {
     //time input is in seconds
     time = time * 1000;
-    if (this.webChimeraPlayer != null && time<this.webChimeraPlayer.input.length) {
+    if (this.webChimeraPlayer != null && time < this.webChimeraPlayer.input.length) {
       let percentage = Math.floor(time * 100 / this.webChimeraPlayer.input.length);
       this.progressFill.style.width = `${percentage}%`;
       this.webChimeraPlayer.input.time = time;
@@ -757,25 +801,22 @@ export class IvmsplayerComponent implements OnInit {
       }
       this.webChimeraPlayer.onFrameReady =
         function (frame) {
-          // console.log('Frame từ cam ' + self.config.videoID)
           // console.log(frame)
           // if (self.frameRecevingTime == null)
           if (self.isPlayerInitialized == null) {
             self.playerPlaceholder.style.visibility = "hidden";
             self.isPlayerInitialized = true
           }
-
           self.currentFrame = frame
-
           self.frameRecevingTime = moment().valueOf();
           if (self.config.isPlayback) {
             if (!self.initSetup) {
               self.initSetup = true
               self.textTotal.innerHTML = self.neatTime(self.webChimeraPlayer.input.length);
-              self.fps = Math.round(self.webChimeraPlayer.input.fps) + 3
+              self.fps = Math.round(self.webChimeraPlayer.input.fps)
             }
             self.fpsCounter += 1;
-            if (self.fpsCounter == self.fps) {
+            if (self.fpsCounter === Math.round(self.webChimeraPlayer.input.fps)) {
               self.currentTime += 1000;
               self.fpsCounter = 0;
               self.updateProgress();

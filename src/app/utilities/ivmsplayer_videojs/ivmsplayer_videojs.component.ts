@@ -4,6 +4,8 @@ import { Component, ElementRef, Input, OnInit, NgZone } from '@angular/core';
 import * as moment from 'moment';
 import fixWebmDuration from "fix-webm-duration";
 declare var videojs: any;
+declare var Panzoom
+
 @Component({
   selector: 'app-ivmsplayer-videojs',
   templateUrl: './ivmsplayer_videojs.component.html',
@@ -29,6 +31,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   private canvasAfterReady
 
   //ELEMENT SELECTORS
+  private panzoom
   private player
   private playBtn
   private resetBtn
@@ -255,6 +258,27 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       overflow: hidden; 
       white-space: nowrap;
       z-index: 3
+    }  
+    .${this.config.videoID}-player-zoom-btns{
+      z-index: 9999;
+      position: absolute;
+      top: 19%;
+      left: 5px;
+      height:25%;
+      width:40px;
+      padding-top: 5px;
+      padding-bottom: 5px;
+      border: solid 1px whitesmoke;
+      border-radius:15px;
+    }
+    .${this.config.videoID}-player-zoom-btns div{
+      text-align: center;
+      cursor: pointer;
+      width:100%;
+      height:33%;
+      font-weight: bold;
+      font-size: 1.5rem;
+      color: whitesmoke;
     }  
     .${this.config.videoID}-player:fullscreen {
       padding-bottom: 100vh;
@@ -520,9 +544,22 @@ export class IvmsplayerVideoJSComponent implements OnInit {
    `;
     this.createStyle(style);
   }
-
+  zoomin() {
+    if (this.panzoom != null)
+      this.panzoom.zoomIn()
+  }
+  zoomout() {
+    if (this.panzoom != null)
+      this.panzoom.zoomOut()
+  }
+  resetZoom() {
+    if (this.panzoom != null)
+      this.panzoom.reset()
+  }
   uiAndLibsBinding() {
     let self = this
+    this.panzoom = Panzoom(document.getElementById(`${this.config.videoID}`))
+
     this.canvas = videojs(`${this.config.videoID}`);
     this.canvas.ready(function () {
       self.canvasAfterReady = this;
@@ -601,6 +638,14 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     console.log('newTime ', Math.round(newTime * this.canvasAfterReady.duration()))
     this.progressFill.style.width = `${newTime * 100}%`;
     this.canvasAfterReady.currentTime(Math.round(newTime * this.canvasAfterReady.duration()));
+  }
+  getPlayerStatus()
+  {
+    if (!this.canvas.paused()) {
+      return false
+    } else {
+      return true
+    }
   }
   togglePlay() {
     if (!this.canvas.paused()) {

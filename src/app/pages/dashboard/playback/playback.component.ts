@@ -60,6 +60,8 @@ export class PlaybackComponent implements OnInit {
   endTime: number;
   currentDatePick: string;
   currentTimePick: string
+  currDate: number;
+  endDate: number;
 
 
   options: GridsterConfig = {
@@ -134,37 +136,38 @@ export class PlaybackComponent implements OnInit {
     this.ReceiveData();
     this.GridResize();
     this.GridDefault();
+    this.EventBtnGroup();
   }
   async ngAfterViewInit() {
     //  console.log(this.listOfPlayers);
-    await this.listOfPlayers.forEach(player => {
-      console.log(player['config'].videoID)
-    })
+    // await this.listOfPlayers.forEach(player => {
+    //   console.log(player['config'].videoID)
+    // })
   }
   public refreshFileCamList(Id: string) {
     return new Promise(async resolve => {
       this.FileCamList = [];
       try {
-        const res = await this.apivideolist.searchVideo(Id);
-        // console.log(res)
+        const res = await this.apivideolist.searchVideo(Id, null, null, this.currDate, this.endDate);
         if (res.code === 1) {
-          res.data.forEach(d => {
-            let t = this.getCompareTwoDate(this.getDateWithowTimeFromDate(d.created_time), Date.parse(this.currentDatePick));
-            let t1 = this.getCompareTwoTimes(new Date(d.start_time).toLocaleTimeString('it-IT'), this.currentTimePick + ':' + '00')
-            if (t) {
-              if (t1 === 0) {
-                let tam = new fileVideoList();
-                tam.record_id = d.record_id;
-                tam.start_time = d.start_time;
-                tam.end_time = d.end_time;
-                tam.created_time = d.created_time;
-                tam.video_id = d.video_id;
-                tam.url_download = d.url_download;
-                tam.url_ajax = d.url_ajax;
-                this.FileCamList.push(tam);
-              }
-            }
-          })
+          const result = res.data.filter(d =>
+            this.getCompareTwoTimes(new Date(d.start_time).toLocaleTimeString('it-IT'), this.currentTimePick + ':' + '00') === 0
+          );
+          if (result.length === 0) {
+            const rtl = res.data.filter(d =>
+              this.getCompareTwoTimes(new Date(d.start_time).toLocaleTimeString('it-IT'), this.currentTimePick + ':' + '00') === 1
+            );
+            let s = [];
+            rtl.forEach(el => {
+              s.push(this.getTimesToNumber(new Date(el.start_time).toLocaleTimeString('it-IT')));
+              console.log(new Date(el.start_time).toLocaleTimeString('it-IT'))
+            })
+            let idx = s.indexOf(Math.min(...s));
+            //   console.log(rtl[idx], new Date(rtl[idx].start_time).toLocaleTimeString('it-IT'));
+            this.FileCamList.push(rtl[idx]);
+          }
+          else
+            this.FileCamList.push(result);
         }
         resolve(true);
       } catch (err) {
@@ -184,7 +187,7 @@ export class PlaybackComponent implements OnInit {
         // console.log(res)
         if (res.code === 1) {
           this.linkVideoCam = res.data;
-          console.log()
+          //console.log()
         }
         resolve(true);
       } catch (err) {
@@ -193,9 +196,22 @@ export class PlaybackComponent implements OnInit {
         })
         resolve(true);
       }
-      //  return this.FileCamList[0]
-      // console.log(this.FileCamList);
     });
+  }
+  EventBtnGroup() {
+    this.subscription = this.ser.subscribe("eventBtnGroup", str => {
+      switch (str) {
+        case 'Play':
+          this.onPlay();
+          break;
+        case 'Pause':
+          this.onPause();
+          break;
+        case 'Remove':
+          this.onRemoveVideo();
+          break;
+      }
+    })
   }
   ReceiveData() {
     this.subscription = this.ser.subscribe('Layout', msg => {
@@ -317,7 +333,7 @@ export class PlaybackComponent implements OnInit {
     let Id = item['cameraId'];
     if (this.isNewItem(item) === true) {
       await this.refreshFileCamList(Id);
-      console.log(this.FileCamList.length);
+      //  console.log(this.FileCamList.length);
       if (this.FileCamList.length > 0) {
         await this.refreshFileVideoList(Id, this.FileCamList[0].video_id);
         if (this.playerConfig[this.idx] === '') {
@@ -377,13 +393,13 @@ export class PlaybackComponent implements OnInit {
 
   }
   onPlay(): void {
-    // this.isPlayClick = true;
-    // this.startTimeThreshold = new Date().getTime() - 1 * 3600 * 1000;
     if (this.chkItemArrEmpty(this.playerConfig)) {
       this.listOfPlayers.forEach(player => {
         this.playerConfig.forEach(d => {
-          if (player['config'].videoID === d.videoID)
-            player.playVideo();
+          if (player['config'].videoID === d.videoID) {
+            if (!player.getPlayerStatus())
+              player.playVideo();
+          }
         })
       });
     }
@@ -400,8 +416,10 @@ export class PlaybackComponent implements OnInit {
     if (this.chkItemArrEmpty(this.playerConfig)) {
       this.listOfPlayers.forEach(player => {
         this.playerConfig.forEach(d => {
-          if (player['config'].videoID === d.videoID)
-            player.pauseVideo();
+          if (player['config'].videoID === d.videoID) {
+            if (player.getPlayerStatus())
+              player.pauseVideo();
+          }
         })
       })
     }
@@ -438,14 +456,20 @@ export class PlaybackComponent implements OnInit {
   }
   onFiredata(e): void {
     // console.log(e);
-    // let a = dayjs(e.currentDatePick).get('date');
-    // let b = Date.parse(e.currentDatePick);
+
+
+    //  let b = Date.parse(e.currentDatePick);
     this.currentDatePick = '';
     this.currentTimePick = ''
     this.currentDatePick = e.currentDatePick;
     this.currentTimePick = e.currentTimePick;
     //  let c = Date.parse('1/1/1999')
-    //  console.log(a, b, c);
+    this.currDate = Date.parse(e.currentDatePick + ' ' + e.currentTimePick + ':00');
+    this.endDate = Date.parse(e.currentDatePick + ' ' + '35:59:00');
+    // let d = Date.parse(c);
+    // console.log(e.currentDatePick, a, b);
+    // console.log(c, d)
+    //  this.currDate = d;
     // let timeCreate = [];
 
     // let tam = new Date(timeCreate[0]);
@@ -465,8 +489,8 @@ export class PlaybackComponent implements OnInit {
   formatTime(date): string {
     return [
       date.getHours(),
-      date.getMinutes() < 10 ? '0' + date.getMinutes() : date.getMinutes(),
-      date.getSeconds() === '' ? '00' : date.getSeconds() == 0 ? '00' : date.getSeconds()].join(':')
+      date.getMinutes() < 10 ? '0' + date.getMinutes() : date.getMinutes()].join(':')
+    //  date.getSeconds() === '' ? '00' : date.getSeconds() == 0 ? '00' : date.getSeconds()].join(':')
   }
 
   formatDateTime(date): string {
@@ -504,7 +528,7 @@ export class PlaybackComponent implements OnInit {
   getCompareTwoTimes(time1: any, time2: any): number {
     let t1 = time1.split(":");
     var t2 = time2.split(":");
-    console.log(time1, time2)
+    //  console.log(time1, time2)
     let toTalSeconds1 = parseInt(t1[0] * 3600 + t1[1]);
     let toTalSeconds2 = parseInt(t2[0] * 3600 + t2[1]);
     if (toTalSeconds1 === toTalSeconds2)
@@ -513,6 +537,13 @@ export class PlaybackComponent implements OnInit {
       return 1;
     else
       return -1;
+  }
+  getTimesToNumber(time1: any): number {
+    let t1 = time1.split(":");
+    // var t2 = time2.split(":");
+    //  console.log(time1, time2)
+    return parseInt(t1[0] * 3600 + t1[1]);
+
   }
   getTimeFromDate(dat: Date): string {
     return dat.toLocaleTimeString('it-IT');

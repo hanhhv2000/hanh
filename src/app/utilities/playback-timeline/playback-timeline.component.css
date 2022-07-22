@@ -142,3 +142,14 @@ input[type=range]::-ms-thumb {
 #myrange {
     overscroll-behavior: contain;
 }
+
+.btn {
+    /* color: aliceblue; */
+    outline: none;
+    font-size: 8px;
+    padding: 0.05rem 0.05rem !important;
+}
+
+.btn>cds-icon {
+    color: aliceblue;
+}
