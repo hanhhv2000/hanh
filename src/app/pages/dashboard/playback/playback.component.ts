@@ -44,6 +44,8 @@ export class PlaybackComponent implements OnInit {
   FileCamList: any = [];
   linkVideoCam: string;
   title = 'ngx-video-timeline';
+  STEP_TIME = 5;
+  time_step: number = 1;
 
   speed: number;
   canvasHeight: number;
@@ -62,8 +64,6 @@ export class PlaybackComponent implements OnInit {
   currentTimePick: string
   currDate: number;
   endDate: number;
-
-
   options: GridsterConfig = {
     gridType: GridType.Fit,
     margin: 2,
@@ -87,34 +87,6 @@ export class PlaybackComponent implements OnInit {
     maxCols: this.col,
     maxRows: this.row
   };
-  // private arrLiveStreams = [
-  //   'https://s3.amazonaws.com/x265.org/video/Tractor_500kbps_x265.mp4',
-  //   'http://10.70.39.46:88/streams/62abf280c752d4001238f12a/stream/62abf280c752d4001238f12a.m3u8',
-  //   'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
-  //   'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
-  //   'http://10.70.39.46:88/streams/62abf2c3c752d4001238f133/stream/62abf2c3c752d4001238f133.m3u8',
-  //   'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
-  //   'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
-  //   'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
-  //   'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
-  //   'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
-  //   'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
-  //   'http://10.70.39.46:88/streams/62abf2c3c752d4001238f133/stream/62abf2c3c752d4001238f133.m3u8',
-  //   'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
-  //   'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
-  // ]
-  // private arrvideo = [{
-  //   "record_id": "612f1f43b6dbcd0013ecf2ac",
-  //   "tag": "Interval_300",
-  //   "created_time": 1630685100179,
-  //   "updated_time": 1630685100179,
-  //   "tagged_time": 1630685100179,
-  //   "available": 1,
-  //   "name": "ire_612f1f43b6dbcd0013ecf2ac_2021-09-03T16-00-00.mp4",
-  //   "video_id": "613247ac978b7c0012341120",
-  //   "url_download": "http://10.70.123.62:80/files/download/getFile?name=ire_612f1f43b6dbcd0013ecf2ac_2021-09-03T16-00-00.mp4&hash=ad05e16dbb2d01862f739c5af4edecbc&qtime=1630685252508",
-  //   "url_ajax": "http://10.70.123.62:80/files/download/getFileAjax?name=ire_612f1f43b6dbcd0013ecf2ac_2021-09-03T16-00-00.mp4&hash=ad05e16dbb2d01862f739c5af4edecbc&qtime=1630685252508"
-  // }]
 
   constructor(
     private ser: ShareDataService,
@@ -149,10 +121,12 @@ export class PlaybackComponent implements OnInit {
       this.FileCamList = [];
       try {
         const res = await this.apivideolist.searchVideo(Id, null, null, this.currDate, this.endDate);
-        if (res.code === 1) {
+        //   console.log(res.data)
+        if (res.code === 1 && res.data.length > 0) {
           const result = res.data.filter(d =>
             this.getCompareTwoTimes(new Date(d.start_time).toLocaleTimeString('it-IT'), this.currentTimePick + ':' + '00') === 0
           );
+          //  console.log(result)
           if (result.length === 0) {
             const rtl = res.data.filter(d =>
               this.getCompareTwoTimes(new Date(d.start_time).toLocaleTimeString('it-IT'), this.currentTimePick + ':' + '00') === 1
@@ -160,15 +134,16 @@ export class PlaybackComponent implements OnInit {
             let s = [];
             rtl.forEach(el => {
               s.push(this.getTimesToNumber(new Date(el.start_time).toLocaleTimeString('it-IT')));
-              console.log(new Date(el.start_time).toLocaleTimeString('it-IT'))
+              //console.log(new Date(el.start_time).toLocaleTimeString('it-IT'))
             })
             let idx = s.indexOf(Math.min(...s));
             //   console.log(rtl[idx], new Date(rtl[idx].start_time).toLocaleTimeString('it-IT'));
             this.FileCamList.push(rtl[idx]);
           }
           else
-            this.FileCamList.push(result);
+            this.FileCamList = result;
         }
+
         resolve(true);
       } catch (err) {
         this.toast.error('Lỗi load data: ' + err, 'Lỗi', {
@@ -210,6 +185,13 @@ export class PlaybackComponent implements OnInit {
         case 'Remove':
           this.onRemoveVideo();
           break;
+        case 'Forward':
+          this.onForward();
+          break;
+        case 'Reverse':
+          this.onReverse();
+          //  console.log('abc')
+          break;
       }
     })
   }
@@ -217,7 +199,7 @@ export class PlaybackComponent implements OnInit {
     this.subscription = this.ser.subscribe('Layout', msg => {
       // this.subscription = this.ser.currentDetail.subscribe(msg => {
       this.sharedData = msg
-      console.log(msg);
+      // console.log(msg);
       this.onClearPreset();
       this.GridData(this.sharedData);
       // }
@@ -333,8 +315,8 @@ export class PlaybackComponent implements OnInit {
     let Id = item['cameraId'];
     if (this.isNewItem(item) === true) {
       await this.refreshFileCamList(Id);
-      //  console.log(this.FileCamList.length);
-      if (this.FileCamList.length > 0) {
+      // console.log(this.FileCamList);
+      if (typeof this.FileCamList !== 'undefined' && this.FileCamList.length > 0) {
         await this.refreshFileVideoList(Id, this.FileCamList[0].video_id);
         if (this.playerConfig[this.idx] === '') {
           this.playerConfig[this.idx] = {
@@ -345,7 +327,9 @@ export class PlaybackComponent implements OnInit {
             autoPlay: false,    //false
             autoRestart: false, //false
             service: 'hls',      //hls
-            isPTZ: false
+            isPTZ: false,
+            start_time: this.FileCamList[0].start_time,
+            end_time: this.FileCamList[0].end_time
           };
         } else
           this.toast.info("Layout đã có camera !", 'Thông báo', {
@@ -354,7 +338,7 @@ export class PlaybackComponent implements OnInit {
       }
       else {
         //this.FileCamList[0].video_id = '';
-        this.toast.info('Không có video này ', 'Thông báo', {
+        this.toast.info('Không có file video này ', 'Thông báo', {
           tapToDismiss: true
         });
 
@@ -364,6 +348,7 @@ export class PlaybackComponent implements OnInit {
         tapToDismiss: true
       });
     }
+    //   console.log(this.playerConfig)
   }
   isNewItem(newItem): boolean {
     let isNew = true;
@@ -407,12 +392,9 @@ export class PlaybackComponent implements OnInit {
       this.toast.info("Camera chưa được thêm vào dashboard", 'Thông báo', {
         tapToDismiss: true
       });
-
   }
   onPause(): void {
     this.isPlayClick = false;
-    // this.endTimeThreshold = new Date().getTime() + 1 * 3600 * 1000;
-    // console.log(this.playerConfig);
     if (this.chkItemArrEmpty(this.playerConfig)) {
       this.listOfPlayers.forEach(player => {
         this.playerConfig.forEach(d => {
@@ -422,6 +404,58 @@ export class PlaybackComponent implements OnInit {
           }
         })
       })
+    }
+    else
+      this.toast.info("Camera chưa được thêm vào dashboard", 'Thông báo', {
+        tapToDismiss: true
+      });
+  }
+  onForward(): void {
+    if (this.chkItemArrEmpty(this.playerConfig)) {
+      this.listOfPlayers.forEach(player => {
+        this.playerConfig.forEach(d => {
+          if (player['config'].videoID === d.videoID) {
+            //  console.log(d.videoID, d.start_time, new Date(d.start_time), d.end_time, new Date(d.end_time))
+            if (player.getPlayerStatus()) {
+              if (this.STEP_TIME + player.currentTime * 0.001 < (d.end_time - d.start_time) * 0.001) {
+                //  console.log(player.currentTime)
+                player.seekTime(this.STEP_TIME + player.currentTime * 0.001);
+              } else
+                player.currentTime = 0;
+
+            } else
+              this.toast.info("Camera chưa được kích hoạt!", 'Thông báo', {
+                tapToDismiss: true
+              });
+          }
+
+        })
+      });
+    }
+    else
+      this.toast.info("Camera chưa được thêm vào dashboard", 'Thông báo', {
+        tapToDismiss: true
+      });
+  }
+  onReverse(): void {
+    if (this.chkItemArrEmpty(this.playerConfig)) {
+      this.listOfPlayers.forEach(player => {
+        this.playerConfig.forEach(d => {
+          if (player['config'].videoID === d.videoID) {
+            //  console.log(d.videoID, d.start_time, new Date(d.start_time), d.end_time, new Date(d.end_time))
+            if (player.getPlayerStatus()) {
+              if (player.currentTime * 0.001 - this.STEP_TIME > this.STEP_TIME) {
+                // console.log(player.currentTime)
+                player.seekTime(player.currentTime * 0.001 - this.STEP_TIME);
+              } else
+                player.currentTime = 0;
+            } else
+              this.toast.info("Camera chưa được kích hoạt!", 'Thông báo', {
+                tapToDismiss: true
+              });
+          }
+        })
+      });
     }
     else
       this.toast.info("Camera chưa được thêm vào dashboard", 'Thông báo', {
@@ -465,7 +499,7 @@ export class PlaybackComponent implements OnInit {
     this.currentTimePick = e.currentTimePick;
     //  let c = Date.parse('1/1/1999')
     this.currDate = Date.parse(e.currentDatePick + ' ' + e.currentTimePick + ':00');
-    this.endDate = Date.parse(e.currentDatePick + ' ' + '35:59:00');
+    this.endDate = Date.parse(e.currentDatePick + ' ' + '23:59:00');
     // let d = Date.parse(c);
     // console.log(e.currentDatePick, a, b);
     // console.log(c, d)
@@ -492,7 +526,6 @@ export class PlaybackComponent implements OnInit {
       date.getMinutes() < 10 ? '0' + date.getMinutes() : date.getMinutes()].join(':')
     //  date.getSeconds() === '' ? '00' : date.getSeconds() == 0 ? '00' : date.getSeconds()].join(':')
   }
-
   formatDateTime(date): string {
     return [
       date.getFullYear(),

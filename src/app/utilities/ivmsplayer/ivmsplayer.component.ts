@@ -83,7 +83,7 @@ export class IvmsplayerComponent implements OnInit {
   private initSetup = false
   private fps
   private fpsCounter = 0;
-  private currentTime = 0;
+  public currentTime = 0;
   private cssStringVar = null
   private isRecording = false
   private frameRecevingTime = null
@@ -253,10 +253,10 @@ export class IvmsplayerComponent implements OnInit {
     .${this.config.videoID}-player-zoom-btns{
       z-index: 9999;
       position: absolute;
-      top: 19%;
+      top: 16%;
       left: 5px;
-      height:25%;
-      width:40px;
+      height:20%;
+      width:25px;
       padding-top: 5px;
       padding-bottom: 5px;
       border: solid 1px whitesmoke;
@@ -268,7 +268,7 @@ export class IvmsplayerComponent implements OnInit {
       width:100%;
       height:33%;
       font-weight: bold;
-      font-size: 1.5rem;
+      font-size: 0.8rem;
       color: whitesmoke;
     }   
     .${this.config.videoID}-player:fullscreen {
@@ -547,8 +547,7 @@ export class IvmsplayerComponent implements OnInit {
     if (this.panzoom != null)
       this.panzoom.reset()
   }
-  getPlayerStatus()
-  {
+  getPlayerStatus() {
     if (!this.webChimeraPlayer.playing) {
       return false
     } else {

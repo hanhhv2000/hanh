@@ -10,16 +10,16 @@
     <span [class]="config.videoID + '-player-codec-txt'">
       {{config.codec}}</span>
     <div [class]="config.videoID + '-player-zoom-btns'">
-      <div (click)="zoomin()">+</div>
-      <div (click)="zoomout()">-</div>
-      <div (click)="resetZoom()">⟳</div>
+      <div (click)="zoomin()" title="Phóng lớn">+</div>
+      <div (click)="zoomout()" title="Thu nhỏ">-</div>
+      <div (click)="resetZoom()" title="Trở về kích cỡ thường">⟳</div>
     </div>
     <div [class]="config.videoID + '-player-placeholder'">
       <img src="../../../assets/imgs/nocam.gif" (error)="changeImgSource($event, 'assets/imgs/nocam.gif')" />
     </div>
-      <canvas [attr.id]="config.videoID" style="width: 100%;
+    <canvas [attr.id]="config.videoID" style="width: 100%;
       height:100%"></canvas>
-    
+
 
     <section [hidden]="!config.isPTZ">
       <div hidden [class]="config.videoID + '-ptz-controls'">

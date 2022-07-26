@@ -19,6 +19,7 @@ export class PlaybackTimelineComponent implements OnInit {
       isDisplayTimePickLabel: true,
       startTime: 12
     };
+  @Input() step: string;
   @Output('dataChange') dataChange = new EventEmitter<any>();
 
   slider
@@ -151,39 +152,9 @@ export class PlaybackTimelineComponent implements OnInit {
 
   onPlay(): void {
     this.sharedData.transferData("eventBtnGroup", "Play");
-    // this.isPlayClick = true;
-    // this.startTimeThreshold = new Date().getTime() - 1 * 3600 * 1000;
-    // if (this.chkItemArrEmpty(this.playerConfig)) {
-    //   this.listOfPlayers.forEach(player => {
-    //     this.playerConfig.forEach(d => {
-    //       if (player['config'].videoID === d.videoID)
-    //         player.playVideo();
-    //     })
-    //   });
-    // }
-    // else
-    //   this.toast.info("Camera chưa được thêm vào dashboard", 'Thông báo', {
-    //     tapToDismiss: true
-    //   });
-
   }
   onPause(): void {
     this.sharedData.transferData("eventBtnGroup", "Pause");
-    // this.isPlayClick = false;
-    // // this.endTimeThreshold = new Date().getTime() + 1 * 3600 * 1000;
-    // // console.log(this.playerConfig);
-    // if (this.chkItemArrEmpty(this.playerConfig)) {
-    //   this.listOfPlayers.forEach(player => {
-    //     this.playerConfig.forEach(d => {
-    //       if (player['config'].videoID === d.videoID)
-    //         player.pauseVideo();
-    //     })
-    //   })
-    // }
-    // else
-    //   this.toast.info("Camera chưa được thêm vào dashboard", 'Thông báo', {
-    //     tapToDismiss: true
-    //   });
   }
   onPlayClick(date: number): void {
     console.log(new Date(date));
@@ -194,19 +165,12 @@ export class PlaybackTimelineComponent implements OnInit {
   }
   onRemoveVideo(): void {
     this.sharedData.transferData("eventBtnGroup", "Remove");
-    //   if (this.chkItemArrEmpty(this.playerConfig)) {
-    //     this.listOfPlayers.forEach(player => {
-    //       this.playerConfig.forEach((d, idx) => {
-    //         if (player['config'].videoID === d.videoID) {
-    //           player.pauseVideo();
-    //           this.rmClick(idx);
-    //         }
-    //       })
-    //     });
-    //   }
-    //   else
-    //     this.toast.info("Camera chưa được thêm vào dashboard", 'Thông báo', {
-    //       tapToDismiss: true
-    //     });
+
+  }
+  onForward(): void {
+    this.sharedData.transferData("eventBtnGroup", "Forward");
+  }
+  onReverse(): void {
+    this.sharedData.transferData("eventBtnGroup", "Reverse");
   }
 }

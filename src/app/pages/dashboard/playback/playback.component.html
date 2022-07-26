@@ -20,7 +20,7 @@
         [startTimeThreshold]="startTimeThreshold" [endTimeThreshold]="endTimeThreshold" [canvasHeight]="canvasHeight"
         [speed]="speed" (playClick)="onPlayClick($event)">
     </ngx-video-timeline> -->
-    <app-playback-timeline (dataChange)="onFiredata($event)"></app-playback-timeline>
+    <app-playback-timeline (dataChange)="onFiredata($event)" [step]="STEP_TIME"></app-playback-timeline>
 </div>
 
 <div fxLayout="row" fxLayoutAlign="start center" class="btn_access">

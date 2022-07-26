@@ -80,7 +80,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   private initSetup = false
   private fps
   private fpsCounter = 0;
-  private currentTime = 0;
+  public currentTime = 0;
   private cssStringVar = null
   private isRecording = false
   private frameRecevingTime = null
@@ -262,10 +262,10 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     .${this.config.videoID}-player-zoom-btns{
       z-index: 9999;
       position: absolute;
-      top: 19%;
+      top: 16%;
       left: 5px;
-      height:25%;
-      width:40px;
+      height:20%;
+      width:25px;
       padding-top: 5px;
       padding-bottom: 5px;
       border: solid 1px whitesmoke;
@@ -277,7 +277,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       width:100%;
       height:33%;
       font-weight: bold;
-      font-size: 1.5rem;
+      font-size: 0.8rem;
       color: whitesmoke;
     }  
     .${this.config.videoID}-player:fullscreen {
@@ -623,12 +623,10 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     let currenTime = this.canvasAfterReady.currentTime()
     this.progressFill.style.width = `${currenTime / this.canvasAfterReady.duration() * 100}%`;
   }
-  seekTime(time)
-  {
+  seekTime(time) {
     //time input is in seconds
-    if(this.canvasAfterReady!=null && time<=this.canvasAfterReady.duration())
-    {
-      let percentage= Math.floor(time*100/this.canvasAfterReady.duration());
+    if (this.canvasAfterReady != null && time <= this.canvasAfterReady.duration()) {
+      let percentage = Math.floor(time * 100 / this.canvasAfterReady.duration());
       this.progressFill.style.width = `${percentage}%`;
       this.canvasAfterReady.currentTime(time);
     }
@@ -639,8 +637,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     this.progressFill.style.width = `${newTime * 100}%`;
     this.canvasAfterReady.currentTime(Math.round(newTime * this.canvasAfterReady.duration()));
   }
-  getPlayerStatus()
-  {
+  getPlayerStatus() {
     if (!this.canvas.paused()) {
       return false
     } else {
@@ -973,7 +970,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       } catch (error) {
         console.log(error)
       }
-      
+
     }, 500);
 
   }

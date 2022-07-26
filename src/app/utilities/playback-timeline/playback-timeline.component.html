@@ -43,6 +43,12 @@
         </td>
         <td colspan="5">
           <div class="btn-group btn-icon btn-sm">
+            <!-- <button class="btn" (click)="onForward();" title="Dịch chuyển thời gian video về sau">
+              <cds-icon shape="rewind" status="info"></cds-icon>
+            </button> -->
+            <button class="btn" (click)="onReverse();" title="Dịch chuyển thời gian video về trước : {{step}} giây">
+              <cds-icon shape="step-forward" status="info" style="transform: rotate(180deg);"></cds-icon>
+            </button>
             <button class="btn" (click)="onPlay();" title="Xem các video">
               <cds-icon shape="play" status="success"></cds-icon>
             </button>
@@ -52,6 +58,12 @@
             <button class="btn" (click)="onRemoveVideo();" title="Xóa các video">
               <cds-icon shape="trash" status="danger"></cds-icon>
             </button>
+            <button class="btn" (click)="onForward();" title="Dịch chuyển thời gian video về sau : {{step}} giây">
+              <cds-icon shape="step-forward" status="info"></cds-icon>
+            </button>
+            <!-- <button class="btn" (click)="onForward();" title="Dịch chuyển thời gian video về sau">
+              <cds-icon shape="rewind" status="info" style="transform: rotate(180deg);"></cds-icon>
+            </button> -->
           </div>
         </td>
       </tr>

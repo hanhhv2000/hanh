@@ -194,29 +194,29 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   // public itemResize(item: GridsterItem, itemComponent: GridsterItemComponentInterface): void {
   //   console.log(itemComponent, item); // take a closer look at the gridster property;
   // }
-  private arrLiveStreams = [
-    'http://10.70.39.46:88/streams/62abf280c752d4001238f12a/stream/62abf280c752d4001238f12a.m3u8',
-    'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
-    'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
-    'http://10.70.39.46:88/streams/62abf2c3c752d4001238f133/stream/62abf2c3c752d4001238f133.m3u8',
-    'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
-    'rtsp://admin:vnpt2019@14.160.231.254:158/cam/realmonitor?channel=1&subtype=0&unicast=true&proto=Onvif',
-    'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
-    'http://10.70.39.46:88/streams/62abf2c3c752d4001238f133/stream/62abf2c3c752d4001238f133.m3u8',
-    'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
-    'rtsp://yq1:abcd$1234@14.241.248.157:1554/unicast/c43/s0/live',
-    'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
-    'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
-    'rtsp://admin:vnpt2019@14.160.231.254:163/cam/realmonitor?channel=1&subtype=0&unicast=true&proto=Onvif',
-    'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
-    'http://10.70.39.46:88/streams/62abf2c3c752d4001238f133/stream/62abf2c3c752d4001238f133.m3u8',
-    'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
-    'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
-    'http://10.70.39.46:88/streams/62abf2c3c752d4001238f133/stream/62abf2c3c752d4001238f133.m3u8',
-    'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
-    'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
+  // private arrLiveStreams = [
+  //   'http://10.70.39.46:88/streams/62abf280c752d4001238f12a/stream/62abf280c752d4001238f12a.m3u8',
+  //   'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
+  //   'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
+  //   'http://10.70.39.46:88/streams/62abf2c3c752d4001238f133/stream/62abf2c3c752d4001238f133.m3u8',
+  //   'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
+  //   'rtsp://admin:vnpt2019@14.160.231.254:158/cam/realmonitor?channel=1&subtype=0&unicast=true&proto=Onvif',
+  //   'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
+  //   'http://10.70.39.46:88/streams/62abf2c3c752d4001238f133/stream/62abf2c3c752d4001238f133.m3u8',
+  //   'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
+  //   'rtsp://yq1:abcd$1234@14.241.248.157:1554/unicast/c43/s0/live',
+  //   'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
+  //   'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
+  //   'rtsp://admin:vnpt2019@14.160.231.254:163/cam/realmonitor?channel=1&subtype=0&unicast=true&proto=Onvif',
+  //   'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
+  //   'http://10.70.39.46:88/streams/62abf2c3c752d4001238f133/stream/62abf2c3c752d4001238f133.m3u8',
+  //   'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
+  //   'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
+  //   'http://10.70.39.46:88/streams/62abf2c3c752d4001238f133/stream/62abf2c3c752d4001238f133.m3u8',
+  //   'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
+  //   'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
 
-  ]
+  // ]
   ngOnInit() {
     window.display_cam_global_this = this;
     // this.listOfPlayers.forEach(player => {
@@ -289,7 +289,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   UpdateFavoriteLayout() {
     this.subscription = this.ser.subscribe("UpdateFavoriteLayout", msg => {
       if (msg !== null || msg !== undefined) {
-        console.log(msg)
+        // console.log(msg)
         let data = msg;
         if (data.Name !== '') {
           this.saveFavorite(data);
@@ -490,11 +490,11 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         this.dashboard[i].id = i;
     }
     if (datashare.playerConfig.length > 0)
-      datashare.playerConfig.forEach(d => {
-        setTimeout(() => {
-          this.playerConfig.push(d)
-        }, 100);
-      });
+
+      setTimeout(() => {
+        this.playerConfig = datashare.playerConfig
+      }, 50);
+    // });
     else {
       this.playerConfig = Array(this.dashboard.length).fill('');
     }

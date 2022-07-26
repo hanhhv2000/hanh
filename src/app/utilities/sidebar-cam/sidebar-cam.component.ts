@@ -38,7 +38,10 @@ export class SidebarCamComponent implements OnInit {
     this.subscription = this.ser.subscribe('UpdateFavoriteLayoutComplete', data => {
       //this.th = data;
       if (data) {
-        this.refreshFavorite();
+        setTimeout(() => {
+          this.refreshFavorite();
+        }, 500);
+
       }
     })
   }
@@ -61,15 +64,15 @@ export class SidebarCamComponent implements OnInit {
     try {
       const res = await this.api.getAllFavorites();
       // console.log(res)
-      if (res.code === 1) {
+      if (res.code === 1 && res.data.length > 0) {
         res.data.forEach(d => {
           let tam = new share_layoutConfigCam();
           tam.Id = d.favoriteId;
           tam.Name = d.favoriteName;
           tam.cols = d.maxCols;
           tam.rows = d.maxRows;
-          tam.dashboard = JSON.parse(d.dashboard);
-          tam.playerConfig = JSON.parse(d.playerConfig);
+          tam.dashboard = d.dashboard === '' ? '' : JSON.parse(d.dashboard);
+          tam.playerConfig = d.playerConfig === '' ? '' : JSON.parse(d.playerConfig);
           this.username.push(tam);
         })
         this.username.sort((a, b) => (a.Name > b.Name) ? 1 : ((b.Name > a.Name) ? -1 : 0));
