@@ -188,35 +188,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     // this.modalSeqApp.open();
     this.openDialogSequence();
   }
-  // static itemInit(item: GridsterItem, itemComponent: GridsterItemComponentInterface): void {
-  //   console.info('itemInitialized', item, itemComponent);
-  // }
-  // public itemResize(item: GridsterItem, itemComponent: GridsterItemComponentInterface): void {
-  //   console.log(itemComponent, item); // take a closer look at the gridster property;
-  // }
-  // private arrLiveStreams = [
-  //   'http://10.70.39.46:88/streams/62abf280c752d4001238f12a/stream/62abf280c752d4001238f12a.m3u8',
-  //   'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
-  //   'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
-  //   'http://10.70.39.46:88/streams/62abf2c3c752d4001238f133/stream/62abf2c3c752d4001238f133.m3u8',
-  //   'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
-  //   'rtsp://admin:vnpt2019@14.160.231.254:158/cam/realmonitor?channel=1&subtype=0&unicast=true&proto=Onvif',
-  //   'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
-  //   'http://10.70.39.46:88/streams/62abf2c3c752d4001238f133/stream/62abf2c3c752d4001238f133.m3u8',
-  //   'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
-  //   'rtsp://yq1:abcd$1234@14.241.248.157:1554/unicast/c43/s0/live',
-  //   'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
-  //   'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
-  //   'rtsp://admin:vnpt2019@14.160.231.254:163/cam/realmonitor?channel=1&subtype=0&unicast=true&proto=Onvif',
-  //   'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
-  //   'http://10.70.39.46:88/streams/62abf2c3c752d4001238f133/stream/62abf2c3c752d4001238f133.m3u8',
-  //   'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
-  //   'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
-  //   'http://10.70.39.46:88/streams/62abf2c3c752d4001238f133/stream/62abf2c3c752d4001238f133.m3u8',
-  //   'http://10.70.39.46:88/streams/62abf281c752d4001238f12b/stream/62abf281c752d4001238f12b.m3u8',
-  //   'http://10.70.39.46:88/streams/62abf280c752d4001238f129/stream/62abf280c752d4001238f129.m3u8',
 
-  // ]
   ngOnInit() {
     window.display_cam_global_this = this;
     // this.listOfPlayers.forEach(player => {
@@ -224,24 +196,24 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     // })
     this.ccid.socketEventWithFilter.subscribe(data => {
       console.log(data);
-      let t = '';
-      console.log(data['value'].cameraId + '-play-btn');
-      if (data['service'] === 'HLS')
-        t = data['service'].hls['status'];
-      else
-        t = data['value'].rtsp['status'];
+      // let t = '';
+      // console.log(data['value'].cameraId + '-play-btn');
+      // if (data['service'] === 'HLS')
+      //   t = data['service'].hls['status'];
+      // else
+      //   t = data['value'].rtsp['status'];
 
-      if (t === '1' && data['service'] === 'HLS') {
-        // let nodebtn = document.getElementsByClassName(data['value'].cameraId + '-play-btn');
-        // console.log(nodebtn);
-        this.listOfPlayers.forEach(player => {
-          console.log(player['config'].videoID);
-          if (data['value'].cameraId === player['config'].videoID) {
-            player.restartPlayer();
-            console.log('đã restart luồng : ' + player['config'].videoID + '-' + player['config'].url);
-          }
-        });
-      }
+      // if (t === '1' && data['service'] === 'HLS') {
+      //   // let nodebtn = document.getElementsByClassName(data['value'].cameraId + '-play-btn');
+      //   // console.log(nodebtn);
+      //   this.listOfPlayers.forEach(player => {
+      //     console.log(player['config'].videoID);
+      //     if (data['value'].cameraId === player['config'].videoID) {
+      //       player.restartPlayer();
+      //       console.log('đã restart luồng : ' + player['config'].videoID + '-' + player['config'].url);
+      //     }
+      //   });
+      // }
       // this.IvmsPlayer.restartPlayer();
     });
 
@@ -313,7 +285,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       id = favoritelist.Id;
       str = 'Cập nhật ';
     }
-    console.log(this.playerConfig);
+    console.log(this.playerConfig, this.sharedData);
     try {
       const res = await this.api.createUpdateFavorite(id, favoritelist.Name, JSON.stringify(this.sharedData.dashboard), JSON.stringify(this.playerConfig), this.sharedData.cols, this.sharedData.rows, 1);
       //console.log(res);
@@ -337,9 +309,8 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
 
   }
   ReceiveData() {
-    // this.subscription = this.ser.currentDetail.subscribe(msg => {
     this.subscription = this.ser.subscribe('Layout', msg => {
-      // console.log(msg);
+      //  console.log(msg);
       this.ccid.listOfCurrentCCID = [];
       this.ccid.queueOfRestartingCCID = [];
       this.sharedData = msg
@@ -349,7 +320,10 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         });
       } else {
         this.onClearPreset();
+        //  setTimeout(() => {
         this.GridData(this.sharedData);
+        // }, 30);
+
       }
 
     });
@@ -483,26 +457,27 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     this.playerConfig = [];
     this.options.maxCols = datashare.cols;
     this.options.maxRows = datashare.rows;
-    this.dashboard = datashare.dashboard;
-
-    for (let i = 0; i < this.dashboard.length; i++) {
-      if (!('id' in this.dashboard[i]))
-        this.dashboard[i].id = i;
+    for (let i = 0; i < datashare.dashboard.length; i++) {
+      if (!('id' in datashare.dashboard[i]))
+        datashare.dashboard[i].id = i;
     }
     if (datashare.playerConfig.length > 0)
-
-      setTimeout(() => {
-        this.playerConfig = datashare.playerConfig
-      }, 50);
-    // });
+      // datashare.playerConfig.forEach(d => {
+      //   setTimeout(() => {
+      //     this.playerConfig.push(d);
+      //   }, 150);
+      // })
+      this.playerConfig = Array.from(datashare.playerConfig);
     else {
-      this.playerConfig = Array(this.dashboard.length).fill('');
+      this.playerConfig = Array(datashare.dashboard.length).fill('');
     }
-    // this.playerConfig = datashare.playerConfig;
+
+    this.dashboard = Array.from(datashare.dashboard);
+
     if (this.options.api) {
       this.options.api.optionsChanged();
     }
-    // console.log(this.ccid.listOfCurrentCCID);
+    console.log(this.playerConfig, datashare.playerConfig);
   }
   addCCID(config: any) {
     config.forEach(id => {
@@ -511,14 +486,26 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   onClearPreset() {
     // console.log('dashboard?')
-    this.playerConfig = [];
+    // this.listOfPlayers.forEach(player => {
+    //   this.playerConfig.forEach((d, idx) => {
+    //     if (player['config'].videoID === d.videoID) {
+    //       //player.pauseVideo();
+    //       this.rmClick(idx);
+    //       // console.log('xóa :' + d[idx])
+    //     }
+    //   })
+    // });
+    this.ccid.listOfCurrentCCID = [];
+    this.ccid.queueOfRestartingCCID = [];
     this.options.maxCols = 0;
     this.options.maxRows = 0;
     this.dashboard = [];
+    this.playerConfig = [];
+
     if (this.options.api) {
       this.options.api.optionsChanged();
     }
-
+    // console.log(this.ccid.listOfCurrentCCID, this.ccid.queueOfRestartingCCID);
   }
   onShowPreset(datashare: share_layoutConfigCam) {
     this.playerConfig = [];
@@ -672,11 +659,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     this.data = event.value;
     // console.log(this.data);
   }
-  // removeItem($event: MouseEvent | TouchEvent, item): void {
-  //   $event.preventDefault();
-  //   $event.stopPropagation();
-  //   this.dashboard.splice(this.dashboard.indexOf(item), 1);
-  // }
+
   checkValues(values: number) {
     //const result = false;
     // console.log(values);
@@ -718,9 +701,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     }
   }
   addItem(item) {
-    //   console.log(item);
-    // let so = 4;
-
     if (this.isNewItem(item) === true) {
       if (this.playerConfig[this.idx] === '') {
         this.playerConfig[this.idx] = {
@@ -790,7 +770,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.ccid.queueOfRestartingCCID[index] = '';
       this.playerConfig[index] = '';
     }
-    //console.log(this.playerConfig);
+    // console.log(this.playerConfig, this.ccid.listOfCurrentCCID, this.ccid.queueOfRestartingCCID);
   }
   // allowDrop(ev) {
   //   ev.preventDefault();

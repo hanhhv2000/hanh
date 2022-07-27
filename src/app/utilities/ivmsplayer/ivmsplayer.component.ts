@@ -100,7 +100,8 @@ export class IvmsplayerComponent implements OnInit {
   private playtimeCounter = null;
   private defaultRefreshPlayerTime = 3600000;
 
-  constructor(private el: ElementRef, private zone: NgZone, public host: ElementRef<HTMLElement>) { }
+  constructor(private el: ElementRef, private zone: NgZone, public host: ElementRef<HTMLElement>) {
+  }
 
   refreshPlayer() {
     console.log('Player has run over ' + this.defaultRefreshPlayerTime)
@@ -110,9 +111,12 @@ export class IvmsplayerComponent implements OnInit {
     }, 5000);
   }
   ngOnInit(): void {
+    console.log('-----------------------------------------------', this.config)
     this.setDefaultInput();
   }
+
   setDefaultInput() {
+
     if (this.config.autoPlay == null)
       this.config.autoPlay = false;
     if (this.config.autoRestart == null)
@@ -597,6 +601,7 @@ export class IvmsplayerComponent implements OnInit {
   }
 
   ngAfterViewInit() {
+    // console.log('-----------------------------------------------', this.config)
     this.styleSetup();
     this.uiAndLibsBinding();
     if (this.config.autoPlay) {
