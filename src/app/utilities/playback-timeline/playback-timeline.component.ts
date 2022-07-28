@@ -37,7 +37,7 @@ export class PlaybackTimelineComponent implements OnInit {
     });
   }
   timePickChange(time: any) {
-    console.log(time)
+    //  console.log(time)
     this.zone.run(() => {
       if (this.currentTimePick > 23.9) {
         this.goDate('next');
@@ -81,7 +81,7 @@ export class PlaybackTimelineComponent implements OnInit {
       if (e.deltaY < 0) {
         self.zone.run(() => {
           let res = parseFloat((self.currentTimePick + 0.1).toFixed(1))
-          console.log(res)
+          //   console.log(res)
           if (res <= 23.9)
             self.currentTimePick = res
           else {

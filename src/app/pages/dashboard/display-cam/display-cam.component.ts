@@ -463,11 +463,11 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     }
     if (datashare.playerConfig.length > 0)
       // datashare.playerConfig.forEach(d => {
-      //   setTimeout(() => {
-      //     this.playerConfig.push(d);
-      //   }, 150);
-      // })
-      this.playerConfig = Array.from(datashare.playerConfig);
+      setTimeout(() => {
+        this.playerConfig = Array.from(datashare.playerConfig);
+      }, 150);
+    //  })
+
     else {
       this.playerConfig = Array(datashare.dashboard.length).fill('');
     }

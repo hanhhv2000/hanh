@@ -100,8 +100,7 @@ export class IvmsplayerComponent implements OnInit {
   private playtimeCounter = null;
   private defaultRefreshPlayerTime = 3600000;
 
-  constructor(private el: ElementRef, private zone: NgZone, public host: ElementRef<HTMLElement>) {
-  }
+  constructor(private el: ElementRef, private zone: NgZone, public host: ElementRef<HTMLElement>) { }
 
   refreshPlayer() {
     console.log('Player has run over ' + this.defaultRefreshPlayerTime)
@@ -111,12 +110,9 @@ export class IvmsplayerComponent implements OnInit {
     }, 5000);
   }
   ngOnInit(): void {
-    console.log('-----------------------------------------------', this.config)
     this.setDefaultInput();
   }
-
   setDefaultInput() {
-
     if (this.config.autoPlay == null)
       this.config.autoPlay = false;
     if (this.config.autoRestart == null)
@@ -159,16 +155,16 @@ export class IvmsplayerComponent implements OnInit {
       display: flex;
       margin-right: 20px;
       text-align: center;
-      color: whitesmoke;
+      color: #4deeea;
     }
     .${this.config.videoID}-speed-list li {
-      color: whitesmoke;
+      color: #4deeea;
       padding: 5px;
       cursor: pointer;
     }
     .${this.config.videoID}-speed-list li:hover,
     .${this.config.videoID}-speed-list li.${this.config.videoID}-active {
-      color: whitesmoke;
+      color: #4deeea;
       font-weight: bold;
     }
     .${this.config.videoID}-time {
@@ -257,13 +253,13 @@ export class IvmsplayerComponent implements OnInit {
     .${this.config.videoID}-player-zoom-btns{
       z-index: 9999;
       position: absolute;
-      top: 16%;
+      top: 19%;
       left: 5px;
-      height:20%;
+      height:25%;
       width:25px;
       padding-top: 5px;
       padding-bottom: 5px;
-      border: solid 1px whitesmoke;
+      border: solid 1px #4deeea;
       border-radius:15px;
     }
     .${this.config.videoID}-player-zoom-btns div{
@@ -273,7 +269,7 @@ export class IvmsplayerComponent implements OnInit {
       height:33%;
       font-weight: bold;
       font-size: 0.8rem;
-      color: whitesmoke;
+      color: #4deeea;
     }   
     .${this.config.videoID}-player:fullscreen {
       padding-bottom: 100vh;
@@ -501,7 +497,7 @@ export class IvmsplayerComponent implements OnInit {
     .${this.config.videoID}-play-btn:after {
       content: "";
       position: absolute;
-      background: white;
+      background: #4deeea;
       width: 100%;
       height: 100%;
       top: 0;
@@ -560,7 +556,10 @@ export class IvmsplayerComponent implements OnInit {
   }
   uiAndLibsBinding() {
     this.canvas = document.getElementById(this.config.videoID);
-    this.panzoom = Panzoom(this.canvas)
+    this.panzoom = Panzoom(this.canvas, {
+      panOnlyWhenZoomed: true,
+      contain: "outside"
+    })
     // this.renderContext = window.nw.require("webgl-video-renderer").setupCanvas(this.canvas);
     this.renderContext = setupCanvas(this.canvas);
     // console.log(this.renderContext.gl.getSupportedExtensions());
@@ -601,7 +600,6 @@ export class IvmsplayerComponent implements OnInit {
   }
 
   ngAfterViewInit() {
-    // console.log('-----------------------------------------------', this.config)
     this.styleSetup();
     this.uiAndLibsBinding();
     if (this.config.autoPlay) {
@@ -732,171 +730,176 @@ export class IvmsplayerComponent implements OnInit {
   }
   //EVENT LISTENERS
   playVideo() {
-    console.log('Play hit!')
-    this.statusTxt = this.statusConfig.loading.text;
-    this.changeStatusIconColor('loading')
-    try {
-      this.playerStopIntentionally = false
-      let self = this;
-      this.webChimeraPlayer.onLogMessage =
-        function (level, message, format) {
-          // console.log(message);
-        }
-      this.webChimeraPlayer.onStopped =
-        function () {
-          console.log('Player has been stopped ----------------');
-          if (self.playtimeCounter != null && !self.config.isPlayback) {
-            clearInterval(self.playtimeCounter);
-            self.playtimeNumber = 0;
+    if (!this.webChimeraPlayer.playing) {
+
+      console.log('Play hit!')
+      this.statusTxt = this.statusConfig.loading.text;
+      this.changeStatusIconColor('loading')
+      try {
+        this.playerStopIntentionally = false
+        let self = this;
+        this.webChimeraPlayer.onLogMessage =
+          function (level, message, format) {
+            // console.log(message);
           }
+        this.webChimeraPlayer.onStopped =
+          function () {
+            console.log('Player has been stopped ----------------');
+            if (self.playtimeCounter != null && !self.config.isPlayback) {
+              clearInterval(self.playtimeCounter);
+              self.playtimeNumber = 0;
+            }
 
-          self.zone.run(() => {
-            self.statusTxt = self.statusConfig.end.text
-            self.changeStatusIconColor('end')
+            self.zone.run(() => {
+              self.statusTxt = self.statusConfig.end.text
+              self.changeStatusIconColor('end')
 
-          });
-          self.frameRecevingTime = null
-          if (self.frameCheckTimeout != null)
-            clearTimeout(self.frameCheckTimeout)
+            });
+            self.frameRecevingTime = null
+            if (self.frameCheckTimeout != null)
+              clearTimeout(self.frameCheckTimeout)
 
-          if (self.config.autoRestart && !self.playerStopIntentionally) {
+            if (self.config.autoRestart && !self.playerStopIntentionally) {
+              setTimeout(() => {
+                console.log(`Restart lại player ${self.config.videoID} lúc ${new Date().toString()} do sự cố mất luồng`);
+                self.restartPlayer();
+              }, 5000);
+            }
+          }
+        this.webChimeraPlayer.onPlaying =
+          function () {
+
+            if (self.playtimeCounter != null && !self.config.isPlayback) {
+              clearInterval(self.playtimeCounter);
+              self.playtimeNumber = 0;
+            }
+            self.playtimeCounter = setInterval(function () {
+              self.playtimeNumber += 1000;
+              if (self.playtimeNumber == self.defaultRefreshPlayerTime)
+                self.refreshPlayer();
+            }, 1000);
+
+            console.log('Start Playing ------------------------------------');
+            self.zone.run(() => {
+              self.statusTxt = self.statusConfig.running.text
+              self.changeStatusIconColor('running')
+            });
+            self.currentFrame = null;
+            self.previousFrame = null;
+            if (self.frameCheckTimeout != null)
+              clearTimeout(self.frameCheckTimeout)
+
             setTimeout(() => {
-              console.log(`Restart lại player ${self.config.videoID} lúc ${new Date().toString()} do sự cố mất luồng`);
-              self.restartPlayer();
-            }, 5000);
+              if (!self.config.isPlayback && self.config.autoRestart)
+                self.checkInterval();
+            }, 10000);
           }
-        }
-      this.webChimeraPlayer.onPlaying =
-        function () {
-
-          if (self.playtimeCounter != null && !self.config.isPlayback) {
-            clearInterval(self.playtimeCounter);
-            self.playtimeNumber = 0;
-          }
-          self.playtimeCounter = setInterval(function () {
-            self.playtimeNumber += 1000;
-            if (self.playtimeNumber == self.defaultRefreshPlayerTime)
-              self.refreshPlayer();
-          }, 1000);
-
-          console.log('Start Playing ------------------------------------');
-          self.zone.run(() => {
-            self.statusTxt = self.statusConfig.running.text
-            self.changeStatusIconColor('running')
-          });
-          self.currentFrame = null;
-          self.previousFrame = null;
-          if (self.frameCheckTimeout != null)
-            clearTimeout(self.frameCheckTimeout)
-
-          setTimeout(() => {
-            if (!self.config.isPlayback && self.config.autoRestart)
-              self.checkInterval();
-          }, 10000);
-        }
-      this.webChimeraPlayer.onEndReached = function () {
-        console.log('End of file');
-        if (self.config.isPlayback) {
-          self.playBtn.classList.toggle(`${self.config.videoID}-paused`);
-          self.progressFill.style.width = `100%`;
-          self.currentTime = 0;
-          self.fpsCounter = 0;
-        }
-      }
-      this.webChimeraPlayer.onFrameReady =
-        function (frame) {
-          // console.log(frame)
-          // if (self.frameRecevingTime == null)
-          if (self.isPlayerInitialized == null) {
-            self.playerPlaceholder.style.visibility = "hidden";
-            self.isPlayerInitialized = true
-          }
-          self.currentFrame = frame
-          self.frameRecevingTime = moment().valueOf();
+        this.webChimeraPlayer.onEndReached = function () {
+          console.log('End of file');
           if (self.config.isPlayback) {
-            if (!self.initSetup) {
-              self.initSetup = true
-              self.textTotal.innerHTML = self.neatTime(self.webChimeraPlayer.input.length);
-              self.fps = Math.round(self.webChimeraPlayer.input.fps)
-            }
-            self.fpsCounter += 1;
-            if (self.fpsCounter === Math.round(self.webChimeraPlayer.input.fps)) {
-              self.currentTime += 1000;
-              self.fpsCounter = 0;
-              self.updateProgress();
-            }
-          }
-          try {
-            if (self.renderContext === null || self.renderContext === undefined) { }
-            else {
-              if (self.windowHasFocus)
-                self.renderContext.render(frame, frame.width, frame.height, frame.uOffset, frame.vOffset);
-            }
-          } catch (error) {
-            console.log('Render error --------------------------------------')
-            console.log(error)
+            self.playBtn.classList.toggle(`${self.config.videoID}-paused`);
+            self.progressFill.style.width = `100%`;
+            self.currentTime = 0;
+            self.fpsCounter = 0;
           }
         }
-      this.webChimeraPlayer.onPaused =
-        function () {
-          console.log('Player đã paused do luồng bị ngừng nhưng hls vẫn chạy');
-          if (self.playtimeCounter != null && !self.config.isPlayback) {
-            clearInterval(self.playtimeCounter);
-            self.playtimeNumber = 0;
+        this.webChimeraPlayer.onFrameReady =
+          function (frame) {
+            // console.log(frame)
+            // if (self.frameRecevingTime == null)
+            if (self.isPlayerInitialized == null) {
+              self.playerPlaceholder.style.visibility = "hidden";
+              self.isPlayerInitialized = true
+            }
+            self.currentFrame = frame
+            self.frameRecevingTime = moment().valueOf();
+            if (self.config.isPlayback) {
+              if (!self.initSetup) {
+                self.initSetup = true
+                self.textTotal.innerHTML = self.neatTime(self.webChimeraPlayer.input.length);
+                self.fps = Math.round(self.webChimeraPlayer.input.fps)
+              }
+              self.fpsCounter += 1;
+              if (self.fpsCounter === Math.round(self.webChimeraPlayer.input.fps)) {
+                self.currentTime += 1000;
+                self.fpsCounter = 0;
+                self.updateProgress();
+              }
+            }
+            try {
+              if (self.renderContext === null || self.renderContext === undefined) { }
+              else {
+                if (self.windowHasFocus)
+                  self.renderContext.render(frame, frame.width, frame.height, frame.uOffset, frame.vOffset);
+              }
+            } catch (error) {
+              console.log('Render error --------------------------------------')
+              console.log(error)
+            }
+          }
+        this.webChimeraPlayer.onPaused =
+          function () {
+            console.log('Player đã paused do luồng bị ngừng nhưng hls vẫn chạy');
+            if (self.playtimeCounter != null && !self.config.isPlayback) {
+              clearInterval(self.playtimeCounter);
+              self.playtimeNumber = 0;
+            }
+          }
+        this.webChimeraPlayer.onEncounteredError =
+          function (error) {
+            console.log('vlc error', error)
+          }
+        if (this.renderContext === null || this.renderContext === undefined) {
+          bind(this.canvas, this.webChimeraPlayer, this.rendererOption);
+        }
+        if (this.config.isPlayback) {
+          if (this.currentTime > 0) {
+            this.webChimeraPlayer.play();
+            this.webChimeraPlayer.input.time = this.currentTime
+          }
+          else {
+            this.progressFill.style.width = `0%`;
+            this.webChimeraPlayer.play(this.config.url);
           }
         }
-      this.webChimeraPlayer.onEncounteredError =
-        function (error) {
-          console.log('vlc error', error)
-        }
-      if (this.renderContext === null || this.renderContext === undefined) {
-        bind(this.canvas, this.webChimeraPlayer, this.rendererOption);
-      }
-      if (this.config.isPlayback) {
-        if (this.currentTime > 0) {
-          this.webChimeraPlayer.play();
-          this.webChimeraPlayer.input.time = this.currentTime
-        }
-        else {
-          this.progressFill.style.width = `0%`;
-          this.webChimeraPlayer.play(this.config.url);
-        }
-      }
-      else
-        this.webChimeraPlayer.play(this.config.url)
+        else
+          this.webChimeraPlayer.play(this.config.url)
 
-      this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
+        this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
 
-    } catch (error) {
-      console.log(error)
+      } catch (error) {
+        console.log(error)
+      }
     }
   };
   pauseVideo() {
-    this.statusTxt = this.statusConfig.stop.text
-    this.changeStatusIconColor('stop')
-
-    if (this.frameCheckTimeout != null)
-      clearTimeout(this.frameCheckTimeout);
     if (this.webChimeraPlayer.playing) {
-      console.log('Stop hit!')
-      this.playerStopIntentionally = true;
-      if (this.config.isPlayback) {
-        this.webChimeraPlayer.stop();
-      }
-      else {
-        try {
+      this.statusTxt = this.statusConfig.stop.text
+      this.changeStatusIconColor('stop')
+
+      if (this.frameCheckTimeout != null)
+        clearTimeout(this.frameCheckTimeout);
+      if (this.webChimeraPlayer.playing) {
+        console.log('Stop hit!')
+        this.playerStopIntentionally = true;
+        if (this.config.isPlayback) {
           this.webChimeraPlayer.stop();
-          if (this.renderContext === null || this.renderContext === undefined) {
-            rendererClear(this.canvas)
+        }
+        else {
+          try {
+            this.webChimeraPlayer.stop();
+            if (this.renderContext === null || this.renderContext === undefined) {
+              rendererClear(this.canvas)
+            }
+            else
+              this.renderContext.fillBlack()
+          } catch (error) {
+            console.log(error)
           }
-          else
-            this.renderContext.fillBlack()
-        } catch (error) {
-          console.log(error)
         }
       }
+      this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
     }
-    this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
   };
   private createStyle(style: string): void {
     const styleElement = document.createElement('style');

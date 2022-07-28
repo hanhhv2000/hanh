@@ -134,7 +134,7 @@ input[type=range]::-ms-thumb {
 }
 
 .range {
-    padding: 8px;
+    padding: 6px 8px 6px 8px;
     border: solid 1px #f9ab00;
     border-radius: 5px;
 }
@@ -146,10 +146,27 @@ input[type=range]::-ms-thumb {
 .btn {
     /* color: aliceblue; */
     outline: none;
-    font-size: 8px;
-    padding: 0.05rem 0.05rem !important;
+    font-size: 10px;
+    background-color: transparent;
+    border: none;
+    padding: 0.28rem 0.5rem 0.28rem 0.5rem !important;
 }
 
-.btn>cds-icon {
-    color: aliceblue;
+/* .btn>cds-icon {
+    fill: aliceblue;
+} */
+
+.btn:hover,
+.btn>cds-icon :hover {
+    background-color: aliceblue;
 }
+
+.btn-group {
+    border: solid 1px cadetblue;
+    border-radius: 5px;
+}
+
+/* .btn, */
+/* .btn>cds-icon : {
+    color: cadetblue;
+} */

@@ -80,7 +80,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   private initSetup = false
   private fps
   private fpsCounter = 0;
-  public currentTime = 0;
+  private currentTime = 0;
   private cssStringVar = null
   private isRecording = false
   private frameRecevingTime = null
@@ -152,16 +152,16 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       display: flex;
       margin-right: 20px;
       text-align: center;
-      color: whitesmoke;
+      color: #4deeea;
     }
     .${this.config.videoID}-speed-list li {
-      color: whitesmoke;
+      color: #4deeea;
       padding: 5px;
       cursor: pointer;
     }
     .${this.config.videoID}-speed-list li:hover,
     .${this.config.videoID}-speed-list li.${this.config.videoID}-active {
-      color: whitesmoke;
+      color: #4deeea;
       font-weight: bold;
     }
     .${this.config.videoID}-time {
@@ -262,10 +262,10 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     .${this.config.videoID}-player-zoom-btns{
       z-index: 9999;
       position: absolute;
-      top: 16%;
+      top: 19%;
       left: 5px;
-      height:20%;
-      width:25px;
+      height:25%;
+      width:40px;
       padding-top: 5px;
       padding-bottom: 5px;
       border: solid 1px whitesmoke;
@@ -277,8 +277,8 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       width:100%;
       height:33%;
       font-weight: bold;
-      font-size: 0.8rem;
-      color: whitesmoke;
+      font-size: 1.5rem;
+      color: #4deeea;
     }  
     .${this.config.videoID}-player:fullscreen {
       padding-bottom: 100vh;
@@ -507,7 +507,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     .${this.config.videoID}-play-btn:after {
       content: "";
       position: absolute;
-      background: white;
+      background: #4deeea;
       width: 100%;
       height: 100%;
       top: 0;
@@ -558,7 +558,10 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   }
   uiAndLibsBinding() {
     let self = this
-    this.panzoom = Panzoom(document.getElementById(`${this.config.videoID}`))
+    this.panzoom = Panzoom(document.getElementById(`${this.config.videoID}`), {
+      panOnlyWhenZoomed: true,
+      contain: "outside"
+    })
 
     this.canvas = videojs(`${this.config.videoID}`);
     this.canvas.ready(function () {
@@ -800,35 +803,41 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     console.log(this.canvasAfterReady.duration())
   }
   playVideo() {
-    if (this.config.isPlayback) {
-      if (this.currentTime > 0) {
-        this.html5Video.currentTime = this.currentTime;
-        this.canvas.play();
+    if (this.canvas.paused()) {
+      if (this.config.isPlayback) {
+        if (this.currentTime > 0) {
+          this.html5Video.currentTime = this.currentTime;
+          this.canvas.play();
+        }
+        else {
+          this.progressFill.style.width = `0%`;
+          this.canvas.play();
+        }
       }
-      else {
-        this.progressFill.style.width = `0%`;
+      else
         this.canvas.play();
-      }
-    }
-    else
-      this.canvas.play();
 
-    this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
+      this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
+    }
+
 
   }
   pauseVideo() {
-    this.statusTxt = this.statusConfig.stop.text
-    this.changeStatusIconColor('stop')
-
-    if (this.frameCheckTimeout != null)
-      clearTimeout(this.frameCheckTimeout);
-
     if (!this.canvas.paused()) {
-      console.log('Stop hit!')
-      this.playerStopIntentionally = true;
-      this.canvas.pause()
+      this.statusTxt = this.statusConfig.stop.text
+      this.changeStatusIconColor('stop')
+
+      if (this.frameCheckTimeout != null)
+        clearTimeout(this.frameCheckTimeout);
+
+      if (!this.canvas.paused()) {
+        console.log('Stop hit!')
+        this.playerStopIntentionally = true;
+        this.canvas.pause()
+      }
+      this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
     }
-    this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
+
   };
 
   private createStyle(style: string): void {

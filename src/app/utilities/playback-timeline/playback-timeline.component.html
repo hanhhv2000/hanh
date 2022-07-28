@@ -21,51 +21,51 @@
       </div>
     </span>
   </p> -->
-  <table style="font-size: 10px;">
-    <tbody>
+  <table style="font-size: 10px; width:100%;">
+    <tbody style="width:100%;">
       <tr>
-        <td>
+        <td style="width:5%;">
           <span style="color:#488aff; margin-left: 10px;">◉</span><span
             style="font-weight: bold; color: #e08a8a;">&nbsp;Ngày:</span>
         </td>
-        <td>
+        <td style="width:10%;">
           <input id="datePicker" [(ngModel)]="currentDatePick" (ngModelChange)="datePickChange()" type="date" />
         </td>
-        <td>
+        <td style="width:10%;">
           <span style="color:#488aff; margin-right: 5px; margin-left: 15px;">◉</span><span
             *ngIf="config.isDisplayTimePickLabel"><span style="font-weight: bold; color: #e08a8a;font-size: 10px; ">Thời
               gian:</span>
             {{displayTimeLabel}}</span>
         </td>
-        <td>
-          <span style="color:#488aff; margin-right: 5px; margin-left: 15px;">◉</span><span
-            style="font-weight: bold; color: #e08a8a;">&nbsp; Điều khiển camera :</span>
-        </td>
-        <td colspan="5">
-          <div class="btn-group btn-icon btn-sm">
+        <td style="width:13%;"></td>
+        <td colspan="5" style="width:19%; text-align: center;">
+          <div class="btn-group btn-icon ">
             <!-- <button class="btn" (click)="onForward();" title="Dịch chuyển thời gian video về sau">
               <cds-icon shape="rewind" status="info"></cds-icon>
             </button> -->
             <button class="btn" (click)="onReverse();" title="Dịch chuyển thời gian video về trước : {{step}} giây">
-              <cds-icon shape="step-forward" status="info" style="transform: rotate(180deg);"></cds-icon>
+              <cds-icon shape="angle-double" status="info" solid style="transform: rotate(270deg);"></cds-icon>
             </button>
             <button class="btn" (click)="onPlay();" title="Xem các video">
-              <cds-icon shape="play" status="success"></cds-icon>
+              <cds-icon shape="play" status="success" solid></cds-icon>
             </button>
             <button class="btn" (click)="onPause();" title="Dừng các video">
-              <cds-icon shape="pause" status="info"></cds-icon>
+              <cds-icon shape="pause" status="info" solid></cds-icon>
             </button>
             <button class="btn" (click)="onRemoveVideo();" title="Xóa các video">
-              <cds-icon shape="trash" status="danger"></cds-icon>
+              <cds-icon shape="trash" status="danger" solid></cds-icon>
             </button>
             <button class="btn" (click)="onForward();" title="Dịch chuyển thời gian video về sau : {{step}} giây">
-              <cds-icon shape="step-forward" status="info"></cds-icon>
+              <cds-icon shape="angle-double" status="info" style="transform: rotate(90deg);" solid></cds-icon>
             </button>
             <!-- <button class="btn" (click)="onForward();" title="Dịch chuyển thời gian video về sau">
               <cds-icon shape="rewind" status="info" style="transform: rotate(180deg);"></cds-icon>
             </button> -->
           </div>
         </td>
+        <td style="width:13%;"></td>
+        <td style="width:30%;"></td>
+
       </tr>
     </tbody>
   </table>
@@ -80,30 +80,30 @@
         (mousemove)="onmousemove($event)" type="range" clrRange min="-1" max="24" step="0.1"> -->
       <div class="ticks">
         <span style="visibility: hidden;" class="tick">-0.1</span>
-        <span class="tick">12am</span>
-        <span class="tick">1am</span>
-        <span class="tick">2am</span>
-        <span class="tick">3am</span>
-        <span class="tick">4am</span>
-        <span class="tick">5am</span>
-        <span class="tick">6am</span>
-        <span class="tick">7am</span>
-        <span class="tick">8am</span>
-        <span class="tick">9am</span>
-        <span class="tick">10am</span>
-        <span class="tick">11am</span>
-        <span class="tick">12pm</span>
-        <span class="tick">13pm</span>
-        <span class="tick">14pm</span>
-        <span class="tick">15pm</span>
-        <span class="tick">16pm</span>
-        <span class="tick">17pm</span>
-        <span class="tick">18pm</span>
-        <span class="tick">19pm</span>
-        <span class="tick">20pm</span>
-        <span class="tick">21pm</span>
-        <span class="tick">22pm</span>
-        <span class="tick">23pm</span>
+        <span class="tick">0</span>
+        <span class="tick">1</span>
+        <span class="tick">2</span>
+        <span class="tick">3</span>
+        <span class="tick">4</span>
+        <span class="tick">5</span>
+        <span class="tick">6</span>
+        <span class="tick">7</span>
+        <span class="tick">8</span>
+        <span class="tick">9</span>
+        <span class="tick">10</span>
+        <span class="tick">11</span>
+        <span class="tick">12</span>
+        <span class="tick">13</span>
+        <span class="tick">14</span>
+        <span class="tick">15</span>
+        <span class="tick">16</span>
+        <span class="tick">17</span>
+        <span class="tick">18</span>
+        <span class="tick">19</span>
+        <span class="tick">20</span>
+        <span class="tick">21</span>
+        <span class="tick">22</span>
+        <span class="tick">23</span>
         <span style="visibility: hidden;" class="tick">24</span>
       </div>
     </div>

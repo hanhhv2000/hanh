@@ -46,6 +46,7 @@ export class PlaybackComponent implements OnInit {
   title = 'ngx-video-timeline';
   STEP_TIME = 5;
   time_step: number = 1;
+  pl: any = [];
 
   speed: number;
   canvasHeight: number;
@@ -270,11 +271,6 @@ export class PlaybackComponent implements OnInit {
     }
   }
   GridDefault() {
-    // if (this.interval) {
-    //   this.toast.info('Đang chạy tuần tự, để thực hiện việc này vui lòng tắt chạy tuần tự !', 'Thông báo', {
-    //     tapToDismiss: true
-    //   });
-    // } else {
     this.ser.transferData('Playback', true);
     this.options.maxCols = 2;
     this.options.maxRows = 2;
@@ -285,11 +281,7 @@ export class PlaybackComponent implements OnInit {
       { cols: 1, rows: 1, y: 1, x: 1, id: 3 }
     ];
     this.playerConfig = Array(this.dashboard.length).fill('');
-    // this.sharedData.dashboard = this.dashboard;
-    // this.sharedData.cols = this.options.maxCols;
-    // this.sharedData.rows = this.options.maxRows;
-    // this.sharedData.playerConfig = this.playerConfig;
-    // console.log(this.dashboard);
+
     if (this.options.api) {
       this.options.api.optionsChanged();
     }
@@ -358,6 +350,40 @@ export class PlaybackComponent implements OnInit {
       }
     });
     return isNew;
+  }
+  private async getVideoFileChange(camId: string, index: number) {
+
+    await this.refreshFileCamList(camId);
+    // console.log(this.FileCamList);
+    if (typeof this.FileCamList !== 'undefined' && this.FileCamList.length > 0) {
+      await this.refreshFileVideoList(camId, this.FileCamList[0].video_id);
+      if (this.linkVideoCam !== '') {
+
+        this.playerConfig[index] = {
+          url: this.linkVideoCam, //this.arrLiveStreams[this.idx], //          //api/cameras/status?orgId=superorg
+          videoID: camId,      //api/cameras/all?orgId=superorg
+          videoName: camId,    //api/cameras/all?orgId=superorg
+          isPlayback: true,  //false
+          autoPlay: false,    //false
+          autoRestart: false, //false
+          service: 'hls',      //hls
+          isPTZ: false,
+          start_time: this.FileCamList[0].start_time,
+          end_time: this.FileCamList[0].end_time
+        };
+      }
+      // } else
+      //   this.toast.info("Layout đã có camera !", 'Thông báo', {
+      //     tapToDismiss: true
+      //   });
+    }
+    else {
+      //this.FileCamList[0].video_id = '';
+      this.toast.info('Không có file video này ', 'Thông báo', {
+        tapToDismiss: true
+      });
+
+    }
   }
   allowDrop(ev, idx) {
     ev.preventDefault();
@@ -489,10 +515,6 @@ export class PlaybackComponent implements OnInit {
 
   }
   onFiredata(e): void {
-    // console.log(e);
-
-
-    //  let b = Date.parse(e.currentDatePick);
     this.currentDatePick = '';
     this.currentTimePick = ''
     this.currentDatePick = e.currentDatePick;
@@ -500,13 +522,23 @@ export class PlaybackComponent implements OnInit {
     //  let c = Date.parse('1/1/1999')
     this.currDate = Date.parse(e.currentDatePick + ' ' + e.currentTimePick + ':00');
     this.endDate = Date.parse(e.currentDatePick + ' ' + '23:59:00');
-    // let d = Date.parse(c);
-    // console.log(e.currentDatePick, a, b);
-    // console.log(c, d)
-    //  this.currDate = d;
-    // let timeCreate = [];
+    if (!this.chkItemArrEmpty(this.playerConfig)) {
+      console.log('empty array')
+    } else {
+      console.log(this.playerConfig);
+      this.pl = Array.from(this.playerConfig);
+      this.pl.forEach((d, idx) => {
+        this.rmClick(idx);
+        // this.playerConfig = [];
+        if (d[idx] !== '') {
+          this.getVideoFileChange(d.videoID, idx);
+        }
+      })
+      console.log(this.pl);
 
-    // let tam = new Date(timeCreate[0]);
+    }
+
+
   }
 
   padTo2Digits(num): string {
