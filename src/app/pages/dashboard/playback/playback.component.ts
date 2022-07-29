@@ -10,6 +10,7 @@ import { VideoCellType } from 'ngx-video-timeline/lib/timeline.component';
 import { ApiService } from 'src/app/services/api.service';
 import * as dayjs from 'dayjs';
 import { IvmsplayerComponent } from 'src/app/utilities/ivmsplayer/ivmsplayer.component';
+import { ɵNullViewportScroller } from '@angular/common';
 
 //import { NgxVideoTimelineComponent } from 'ngx-video-timeline';
 
@@ -45,7 +46,7 @@ export class PlaybackComponent implements OnInit {
   linkVideoCam: string;
   title = 'ngx-video-timeline';
   STEP_TIME = 5;
-  time_step: number = 1;
+  time_step: number = 5;
   pl: any = [];
 
   speed: number;
@@ -118,10 +119,11 @@ export class PlaybackComponent implements OnInit {
     // })
   }
   public refreshFileCamList(Id: string) {
+    this.FileCamList = [];
     return new Promise(async resolve => {
-      this.FileCamList = [];
+
       try {
-        const res = await this.apivideolist.searchVideo(Id, null, null, this.currDate, this.endDate);
+        const res = await this.apivideolist.searchVideo(Id, null, null, Date.parse(this.currentDatePick + ' 00:00:00'), this.endDate);
         //   console.log(res.data)
         if (res.code === 1 && res.data.length > 0) {
           const result = res.data.filter(d =>
@@ -129,17 +131,35 @@ export class PlaybackComponent implements OnInit {
           );
           //  console.log(result)
           if (result.length === 0) {
-            const rtl = res.data.filter(d =>
-              this.getCompareTwoTimes(new Date(d.start_time).toLocaleTimeString('it-IT'), this.currentTimePick + ':' + '00') === 1
-            );
-            let s = [];
-            rtl.forEach(el => {
-              s.push(this.getTimesToNumber(new Date(el.start_time).toLocaleTimeString('it-IT')));
-              //console.log(new Date(el.start_time).toLocaleTimeString('it-IT'))
-            })
-            let idx = s.indexOf(Math.min(...s));
+            // let object1Names = res.data.map(obj => obj.start_time);
+            // console.log(object1Names)
+            let t = Date.parse(this.currentDatePick + ' ' + this.currentTimePick + ':' + '00');
+
+            // const getClosestTime = (data, target) =>
+            //   data.reduce((acc, obj) =>
+            //     Math.abs(target - obj.start_time) < Math.abs(target - acc.start_time) ? obj : acc
+            //   );
+            console.log(this.getClosestTime(res.data, t))
+            this.FileCamList.push(this.getClosestTime(res.data, t));
+
+            // const rtl = res.data.filter(d =>
+            //   // this.getCompareTwoTimes(new Date(d.start_time).toLocaleTimeString('it-IT'), this.currentTimePick + ':' + '00') !== 0
+            //   // this.getTimesToNumber(this.currentTimePick + ':' + '00', 1)  this.getTimesToNumber(new Date(d.start_time).toLocaleTimeString('it-IT'), this.time_step) ||
+            //   this.getTimesToNumber(this.currentTimePick + ':' + '00', 1) > this.getTimesToNumber(new Date(d.start_time).toLocaleTimeString('it-IT'), 1)
+            // );
+            // console.log(rtl)
+            // let s = [];
+            //   res.data.forEach(el => {
+            //     let a = this.getTimesToNumber(new Date(el.start_time).toLocaleTimeString('it-IT'), this.time_step) ;
+            //     let b = this.getTimesToNumber( this.currentTimePick + ':' + '00',1);
+            //    // let tam = this.getClosest(this.getTimesToNumber( this.currentTimePick + ':' + '00',1),)
+            //    s.push(this.getTimesToNumber(new Date(el.start_time).toLocaleTimeString('it-IT'),1));
+            //     //console.log(new Date(el.start_time).toLocaleTimeString('it-IT'))
+            //  })
+
+            //let idx = s.indexOf(Math.min(...s));
             //   console.log(rtl[idx], new Date(rtl[idx].start_time).toLocaleTimeString('it-IT'));
-            this.FileCamList.push(rtl[idx]);
+            //  this.FileCamList.push(rtl[idx]);
           }
           else
             this.FileCamList = result;
@@ -161,10 +181,14 @@ export class PlaybackComponent implements OnInit {
       try {
         const res = await this.apivideolist.getPlaybackLink(cameraId, videoId);
         // console.log(res)
-        if (res.code === 1) {
+        if (res.code === 1 && res.data.length > 0) {
           this.linkVideoCam = res.data;
           //console.log()
-        }
+        } else
+          this.toast.info('Không load được file video của camera: ' + cameraId, 'Lỗi', {
+            tapToDismiss: true
+          })
+
         resolve(true);
       } catch (err) {
         this.toast.error('Lỗi load data: ' + err, 'Lỗi', {
@@ -174,6 +198,23 @@ export class PlaybackComponent implements OnInit {
       }
     });
   }
+  private getClosestValue(list, getDifference) {
+    var smallestDiff = Infinity;
+    return list.reduce(function (closestValue, currentValue, index) {
+      var newDifference = Math.abs(getDifference(currentValue));
+      if (!index) return smallestDiff = newDifference, currentValue;
+      console.log(smallestDiff)
+      return smallestDiff = Math.min(smallestDiff, newDifference), newDifference === smallestDiff ? currentValue : closestValue;
+    });
+  }
+
+  private getClosestTime(list, time) {
+    return this.getClosestValue(list, function (listValue) {
+      console.log(listValue.start_time, time, listValue.start_time - time);
+      return listValue.start_time - time;
+    });
+  }
+
   EventBtnGroup() {
     this.subscription = this.ser.subscribe("eventBtnGroup", str => {
       switch (str) {
@@ -330,7 +371,7 @@ export class PlaybackComponent implements OnInit {
       }
       else {
         //this.FileCamList[0].video_id = '';
-        this.toast.info('Không có file video này ', 'Thông báo', {
+        this.toast.info('Không có file của camera: ' + item.cameraId + '. Chọn giờ khác!', 'Thông báo', {
           tapToDismiss: true
         });
 
@@ -354,11 +395,14 @@ export class PlaybackComponent implements OnInit {
   private async getVideoFileChange(camId: string, index: number) {
 
     await this.refreshFileCamList(camId);
-    // console.log(this.FileCamList);
+    console.log(this.FileCamList, index);
     if (typeof this.FileCamList !== 'undefined' && this.FileCamList.length > 0) {
       await this.refreshFileVideoList(camId, this.FileCamList[0].video_id);
       if (this.linkVideoCam !== '') {
-
+        //  var idx = this.playerConfig.indexOf(this.playerConfig);
+        //  arr1.map(obj => arr2.find(o => o.id === obj.id) || obj);
+        // this.rmClick(index);
+        //let tam = {
         this.playerConfig[index] = {
           url: this.linkVideoCam, //this.arrLiveStreams[this.idx], //          //api/cameras/status?orgId=superorg
           videoID: camId,      //api/cameras/all?orgId=superorg
@@ -371,6 +415,7 @@ export class PlaybackComponent implements OnInit {
           start_time: this.FileCamList[0].start_time,
           end_time: this.FileCamList[0].end_time
         };
+
       }
       // } else
       //   this.toast.info("Layout đã có camera !", 'Thông báo', {
@@ -384,6 +429,7 @@ export class PlaybackComponent implements OnInit {
       });
 
     }
+    console.log(this.playerConfig)
   }
   allowDrop(ev, idx) {
     ev.preventDefault();
@@ -401,7 +447,6 @@ export class PlaybackComponent implements OnInit {
     if (this.subscription) {
       this.subscription.unsubscribe();
     }
-
   }
   onPlay(): void {
     if (this.chkItemArrEmpty(this.playerConfig)) {
@@ -522,21 +567,24 @@ export class PlaybackComponent implements OnInit {
     //  let c = Date.parse('1/1/1999')
     this.currDate = Date.parse(e.currentDatePick + ' ' + e.currentTimePick + ':00');
     this.endDate = Date.parse(e.currentDatePick + ' ' + '23:59:00');
-    if (!this.chkItemArrEmpty(this.playerConfig)) {
-      console.log('empty array')
-    } else {
-      console.log(this.playerConfig);
-      this.pl = Array.from(this.playerConfig);
-      this.pl.forEach((d, idx) => {
-        this.rmClick(idx);
-        // this.playerConfig = [];
-        if (d[idx] !== '') {
-          this.getVideoFileChange(d.videoID, idx);
-        }
-      })
-      console.log(this.pl);
+    // if (!this.chkItemArrEmpty(this.playerConfig)) {
+    //   this.toast.info('Chưa có camera để lấy file! ', 'Thông báo', {
+    //     tapToDismiss: true
+    //   });
+    // } else {
+    //   console.log(this.playerConfig);
+    //   this.pl = Array.from(this.playerConfig);
+    //   this.playerConfig.forEach((d, idx) => {
+    //     //   console.log(idx);
+    //     // this.rmClick(idx);
+    //     if (d !== null) {
+    //       this.getVideoFileChange(d.videoID, idx);
+    //     } else
+    //       console.log('abcd');
+    //   })
+    //   // console.log(this.playerConfig);
 
-    }
+    // }
 
 
   }
@@ -593,9 +641,9 @@ export class PlaybackComponent implements OnInit {
   getCompareTwoTimes(time1: any, time2: any): number {
     let t1 = time1.split(":");
     var t2 = time2.split(":");
-    //  console.log(time1, time2)
-    let toTalSeconds1 = parseInt(t1[0] * 3600 + t1[1]);
-    let toTalSeconds2 = parseInt(t2[0] * 3600 + t2[1]);
+    // console.log(time1, time2, t1, t2)
+    let toTalSeconds1 = parseInt(t1[0]) * 3600 + parseInt(t1[1]) * 60;
+    let toTalSeconds2 = parseInt(t2[0]) * 3600 + parseInt(t2[1]) * 60;
     if (toTalSeconds1 === toTalSeconds2)
       return 0;
     else if (toTalSeconds1 > toTalSeconds2)
@@ -603,11 +651,24 @@ export class PlaybackComponent implements OnInit {
     else
       return -1;
   }
-  getTimesToNumber(time1: any): number {
+  getCompareTwoTimesStepTime(time1: any, time2: any): number {
+    let t1 = time1.split(":");
+    var t2 = time2.split(":");
+    // console.log(time1, time2, t1, t2)
+    let toTalSeconds1 = parseInt(t1[0]) * 3600 + parseInt(t1[1]) * 60;
+    let toTalSeconds2 = parseInt(t2[0]) * 3600 + parseInt(t2[1]) * 60;
+    if (toTalSeconds1 === toTalSeconds2)
+      return 0;
+    else if (toTalSeconds1 > toTalSeconds2)
+      return 1;
+    else
+      return -1;
+  }
+  getTimesToNumber(time1: any, step: number): number {
     let t1 = time1.split(":");
     // var t2 = time2.split(":");
-    //  console.log(time1, time2)
-    return parseInt(t1[0] * 3600 + t1[1]);
+    console.log(time1, t1)
+    return parseInt(t1[0]) * 3600 + (parseInt(t1[1]) + step) * 60;
 
   }
   getTimeFromDate(dat: Date): string {
