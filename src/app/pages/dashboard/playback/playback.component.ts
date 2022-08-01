@@ -602,6 +602,7 @@ export class PlaybackComponent implements OnInit {
         this.rmClick(idx);
         if ((d !== null || d !== '') && d.videoID !== undefined) {
           this.getVideoFileChange(d.videoID, idx);
+          console.log(this.playerConfig);
         } else
           console.log('abcd');
       })
