@@ -136,9 +136,10 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     }
   }
   private trans_sig_button(sig: boolean) {
-    let newsig = new resize_scr();
-    newsig.tinhieu = sig;
-    this.ser.changeTinhieu(newsig);
+    // let newsig = new resize_scr();
+    // newsig.tinhieu = sig;
+    // this.ser.changeTinhieu(newsig);
+    this.ser.transferData('resizeSignal', sig);
     // console.log(newsig.tinhieu);
   }
   on_click(e: any) {
