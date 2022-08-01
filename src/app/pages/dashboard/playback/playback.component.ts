@@ -430,7 +430,7 @@ export class PlaybackComponent implements OnInit {
             videoID: camId,      //api/cameras/all?orgId=superorg
             videoName: camId,    //api/cameras/all?orgId=superorg
             isPlayback: true,  //false
-            autoPlay: true,    //false
+            autoPlay: false,    //false
             autoRestart: false, //false
             service: 'hls',      //hls
             isPTZ: false,
@@ -598,7 +598,7 @@ export class PlaybackComponent implements OnInit {
       console.log(this.playerConfig, this.chkItemArrEmpty(this.playerConfig));
       this.pl = Array.from(this.playerConfig);
       this.playerConfig.forEach((d, idx) => {
-        console.log(d.videoID);
+        //  console.log(d.videoID);
         this.rmClick(idx);
         if ((d !== null || d !== '') && d.videoID !== undefined) {
           this.getVideoFileChange(d.videoID, idx);
