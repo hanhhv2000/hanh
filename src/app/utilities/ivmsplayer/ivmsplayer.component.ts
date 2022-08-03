@@ -872,6 +872,21 @@ export class IvmsplayerComponent implements OnInit {
       }
     }
   };
+  killPlayer() {
+    return new Promise((resolve, reject) => {
+      console.log('Kill player chủ động');
+      try {
+        this.pauseVideo();
+        this.renderContext.gl.getExtension('WEBGL_lose_context').loseContext();
+        resolve(true)
+      } catch (error) {
+        console.log(error);
+        reject(false);
+        resolve(true);
+      }
+    })
+
+  }
   pauseVideo() {
     if (this.webChimeraPlayer.playing) {
       this.statusTxt = this.statusConfig.stop.text

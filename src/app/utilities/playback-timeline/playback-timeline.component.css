@@ -148,7 +148,7 @@ input[type=range]::-ms-thumb {
     outline: none;
     font-size: 10px;
     background-color: transparent;
-    border: none;
+    border: solid 1px cadetblue;
     padding: 0.28rem 0.5rem 0.28rem 0.5rem !important;
 }
 
@@ -159,12 +159,13 @@ input[type=range]::-ms-thumb {
 .btn:hover,
 .btn>cds-icon :hover {
     background-color: aliceblue;
+    font-weight: bolder;
 }
 
-.btn-group {
+/* .btn-group {
     border: solid 1px cadetblue;
     border-radius: 5px;
-}
+} */
 
 /* .btn, */
 /* .btn>cds-icon : {

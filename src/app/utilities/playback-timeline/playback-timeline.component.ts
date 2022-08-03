@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, Input, NgZone, OnInit, Output, QueryList, ViewChildren, ViewEncapsulation } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, NgZone, OnInit, Output, QueryList, ViewChild, ViewChildren, ViewEncapsulation } from '@angular/core';
 import * as moment from 'moment';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 
@@ -9,6 +9,7 @@ import { ShareDataService } from 'src/app/pages/share-data.service';
   encapsulation: ViewEncapsulation.ShadowDom
 })
 export class PlaybackTimelineComponent implements OnInit {
+  @ViewChild('tableBody') table: ElementRef;
   //@ViewChildren('input', { read: ElementRef }) verticalNavChildren!: QueryList<ElementRef>;
   @Input() config: {
     isScrollable: boolean,
@@ -172,5 +173,12 @@ export class PlaybackTimelineComponent implements OnInit {
   }
   onReverse(): void {
     this.sharedData.transferData("eventBtnGroup", "Reverse");
+  }
+  onClickTimeLine(): void {
+    let tam = {
+      currentTimePick: this.displayTimeLabel,
+      currentDatePick: this.currentDatePick
+    }
+    this.sharedData.transferData("eventBtnGroup", "TimeLine");
   }
 }

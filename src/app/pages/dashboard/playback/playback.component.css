@@ -50,3 +50,7 @@
   justify-content: center;
   margin-top: 5px;
 }
+
+.timelineBlock {
+  pointer-events: none !important;
+}
