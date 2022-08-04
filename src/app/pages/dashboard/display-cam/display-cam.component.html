@@ -1,4 +1,4 @@
-<gridster [options]="options" (drop)="drop($event,this)" (dragover)="allow_Drop($event)">
+<gridster #grdCam [options]="options" (drop)="drop($event,this)" (dragover)="allow_Drop($event)">
     <gridster-item [item]="item" *ngFor="let item of dashboard;let idx=index;" (mouseover)="ListOutHover(item.id)"
         (dragover)="allowDrop($event,idx)">
         <!-- <gridster-item class="button-holder"> -->

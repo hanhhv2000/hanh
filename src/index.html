@@ -28,6 +28,29 @@
       throw new Error('unable to locate global object');
     };
     window.globalThis = getGlobal();
+    //Thêm ngày 29/07/2022 
+    window.openFullscreen = () => {
+      let elem = document.documentElement;
+      if (elem.requestFullscreen) {
+        elem.requestFullscreen();
+      } else if (elem.webkitRequestFullscreen) {
+        elem.webkitRequestFullscreen();
+      } else if (elem.msRequestFullscreen) {
+        elem.msRequestFullscreen();
+      }
+      window.isFullScreen = true
+    }
+    window.exitFullscreen = () => {
+      if (document.exitFullscreen) {
+        document.exitFullscreen();
+      } else if (document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      } else if (document.msExitFullscreen) {
+        document.msExitFullscreen();
+      }
+      window.isFullScreen = false
+    }
+
     if (!Array.prototype.flat) {
       Object.defineProperty(Array.prototype, 'flat',
         {
@@ -52,12 +75,20 @@
         return obj
       }, {})
     }
+    var onOffFullScreen = function () {
+      if (window.isFullScreen)
+        window.exitFullscreen()
+      else
+        window.openFullscreen()
+      console.log('afsdfs')
+    }
   </script>
 
 </head>
 
 <body cds-text="body">
   <app-root></app-root>
+  <!-- <app-root (dataResize)='onOffFullScreen($event);'></app-root> -->
 </body>
 
 </html>

@@ -253,14 +253,12 @@ export class PlaybackComponent implements OnInit {
       return smallestDiff = Math.min(smallestDiff, newDifference), newDifference === smallestDiff ? currentValue : closestValue;
     });
   }
-
   private getClosestTime(list, time) {
     return this.getClosestValue(list, function (listValue) {
       console.log(listValue.start_time, time, listValue.start_time - time);
       return listValue.start_time - time;
     });
   }
-
   EventBtnGroup() {
     this.subscription = this.ser.subscribe("eventBtnGroup", str => {
       switch (str) {
@@ -310,9 +308,7 @@ export class PlaybackComponent implements OnInit {
 
   }
   GridData(datashare: share_layoutConfigCam) {
-    //console.log(datashare);
-    // this.addCCID(datashare.playerConfig);
-    // console.log(this.ccid.listOfCurrentCCID);
+
     this.playerConfig = [];
     this.options.maxCols = datashare.cols;
     this.options.maxRows = datashare.rows;
@@ -348,14 +344,6 @@ export class PlaybackComponent implements OnInit {
         this.refresh_size();
       }, 10);
     })
-    // this.subscription = this.ser.currenttinhieu.subscribe(msg => {
-    //   this.sig_resize = msg
-    //   setTimeout(() => {
-    //     this.refresh_size();
-    //   }, 10);
-
-    // });
-
   }
   refresh_size() {
     // console.log(s);
@@ -503,19 +491,19 @@ export class PlaybackComponent implements OnInit {
             }
           })
         });
-        this.refreshBtn();
+        //this.refreshBtn();
       }
-      else {
-        this.listOfPlayers.forEach(player => {
-          this.playerConfig.forEach(d => {
-            if (player['config'].videoID === d.videoID) {
-              if (player.getPlayerStatus())
-                player.pauseVideo();
-            }
-          })
-        })
-        this.refreshBtn();
-      }
+      // else {
+      //   this.listOfPlayers.forEach(player => {
+      //     this.playerConfig.forEach(d => {
+      //       if (player['config'].videoID === d.videoID) {
+      //         if (player.getPlayerStatus())
+      //           player.pauseVideo();
+      //       }
+      //     })
+      //   })
+      //   this.refreshBtn();
+      // }
 
     }
     else
@@ -611,7 +599,7 @@ export class PlaybackComponent implements OnInit {
           }
         })
       });
-      this.refreshBtn();
+      // this.refreshBtn();
     }
     else
       this.toast.info("Camera chưa được thêm vào dashboard", 'Thông báo', {
@@ -631,14 +619,6 @@ export class PlaybackComponent implements OnInit {
     //  let c = Date.parse('1/1/1999')
     this.currDate = Date.parse(e.currentDatePick + ' ' + e.currentTimePick + ':00');
     this.endDate = Date.parse(e.currentDatePick + ' ' + '23:59:00');
-    // let a = Date.parse(e.currentDatePick + ' ' + '08:05:00');
-    // let b = Date.parse(e.currentDatePick + ' ' + '08:10:00');
-    // console.log(a, b);
-    // this.timeLineBlock = true;
-
-    // if (this.chkItemArrEmpty(this.playerConfig)) {
-    // console.log(this.timeLineBlock)
-    // }
 
     if (this.chkItemArrEmpty(this.playerConfig)) {
       //  console.log(this.playerConfig, this.chkItemArrEmpty(this.playerConfig));
@@ -827,8 +807,8 @@ export class PlaybackComponent implements OnInit {
       this.ccid.queueOfRestartingCCID[index] = '';
       this.playerConfig[index] = '';
     }
-    if (!this.chkItemArrEmpty(this.playerConfig))
-      this.refreshBtn();
+    // if (!this.chkItemArrEmpty(this.playerConfig))
+    //   this.refreshBtn();
   }
   chkItemArrEmpty(arr): boolean {
     //let kq = false
