@@ -12,7 +12,7 @@
     <div [class]="config.videoID + '-player-zoom-btns'">
       <div (click)="zoomin()" title="Phóng lớn">+</div>
       <div (click)="zoomout()" title="Thu nhỏ">-</div>
-      <div (click)="resetZoom()" title="Về kích thước lúc đầu"><span style="font-size:1rem">⟳</span></div>
+      <div (click)="resetZoom()" title="Về kích thước lúc đầu"><span>⟳</span></div>
     </div>
     <div [class]="config.videoID + '-player-placeholder'">
       <img src="../../../assets/imgs/nocam.gif" (error)="changeImgSource($event, 'assets/imgs/nocam.gif')" />

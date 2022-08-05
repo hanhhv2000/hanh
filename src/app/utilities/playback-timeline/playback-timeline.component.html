@@ -75,7 +75,7 @@
     <!-- <div id="timeLine" (mouseover)='onTimelineHover()' (mouseout)='onTimelineHoverOut()'> -->
     <div id="timeLine">
       <input (wheel)="slideOnWheel($event)" [(ngModel)]="currentTimePick" (change)="timePickChange(this)" id="myrange"
-        (click)='onClickTimeLine();' type="range" min="-1" max="24" step="0.1">
+        type="range" min="-1" max="24" step="0.1">
       <!-- <input (wheel)="slideOnWheel($event)" [(ngModel)]="currentTimePick" (change)="timePickChange()" id="myrange"
         (mousemove)="onmousemove($event)" type="range" clrRange min="-1" max="24" step="0.1"> -->
       <div class="ticks">

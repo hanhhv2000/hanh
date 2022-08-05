@@ -1,4 +1,4 @@
-<div fxLayout="row" class="grid-height">
+<div #grdCamera fxLayout="row" class="grid-height">
     <gridster [options]="options" (drop)="drop($event,this)" (dragover)="allow_Drop($event)">
         <gridster-item [item]="item" *ngFor="let item of dashboard;let idx=index;" (dragover)="allowDrop($event,idx)">
             <app-ivmsplayer *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]">

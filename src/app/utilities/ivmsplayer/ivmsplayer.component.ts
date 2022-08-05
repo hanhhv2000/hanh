@@ -255,7 +255,7 @@ export class IvmsplayerComponent implements OnInit {
       position: absolute;
       top: 19%;
       left: 5px;
-      height:25%;
+      height:20%;
       width:25px;
       padding-top: 5px;
       padding-bottom: 5px;

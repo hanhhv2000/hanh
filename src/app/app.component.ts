@@ -40,9 +40,10 @@ export class AppComponent implements OnInit {
       window.nw?.Window?.get().showDevTools();
     }
     this.subscription = this.ser.subscribe('onResize', d => {
-      //console.log(d)
-      // this.emitChangeValue(d);
-      onOffFullScreen();
+      setTimeout(() => {
+        onOffFullScreen();
+      }, 100);
+
     })
 
     // Last session still valid, get latest user info and save to cache

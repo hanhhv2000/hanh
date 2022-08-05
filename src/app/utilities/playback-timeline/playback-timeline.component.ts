@@ -58,7 +58,9 @@ export class PlaybackTimelineComponent implements OnInit {
     this.emitChangeValue()
   }
   ngOnInit(): void {
-    this.currentTimePick = this.config.startTime;
+    let today = new Date();
+
+    this.currentTimePick = today.getHours();// this.config.startTime;
     this.setTimeLabel();
     // console.log(this.displayTimeLabel, this.currentDatePick)
     // console.log(this.currentDatePick);
@@ -109,15 +111,14 @@ export class PlaybackTimelineComponent implements OnInit {
   }
 
   ngAfterViewInit() {
-    this.currentTimePick = this.config.startTime;
+    let today = new Date();
+    this.currentTimePick = today.getHours();//this.config.startTime;
     this.slider = document.getElementById('timeLine') as HTMLInputElement;
     // const clrVerticalNav = this.verticalNavChildren;
     // console.log(clrVerticalNav)
     setTimeout(() => {
-      //   const rangeInput = document.getElementsByTagName("input");
-      //   //  console.log(this.slider, rangeInput);
       this.emitChangeValue();
-    }, 500);
+    }, 200);
 
 
   }

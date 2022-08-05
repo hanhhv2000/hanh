@@ -17,6 +17,7 @@ import { SequenceAppComponent } from 'src/app/utilities/modal/sequence-app/seque
 import { ConfirmComponent } from 'src/app/utilities/confirm/confirm.component';
 import { IvmsplayerComponent } from 'src/app/utilities/ivmsplayer/ivmsplayer.component';
 import { ClrDialogService } from 'clr-dialog';
+import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
 //import {Ivms}
 
 declare global {
@@ -61,6 +62,8 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   sig_resize: resize_scr;
   camList: any = [];
   idx: any;
+  box: any;
+  //urlTeam:any;
   //signal : 
   // options: GridsterConfig;
   data = [];
@@ -190,6 +193,14 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     this.openDialogSequence();
   }
 
+  arrLiveStreams: any = [
+    'rtsp://admin:Shtcam@123@14.161.44.44:554/cam/realmonitor?channel=1&subtype=0',
+    'rtsp://admin:Shtcam@123@14.161.44.44:554/cam/realmonitor?channel=3&subtype=0',
+    'rtsp://admin:Shtcam@123@14.161.44.44:554/cam/realmonitor?channel=4&subtype=0',
+    'rtsp://admin:Shtcam@123@14.161.44.44:554/cam/realmonitor?channel=6&subtype=0',
+    'rtsp://admin:Shtcam@123@14.161.44.44:554/cam/realmonitor?channel=7&subtype=0'
+  ]
+
   ngOnInit() {
     window.display_cam_global_this = this;
     // this.listOfPlayers.forEach(player => {
@@ -232,7 +243,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     if (this.interval) {
       this.stopTimer();
     }
-
+    this.box = this.grdCam.first.nativeElement;
   }
   openDialog() {
     const dialogRef = this._clrDialogService.open(SequenceComponent, { data: { content: 'abc' } });
@@ -322,9 +333,10 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         });
       } else {
         this.onClearPreset();
-        //  setTimeout(() => {
+        //setTimeout(() => {
         this.GridData(this.sharedData);
         // }, 30);
+        //  this.refreshBtnResize(this.sharedData.Id);
       }
 
     });
@@ -410,7 +422,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     this.subscription = this.ser.subscribe('resizeSignal', d => {
       setTimeout(() => {
         this.refresh_size();
-      }, 10);
+      }, 100);
     })
 
   }
@@ -464,14 +476,23 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
           if (!('id' in this.dashboard[i]))
             this.dashboard[i].id = i;
         }
-        if (datashare.playerConfig.length > 0)
+        if (datashare.playerConfig.length > 0) {
           this.playerConfig = Array.from(datashare.playerConfig);
+        }
         else {
           this.playerConfig = Array(datashare.dashboard.length).fill('');
         }
 
         if (this.options.api) {
           this.options.api.optionsChanged();
+        }
+        if (this.chkItemArrEmpty(this.playerConfig)) {
+          setTimeout(() => {
+            this.playerConfig.forEach(d => {
+              this.refreshBtnResize(d.videoID);
+            })
+          }, 500);
+
         }
         resolve(true);
       } catch (error) {
@@ -482,6 +503,15 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       //   console.log(this.playerConfig, datashare.playerConfig);
     })
 
+
+  }
+  chkItemArrEmpty(arr): boolean {
+    for (let i = 0; i < arr.length; i++) {
+      if (arr[i] !== '')
+        return true;
+    }
+    // console.log(arr)
+    return false;
 
   }
   addCCID(config: any) {
@@ -684,7 +714,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
 
       var item = JSON.parse(ev.dataTransfer.getData("item"));
       console.log(item, target);
-
       //   }
 
       // if (item.output.hls.enable && item.output.hls.status == CameraStatusEnum.running) {
@@ -693,6 +722,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         this.ccid.listOfCurrentCCID.push(item.cameraId);
         // console.log(this.ccid.listOfCurrentCCID)
       }, 100);
+      this.refreshBtnResize(item.cameraId);
       // } else {
       //   this.toast.info("Service HLS không kích hoạt", "Không xem được stream");
       // }
@@ -703,7 +733,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     if (this.isNewItem(item) === true) {
       if (this.playerConfig[index] === '') {
         this.playerConfig[index] = {
-          url: item.output.hls.link, //this.arrLiveStreams[this.idx], //item.output.hls.link,          //api/cameras/status?orgId=superorg
+          url: this.arrLiveStreams[Math.floor(Math.random() * this.arrLiveStreams.length)],// this.arrLiveStreams[this.idx], //item.output.hls.link,          //api/cameras/status?orgId=superorg
           videoID: item.cameraId,      //api/cameras/all?orgId=superorg
           videoName: item.cameraDescription,    //api/cameras/all?orgId=superorg
           isPlayback: false,  //false
@@ -723,25 +753,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         tapToDismiss: true
       });
     }
-    let t = item.cameraId + '-player-container';
-    setTimeout(() => {
-      let box = this.grdCam.first.nativeElement;
-      let tam = box.getElementsByClassName(t)[0];
-      console.log(t, box, tam.offsetHeight);
-      if (tam.offsetHeight > 500) {
-        let tam1 = box.getElementsByClassName(item.cameraId + '-player-zoom-btns');
-        console.log(tam1);
-        tam1[0].setAttribute('style', 'height:10%; width:15px;');
-      }
-    }, 200);
-    // let ta = tam.getElementsByClassName(t)
-    // let tam1 = tam[0].offsetHeight;
-    // let tam2 = tam[0].offsetWidth;
-    // console.log(tam, tam1, tam2);
-    // if (tam.length > 0)
-    //   for (let i = 0; i < tam.length; i++) {
-    //     let tam1 = tam[i].offsetHeight;
-    //     let tam2 = tam[i].offsetWidth;
+
 
   }
   isNewItem(newItem): boolean {
@@ -789,7 +801,35 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     }
     // console.log(this.playerConfig, this.ccid.listOfCurrentCCID, this.ccid.queueOfRestartingCCID);
   }
-  // allowDrop(ev) {
-  //   ev.preventDefault();
-  // }
+  refreshBtnResize(cameraId): void {
+    let t = cameraId + '-player-container';
+    let tam, tam1, tam2: any;
+    setTimeout(() => {
+      tam = this.box.getElementsByClassName(t)[0];
+      tam1 = this.box.getElementsByClassName(cameraId + '-player-zoom-btns');
+      tam2 = this.box.getElementsByClassName(cameraId + '-player-codec-txt');
+
+      // console.log(tam2);
+      console.log(tam1, tam.offsetHeight);
+      if (tam.offsetHeight <= 105) {
+        tam1[0].setAttribute('style', 'height:60%; width:20px; top:30%');
+        tam2[0].setAttribute('style', 'top: 20%; font-size: 0.8em;');
+      } else if (tam.offsetHeight < 212 && tam.offsetHeight >= 105) {
+        tam1[0].setAttribute('style', 'height:50%; width:20px; top:30%');
+        tam2[0].setAttribute('style', 'top: 18%; font-size: 0.9em;');
+      } else if (tam.offsetHeight < 320 && tam.offsetHeight >= 212) {
+        tam1[0].setAttribute('style', 'height:35%; width:25px; top:20%');
+        tam2[0].setAttribute('style', 'top: 12%; font-size: 1em;');
+      } else if (tam.offsetHeight < 430 && tam.offsetHeight > 320) {
+        tam1[0].setAttribute('style', 'height:15%; width:25px; top: 15% ');
+        tam2[0].setAttribute('style', 'top: 8%;');
+      } else if (tam.offsetHeight < 640 && tam.offsetHeight >= 430) {
+        tam1[0].setAttribute('style', 'height:15%; width:25px; top:10%');
+        tam2[0].setAttribute('style', 'top:6%');
+      } else if (tam.offsetHeight > 640) {
+        tam1[0].setAttribute('style', 'height:10%; width:25px; top:10%');
+        tam2[0].setAttribute('style', 'top:6%');
+      }
+    }, 500);
+  }
 }
