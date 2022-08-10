@@ -30,7 +30,9 @@ export class HeaderComponent implements OnInit {
   }
 
   ngAfterViewInit() {
-    this.attShape = document.getElementsByClassName('btn')[0].children;
+    setTimeout(() => {
+      this.attShape = document.getElementsByClassName('btn')[0].children;
+    }, 200);
 
   }
 

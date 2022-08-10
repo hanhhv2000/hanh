@@ -23,6 +23,9 @@
     <app-playback-timeline #playBack (dataChange)="onFiredata($event)"
         [ngClass]="{'timelineBlock': timeLineBlock === true}" [step]="STEP_TIME"></app-playback-timeline>
 </div>
+<div>
+    <button (click)="testStatus();">TEST</button>
+</div>
 
 <div fxLayout="row" fxLayoutAlign="start center" class="btn_access">
 

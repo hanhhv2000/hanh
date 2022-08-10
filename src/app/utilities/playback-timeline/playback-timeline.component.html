@@ -21,6 +21,7 @@
       </div>
     </span>
   </p> -->
+
   <table style="font-size: 10px; width:100%;">
     <tbody #tableBody style="width:100%;">
       <tr>
@@ -40,9 +41,7 @@
         <td style="width:13%;"></td>
         <td colspan="5" style="width:19%; text-align: center; ">
           <div class="btn-group btn-icon">
-            <!-- <button class="btn" (click)="onForward();" title="Dịch chuyển thời gian video về sau">
-              <cds-icon shape="rewind" status="info"></cds-icon>
-            </button> -->
+
             <button class="btn" (click)="onReverse();" title="Dịch chuyển thời gian video về trước : {{step}} giây">
               <cds-icon shape="angle-double" status="info" solid style="transform: rotate(270deg);"></cds-icon>
             </button>
@@ -58,52 +57,85 @@
             <button class="btn" (click)="onForward();" title="Dịch chuyển thời gian video về sau : {{step}} giây">
               <cds-icon shape="angle-double" status="info" style="transform: rotate(90deg);" solid></cds-icon>
             </button>
-            <!-- <button class="btn" (click)="onForward();" title="Dịch chuyển thời gian video về sau">
-              <cds-icon shape="rewind" status="info" style="transform: rotate(180deg);"></cds-icon>
-            </button> -->
+
           </div>
         </td>
-        <td style="width:13%;"></td>
-        <td style="width:30%;"></td>
+        <td style="width:13%;">
+
+        </td>
+        <td style="width:30%;">
+
+        </td>
 
       </tr>
+
     </tbody>
   </table>
+  <!-- <div fxLayout="row">
+    <clr-date-container>
+      <label>Date</label>
+      <input type="date" (clrDateChange)="datePickChange()" id="datePicker" [(ngModel)]='currentDatePick' clrDate />
+    </clr-date-container>
+    <clr-input-container>
+      <label>Thời gian</label>
+      <input clrInput id="time" />
+    </clr-input-container>
+    <clr-button-container>
+      <div class="btn-group btn-icon">
+        <button class="btn" (click)="onReverse();" title="Dịch chuyển thời gian video về trước : {{step}} giây">
+          <cds-icon shape="angle-double" status="info" solid style="transform: rotate(270deg);"></cds-icon>
+        </button>
+        <button class="btn" (click)="onPlay();" title="Xem các video">
+          <cds-icon shape="play" status="success" solid></cds-icon>
+        </button>
+        <button class="btn" (click)="onPause();" title="Dừng các video">
+          <cds-icon shape="pause" status="info" solid></cds-icon>
+        </button>
+        <button class="btn" (click)="onRemoveVideo();" title="Xóa các video">
+          <cds-icon shape="trash" status="danger" solid></cds-icon>
+        </button>
+        <button class="btn" (click)="onForward();" title="Dịch chuyển thời gian video về sau : {{step}} giây">
+          <cds-icon shape="angle-double" status="info" style="transform: rotate(90deg);" solid></cds-icon>
+        </button>
+
+      </div>
+    </clr-button-container>
+  </div> -->
 
   <div id="timeLineContainer">
     <span (click)="goDate('previous')" class="dateNavBtn">&#8249;</span>
     <!-- <div id="timeLine" (mouseover)='onTimelineHover()' (mouseout)='onTimelineHoverOut()'> -->
-    <div id="timeLine">
+    <div #timeline id="timeLine">
       <input (wheel)="slideOnWheel($event)" [(ngModel)]="currentTimePick" (change)="timePickChange(this)" id="myrange"
         type="range" min="-1" max="24" step="0.1">
       <!-- <input (wheel)="slideOnWheel($event)" [(ngModel)]="currentTimePick" (change)="timePickChange()" id="myrange"
         (mousemove)="onmousemove($event)" type="range" clrRange min="-1" max="24" step="0.1"> -->
-      <div class="ticks">
+      <div #tick class="ticks">
         <span style="visibility: hidden;" class="tick">-0.1</span>
-        <span class="tick">0</span>
-        <span class="tick">1</span>
-        <span class="tick">2</span>
-        <span class="tick">3</span>
-        <span class="tick">4</span>
-        <span class="tick">5</span>
-        <span class="tick">6</span>
-        <span class="tick">7</span>
-        <span class="tick">8</span>
-        <span class="tick">9</span>
-        <span class="tick">10</span>
-        <span class="tick">11</span>
-        <span class="tick">12</span>
-        <span class="tick">13</span>
-        <span class="tick">14</span>
-        <span class="tick">15</span>
-        <span class="tick">16</span>
-        <span class="tick">17</span>
-        <span class="tick">18</span>
-        <span class="tick">19</span>
-        <span class="tick">20</span>
-        <span class="tick">21</span>
-        <span class="tick">22</span>
-        <span class="tick">23</span>
+        <span class="tick N0">0</span>
+        <span class="tick N1">1</span>
+        <span class="tick N2">2</span>
+        <span class="tick N3">3</span>
+        <span class="tick N4">4</span>
+        <span class="tick N5">5</span>
+        <span class="tick N6">6</span>
+        <span class="tick N7">7</span>
+        <span class="tick N8">8</span>
+        <span class="tick N9">9</span>
+        <span class="tick N10">10</span>
+        <span class="tick N11">11</span>
+        <span class="tick N12">12</span>
+        <span class="tick N13">13</span>
+        <span class="tick N14">14</span>
+        <span class="tick N15">15</span>
+        <span class="tick N16">16</span>
+        <span class="tick N17">17</span>
+        <span class="tick N18">18</span>
+        <span class="tick N19">19</span>
+        <span class="tick N20">20</span>
+        <span class="tick N21">21</span>
+        <span class="tick N22">22</span>
+        <span class="tick N23">23</span>
         <span style="visibility: hidden;" class="tick">24</span>
       </div>
     </div>

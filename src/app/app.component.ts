@@ -42,7 +42,7 @@ export class AppComponent implements OnInit {
     this.subscription = this.ser.subscribe('onResize', d => {
       setTimeout(() => {
         onOffFullScreen();
-      }, 100);
+      }, 200);
 
     })
 
