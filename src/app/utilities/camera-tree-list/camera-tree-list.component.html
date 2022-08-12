@@ -4,8 +4,8 @@
       (clrExpandedChange)="nodeExpandedChange($event, group.orgId)" (click)="onNodeClick($event, group.orgId)">
       <clr-icon shape="organization"></clr-icon>
       <div>{{group.orgId}}</div>
-
-      <clr-tree-node *ngFor="let camera of group.cameras" draggable="true" (dragstart)="onDrag($event, camera)">
+      <clr-tree-node (dblclick)="ondblClick(camera.cameraId);" *ngFor="let camera of group.cameras" draggable="true"
+        (dragstart)="onDrag($event, camera)">
         <clr-icon shape="video-camera" [ngClass]="getHlsColorClass(camera)"></clr-icon>
         <div class="camera-name" [title]="camera.cameraId">{{camera.cameraId}}</div>
         <div class="status-wrapper">

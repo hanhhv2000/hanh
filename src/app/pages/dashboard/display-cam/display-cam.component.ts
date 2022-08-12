@@ -422,7 +422,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     this.subscription = this.ser.subscribe('resizeSignal', d => {
       setTimeout(() => {
         this.refresh_size();
-      }, 100);
+      }, 200);
     })
 
   }
@@ -810,7 +810,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       tam2 = this.box.getElementsByClassName(cameraId + '-player-codec-txt');
 
       // console.log(tam2);
-      console.log(tam1, tam.offsetHeight);
+      //   console.log(tam1, tam.offsetHeight);
       if (tam.offsetHeight <= 105) {
         tam1[0].setAttribute('style', 'height:60%; width:20px; top:30%');
         tam2[0].setAttribute('style', 'top: 20%; font-size: 0.8em;');
@@ -830,6 +830,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         tam1[0].setAttribute('style', 'height:10%; width:25px; top:10%');
         tam2[0].setAttribute('style', 'top:6%');
       }
-    }, 500);
+    }, 600);
   }
 }

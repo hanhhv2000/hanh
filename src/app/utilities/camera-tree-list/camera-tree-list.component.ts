@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { ShareDataService } from 'src/app/pages/share-data.service';
 
 import { ApiService } from 'src/app/services/api.service';
 
@@ -30,7 +31,7 @@ export class CameraTreeListComponent implements OnInit {
   cameraModalVisible = false;
 
   constructor(
-    private api: ApiService,
+    private api: ApiService, private ser: ShareDataService
   ) { }
 
   async ngOnInit() {
@@ -75,7 +76,6 @@ export class CameraTreeListComponent implements OnInit {
 
   getRecordingAndWsColorClass(camera: any, type: string) {
     const service = type === 'recording' ? camera.output.file : camera.output.ws;
-
     switch (service?.status) {
       case 1: return ColorClass.on;
       case 2: return ColorClass.off;
@@ -116,6 +116,10 @@ export class CameraTreeListComponent implements OnInit {
     } else {
       return false;
     }
+  }
+  ondblClick(id: string) {
+    console.log(id)
+    this.ser.transferData('sendCamDoubleClick', id);
   }
 
 }

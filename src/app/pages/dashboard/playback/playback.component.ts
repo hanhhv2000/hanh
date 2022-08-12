@@ -8,9 +8,10 @@ import { fileCamList, fileVideoList, resize_scr, share_layoutConfigCam, spiner_s
 import { ShareDataService } from '../../share-data.service';
 import { VideoCellType } from 'ngx-video-timeline/lib/timeline.component';
 import { ApiService } from 'src/app/services/api.service';
-import * as dayjs from 'dayjs';
+//import * as dayjs from 'dayjs';
 import { IvmsplayerComponent } from 'src/app/utilities/ivmsplayer/ivmsplayer.component';
 import { PlaybackTimelineComponent } from 'src/app/utilities/playback-timeline/playback-timeline.component';
+
 //import { createViewChildren } from '@angular/compiler/src/core';
 //import { ɵNullViewportScroller } from '@angular/common';
 //import {PlaybackTim}
@@ -57,7 +58,8 @@ export class PlaybackComponent implements OnInit {
   timeLineBlock = false;
   elementBtn: any;
   box: any;
-  strAlarm: string;
+  strAlarm: any = [];
+  CameraID: string = '';
 
 
   speed: number;
@@ -125,18 +127,7 @@ export class PlaybackComponent implements OnInit {
     this.EventBtnGroup();
   }
   ngAfterViewInit() {
-    // let el = this.playBack.timeline;
-    // console.log(el)
-    // let ele = el.getElementsByClassName('range');
-    //  console.log(ele)
-    // for (let i = 0; i < ele.length; i++) {
-    //   if (ele[i].children[0].shape === 'play') {
-    //     this.elementBtn = ele[i];
-    //     return;
-    //   }
-    // }
 
-    //console.log(elements);
   }
   refreshBtn() {
     if (this.elementBtn.children[0].shape === 'pause') {
@@ -149,12 +140,20 @@ export class PlaybackComponent implements OnInit {
       this.elementBtn.children[0].setAttribute('style', ' transform: rotate(180deg); transition: transform 0.5s linear;');
     }
   }
+  receiveCamDoubleClick() {
+    this.subscription = this.ser.subscribe('sendCamDoubleClick', d => {
+      this.chkEmptyLayout();
+    })
+  }
+  chkEmptyLayout() {
+
+  }
   public refreshFileCamList(Id: string) {
     this.FileCamList = [];
     return new Promise(async resolve => {
       try {
         const res = await this.apivideolist.searchVideo(Id, null, null, Date.parse(this.currentDatePick + ' 00:00:00'), this.endDate);
-        //  console.log(res.data) 
+        //  console.log(res.data)
         if (res.code === 1 && res.data.length > 0) {
           let t = Date.parse(this.currentDatePick + ' ' + this.currentTimePick + ':' + '00');
           let s = [];
@@ -189,12 +188,9 @@ export class PlaybackComponent implements OnInit {
             else
               this.FileCamList = null;
           }
-          this.convertDateToHours(res.data);
-          // }
-          // else
-          //   this.FileCamList = result[0];
-          //  console.log(result)
+
         }
+        this.convertDateToHours(res.data);
         resolve(true);
       } catch (err) {
         this.toast.error('Lỗi load data: ' + err, 'Lỗi', {
@@ -215,7 +211,7 @@ export class PlaybackComponent implements OnInit {
           this.linkVideoCam = res.data;
           //console.log()
         } else
-          this.toast.warning('Không load được file video của camera: ' + cameraId, 'Lỗi', {
+          this.toast.warning('Không load được file video của camera: ' + cameraId + '. Chọn ngày, giờ khác?', 'Thông báo', {
             tapToDismiss: true
           })
         resolve(true);
@@ -309,6 +305,7 @@ export class PlaybackComponent implements OnInit {
       });
     else {
       this.playerConfig = Array(this.dashboard.length).fill('');
+      this.pl = Array(this.dashboard.length).fill('');
     }
     // this.playerConfig = datashare.playerConfig;
     if (this.options.api) {
@@ -325,7 +322,7 @@ export class PlaybackComponent implements OnInit {
     this.subscription = this.ser.subscribe('resizeSignal', d => {
       setTimeout(() => {
         this.refresh_size();
-      }, 10);
+      }, 100);
     })
   }
   refresh_size() {
@@ -346,6 +343,7 @@ export class PlaybackComponent implements OnInit {
       { cols: 1, rows: 1, y: 1, x: 1, id: 3 }
     ];
     this.playerConfig = Array(this.dashboard.length).fill('');
+    this.pl = Array(this.dashboard.length).fill('');
 
     if (this.options.api) {
       this.options.api.optionsChanged();
@@ -401,7 +399,7 @@ export class PlaybackComponent implements OnInit {
         tapToDismiss: true
       });
     }
-    console.log(this.playerConfig, this.pl)
+    // console.log(this.playerConfig, this.pl)
   }
   isNewItem(newItem): boolean {
     let isNew = true;
@@ -440,7 +438,11 @@ export class PlaybackComponent implements OnInit {
 
       }
       else {
-
+        // console.log(this.playerConfig[index].videoID, this.pl[index])
+        // if (this.playerConfig[index].videoID === undefined && this.pl[index].videoID !== undefined)
+        //   this.CameraID = camId;
+        // else
+        //   this.CameraID = '';
         //this.playerConfig.splice(index, 1, '');
         // this.toast.info('Không có file video ' + this.strAlarm + ' này!', 'Thông báo', {
         //   tapToDismiss: true
@@ -584,23 +586,28 @@ export class PlaybackComponent implements OnInit {
           if (player['config'].videoID === d.videoID) {
             player.pauseVideo();
             this.rmClick(idx);
-            this.pl[idx] = '';
+            //  this.pl[idx] = '';
           }
         })
       });
       // this.refreshBtn();
     }
-    else
-      this.toast.info("Camera chưa được thêm vào dashboard", 'Thông báo', {
-        tapToDismiss: true
-      });
+    else {
+      if (this.chkItemArrEmpty(this.pl)) {
+        this.pl.forEach((d, idx) => {
+          // d = '';
+          this.rmClick(idx);
+        });
+      } else
+        this.toast.info("Camera chưa được thêm vào dashboard", 'Thông báo', {
+          tapToDismiss: true
+        });
+    }
   }
   onDragStart(): void {
 
   }
   async onFiredata(e) {
-    // if (!this.blockTimeLine) {
-    //   this.blockTimeLine = true;
     this.currentDatePick = '';
     this.currentTimePick = ''
     this.currentDatePick = e.currentDatePick;
@@ -608,70 +615,56 @@ export class PlaybackComponent implements OnInit {
     //  let c = Date.parse('1/1/1999')
     this.currDate = Date.parse(e.currentDatePick + ' ' + e.currentTimePick + ':00');
     this.endDate = Date.parse(e.currentDatePick + ' ' + '23:59:00');
-    let today = new Date();
-    //let hourToday = today.getHours() + ':00';
-    //console.log(this.currentTimePick, hourToday)
-    // console.log(Date.parse(e.currentDatePick + ' ' + '07:00:00'), this.endDate);
+
     if (!this.isInKillingProcess) {
-      console.log('Xử lý')
-      this.strAlarm = '';
-      this.processNewData()
-      console.log(this.strAlarm);
+      //  console.log('Xử lý')
+      this.strAlarm = [];
+      this.processNewData();
+
     }
     else
       console.log('Bỏ qua')
 
   }
+
+
   processNewData() {
-    console.log('Tiếp nhận')
+    //console.log('Tiếp nhận')
     let oldTimePick = '' + this.currentTimePick
     let oldDatePick = '' + this.currentDatePick
     let doneInitializing = 0
-    this.isInKillingProcess = true
+    this.isInKillingProcess = true;
     if (this.chkItemArrEmpty(this.playerConfig)) {
-      console.log('case1')
+      //  console.log('case1')
       let listOfPlayerToKill = [];
       this.listOfPlayers.forEach(player => {
         listOfPlayerToKill.push(player.killPlayer());
       });
-      //  this.strAlarm = '';
+
       if (listOfPlayerToKill.length > 0) {
-        Promise.all(listOfPlayerToKill).then(res => {
+        Promise.all(listOfPlayerToKill).then(tes => {
           this.pl.forEach((d, idx) => {
             if ((d !== null || d !== '') && d.videoID !== undefined) {
               doneInitializing++
               this.getVideoFileChange(d.videoID, idx).then(res => {
-                if (!res) {
-                  if (this.strAlarm === '')
-                    this.strAlarm = d.videoID
-                  else
-                    this.strAlarm = this.strAlarm + ', ' + d.videoID
-                }
-                if (this.pl.length === idx + 1) {
-                  if (this.strAlarm !== '') {
-                    this.toast.info('Không có file video : ' + this.strAlarm + '!', 'Thông báo', {
-                      tapToDismiss: true
-                    });
-                  }
-                }
-                //  console.log(res, this.strAlarm)
+
+                this.onProcessChangePlayer(res, d.videoID, idx);
+                if (this.FileCamList !== null)
+                  this.refreshBtnResize(d.videoID);
                 doneInitializing--
                 if (doneInitializing === 0) {
                   setTimeout(() => {
-                    console.log('Gọi lại process new data')
+                    //        console.log('Gọi lại process new data')
                     this.isInKillingProcess = false;
                     if (oldDatePick != this.currentDatePick || oldTimePick != this.currentTimePick)
                       this.processNewData();
                   }, 500);
                 }
-                if (this.FileCamList !== null)
-                  this.refreshBtnResize(d.videoID);
-              });
 
+              });
             }
 
           })
-
           if (doneInitializing === 0) {
             this.isInKillingProcess = false;
             if (oldDatePick != this.currentDatePick || oldTimePick != this.currentTimePick)
@@ -688,27 +681,15 @@ export class PlaybackComponent implements OnInit {
       }
     }
     else {
-      console.log('case2')
+      //   console.log('case2')
       if (this.chkItemArrEmpty(this.pl)) {
         this.pl.forEach((d, idx) => {
           if ((d !== null || d !== '') && d.videoID !== undefined) {
             doneInitializing++
-            //  setTimeout(() => {
             this.getVideoFileChange(d.videoID, d.index).then(res => {
-              if (!res) {
-                if (this.strAlarm === '')
-                  this.strAlarm = d.videoID
-                else
-                  this.strAlarm = this.strAlarm + ', ' + d.videoID
-              }
-              console.log(res, this.strAlarm)
-              if (this.pl.length === idx + 1) {
-                if (this.strAlarm !== '') {
-                  this.toast.info('Không có file video : ' + this.strAlarm + '!', 'Thông báo', {
-                    tapToDismiss: true
-                  });
-                }
-              }
+              this.onProcessChangePlayer(res, d.videoID, idx);
+              if (this.FileCamList !== null)
+                this.refreshBtnResize(d.videoID);
               doneInitializing--
               if (doneInitializing == 0) {
                 setTimeout(() => {
@@ -717,14 +698,11 @@ export class PlaybackComponent implements OnInit {
                     this.processNewData();
                 }, 500);
               }
-              if (this.FileCamList !== null)
-                this.refreshBtnResize(d.videoID);
+
             });
-
-
           }
         })
-        //             //  console.log(this.FileCamList);
+
       }
       if (doneInitializing == 0) {
         this.isInKillingProcess = false;
@@ -732,9 +710,35 @@ export class PlaybackComponent implements OnInit {
           this.processNewData();
       }
     }
-
   }
+  onProcessChangePlayer(res: any, camId: string, idx: number) {
+    // if (this.countTheObjects(this.pl) > 0) {
+    if (!res) {
+      let tam = { 'videoID': camId, 'index': idx };
+      this.strAlarm.push(tam);
+    }
 
+    if (this.strAlarm.length > 0) {
+      //  console.log(this.countTheObjects(this.pl), this.strAlarm.length)
+      if (this.countTheObjects(this.pl) === this.strAlarm.length) {
+        this.strAlarm.sort((a, b) => a.index - b.index);
+        let result = this.strAlarm.map(a => a.videoID).toString(); // chuyển sang array
+        this.toast.info('Không có file video: ' + result + '!', 'Thông báo', {
+          tapToDismiss: true
+        });
+      }
+    }
+    // }
+  }
+  countTheObjects(arr) {
+    let count = 0;
+    arr.forEach(e => {
+      if (typeof e === "object" && e !== null) {
+        count++;
+      }
+    });
+    return count;
+  }
   onClickTimeLine() {
     if (this.chkItemArrEmpty(this.playerConfig)) {
       //  console.log(this.playerConfig, this.chkItemArrEmpty(this.playerConfig));
@@ -851,7 +855,7 @@ export class PlaybackComponent implements OnInit {
   getTimesToNumber(time1: any, step: number): number {
     let t1 = time1.split(":");
     // var t2 = time2.split(":");
-    console.log(time1, t1)
+    //console.log(time1, t1)
     return parseInt(t1[0]) * 3600 + (parseInt(t1[1]) + step) * 60;
 
   }
@@ -918,28 +922,32 @@ export class PlaybackComponent implements OnInit {
           tam2[0].setAttribute('style', 'top:6%');
         }
       }
-    }, 800);
+    }, 600);
   }
   private convertDateToHours(data: any) {
     let arrTime = [];
-    data.forEach(d => {
-      let t = new Date(d.start_time)
-      let time = t.getHours();
-      arrTime.push(time);
-    })
-    let uniqueArray = arrTime.filter(function (item, pos, self) {
-      return self.indexOf(item) == pos;
-    }); // remove duplicate
-    //  console.log(uniqueArray);
+    let uniqueArray = [];
+    if (data.length > 0) {
+      data.forEach(d => {
+        let t = new Date(d.start_time)
+        let time = t.getHours();
+        arrTime.push(time);
+      })
+      uniqueArray = arrTime.filter(function (item, pos, self) {
+        return self.indexOf(item) == pos;
+      }); // remove duplicate
+      //  console.log(uniqueArray);
+    }
+
     this.ser.transferData('arrPlayerTime', uniqueArray);
   }
   testStatus() {
     this.listOfPlayers.forEach(player => {
-      // this.playerConfig.forEach(d => {
-      //   if (player['config'].videoID === d.videoID) {
-      console.log(player.config.videoID, player.getPlayerStatus());
-      //  }
-      // })
+      this.playerConfig.forEach(d => {
+        if (player['config'].videoID === d.videoID) {
+          console.log(player.config.videoID, player.getPlayerStatus());
+        }
+      })
     });
   }
 }

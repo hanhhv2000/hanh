@@ -70,9 +70,9 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     this.refresh_navbar();
     this.playback();
     this.live();
-    setTimeout(() => {
-      this.refresh_btn();
-    }, 200);
+    // setTimeout(() => {
+    this.refresh_btn();
+    // }, 200);
 
     this.subscription = this.ser.subscribe("transferTimer", msg => {
       this.collapsed = msg
@@ -87,7 +87,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     const groupHeaderHeight = clrVerticalNav.getElementsByClassName('nav-group-content')[0].offsetHeight;
     const navToggleButtons = clrVerticalNav.getElementsByClassName('nav-trigger');
     let groupCount = clrVerticalNavGroups.length;
-    // console.log(navToggleButtons);
+    // console.log(clrVerticalNav);
     // console.log('groupHeaderHeight: ' + groupHeaderHeight);
     if (navToggleButtons.length > 0) {
       groupCount++;
@@ -107,8 +107,10 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
   }
 
   refresh_btn() {
-    const el = document.getElementsByTagName("CLR-VERTICAL-NAV")[0];
-    const tam = el.getElementsByTagName("BUTTON")[0];
+    const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
+    // const el = document.getElementsByTagName("CLR-VERTICAL-NAV")[0];
+    const tam = clrVerticalNav.getElementsByTagName("BUTTON")[0];
+    //   console.log(tam);
     tam.addEventListener('click', this.on_click.bind(this));
     // tam1.addEventListener('click', this.on_clickIcon.bind(this));
   }
@@ -136,27 +138,27 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     }
   }
   private trans_sig_button(sig: boolean) {
-    // let newsig = new resize_scr();
-    // newsig.tinhieu = sig;
-    // this.ser.changeTinhieu(newsig);
     this.ser.transferData('resizeSignal', sig);
-    // console.log(newsig.tinhieu);
   }
   on_click(e: any) {
-    console.log(e.target.className);
-    let treenode = document.getElementsByClassName(e.target.className);
-    if (e.target.className === 'nav-trigger-icon') {
-      this.type = treenode[0].parentElement.getAttribute('aria-expanded');
-    }
-    else
-      this.type = treenode[0].getAttribute('aria-expanded');
-    //  console.log(this.type);
-    if (this.type === 'true') {
+    // console.log(e.target.className);
+    setTimeout(() => {
       this.trans_sig_button(true);
-    }
-    else {
-      this.trans_sig_button(false);
-    }
+    }, 200);
+
+    // let treenode = document.getElementsByClassName(e.target.className);
+    // if (e.target.className === 'nav-trigger-icon') {
+    //   this.type = treenode[0].parentElement.getAttribute('aria-expanded');
+    // }
+    // else
+    //   this.type = treenode[0].getAttribute('aria-expanded');
+    // //  console.log(this.type);
+    // if (this.type === 'true') {
+    //   this.trans_sig_button(true);
+    // }
+    // else {
+    //   this.trans_sig_button(false);
+    // }
   }
   on_clickIcon(e: any) {
     //console.log(e.target.className);

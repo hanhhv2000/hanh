@@ -557,8 +557,8 @@ export class IvmsplayerComponent implements OnInit {
   uiAndLibsBinding() {
     this.canvas = document.getElementById(this.config.videoID);
     this.panzoom = Panzoom(this.canvas, {
-      panOnlyWhenZoomed: true,
-      contain: "outside"
+      // panOnlyWhenZoomed: true,
+      // contain: "outside"
     })
     // this.renderContext = window.nw.require("webgl-video-renderer").setupCanvas(this.canvas);
     this.renderContext = setupCanvas(this.canvas);

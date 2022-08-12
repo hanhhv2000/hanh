@@ -29,6 +29,7 @@ import '@cds/core/tag/register.js';
 import '@clr/icons';
 import { ToastrModule } from 'ngx-toastr';
 import { AutofocusDirective } from './pages/autofocus.directive';
+//import { CamidshowComponent } from './pages/camidshow/camidshow.component';
 // import { PlaybackComponent } from './pages/playback/playback.component';
 // import { SidebarplaybackComponent } from './pages/utilities/playback/sidebarplayback/sidebarplayback.component';
 
@@ -40,6 +41,7 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     AppComponent,
     LoginComponent,
     AutofocusDirective,
+    // CamidshowComponent,
     // PlaybackComponent,
     // SidebarplaybackComponent,
   ],

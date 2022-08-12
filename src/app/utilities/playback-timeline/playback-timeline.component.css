@@ -16,6 +16,7 @@ input[type=range] {
     margin: 0;
     width: 100%;
     background: transparent;
+    outline: none;
 }
 
 input[type=range]::-webkit-slider-runnable-track {

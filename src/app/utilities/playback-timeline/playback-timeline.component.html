@@ -106,8 +106,8 @@
     <span (click)="goDate('previous')" class="dateNavBtn">&#8249;</span>
     <!-- <div id="timeLine" (mouseover)='onTimelineHover()' (mouseout)='onTimelineHoverOut()'> -->
     <div #timeline id="timeLine">
-      <input (wheel)="slideOnWheel($event)" [(ngModel)]="currentTimePick" (change)="timePickChange(this)" id="myrange"
-        type="range" min="-1" max="24" step="0.1">
+      <input (wheel)="slideOnWheel($event)" [(ngModel)]="currentTimePick" (change)="timePickChange($event)" id="myrange"
+        type="range" min="-1" max="24" step="0.1" [disabled]="timeLineStatus">
       <!-- <input (wheel)="slideOnWheel($event)" [(ngModel)]="currentTimePick" (change)="timePickChange()" id="myrange"
         (mousemove)="onmousemove($event)" type="range" clrRange min="-1" max="24" step="0.1"> -->
       <div #tick class="ticks">
