@@ -1,10 +1,11 @@
 /// <reference types="@types/dom-mediacapture-record" />
 
-import { Component, ElementRef, Input, OnInit, NgZone } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, NgZone, Output, EventEmitter } from '@angular/core';
 import { setupCanvas } from '../../../assets/web-gl-render.js';
 import { bind, getFps, rendererClear } from '../../../assets/wcjs-render.js';
 import * as moment from 'moment';
 import fixWebmDuration from "fix-webm-duration";
+//import { ShareDataService } from 'src/app/pages/share-data.service.js';
 declare var Panzoom
 @Component({
   selector: 'app-ivmsplayer',
@@ -12,7 +13,7 @@ declare var Panzoom
   styleUrls: ['./ivmsplayer.component.css']
 })
 export class IvmsplayerComponent implements OnInit {
-
+  @Output('fullScreen') fullScreen = new EventEmitter<any>();
   @Input() config: {
     url: string,
     videoID: string,
@@ -557,8 +558,8 @@ export class IvmsplayerComponent implements OnInit {
   uiAndLibsBinding() {
     this.canvas = document.getElementById(this.config.videoID);
     this.panzoom = Panzoom(this.canvas, {
-      // panOnlyWhenZoomed: true,
-      // contain: "outside"
+      panOnlyWhenZoomed: true,
+      contain: "outside"
     })
     // this.renderContext = window.nw.require("webgl-video-renderer").setupCanvas(this.canvas);
     this.renderContext = setupCanvas(this.canvas);
@@ -661,9 +662,12 @@ export class IvmsplayerComponent implements OnInit {
   }
   private launchIntoFullscreen() {
     let container = document.querySelector(`.${this.config.videoID}-player-container`);
-
+    // console.log(`${this.config.videoID}`)
+    this.fullScreen.emit(`${this.config.videoID}`);
+    //  this.ser.transferData('fullScreen', JSON.stringify(`${this.config.videoID}`));
     if (container.requestFullscreen) {
       container.requestFullscreen();
+
     } else if ((container as any).mozRequestFullScreen) {
       (container as any).mozRequestFullScreen();
     } else if ((container as any).webkitRequestFullscreen) {
@@ -677,6 +681,9 @@ export class IvmsplayerComponent implements OnInit {
     }
   }
   private exitFullscreen() {
+    // this.ser.transferData('fullScreen', '');
+    // let container = document.querySelector(`.${this.config.videoID}-player-container`);
+    this.fullScreen.emit(`${this.config.videoID}`);
     let self = <any>document;
     if (self.exitFullscreen) {
       self.exitFullscreen();

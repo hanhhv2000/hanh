@@ -9,7 +9,6 @@ import { ToastrService } from 'ngx-toastr';
 import { FloatingActionButton } from 'ng-floating-action-menu';
 import { LayoutComponent } from 'src/app/utilities/modal/layout/layout.component';
 import { AuthService } from 'src/app/services/auth.service';
-//import { PresetComponent } from 'src/app/utilities/modal/preset/preset.component';
 import { DialogService } from 'src/app/services/dialog.service';
 import { CamStatusManagerService } from 'src/app/services/cam-status-manager.service';
 import { SequenceComponent } from 'src/app/utilities/modal/sequence/sequence.component';
@@ -17,7 +16,7 @@ import { SequenceAppComponent } from 'src/app/utilities/modal/sequence-app/seque
 import { ConfirmComponent } from 'src/app/utilities/confirm/confirm.component';
 import { IvmsplayerComponent } from 'src/app/utilities/ivmsplayer/ivmsplayer.component';
 import { ClrDialogService } from 'clr-dialog';
-import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
+
 //import {Ivms}
 
 declare global {
@@ -134,6 +133,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   resize: resize_scr;
   sig: spiner_sig;
   lst: share_layoutConfigCam;
+  camid: string;
 
   options: GridsterConfig = {
     gridType: GridType.Fit,
@@ -238,12 +238,30 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     this.GridDefault();
     this.UpdateFavoriteLayout();
     this.DeleteFavoriteLayout();
+    this.refreshFullScreen();
     // console.log('abc');
 
     if (this.interval) {
       this.stopTimer();
     }
     this.box = this.grdCam.first.nativeElement;
+  }
+  refreshFullScreen() {
+    this.subscription = this.ser.subscribe('fullScreen', d => {
+      console.log(d);
+      // if (d !== '') {
+      setTimeout(() => {
+        this.refreshBtnResize(d);
+      }, 500);
+
+    })
+  }
+  onfullScreen(e: any) {
+    //  console.log(e);
+    // this.refreshBtnResize(e);
+    //  setTimeout(() => {
+    this.refreshBtnResize(e);
+    //  }, 500);
   }
   openDialog() {
     const dialogRef = this._clrDialogService.open(SequenceComponent, { data: { content: 'abc' } });
@@ -713,7 +731,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     } else {
 
       var item = JSON.parse(ev.dataTransfer.getData("item"));
-      console.log(item, target);
+      // console.log(item, target);
       //   }
 
       // if (item.output.hls.enable && item.output.hls.status == CameraStatusEnum.running) {
@@ -808,9 +826,8 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       tam = this.box.getElementsByClassName(t)[0];
       tam1 = this.box.getElementsByClassName(cameraId + '-player-zoom-btns');
       tam2 = this.box.getElementsByClassName(cameraId + '-player-codec-txt');
-
       // console.log(tam2);
-      //   console.log(tam1, tam.offsetHeight);
+      console.log(tam1, tam.offsetHeight);
       if (tam.offsetHeight <= 105) {
         tam1[0].setAttribute('style', 'height:60%; width:20px; top:30%');
         tam2[0].setAttribute('style', 'top: 20%; font-size: 0.8em;');
@@ -820,15 +837,19 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       } else if (tam.offsetHeight < 320 && tam.offsetHeight >= 212) {
         tam1[0].setAttribute('style', 'height:35%; width:25px; top:20%');
         tam2[0].setAttribute('style', 'top: 12%; font-size: 1em;');
-      } else if (tam.offsetHeight < 430 && tam.offsetHeight > 320) {
-        tam1[0].setAttribute('style', 'height:15%; width:25px; top: 15% ');
+      } else if (tam.offsetHeight < 430 && tam.offsetHeight >= 320) {
+        tam1[0].setAttribute('style', 'height:18%; width:25px; top: 15% ');
         tam2[0].setAttribute('style', 'top: 8%;');
-      } else if (tam.offsetHeight < 640 && tam.offsetHeight >= 430) {
+      } else if (tam.offsetHeight < 641 && tam.offsetHeight >= 430) {
         tam1[0].setAttribute('style', 'height:15%; width:25px; top:10%');
         tam2[0].setAttribute('style', 'top:6%');
-      } else if (tam.offsetHeight > 640) {
+      } else if (tam.offsetHeight < 650 && tam.offsetHeight >= 641) {
         tam1[0].setAttribute('style', 'height:10%; width:25px; top:10%');
         tam2[0].setAttribute('style', 'top:6%');
+      }
+      else if (tam.offsetHeight >= 650) {
+        tam1[0].setAttribute('style', 'height:9%; width:25px; top:9%');
+        tam2[0].setAttribute('style', 'top:5%;');
       }
     }, 600);
   }

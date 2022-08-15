@@ -117,9 +117,9 @@ export class CameraTreeListComponent implements OnInit {
       return false;
     }
   }
-  ondblClick(id: string) {
-    console.log(id)
-    this.ser.transferData('sendCamDoubleClick', id);
+  ondblClick(camera: any) {
+    //console.log(event)
+    this.ser.transferData('sendCamDoubleClick', JSON.stringify(camera));
   }
 
 }

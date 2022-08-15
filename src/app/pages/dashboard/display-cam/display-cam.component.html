@@ -2,7 +2,8 @@
     <gridster-item [item]="item" *ngFor="let item of dashboard;let idx=index;" (mouseover)="ListOutHover(item.id)"
         (dragover)="allowDrop($event,idx)">
         <!-- <gridster-item class="button-holder"> -->
-        <app-ivmsplayer *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]">
+        <app-ivmsplayer *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
+            (fullScreen)="onfullScreen($event)">
 
         </app-ivmsplayer>
         <!-- <app-ivmsplayer-videojs></app-ivmsplayer-videojs> -->
