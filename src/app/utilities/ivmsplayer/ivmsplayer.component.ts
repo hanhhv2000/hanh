@@ -14,6 +14,7 @@ declare var Panzoom
 })
 export class IvmsplayerComponent implements OnInit {
   @Output('fullScreen') fullScreen = new EventEmitter<any>();
+  @Output('downloadVideo') downloadVideo = new EventEmitter<any>();
   @Input() config: {
     url: string,
     videoID: string,
@@ -419,6 +420,13 @@ export class IvmsplayerComponent implements OnInit {
       margin-right:15px;
     }
     .${this.config.videoID}-snapshot-btn
+    {
+      width: ${this.controlIconSize};
+      height: ${this.controlIconSize};  
+      cursor: pointer; 
+      margin-left: 15px;  
+    }
+    .${this.config.videoID}-download-btn
     {
       width: ${this.controlIconSize};
       height: ${this.controlIconSize};  
@@ -1058,12 +1066,9 @@ export class IvmsplayerComponent implements OnInit {
   snapshotTakingFromRecord() {
     if (this.webChimeraPlayer.playing) {
       this.snapshotBtn.classList.add(`${this.config.videoID}-snapshot-btn-shake`);
-
       console.log('Taking SnapShot ------------------------------');
-
       let videoStream = this.canvas.captureStream(24);
       let mediaRecorder = new MediaRecorder(videoStream);
-
       let self = this;
       let recordedChunk = [];
       mediaRecorder.ondataavailable = function (e) {
@@ -1111,6 +1116,9 @@ export class IvmsplayerComponent implements OnInit {
         this.snapshotBtn.classList.remove(`${this.config.videoID}-snapshot-btn-shake`);
       }, 500);
     }
+  }
+  onDownloadVideo() {
+    this.downloadVideo.emit(`${this.config.videoID}`);
   }
   changeImgSource(event, newSrc) {
     event.target.src = newSrc;

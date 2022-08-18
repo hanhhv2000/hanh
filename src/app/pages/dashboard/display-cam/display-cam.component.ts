@@ -139,13 +139,8 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     gridType: GridType.Fit,
     margin: 2,
     setGridSize: true,
-    // fixedRowHeight: 237,
-    // fixedColWidth: 40,
-    // itemResizeCallback: this.itemResize.bind(this),
-    //initCallback: DisplayCamComponent.itemInit,
     enableEmptyCellDrop: true,
     dropOverItems: false,
-    //  emptyCellDropCallback: this.drop,
     enableEmptyCellClick: true,
     useTransformPositioning: true,
     displayGrid: 'always',
@@ -234,11 +229,11 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     //  console.log(`Current route: ${this.router.url}`);
     this.ReceiveData();
     this.ReceivePreset();
-    this.GridResize();
     this.GridDefault();
+    this.GridResize();
     this.UpdateFavoriteLayout();
     this.DeleteFavoriteLayout();
-    this.refreshFullScreen();
+    // this.refreshFullScreen();
     // console.log('abc');
 
     if (this.interval) {
@@ -436,20 +431,20 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     });
   }
   GridResize() {
-
-    this.subscription = this.ser.subscribe('resizeSignal', d => {
-      setTimeout(() => {
-        this.refresh_size();
-      }, 200);
+    this.subscription = this.ser.subscribe('resizeSignalLive', d => {
+      //   console.log(d);
+      if (d) {
+        setTimeout(() => {
+          this.refresh_size();
+        }, 300);
+      }
     })
 
   }
   refresh_size() {
-    // console.log(s);
-    this.options.api.resize();
-    if (this.options.api) {
-      this.options.api.optionsChanged();
-    }
+    if (this.options.api)
+      this.options.api.resize();
+    this.changedOptions();
   }
   GridDefault() {
     if (this.interval) {
@@ -468,17 +463,12 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       ];
 
       this.playerConfig = Array(this.dashboard.length).fill('');
-      // this.sharedData.dashboard = this.dashboard;
-      // this.sharedData.cols = this.options.maxCols;
-      // this.sharedData.rows = this.options.maxRows;
-      // this.sharedData.playerConfig = this.playerConfig;
       this.ser.transferData('Live', true);
-      if (this.options.api) {
-        this.options.api.optionsChanged();
-      }
+      this.changedOptions();
       // console.log(this.dashboard)
     }
   }
+
   GridData(datashare: share_layoutConfigCam) {
     // console.log(datashare);
     this.addCCID(datashare.playerConfig);
@@ -501,9 +491,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
           this.playerConfig = Array(datashare.dashboard.length).fill('');
         }
 
-        if (this.options.api) {
-          this.options.api.optionsChanged();
-        }
+        this.changedOptions();
         if (this.chkItemArrEmpty(this.playerConfig)) {
           setTimeout(() => {
             this.playerConfig.forEach(d => {
@@ -516,7 +504,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       } catch (error) {
         console.log(error);
         reject(false);
-        resolve(true);
+        // resolve(true);
       }
       //   console.log(this.playerConfig, datashare.playerConfig);
     })
@@ -545,9 +533,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     this.dashboard = [];
     this.playerConfig = [];
 
-    if (this.options.api) {
-      this.options.api.optionsChanged();
-    }
+    this.changedOptions();
     // console.log(this.ccid.listOfCurrentCCID, this.ccid.queueOfRestartingCCID);
   }
   onShowPreset(datashare: share_layoutConfigCam) {
@@ -567,9 +553,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     this.addCCID(datashare.playerConfig);
     //  this.changedOptions();
     // console.log(this.dashboard, this.playerConfig);
-    if (this.options.api) {
-      this.options.api.optionsChanged();
-    }
+    this.changedOptions();
 
   }
 
@@ -702,7 +686,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     this.data = event.value;
     // console.log(this.data);
   }
-
   checkValues(values: number) {
     //const result = false;
     // console.log(values);
@@ -731,9 +714,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     } else {
 
       var item = JSON.parse(ev.dataTransfer.getData("item"));
-      // console.log(item, target);
-      //   }
-
       // if (item.output.hls.enable && item.output.hls.status == CameraStatusEnum.running) {
       setTimeout(() => {
         this.addItem(item, target.idx);

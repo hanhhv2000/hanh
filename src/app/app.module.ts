@@ -12,6 +12,7 @@ import { SharedModule } from './shared/shared.module';
 import { UtilitiesModule } from './utilities/utilities.module';
 import { ModalModule } from 'angular-custom-modal';
 import { AppConfigService } from './services/app-config.service';
+import { NgxVideoTimelineModule } from 'ngx-video-timeline';
 
 // AFTER: import the ClarityIcons API and any icon shapes you need
 import {
@@ -61,6 +62,7 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
       preventDuplicates: true,
     }),
     ModalModule,
+    NgxVideoTimelineModule
   ],
   providers: [
     {

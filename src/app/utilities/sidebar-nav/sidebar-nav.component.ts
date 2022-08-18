@@ -73,7 +73,6 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     // setTimeout(() => {
     this.refresh_btn();
     // }, 200);
-
     this.subscription = this.ser.subscribe("transferTimer", msg => {
       this.collapsed = msg
     })
@@ -110,41 +109,38 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
     // const el = document.getElementsByTagName("CLR-VERTICAL-NAV")[0];
     const tam = clrVerticalNav.getElementsByTagName("BUTTON")[0];
-    //   console.log(tam);
+    // console.log(tam);
     tam.addEventListener('click', this.on_click.bind(this));
     // tam1.addEventListener('click', this.on_clickIcon.bind(this));
   }
-  private change_node() {
-    let node = document.getElementsByClassName('clr-treenode-caret-icon');
-    let treenode = document.getElementsByClassName('clr-tree-node-content-container');
-    let btnnode = document.getElementsByClassName('clr-treenode-caret');
-    let divnode = document.getElementsByClassName('clr-treenode-content');
-
-    // for (var i = 0; i < node.length; i++) {
-    //   btnnode[i].setAttribute('style', 'height:28px');
-    //   divnode[i].setAttribute('style', 'height:28px');
-    //   treenode[i].setAttribute('style', 'height:28px');
-    //   btnnode[i].addEventListener('click', this.btn_onclick.bind(this));
-    // }
-  }
-  public btn_onclick(event: any) {
-    let tree_node = document.getElementsByClassName('node_children');
-    for (let i = 0; i < tree_node.length; i++) {
-      tree_node[i].setAttribute('style', 'height: 28px');
-      const t = tree_node[i].getElementsByTagName("div");
-      for (let j = 0; j < t.length - 1; j++) {
-        t[j].setAttribute('style', 'height: 28px');
-      }
-    }
-  }
+  // private change_node() {
+  //   let node = document.getElementsByClassName('clr-treenode-caret-icon');
+  //   let treenode = document.getElementsByClassName('clr-tree-node-content-container');
+  //   let btnnode = document.getElementsByClassName('clr-treenode-caret');
+  //   let divnode = document.getElementsByClassName('clr-treenode-content');
+  // }
+  // public btn_onclick(event: any) {
+  //   let tree_node = document.getElementsByClassName('node_children');
+  //   for (let i = 0; i < tree_node.length; i++) {
+  //     tree_node[i].setAttribute('style', 'height: 28px');
+  //     const t = tree_node[i].getElementsByTagName("div");
+  //     for (let j = 0; j < t.length - 1; j++) {
+  //       t[j].setAttribute('style', 'height: 28px');
+  //     }
+  //   }
+  // }
   private trans_sig_button(sig: boolean) {
     this.ser.transferData('resizeSignal', sig);
   }
   on_click(e: any) {
     // console.log(e.target.className);
-    setTimeout(() => {
-      this.trans_sig_button(true);
-    }, 200);
+    //  setTimeout(() => {
+    if (this.prst)
+      this.ser.transferData('resizeSignalLive', true);
+    else
+      this.ser.transferData('resizeSignalPlayBack', false);
+    //this.trans_sig_button(true);
+    //  }, 300);
 
     // let treenode = document.getElementsByClassName(e.target.className);
     // if (e.target.className === 'nav-trigger-icon') {
