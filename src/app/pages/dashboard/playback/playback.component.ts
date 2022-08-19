@@ -165,7 +165,7 @@ export class PlaybackComponent implements OnInit {
     return new Promise(async resolve => {
       try {
         const res = await this.apivideolist.searchVideo(Id, null, null, Date.parse(this.currentDatePick + ' 00:00:00'), this.endDate);
-        //  console.log(res.data)
+        // console.log(res.data)
         if (res.code === 1 && res.data.length > 0) {
           let t = Date.parse(this.currentDatePick + ' ' + this.currentTimePick + ':' + '00');
           let s = [];
@@ -389,8 +389,9 @@ export class PlaybackComponent implements OnInit {
               autoRestart: false, //false
               service: 'hls',      //hls
               isPTZ: false,
-              start_time: this.FileCamList.start_time,
-              end_time: this.FileCamList.end_time
+              codec: item.output.hls.config.codec == undefined ? 'H264' : item.output.hls.config.codec,
+              // start_time: this.FileCamList.start_time,
+              // end_time: this.FileCamList.end_time
             };
             this.pl[index] = { 'videoID': item.cameraId, 'index': index, 'url_download': this.FileCamList.url_download };
           } else
@@ -648,9 +649,10 @@ export class PlaybackComponent implements OnInit {
       if (listOfPlayerToKill.length > 0) {
         Promise.all(listOfPlayerToKill).then(tes => {
           doneInitializing = this.onProcessChangePlayer(oldTimePick, oldDatePick, doneInitializing);
+          // console.log(doneInitializing);
           if (doneInitializing === 0) {
             this.isInKillingProcess = false;
-            if (oldDatePick != this.currentDatePick || oldTimePick != this.currentTimePick)
+            if (oldDatePick !== this.currentDatePick || oldTimePick !== this.currentTimePick)
               this.processNewData();
           }
         })
@@ -658,20 +660,19 @@ export class PlaybackComponent implements OnInit {
       else {
         if (doneInitializing === 0) {
           this.isInKillingProcess = false;
-          if (oldDatePick !== this.currentDatePick || oldTimePick != this.currentTimePick)
+          if (oldDatePick !== this.currentDatePick || oldTimePick !== this.currentTimePick)
             this.processNewData();
         }
       }
     }
     else {
-
       //   console.log('case2')
       if (this.chkItemArrEmpty(this.pl)) {
         doneInitializing = this.onProcessChangePlayer(oldTimePick, oldDatePick, doneInitializing);
       }
       if (doneInitializing == 0) {
         this.isInKillingProcess = false;
-        if (oldDatePick != this.currentDatePick || oldTimePick != this.currentTimePick)
+        if (oldDatePick !== this.currentDatePick || oldTimePick !== this.currentTimePick)
           this.processNewData();
       }
     }
@@ -700,7 +701,7 @@ export class PlaybackComponent implements OnInit {
   }
   onShowAlarm() {
     if (this.strAlarm.length > 0) {
-      // console.log(this.pl, this.playerConfig)
+      //   console.log(this.playerConfig, this.strAlarm)
       if (this.countTheObjects(this.pl) === this.strAlarm.length) {
         this.strAlarm.sort((a, b) => a.index - b.index);
         let result = this.strAlarm.map(a => a.videoID).toString(); // chuyển sang array

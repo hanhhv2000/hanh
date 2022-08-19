@@ -51,15 +51,15 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
 
   dashboard: Array<GridsterItem>;
   playerConfig: any = [];
-  default: Array<GridsterItem> = [];
+  //default: Array<GridsterItem> = [];
   col: number = 4;
   row: number = 4;
   styles: Style[] = [];
   selectedStyle: string;
   rb_value: number;
-  downloadingFile: boolean = true;
+  //downloadingFile: boolean = true;
   sig_resize: resize_scr;
-  camList: any = [];
+  //camList: any = [];
   idx: any;
   box: any;
   //urlTeam:any;
@@ -243,11 +243,11 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   refreshFullScreen() {
     this.subscription = this.ser.subscribe('fullScreen', d => {
-      console.log(d);
+      //    console.log(d);
       // if (d !== '') {
       setTimeout(() => {
         this.refreshBtnResize(d);
-      }, 500);
+      }, 300);
 
     })
   }
@@ -256,6 +256,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     // this.refreshBtnResize(e);
     //  setTimeout(() => {
     this.refreshBtnResize(e);
+    // console.log(this.dashboard, this.playerConfig)
     //  }, 500);
   }
   openDialog() {
@@ -728,17 +729,19 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     }
   }
   addItem(item, index) {
+
     if (this.isNewItem(item) === true) {
       if (this.playerConfig[index] === '') {
         this.playerConfig[index] = {
-          url: this.arrLiveStreams[Math.floor(Math.random() * this.arrLiveStreams.length)],// this.arrLiveStreams[this.idx], //item.output.hls.link,          //api/cameras/status?orgId=superorg
+          url: item.output.hls.link, //this.arrLiveStreams[Math.floor(Math.random() * this.arrLiveStreams.length)],// this.arrLiveStreams[this.idx], //item.output.hls.link,          //api/cameras/status?orgId=superorg
           videoID: item.cameraId,      //api/cameras/all?orgId=superorg
           videoName: item.cameraDescription,    //api/cameras/all?orgId=superorg
           isPlayback: false,  //false
           autoPlay: true,    //false
           autoRestart: false, //false
           service: 'hls',      //hls
-          isPTZ: false
+          isPTZ: false,
+          codec: item.output.hls.config.codec == undefined ? 'H264' : item.output.hls.config.codec
         };
         //  so--;
       } else
@@ -751,7 +754,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         tapToDismiss: true
       });
     }
-
+    // console.log(this.dashboard, this.playerConfig)
 
   }
   isNewItem(newItem): boolean {
@@ -807,7 +810,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       tam1 = this.box.getElementsByClassName(cameraId + '-player-zoom-btns');
       tam2 = this.box.getElementsByClassName(cameraId + '-player-codec-txt');
       // console.log(tam2);
-      console.log(tam1, tam.offsetHeight);
+      // console.log(tam1, tam.offsetHeight);
       if (tam.offsetHeight <= 105) {
         tam1[0].setAttribute('style', 'height:60%; width:20px; top:30%');
         tam2[0].setAttribute('style', 'top: 20%; font-size: 0.8em;');
@@ -831,6 +834,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         tam1[0].setAttribute('style', 'height:9%; width:25px; top:9%');
         tam2[0].setAttribute('style', 'top:5%;');
       }
-    }, 600);
+    }, 500);
   }
 }

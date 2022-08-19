@@ -670,7 +670,7 @@ export class IvmsplayerComponent implements OnInit {
   }
   private launchIntoFullscreen() {
     let container = document.querySelector(`.${this.config.videoID}-player-container`);
-    // console.log(`${this.config.videoID}`)
+    //  console.log(container);
     this.fullScreen.emit(`${this.config.videoID}`);
     //  this.ser.transferData('fullScreen', JSON.stringify(`${this.config.videoID}`));
     if (container.requestFullscreen) {
@@ -706,7 +706,7 @@ export class IvmsplayerComponent implements OnInit {
     }
   }
   toggleFullscreen() {
-    console.log('fullscreen click')
+    console.log('fullscreen click');
     this.fullscreen ? this.exitFullscreen() : this.launchIntoFullscreen()
     this.fullscreen = !this.fullscreen;
   }

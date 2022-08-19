@@ -12,8 +12,9 @@ import { AuthService } from 'src/app/services/auth.service';
 })
 export class HeaderComponent implements OnInit {
   username: string;
-  @ViewChild('div') button: ElementRef;
+  //  @ViewChild('div') button: ElementRef;
   attShape: any;
+  attTitle: any;
   constructor(
     private router: Router,
     private api: ApiService,
@@ -32,8 +33,9 @@ export class HeaderComponent implements OnInit {
   ngAfterViewInit() {
     setTimeout(() => {
       this.attShape = document.getElementsByClassName('btn')[0].children;
+      this.attTitle = document.getElementsByClassName('btn')[0]
     }, 300);
-
+    // console.log(this.attTitle);
   }
 
   public async logMeOut() {
@@ -48,13 +50,15 @@ export class HeaderComponent implements OnInit {
     }
   }
   onResize(): void {
-    if (this.attShape[0].getAttribute('shape') === 'resize')
+    // console.log(this.attTitle)
+    if (this.attShape[0].getAttribute('shape') === 'resize') {
       this.attShape[0].setAttribute('shape', 'shrink')
-    else
+      this.attTitle.setAttribute('title', 'Thu nhỏ')
+    }
+    else {
       this.attShape[0].setAttribute('shape', 'resize')
+      this.attTitle.setAttribute('title', 'Phóng lớn')
+    }
     this.ser.transferData('onResize', 'true');
-
   }
-
-
 }

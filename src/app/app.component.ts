@@ -16,7 +16,7 @@ declare var onOffFullScreen: Function;
   styleUrls: ['./app.component.css']
 })
 export class AppComponent implements OnInit {
-  @Output('dataResize') dataResize = new EventEmitter<any>();
+  // @Output('dataResize') dataResize = new EventEmitter<any>();
   @ViewChild('resizeBtn') resizeBtn: HeaderComponent;
   private subscription: Subscription;
 
@@ -43,7 +43,6 @@ export class AppComponent implements OnInit {
       setTimeout(() => {
         onOffFullScreen();
       }, 200);
-
     })
 
     // Last session still valid, get latest user info and save to cache
@@ -98,18 +97,18 @@ export class AppComponent implements OnInit {
 
     this.router.initialNavigation();
   }
-  emitChangeValue(d) {
-    this.dataResize.emit({ d });
-  }
+  // emitChangeValue(d) {
+  //   this.dataResize.emit({ d });
+  // }
   ngOnDestroy(): void {
     if (this.subscription) {
       this.subscription.unsubscribe();
     }
   }
-  changeBtn() {
-    //  let el = this.resizeBtn.button.nativeElement;
-    let ele = document.getElementsByClassName('btn')[0].children;
-    console.log(ele)
-  }
+  // changeBtn() {
+  //   //  let el = this.resizeBtn.button.nativeElement;
+  //   let ele = document.getElementsByClassName('btn')[0].children;
+  //   console.log(ele)
+  // }
 
 }
