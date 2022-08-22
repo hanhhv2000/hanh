@@ -671,11 +671,10 @@ export class IvmsplayerComponent implements OnInit {
   private launchIntoFullscreen() {
     let container = document.querySelector(`.${this.config.videoID}-player-container`);
     //  console.log(container);
-    this.fullScreen.emit(`${this.config.videoID}`);
+    this.fullScreen.emit({ id: `${this.config.videoID}`, status: true });
     //  this.ser.transferData('fullScreen', JSON.stringify(`${this.config.videoID}`));
     if (container.requestFullscreen) {
       container.requestFullscreen();
-
     } else if ((container as any).mozRequestFullScreen) {
       (container as any).mozRequestFullScreen();
     } else if ((container as any).webkitRequestFullscreen) {
@@ -691,7 +690,7 @@ export class IvmsplayerComponent implements OnInit {
   private exitFullscreen() {
     // this.ser.transferData('fullScreen', '');
     // let container = document.querySelector(`.${this.config.videoID}-player-container`);
-    this.fullScreen.emit(`${this.config.videoID}`);
+    this.fullScreen.emit({ id: `${this.config.videoID}`, status: false });
     let self = <any>document;
     if (self.exitFullscreen) {
       self.exitFullscreen();

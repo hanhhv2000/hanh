@@ -1,5 +1,6 @@
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 
 import { ApiService } from 'src/app/services/api.service';
@@ -15,6 +16,7 @@ export class HeaderComponent implements OnInit {
   //  @ViewChild('div') button: ElementRef;
   attShape: any;
   attTitle: any;
+  private subscription: Subscription;
   constructor(
     private router: Router,
     private api: ApiService,
@@ -26,7 +28,12 @@ export class HeaderComponent implements OnInit {
     this.username = this.auth.userInfo.userId;
     //console.log(this.attShape)
     //let ele =el.
-
+    this.subscription = this.ser.subscribe('onToggleResize', d => {
+      //   console.log(d);
+      if (!d) {
+        this.ontoggleResize();
+      }
+    })
 
   }
 
@@ -61,4 +68,17 @@ export class HeaderComponent implements OnInit {
     }
     this.ser.transferData('onResize', 'true');
   }
+  ontoggleResize() {
+    if (this.attShape[0].getAttribute('shape') === 'resize') {
+      this.attShape[0].setAttribute('shape', 'shrink')
+      this.attTitle.setAttribute('title', 'Thu nhỏ')
+    }
+    this.ser.transferData('onResize', 'true');
+  }
+  ngOnDestroy(): void {
+    if (this.subscription) {
+      this.subscription.unsubscribe();
+    }
+  }
+
 }

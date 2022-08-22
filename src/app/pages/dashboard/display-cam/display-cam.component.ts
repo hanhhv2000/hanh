@@ -243,11 +243,9 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   refreshFullScreen() {
     this.subscription = this.ser.subscribe('fullScreen', d => {
-      //    console.log(d);
-      // if (d !== '') {
       setTimeout(() => {
         this.refreshBtnResize(d);
-      }, 300);
+      }, 100);
 
     })
   }
@@ -255,7 +253,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     //  console.log(e);
     // this.refreshBtnResize(e);
     //  setTimeout(() => {
-    this.refreshBtnResize(e);
+    this.refreshBtnResize(e.id);
     // console.log(this.dashboard, this.playerConfig)
     //  }, 500);
   }
@@ -729,7 +727,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     }
   }
   addItem(item, index) {
-
     if (this.isNewItem(item) === true) {
       if (this.playerConfig[index] === '') {
         this.playerConfig[index] = {
@@ -834,6 +831,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         tam1[0].setAttribute('style', 'height:9%; width:25px; top:9%');
         tam2[0].setAttribute('style', 'top:5%;');
       }
-    }, 500);
+    }, 400);
   }
 }

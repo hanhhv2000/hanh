@@ -1,6 +1,6 @@
 /// <reference types="@types/dom-mediacapture-record" />
 
-import { Component, ElementRef, Input, OnInit, NgZone } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, NgZone, Output, EventEmitter } from '@angular/core';
 import * as moment from 'moment';
 import fixWebmDuration from "fix-webm-duration";
 declare var videojs: any;
@@ -12,7 +12,7 @@ declare var Panzoom
   styleUrls: ['./ivmsplayer_videojs.component.css']
 })
 export class IvmsplayerVideoJSComponent implements OnInit {
-
+  @Output('downloadVideo') downloadVideo = new EventEmitter<any>();
   @Input() config: {
     url: string,
     videoID: string,
@@ -992,5 +992,8 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       this.isPTZShown = true;
       this.ptzControlGroup.style.visibility = "visible";
     }
+  }
+  onDownloadVideo() {
+    this.downloadVideo.emit(`${this.config.videoID}`);
   }
 }

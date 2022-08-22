@@ -1,7 +1,7 @@
 .grid-height {
   display: flex;
   align-items: stretch;
-  height: 82%;
+  height: 82.5%;
   min-height: 65vh;
   width: 100%;
 }
@@ -54,4 +54,8 @@
 
 .timelineBlock {
   pointer-events: none !important;
+}
+
+.toast-custom {
+  color: blue;
 }

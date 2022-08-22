@@ -7,11 +7,11 @@
         </abbr></span>
       {{config.videoName}}</span>
     <p [class]="config.videoID + '-player-codec-txt'">
-      {{config.codec}}</p>
+      {{config.codec}} - {{config.service}}</p>
     <div [class]="config.videoID + '-player-zoom-btns'">
-      <div (click)="zoomin()">+</div>
-      <div (click)="zoomout()">-</div>
-      <div (click)="resetZoom()">⟳</div>
+      <div (click)="zoomin()" title="Phóng lớn">+</div>
+      <div (click)="zoomout()" title="Thu nhỏ">-</div>
+      <div (click)="resetZoom()" title="Về kích thước lúc đầu"><span>⟳</span></div>
     </div>
     <div [class]="config.videoID + '-player-placeholder'">
       <img src="../../../assets/imgs/nocam.gif" (error)="changeImgSource($event, 'assets/imgs/nocam.gif')" />
@@ -84,6 +84,9 @@
           <img (click)="snapshotTaking()" [class]="config.videoID + '-snapshot-btn'"
             src="../../../assets/imgs/video_snapshot.svg"
             (error)="changeImgSource($event, 'assets/imgs/video_snapshot.svg')" />
+          <img (click)="onDownloadVideo()" *ngIf="config.isPlayback" [class]="config.videoID + '-download-btn'"
+            src="../../../assets/imgs/video_download.svg"
+            (error)="changeImgSource($event, 'assets/imgs/video_download.svg')" title="Tải file video" />
 
         </div>
         <div [class]="config.videoID + '-play-btn' + ' ' + config.videoID + '-paused'" (click)="togglePlay()"></div>

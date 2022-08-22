@@ -39,7 +39,7 @@ export class PlaybackTimelineComponent implements OnInit {
   ele: any;
   timeline = [];
   timeLineStatus = false;
-  TIME_DURATION = 1000;
+  TIME_DURATION = 1500;
   sig = '';
 
   private subscription: Subscription;
