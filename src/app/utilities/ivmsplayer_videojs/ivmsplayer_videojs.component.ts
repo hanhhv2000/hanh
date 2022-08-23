@@ -13,6 +13,7 @@ declare var Panzoom
 })
 export class IvmsplayerVideoJSComponent implements OnInit {
   @Output('downloadVideo') downloadVideo = new EventEmitter<any>();
+  @Output('fullScreen') fullScreen = new EventEmitter<any>();
   @Input() config: {
     url: string,
     videoID: string,
@@ -428,6 +429,13 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       margin-right:15px;
     }
     .${this.config.videoID}-snapshot-btn
+    {
+      width: ${this.controlIconSize};
+      height: ${this.controlIconSize};  
+      cursor: pointer; 
+      margin-left: 15px;  
+    }
+    .${this.config.videoID}-download-btn
     {
       width: ${this.controlIconSize};
       height: ${this.controlIconSize};  

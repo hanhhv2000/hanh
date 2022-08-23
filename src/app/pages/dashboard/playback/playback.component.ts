@@ -165,8 +165,9 @@ export class PlaybackComponent implements OnInit {
     return new Promise(async resolve => {
       try {
         const res = await this.apivideolist.searchVideo(Id, null, null, Date.parse(this.currentDatePick + ' 00:00:00'), this.endDate);
-        console.log(res.data)
+        console.log(res)
         if (res.code === 1 && res.data.length > 0) {
+          this.convertDateToHours(res.data);
           let t = Date.parse(this.currentDatePick + ' ' + this.currentTimePick + ':' + '00');
           let s = [];
           res.data.forEach(d => {
@@ -200,25 +201,17 @@ export class PlaybackComponent implements OnInit {
             else
               this.FileCamList = null;
           }
-          // return true;
-          // } else if (res.data.length === 0) {
-          //   this.toast.info('Không tìm thấy file camera: ' + Id, 'Lỗi', {
-          //     tapToDismiss: true
-          //   })
-          // return false;
-        } else
-          // throw Observable.throw('File not Exist');
 
-          throw new Error('File not Exist!');
-        // throwError("Error From ThrowError observable");
-
-        this.convertDateToHours(res.data);
+        } else {
+          this.FileCamList = null;
+          //throw new Error('File not Exist!');
+        }
         resolve(true);
       } catch (err) {
         this.toast.error('Lỗi load data cam - ' + Id + ': ' + err, 'Lỗi', {
           tapToDismiss: true
         })
-        this.FileCamList = null;
+        // this.FileCamList = null;
         resolve(true);
       }
     });
@@ -236,9 +229,6 @@ export class PlaybackComponent implements OnInit {
         }
         else
           this.linkVideoCam = '';
-        //   this.toast.warning('Không load được file video của camera: ' + cameraId + '. Chọn ngày, giờ khác?', 'Thông báo', {
-        //     tapToDismiss: true
-        //   })
         resolve(true);
         return true;
 
@@ -246,7 +236,7 @@ export class PlaybackComponent implements OnInit {
         this.toast.error('Lỗi load data: ' + err, 'Lỗi', {
           tapToDismiss: true
         })
-        this.linkVideoCam = '';
+        // this.linkVideoCam = '';
         resolve(true);
         return false;
       }
@@ -376,10 +366,10 @@ export class PlaybackComponent implements OnInit {
   }
   async addItem(item, index) {
     let Id = item['cameraId'];
-    console.log(item, index)
+    // console.log(item, index)
     if (this.isNewItem(item)) {
       await this.refreshFileCamList(Id);
-      // console.log(this.FileCamList, Id);
+      console.log(this.FileCamList, Id);
       if (typeof this.FileCamList !== undefined && this.FileCamList !== null && this.FileCamList.video_id !== undefined) {
         await this.refreshFileVideoList(Id, this.FileCamList.video_id);
         if (this.linkVideoCam !== '') {
@@ -396,8 +386,7 @@ export class PlaybackComponent implements OnInit {
               codec: item.output.hls.config.codec == undefined ? 'H264' : item.output.hls.config.codec,
               start_time: this.FileCamList.start_time,
               end_time: this.FileCamList.end_time
-              // start_time: this.FileCamList.start_time,
-              // end_time: this.FileCamList.end_time
+
             };
             this.pl[index] = { 'videoID': item.cameraId, 'index': index, 'url_download': this.FileCamList.url_download, codec: item.output.hls.config.codec == undefined ? 'H264' : item.output.hls.config.codec };
           } else
@@ -538,6 +527,7 @@ export class PlaybackComponent implements OnInit {
   }
   onForward(): void {
     if (this.chkItemArrEmpty(this.playerConfig)) {
+      console.log(this.playerConfig);
       this.listOfPlayers.forEach(player => {
         this.playerConfig.forEach(d => {
           if (player['config'].videoID === d.videoID) {
@@ -553,7 +543,6 @@ export class PlaybackComponent implements OnInit {
                 tapToDismiss: true
               });
           }
-
         })
       });
     }
