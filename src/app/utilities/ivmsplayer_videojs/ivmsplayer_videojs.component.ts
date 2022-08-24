@@ -1,16 +1,19 @@
 /// <reference types="@types/dom-mediacapture-record" />
 
-import { Component, ElementRef, Input, OnInit, NgZone } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, NgZone, Output, EventEmitter } from '@angular/core';
 import * as moment from 'moment';
 import fixWebmDuration from "fix-webm-duration";
 declare var videojs: any;
+declare var Panzoom
+
 @Component({
   selector: 'app-ivmsplayer-videojs',
   templateUrl: './ivmsplayer_videojs.component.html',
   styleUrls: ['./ivmsplayer_videojs.component.css']
 })
 export class IvmsplayerVideoJSComponent implements OnInit {
-
+  @Output('downloadVideo') downloadVideo = new EventEmitter<any>();
+  @Output('fullScreen') fullScreen = new EventEmitter<any>();
   @Input() config: {
     url: string,
     videoID: string,
@@ -29,6 +32,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   private canvasAfterReady
 
   //ELEMENT SELECTORS
+  private panzoom
   private player
   private playBtn
   private resetBtn
@@ -149,16 +153,16 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       display: flex;
       margin-right: 20px;
       text-align: center;
-      color: whitesmoke;
+      color: #4deeea;
     }
     .${this.config.videoID}-speed-list li {
-      color: whitesmoke;
+      color: #4deeea;
       padding: 5px;
       cursor: pointer;
     }
     .${this.config.videoID}-speed-list li:hover,
     .${this.config.videoID}-speed-list li.${this.config.videoID}-active {
-      color: whitesmoke;
+      color: #4deeea;
       font-weight: bold;
     }
     .${this.config.videoID}-time {
@@ -255,6 +259,27 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       overflow: hidden; 
       white-space: nowrap;
       z-index: 3
+    }  
+    .${this.config.videoID}-player-zoom-btns{
+      z-index: 9999;
+      position: absolute;
+      top: 19%;
+      left: 5px;
+      height:25%;
+      width:40px;
+      padding-top: 5px;
+      padding-bottom: 5px;
+      border: solid 1px whitesmoke;
+      border-radius:15px;
+    }
+    .${this.config.videoID}-player-zoom-btns div{
+      text-align: center;
+      cursor: pointer;
+      width:100%;
+      height:33%;
+      font-weight: bold;
+      font-size: 1.5rem;
+      color: #4deeea;
     }  
     .${this.config.videoID}-player:fullscreen {
       padding-bottom: 100vh;
@@ -410,6 +435,13 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       cursor: pointer; 
       margin-left: 15px;  
     }
+    .${this.config.videoID}-download-btn
+    {
+      width: ${this.controlIconSize};
+      height: ${this.controlIconSize};  
+      cursor: pointer; 
+      margin-left: 15px;  
+    }
     .${this.config.videoID}-snapshot-btn-shake {
       animation: ${this.config.videoID}-snapshot-btn-shake-animation 1s infinite;
       -webkit-animation: ${this.config.videoID}-snapshot-btn-shake-animation 1s infinite;
@@ -483,7 +515,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     .${this.config.videoID}-play-btn:after {
       content: "";
       position: absolute;
-      background: white;
+      background: #4deeea;
       width: 100%;
       height: 100%;
       top: 0;
@@ -520,9 +552,25 @@ export class IvmsplayerVideoJSComponent implements OnInit {
    `;
     this.createStyle(style);
   }
-
+  zoomin() {
+    if (this.panzoom != null)
+      this.panzoom.zoomIn()
+  }
+  zoomout() {
+    if (this.panzoom != null)
+      this.panzoom.zoomOut()
+  }
+  resetZoom() {
+    if (this.panzoom != null)
+      this.panzoom.reset()
+  }
   uiAndLibsBinding() {
     let self = this
+    this.panzoom = Panzoom(document.getElementById(`${this.config.videoID}`), {
+      panOnlyWhenZoomed: true,
+      contain: "outside"
+    })
+
     this.canvas = videojs(`${this.config.videoID}`);
     this.canvas.ready(function () {
       self.canvasAfterReady = this;
@@ -586,12 +634,10 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     let currenTime = this.canvasAfterReady.currentTime()
     this.progressFill.style.width = `${currenTime / this.canvasAfterReady.duration() * 100}%`;
   }
-  seekTime(time)
-  {
+  seekTime(time) {
     //time input is in seconds
-    if(this.canvasAfterReady!=null && time<=this.canvasAfterReady.duration())
-    {
-      let percentage= Math.floor(time*100/this.canvasAfterReady.duration());
+    if (this.canvasAfterReady != null && time <= this.canvasAfterReady.duration()) {
+      let percentage = Math.floor(time * 100 / this.canvasAfterReady.duration());
       this.progressFill.style.width = `${percentage}%`;
       this.canvasAfterReady.currentTime(time);
     }
@@ -601,6 +647,13 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     console.log('newTime ', Math.round(newTime * this.canvasAfterReady.duration()))
     this.progressFill.style.width = `${newTime * 100}%`;
     this.canvasAfterReady.currentTime(Math.round(newTime * this.canvasAfterReady.duration()));
+  }
+  getPlayerStatus() {
+    if (!this.canvas.paused()) {
+      return false
+    } else {
+      return true
+    }
   }
   togglePlay() {
     if (!this.canvas.paused()) {
@@ -758,35 +811,41 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     console.log(this.canvasAfterReady.duration())
   }
   playVideo() {
-    if (this.config.isPlayback) {
-      if (this.currentTime > 0) {
-        this.html5Video.currentTime = this.currentTime;
-        this.canvas.play();
+    if (this.canvas.paused()) {
+      if (this.config.isPlayback) {
+        if (this.currentTime > 0) {
+          this.html5Video.currentTime = this.currentTime;
+          this.canvas.play();
+        }
+        else {
+          this.progressFill.style.width = `0%`;
+          this.canvas.play();
+        }
       }
-      else {
-        this.progressFill.style.width = `0%`;
+      else
         this.canvas.play();
-      }
-    }
-    else
-      this.canvas.play();
 
-    this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
+      this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
+    }
+
 
   }
   pauseVideo() {
-    this.statusTxt = this.statusConfig.stop.text
-    this.changeStatusIconColor('stop')
-
-    if (this.frameCheckTimeout != null)
-      clearTimeout(this.frameCheckTimeout);
-
     if (!this.canvas.paused()) {
-      console.log('Stop hit!')
-      this.playerStopIntentionally = true;
-      this.canvas.pause()
+      this.statusTxt = this.statusConfig.stop.text
+      this.changeStatusIconColor('stop')
+
+      if (this.frameCheckTimeout != null)
+        clearTimeout(this.frameCheckTimeout);
+
+      if (!this.canvas.paused()) {
+        console.log('Stop hit!')
+        this.playerStopIntentionally = true;
+        this.canvas.pause()
+      }
+      this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
     }
-    this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
+
   };
 
   private createStyle(style: string): void {
@@ -928,7 +987,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       } catch (error) {
         console.log(error)
       }
-      
+
     }, 500);
 
   }
@@ -941,5 +1000,8 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       this.isPTZShown = true;
       this.ptzControlGroup.style.visibility = "visible";
     }
+  }
+  onDownloadVideo() {
+    this.downloadVideo.emit(`${this.config.videoID}`);
   }
 }

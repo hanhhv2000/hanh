@@ -1,8 +1,9 @@
-<gridster [options]="options" (drop)="drop($event,this)" (dragover)="allow_Drop($event)">
+<gridster #grdCam [options]="options" (drop)="drop($event,this)" (dragover)="allow_Drop($event)">
     <gridster-item [item]="item" *ngFor="let item of dashboard;let idx=index;" (mouseover)="ListOutHover(item.id)"
         (dragover)="allowDrop($event,idx)">
         <!-- <gridster-item class="button-holder"> -->
-        <app-ivmsplayer *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]">
+        <app-ivmsplayer *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
+            (fullScreen)="onfullScreen($event)">
 
         </app-ivmsplayer>
         <!-- <app-ivmsplayer-videojs></app-ivmsplayer-videojs> -->
@@ -15,7 +16,7 @@
         </ng-template>
 
         <cds-icon shape="window-close" solid *ngIf="playerConfig[idx] !== ''" (click)="rmClick(idx)" size="md"
-            style="background:transparent; --color: white ; position: absolute; top: 0; right: 0; z-index: 1000;">
+            style="background:transparent; --color: white ; position: absolute; top: 0; right: 0; z-index: 1000;cursor: pointer;">
         </cds-icon>
 
     </gridster-item>

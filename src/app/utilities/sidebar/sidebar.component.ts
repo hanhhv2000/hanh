@@ -62,11 +62,18 @@ export class SidebarComponent implements OnInit {
     this.subscription = this.ser.currentDetail.subscribe(message => this.ShareData = message);
   }
   public async refreshLayout() {
-    const res = await this.api.getAllMeta();
-    this.responseData = res.data;
-    this.camList = JSON.parse(res.data[1].metaValue);
-    this.dashboardList = JSON.parse(res.data[0].metaValue);
-    //console.log(this.dashboardList, this.camList);
+    try {
+      const res = await this.api.getAllMeta();
+      this.responseData = res.data;
+      this.camList = JSON.parse(res.data[1].metaValue);
+      this.dashboardList = JSON.parse(res.data[0].metaValue);
+      // console.log(res.data);
+    }
+    catch (err) {
+      this.toast.error('Lỗi load data: ' + err, 'Lỗi', {
+        tapToDismiss: true
+      })
+    }
     //return this.responseData;
   }
   public async refreshConfig() {

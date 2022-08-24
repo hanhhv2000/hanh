@@ -35,3 +35,13 @@ header .header-actions .dropdown-menu .dropdown-item {
 .dropdown-item:visited {
   outline: none;
 }
+
+.btn {
+  /* color: aliceblue; */
+  outline: none;
+  /* font-size: 10px; */
+  /* background-color: transparent; */
+  border: solid 1px cadetblue;
+  margin-top: 2vh;
+  /* padding: 0.28rem 0.5rem 0.28rem 0.5rem !important; */
+}

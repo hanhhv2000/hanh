@@ -38,7 +38,10 @@ export class SidebarCamComponent implements OnInit {
     this.subscription = this.ser.subscribe('UpdateFavoriteLayoutComplete', data => {
       //this.th = data;
       if (data) {
-        this.refreshFavorite();
+        setTimeout(() => {
+          this.refreshFavorite();
+        }, 300);
+
       }
     })
   }
@@ -58,32 +61,40 @@ export class SidebarCamComponent implements OnInit {
   }
   async refreshFavorite() {
     this.username = [];
-    try {
-      const res = await this.api.getAllFavorites();
-      // console.log(res)
-      if (res['code'] === 1) {
-        res['data'].forEach(d => {
-          let tam = new share_layoutConfigCam();
-          tam.Id = d.favoriteId;
-          tam.Name = d.favoriteName;
-          tam.cols = d.maxCols;
-          tam.rows = d.maxRows;
-          tam.dashboard = JSON.parse(d.dashboard);
-          tam.playerConfig = JSON.parse(d.playerConfig);
-          this.username.push(tam);
-        })
-        this.username.sort((a, b) => (a.Name > b.Name) ? 1 : ((b.Name > a.Name) ? -1 : 0));
-        // console.log(this.username.sort());
-        // setTimeout(() => {
-        //   this.refreshbutton();
-        // }, 350);
+    return new Promise(async resolve => {
+      try {
+        const res = await this.api.getAllFavorites();
+        // console.log(res)
+        if (res.code === 1 && res.data.length > 0) {
+          res.data.forEach(d => {
+            let tam = new share_layoutConfigCam();
+            tam.Id = d.favoriteId;
+            tam.Name = d.favoriteName;
+            tam.cols = d.maxCols;
+            tam.rows = d.maxRows;
+            tam.dashboard = this.checkisJson(d.dashboard) === false ? '' : JSON.parse(d.dashboard);
+            tam.playerConfig = this.checkisJson(d.playerConfig) === false ? '' : JSON.parse(d.playerConfig);
+            this.username.push(tam);
+          })
+          this.username.sort((a, b) => (a.Name > b.Name) ? 1 : ((b.Name > a.Name) ? -1 : 0));
+          resolve(true);
+        }
+      } catch (err) {
+        this.toast.error('Lỗi load data: ' + err, 'Lỗi', {
+          tapToDismiss: true
+        });
+        resolve(true);
       }
-    } catch (err) {
-      this.toast.error('Lỗi load data: ' + err, 'Lỗi', {
-        tapToDismiss: true
-      })
-    }
+    });
     // console.log(this.username)
+  }
+  checkisJson(str): boolean {
+    try {
+      JSON.parse(str);
+    } catch (e) {
+      return false;
+    }
+    return true;
   }
   refresh_userInfor() {
     this.username = [];

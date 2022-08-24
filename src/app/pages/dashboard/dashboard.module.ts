@@ -12,12 +12,14 @@ import { ModalModule } from 'angular-custom-modal';
 import { NgFloatingActionMenuModule } from 'ng-floating-action-menu';
 import { PlaybackComponent } from './playback/playback.component';
 
+
 @NgModule({
   declarations: [
     DashboardComponent,
     VideoComponent,
     DisplayCamComponent,
     PlaybackComponent,
+
   ],
   imports: [
     CommonModule,

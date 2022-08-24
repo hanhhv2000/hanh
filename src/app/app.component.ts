@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 
@@ -6,13 +6,19 @@ import { ApiService } from './services/api.service';
 import { AppConfigService } from './services/app-config.service';
 import { AuthService } from './services/auth.service';
 import { environment } from 'src/environments/environment';
-
+import { ShareDataService } from './pages/share-data.service';
+import { Subscription } from 'rxjs';
+import { HeaderComponent } from './utilities/header/header.component';
+declare var onOffFullScreen: Function;
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
 export class AppComponent implements OnInit {
+  // @Output('dataResize') dataResize = new EventEmitter<any>();
+  @ViewChild('resizeBtn') resizeBtn: HeaderComponent;
+  private subscription: Subscription;
 
   constructor(
     private router: Router,
@@ -20,11 +26,12 @@ export class AppComponent implements OnInit {
     private api: ApiService,
     private appConfig: AppConfigService,
     private auth: AuthService,
+    private ser: ShareDataService
   ) { }
 
   async ngOnInit() {
-    // console.log('App init');
-
+    console.log('App init');
+    // this.changeBtn();
     this.titleService.setTitle(this.appConfig.appTitle);
     window.nw?.Window?.get().maximize();
 
@@ -32,6 +39,11 @@ export class AppComponent implements OnInit {
       console.debug(`Current route: ${this.router.url}`);
       window.nw?.Window?.get().showDevTools();
     }
+    this.subscription = this.ser.subscribe('onResize', d => {
+      setTimeout(() => {
+        onOffFullScreen();
+      }, 200);
+    })
 
     // Last session still valid, get latest user info and save to cache
     if (this.auth.userInfo) {
@@ -85,5 +97,18 @@ export class AppComponent implements OnInit {
 
     this.router.initialNavigation();
   }
+  // emitChangeValue(d) {
+  //   this.dataResize.emit({ d });
+  // }
+  ngOnDestroy(): void {
+    if (this.subscription) {
+      this.subscription.unsubscribe();
+    }
+  }
+  // changeBtn() {
+  //   //  let el = this.resizeBtn.button.nativeElement;
+  //   let ele = document.getElementsByClassName('btn')[0].children;
+  //   console.log(ele)
+  // }
 
 }

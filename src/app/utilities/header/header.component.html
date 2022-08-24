@@ -8,7 +8,13 @@
     </a>
     <a routerLink="/dashboard/playback" class="nav-link nav-text" routerLinkActive="active">Playback</a>
   </div>
-  <div class="header-actions">
+  <div #resizeBtn class="header-actions">
+    <div class="btn-group btn-icon">
+      <button class="btn" (click)="onResize();" title="Phóng lớn">
+        <cds-icon shape="resize" status="info"></cds-icon>
+      </button>
+
+    </div>
     <clr-dropdown>
       <button class="nav-icon-text" clrDropdownTrigger aria-label="toggle user menu">
         <clr-icon shape="user" size="24"></clr-icon>

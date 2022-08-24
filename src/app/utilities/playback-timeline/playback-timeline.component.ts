@@ -1,5 +1,8 @@
-import { Component, ElementRef, EventEmitter, Input, NgZone, OnInit, Output, QueryList, ViewChildren, ViewEncapsulation } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, NgZone, OnInit, Output, QueryList, ViewChild, ViewChildren, ViewEncapsulation } from '@angular/core';
+import { FormControl, FormGroup } from '@angular/forms';
 import * as moment from 'moment';
+import { Subscription } from 'rxjs';
+import { ShareDataService } from 'src/app/pages/share-data.service';
 
 @Component({
   selector: 'app-playback-timeline',
@@ -8,7 +11,9 @@ import * as moment from 'moment';
   encapsulation: ViewEncapsulation.ShadowDom
 })
 export class PlaybackTimelineComponent implements OnInit {
-  //@ViewChildren('input', { read: ElementRef }) verticalNavChildren!: QueryList<ElementRef>;
+  @ViewChild('tableBody') table: ElementRef;
+  @ViewChildren('tick', { read: ElementRef }) tick !: QueryList<ElementRef>;
+  @ViewChild('timeline') time_line: ElementRef;
   @Input() config: {
     isScrollable: boolean,
     isDisplayTimePickLabel: boolean,
@@ -18,8 +23,12 @@ export class PlaybackTimelineComponent implements OnInit {
       isDisplayTimePickLabel: true,
       startTime: 12
     };
+  @Input() step: string;
   @Output('dataChange') dataChange = new EventEmitter<any>();
-
+  clrLabelSize = 2;
+  clrLayout = 'horizontal';
+  defaultDate: any;
+  myForm: FormGroup;
   slider
   currentTimePick = 0
   // currentDatePick = moment().format('DD/MM/YYYY');
@@ -27,15 +36,31 @@ export class PlaybackTimelineComponent implements OnInit {
   placeholder: string
   displayTimeLabel = ''
   date: Date;
-  constructor(private zone: NgZone) { }
+  ele: any;
+  timeline = [];
+  timeLineStatus = false;
+  TIME_DURATION = 1500;
+  sig = '';
+
+  private subscription: Subscription;
+  constructor(private zone: NgZone, private sharedData: ShareDataService) { }
   emitChangeValue() {
     this.dataChange.emit({
       currentTimePick: this.displayTimeLabel,
       currentDatePick: this.currentDatePick
     });
   }
-  timePickChange() {
-    //   console.log(this.currentTimePick)
+  refreshEmptyPlayer() {
+    this.subscription = this.sharedData.subscribe('emptyPlayer', d => {
+      this.sig = d;
+      // if (this.sig !== '')
+      //   this.TIME_DURATION = 10;
+      // console.log('xfdfg')
+    })
+  }
+  timePickChange(e: any) {
+    // e.preventDefault();
+    // this.timeLineStatus = true;
     this.zone.run(() => {
       if (this.currentTimePick > 23.9) {
         this.goDate('next');
@@ -48,21 +73,40 @@ export class PlaybackTimelineComponent implements OnInit {
       this.setTimeLabel()
       this.emitChangeValue()
     });
+    this.timeLineStatus = true;
+    //console.log(this.sig)
+    // if (this.sig !== '') {
+    //   this.TIME_DURATION = 10;
+    //   this.sig = '';
+    // } else
+    //   this.TIME_DURATION = 4000;
 
+    setTimeout(() => {
+      this.timeLineStatus = false;
+    }, this.TIME_DURATION);
+    //this.sig = '';
+    //setTimeout() { this.timeLineStatus = false; }, 2000);
   }
   datePickChange() {
     // console.log(e);
     this.emitChangeValue()
   }
   ngOnInit(): void {
-    this.currentTimePick = this.config.startTime;
+    let today = new Date();
+    this.currentTimePick = today.getHours();// this.config.startTime;
     this.setTimeLabel();
     // console.log(this.displayTimeLabel, this.currentDatePick)
     // console.log(this.currentDatePick);
+    this.getTimeFromplayback();
+    this.defaultDate = moment(new Date()).format('YYYY-MM-DD');
+    this.refreshEmptyPlayer();
+    // this.myForm = new FormGroup({
+    //   defaultDate: new FormControl(''),
+    // });
   }
   //ngAfterViewInit
   setTimeLabel() {
-    this.displayTimeLabel = this.splitNumber(this.currentTimePick)[0] + ':' + (this.splitNumber(this.currentTimePick)[1] * 100 * 60 / 100 < 10 ? '0' + this.splitNumber(this.currentTimePick)[1] * 100 * 60 / 100 : this.splitNumber(this.currentTimePick)[1] * 100 * 60 / 100)
+    this.displayTimeLabel = this.splitNumber(this.currentTimePick)[0] + ':' + (this.splitNumber(this.currentTimePick)[1] * 10 * 60 / 10 < 10 ? '0' + this.splitNumber(this.currentTimePick)[1] * 10 * 60 / 10 : this.splitNumber(this.currentTimePick)[1] * 10 * 60 / 10)
   }
   // onTimelineHover() {
   //   let container = document.getElementsByClassName("content-area")[0] as HTMLElement;
@@ -73,48 +117,76 @@ export class PlaybackTimelineComponent implements OnInit {
   //   container.style.overflowY = 'auto'
   // }
   slideOnWheel(e) {
-    let self = this;
-    if (this.config.isScrollable) {
-      if (e.deltaY < 0) {
-        self.zone.run(() => {
-          let res = parseFloat((self.currentTimePick + 0.1).toFixed(1))
-          if (res <= 23.9)
-            self.currentTimePick = res
-          else {
-            self.goDate('next');
-            self.currentTimePick = 0;
-          }
-          self.setTimeLabel()
-          self.emitChangeValue()
-        });
-      } else {
-        self.zone.run(() => {
-          let res = parseFloat((self.currentTimePick - 0.1).toFixed(1))
-          if (res >= 0)
-            self.currentTimePick = res
-          else {
-            self.goDate('previous');
-            self.currentTimePick = 23.9;
-          }
-          self.setTimeLabel()
-          self.emitChangeValue()
-        });
-      }
-    }
+
+    e.preventDefault();
+
+    // console.log(e)
+    // let self = this;
+    // if (this.config.isScrollable) {
+    //   if (e.deltaY < 0) {
+    //     self.zone.run(() => {
+    //       let res = parseFloat((self.currentTimePick + 0.1).toFixed(1))
+    //       //   console.log(res)
+    //       if (res <= 23.9)
+    //         self.currentTimePick = res
+    //       else {
+    //         self.goDate('next');
+    //         self.currentTimePick = 0;
+    //       }
+    //       self.setTimeLabel()
+    //       self.emitChangeValue()
+    //     });
+    //   } else {
+    //     self.zone.run(() => {
+    //       let res = parseFloat((self.currentTimePick - 0.1).toFixed(1))
+    //       if (res >= 0)
+    //         self.currentTimePick = res
+    //       else {
+    //         self.goDate('previous');
+    //         self.currentTimePick = 23.9;
+    //       }
+    //       self.setTimeLabel()
+    //       self.emitChangeValue()
+    //     });
+    //   }
+    // }
   }
-
   ngAfterViewInit() {
-    this.currentTimePick = this.config.startTime;
+    let today = new Date();
+    this.currentTimePick = today.getHours();//this.config.startTime;
     this.slider = document.getElementById('timeLine') as HTMLInputElement;
-    // const clrVerticalNav = this.verticalNavChildren;
-    // console.log(clrVerticalNav)
+    this.ele = this.tick.first.nativeElement;
     setTimeout(() => {
-      //   const rangeInput = document.getElementsByTagName("input");
-      //   //  console.log(this.slider, rangeInput);
       this.emitChangeValue();
-    }, 500);
+    }, 200);
 
-
+  }
+  getTimeFromplayback() {
+    this.subscription = this.sharedData.subscribe('arrPlayerTime', d => {
+      let arr = [];
+      for (let i = 0; i < 24; i++) {
+        this.timeline.push(i);
+      }
+      if (d.length > 0) {
+        d.forEach(e => {
+          setTimeout(() => {
+            let el = this.ele.getElementsByClassName('N' + e);
+            el[0].setAttribute('style', 'color: #f9ab00; font-size:10px');
+          }, 100);
+        })
+      }
+      arr = this.timeline.filter(x => !d.includes(x));
+      // } else
+      //   arr = this.timeline;
+      arr.forEach(m => {
+        setTimeout(() => {
+          let el = this.ele.getElementsByClassName('N' + m);
+          let tam = el[0].hasAttribute('style');
+          if (tam)
+            el[0].removeAttribute('style');
+        }, 100);
+      })
+    })
   }
   splitNumber(num) {
     num = ("" + num).match(/^(-?[0-9]+)([,.][0-9]+)?/) || [];
@@ -124,6 +196,7 @@ export class PlaybackTimelineComponent implements OnInit {
     switch (nav) {
       case 'next':
         this.currentDatePick = moment(this.currentDatePick).add(1, "days").format('YYYY-MM-DD');
+        this
         break;
       case 'previous':
         this.currentDatePick = moment(this.currentDatePick).subtract(1, "days").format('YYYY-MM-DD');
@@ -131,6 +204,7 @@ export class PlaybackTimelineComponent implements OnInit {
       default:
         break;
     }
+    this.emitChangeValue()
   }
   onmousemove(e) {
     console.log(e);
@@ -144,5 +218,44 @@ export class PlaybackTimelineComponent implements OnInit {
   }
   month2digits(month): string {
     return (month < 10 ? '0' : '') + month;
+  }
+
+  onPlay(): void {
+    this.sharedData.transferData("eventBtnGroup", "Play");
+  }
+  onPause(): void {
+    this.sharedData.transferData("eventBtnGroup", "Pause");
+  }
+  onPlayClick(date: number): void {
+    console.log(new Date(date));
+    // this.canvasHeight = 60;
+  }
+  selectedTime(date: any): void {
+    // this.playTime = date.value;
+  }
+  onRemoveVideo(): void {
+    this.sharedData.transferData("eventBtnGroup", "Remove");
+
+  }
+  onForward(): void {
+    this.sharedData.transferData("eventBtnGroup", "Forward");
+  }
+  onReverse(): void {
+    this.sharedData.transferData("eventBtnGroup", "Reverse");
+  }
+  onClickTimeLine(): void {
+    let tam = {
+      currentTimePick: this.displayTimeLabel,
+      currentDatePick: this.currentDatePick
+    }
+    this.sharedData.transferData("eventBtnGroup", "TimeLine");
+  }
+  ngOnDestroy(): void {
+    if (this.subscription) {
+      this.subscription.unsubscribe();
+    }
+  }
+  clrDateChange(e) {
+
   }
 }

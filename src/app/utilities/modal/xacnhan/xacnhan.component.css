@@ -4,6 +4,7 @@
 
 .btn {
     color: aliceblue;
+    outline: none;
 }
 
 span>cds-icon {

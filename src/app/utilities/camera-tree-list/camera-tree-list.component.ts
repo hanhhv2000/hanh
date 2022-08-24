@@ -2,6 +2,7 @@ import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { ToastrService } from 'ngx-toastr';
 
 import { ICameraInfo } from 'src/app/interfaces/camera-info';
+import { ShareDataService } from 'src/app/pages/share-data.service';
 
 import { ApiService } from 'src/app/services/api.service';
 import { CamStatusManagerService } from 'src/app/services/cam-status-manager.service';
@@ -42,6 +43,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   constructor(
     private toastr: ToastrService,
     private api: ApiService,
+    private ser: ShareDataService,
     private cameraStatus: CamStatusManagerService,
   ) { }
 
@@ -224,6 +226,11 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
 
         break;
     }
+  }
+
+  ondblClick(camera: any) {
+    //console.log(event)
+    this.ser.transferData('sendCamDoubleClick', JSON.stringify(camera));
   }
 
   private isElementHasClass(element: any, className: string) {
