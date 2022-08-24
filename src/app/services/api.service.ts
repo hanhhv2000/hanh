@@ -55,6 +55,13 @@ export class ApiService {
     commonById: '/meta/{1}',
   };
 
+  private mjpegStreamUrls = {
+    activate: '/mjpeg/activate',
+    deactivate: '/mjpeg/deactivate',
+    start: '/mjpeg/start',
+    stop: '/mjpeg/stop',
+  };
+
   private organizationUrls = {
     common: '/auth/organization',
     commonById: '/auth/organization/{1}',
@@ -320,7 +327,7 @@ export class ApiService {
 
   // ---------------------------------------- HLS STREAM APIS ----------------------------------------
 
-  public async activateHls(cameraId: string, codec: 'H264' | 'H265') {
+  public async activateHls(cameraId: string, codec: string) {
     const data = {
       cameraId,
       codec,
@@ -395,6 +402,46 @@ export class ApiService {
   public async deleteMeta(metaId: string) {
     const url = this.generateUrlWithParams(this.metaUrls.commonById, metaId);
     const result = await this.delete(url);
+
+    return result.data;
+  }
+
+  // ---------------------------------------- MJPEG STREAM APIS ----------------------------------------
+
+  public async activateMjpeg(cameraId: string, size: string) {
+    const data = {
+      cameraId,
+      size,
+    };
+    const result = await this.post(this.mjpegStreamUrls.activate, data);
+
+    return result.data;
+  }
+
+  public async deactivateMjpeg(cameraId: string) {
+    const data = {
+      cameraId,
+    };
+    const result = await this.post(this.mjpegStreamUrls.deactivate, data);
+
+    return result.data;
+  }
+
+  public async startMjpeg(cameraId: string, size: string) {
+    const data = {
+      cameraId,
+      size,
+    };
+    const result = await this.post(this.mjpegStreamUrls.start, data);
+
+    return result.data;
+  }
+
+  public async stopMjpeg(cameraId: string) {
+    const data = {
+      cameraId,
+    };
+    const result = await this.post(this.mjpegStreamUrls.stop, data);
 
     return result.data;
   }
