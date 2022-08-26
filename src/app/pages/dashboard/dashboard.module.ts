@@ -11,6 +11,9 @@ import { DisplayCamComponent } from './display-cam/display-cam.component';
 import { ModalModule } from 'angular-custom-modal';
 import { NgFloatingActionMenuModule } from 'ng-floating-action-menu';
 import { PlaybackComponent } from './playback/playback.component';
+import { HethongComponent } from './quantri/hethong/hethong.component';
+import { QuantriComponent } from './quantri/quantri.component';
+import { DonviComponent } from './donvi/donvi.component';
 
 
 @NgModule({
@@ -19,6 +22,9 @@ import { PlaybackComponent } from './playback/playback.component';
     VideoComponent,
     DisplayCamComponent,
     PlaybackComponent,
+    HethongComponent,
+    QuantriComponent,
+    DonviComponent,
 
   ],
   imports: [
