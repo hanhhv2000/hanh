@@ -47,7 +47,6 @@ import { SidebarplaybackComponent } from './playback/sidebarplayback/sidebarplay
 import { PlaybackTimelineComponent } from './playback-timeline/playback-timeline.component';
 
 
-
 ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, userIcon, boltIcon,
   fileIcon, rewindIcon, plusCircleIcon, videoCameraIcon, plusIcon, vmwAppIcon, playIcon, storageIcon, starIcon,
   sadFaceIcon, shieldIcon, certificateIcon, bugIcon, folderIcon, mapIcon, warningStandardIcon, noteIcon, trashIcon,

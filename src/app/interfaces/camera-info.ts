@@ -1,5 +1,5 @@
 export interface ICameraInfo {
-  cameraId: string;
+  cameraId?: string;
   cameraDescription: string;
   serverId: string;
   organizationIds: string[];
@@ -9,18 +9,32 @@ export interface ICameraInfo {
     enable: number;
     config?: string;
   };
+  subChannel?: {
+    cameraId: string;
+    rtsp: string;
+    codec: string;
+    serverId: string;
+    output?: {
+      hls: {
+        status: number;
+        link: string;
+      };
+    };
+  };
   input: {
     rtsp: string;
     codec: string;
   };
-  output: {
-    hls: {
+  output?: {
+    hls?: {
       enable: number;
-      config?: any;
+      config?: {
+        codec: string;
+      };
       status?: number;
       link?: string;
     };
-    file: {
+    file?: {
       enable: number;
       config?: {
         interval?: number;
@@ -28,9 +42,28 @@ export interface ICameraInfo {
       };
       status?: number;
     };
-    ws: {
+    mjpeg?: {
       enable: number;
-      config?: any;
+      config?: {
+        size: string;
+      };
+      status?: number;
+      link?: string;
+    };
+    rtsp?: {
+      enable: number;
+      config?: {
+        restreamType?: string;
+        codec: string;
+      };
+      status?: number;
+      link?: string;
+    };
+    ws?: {
+      enable: number;
+      config?: {
+        codec: string;
+      };
       status?: number;
       link?: string;
     };

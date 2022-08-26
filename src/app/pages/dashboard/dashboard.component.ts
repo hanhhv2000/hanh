@@ -51,7 +51,7 @@ export class DashboardComponent implements AfterViewInit, OnInit {
 
   ngAfterViewInit() {
     //this.router.navigate(['dashboard/display-cam']);
-    console.log(`Current route: ${this.router.url}`);
+    console.debug(`Current route: ${this.router.url}`);
   }
 
   ngOnDestroy() {

@@ -70,12 +70,6 @@ clr-datagrid {
     --background: #000000;
 }
 
-/* cds-modal-content {
-    --cds-them: rgba(0, 54, 77, 0.3);
-    --background: #000000;
-   
-} */
-
 clr-dg-action-bar {
     --backdrop-background: #000000;
     margin-top: 0px;

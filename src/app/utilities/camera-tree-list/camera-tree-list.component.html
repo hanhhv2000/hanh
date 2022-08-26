@@ -9,10 +9,10 @@
         <clr-icon shape="video-camera" [ngClass]="getHlsColorClass(camera)"></clr-icon>
         <div class="camera-name" [title]="camera.cameraId">{{camera.cameraId}}</div>
         <div class="status-wrapper">
-          <div class="status-indicator" [ngClass]="getRecordingAndWsColorClass(camera, 'recording')"
-            title="File recording"></div>
-          <div class="status-indicator" [ngClass]="getRecordingAndWsColorClass(camera, 'ws')"
-            title="Web socket streaming"></div>
+          <div class="status-indicator" [ngClass]="getServiceColorClass(camera, 'recording')" title="File recording">
+          </div>
+          <div class="status-indicator" [ngClass]="getServiceColorClass(camera, 'ws')" title="Web socket streaming">
+          </div>
           <div class="more-button" (click)="showCameraModal(camera)">
             <clr-icon shape="ellipsis-horizontal"></clr-icon>
           </div>
@@ -24,23 +24,102 @@
 
 <cds-modal size="lg" *ngIf="cameraModalVisible" (closeChange)="closeModal()">
   <cds-modal-header>
-    <h3 cds-text="title">
-      <clr-icon shape="video-camera" size="18" class="is-solid"></clr-icon>
+    <span class="chu" cds-text="section">
+      <clr-icon shape="video-camera" size="17" class="is-solid"></clr-icon>
       Thông Tin Camera
-    </h3>
-    <!-- <span class="chu" cds-text="section" cds-first-focus id="custom-modal-title">
-      <clr-icon shape="success-standard" size="18" class="is-solid"></clr-icon>&nbsp;{{title}}
-    </span> -->
+    </span>
   </cds-modal-header>
 
   <cds-modal-content>
-    Hi
-  </cds-modal-content>
+    <form class="clr-form clr-form-compact">
+      <div class="clr-form-control">
+        <label class="clr-control-label">Mã camera</label>
+        <div class="clr-control-container">
+          <div class="clr-input-wrapper">
+            <input class="clr-input" type="text" [value]="selectedCamera.cameraId" readonly />
+          </div>
+        </div>
+      </div>
 
-  <cds-modal-actions>
-    <cds-button action="solid" status="inverse">
-      <cds-icon shape="window-close"></cds-icon>
-      Đóng
-    </cds-button>
-  </cds-modal-actions>
+      <div class="clr-form-control">
+        <label class="clr-control-label">Tên camera</label>
+        <div class="clr-control-container">
+          <div class="clr-input-wrapper">
+            <input class="clr-input" type="text" [value]="selectedCamera.cameraDescription" readonly />
+          </div>
+        </div>
+      </div>
+
+      <div class="clr-form-control">
+        <label class="clr-control-label">RTSP nguồn</label>
+        <div class="clr-control-container clr-control-inline source-container">
+          <textarea class="clr-input" readonly>{{selectedCamera.input.rtsp}}</textarea>
+          <span class="label label-warning">{{selectedCamera.input.codec}}</span>
+        </div>
+      </div>
+
+      <div class="clr-form-control clr-form-control-disabled">
+        <label class="clr-control-label">Dịch vụ</label>
+
+        <div class="clr-control-container clr-control-inline">
+          <div class="service-block" [ngClass]="getServiceBlockColorClass('hls')">
+            <label>HLS restream</label>
+            <span class="service-status">{{selectedCamera.output.hls?.enable === 1 ? 'Đã kích hoạt' : 'Chưa kích hoạt'}}</span>
+            <button type="button" class="btn btn-sm" (click)="activateService('hls')"
+              *ngIf="selectedCamera.output.hls?.enable === 0 || selectedCamera.output.hls?.status === 2">
+              Kích hoạt
+            </button>
+            <button type="button" class="btn btn-sm" (click)="deactivateService('hls')"
+              *ngIf="selectedCamera.output.hls?.enable && selectedCamera.output.hls?.status !== 2">
+              Hủy kích hoạt
+            </button>
+          </div>
+
+          <div class="service-block" [ngClass]="getServiceBlockColorClass('recording')">
+            <label>Recording</label>
+            <span class="service-status">{{selectedCamera.output.file?.enable === 1 ? 'Đã kích hoạt' : 'Chưa kích hoạt'}}</span>
+            <button type="button" class="btn btn-sm" (click)="activateService('recording')"
+              *ngIf="selectedCamera.output.file?.enable === 0 || selectedCamera.output.file?.status === 2">
+              Kích hoạt
+            </button>
+            <button type="button" class="btn btn-sm" (click)="deactivateService('recording')"
+              *ngIf="selectedCamera.output.file?.enable && selectedCamera.output.file?.status !== 2">
+              Hủy kích hoạt
+            </button>
+          </div>
+
+          <div class="service-block" [ngClass]="getServiceBlockColorClass('ws')">
+            <label>WebSocket restream</label>
+            <span class="service-status">{{selectedCamera.output.ws?.enable === 1 ? 'Đã kích hoạt' : 'Chưa kích hoạt'}}</span>
+            <button type="button" class="btn btn-sm" (click)="activateService('ws')"
+              *ngIf="selectedCamera.output.ws?.enable === 0 || selectedCamera.output.ws?.status === 2">
+              Kích hoạt
+            </button>
+            <button type="button" class="btn btn-sm" (click)="deactivateService('ws')"
+              *ngIf="selectedCamera.output.ws?.enable && selectedCamera.output.ws?.status !== 2">
+              Hủy kích hoạt
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="clr-form-control" *ngIf="selectedCamera.output.hls?.enable">
+        <label class="clr-control-label">Link stream HLS</label>
+        <div class="clr-control-container">
+          <div class="clr-input-wrapper">
+            <textarea class="clr-input" readonly>{{selectedCamera.output.hls?.link}}</textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="clr-form-control" *ngIf="selectedCamera.output.ws?.enable">
+        <label class="clr-control-label">Link stream WebSocket</label>
+        <div class="clr-control-container">
+          <div class="clr-input-wrapper">
+            <textarea class="clr-input" readonly>{{selectedCamera.output.ws?.link}}</textarea>
+          </div>
+        </div>
+      </div>
+    </form>
+  </cds-modal-content>
 </cds-modal>

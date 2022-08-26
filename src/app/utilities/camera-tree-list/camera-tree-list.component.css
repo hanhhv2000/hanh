@@ -7,10 +7,6 @@
   overflow-y: auto;
 }
 
-/* :host ::ng-deep .clr-tree-node .clr-treenode-children[style] {
-  overflow: hidden !important;
-} */
-
 :host ::ng-deep .clr-treenode-children .clr-treenode-content:hover .status-wrapper {
   visibility: visible;
 }
@@ -87,4 +83,117 @@ clr-icon.retrying {
 
 clr-icon.down {
   fill: #9b0808;
+}
+
+/* --------------------------------- CAMERA MODAL --------------------------------- */
+
+.clr-form-control,
+.source-container {
+  align-items: center;
+}
+
+input.clr-input[readonly] {
+  background-color: #37474e;
+  border-radius: .2rem;
+  padding: .8rem;
+  width: 33rem;
+}
+
+textarea.clr-input {
+  background-color: #37474e;
+  border-radius: .2rem;
+  height: 2.3rem;
+  margin-right: 1rem;
+  max-height: none;
+  padding: .4rem .8rem;
+  resize: none;
+  width: 33rem;
+}
+
+.source-container .label {
+  font-size: inherit;
+}
+
+.source-container textarea {
+  width: 28rem;
+}
+
+.clr-form-compact .clr-form-control>.clr-control-label {
+  min-width: 3rem;
+  width: 7.5rem;
+}
+
+.clr-input-wrapper {
+  max-height: none;
+}
+
+.clr-form-control-disabled,
+.clr-form-control-disabled .clr-control-label,
+.clr-form-control-disabled label,
+.clr-form-control,
+.clr-form-control .clr-control-label,
+.clr-form-control label {
+  color: var(--text-color);
+}
+
+.service-block {
+  align-items: center;
+  border: 1px solid #6b6161;
+  border-radius: .2rem;
+  display: flex;
+  flex-direction: column;
+  margin-right: .6rem;
+  padding: .3rem .6rem;
+}
+
+.service-block.status-on {
+  background-color: #4a4c2f;
+}
+
+.service-block.status-off {
+  background-color: transparent;
+}
+
+.service-block label {
+  font-weight: bold;
+  margin-bottom: .4rem;
+}
+
+.service-block .service-status {
+  font-size: .55rem;
+  font-style: italic;
+  margin-bottom: .4rem;
+}
+
+.service-block button {
+  border: 1px solid #6b6161;
+  color: var(--text-color);
+  margin: .2rem 0;
+  outline: none;
+  text-transform: none;
+}
+
+.service-block button:active {
+  background-color: #1e2e35;
+  box-shadow: none;
+}
+
+.service-block button:focus {
+  outline: none;
+}
+
+.service-block button:hover {
+  background-color: #37474e;
+}
+
+.service-block.status-on button {
+  border: 1px solid #a0adbb;
+}
+
+.service-block.status-on button:active {
+  background-color: #50522e;
+}
+
+.service-block.status-on button:hover {
+  background-color: #696b47;
 }

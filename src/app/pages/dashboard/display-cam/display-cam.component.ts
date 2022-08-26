@@ -63,7 +63,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   idx: any;
   box: any;
   //urlTeam:any;
-  //signal : 
+  //signal :
   // options: GridsterConfig;
   data = [];
   timer = '';

@@ -15,7 +15,6 @@ const routes: Routes = [
   },
   { path: '', redirectTo: 'dashboard/display-cam', pathMatch: 'full' },
   { path: '**', redirectTo: 'dashboard/display-cam' },
-  // { path: 'playback', redirectTo: 'dashboard/playback' },
 ];
 const config: ExtraOptions = {
   useHash: false,

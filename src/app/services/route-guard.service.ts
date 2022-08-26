@@ -12,9 +12,7 @@ export class RouteGuardService implements CanActivate {
   constructor(
     private auth: AuthService,
     private router: Router
-  ) {
-    console.log('Route guard constructor');
-  }
+  ) { }
 
   canActivate(
     route: ActivatedRouteSnapshot,

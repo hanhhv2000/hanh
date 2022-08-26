@@ -36,7 +36,7 @@ export class AppComponent implements OnInit {
     window.nw?.Window?.get().maximize();
 
     if (!environment.production) {
-      console.log(`Current route: ${this.router.url}`);
+      console.debug(`Current route: ${this.router.url}`);
       window.nw?.Window?.get().showDevTools();
     }
     this.subscription = this.ser.subscribe('onResize', d => {
