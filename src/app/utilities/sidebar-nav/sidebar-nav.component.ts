@@ -30,6 +30,10 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
   sidebarExpandedGroupCount: number;
   sidebarAllGroupsHeaderHeight: number;
   sidebarGroupContentHeight: number;
+  layout_: boolean = true;
+  cam: boolean = true;
+  preset_: boolean = true;
+  hethong: boolean = false;
 
   constructor(
     private hostElement: ElementRef,
@@ -44,7 +48,10 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     // let tam: any = [];
     this.subscription = this.ser.subscribe('Playback', d => {
       if (d) {
-        this.prst = false;
+        this.preset_ = false;
+        this.layout_ = true;
+        this.cam = true;
+        this.hethong = false;
         setTimeout(() => {
           this.refresh_navbar();
         }, 100);
@@ -55,9 +62,11 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
   live() {
     // let tam: any = [];
     this.subscription = this.ser.subscribe('Live', d => {
-      //   console.log(d);
       if (d) {
-        this.prst = true;
+        this.preset_ = true;
+        this.layout_ = true;
+        this.cam = true;
+        this.hethong = false;
         setTimeout(() => {
           this.refresh_navbar();
         }, 100);
@@ -65,11 +74,26 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     })
 
   }
+  Admin() {
+    this.subscription = this.ser.subscribe('Admin', d => {
+      if (d) {
+        console.log(d)
+        this.hethong = true;
+        this.preset_ = false;
+        this.layout_ = false;
+        this.cam = false;
+        setTimeout(() => {
+          this.refresh_navbar();
+        }, 100);
+      }
+    })
+  }
 
   ngAfterViewInit() {
     this.refresh_navbar();
     this.playback();
     this.live();
+    this.Admin();
     // setTimeout(() => {
     this.refresh_btn();
     // }, 200);

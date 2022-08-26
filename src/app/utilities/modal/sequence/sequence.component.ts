@@ -33,8 +33,6 @@ export class SequenceComponent implements OnInit {
 
   message = '';
   open() {
-    // this.show = true;
-    //   this.seq = 'tttttttttttttttttttt';
     this.basic = true;
   }
   getdata() {

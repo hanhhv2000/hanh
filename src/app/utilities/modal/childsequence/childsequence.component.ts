@@ -44,7 +44,7 @@ export class ChildsequenceComponent implements OnInit {
     // Handle the dialog result
     dialogRef.afterClosed().subscribe(result => {
       this.dialogResult = result;
-      console.log(this.dialogResult);
+      // console.log(this.dialogResult);
       if (this.dialogResult) {
         this.ondeleteSequence(this.seqId);
       }
@@ -73,7 +73,7 @@ export class ChildsequenceComponent implements OnInit {
     }
   }
   onEdit(e) {
-    console.log(e);
+    // console.log(e);
     let tam: Preset = {
       title: 'Cập nhật sequence',
       data: e,

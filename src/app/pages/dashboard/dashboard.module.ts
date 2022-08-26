@@ -11,8 +11,8 @@ import { DisplayCamComponent } from './display-cam/display-cam.component';
 import { ModalModule } from 'angular-custom-modal';
 import { NgFloatingActionMenuModule } from 'ng-floating-action-menu';
 import { PlaybackComponent } from './playback/playback.component';
-
-import { DonviComponent } from './donvi/donvi.component';
+import { DonviComponent } from './quantri/donvi/donvi.component';
+import { VaitroComponent } from './quantri/vaitro/vaitro.component';
 
 
 @NgModule({
@@ -21,8 +21,8 @@ import { DonviComponent } from './donvi/donvi.component';
     VideoComponent,
     DisplayCamComponent,
     PlaybackComponent,
-
     DonviComponent,
+    VaitroComponent,
 
   ],
   imports: [

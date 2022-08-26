@@ -4,6 +4,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { RouteGuardService } from 'src/app/services/route-guard.service';
 import { DashboardComponent } from './dashboard.component';
 import { DisplayCamComponent } from './display-cam/display-cam.component';
+import { DonviComponent } from './quantri/donvi/donvi.component';
 import { PlaybackComponent } from './playback/playback.component';
 
 const routes: Routes = [
@@ -23,6 +24,12 @@ const routes: Routes = [
         path: 'playback',
         data: { link: '/dashboard/playback' },
         component: PlaybackComponent,
+      },
+      {
+        canActivate: [RouteGuardService],
+        path: 'quantri/donvi',
+        data: { link: '/dashboard/quantri/donvi' },
+        component: DonviComponent,
       }
     ]
   }

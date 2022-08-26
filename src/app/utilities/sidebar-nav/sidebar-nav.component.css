@@ -13,3 +13,31 @@ clr-vertical-nav-group-children {
 .clr-vertical-nav .nav-group .nav-icon {
   margin-left: .4rem;
 }
+
+/* .nav-text {
+  margin-left: 0px;
+  margin-right: .8rem;
+} */
+
+a.nav-link {
+  /* line-height: 5px; */
+  padding-left: 0px !important;
+  /* padding-top: 0; */
+
+}
+
+a.nav-link>clr-icon {
+  margin-top: 8px !important;
+}
+
+.nav-link:last-of-type::after {
+  display: none;
+}
+
+.nav-link.active {
+  background-color: #333a3e;
+}
+
+.nav-link:hover {
+  background-color: #292f32;
+}

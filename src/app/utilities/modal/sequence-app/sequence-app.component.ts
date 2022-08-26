@@ -86,7 +86,7 @@ export class SequenceAppComponent implements OnInit {
     return item
   }
   onMessageChange(e: any) {
-    console.log(e);
+    // console.log(e);
     if (e) {
       this.sequenceList = e.favoriteList;
       this.time = e.time;

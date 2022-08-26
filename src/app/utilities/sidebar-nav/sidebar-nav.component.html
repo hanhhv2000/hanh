@@ -1,6 +1,6 @@
 <clr-vertical-nav #clrVerticalNav [clrVerticalNavCollapsible]="true" [(clrVerticalNavCollapsed)]="collapsed"
   (window:resize)="onWindowResize($event)">
-  <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)">
+  <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)" *ngIf="layout_">
     <clr-icon shape="grid-view" clrVerticalNavIcon></clr-icon>
     Danh sách Layout thông thường
     <!-- Normal -->
@@ -8,7 +8,7 @@
       <app-sidebar [height]="sidebarGroupContentHeight"></app-sidebar>
     </clr-vertical-nav-group-children>
   </clr-vertical-nav-group>
-  <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)" *ngIf="prst">
+  <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)" *ngIf="preset_">
     <clr-icon shape="heart" clrVerticalNavIcon></clr-icon>
     Danh sách Preset người dùng
     <clr-vertical-nav-group-children *clrIfExpanded="true">
@@ -16,18 +16,60 @@
     </clr-vertical-nav-group-children>
   </clr-vertical-nav-group>
 
-  <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)">
+  <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)" *ngIf="cam">
     <clr-icon shape="video-camera" clrVerticalNavIcon></clr-icon>
     Danh Sách Camera
     <clr-vertical-nav-group-children *clrIfExpanded="true">
       <app-camera-tree-list [height]="sidebarGroupContentHeight"></app-camera-tree-list>
     </clr-vertical-nav-group-children>
   </clr-vertical-nav-group>
-  <!-- <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)" *ngIf="">
-    <clr-icon shape="video-camera" clrVerticalNavIcon></clr-icon>
-    Danh Sách các file Camera
+  <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)" *ngIf="hethong">
+    <clr-icon shape="network-settings" class="is-solid" clrVerticalNavIcon></clr-icon>
+    Quản trị hệ thống
     <clr-vertical-nav-group-children *clrIfExpanded="true">
-      <app-camera-tree-list [height]="sidebarGroupContentHeight"></app-camera-tree-list>
+      <clr-tree>
+        <clr-tree-node> <a class="nav-link nav-text" routerLink="./normal/snorlax" routerLinkActive="active">
+            <clr-icon shape="users" class="is-solid"></clr-icon> Quản lý đơn vị
+          </a>
+        </clr-tree-node>
+        <clr-tree-node><a class="nav-link nav-text" routerLink="./normal/snorlax" routerLinkActive="active">
+            <clr-icon shape="administrator" class="is-solid"></clr-icon> Quản lý phân quyền
+          </a>
+        </clr-tree-node>
+        <clr-tree-node>
+          <a class="nav-link nav-text" routerLink="./normal/pidgey" routerLinkActive="active">
+            <clr-icon shape="user" class="is-solid"></clr-icon> Quản lý người dùng
+          </a>
+          <clr-tree-node>
+            <a class="nav-link nav-text" routerLink="./normal/snorlax" routerLinkActive="active">
+              <clr-icon shape="certificate" class="is-solid"></clr-icon> Đổi mật khẩu
+            </a>
+          </clr-tree-node>
+        </clr-tree-node>
+      </clr-tree>
     </clr-vertical-nav-group-children>
-  </clr-vertical-nav-group> -->
+  </clr-vertical-nav-group>
+  <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)" *ngIf="hethong">
+    <clr-icon shape="objects" class="is-solid" clrVerticalNavIcon></clr-icon>
+    Quản trị tài nguyên
+    <clr-vertical-nav-group-children>
+      <clr-tree>
+        <clr-tree-node>
+          <a class="nav-link nav-text" routerLink="./normal/snorlax" routerLinkActive="active">
+            <clr-icon shape="video-camera" class="is-solid"></clr-icon> Quản lý camera
+          </a>
+        </clr-tree-node>
+        <clr-tree-node>
+          <a class="nav-link nav-text" routerLink="./normal/snorlax" routerLinkActive="active">
+            <clr-icon shape="video-gallery" class="is-solid"></clr-icon> Quản lý nhóm camera
+          </a>
+        </clr-tree-node>
+        <clr-tree-node>
+          <a class="nav-link nav-text" routerLink="./normal/snorlax" routerLinkActive="active">
+            <clr-icon shape="host" class="is-solid"></clr-icon> Quản lý máy chủ
+          </a>
+        </clr-tree-node>
+      </clr-tree>
+    </clr-vertical-nav-group-children>
+  </clr-vertical-nav-group>
 </clr-vertical-nav>
