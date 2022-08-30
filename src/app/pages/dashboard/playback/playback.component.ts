@@ -366,7 +366,7 @@ export class PlaybackComponent implements OnInit {
   }
   async addItem(item, index) {
     let Id = item['cameraId'];
-    // console.log(item, index)
+    console.log(item)
     if (this.isNewItem(item)) {
       await this.refreshFileCamList(Id);
       console.log(this.FileCamList, Id);

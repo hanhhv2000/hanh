@@ -727,6 +727,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     }
   }
   addItem(item, index) {
+    // console.log(item)
     if (this.isNewItem(item) === true) {
       if (this.playerConfig[index] === '') {
         this.playerConfig[index] = {

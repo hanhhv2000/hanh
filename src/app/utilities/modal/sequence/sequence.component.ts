@@ -36,8 +36,6 @@ export class SequenceComponent implements OnInit {
     this.basic = true;
   }
   getdata() {
-    // console.log(this.name);
-    // console.log(this.item);
     if (this.name !== undefined || this.item.length > 0) {
       let tam = this.dataPreset(this.name, this.item);
       this.loaddata.transferData('transferDataPreset', tam);
@@ -54,9 +52,6 @@ export class SequenceComponent implements OnInit {
       time: tg,
       preset: data
     }
-    // item.time = tg;
-    //   console.log(item);
-    // item.preset = data;
     return item
   }
   onMessageChange(item: any) {

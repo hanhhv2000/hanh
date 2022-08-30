@@ -1,9 +1,7 @@
 import { Injectable } from '@angular/core';
 import axios from 'axios';
 import { sha256 } from 'js-sha256';
-
 import { ICameraInfo } from '../interfaces/camera-info';
-
 import { AppConfigService } from './app-config.service';
 import { AuthService } from './auth.service';
 
@@ -90,6 +88,14 @@ export class ApiService {
     assignPermissionsToRole: '/auth/role/{1}/permissions',
     removePermissionFromRole: '/auth/role/{1}/permission/{2}',
   };
+  // private orgUrls = {
+  //   common: '/auth/organizations',
+  //   commonById: '/auth/organization/{1}',
+  //   getAll: '/auth/organizations',
+  //   // getAllWithPermissions: '/auth/roles/permissions',
+  //   // assignPermissionsToRole: '/auth/role/{1}/permissions',
+  //   // removePermissionFromRole: '/auth/role/{1}/permission/{2}',
+  // };
 
   private sequenceUrls = {
     common: '/sequence',
@@ -650,6 +656,16 @@ export class ApiService {
 
     return result.data;
   }
+  //------------------------------------------ UNITS APIS------------------------------------------
+  public async getAllOrg() {
+    // const query = {
+    //   tree: +asTree,
+    // };
+    const result = await this.get(this.roleUrls.getAll);
+
+    return result.data;
+  }
+
 
   // ---------------------------------------- SEQUENCE APIS ----------------------------------------
 

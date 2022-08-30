@@ -13,8 +13,20 @@ import { NgFloatingActionMenuModule } from 'ng-floating-action-menu';
 import { PlaybackComponent } from './playback/playback.component';
 import { DonviComponent } from './quantri/donvi/donvi.component';
 import { VaitroComponent } from './quantri/vaitro/vaitro.component';
+import { ClarityModule } from '@clr/angular';
+import {
+  ClarityIcons, homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, usersIcon,
+  userIcon, boltIcon, sadFaceIcon, bugIcon, shieldIcon, certificateIcon, folderIcon, starIcon,
+  mapIcon, lineChartIcon, dashboardIcon, fileIcon, rewindIcon, plusCircleIcon, videoCameraIcon,
+  plusIcon, recycleIcon, vmwAppIcon, playIcon, storageIcon, warningStandardIcon, noteIcon, trashIcon,
+  cogIcon, gridViewIcon, objectsIcon, wrenchIcon, atomIcon, inboxIcon, timesCircleIcon, pauseIcon, shuffleIcon, stopIcon, stepForwardIcon, angleDoubleIcon, resizeIcon, shrinkIcon
+} from '@cds/core/icon';
+import { CapnhatDonviComponent } from './quantri/donvi/capnhat-donvi/capnhat-donvi.component'
+import { ClrDialogModule } from 'clr-dialog';
 
-
+ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, userIcon, boltIcon, sadFaceIcon, bugIcon, shieldIcon, certificateIcon, folderIcon, starIcon,
+  mapIcon, lineChartIcon, dashboardIcon, fileIcon, rewindIcon, plusCircleIcon, videoCameraIcon, plusIcon, recycleIcon, vmwAppIcon, playIcon, storageIcon, warningStandardIcon, noteIcon, trashIcon,
+  cogIcon, gridViewIcon, objectsIcon, wrenchIcon, atomIcon, inboxIcon, timesCircleIcon, pauseIcon, shuffleIcon, stopIcon, stepForwardIcon, angleDoubleIcon, resizeIcon, shrinkIcon, usersIcon)
 @NgModule({
   declarations: [
     DashboardComponent,
@@ -23,6 +35,7 @@ import { VaitroComponent } from './quantri/vaitro/vaitro.component';
     PlaybackComponent,
     DonviComponent,
     VaitroComponent,
+    CapnhatDonviComponent,
 
   ],
   imports: [
@@ -33,7 +46,9 @@ import { VaitroComponent } from './quantri/vaitro/vaitro.component';
     FormsModule,
     GridsterModule,
     ModalModule,
-    NgFloatingActionMenuModule
+    NgFloatingActionMenuModule,
+    ClarityModule,
+    ClrDialogModule
   ],
   providers: [
   ],

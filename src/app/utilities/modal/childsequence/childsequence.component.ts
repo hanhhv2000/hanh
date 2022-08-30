@@ -53,7 +53,7 @@ export class ChildsequenceComponent implements OnInit {
   async refresh_userInfor() {
     //this.sequencename = [];
     const res = await this.api.getAllSequences();
-    console.log(res);
+    // console.log(res);
     this.sequencename = res['data'];
 
   }

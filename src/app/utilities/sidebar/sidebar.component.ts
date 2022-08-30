@@ -64,9 +64,13 @@ export class SidebarComponent implements OnInit {
   public async refreshLayout() {
     try {
       const res = await this.api.getAllMeta();
-      this.responseData = res.data;
-      this.camList = JSON.parse(res.data[1].metaValue);
-      this.dashboardList = JSON.parse(res.data[0].metaValue);
+      if (res.code == 1 && res.data.length > 0) {
+        this.responseData = res.data;
+        this.camList = JSON.parse(res.data[1].metaValue);
+        this.dashboardList = JSON.parse(res.data[0].metaValue);
+        this.trans_sig_pin(true);
+      }
+
       // console.log(res.data);
     }
     catch (err) {

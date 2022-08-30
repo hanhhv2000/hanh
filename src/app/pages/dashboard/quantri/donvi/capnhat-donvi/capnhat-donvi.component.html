@@ -1,0 +1,93 @@
+<clr-modal [clrModalOpen]="true" [clrModalSize]="'md'">
+    <div class="modal-title">
+        <span class="chu">
+            <cds-icon shape="{{shapeTitle}}" status="info">
+            </cds-icon>&nbsp;{{title}}
+        </span>
+    </div>
+    <div class="modal-body">
+        <form class="clr-form clr-form-compact">
+            <div class="clr-form-control">
+                <label class="clr-control-label">Đơn vị cha</label>
+                <div class="clr-control-container">
+                    <div class="clr-select-wrapper">
+                        <select id="select-basic" class="clr-select">
+                            <option *ngFor="let title of parentCode" [value]="title.Value">{{title.Text}}</option>
+
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="clr-form-control">
+                <label class="clr-control-label">Mã đơn vị</label>
+                <div class="clr-control-container">
+                    <div class="clr-input-wrapper">
+                        <input class="clr-input" type="text" maxlength="30"
+                            onKeyPress="if(this.value.length==30) return false;" />
+                    </div>
+                </div>
+            </div>
+            <div class="clr-form-control">
+                <label class="clr-control-label">Tên đơn vị</label>
+                <div class="clr-control-container">
+                    <div class="clr-input-wrapper">
+                        <input class="clr-input" type="text" maxlength="50"
+                            onKeyPress="if(this.value.length==50) return false;" />
+                    </div>
+                </div>
+            </div>
+            <div class="clr-form-control">
+                <label class="clr-control-label">Địa chỉ</label>
+                <div class="clr-control-container">
+                    <div class="clr-input-wrapper">
+                        <input class="clr-input" type="text" />
+                    </div>
+                </div>
+            </div>
+            <div class="clr-form-control">
+                <label class="clr-control-label">Kinh độ</label>
+                <div class="clr-control-container clr-error">
+                    <div class="clr-input-wrapper">
+                        <input class="clr-input" type="number" maxlength="8" max="108" min="105" step="0.25"
+                            (keypress)="decimalFilter($event)" (change)="onchkNum($event);"
+                            placeholder="Nhập chữ số với min = 105, max=108" />
+                        <clr-icon class="clr-validate-icon" shape="exclamation-circle"></clr-icon>
+                    </div>
+                    <span class="clr-subtext">{{err}}</span>
+                </div>
+            </div>
+            <div class="clr-form-control">
+                <label class="clr-control-label">Vĩ độ</label>
+                <div class="clr-control-container clr-error">
+                    <div class="clr-input-wrapper">
+                        <input class="clr-input" type="number" maxlength="7" max="12" min="10"
+                            (keypress)="decimalFilterVido($event)" (change)="onchkNumVido($event);"
+                            placeholder="Nhập chữ số với min = 10, max=12" />
+                        <clr-icon class="clr-validate-icon" shape="exclamation-circle"></clr-icon>
+                    </div>
+                    <span class="clr-subtext">{{errVido}}</span>
+                </div>
+            </div>
+            <div class="clr-form-control">
+                <label class="clr-control-label">Trạng thái</label>
+                <div class="clr-control-container">
+                    <div class="clr-toggle-wrapper">
+                        <input type="checkbox" id="toggle1" name="toggle-basic" class="clr-toggle" [checked]='toggleTwo'
+                            (change)="onChange();" />
+                        <label for="toggle1" class="clr-control-label">{{status}}</label>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-info btn-sm" clrDialogClose>
+            <cds-icon shape="times-circle"></cds-icon>&nbsp;Đóng
+        </button>
+        <button type="button" class="btn btn-info btn-sm" (click)="getdata()" [clrDialogClose]="'true'">
+            <!-- <cds-icon shape="play" solid status="warning" solid></cds-icon>&nbsp;Chạy tuần tự -->
+            <cds-icon shape="{{shape}}" status="warning" solid></cds-icon>&nbsp;{{btn_title}}
+        </button>
+    </div>
+</clr-modal>

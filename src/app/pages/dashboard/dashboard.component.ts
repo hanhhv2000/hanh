@@ -22,13 +22,13 @@ export class DashboardComponent implements AfterViewInit, OnInit {
 
   constructor(private ser: ShareDataService, private router: Router) {
     console.log('Dashboard component constructor');
-
     this.subscription = this.ser.currentSig.subscribe(msg => {
       this.sig = msg
-      //   console.log(this.sig);
+      console.log(this.sig.signal);
       if (this.sig.signal) {
         this.downloadingFile = false;
       }
+      console.log(this.downloadingFile);
     });
 
   }

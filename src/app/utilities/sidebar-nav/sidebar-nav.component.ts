@@ -45,7 +45,6 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
 
   }
   playback() {
-    // let tam: any = [];
     this.subscription = this.ser.subscribe('Playback', d => {
       if (d) {
         this.preset_ = false;
@@ -77,7 +76,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
   Admin() {
     this.subscription = this.ser.subscribe('Admin', d => {
       if (d) {
-        console.log(d)
+        //  console.log(d)
         this.hethong = true;
         this.preset_ = false;
         this.layout_ = false;
@@ -137,22 +136,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     tam.addEventListener('click', this.on_click.bind(this));
     // tam1.addEventListener('click', this.on_clickIcon.bind(this));
   }
-  // private change_node() {
-  //   let node = document.getElementsByClassName('clr-treenode-caret-icon');
-  //   let treenode = document.getElementsByClassName('clr-tree-node-content-container');
-  //   let btnnode = document.getElementsByClassName('clr-treenode-caret');
-  //   let divnode = document.getElementsByClassName('clr-treenode-content');
-  // }
-  // public btn_onclick(event: any) {
-  //   let tree_node = document.getElementsByClassName('node_children');
-  //   for (let i = 0; i < tree_node.length; i++) {
-  //     tree_node[i].setAttribute('style', 'height: 28px');
-  //     const t = tree_node[i].getElementsByTagName("div");
-  //     for (let j = 0; j < t.length - 1; j++) {
-  //       t[j].setAttribute('style', 'height: 28px');
-  //     }
-  //   }
-  // }
+
   private trans_sig_button(sig: boolean) {
     this.ser.transferData('resizeSignal', sig);
   }
@@ -163,22 +147,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
       this.ser.transferData('resizeSignalLive', true);
     else
       this.ser.transferData('resizeSignalPlayBack', false);
-    //this.trans_sig_button(true);
-    //  }, 300);
 
-    // let treenode = document.getElementsByClassName(e.target.className);
-    // if (e.target.className === 'nav-trigger-icon') {
-    //   this.type = treenode[0].parentElement.getAttribute('aria-expanded');
-    // }
-    // else
-    //   this.type = treenode[0].getAttribute('aria-expanded');
-    // //  console.log(this.type);
-    // if (this.type === 'true') {
-    //   this.trans_sig_button(true);
-    // }
-    // else {
-    //   this.trans_sig_button(false);
-    // }
   }
   on_clickIcon(e: any) {
     //console.log(e.target.className);
