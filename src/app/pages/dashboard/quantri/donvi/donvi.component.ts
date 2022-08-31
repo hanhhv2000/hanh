@@ -36,7 +36,7 @@ export class DonviComponent implements OnInit {
   }
   async refresh_Org() {
     const res = await this.api.getAllOrganizations();
-    // console.log(res);
+    console.log(res);
     this.orgName = res['data'];
     this.orgName.forEach(el => {
       if (el.status == 'hoạt động') {
@@ -69,15 +69,15 @@ export class DonviComponent implements OnInit {
   }
   onEdit(e) {
     // console.log(e);
-    let tam: Preset = {
-      title: 'Cập nhật sequence',
+    let tam = {
+      title: 'Cập nhật đơn vị',
       data: e,
-      time: e['time'],
+      prCode: this.pCode,
       btn_title: 'Đồng ý',
       shape: 'storage',
       shapeTitle: 'wrench'
-
     }
+    this.openDialog(tam);
     // this.preset = tam;
     // this.modalPreset.open(this.preset);
   }

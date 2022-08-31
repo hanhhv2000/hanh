@@ -21,7 +21,8 @@
             <clr-dg-column [clrDgField]="'address'" class="width--addr">Địa chỉ</clr-dg-column>
             <clr-dg-column [clrDgField]="'lng'" class="width--kinhdo">Kinh độ</clr-dg-column>
             <clr-dg-column [clrDgField]="'lat'" class="width--vido">Vĩ độ</clr-dg-column>
-            <clr-dg-column [clrDgField]="'status'" class="width--status">Trạng thái</clr-dg-column>
+            <clr-dg-column [clrDgField]="'status'" class="width--trangthai">Trạng thái</clr-dg-column>
+            <clr-dg-column [clrDgField]="'createdOn'" class="width--createdOn">Ngày tạo</clr-dg-column>
             <clr-dg-placeholder>Không tìm thấy dữ liệu đơn vị !</clr-dg-placeholder>
             <clr-dg-row *clrDgItems="let item of orgName" [clrDgItem]="item">
                 <clr-dg-action-overflow>
@@ -42,7 +43,7 @@
                     <input type="checkbox" name="options" clrCheckbox [(ngModel)]="item.status" class='switch notoggle'
                         disabled />
                 </clr-dg-cell>
-                <!-- <clr-dg-cell>{{item.status}}</clr-dg-cell> -->
+                <clr-dg-cell class="width--createdOn">{{item.createdOn}}</clr-dg-cell>
             </clr-dg-row>
             <clr-dg-footer>
                 <clr-dg-pagination #pagination [clrDgPageSize]="10">

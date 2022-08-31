@@ -12,8 +12,8 @@
                 <div class="clr-control-container">
                     <div class="clr-select-wrapper">
                         <select id="select-basic" class="clr-select">
-                            <option *ngFor="let title of parentCode" [value]="title.Value">{{title.Text}}</option>
-
+                            <option *ngFor="let title of parentCode" [value]="title.Value"
+                                [selected]="title.Text === selectedCode">{{title.Text}}</option>
                         </select>
                     </div>
                 </div>
@@ -24,7 +24,7 @@
                 <div class="clr-control-container">
                     <div class="clr-input-wrapper">
                         <input class="clr-input" type="text" maxlength="30"
-                            onKeyPress="if(this.value.length==30) return false;" />
+                            onKeyPress="if(this.value.length==30) return false;" [value]="selected.maDonVi" />
                     </div>
                 </div>
             </div>
@@ -33,7 +33,7 @@
                 <div class="clr-control-container">
                     <div class="clr-input-wrapper">
                         <input class="clr-input" type="text" maxlength="50"
-                            onKeyPress="if(this.value.length==50) return false;" />
+                            onKeyPress="if(this.value.length==50) return false;" [value]="selected.tenDonVi" />
                     </div>
                 </div>
             </div>
@@ -41,7 +41,7 @@
                 <label class="clr-control-label">Địa chỉ</label>
                 <div class="clr-control-container">
                     <div class="clr-input-wrapper">
-                        <input class="clr-input" type="text" />
+                        <input class="clr-input" type="text" [value]="selected.diachi" />
                     </div>
                 </div>
             </div>
@@ -51,7 +51,7 @@
                     <div class="clr-input-wrapper">
                         <input class="clr-input" type="number" maxlength="8" max="108" min="105" step="0.25"
                             (keypress)="decimalFilter($event)" (change)="onchkNum($event);"
-                            placeholder="Nhập chữ số với min = 105, max=108" />
+                            placeholder="Nhập chữ số với min = 105, max=108" [value]="selected.kinhdo" />
                         <clr-icon class="clr-validate-icon" shape="exclamation-circle"></clr-icon>
                     </div>
                     <span class="clr-subtext">{{err}}</span>
@@ -63,7 +63,7 @@
                     <div class="clr-input-wrapper">
                         <input class="clr-input" type="number" maxlength="7" max="12" min="10"
                             (keypress)="decimalFilterVido($event)" (change)="onchkNumVido($event);"
-                            placeholder="Nhập chữ số với min = 10, max=12" />
+                            placeholder="Nhập chữ số với min = 10, max=12" [value]="selected.vido" />
                         <clr-icon class="clr-validate-icon" shape="exclamation-circle"></clr-icon>
                     </div>
                     <span class="clr-subtext">{{errVido}}</span>
@@ -85,7 +85,7 @@
         <button type="button" class="btn btn-info btn-sm" clrDialogClose>
             <cds-icon shape="times-circle"></cds-icon>&nbsp;Đóng
         </button>
-        <button type="button" class="btn btn-info btn-sm" (click)="getdata()" [clrDialogClose]="'true'">
+        <button type="button" class="btn btn-info btn-sm" (click)="setData()" [clrDialogClose]="'true'">
             <!-- <cds-icon shape="play" solid status="warning" solid></cds-icon>&nbsp;Chạy tuần tự -->
             <cds-icon shape="{{shape}}" status="warning" solid></cds-icon>&nbsp;{{btn_title}}
         </button>

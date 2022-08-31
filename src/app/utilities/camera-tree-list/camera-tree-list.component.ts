@@ -63,6 +63,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
           expanded: false,
         });
       });
+      console.log(this.cameraGroups)
     }
 
     this.cameraStatus.socketEventWithNoFilter.subscribe({

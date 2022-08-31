@@ -1,3 +1,9 @@
+/* * {
+    --switch-height: 0.5rem;
+    --switch-padding: 0.8rem;
+    --switch-width: calc((var(--switch-height) * 2) - var(--switch-padding));
+} */
+
 input.clr-input {
     background-color: #37474e;
     border-radius: .2rem;
@@ -12,6 +18,13 @@ input[type=number].clr-input {
     width: 15rem;
 }
 
+/* input.clr-toggle {
+    background-color: #37474e;
+    border-radius: .2rem;
+    padding: .8rem;
+    width: var(--switch-width);
+    height: var(--switch-height);
+} */
 
 select.clr-select {
 
@@ -59,8 +72,16 @@ div.modal-header {
     padding-bottom: 0rem !important;
 }
 
-#toggle1 {
-    outline: none;
+/* *:focus {
+    outline: none !important;
     text-transform: none;
     width: 5rem;
+    border: 0 !important;
+    -webkit-tap-highlight-color: rgba(255, 255, 255, 0) !important;
+    -webkit-focus-ring-color: rgba(255, 255, 255, 0) !important;
+    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0) !important;
+} */
+
+button {
+    outline: none;
 }

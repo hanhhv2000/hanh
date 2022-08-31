@@ -23,11 +23,60 @@ clr-datagrid {
     text-align: center !important;
 }
 
+.width--madv {
+    width: 12% !important;
+    min-width: 12%;
+    /* text-align: center !important; */
+    /* margin-left: 30px; */
+}
+
+.width--tendv {
+    width: 18% !important;
+    min-width: 18%;
+    /* text-align: center !important;
+    margin-left: 30px; */
+}
+
+.width--dvcha {
+    width: 12% !important;
+    min-width: 12%;
+    /* text-align: center !important;
+    margin-left: 30px; */
+}
+
+.width--addr {
+    width: 20% !important;
+    min-width: 20%;
+    /* text-align: center !important;
+    margin-left: 30px; */
+}
+
+.width--kinhdo {
+    width: 9% !important;
+    min-width: 9%;
+    /* text-align: center !important;
+    margin-left: 30px; */
+}
+
+.width--vido {
+    width: 9% !important;
+    min-width: 9%;
+    /* text-align: center !important;
+    margin-left: 30px; */
+}
+
 .width--status {
-    width: 10% !important;
-    min-width: 10%;
+    width: 5% !important;
+    min-width: 5%;
     text-align: center !important;
     margin-left: 30px;
+}
+
+.width--createdOn {
+    width: 10% !important;
+    min-width: 10%;
+    /* text-align: center !important;
+    margin-left: 30px; */
 }
 
 span>cds-icon {
