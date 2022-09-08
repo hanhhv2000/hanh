@@ -1,0 +1,44 @@
+<div class="limit-height">
+    <clr-datagrid>
+        <clr-dg-action-bar>
+            <div class="btn-group btn-outline-primary btn-sm">
+                <button id="edit" class="btn" (click)="onAdd()" style="outline:none;">
+                    <cds-icon shape="plus-circle" status="info"></cds-icon>
+                    Thêm
+                </button>
+            </div>
+        </clr-dg-action-bar>
+        <clr-dg-column [clrDgField]="'permissionId'" class="width--madv">Mã quyền</clr-dg-column>
+        <clr-dg-column [clrDgField]="'permissionDescription'" class="width--tendv">Tên quyền</clr-dg-column>
+        <clr-dg-column [clrDgField]="'api'" class="width--dvcha">API</clr-dg-column>
+        <clr-dg-column [clrDgField]="'assetType'" class="width--addr">Kiểu</clr-dg-column>
+        <clr-dg-column [clrDgField]="'createdOn'" class="width--kinhdo">Ngày tạo</clr-dg-column>
+
+        <clr-dg-placeholder>Không tìm thấy dữ liệu quyền !</clr-dg-placeholder>
+        <clr-dg-row *clrDgItems="let item of perName" [clrDgItem]="item">
+            <clr-dg-action-overflow>
+                <button class="action-item" (click)="onEdit(item)" style="font-size:12px;color:azure">
+                    <cds-icon shape="note" status="info"></cds-icon>&nbsp;Sửa
+                </button>
+                <button class="action-item" (click)="onDelete(item)" style="font-size:12px;color:azure">
+                    <cds-icon shape="trash" status="danger"></cds-icon>&nbsp;Xóa
+                </button>
+            </clr-dg-action-overflow>
+            <clr-dg-cell class="width--madv">{{item.permissionId}}</clr-dg-cell>
+            <clr-dg-cell class="width--tendv">{{item.permissionDescription}}</clr-dg-cell>
+            <clr-dg-cell class="width--dvcha">{{item.api}}</clr-dg-cell>
+            <clr-dg-cell class="width--addr">{{item.assetType}}</clr-dg-cell>
+            <clr-dg-cell class="width--kinhdo">{{item.createdOn}}</clr-dg-cell>
+
+        </clr-dg-row>
+        <clr-dg-footer>
+            <clr-dg-pagination #pagination [clrDgPageSize]="10">
+                <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Layout / trang</clr-dg-page-size>
+                {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
+                of {{pagination.totalItems}} Layouts
+            </clr-dg-pagination>
+        </clr-dg-footer>
+    </clr-datagrid>
+</div>
+<!-- </div>
+</div> -->

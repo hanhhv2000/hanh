@@ -1,0 +1,75 @@
+<clr-modal [clrModalOpen]="true" [clrModalSize]="'md'">
+    <div class="modal-title">
+        <span class="chu">
+            <cds-icon shape="{{shapeTitle}}" status="info">
+            </cds-icon>&nbsp;{{title}}
+        </span>
+    </div>
+    <div class="modal-body">
+        <form class="clr-form clr-form-compact">
+
+            <div class="clr-form-control">
+                <label class="clr-control-label">Mã vai trò</label>
+                <div class="clr-control-container" [class.clr-error]="search.invalid && search.touched">
+                    <div class="clr-input-wrapper">
+                        <div class="clr-input-group">
+                            <input class="clr-input" type="text" maxlength="30" [disabled]="quyen" required id="search"
+                                #search="ngModel" onKeyPress="if(this.value.length==30) return false;"
+                                [(ngModel)]="selected.maVaitro" name="selected.maVaitro" />
+                        </div>
+                        <clr-icon class="clr-validate-icon" shape="exclamation-circle"></clr-icon>
+                        <div class="clr-subtext" *ngIf="search.invalid && search.touched">Nhập mã vai trò</div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="clr-form-control">
+                <label class="clr-control-label">Tên vai trò</label>
+                <div class="clr-control-container">
+                    <div class="clr-input-wrapper">
+                        <input class="clr-input" type="text" maxlength="50"
+                            onKeyPress="if(this.value.length==50) return false;" [(ngModel)]="selected.tenVaitro"
+                            name="selected.tenVaitro" />
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="clr-form-control">
+                <label class="clr-control-label">isDefault</label>
+                <div class="clr-control-container">
+                    <div class="clr-input-wrapper">
+                        <!-- <input class="clr-input" type="text" [(ngModel)]="selected.isDefault" name="selected.isDefault"
+                            placeholder="ví dụ : /organization-camera/assign-cam-to-org.." /> -->
+                        <select id="select-basic" clrSelect name="options" [(ngModel)]="options"
+                            (change)="selectOption($event.target.value)">
+                            <option value="true">true</option>
+                            <option value="false">false</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="clr-form-control">
+                <label class="clr-control-label">Cấp quyền</label>
+                <div class="clr-control-container">
+                    <div class="clr-input-wrapper">
+                        <button type="button" class="btn btn-sm btn-icon" (click)="onCapquyen(selected.maVaitro)">
+                            <cds-icon shape="ellipsis-horizontal"></cds-icon>&nbsp;
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-info btn-sm" clrDialogClose>
+            <cds-icon shape="times-circle"></cds-icon>&nbsp;Đóng
+        </button>
+        <button type="button" class="btn btn-info btn-sm" (click)="setData()" [clrDialogClose]="TheResult">
+            <!-- <cds-icon shape="play" solid status="warning" solid></cds-icon>&nbsp;Chạy tuần tự -->
+            <cds-icon shape="{{shape}}" status="warning" solid></cds-icon>&nbsp;{{btn_title}}
+        </button>
+    </div>
+</clr-modal>

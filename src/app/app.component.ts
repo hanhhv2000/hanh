@@ -49,10 +49,9 @@ export class AppComponent implements OnInit {
     if (this.auth.userInfo) {
       try {
         const res = await this.api.getUserByUsername(this.auth.userInfo.userId);
-
+        //   console.log(res)
         if (res.code === 1) {
           console.log('Get latest user info, updating cache...');
-
           const {
             username: userId,
             email,
@@ -60,10 +59,10 @@ export class AppComponent implements OnInit {
             phoneNumber,
             orgId,
             birthday,
-            roleIds,
+            // roleIds,
             userData,
             status
-          } = res.data;
+          } = res.data.userInfo;
 
           this.auth.updateUserInfoInCache({
             userId,
@@ -72,10 +71,12 @@ export class AppComponent implements OnInit {
             phoneNumber,
             orgId,
             birthday,
-            roleIds,
+            //  roleIds,
             userData,
             status,
-          });
+          }, res.data.rolePermissions);
+
+
         } else { // Fail to get user info, logout for sure
           try {
             console.log('Fail to get user info, force logout last session');

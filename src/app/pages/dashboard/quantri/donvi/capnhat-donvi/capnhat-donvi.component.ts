@@ -1,5 +1,6 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { ClrDialogRef, CLR_DIALOG_DATA } from 'clr-dialog';
+import { ToastrService } from 'ngx-toastr';
 import { ApiService } from 'src/app/services/api.service';
 
 @Component({
@@ -20,8 +21,11 @@ export class CapnhatDonviComponent implements OnInit {
   parentCode: any = [];
   selectedCode: any;
   selected: any;
+  donvi: string;
+  TheResult: string = 'true';
+  selectedOption: string;
 
-  constructor(@Inject(CLR_DIALOG_DATA) public data, public dialogRef: ClrDialogRef<CapnhatDonviComponent>, private api: ApiService) {
+  constructor(@Inject(CLR_DIALOG_DATA) public data, private toast: ToastrService, public dialogRef: ClrDialogRef<CapnhatDonviComponent>, private api: ApiService) {
     this.content = data.content;
   }
 
@@ -33,10 +37,12 @@ export class CapnhatDonviComponent implements OnInit {
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
       this.status = 'không hoạt động';
+      this.donvi = 'false';
       this.toggleTwo = false;
       this.content.prCode.forEach((d, idx) => {
         this.parentCode.push({ Value: idx, Text: d })
       })
+      this.selectedCode = this.parentCode[0].Text;
       this.selected = {
         maDonVi: '',
         tenDonVi: '',
@@ -49,7 +55,7 @@ export class CapnhatDonviComponent implements OnInit {
       this.shapeTitle = this.content.shapeTitle;
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
-
+      this.donvi = 'disabled'
       this.toggleTwo = this.content.data.status;
       this.status = this.toggleTwo == true ? 'hoạt động' : 'không hoạt động';
       this.content.prCode.forEach((d, idx) => {
@@ -66,22 +72,68 @@ export class CapnhatDonviComponent implements OnInit {
       }
     }
 
-    //  console.log(this.selected)
+    // console.log(this.selectedCode)
   }
   async setData() {
-    // async refresh_Org() {
-    // const res = await this.api.createOrganization(organizationId, parentCode, description,address,lat,lng);
-    // console.log(res);
-    // this.orgName = res['data'];
-    // this.orgName.forEach(el => {
-    //   if (el.status == 'hoạt động') {
-    //     el.status = true;
-    //     this.prCode.push(el.parentCode);
-    //   }
-    //   else {
-    //     el.status = false;
-    //   }
-    // });
+    let parentcode = this.selectedCode == '' ? this.parentCode[0].Text : this.selectedCode;
+    console.log(this.selectedCode);
+    let res: any;
+    // let str: string = '';
+    try {
+      if (this.title == 'Thêm mới đơn vị') {
+        if (this.onchkData() == '') {
+          res = await this.api.createOrganization(this.selected.maDonVi, parentcode, this.selected.tenDonVi, this.selected.diachi, this.selected.vido.toString(), this.selected.kinhdo.toString());
+          // str = 'Thêm mới thành công!';
+          if (res.code === 1) {
+            this.toast.success('Thêm mới thành công!', 'Thông báo', {
+              tapToDismiss: true
+            });
+            this.TheResult = 'true';
+          }
+        }
+        else {
+          this.toast.warning('Thông báo :' + this.onchkData(), 'Thông báo', {
+            tapToDismiss: true
+          });
+          this.TheResult = 'false';
+        }
+
+      } else {
+        if (this.onchkData() == '') {
+          res = await this.api.updateOrganization(this.selected.maDonVi, parentcode, this.selected.tenDonVi, this.selected.diachi, this.selected.vido.toString(), this.selected.kinhdo.toString(), this.status);
+          //str = 'Cập nhật thành công!';
+          if (res.code === 1) {
+            this.toast.success('Cập nhật thành công!', 'Thông báo', {
+              tapToDismiss: true
+            });
+            this.TheResult = 'true';
+          }
+        }
+        else {
+          this.toast.warning('Thông báo :' + this.onchkData(), 'Thông báo', {
+            tapToDismiss: true
+          });
+          this.TheResult = 'false';
+        }
+      }
+
+    }
+    catch (er) {
+      this.toast.error('Lỗi: ' + er, 'Lỗi', {
+        tapToDismiss: true
+      });
+      this.TheResult = 'false';
+    }
+  }
+  private onchkData() {
+    let s: string = '';
+    if (this.selected.maDonVi == '')
+      s = 'Chưa nhập mã đơn vị ';
+    else if (this.err !== '')
+      s += ' nhập sai kinh độ';
+    else if (this.errVido !== '')
+      s += ' nhập sai vĩ độ';
+    return s;
   }
   onChange() {
     console.log(this.toggleTwo, this.status)
@@ -102,13 +154,14 @@ export class CapnhatDonviComponent implements OnInit {
   onchkNum(num: any) {
     let input = num.target.value;
     if (input > 108) {
-      this.err = 'số lớn hơn 108'
+      this.err = 'Số lớn hơn 108'
     }
-    else if (input < 105) {
-      this.err = 'số nhỏ hơn 105'
+    else if (input < 105 && input > 0) {
+      this.err = 'Số nhỏ hơn 105'
     }
     else
       this.err = '';
+    //  console.log(input)
   }
   decimalFilterVido(num: any) {
     const reg = /^-?\d*(\.\d{0,4})?$/;
@@ -121,12 +174,17 @@ export class CapnhatDonviComponent implements OnInit {
     console.log(num.target.value)
     let input = num.target.value;
     if (input > 12) {
-      this.errVido = 'số lớn hơn 12'
+      this.errVido = 'Số lớn hơn 12'
     }
-    else if (input < 10) {
-      this.errVido = 'số nhỏ hơn 10'
+    else if (input < 10 && input > 0) {
+      this.errVido = 'Số nhỏ hơn 10'
     }
     else
       this.errVido = '';
+  }
+  selectOption(e) {
+    // console.log(e)
+    this.selectedCode = e;
+
   }
 }

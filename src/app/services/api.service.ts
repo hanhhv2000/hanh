@@ -656,6 +656,12 @@ export class ApiService {
 
     return result.data;
   }
+  public async getAllRolesPermissions() {
+    const result = await this.get(this.roleUrls.getAllWithPermissions);
+    return result.data;
+  }
+
+
   //------------------------------------------ UNITS APIS------------------------------------------
   public async getAllOrg() {
     // const query = {

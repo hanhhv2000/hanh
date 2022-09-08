@@ -1,5 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ClrDialogService } from 'clr-dialog';
+import { ToastrService } from 'ngx-toastr';
 import { Preset } from 'src/app/pages/share-data';
 import { ApiService } from 'src/app/services/api.service';
 import { XacnhanComponent } from 'src/app/utilities/modal/xacnhan/xacnhan.component';
@@ -23,9 +24,10 @@ export class DonviComponent implements OnInit {
   dialogResult: string;
   prCode: any = [];
   pCode: any = [];
+  search: string = '';
 
 
-  constructor(private ser: ShareDataService, private api: ApiService, private _clrDialogService: ClrDialogService) { }
+  constructor(private ser: ShareDataService, private api: ApiService, private toast: ToastrService, private _clrDialogService: ClrDialogService) { }
 
   ngOnInit(): void {
     this.ser.transferData("Admin", true);
@@ -36,7 +38,7 @@ export class DonviComponent implements OnInit {
   }
   async refresh_Org() {
     const res = await this.api.getAllOrganizations();
-    console.log(res);
+    // console.log(res);
     this.orgName = res['data'];
     this.orgName.forEach(el => {
       if (el.status == 'hoạt động') {
@@ -53,10 +55,26 @@ export class DonviComponent implements OnInit {
     this.pCode.reverse();
     //console.log(unique);
   }
+  async deleteOrg(orgId: any) {
+    try {
+      const res = await this.api.deleteOrganization(orgId);
+      if (res.code === 1) {
+        this.toast.success('Xóa thành công đơn vị: ' + orgId, 'Thông báo', {
+          tapToDismiss: true
+        });
+      }
+    }
+    catch (e) {
+      this.toast.error('Lỗi: ' + e, 'Lỗi', {
+        tapToDismiss: true
+      });
+    }
+
+
+  }
   onDelete(e) {
     //console.log(e);
-    let tam = 'sequence : ' + e.sequenceName;
-
+    this.openDialog(XacnhanComponent, e.orgId);
   };
   onlyUnique(value, index, self) {
     if (value !== '')
@@ -68,7 +86,7 @@ export class DonviComponent implements OnInit {
     }
   }
   onEdit(e) {
-    // console.log(e);
+    console.log(e);
     let tam = {
       title: 'Cập nhật đơn vị',
       data: e,
@@ -77,9 +95,8 @@ export class DonviComponent implements OnInit {
       shape: 'storage',
       shapeTitle: 'wrench'
     }
-    this.openDialog(tam);
-    // this.preset = tam;
-    // this.modalPreset.open(this.preset);
+    this.openDialog(CapnhatDonviComponent, tam);
+
   }
   onAdd() {
     let tam = {
@@ -90,21 +107,23 @@ export class DonviComponent implements OnInit {
       shape: 'inbox',
       shapeTitle: 'plus-circle'
     }
-    // this.preset = tam;
-    // this.modalPreset.open(this.preset);
-    this.openDialog(tam);
+
+    this.openDialog(CapnhatDonviComponent, tam);
   }
   selectionChanged(e) {
 
   }
-  openDialog(s: any) {
-    const dialogRef = this._clrDialogService.open(CapnhatDonviComponent, { data: { content: s } });
+  openDialog(t: any, s: any) {
+    const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(result => {
       this.dialogResult = result;
-      console.log(this.dialogResult);
-      // if (this.dialogResult) {
-      //   this.ondeleteSequence(this.seqId);
-      // }
+      console.log(result);
+      if (t == XacnhanComponent) {
+        this.deleteOrg(s);
+      }
+      if (this.dialogResult) {
+        this.refresh_Org();
+      }
     });
   }
 }

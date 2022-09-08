@@ -6,6 +6,12 @@ import { DashboardComponent } from './dashboard.component';
 import { DisplayCamComponent } from './display-cam/display-cam.component';
 import { DonviComponent } from './quantri/donvi/donvi.component';
 import { PlaybackComponent } from './playback/playback.component';
+import { VaitroComponent } from './quantri/vaitro/vaitro.component';
+import { UserComponent } from './quantri/user/user.component';
+import { ChangePasswordComponent } from './quantri/change-password/change-password.component';
+import { CameraComponent } from './quantri/camera/camera.component';
+import { NhomCameraComponent } from './quantri/nhom-camera/nhom-camera.component';
+import { ServerComponent } from './quantri/server/server.component';
 
 const routes: Routes = [
   {
@@ -30,7 +36,43 @@ const routes: Routes = [
         path: 'quantri/donvi',
         data: { link: '/dashboard/quantri/donvi' },
         component: DonviComponent,
-      }
+      },
+      {
+        canActivate: [RouteGuardService],
+        path: 'quantri/vaitro',
+        data: { link: '/dashboard/quantri/vaitro' },
+        component: VaitroComponent,
+      },
+      {
+        canActivate: [RouteGuardService],
+        path: 'quantri/user',
+        data: { link: '/dashboard/quantri/user' },
+        component: UserComponent,
+      },
+      {
+        canActivate: [RouteGuardService],
+        path: 'quantri/change-password',
+        data: { link: '/dashboard/quantri/change-password' },
+        component: ChangePasswordComponent,
+      },
+      {
+        canActivate: [RouteGuardService],
+        path: 'quantri/camera',
+        data: { link: '/dashboard/quantri/camera' },
+        component: CameraComponent,
+      },
+      {
+        canActivate: [RouteGuardService],
+        path: 'quantri/nhom-camera',
+        data: { link: '/dashboard/quantri/nhom-camera' },
+        component: NhomCameraComponent,
+      },
+      {
+        canActivate: [RouteGuardService],
+        path: 'quantri/server',
+        data: { link: '/dashboard/quantri/server' },
+        component: ServerComponent,
+      },
     ]
   }
 ];

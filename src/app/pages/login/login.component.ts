@@ -91,9 +91,7 @@ export class LoginComponent implements AfterViewInit, OnInit {
 
     try {
       const res = await this.api.login(this.username, this.password);
-
       this.hideSpinner();
-
       if (res.code === 1) {
         this.showSuccess('Mã xác thực OTP đã được gửi đến số điện thoại của bạn.');
         this.showOtp = true;
@@ -124,7 +122,7 @@ export class LoginComponent implements AfterViewInit, OnInit {
 
     try {
       const res = await this.api.verifyOtp(this.username, this.otp);
-
+      //  console.log(res.data);
       this.hideSpinner();
 
       if (res.code === 1) {

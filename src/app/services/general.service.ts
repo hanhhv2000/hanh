@@ -7,7 +7,7 @@ import { Router } from '@angular/router';
 export class GeneralService {
   isLogin = false;
   userData
-  APIUrl = 'http://10.70.123.6:8086/api/';
+  APIUrl = 'http://10.70.123.100:8086/api/';
   constructor(private router: Router) { }
   token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySUQiOiJzdXBlcjEiLCJpYXQiOjE2NTMzNzY4MzcsImV4cCI6MTY4NDkzNDQzN30.TXGAHAbf02oua-RkQ8B0BYZlLbbxxdr22FQl5M5yu_8';
   logout() {

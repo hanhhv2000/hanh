@@ -4,8 +4,10 @@ import jwt_decode from 'jwt-decode';
 import * as dayjs from 'dayjs';
 
 import { IUserInfo } from '../interfaces/user-info';
+import { IrolePermissionInfo } from '../interfaces/rolepermission-info';
 
 const CACHE_ITEM_NAME = 'userInfo';
+const CACHE_ITEM_ROLEPERMISSION = 'userRoles';
 
 @Injectable({
   providedIn: 'root'
@@ -14,6 +16,7 @@ export class AuthService {
   userInfo: IUserInfo = null;
   tokenToLogout: string = null;
   userToLogout: string = null;
+  userRoles: any = [];
 
   constructor() {
     this.loadUserSessionFromCache();
@@ -46,11 +49,12 @@ export class AuthService {
       birthday,
       token,
       tokenExp: decodedToken.exp,
-      roleIds: [...new Set<string>(rolePermission.map((rp: any) => rp.roleId))],
+      // roleIds: [...new Set<string>(rolePermission.map((rp: any) => rp.roleId))],
       userData,
       status,
       rememberMe,
     };
+    this.userRoles = rolePermission.slice();
 
     this.setCache();
   }
@@ -68,7 +72,8 @@ export class AuthService {
    *
    * { userId, email, name, phoneNumber, orgId, birthday, roleIds, userData, status }
    */
-  public updateUserInfoInCache(newUserInfo: IUserInfo) {
+
+  public updateUserInfoInCache(newUserInfo: IUserInfo, RolePerInfo: any) {
     this.userInfo = {
       userId: this.userInfo.userId,
       email: newUserInfo.email,
@@ -78,27 +83,41 @@ export class AuthService {
       birthday: newUserInfo.birthday,
       token: this.userInfo.token,
       tokenExp: this.userInfo.tokenExp,
-      roleIds: newUserInfo.roleIds,
+      //  roleIds: newUserInfo.roleIds,
       userData: newUserInfo.userData,
       status: newUserInfo.status,
       rememberMe: this.userInfo.rememberMe,
     };
-
+    this.userRoles = [];
+    this.userRoles = RolePerInfo.slice();
     this.setCache();
+
   }
+  // /**
+  // * @param newRolePerInfo
+  // */
+  // public updateRolePermissionInfoInCache(RolePerInfo :any) {
+  //   this.userRoles = RolePerInfo.slice();
+
+  //   this.setCache();
+  //   //console.log(this.userRoles, newRolePerInfo);
+  // }
 
   public clearCache() {
     this.userInfo = null;
     localStorage.removeItem(CACHE_ITEM_NAME);
+    this.userRoles = null;
+    localStorage.removeItem(CACHE_ITEM_ROLEPERMISSION);
+
   }
 
   private loadUserSessionFromCache() {
     const cachedUserInfo = localStorage.getItem(CACHE_ITEM_NAME);
-
+    const cachedRolesInfo = localStorage.getItem(CACHE_ITEM_ROLEPERMISSION);
+    this.userRoles = JSON.parse(cachedRolesInfo);
     if (cachedUserInfo) {
       try {
         this.userInfo = JSON.parse(cachedUserInfo);
-
         const tokenExp = this.userInfo.tokenExp || 0;
         const tokenIsExpired = dayjs(tokenExp * 1000).isBefore(dayjs());
 
@@ -117,5 +136,6 @@ export class AuthService {
 
   private setCache() {
     localStorage.setItem(CACHE_ITEM_NAME, JSON.stringify(this.userInfo));
+    localStorage.setItem(CACHE_ITEM_ROLEPERMISSION, JSON.stringify(this.userRoles));
   }
 }

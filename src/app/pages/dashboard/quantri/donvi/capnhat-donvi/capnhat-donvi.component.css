@@ -11,7 +11,8 @@ input.clr-input {
     width: 20rem;
 }
 
-input[type=number].clr-input {
+input[type=number].clr-input,
+input.clr-input#search {
     background-color: #37474e;
     border-radius: .2rem;
     padding: .8rem;
@@ -27,10 +28,9 @@ input[type=number].clr-input {
 } */
 
 select.clr-select {
-
     border-radius: .2rem;
     /* padding: .8rem; */
-    width: 10rem;
+    width: 15rem;
     /* color: var(--text-color); */
 }
 
