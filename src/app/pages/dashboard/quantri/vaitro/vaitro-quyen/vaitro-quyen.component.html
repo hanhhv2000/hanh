@@ -30,19 +30,20 @@
     </clr-dg-row>
     <!--<ng-template *ngIf="true" [(clrIfDetail)]="state" let-a (clrIfDetailChange)="onDetailOpen($event)">-->
     <clr-dg-detail *clrIfDetail="let detail">
-        <clr-dg-detail-header> Vai trò:&nbsp; {{ detail.roleId }} &nbsp; ( {{ detail.permissionId.length }} )
+        <clr-dg-detail-header> Tên vai trò:&nbsp; {{ detail.roleDescription }} &nbsp; ( {{ detail.permissionId.length }}
+            )
         </clr-dg-detail-header>
         <clr-dg-detail-body>
             <div class="limit-height">
                 <clr-datagrid>
                     <clr-dg-column [clrDgField]="'idx'" class="width--madv">STT</clr-dg-column>
-                    <clr-dg-column [clrDgField]="'quyen'" class="width--tendv">Mã quyền</clr-dg-column>
-                    <clr-dg-column [clrDgField]="'tenquyen'" class="width--dvcha">Tên quyền</clr-dg-column>
+                    <clr-dg-column [clrDgField]="'permissionId'" class="width--tendv">Mã quyền</clr-dg-column>
+                    <clr-dg-column [clrDgField]="'permissionDescription'" class="width--dvcha">Tên quyền</clr-dg-column>
                     <clr-dg-placeholder>Không tìm thấy dữ liệu quyền !</clr-dg-placeholder>
                     <clr-dg-row *clrDgItems="let item of detail.permissionId" [clrDgItem]="item">
                         <clr-dg-cell class="width--madv">{{item.idx}}</clr-dg-cell>
-                        <clr-dg-cell class="width--tendv">{{item.quyen}}</clr-dg-cell>
-                        <clr-dg-cell class="width--dvcha">{{item.tenquyen}}</clr-dg-cell>
+                        <clr-dg-cell class="width--tendv">{{item.permissionId}}</clr-dg-cell>
+                        <clr-dg-cell class="width--dvcha">{{item.permissionDescription}}</clr-dg-cell>
                     </clr-dg-row>
                     <clr-dg-footer>
                         <clr-dg-pagination #pagina [clrDgPageSize]="10">

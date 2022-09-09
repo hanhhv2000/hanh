@@ -38,13 +38,11 @@
             <div class="clr-form-control">
                 <label class="clr-control-label">isDefault</label>
                 <div class="clr-control-container">
-                    <div class="clr-input-wrapper">
-                        <!-- <input class="clr-input" type="text" [(ngModel)]="selected.isDefault" name="selected.isDefault"
-                            placeholder="ví dụ : /organization-camera/assign-cam-to-org.." /> -->
-                        <select id="select-basic" clrSelect name="options" [(ngModel)]="options"
+                    <div class="clr-select-wrapper">
+                        <select id="select-basic" class="clr-select" [(ngModel)]="options"
                             (change)="selectOption($event.target.value)">
-                            <option value="true">true</option>
-                            <option value="false">false</option>
+                            <option value="1">true</option>
+                            <option value="0">false</option>
                         </select>
                     </div>
                 </div>
@@ -53,7 +51,7 @@
                 <label class="clr-control-label">Cấp quyền</label>
                 <div class="clr-control-container">
                     <div class="clr-input-wrapper">
-                        <button type="button" class="btn btn-sm btn-icon" (click)="onCapquyen(selected.maVaitro)">
+                        <button type="button" class="btn btn-sm btn-icon" (click)="onCapquyen()">
                             <cds-icon shape="ellipsis-horizontal"></cds-icon>&nbsp;
                         </button>
                     </div>

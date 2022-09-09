@@ -660,6 +660,12 @@ export class ApiService {
     const result = await this.get(this.roleUrls.getAllWithPermissions);
     return result.data;
   }
+  public async getRolesToId(roleId: string) {
+    const url = this.generateUrlWithParams(this.roleUrls.commonById, roleId);
+    const result = await this.get(url);
+    //  const result = await this.get(this.roleUrls.commonById, roleId);
+    return result.data;
+  }
 
 
   //------------------------------------------ UNITS APIS------------------------------------------

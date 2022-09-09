@@ -24,23 +24,25 @@ export class VaitroQuyenComponent implements OnInit {
   userRole: any;
   allUserRole: any = [];
   roles: any = [];
+  roleToId: any;
 
   constructor(private auth: AuthService, private ser: ShareDataService, private api: ApiService, private toast: ToastrService, private _clrDialogService: ClrDialogService) { }
   loading = false;
 
   ngOnInit(): void {
     this.userRole = this.auth.userRoles;
-    console.log(this.userRole);
-    this.loading = true;
-    if (this.chkVaitroQuyen()) {
-      this.refreshRoles();
-    } else
-      this.loadData();
-    this.loading = false;
+    // console.log(this.userRole);
+    // this.loading = true;
+    // if (this.chkVaitroQuyen('get_all_roles_pers')) {
+    //   this.refreshRoles();
+    // } else
+    //   this.loadData();
+
+    // this.loading = false;
+    this.refresh_Role();
   }
-  chkVaitroQuyen() {
-    let q = 'get_all_roles_pers';
-    //  this.roles = this.userRole.map(p => p.roleId);
+  chkVaitroQuyen(q: string) {
+    //  let q = 'get_all_roles_pers';
     let str = this.userRole.find(x => x.permissionId === q);
     if (str)
       return true;
@@ -53,7 +55,22 @@ export class VaitroQuyenComponent implements OnInit {
       this.allUserRole = res.data;
       this.data = this.onCreateArr(this.allUserRole);
     }
-
+  }
+  async refreshGetRoleId(RoleId: string) {
+    try {
+      const res = await this.api.getRolesToId(RoleId);
+      //   console.log(res)
+      if (res.code == 1) {
+        this.roleToId = res.data;
+        //this.data = this.onCreateArr(this.allUserRole);
+      }
+      //  console.log(this.roleToId);
+    }
+    catch (e) {
+      this.toast.error('Lỗi: ' + e, 'Lỗi', {
+        tapToDismiss: true
+      })
+    }
   }
   loadData() {
     this.data = this.onCreateArr(this.userRole);
@@ -71,7 +88,7 @@ export class VaitroQuyenComponent implements OnInit {
       // console.log(arr)
       var groups = arr.reduce(function (obj, item, index) {
         obj[item.roleId] = obj[item.roleId] || [];
-        obj[item.roleId].push({ idx: index + 1, quyen: item.permissionId, tenquyen: item.permissionDescription });
+        obj[item.roleId].push({ idx: index + 1, permissionId: item.permissionId, permissionDescription: item.permissionDescription });
         //obj[item.roleDescription]
         return obj;
       }, {});
@@ -108,59 +125,101 @@ export class VaitroQuyenComponent implements OnInit {
       test: 'test'
     };
   }
-
   onDetailOpen(event: any) {
-
   }
 
   allowDelete() {
     return this.rowsSelected.length;
   }
-
   deleteSelected() {
     this.data = this.data.filter((d) => {
       return !(this.rowsSelected.find(id => id === d.id));
     });
   }
   onEdit(e) {
-    console.log(e);
-    let tam = {
-      title: 'Cập nhật vai trò',
-      data: e,
-      //prCode: this.pCode,
-      btn_title: 'Đồng ý',
-      shape: 'storage',
-      shapeTitle: 'wrench'
-    }
-    this.openDialog(CapnhatVaitroComponent, tam);
-
+    // setTimeout(() => {
+    this.refreshGetRoleId(e.roleId).then(re => {
+      let isDefault = this.roleToId.isDefault;
+      Object.assign(e, { isDefault: isDefault });
+      if (this.chkVaitroQuyen('role_update')) {
+        //   console.log(e);
+        let tam = {
+          title: 'Cập nhật vai trò',
+          data: e,
+          btn_title: 'Đồng ý',
+          shape: 'storage',
+          shapeTitle: 'wrench'
+        }
+        this.openDialog(CapnhatVaitroComponent, tam);
+      }
+      else
+        this.showWanrnInfo('Chưa được cấp quyền cập nhật vai trò!')
+    });
   }
   onAdd() {
-    let tam = {
-      title: 'Thêm mới vai trò',
-      data: [],
-      //  prCode: this.pCode,
-      btn_title: 'Lưu',
-      shape: 'inbox',
-      shapeTitle: 'plus-circle'
+    // let s='role_create';
+    // let str = this.userRole.find(x => x.permissionId === s);
+    if (this.chkVaitroQuyen('role_create')) {
+      let tam = {
+        title: 'Thêm mới vai trò',
+        data: [],
+        //  prCode: this.pCode,
+        btn_title: 'Lưu',
+        shape: 'inbox',
+        shapeTitle: 'plus-circle'
+      }
+      this.openDialog(CapnhatVaitroComponent, tam);
+    } else
+      this.showWanrnInfo('Chưa được cấp quyền tạo vai trò!');
+  }
+  onDelete(e) {
+    //console.log(e);
+    this.openDialog(XacnhanComponent, e.roleId);
+  };
+  async deleteRole(roleId: any) {
+    try {
+      const res = await this.api.deleteRole(roleId);
+      if (res.code === 1) {
+        this.toast.success('Xóa thành công đơn vị: ' + roleId, 'Thông báo', {
+          tapToDismiss: true
+        });
+        this.refresh_Role();
+      }
+    }
+    catch (e) {
+      this.toast.error('Lỗi: ' + e, 'Lỗi', {
+        tapToDismiss: true
+      });
     }
 
-    this.openDialog(CapnhatVaitroComponent, tam);
+
   }
   openDialog(t: any, s: any) {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
-    dialogRef.afterClosed().subscribe(result => {
-      this.dialogResult = result;
-      //   console.log(result);
-      // if (t == XacnhanComponent) {
-      //   this.deletePer(s);
-      // }
-      if (this.dialogResult) {
+    dialogRef.afterClosed().subscribe(TheResult => {
+      this.dialogResult = TheResult;
+      console.log(TheResult)
+      if (t == CapnhatVaitroComponent) {
+        //  if (this.dialogResult) {
         this.refresh_Role();
+        //   }
+      } else if (t == XacnhanComponent) {
+        this.deleteRole(s);
       }
     });
   }
   refresh_Role() {
+    this.loading = true;
+    if (this.chkVaitroQuyen('get_all_roles_pers')) {
+      this.refreshRoles();
+    } else
+      this.loadData();
 
+    this.loading = false;
+  }
+  showWanrnInfo(s: string) {
+    this.toast.warning(s, 'Thông báo', {
+      tapToDismiss: true
+    })
   }
 }
