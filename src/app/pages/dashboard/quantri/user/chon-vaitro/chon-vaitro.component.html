@@ -1,0 +1,75 @@
+<clr-modal [clrModalOpen]="true" [clrModalSize]="'xl'">
+    <div class="modal-title">
+        <span class="chu">
+            <cds-icon shape="administrator" solid status="info">
+            </cds-icon>&nbsp; Chọn vai trò
+        </span>
+    </div>
+    <div class="modal-body">
+        <div class="clr-row">
+            <div class="clr-col-6">
+                <div class="limit-height">
+                    <clr-datagrid [clrDgSelected]="selected" (clrDgSelectedChange)="selectionChanged($event)">
+                        <clr-dg-column [clrDgField]="'roleId'" class="width--madv">Mã vai trò
+                        </clr-dg-column>
+                        <clr-dg-column [clrDgField]="'roleDescription'" class="width--tendv">Tên vai trò
+                        </clr-dg-column>
+                        <clr-dg-placeholder>Không tìm thấy dữ liệu quyền !</clr-dg-placeholder>
+                        <clr-dg-row *clrDgItems="let item of roleName" [clrDgItem]="item">
+                            <clr-dg-cell class="width--madv">{{item.roleId}}</clr-dg-cell>
+                            <clr-dg-cell class="width--tendv">{{item.roleDescription}}</clr-dg-cell>
+                        </clr-dg-row>
+                        <clr-dg-footer>
+                            <clr-dg-pagination #pagination [clrDgPageSize]="10">
+                                <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Items / trang
+                                </clr-dg-page-size>
+                                {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
+                                of {{pagination.totalItems}} Items
+                            </clr-dg-pagination>
+                        </clr-dg-footer>
+                    </clr-datagrid>
+                </div>
+            </div>
+            <div class="clr-col-6">
+                <!-- <div class="clr-select-wrapper"> -->
+                <div class="limit-height">
+                    <clr-datagrid>
+                        <clr-dg-column [clrDgField]="'roleId'" class="width--madv">
+                            <ng-container *clrDgHideableColumn="{hidden: true}">Mã vai trò
+                            </ng-container>
+                        </clr-dg-column>
+                        <clr-dg-column [clrDgField]="'roleDescription'" class="width--tendv">Tên vai trò được
+                            chọn ({{len}})
+                        </clr-dg-column>
+                        <clr-dg-placeholder>Không tìm thấy dữ liệu quyền !</clr-dg-placeholder>
+                        <clr-dg-row *clrDgItems="let per of selectedRole" [clrDgItem]="per">
+                            <clr-dg-cell class="width--madv">{{per.roleId}}</clr-dg-cell>
+                            <clr-dg-cell class="width--tendv">{{per.roleDescription}}</clr-dg-cell>
+                        </clr-dg-row>
+                        <clr-dg-footer>
+                            <clr-dg-pagination #pag [clrDgPageSize]="10">
+                                <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Items / trang
+                                </clr-dg-page-size>
+                                {{pag.firstItem + 1}} - {{pag.lastItem + 1}}
+                                of {{pag.totalItems}} Items
+                            </clr-dg-pagination>
+                        </clr-dg-footer>
+                    </clr-datagrid>
+                </div>
+            </div>
+
+            <!-- </div> -->
+            <!-- </div>
+        </form> -->
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-info btn-sm" clrDialogClose>
+            <cds-icon shape="times-circle"></cds-icon>&nbsp;Đóng
+        </button>
+        <button type="button" class="btn btn-info btn-sm" (click)="setRight()" [clrDialogClose]="result">
+            <!-- <cds-icon shape="play" solid status="warning" solid></cds-icon>&nbsp;Chạy tuần tự -->
+            <cds-icon shape="success-standard" status="warning" solid></cds-icon>&nbsp;Đồng ý
+        </button>
+    </div>
+</clr-modal>

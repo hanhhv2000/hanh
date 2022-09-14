@@ -31,14 +31,8 @@ export class VaitroQuyenComponent implements OnInit {
 
   ngOnInit(): void {
     this.userRole = this.auth.userRoles;
-    // console.log(this.userRole);
-    // this.loading = true;
-    // if (this.chkVaitroQuyen('get_all_roles_pers')) {
-    //   this.refreshRoles();
-    // } else
-    //   this.loadData();
+    //  console.log(this.auth.userInfo);
 
-    // this.loading = false;
     this.refresh_Role();
   }
   chkVaitroQuyen(q: string) {
@@ -55,6 +49,7 @@ export class VaitroQuyenComponent implements OnInit {
       this.allUserRole = res.data;
       this.data = this.onCreateArr(this.allUserRole);
     }
+    // console.log(this.data)
   }
   async refreshGetRoleId(RoleId: string) {
     try {
@@ -77,7 +72,7 @@ export class VaitroQuyenComponent implements OnInit {
 
   }
   onCreateArr(myarr: any) {
-
+    // console.log(myarr)
     let arrTam: any = [];
     let r = myarr.map(p => p.roleId);
     let unq = [...new Set(r)];
@@ -85,8 +80,9 @@ export class VaitroQuyenComponent implements OnInit {
       let arr = myarr.filter((obj) => {
         return obj.roleId === d;
       });
-      // console.log(arr)
+      //console.log(arr)
       var groups = arr.reduce(function (obj, item, index) {
+        //  console.log(item.permissionId)
         obj[item.roleId] = obj[item.roleId] || [];
         obj[item.roleId].push({ idx: index + 1, permissionId: item.permissionId, permissionDescription: item.permissionDescription });
         //obj[item.roleDescription]
@@ -174,16 +170,26 @@ export class VaitroQuyenComponent implements OnInit {
   }
   onDelete(e) {
     //console.log(e);
-    this.openDialog(XacnhanComponent, e.roleId);
+    if (this.chkVaitroQuyen('role_delete')) {
+      this.openDialog(XacnhanComponent, e.roleId);
+    } else {
+      this.showWanrnInfo('Chưa được cấp quyền xóa!')
+    }
   };
   async deleteRole(roleId: any) {
     try {
       const res = await this.api.deleteRole(roleId);
+      //  console.log(res)
       if (res.code === 1) {
         this.toast.success('Xóa thành công đơn vị: ' + roleId, 'Thông báo', {
           tapToDismiss: true
         });
         this.refresh_Role();
+      }
+      else {
+        this.toast.warning(res.msg, 'Thông báo', {
+          tapToDismiss: true
+        });
       }
     }
     catch (e) {
@@ -204,7 +210,8 @@ export class VaitroQuyenComponent implements OnInit {
         this.refresh_Role();
         //   }
       } else if (t == XacnhanComponent) {
-        this.deleteRole(s);
+        if (TheResult)
+          this.deleteRole(s);
       }
     });
   }

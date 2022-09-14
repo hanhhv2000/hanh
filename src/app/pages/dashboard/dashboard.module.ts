@@ -1,5 +1,5 @@
-import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CUSTOM_ELEMENTS_SCHEMA, LOCALE_ID, NgModule } from '@angular/core';
+import { CommonModule, registerLocaleData } from '@angular/common';
 import { DashboardComponent } from './dashboard.component';
 import { UtilitiesModule } from 'src/app/utilities/utilities.module';
 import { SharedModule } from 'src/app/shared/shared.module';
@@ -14,6 +14,7 @@ import { PlaybackComponent } from './playback/playback.component';
 import { DonviComponent } from './quantri/donvi/donvi.component';
 import { VaitroComponent } from './quantri/vaitro/vaitro.component';
 import { ClarityModule } from '@clr/angular';
+
 import {
   ClarityIcons, homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, usersIcon,
   userIcon, boltIcon, sadFaceIcon, bugIcon, shieldIcon, certificateIcon, folderIcon, starIcon,
@@ -28,10 +29,22 @@ import { QuyenComponent } from './quantri/vaitro/quyen/quyen.component';
 import { CapnhatQuyenComponent } from './quantri/vaitro/quyen/capnhat-quyen/capnhat-quyen.component';
 import { CapnhatVaitroComponent } from './quantri/vaitro/capnhat-vaitro/capnhat-vaitro.component';
 import { ChonquyenComponent } from './quantri/vaitro/chonquyen/chonquyen.component';
-
+import { UserComponent } from './quantri/user/user.component';
+import { VaitroUserComponent } from './quantri/user/vaitro-user/vaitro-user.component';
+import { CapnhatVaitroUserComponent } from './quantri/user/capnhat-vaitro-user/capnhat-vaitro-user.component';
+import { ChonVaitroComponent } from './quantri/user/chon-vaitro/chon-vaitro.component'
+import { ServerComponent } from './quantri/server/server.component';
+import localeFr from '@angular/common/locales/fr';
+import localEn from '@angular/common/locales/en';
+import localVi from '@angular/common/locales/vi';
+//registerLocaleData(localeFr);
+registerLocaleData(localVi);
 ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, userIcon, boltIcon, sadFaceIcon, bugIcon, shieldIcon, certificateIcon, folderIcon, starIcon, administratorIcon,
   mapIcon, lineChartIcon, dashboardIcon, fileIcon, rewindIcon, plusCircleIcon, videoCameraIcon, plusIcon, recycleIcon, vmwAppIcon, playIcon, storageIcon, warningStandardIcon, noteIcon, trashIcon,
   cogIcon, gridViewIcon, objectsIcon, wrenchIcon, atomIcon, inboxIcon, timesCircleIcon, pauseIcon, shuffleIcon, stopIcon, stepForwardIcon, angleDoubleIcon, resizeIcon, shrinkIcon, usersIcon)
+
+
+
 @NgModule({
   declarations: [
     DashboardComponent,
@@ -46,7 +59,11 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     CapnhatQuyenComponent,
     CapnhatVaitroComponent,
     ChonquyenComponent,
-
+    UserComponent,
+    VaitroUserComponent,
+    CapnhatVaitroUserComponent,
+    ChonVaitroComponent,
+    ServerComponent
   ],
   imports: [
     CommonModule,
@@ -61,7 +78,13 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     ClrDialogModule
   ],
   providers: [
+    // { provide: LOCALE_ID, useValue: 'fr' },
+    { provide: LOCALE_ID, useValue: 'vi' }
   ],
+  // providers: [
+  // ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
+
+
 export class DashboardModule { }

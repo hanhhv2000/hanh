@@ -1,67 +1,71 @@
-<clr-datagrid [clrDgLoading]="loading">
-    <clr-dg-action-bar>
-        <div class="btn-group btn-outline-primary btn-sm">
-            <button id="edit" class="btn" (click)="onAdd()" style="outline:none;">
-                <cds-icon shape="plus-circle" status="info"></cds-icon>
-                Thêm
-            </button>
-        </div>
-    </clr-dg-action-bar>
-    <clr-dg-column [clrDgField]="'roleId'" class="width--mavt">
-        Mã vai trò
-    </clr-dg-column>
-    <clr-dg-column [clrDgField]="'roleDescription'" class="width--tenvt">
-        Tên vai trò
-    </clr-dg-column>
-    <clr-dg-row *ngFor="let item of data; trackBy: trackItem" [clrDgItem]="item">
-        <clr-dg-action-overflow>
-            <button class="action-item" (click)="onEdit(item)" style="font-size:12px;color:azure">
-                <cds-icon shape="note" status="info"></cds-icon>&nbsp;Sửa
-            </button>
-            <button class="action-item" (click)="onDelete(item)" style="font-size:12px;color:azure">
-                <cds-icon shape="trash" status="danger"></cds-icon>&nbsp;Xóa
-            </button>
-        </clr-dg-action-overflow>
-        <clr-dg-cell> {{ item.roleId }} </clr-dg-cell>
-        <clr-dg-cell> {{ item.roleDescription }} </clr-dg-cell>
-        <clr-dg-row-detail *clrIfExpanded>
-            Lorem ipsum...
-        </clr-dg-row-detail>
-    </clr-dg-row>
-    <!--<ng-template *ngIf="true" [(clrIfDetail)]="state" let-a (clrIfDetailChange)="onDetailOpen($event)">-->
-    <clr-dg-detail *clrIfDetail="let detail">
-        <clr-dg-detail-header> Tên vai trò:&nbsp; {{ detail.roleDescription }} &nbsp; ( {{ detail.permissionId.length }}
-            )
-        </clr-dg-detail-header>
-        <clr-dg-detail-body>
-            <div class="limit-height">
-                <clr-datagrid>
-                    <clr-dg-column [clrDgField]="'idx'" class="width--madv">STT</clr-dg-column>
-                    <clr-dg-column [clrDgField]="'permissionId'" class="width--tendv">Mã quyền</clr-dg-column>
-                    <clr-dg-column [clrDgField]="'permissionDescription'" class="width--dvcha">Tên quyền</clr-dg-column>
-                    <clr-dg-placeholder>Không tìm thấy dữ liệu quyền !</clr-dg-placeholder>
-                    <clr-dg-row *clrDgItems="let item of detail.permissionId" [clrDgItem]="item">
-                        <clr-dg-cell class="width--madv">{{item.idx}}</clr-dg-cell>
-                        <clr-dg-cell class="width--tendv">{{item.permissionId}}</clr-dg-cell>
-                        <clr-dg-cell class="width--dvcha">{{item.permissionDescription}}</clr-dg-cell>
-                    </clr-dg-row>
-                    <clr-dg-footer>
-                        <clr-dg-pagination #pagina [clrDgPageSize]="10">
-                            <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Layout / trang</clr-dg-page-size>
-                            {{pagina.firstItem + 1}} - {{pagina.lastItem + 1}}
-                            of {{pagina.totalItems}} Layouts
-                        </clr-dg-pagination>
-                    </clr-dg-footer>
-                </clr-datagrid>
+<div class="limit-height">
+    <clr-datagrid [clrDgLoading]="loading">
+        <clr-dg-action-bar>
+            <div class="btn-group btn-outline-primary btn-sm">
+                <button id="edit" class="btn" (click)="onAdd()" style="outline:none;">
+                    <cds-icon shape="plus-circle" status="info"></cds-icon>
+                    Thêm
+                </button>
             </div>
-        </clr-dg-detail-body>
-    </clr-dg-detail>
-    <clr-dg-footer>
-        <clr-dg-pagination #pagination [clrDgPageSize]="10">
-            <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Layout / trang</clr-dg-page-size>
-            {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
-            of {{pagination.totalItems}} Layouts
-        </clr-dg-pagination>
-    </clr-dg-footer>
-    <!--</ng-template>-->
-</clr-datagrid>
+        </clr-dg-action-bar>
+        <clr-dg-column [clrDgField]="'roleId'" class="width--mavt">
+            Mã vai trò
+        </clr-dg-column>
+        <clr-dg-column [clrDgField]="'roleDescription'" class="width--tenvt">
+            Tên vai trò
+        </clr-dg-column>
+        <clr-dg-row *clrDgItems="let item of data" [clrDgItem]="item">
+            <clr-dg-action-overflow>
+                <button class="action-item" (click)="onEdit(item)" style="font-size:12px;color:azure">
+                    <cds-icon shape="note" status="info"></cds-icon>&nbsp;Sửa
+                </button>
+                <button class="action-item" (click)="onDelete(item)" style="font-size:12px;color:azure">
+                    <cds-icon shape="trash" status="danger"></cds-icon>&nbsp;Xóa
+                </button>
+            </clr-dg-action-overflow>
+            <clr-dg-cell> {{ item.roleId }} </clr-dg-cell>
+            <clr-dg-cell> {{ item.roleDescription }} </clr-dg-cell>
+            <!-- <clr-dg-row-detail *clrIfExpanded>
+            Lorem ipsum...
+        </clr-dg-row-detail> -->
+        </clr-dg-row>
+        <!--<ng-template *ngIf="true" [(clrIfDetail)]="state" let-a (clrIfDetailChange)="onDetailOpen($event)">-->
+        <clr-dg-detail *clrIfDetail="let detail">
+            <clr-dg-detail-header> Tên vai trò:&nbsp; {{ detail.roleDescription }} &nbsp; ( {{
+                detail.permissionId.length }}
+                )
+            </clr-dg-detail-header>
+            <clr-dg-detail-body>
+                <div class="limit-height">
+                    <clr-datagrid>
+                        <clr-dg-column [clrDgField]="'idx'" class="width--madv">STT</clr-dg-column>
+                        <clr-dg-column [clrDgField]="'permissionId'" class="width--tendv">Mã quyền</clr-dg-column>
+                        <clr-dg-column [clrDgField]="'permissionDescription'" class="width--dvcha">Tên quyền
+                        </clr-dg-column>
+                        <clr-dg-placeholder>Không tìm thấy dữ liệu quyền !</clr-dg-placeholder>
+                        <clr-dg-row *clrDgItems="let i of detail.permissionId" [clrDgItem]="i">
+                            <clr-dg-cell class="width--madv">{{i.idx}}</clr-dg-cell>
+                            <clr-dg-cell class="width--tendv">{{i.permissionId}}</clr-dg-cell>
+                            <clr-dg-cell class="width--dvcha">{{i.permissionDescription}}</clr-dg-cell>
+                        </clr-dg-row>
+                        <clr-dg-footer>
+                            <clr-dg-pagination #pagination [clrDgPageSize]="10">
+                                <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Layout / trang</clr-dg-page-size>
+                                {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
+                                of {{pagination.totalItems}} Layouts
+                            </clr-dg-pagination>
+                        </clr-dg-footer>
+                    </clr-datagrid>
+                </div>
+            </clr-dg-detail-body>
+        </clr-dg-detail>
+        <clr-dg-footer>
+            <clr-dg-pagination #pagination [clrDgPageSize]="10">
+                <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Layout / trang</clr-dg-page-size>
+                {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
+                of {{pagination.totalItems}} Layouts
+            </clr-dg-pagination>
+        </clr-dg-footer>
+
+    </clr-datagrid>
+</div>

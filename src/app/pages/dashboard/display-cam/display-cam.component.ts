@@ -728,30 +728,36 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   addItem(item, index) {
     console.log(item)
-    if (this.isNewItem(item) === true) {
-      if (this.playerConfig[index] === '') {
-        this.playerConfig[index] = {
-          url: item.output.hls.link, //this.arrLiveStreams[Math.floor(Math.random() * this.arrLiveStreams.length)],// this.arrLiveStreams[this.idx], //item.output.hls.link,          //api/cameras/status?orgId=superorg
-          videoID: item.cameraId,      //api/cameras/all?orgId=superorg
-          videoName: item.cameraDescription,    //api/cameras/all?orgId=superorg
-          isPlayback: false,  //false
-          autoPlay: true,    //false
-          autoRestart: false, //false
-          service: 'hls',      //hls
-          isPTZ: false,
-          codec: item.output.hls.config.codec == undefined ? 'H264' : item.output.hls.config.codec
-        };
-        //  so--;
-      } else
-        this.toast.info("Layout đã có camera !", 'Thông báo', {
+    if (item.output.hls.enable === 1 && item.output.hls.status === 1) {
+      if (this.isNewItem(item) === true) {
+        if (this.playerConfig[index] === '') {
+          this.playerConfig[index] = {
+            url: item.output.hls.link, //this.arrLiveStreams[Math.floor(Math.random() * this.arrLiveStreams.length)],// this.arrLiveStreams[this.idx], //item.output.hls.link,          //api/cameras/status?orgId=superorg
+            videoID: item.cameraId,      //api/cameras/all?orgId=superorg
+            videoName: item.cameraDescription,    //api/cameras/all?orgId=superorg
+            isPlayback: false,  //false
+            autoPlay: true,    //false
+            autoRestart: false, //false
+            service: 'hls',      //hls
+            isPTZ: false,
+            codec: item.output.hls.config.codec == undefined ? 'H264' : item.output.hls.config.codec
+          };
+          //  so--;
+        } else
+          this.toast.info("Layout đã có camera !", 'Thông báo', {
+            tapToDismiss: true
+          });
+
+      } else {
+        this.toast.info("Camera đã được thêm vào dashboard", 'Thông báo', {
           tapToDismiss: true
         });
-
-    } else {
-      this.toast.info("Camera đã được thêm vào dashboard", 'Thông báo', {
+      }
+    }
+    else
+      this.toast.info("Camera chưa hoạt động", 'Thông báo', {
         tapToDismiss: true
       });
-    }
     // console.log(this.dashboard, this.playerConfig)
 
   }

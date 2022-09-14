@@ -20,33 +20,37 @@ export class ChonquyenComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    //this.refresh_per();
+    // console.log(this.content);
     this.refresh_per();
-
+    //  this.selectedPer = [];
   }
-  async refresh_per() {
-    const res = await this.api.getAllPermissions();
-    // console.log(res)
-    if (res.code === 1) {
-      this.perName = res.data;
-      this.perName.sort((a, b) => (a.permissionId > b.permissionId) ? 1 : ((b.permissionId > a.permissionId) ? -1 : 0));
-      let tam = [];
-      if (this.content.length > 0) {
-        this.content.forEach(d => {
-          tam.push(d.permissionId);
-        })
-        // }, 500);
-        this.perName.forEach(x => {
-          if (tam.includes(x.permissionId)) {
-            this.selected.push(x);
-          }
-        })
-      }
-      //  console.log(this.selected)
-    }
+  private refresh_per() {
 
+    this.perName = this.content.allPermission;
+    let tam = [];
+    if (this.content.current.length > 0) {
+      this.content.current.forEach(d => {
+        tam.push(d.permissionId);
+      });
+    }
+    if (tam.length > 0) {
+      this.perName.forEach(x => {
+        if (tam.includes(x.permissionId)) {
+          this.selected.push(x);
+        }
+      })
+      // this.selected.forEach(el => {
+      //   this.selectedPer.push({ permissionId: el.permissionId, permissionDescription: el.permissionDescription })
+      // });
+    }
+    else
+      this.selected = [];
+
+    //  }
+    // console.log(this.selected, this.perName, tam)
   }
   setRight() {
-    //  console.log(this.selectedPer);
     if (this.selectedPer.length > 0) {
       this.selectedPer.forEach(d => {
         this.result.push(d.permissionId);

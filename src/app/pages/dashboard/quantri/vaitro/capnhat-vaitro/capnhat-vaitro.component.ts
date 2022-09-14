@@ -16,10 +16,7 @@ export class CapnhatVaitroComponent implements OnInit {
   btn_title: string;
   shape: string;
   status: string;
-  toggleTwo: boolean;
-  err: string = '';
-  errVido: string = '';
-  parentCode: any = [];
+  allPermission: any = [];
   selectedCode: any;
   selected: any;
   quyen: string;
@@ -72,35 +69,47 @@ export class CapnhatVaitroComponent implements OnInit {
 
     let res: any;
     let is = this.options === 1 ? true : false;
-    console.log(this.selectedpermission, this.selected.permission);
-    try {
-      if (this.title == 'Thêm mới vai trò') {
-        if (this.onchkData() === '' && this.chkPermission() == true) {
-          res = await this.api.createRole(this.selected.maVaitro, this.selected.tenVaitro, is, this.selectedpermission);
-          //   console.log(res);
-          if (res.code === 1) {
-            this.TheResult.push('true');
-            this.showSuccess('Thêm mới thành công!');
-          }
-        }
-        else if (this.chkPermission() === false) {
-          this.showWarn('Chưa chọn quyền!');
-          this.TheResult.push('false');
-        }
-        else if (this.onchkData() !== '') {
-          this.showWarn('Thông báo : ' + this.onchkData());
-          this.TheResult.push('false');
-        }
-      } else {
-        if (this.chkPermission() == true) {
-          res = await this.api.createRole(this.selected.maVaitro, this.selected.tenVaitro, is, this.selectedpermission);
-          //str = 'Cập nhật thành công!';
-          if (res.code === 1) {
-            this.TheResult.push('true');
-            this.showSuccess('Cập nhật thành công!');
 
+    if (this.selectedpermission.length == 0 && this.selected.permission.length > 0)
+      this.selected.permission.forEach(d => {
+        this.selectedpermission.push(d.permissionId)
+      });
+    //  console.log(this.selected.permission, this.selected.maVaitro, this.selected.tenVaitro, is, this.selectedpermission);
+    try {
+      if (this.onchkData() === '') {
+        res = await this.api.createRole(this.selected.maVaitro, this.selected.tenVaitro, is, this.selectedpermission);
+        console.log(res)
+        if (res.code === 1) {
+          if (this.title == 'Thêm mới vai trò') {
+            if (this.chkPermission() == true) {
+              this.TheResult.push('true');
+              this.showSuccess('Thêm mới thành công!');
+              // }
+            }
+            else {
+              this.TheResult.push('false');
+              this.showWarn('Chưa chọn quyền!');
+
+            }
+            // else if (this.onchkData() !== '') {
+            //   this.TheResult.push('false');
+            //   this.showWarn('Thông báo : ' + this.onchkData());
+            //   //   this.TheResult.push('false');
+            // }
+          } else {
+            if (this.chkPermission() == true) {
+              this.TheResult.push('true');
+              this.showSuccess('Cập nhật thành công!');
+            }
+            else
+              this.showWarn('Chưa chọn quyền!')
           }
-        }
+        } else
+          this.showWarn('Không cập nhật được tới database!')
+      }
+      else {
+        this.TheResult.push('false');
+        this.showWarn('Thông báo : ' + this.onchkData());
       }
     }
     catch (er) {
@@ -116,30 +125,9 @@ export class CapnhatVaitroComponent implements OnInit {
   }
   private chkPermission() {
     if (this.selectedpermission.length > 0)
-      return true
+      return true;
     else
-      return false
-  }
-
-  decimalFilter(num: any) {
-    const reg = /^-?\d*(\.\d{0,4})?$/;
-    let input = num.target.value + String.fromCharCode(num.charCode);;
-    if (!reg.test(input) || input.length > 8) {
-      num.preventDefault();
-    }
-
-  }
-  onchkNum(num: any) {
-    let input = num.target.value;
-    if (input > 108) {
-      this.err = 'Số lớn hơn 108'
-    }
-    else if (input < 105 && input > 0) {
-      this.err = 'Số nhỏ hơn 105'
-    }
-    else
-      this.err = '';
-    //  console.log(input)
+      return false;
   }
 
   selectOption(e) {
@@ -148,19 +136,35 @@ export class CapnhatVaitroComponent implements OnInit {
 
   }
   onCapquyen() {
-    this.openDialog(ChonquyenComponent, this.selected.permission);
+    let tam: any;
+    this.refresh_per().then(ax => {
+      if (this.selected.permission === '') {
+        tam = {
+          current: this.selected.permission,
+          allPermission: this.allPermission
+        }
+      }
+      else {
+        tam = {
+          current: this.selected.permission,
+          allPermission: this.allPermission
+        }
+        //  this.openDialog(ChonquyenComponent, tam);
+      }
+      this.openDialog(ChonquyenComponent, tam);
+    });
   }
   openDialog(t: any, s: any) {
+    // console.log(this.selected.permission);
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(result => {
       this.dialogResult = result;
       //console.log(result);
       if (t == ChonquyenComponent) {
-        this.selectedpermission = result;
+        if (this.dialogResult.length > 0)
+          this.selectedpermission = this.dialogResult;
       }
-      // if (this.dialogResult) {
-      //   this.refresh_Role();
-      // }
+
     });
   }
   showSuccess(s: string) {
@@ -178,5 +182,17 @@ export class CapnhatVaitroComponent implements OnInit {
       tapToDismiss: true
     });
   }
+
+  async refresh_per() {
+    const res = await this.api.getAllPermissions();
+    // console.log(res)
+    if (res.code === 1) {
+      this.allPermission = res.data;
+
+    }
+    //  console.log(this.allPermission)
+  }
+
+  // }
 
 }

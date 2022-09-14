@@ -796,11 +796,6 @@ export class PlaybackComponent implements OnInit {
       date.getMinutes() < 10 ? '0' + date.getMinutes() : date.getMinutes(),
       date.getSeconds() === '' ? '00' : date.getSeconds() == 0 ? '00' : date.getSeconds()].join(',')
 
-    // ].join('/') + ' ' +
-    //   [
-    //     date.getHours(),
-    //     date.getMinutes(),
-    //     date.getSeconds()].join(':');
 
   }
   month2digits(month): string {

@@ -43,6 +43,7 @@ export class CapnhatDonviComponent implements OnInit {
         this.parentCode.push({ Value: idx, Text: d })
       })
       this.selectedCode = this.parentCode[0].Text;
+      console.log(this.content.prCode, this.parentCode);
       this.selected = {
         maDonVi: '',
         tenDonVi: '',
@@ -62,6 +63,7 @@ export class CapnhatDonviComponent implements OnInit {
         // if(d.parentCode == this.content.data.parentCode)
         this.parentCode.push({ Value: idx, Text: d })
       });
+      console.log(this.content.prCode, this.parentCode, this.content.data.parentCode)
       this.selectedCode = this.content.data.parentCode;
       this.selected = {
         maDonVi: this.content.data.orgId,
@@ -171,7 +173,7 @@ export class CapnhatDonviComponent implements OnInit {
     }
   }
   onchkNumVido(num: any) {
-    console.log(num.target.value)
+    // console.log(num.target.value)
     let input = num.target.value;
     if (input > 12) {
       this.errVido = 'Số lớn hơn 12'

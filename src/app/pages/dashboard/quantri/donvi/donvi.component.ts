@@ -53,7 +53,7 @@ export class DonviComponent implements OnInit {
     this.pCode = this.prCode.filter(this.onlyUnique);
     this.pCode.sort();
     this.pCode.reverse();
-    //console.log(unique);
+    // console.log(this.orgName);
   }
   async deleteOrg(orgId: any) {
     try {

@@ -39,7 +39,7 @@
                             </ng-container>
                         </clr-dg-column>
                         <clr-dg-column [clrDgField]="'permissionDescription'" class="width--tendv">Tên quyền được
-                            chọn({{len}})
+                            chọn ({{len}})
                         </clr-dg-column>
                         <clr-dg-placeholder>Không tìm thấy dữ liệu quyền !</clr-dg-placeholder>
                         <clr-dg-row *clrDgItems="let per of selectedPer" [clrDgItem]="per">
@@ -47,11 +47,11 @@
                             <clr-dg-cell class="width--tendv">{{per.permissionDescription}}</clr-dg-cell>
                         </clr-dg-row>
                         <clr-dg-footer>
-                            <clr-dg-pagination #pagination [clrDgPageSize]="10">
+                            <clr-dg-pagination #pag [clrDgPageSize]="10">
                                 <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Items / trang
                                 </clr-dg-page-size>
-                                {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
-                                of {{pagination.totalItems}} Items
+                                {{pag.firstItem + 1}} - {{pag.lastItem + 1}}
+                                of {{pag.totalItems}} Items
                             </clr-dg-pagination>
                         </clr-dg-footer>
                     </clr-datagrid>
