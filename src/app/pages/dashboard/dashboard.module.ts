@@ -34,14 +34,19 @@ import { VaitroUserComponent } from './quantri/user/vaitro-user/vaitro-user.comp
 import { CapnhatVaitroUserComponent } from './quantri/user/capnhat-vaitro-user/capnhat-vaitro-user.component';
 import { ChonVaitroComponent } from './quantri/user/chon-vaitro/chon-vaitro.component'
 import { ServerComponent } from './quantri/server/server.component';
-import localeFr from '@angular/common/locales/fr';
-import localEn from '@angular/common/locales/en';
+// import localeFr from '@angular/common/locales/fr';
+// import localEn from '@angular/common/locales/en';
 import localVi from '@angular/common/locales/vi';
+import { NhomCameraComponent } from './quantri/nhom-camera/nhom-camera.component';
+import { CapnhatNhomComponent } from './quantri/nhom-camera/capnhat-nhom/capnhat-nhom.component';
+import { ChoncameraComponent } from './quantri/nhom-camera/choncamera/choncamera.component';
+import { CameraComponent } from './quantri/camera/camera.component';
 //registerLocaleData(localeFr);
 registerLocaleData(localVi);
 ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, userIcon, boltIcon, sadFaceIcon, bugIcon, shieldIcon, certificateIcon, folderIcon, starIcon, administratorIcon,
   mapIcon, lineChartIcon, dashboardIcon, fileIcon, rewindIcon, plusCircleIcon, videoCameraIcon, plusIcon, recycleIcon, vmwAppIcon, playIcon, storageIcon, warningStandardIcon, noteIcon, trashIcon,
-  cogIcon, gridViewIcon, objectsIcon, wrenchIcon, atomIcon, inboxIcon, timesCircleIcon, pauseIcon, shuffleIcon, stopIcon, stepForwardIcon, angleDoubleIcon, resizeIcon, shrinkIcon, usersIcon)
+  cogIcon, gridViewIcon, objectsIcon, wrenchIcon, atomIcon, inboxIcon, timesCircleIcon, pauseIcon,
+  shuffleIcon, stopIcon, stepForwardIcon, angleDoubleIcon, resizeIcon, shrinkIcon, usersIcon)
 
 
 
@@ -63,7 +68,11 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     VaitroUserComponent,
     CapnhatVaitroUserComponent,
     ChonVaitroComponent,
-    ServerComponent
+    ServerComponent,
+    NhomCameraComponent,
+    CapnhatNhomComponent,
+    ChoncameraComponent,
+    CameraComponent
   ],
   imports: [
     CommonModule,

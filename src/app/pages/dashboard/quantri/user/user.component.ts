@@ -26,7 +26,7 @@ export class UserComponent implements OnInit {
   roles: any = [];
   userToName: any;
 
-  constructor(private auth: AuthService, private ser: ShareDataService, private api: ApiService, private toast: ToastrService, private _clrDialogService: ClrDialogService) { }
+  constructor(private auth: AuthService, private ser: ShareDataService, private api: ApiService, private _clrDialogService: ClrDialogService) { }
   loading = false;
 
   ngOnInit(): void {
@@ -70,7 +70,7 @@ export class UserComponent implements OnInit {
       }
     }
     else {
-      this.showWanrnInfo('Chưa được cấp quyền!');
+      this.ser.showWarn('Chưa được cấp quyền!');
       this.data = [];
     }
   }
@@ -86,9 +86,8 @@ export class UserComponent implements OnInit {
       //  console.log(this.roleToId);
     }
     catch (e) {
-      this.toast.error('Lỗi: ' + e, 'Lỗi', {
-        tapToDismiss: true
-      })
+      this.ser.showError(e);
+
     }
   }
   loadData() {
@@ -175,7 +174,7 @@ export class UserComponent implements OnInit {
       this.openDialog(VaitroUserComponent, tam);
     }
     else
-      this.showWanrnInfo('Chưa được cấp quyền cập nhật người dùng!');
+      this.ser.showWarn('Chưa được cấp quyền cập nhật người dùng!');
     // });
   }
   onAdd() {
@@ -190,7 +189,8 @@ export class UserComponent implements OnInit {
       }
       this.openDialog(VaitroUserComponent, tam);
     } else
-      this.showWanrnInfo('Chưa được cấp quyền tạo người dùng!');
+      this.ser.showWarn('Chưa được cấp quyền tạo người dùng!');
+    // this.showWanrnInfo('Chưa được cấp quyền tạo người dùng!');
   }
   onDelete(e) {
 
@@ -199,22 +199,18 @@ export class UserComponent implements OnInit {
       this.openDialog(XacnhanComponent, e.username);
     }
     else
-      this.showWanrnInfo('Không được xóa người dùng :' + e.username)
+      this.ser.showWarn('Không được xóa người dùng :' + e.username)
   };
   async deleteUser(user: any) {
     try {
       const res = await this.api.deleteUser(user);
       if (res.code === 1) {
-        this.toast.success('Xóa thành công đơn vị: ' + user, 'Thông báo', {
-          tapToDismiss: true
-        });
+        this.ser.showSuccess('Xóa thành công đơn vị: ' + user)
         this.refreshUsers();
       }
     }
     catch (e) {
-      this.toast.error('Lỗi: ' + e, 'Lỗi', {
-        tapToDismiss: true
-      });
+      this.ser.showError(e);
     }
 
 
@@ -243,10 +239,10 @@ export class UserComponent implements OnInit {
 
     this.loading = false;
   }
-  showWanrnInfo(s: string) {
-    this.toast.warning(s, 'Thông báo', {
-      tapToDismiss: true
-    })
-  }
+  // showWanrnInfo(s: string) {
+  //   this.toast.warning(s, 'Thông báo', {
+  //     tapToDismiss: true
+  //   })
+  // }
 
 }

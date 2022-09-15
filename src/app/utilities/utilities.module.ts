@@ -14,12 +14,6 @@ import { SidebarNavComponent } from './sidebar-nav/sidebar-nav.component';
 import { LayoutComponent } from './modal/layout/layout.component';
 import { ClrDialogModule } from 'clr-dialog';
 import { NgxVideoTimelineModule } from 'ngx-video-timeline';
-// import { registerLocaleData } from '@angular/common';
-// import localeEn from '@angular/common/locales/en-GB';
-//import { CoreModule } from '@app';
-
-//registerLocaleData(localeEn);
-//import { ClarityIcons } from '@cds/core/icon';
 import {
   ClarityIcons, homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon,
   userIcon, boltIcon, sadFaceIcon, bugIcon, shieldIcon, certificateIcon, folderIcon, starIcon,

@@ -15,7 +15,7 @@ export class ServerComponent implements OnInit {
   loading: boolean = false;
   dialogResult: any
   userRole: any = [];
-  constructor(private auth: AuthService, private ser: ShareDataService, private api: ApiService, private toast: ToastrService, private _clrDialogService: ClrDialogService) { }
+  constructor(private auth: AuthService, private ser: ShareDataService, private api: ApiService, private _clrDialogService: ClrDialogService) { }
 
   ngOnInit(): void {
 
@@ -51,7 +51,7 @@ export class ServerComponent implements OnInit {
       // this.openDialog(VaitroUserComponent, tam);
     }
     else
-      this.showWarn('Chưa được cấp quyền cập nhật người dùng!');
+      this.ser.showWarn('Chưa được cấp quyền cập nhật người dùng!');
     // });
   }
   onAdd() {
@@ -66,7 +66,7 @@ export class ServerComponent implements OnInit {
       }
       //   this.openDialog(VaitroUserComponent, tam);
     } else
-      this.showWarn('Chưa được cấp quyền tạo người dùng!');
+      this.ser.showWarn('Chưa được cấp quyền tạo người dùng!');
   }
   onDelete(e) {
 
@@ -75,22 +75,19 @@ export class ServerComponent implements OnInit {
       // this.openDialog(XacnhanComponent, e.username);
     }
     else
-      this.showWarn('Không được xóa người dùng :' + e.username)
+      this.ser.showWarn('Không được xóa người dùng :' + e.username);
   };
   async deleteUser(user: any) {
     try {
       const res = await this.api.deleteUser(user);
       if (res.code === 1) {
-        this.toast.success('Xóa thành công đơn vị: ' + user, 'Thông báo', {
-          tapToDismiss: true
-        });
-        // this.refreshUsers();
+
+        this.ser.showSuccess('Xóa thành công đơn vị: ' + user);
       }
     }
     catch (e) {
-      this.toast.error('Lỗi: ' + e, 'Lỗi', {
-        tapToDismiss: true
-      });
+
+      this.ser.showError(e);
     }
 
 
@@ -110,25 +107,25 @@ export class ServerComponent implements OnInit {
       // }
     });
   }
-  showSuccess(s: string) {
-    this.toast.success(s, 'Thông báo', {
-      tapToDismiss: true
-    });
-  }
-  showError(s: string) {
-    this.toast.error(s, 'Lỗi', {
-      tapToDismiss: true
-    });
-  }
-  showWarn(s: string) {
-    this.toast.warning(s, 'Thông báo', {
-      tapToDismiss: true
-    });
-  }
-  showInfo(s: string) {
-    this.toast.info(s, 'Thông báo', {
-      tapToDismiss: true
-    });
-  }
+  // showSuccess(s: string) {
+  //   this.toast.success(s, 'Thông báo', {
+  //     tapToDismiss: true
+  //   });
+  // }
+  // showError(s: string) {
+  //   this.toast.error(s, 'Lỗi', {
+  //     tapToDismiss: true
+  //   });
+  // }
+  // showWarn(s: string) {
+  //   this.toast.warning(s, 'Thông báo', {
+  //     tapToDismiss: true
+  //   });
+  // }
+  // showInfo(s: string) {
+  //   this.toast.info(s, 'Thông báo', {
+  //     tapToDismiss: true
+  //   });
+  // }
 
 }

@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { ToastrService } from 'ngx-toastr';
 import { BehaviorSubject, filter, map, Subject, Subscription } from 'rxjs';
 import { change_icon, dTimeVideo, fileCamList, resize_scr, ShareData, share_layoutConfigCam, spiner_sig, userInformation, video } from '../pages/share-data';
 
@@ -92,7 +93,7 @@ export class ShareDataService {
   currenttinhieu = this.detailTinhieu.asObservable();
   currentPreset = this.detailPreset.asObservable();
   //currentDetail = new Subject();
-  constructor() { }
+  constructor(private toast: ToastrService) { }
 
   //private layoutConfigCam = new <ShareData>this.sharedData
   changeDetail(sharedData: share_layoutConfigCam) {
@@ -122,6 +123,25 @@ export class ShareDataService {
     str = str.replace(/\s/g, '');
     return toUpperCase ? str.toUpperCase() : str;
   }
-
+  showSuccess(s: string) {
+    this.toast.success(s, 'Thông báo', {
+      tapToDismiss: true
+    });
+  }
+  showError(s: string) {
+    this.toast.error(s, 'Lỗi', {
+      tapToDismiss: true
+    });
+  }
+  showWarn(s: string) {
+    this.toast.warning(s, 'Thông báo', {
+      tapToDismiss: true
+    });
+  }
+  showInfo(s: string) {
+    this.toast.info(s, 'Thông báo', {
+      tapToDismiss: true
+    });
+  }
 
 }
