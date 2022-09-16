@@ -1,0 +1,46 @@
+input[type='checkbox'].switch.notoggle {
+    text-align: center !important;
+    margin-left: 5rem;
+    display: flex;
+    justify-content: center;
+}
+
+label.clr-control-label {
+    text-align: center !important;
+    margin-left: 3rem;
+}
+
+/* ::ng-deep .datagrid-column clr-checkbox-wrapper.clr-checkbox-wrapper {
+    display: none;
+} */
+.datagrid-table .datagrid-cell {
+    display: flex;
+    justify-content: center;
+    font-size: 12px;
+}
+
+.datagrid-column-title {
+    display: flex;
+    justify-content: center;
+    font-size: 12px;
+}
+
+clr-dg-cell.width--output {
+    padding-left: 2.2rem;
+    min-width: 1.5rem;
+    width: 1.5rem !important;
+}
+
+:host::ng-deep span.chu {
+    /* font: 16px bolder Georgia, serif; */
+    font-size: 13px;
+    text-transform: uppercase;
+    /*margin-top: 5px;*/
+    word-spacing: 3px;
+    letter-spacing: 1px;
+    color: white;
+    /* color: darkcyan; */
+    text-shadow: 1px 1px 2px #aeaeb1;
+    margin-top: 0px;
+    /*text-shadow: 0px 0px 1px #003cb3;*/
+}

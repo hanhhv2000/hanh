@@ -3,6 +3,7 @@ import { ClrDialogService } from 'clr-dialog';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 import { AuthService } from 'src/app/services/auth.service';
+import { ChonComponent } from './chon/chon.component';
 
 @Component({
   selector: 'app-camera',
@@ -22,10 +23,12 @@ export class CameraComponent implements OnInit {
   result: any = [];
   allCameras: any = [];
   groupCamera: any = [];
+  cameraList: any = [];
   constructor(private auth: AuthService, private ser: ShareDataService, private api: ApiService, private _clrDialogService: ClrDialogService) { }
 
   ngOnInit(): void {
     this.GetAllCameras();
+    this.GetGroupCameraName();
     //  console.log(this.auth.userRoles)
   }
   async GetAllCameras() {
@@ -33,28 +36,58 @@ export class CameraComponent implements OnInit {
     try {
       const res = await this.api.getAllCameras(false);
       if (res.code == 1) {
-        this.cameraName = res.data
+        this.cameraList = res.data
+        console.log(res.data);
         //this.ser.showSuccess('Cập nhật thành công!');
         // this.allCameras = await this.onCreateArr(res.data);
-        // res.data.forEach(d=>{
-        // let tam={
-        //   cameraId : d.cameraId,
-        //   cameraDescription: d.cameraDescription,
+        res.data.forEach(d => {
+          let grpName: any
+          // this.GetGroupCameraName().then(x => {
+          grpName = this.groupCamera.find(a => a.camGroupId = d.groupId).camGroupName;
+          //   console.log(grpName);
+          let output: any = [];
+          //  d.output.forEach(b => {
+          //  out.push(b.rtsp.enable)
+          // out.push({ file: b.file.enable, hls: b.hls.enable, mjpeg: b.mjpeg.enable, rtsp: b.rtsp.enable })
+          // })
+          let out = {
+            file: d.output.file.enable,
+            hls: d.output.hls.enable,
+            mjpeg: d.output.mjpeg.enable,
+            rtsp: d.output.rtsp.enable,
+            ws: d.output.ws.enable,
+            ptz: d.ptz.enable
+          }
+          output.push(out);
 
-        // }
-        // this.allCameras.forEach(d => {
-        //   if (d.cameraId.length > 0) {
-        //     d.cameraId.forEach(s => {
-        //       this.cameraName.push({ cameraId: s.cameraId, cameraDescription: s.cameraDescription });
-        //     })
+          let tam = {
+            cameraId: d.cameraId,
+            cameraDescription: d.cameraDescription,
+            camGroupId: d.camGroupId,
+            createdOn: d.createdOn,
+            organizationIds: d.organizationIds[0],
+            serverId: d.serverId,
+            serviceIds: d.serviceIds,
+            groupId: d.groupId,
+            groupCamName: grpName,
+            tag: d.tag,
+            output: output
+          }
+          this.cameraName.push(tam);
+          // this.allCameras.forEach(d => {
+          //   if (d.cameraId.length > 0) {
+          //     d.cameraId.forEach(s => {
+          //       this.cameraName.push({ cameraId: s.cameraId, cameraDescription: s.cameraDescription });
+          //     })
 
-        //   }
-        // })
+          //   }
+
+        })
         //  this.refreshCam();
         //  })
       }
 
-      console.log(res.data)
+      console.log(this.cameraName)
 
 
     } catch (e) {
@@ -62,6 +95,16 @@ export class CameraComponent implements OnInit {
 
     }
   }
+  async GetGroupCameraName() {
+    if (this.chkVaitroQuyen('camgroup_getall')) {
+      const res = await this.api.getAllCameraGroups();
+      if (res.code == 1) {
+        this.groupCamera = res.data
+      }
+      console.log(this.groupCamera)
+    }
+  }
+
   onCreateArr(myarr: any) {
     // console.log(myarr)
     let arrTam: any = [];
@@ -170,16 +213,16 @@ export class CameraComponent implements OnInit {
   onAdd() {
     if (this.chkVaitroQuyen('camgroup_tao')) {
       let tam = {
-        title: 'Thêm mới nhóm camera',
+        title: 'Thêm mới camera',
         data: [],
         //  prCode: this.pCode,
         btn_title: 'Lưu',
         shape: 'inbox',
         shapeTitle: 'plus-circle'
       }
-      //    this.openDialog(CapnhatNhomComponent, tam);
+      this.openDialog(ChonComponent, tam);
     } else
-      this.ser.showWarn('Chưa được cấp quyền tạo nhóm camera!');
+      this.ser.showWarn('Chưa được cấp quyền tạo  camera!');
   }
   onDelete(e) {
 

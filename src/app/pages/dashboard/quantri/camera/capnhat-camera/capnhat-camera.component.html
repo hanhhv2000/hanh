@@ -1,0 +1,116 @@
+<!-- <clr-modal [clrModalOpen]="true" [clrModalSize]="'md'">
+    <div class="modal-title">
+        <span class="chu">
+            <cds-icon shape="{{shapeTitle}}" status="info">
+            </cds-icon>&nbsp;{{title}}
+        </span>
+    </div>
+<div class="modal-body"> -->
+<form class="clr-form clr-form-compact">
+    <div class="clr-form-control">
+        <label class="clr-control-label">Mã camera</label>
+        <div class="clr-control-container" [class.clr-error]="search.invalid && search.touched">
+            <div class="clr-input-wrapper">
+                <div class="clr-input-group">
+                    <input class="clr-input" type="text" maxlength="30" [disabled]="quyen" required id="search"
+                        #search="ngModel" onKeyPress="if(this.value.length==30) return false;" [(ngModel)]="maCamera"
+                        name="maCamera" />
+                </div>
+                <clr-icon class="clr-validate-icon" shape="exclamation-circle"></clr-icon>
+                <div class="clr-subtext" *ngIf="search.invalid && search.touched">Nhập mã</div>
+            </div>
+
+        </div>
+    </div>
+    <div class="clr-form-control">
+        <label class="clr-control-label">Tên camera</label>
+        <div class="clr-control-container">
+            <div class="clr-input-wrapper">
+                <input class="clr-input" type="text" maxlength="50" id="ten"
+                    onKeyPress="if(this.value.length==50) return false;" [(ngModel)]="tenCamera" name="tenCamera" />
+            </div>
+        </div>
+    </div>
+
+    <div class="clr-form-control">
+        <label class="clr-control-label">Đơn vị</label>
+        <div class="clr-control-container">
+            <div class="clr-select-wrapper">
+                <select class="clr-select" (change)="selectOrg($event.target.value)" [(ngModel)]="selectedDonvi"
+                    name="selectedDonvi" required>
+                    <option *ngFor="let item of don_vi" [value]="item.Value"> {{item.Text}}
+                    </option>
+                </select>
+
+                <!-- <input class="clr-input" type="text" maxlength="50"
+                            onKeyPress="if(this.value.length==50) return false;" [(ngModel)]="selected.donvi"
+                            name="selected.donvi" /> -->
+            </div>
+        </div>
+    </div>
+    <div class="clr-form-control">
+        <label class="clr-control-label">Nhóm camera</label>
+        <div class="clr-control-container">
+            <div class="clr-select-wrapper">
+                <select class="clr-select" (change)="selectGroupCam($event.target.value)" [(ngModel)]="selectedCamGroup"
+                    name="selectedCamGroup" required>
+                    <option *ngFor="let item of GroupCamera" [value]="item.Value"> {{item.Text}}
+                    </option>
+                </select>
+
+
+            </div>
+        </div>
+    </div>
+    <div class="clr-form-control">
+        <label class="clr-control-label">Server</label>
+        <div class="clr-control-container">
+            <div class="clr-select-wrapper">
+                <select class="clr-select" (change)="selectServer($event.target.value)" [(ngModel)]="selectedServer"
+                    name="selectedServer" required>
+                    <option *ngFor="let item of Server" [value]="item.Value"> {{item.Text}}
+                    </option>
+                </select>
+
+
+            </div>
+        </div>
+    </div>
+
+    <!-- <div class="clr-form-control">
+        <label class="clr-control-label">Tình trạng</label>
+        <div class="clr-control-container">
+            <div class="clr-select-wrapper">
+                <select id="select-basic" class="clr-select" [(ngModel)]="selected.tinhtrang" name="selected.tinhtrang"
+                    (change)="selectOption($event.target.value)">
+                    <option value="1">mở</option>
+                    <option value="0">đóng</option>
+                </select>
+            </div>
+        </div>
+    </div> -->
+    <!-- <div class="clr-form-control">
+        <label class="clr-control-label">Gán vai trò</label>
+        <div class="clr-control-container">
+            <div class="clr-input-wrapper" [ngClass]="getColorClass()">
+                <button type="button" class="btn btn-sm btn-icon" (click)="onCapquyen()">
+                    <cds-icon shape="ellipsis-horizontal" solid></cds-icon>&nbsp;
+                </button>
+
+            </div>
+
+        </div>
+    </div> -->
+
+</form>
+<!-- </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-info btn-sm" clrDialogClose>
+            <cds-icon shape="times-circle"></cds-icon>&nbsp;Đóng
+        </button>
+        <button type="button" class="btn btn-info btn-sm" (click)="setData()" [clrDialogClose]="TheResult">
+           
+            <cds-icon shape="{{shape}}" status="warning" solid></cds-icon>&nbsp;{{btn_title}}
+        </button>
+    </div>
+</clr-modal> -->

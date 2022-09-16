@@ -41,6 +41,10 @@ import { NhomCameraComponent } from './quantri/nhom-camera/nhom-camera.component
 import { CapnhatNhomComponent } from './quantri/nhom-camera/capnhat-nhom/capnhat-nhom.component';
 import { ChoncameraComponent } from './quantri/nhom-camera/choncamera/choncamera.component';
 import { CameraComponent } from './quantri/camera/camera.component';
+import { CapnhatCameraComponent } from './quantri/camera/capnhat-camera/capnhat-camera.component';
+import { ChonComponent } from './quantri/camera/chon/chon.component';
+import { CammeraChinhComponent } from './quantri/camera/cammera-chinh/cammera-chinh.component';
+import { CammeraPhuComponent } from './quantri/camera/cammera-phu/cammera-phu.component';
 //registerLocaleData(localeFr);
 registerLocaleData(localVi);
 ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, userIcon, boltIcon, sadFaceIcon, bugIcon, shieldIcon, certificateIcon, folderIcon, starIcon, administratorIcon,
@@ -72,7 +76,11 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     NhomCameraComponent,
     CapnhatNhomComponent,
     ChoncameraComponent,
-    CameraComponent
+    CameraComponent,
+    CapnhatCameraComponent,
+    ChonComponent,
+    CammeraChinhComponent,
+    CammeraPhuComponent
   ],
   imports: [
     CommonModule,

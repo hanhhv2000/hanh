@@ -10,7 +10,7 @@ export interface ICameraInfo {
     config?: string;
   };
   subChannel?: {
-    cameraId: string;
+    cameraId?: string;
     rtsp: string;
     codec: string;
     serverId: string;
