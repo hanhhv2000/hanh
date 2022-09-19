@@ -1,5 +1,4 @@
 <div [class]="config.videoID + '-player-container'">
-
   <div [class]="config.videoID + '-player'">
     <span [class]="config.videoID + '-player-status-txt'">
       <span *ngIf="statusTxt.length>0">
@@ -19,8 +18,6 @@
     </div>
     <canvas [attr.id]="config.videoID" style="width: 100%;
       height:100%"></canvas>
-
-
     <section [hidden]="!config.isPTZ">
       <div hidden [class]="config.videoID + '-ptz-controls'">
         <div [class]="config.videoID + '-ptz-controls-left'">

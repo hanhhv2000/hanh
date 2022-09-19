@@ -266,10 +266,10 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       top: 19%;
       left: 5px;
       height:25%;
-      width:40px;
+      width:25px;
       padding-top: 5px;
       padding-bottom: 5px;
-      border: solid 1px whitesmoke;
+      border: solid 1px #4deeea;
       border-radius:15px;
     }
     .${this.config.videoID}-player-zoom-btns div{
@@ -278,7 +278,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       width:100%;
       height:33%;
       font-weight: bold;
-      font-size: 1.5rem;
+      font-size: 0.8rem;
       color: #4deeea;
     }  
     .${this.config.videoID}-player:fullscreen {
@@ -744,20 +744,27 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       clearInterval(this.currentTimeUpdateInterval)
   }
   videoIsPlaying() {
+    this.resetZoom();
     console.log('Video is Playing')
     let self = this;
     if (this.currentTimeUpdateInterval != null)
       clearInterval(this.currentTimeUpdateInterval);
 
     this.currentTimeUpdateInterval = setInterval(function () {
-      let whereYouAt = self.canvasAfterReady.currentTime();
-      let minutes = Math.floor(whereYouAt / 60);
-      let seconds = Math.round(whereYouAt - (minutes * 60))
-      if (seconds < 10)
-        self.textCurrent.innerHTML = `${minutes}:0${seconds}`
-      else
-        self.textCurrent.innerHTML = `${minutes}:${seconds}`
+      if (self.config.isPlayback) {
+        let whereYouAt = self.canvasAfterReady.currentTime();
+        let minutes = Math.floor(whereYouAt / 60);
+        let seconds = Math.round(whereYouAt - (minutes * 60))
 
+        if (seconds < 10)
+          self.textCurrent.innerHTML = `${minutes}:0${seconds}`
+        else
+          self.textCurrent.innerHTML = `${minutes}:${seconds}`
+      }
+
+
+
+      console.log('-------------------------------------------------------')
       if (self.isPlayerInitialized == null) {
         self.playerPlaceholder.style.visibility = "hidden";
         self.isPlayerInitialized = true
@@ -803,7 +810,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
           self.checkInterval();
       }, 10000);
 
-    }.bind(this), 1000);
+    }, 1000);
 
   }
   videoDoneLoadingMeta() {

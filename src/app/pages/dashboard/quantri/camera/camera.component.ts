@@ -3,6 +3,7 @@ import { ClrDialogService } from 'clr-dialog';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 import { AuthService } from 'src/app/services/auth.service';
+import { CapnhatCameraComponent } from './capnhat-camera/capnhat-camera.component';
 import { ChonComponent } from './chon/chon.component';
 
 @Component({
@@ -220,7 +221,7 @@ export class CameraComponent implements OnInit {
         shape: 'inbox',
         shapeTitle: 'plus-circle'
       }
-      this.openDialog(ChonComponent, tam);
+      this.openDialog(CapnhatCameraComponent, tam);
     } else
       this.ser.showWarn('Chưa được cấp quyền tạo  camera!');
   }

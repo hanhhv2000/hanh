@@ -2,7 +2,7 @@ input.clr-input {
     /* background-color: #37474e; */
     /* border-radius: .2rem;
     padding: .8rem; */
-    width: 13rem;
+    width: 8rem;
 }
 
 input.clr-input#ten {
@@ -20,7 +20,7 @@ input.clr-input#search {
     background-color: #37474e;
     border-radius: .2rem;
     padding: .8rem;
-    width: 15rem;
+    width: 5rem;
 }
 
 input[type=date] {
@@ -30,7 +30,7 @@ input[type=date] {
 select.clr-select {
     border-radius: .2rem;
     padding: .2rem;
-    width: 15rem;
+    width: 5rem;
     /* color: var(--text-color); */
 }
 
@@ -53,3 +53,48 @@ select.clr-select {
 .clr-form-control label {
     color: var(--text-color);
 }
+:host::ng-deep span.chu {
+    /* font: 16px bolder Georgia, serif; */
+    font-size: 13px;
+    text-transform: uppercase;
+    /*margin-top: 5px;*/
+    word-spacing: 3px;
+    letter-spacing: 1px;
+    color: white;
+    /* color: darkcyan; */
+    text-shadow: 1px 1px 2px #aeaeb1;
+    margin-top: 0px;
+    /*text-shadow: 0px 0px 1px #003cb3;*/
+}
+fieldset.scheduler-border {
+    border: 1px groove #cccccc !important;
+    padding: 0 1.2em 1.2em 1.2em !important;
+    margin: 0 0 0.5em 0 !important;
+    /*-webkit-box-shadow: 0px 0px 0px 0px #000;
+    box-shadow: 0px 0px 0px 0px #000;*/
+    border-bottom-left-radius: 4px !important;
+    border-bottom-right-radius: 4px !important;
+    border-top-left-radius: 4px !important;
+    border-top-right-radius: 4px !important;
+}
+
+legend {
+    font-size: 1.0em !important;
+    font-weight: bold !important;
+    text-align: left !important;
+    margin-bottom: 5px;
+    color: snow;
+}
+
+    legend.scheduler-border {
+        width: inherit; /* Or auto */
+        padding: 0 5px; /* To give a bit of padding on the left and right */
+        border-bottom: none;
+    }
+
+
+    legend.chon {
+        width: inherit; /* Or auto */
+        padding: 0 5px; /* To give a bit of padding on the left and right */
+        border-bottom: none;
+    }

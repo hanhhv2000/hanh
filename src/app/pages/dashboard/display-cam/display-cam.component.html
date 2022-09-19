@@ -2,21 +2,59 @@
     <gridster-item [item]="item" *ngFor="let item of dashboard;let idx=index;" (mouseover)="ListOutHover(item.id)"
         (dragover)="allowDrop($event,idx)">
         <!-- <gridster-item class="button-holder"> -->
-        <app-ivmsplayer *ngIf="playerConfig[idx] !== '' && check() ; else elseBlock" [config]="playerConfig[idx]"
+        <ng-container *ngIf=" isMode(option) ;  then videojs; else video">
+        </ng-container>
+
+        <app-ivmsplayer-videojs #videojs *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]">
+        </app-ivmsplayer-videojs>
+        <app-ivmsplayer #video *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
             (fullScreen)="onfullScreen($event)">
         </app-ivmsplayer>
-        <!-- <app-ivmsplayer-videojs></app-ivmsplayer-videojs> -->
         <ng-template #elseBlock>
             <div style="height: 100%;">
-                <!-- <cds-icon shape="video-camera" solid ></cds-icon> -->
-                <!-- <clr-icon shape="video-camera" size="100" class="is-solid" title="Không có luồng rstp"></clr-icon> -->
                 <img src="../../../../assets/imgs/nocam.gif" alt="Girl in a jacket" width="100%" height="100%">
             </div>
         </ng-template>
-
+        <div class="signpost-item" *ngIf="playerConfig[idx] !== ''"
+            style="background:transparent; color: white ; position: absolute; top: 1.5rem; right: 0; z-index: 1000;cursor: pointer;">
+            <!-- <h6>Clarity Icon</h6> -->
+            <clr-signpost>
+                <button class="btn btn-link btn-icon" aria-label="Icon Button Trigger" clrSignpostTrigger>
+                    <clr-icon shape="cog" class="is-solid" style="color: white ;font-size: 16px;  ">
+                    </clr-icon>
+                </button>
+                <clr-signpost-content [clrPosition]="'left-middle'" *clrIfOpen>
+                    <clr-radio-container>
+                        <label>Chọn kiểu:</label>
+                        <clr-radio-wrapper *ngIf="isServiceAvailable('hls',idx)">
+                            <input type="radio" clrRadio name="hls" required value="hls" [(ngModel)]="option"
+                                (change)="changeMode($event,idx)" />
+                            <label>HLS</label>
+                        </clr-radio-wrapper>
+                        <clr-radio-wrapper *ngIf="isServiceAvailable('rtsp',idx)">
+                            <input type="radio" clrRadio name="rtsp" required value="rtsp" [(ngModel)]="option"
+                                (change)="changeMode($event,idx)" />
+                            <label>RTSP</label>
+                        </clr-radio-wrapper>
+                        <clr-radio-wrapper *ngIf="isServiceAvailable('mjpeg',idx)">
+                            <input type="radio" clrRadio name="mjpeg" required value="mjpeg" [(ngModel)]="option"
+                                (change)="changeMode($event,idx)" />
+                            <label>MJPEG</label>
+                        </clr-radio-wrapper>
+                        <!-- <clr-radio-wrapper>
+                            <input type="radio" clrRadio name="option" required value="option4" [(ngModel)]="option" />
+                            <label>Option 4</label>
+                        </clr-radio-wrapper> -->
+                        <!-- <clr-control-helper>Helper text</clr-control-helper>
+                        <clr-control-error>This field is required!</clr-control-error> -->
+                    </clr-radio-container>
+                </clr-signpost-content>
+            </clr-signpost>
+        </div>
         <cds-icon shape="window-close" solid *ngIf="playerConfig[idx] !== ''" (click)="rmClick(idx)" size="md"
             style="background:transparent; --color: white ; position: absolute; top: 0; right: 0; z-index: 1000;cursor: pointer;">
         </cds-icon>
+        <!--  -->
 
     </gridster-item>
 </gridster>

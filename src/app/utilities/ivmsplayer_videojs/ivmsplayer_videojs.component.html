@@ -6,8 +6,8 @@
           <div [class]="config.videoID + '-player-status-icon'"></div>
         </abbr></span>
       {{config.videoName}}</span>
-    <p [class]="config.videoID + '-player-codec-txt'">
-      {{config.codec}} - {{config.service}}</p>
+    <span [class]="config.videoID + '-player-codec-txt'">
+      {{config.codec}} - {{config.service}}</span>
     <div [class]="config.videoID + '-player-zoom-btns'">
       <div (click)="zoomin()" title="Phóng lớn">+</div>
       <div (click)="zoomout()" title="Thu nhỏ">-</div>

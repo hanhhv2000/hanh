@@ -16,6 +16,7 @@ import { SequenceAppComponent } from 'src/app/utilities/modal/sequence-app/seque
 import { ConfirmComponent } from 'src/app/utilities/confirm/confirm.component';
 import { IvmsplayerComponent } from 'src/app/utilities/ivmsplayer/ivmsplayer.component';
 import { ClrDialogService } from 'clr-dialog';
+import { RecursiveTreeNodeModel } from '@clr/angular/data/tree-view/models/recursive-tree-node.model';
 
 //import {Ivms}
 
@@ -62,6 +63,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   //camList: any = [];
   idx: any;
   box: any;
+  option: any;
   //urlTeam:any;
   //signal :
   // options: GridsterConfig;
@@ -134,6 +136,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   sig: spiner_sig;
   lst: share_layoutConfigCam;
   camid: string;
+  dataPlayer: any = [];
 
   options: GridsterConfig = {
     gridType: GridType.Fit,
@@ -198,9 +201,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
 
   ngOnInit() {
     window.display_cam_global_this = this;
-    // this.listOfPlayers.forEach(player => {
-    //   console.log(player);
-    // })
     this.ccid.socketEventWithFilter.subscribe(data => {
       console.log(data);
       // let t = '';
@@ -240,6 +240,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.stopTimer();
     }
     this.box = this.grdCam.first.nativeElement;
+    this.option = 'hls';
   }
   refreshFullScreen() {
     this.subscription = this.ser.subscribe('fullScreen', d => {
@@ -704,6 +705,58 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   layoutmodalHit(element) {
     console.log(element);
   }
+  changeMode(e, idx) {
+    console.log(e.target.value);
+    switch (e.target.value) {
+      case 'rtsp':
+        this.runPlayerMode('rtsp', idx);
+        this.option = 'rtsp'
+        break;
+      case 'mjpeg':
+        this.runPlayerMode('mjpeg', idx);
+        this.option = 'mjpeg'
+        break;
+      case 'hls':
+        this.runPlayerMode('hls', idx);
+        this.option = 'hls'
+        break;
+    }
+  }
+  runPlayerMode(s: string, idx) {
+    this.rmClick(idx);
+    this.addItemAll(this.dataPlayer, s, idx);
+
+  }
+  isMode(m: any) {
+    if (m === 'hls') {
+      if (this.checkMode(this.dataPlayer, m) === 'H264')
+        return true;
+      else
+        return false;
+    } else if (m === 'mjpeg')
+      return false;
+    else if (m === 'rtsp')
+      return false
+
+
+  }
+  checkMode(mode, d: any) {
+    let tam = '';
+    switch (mode) {
+      case 'hls':
+        if (d.output.hls.enable === 1 && d.output.hls.status === 1 && d.output.hls.config.codec) {
+          tam = d.output.hls.config.codec
+        }
+        break;
+      case 'mjpeg':
+        if (d.output.mjpeg.enable === 1 && d.output.mjpeg.status === 1 && d.output.mjpeg.link !== '') {
+          tam = d.output.mjpeg.link
+        }
+        break;
+    }
+    return tam
+
+  }
   drop(ev, target) {
     ev.preventDefault();
     if (this.interval) {
@@ -711,13 +764,12 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         tapToDismiss: true
       });
     } else {
-
       var item = JSON.parse(ev.dataTransfer.getData("item"));
+      this.dataPlayer = item;
       // if (item.output.hls.enable && item.output.hls.status == CameraStatusEnum.running) {
       setTimeout(() => {
-        this.addItem(item, target.idx);
+        this.addItemAll(item, this.option, target.idx);
         this.ccid.listOfCurrentCCID.push(item.cameraId);
-        // console.log(this.ccid.listOfCurrentCCID)
       }, 100);
       this.refreshBtnResize(item.cameraId);
       // } else {
@@ -726,38 +778,68 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       //  console.log(item);
     }
   }
-  addItem(item, index) {
+  addItemAll(item, d, index) {
+    switch (d) {
+      case 'rtsp':
+        if (item.output.rtsp.enable === 1 && item.output.rtsp.status === 1) {
+          this.addItem(item, index, item.output.rtsp.link);
+          this.option = 'rtsp';
+        }
+        else this.ser.showInfo('Camera chưa hoạt động')
+        break;
+      case 'mjpeg':
+        if (item.output.mjpeg.enable === 1 && item.output.mjpeg.status === 1) {
+          this.addItem(item, index, item.output.mjpeg.link);
+          this.option = 'mjpeg';
+        }
+        else this.ser.showInfo('Camera chưa hoạt động')
+        break;
+      case 'hls':
+        if (item.output.hls.enable === 1 && item.output.hls.status === 1) {
+          this.addItem(item, index, item.output.hls.link);
+          this.option = 'hls';
+        } else this.ser.showInfo('Camera chưa hoạt động')
+        break;
+    }
+  }
+  isServiceAvailable(service, idx) {
+    console.log(this.dataPlayer, idx)
+    return true
+    // return this.dataPlayer[idx].ouput[service].enable;
+  }
+  addItem(item, index, url_link) {
     console.log(item)
-    if (item.output.hls.enable === 1 && item.output.hls.status === 1) {
-      if (this.isNewItem(item) === true) {
-        if (this.playerConfig[index] === '') {
-          this.playerConfig[index] = {
-            url: item.output.hls.link, //this.arrLiveStreams[Math.floor(Math.random() * this.arrLiveStreams.length)],// this.arrLiveStreams[this.idx], //item.output.hls.link,          //api/cameras/status?orgId=superorg
-            videoID: item.cameraId,      //api/cameras/all?orgId=superorg
-            videoName: item.cameraDescription,    //api/cameras/all?orgId=superorg
-            isPlayback: false,  //false
-            autoPlay: true,    //false
-            autoRestart: false, //false
-            service: 'hls',      //hls
-            isPTZ: false,
-            codec: item.output.hls.config.codec == undefined ? 'H264' : item.output.hls.config.codec
-          };
-          //  so--;
-        } else
-          this.toast.info("Layout đã có camera !", 'Thông báo', {
-            tapToDismiss: true
-          });
-
-      } else {
-        this.toast.info("Camera đã được thêm vào dashboard", 'Thông báo', {
+    // this.checkMode(item);
+    //   if (item.output.hls.enable === 1 && item.output.hls.status === 1) {
+    if (this.isNewItem(item) === true) {
+      if (this.playerConfig[index] === '') {
+        this.playerConfig[index] = {
+          url: url_link, //this.arrLiveStreams[Math.floor(Math.random() * this.arrLiveStreams.length)],// this.arrLiveStreams[this.idx], //item.output.hls.link,          //api/cameras/status?orgId=superorg
+          videoID: item.cameraId,      //api/cameras/all?orgId=superorg
+          videoName: item.cameraDescription,    //api/cameras/all?orgId=superorg
+          isPlayback: false,  //false
+          autoPlay: true,    //false
+          autoRestart: false, //false
+          service: this.option,      //hls
+          isPTZ: false,
+          codec: item.output.hls.config.codec == undefined ? '' : item.output.hls.config.codec
+        };
+        //  so--;
+      } else
+        this.toast.info("Layout đã có camera !", 'Thông báo', {
           tapToDismiss: true
         });
-      }
-    }
-    else
-      this.toast.info("Camera chưa hoạt động", 'Thông báo', {
+
+    } else {
+      this.toast.info("Camera đã được thêm vào dashboard", 'Thông báo', {
         tapToDismiss: true
       });
+    }
+    // }
+    // else
+    //   this.toast.info("Camera chưa hoạt động", 'Thông báo', {
+    //     tapToDismiss: true
+    //   });
     // console.log(this.dashboard, this.playerConfig)
 
   }
