@@ -38,7 +38,7 @@ export class DonviComponent implements OnInit {
   }
   async refresh_Org() {
     const res = await this.api.getAllOrganizations();
-    // console.log(res);
+    console.log(res);
     this.orgName = res['data'];
     this.orgName.forEach(el => {
       if (el.status == 'hoạt động') {
