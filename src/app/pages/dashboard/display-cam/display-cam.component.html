@@ -2,14 +2,17 @@
     <gridster-item [item]="item" *ngFor="let item of dashboard;let idx=index;" (mouseover)="ListOutHover(item.id)"
         (dragover)="allowDrop($event,idx)">
         <!-- <gridster-item class="button-holder"> -->
-        <ng-container *ngIf=" isMode(option) ;  then videojs; else video">
+        <ng-container *ngIf="isMode(option);  then videojs else video ">
         </ng-container>
-
-        <app-ivmsplayer-videojs #videojs *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]">
-        </app-ivmsplayer-videojs>
-        <app-ivmsplayer #video *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
-            (fullScreen)="onfullScreen($event)">
-        </app-ivmsplayer>
+        <ng-template #videojs>
+            <app-ivmsplayer-videojs *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]">
+            </app-ivmsplayer-videojs>
+        </ng-template>
+        <ng-template #video>
+            <app-ivmsplayer *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
+                (fullScreen)="onfullScreen($event)">
+            </app-ivmsplayer>
+        </ng-template>
         <ng-template #elseBlock>
             <div style="height: 100%;">
                 <img src="../../../../assets/imgs/nocam.gif" alt="Girl in a jacket" width="100%" height="100%">
@@ -26,19 +29,19 @@
                 <clr-signpost-content [clrPosition]="'left-middle'" *clrIfOpen>
                     <clr-radio-container>
                         <label>Chọn kiểu:</label>
-                        <clr-radio-wrapper *ngIf="isServiceAvailable('hls',idx)">
-                            <input type="radio" clrRadio name="hls" required value="hls" [(ngModel)]="option"
-                                (change)="changeMode($event,idx)" />
+                        <clr-radio-wrapper *ngIf="isHls(idx)">
+                            <input type="radio" clrRadio name="option" required value="hls"
+                                [(ngModel)]="statusModel[idx]" (change)="changeMode($event,idx,playerConfig[idx])" />
                             <label>HLS</label>
                         </clr-radio-wrapper>
-                        <clr-radio-wrapper *ngIf="isServiceAvailable('rtsp',idx)">
-                            <input type="radio" clrRadio name="rtsp" required value="rtsp" [(ngModel)]="option"
-                                (change)="changeMode($event,idx)" />
+                        <clr-radio-wrapper *ngIf="isRtsp(idx)">
+                            <input type="radio" clrRadio name="option" required value="rtsp"
+                                [(ngModel)]="statusModel[idx]" (change)="changeMode($event,idx,playerConfig[idx])" />
                             <label>RTSP</label>
                         </clr-radio-wrapper>
-                        <clr-radio-wrapper *ngIf="isServiceAvailable('mjpeg',idx)">
-                            <input type="radio" clrRadio name="mjpeg" required value="mjpeg" [(ngModel)]="option"
-                                (change)="changeMode($event,idx)" />
+                        <clr-radio-wrapper *ngIf="isMjpeg(idx)">
+                            <input type="radio" clrRadio name="option" required value="mjpeg"
+                                [(ngModel)]="statusModel[idx]" (change)="changeMode($event,idx,playerConfig[idx])" />
                             <label>MJPEG</label>
                         </clr-radio-wrapper>
                         <!-- <clr-radio-wrapper>

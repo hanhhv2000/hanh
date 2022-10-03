@@ -576,7 +576,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       self.canvasAfterReady = this;
     });
     this.html5Video = document.getElementById(`${this.config.videoID}`)
-    console.log(this.html5Video)
+    // console.log(this.html5Video)
     //ELEMENT SELECTORS
     this.progressSlider = document.querySelector(`.${this.config.videoID}-progress`);
     this.progressFill = document.querySelector(`.${this.config.videoID}-progress-filled`);
@@ -761,10 +761,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         else
           self.textCurrent.innerHTML = `${minutes}:${seconds}`
       }
-
-
-
-      console.log('-------------------------------------------------------')
       if (self.isPlayerInitialized == null) {
         self.playerPlaceholder.style.visibility = "hidden";
         self.isPlayerInitialized = true

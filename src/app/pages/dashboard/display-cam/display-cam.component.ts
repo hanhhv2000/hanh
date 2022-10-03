@@ -17,6 +17,7 @@ import { ConfirmComponent } from 'src/app/utilities/confirm/confirm.component';
 import { IvmsplayerComponent } from 'src/app/utilities/ivmsplayer/ivmsplayer.component';
 import { ClrDialogService } from 'clr-dialog';
 import { RecursiveTreeNodeModel } from '@clr/angular/data/tree-view/models/recursive-tree-node.model';
+import { IvmsplayerVideoJSComponent } from 'src/app/utilities/ivmsplayer_videojs/ivmsplayer_videojs.component';
 
 //import {Ivms}
 
@@ -46,6 +47,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   @ViewChild(SequenceComponent) modalSeq: SequenceComponent;
   @ViewChild(SequenceAppComponent) modalSeqApp: SequenceAppComponent;
   @ViewChildren(IvmsplayerComponent) listOfPlayers: QueryList<IvmsplayerComponent>;
+  @ViewChildren(IvmsplayerVideoJSComponent) listOfPlayersJS: QueryList<IvmsplayerVideoJSComponent>;
   @ViewChildren('grdCam', { read: ElementRef }) grdCam!: QueryList<ElementRef>;
   // user: User = { firstName: "Joe", lastName: "Smith" };
   user: User = { firstName: "", lastName: "" };
@@ -64,9 +66,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   idx: any;
   box: any;
   option: any;
-  //urlTeam:any;
-  //signal :
-  // options: GridsterConfig;
   data = [];
   timer = '';
   timeLeft: number;
@@ -82,13 +81,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         window.display_cam_global_this.modalHit();
       }
     },
-    // {
-    //   iconClass: 'ion-social-facebook',
-    //   label: 'Cấu hình Preset',
-    //   onClick: function () {
-    //     window.display_cam_global_this.modalHitpreset();
-    //   }
-    // },
+
     {
       iconClass: 'ion-clipboard',
       label: 'Quản lý các sequence camera',
@@ -137,6 +130,11 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   lst: share_layoutConfigCam;
   camid: string;
   dataPlayer: any = [];
+  model: any = [];
+  statusModel: any = [];
+  hls: any;
+  rtsp: any;
+  mjpeg: any;
 
   options: GridsterConfig = {
     gridType: GridType.Fit,
@@ -463,6 +461,8 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       ];
 
       this.playerConfig = Array(this.dashboard.length).fill('');
+      this.model = Array(this.dashboard.length).fill('');
+      this.dataPlayer = Array(this.dashboard.length).fill('');
       this.ser.transferData('Live', true);
       this.changedOptions();
       // console.log(this.dashboard)
@@ -705,40 +705,53 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   layoutmodalHit(element) {
     console.log(element);
   }
-  changeMode(e, idx) {
-    console.log(e.target.value);
+  changeMode(e, idx, item) {
+    console.log(e.target.value, idx);
     switch (e.target.value) {
       case 'rtsp':
-        this.runPlayerMode('rtsp', idx);
-        this.option = 'rtsp'
+        this.option = 'rtsp';
+        this.statusModel[idx] = 'rtsp';// : true , mjpeg : false};
+        //  this.model[idx] = { hls: false, rtsp: true, mjpeg: false };
+
+        //    this.runPlayerMode('rtsp', idx,item);
         break;
       case 'mjpeg':
-        this.runPlayerMode('mjpeg', idx);
-        this.option = 'mjpeg'
+
+        // : true};
+        // this.model[idx] = { hls: false, rtsp: false, mjpeg: true };
+        this.runPlayerMode('mjpeg', idx, this.dataPlayer[idx]);
+
         break;
       case 'hls':
-        this.runPlayerMode('hls', idx);
-        this.option = 'hls'
+        //  this.hls = true;
+        //  this.option = 'hls';
+        //  this.statusModel[idx] = 'hls';//{hls:true,rtsp : false , mjpeg : false};
+        // this.model[idx] = { hls: true, rtsp: false, mjpeg: false };
+        this.runPlayerMode('hls', idx, this.dataPlayer[idx]);
+
         break;
     }
+    console.log(this.dataPlayer)
   }
-  runPlayerMode(s: string, idx) {
+  runPlayerMode(s: string, idx, data) {
     this.rmClick(idx);
-    this.addItemAll(this.dataPlayer, s, idx);
+
+    setTimeout(() => {
+      this.addItemAll(data, s, idx);
+    }, 200);
+
 
   }
   isMode(m: any) {
     if (m === 'hls') {
-      if (this.checkMode(this.dataPlayer, m) === 'H264')
-        return true;
-      else
-        return false;
+      // if (this.checkMode(this.dataPlayer, m) === 'H264')
+      //   return true;
+      // else
+      return true;
     } else if (m === 'mjpeg')
       return false;
     else if (m === 'rtsp')
       return false
-
-
   }
   checkMode(mode, d: any) {
     let tam = '';
@@ -754,7 +767,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         }
         break;
     }
-    return tam
+    return tam;
 
   }
   drop(ev, target) {
@@ -765,9 +778,12 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       });
     } else {
       var item = JSON.parse(ev.dataTransfer.getData("item"));
-      this.dataPlayer = item;
+      this.dataPlayer[target.idx] = item;
       // if (item.output.hls.enable && item.output.hls.status == CameraStatusEnum.running) {
       setTimeout(() => {
+        // this.option = 'hls'
+        this.option = this.checkHls265(item);
+        this.statusModel[target.idx] = 'hls';
         this.addItemAll(item, this.option, target.idx);
         this.ccid.listOfCurrentCCID.push(item.cameraId);
       }, 100);
@@ -779,38 +795,84 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     }
   }
   addItemAll(item, d, index) {
+    this.option = d == 'hls' ? this.checkHls265(item) : d;
+    this.checkModel(item, index);
+    this.statusModel[index] = d;
     switch (d) {
       case 'rtsp':
-        if (item.output.rtsp.enable === 1 && item.output.rtsp.status === 1) {
-          this.addItem(item, index, item.output.rtsp.link);
-          this.option = 'rtsp';
-        }
-        else this.ser.showInfo('Camera chưa hoạt động')
+        // if (item.output.rtsp.enable === 1 && item.output.rtsp.status === 1) {
+        this.addItem(item, index, 'rtsp');
+        //   this.statusModel[index] = 'rtsp';
+        // }
+        // else this.ser.showInfo('Camera chưa hoạt động');
         break;
       case 'mjpeg':
-        if (item.output.mjpeg.enable === 1 && item.output.mjpeg.status === 1) {
-          this.addItem(item, index, item.output.mjpeg.link);
-          this.option = 'mjpeg';
-        }
-        else this.ser.showInfo('Camera chưa hoạt động')
+        // if (item.output.mjpeg.enable === 1 && item.output.mjpeg.status === 1) {
+        //   this.stopVideoPlayerJS();
+
+        this.addItem(item, index, 'mjpeg');
+        console.log('abcd');
+        //  this.statusModel[index] = 'mjpeg';
+        // }
+        // else this.ser.showInfo('Camera chưa hoạt động')
         break;
       case 'hls':
-        if (item.output.hls.enable === 1 && item.output.hls.status === 1) {
-          this.addItem(item, index, item.output.hls.link);
-          this.option = 'hls';
-        } else this.ser.showInfo('Camera chưa hoạt động')
+        // if (item.output.hls.enable === 1 && item.output.hls.status === 1) {
+        this.addItem(item, index, 'hls');
+        //  this.statusModel[index] = 'hls';
+        // } else this.ser.showInfo('Camera chưa hoạt động')
         break;
     }
+  }
+  checkHls265(item: any) {
+    if (item.output.hls.config.codec == 'H264') {
+      return 'hls';
+    } else
+      return 'mjpeg';
+  }
+  checkModel(item: any, index: number) {
+    let tam: any = [];
+    let hls, rtsp, mjpeg: any;
+    tam = item.output;
+    //for(let i=0; i < tam.length)
+    hls = tam.hls.enable == 1 ? true : false; //this.isHls(index,item);
+    rtsp = tam.rtsp.enable == 1 ? true : false; // this.isRtsp(index,item);
+    mjpeg = tam.mjpeg.enable == 1 ? true : false;//this.isMjpeg(index,item);
+    this.model[index] = { hls: hls, rtsp: rtsp, mjpeg: mjpeg };
+    //  this.statusModel[index] = s
+
+    //  this.hls = true;
+    console.log(this.model, this.statusModel)
+  }
+  isHls(idx: any) {
+    return this.model[idx].hls;
+  }
+  isRtsp(idx: any) {
+    return this.model[idx].rtsp;
+  }
+  isMjpeg(idx: any) {
+    return this.model[idx].mjpeg;
   }
   isServiceAvailable(service, idx) {
     console.log(this.dataPlayer, idx)
     return true
     // return this.dataPlayer[idx].ouput[service].enable;
   }
-  addItem(item, index, url_link) {
+  addItem(item, index, model) {
     console.log(item)
-    // this.checkMode(item);
-    //   if (item.output.hls.enable === 1 && item.output.hls.status === 1) {
+    let url_link: string = '';
+    switch (model) {
+      case 'mjpeg':
+        url_link = item.output.mjpeg.link;
+        break;
+      case 'hls':
+        url_link = item.output.hls.link;
+        break;
+      case 'rtsp':
+        url_link = item.output.rtsp.link;
+        break;
+    }
+
     if (this.isNewItem(item) === true) {
       if (this.playerConfig[index] === '') {
         this.playerConfig[index] = {
@@ -885,6 +947,8 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.ccid.listOfCurrentCCID.splice(this.ccid.listOfCurrentCCID.indexOf(tam), 1);
       this.ccid.queueOfRestartingCCID[index] = '';
       this.playerConfig[index] = '';
+      this.model[index] = '';
+      this.statusModel[index] = '';
     }
     // console.log(this.playerConfig, this.ccid.listOfCurrentCCID, this.ccid.queueOfRestartingCCID);
   }
@@ -922,4 +986,32 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       }
     }, 400);
   }
+
+  stopVideoPlayer() {
+    if (this.chkItemArrEmpty(this.playerConfig)) {
+      this.listOfPlayers.forEach(player => {
+        this.playerConfig.forEach((d, idx) => {
+          if (player['config'].videoID === d.videoID) {
+            player.pauseVideo();
+            this.rmClick(idx);
+          }
+        })
+      });
+
+    }
+  }
+  stopVideoPlayerJS() {
+    if (this.chkItemArrEmpty(this.playerConfig)) {
+      this.listOfPlayersJS.forEach(player => {
+        this.playerConfig.forEach((d, idx) => {
+          if (player['config'].videoID === d.videoID) {
+            player.pauseVideo();
+            this.rmClick(idx);
+          }
+        })
+      });
+
+    }
+  }
+
 }
