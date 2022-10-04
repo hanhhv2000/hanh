@@ -65,7 +65,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   //camList: any = [];
   idx: any;
   box: any;
-  option: any;
+  option: any = [];
   data = [];
   timer = '';
   timeLeft: number;
@@ -238,7 +238,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.stopTimer();
     }
     this.box = this.grdCam.first.nativeElement;
-    this.option = 'hls';
+    // this.option = 'hls';
   }
   refreshFullScreen() {
     this.subscription = this.ser.subscribe('fullScreen', d => {
@@ -463,12 +463,12 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.playerConfig = Array(this.dashboard.length).fill('');
       this.model = Array(this.dashboard.length).fill('');
       this.dataPlayer = Array(this.dashboard.length).fill('');
+      this.option = Array(this.dashboard.length).fill('');
       this.ser.transferData('Live', true);
       this.changedOptions();
       // console.log(this.dashboard)
     }
   }
-
   GridData(datashare: share_layoutConfigCam) {
     // console.log(datashare);
     this.addCCID(datashare.playerConfig);
@@ -705,27 +705,27 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   layoutmodalHit(element) {
     console.log(element);
   }
-  changeMode(e, idx, item) {
+  changeMode(e, idx) {
     console.log(e.target.value, idx);
     switch (e.target.value) {
       case 'rtsp':
-        this.option = 'rtsp';
+        // this.option = 'rtsp';
         this.statusModel[idx] = 'rtsp';// : true , mjpeg : false};
         //  this.model[idx] = { hls: false, rtsp: true, mjpeg: false };
 
         //    this.runPlayerMode('rtsp', idx,item);
         break;
       case 'mjpeg':
-
-        // : true};
+        // this.option = 'mjpeg';
+        // this.statusModel[idx] = 'mjpeg';
         // this.model[idx] = { hls: false, rtsp: false, mjpeg: true };
         this.runPlayerMode('mjpeg', idx, this.dataPlayer[idx]);
 
         break;
       case 'hls':
         //  this.hls = true;
-        //  this.option = 'hls';
-        //  this.statusModel[idx] = 'hls';//{hls:true,rtsp : false , mjpeg : false};
+        // this.option = 'hls';
+        // this.statusModel[idx] = 'hls';//{hls:true,rtsp : false , mjpeg : false};
         // this.model[idx] = { hls: true, rtsp: false, mjpeg: false };
         this.runPlayerMode('hls', idx, this.dataPlayer[idx]);
 
@@ -735,7 +735,10 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   runPlayerMode(s: string, idx, data) {
     this.rmClick(idx);
-
+    // if (this.isMode(s))
+    //   this.stopVideoPlayerJS();
+    // else
+    //   this.stopVideoPlayer();
     setTimeout(() => {
       this.addItemAll(data, s, idx);
     }, 200);
@@ -743,6 +746,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
 
   }
   isMode(m: any) {
+    //  console.log(m)
     if (m === 'hls') {
       // if (this.checkMode(this.dataPlayer, m) === 'H264')
       //   return true;
@@ -782,47 +786,19 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       // if (item.output.hls.enable && item.output.hls.status == CameraStatusEnum.running) {
       setTimeout(() => {
         // this.option = 'hls'
-        this.option = this.checkHls265(item);
+        this.option[target.idx] = 'hls';
         this.statusModel[target.idx] = 'hls';
-        this.addItemAll(item, this.option, target.idx);
+        this.addItemAll(item, this.option[target.idx], target.idx);
         this.ccid.listOfCurrentCCID.push(item.cameraId);
       }, 100);
       this.refreshBtnResize(item.cameraId);
-      // } else {
-      //   this.toast.info("Service HLS không kích hoạt", "Không xem được stream");
-      // }
-      //  console.log(item);
     }
   }
   addItemAll(item, d, index) {
-    this.option = d == 'hls' ? this.checkHls265(item) : d;
-    this.checkModel(item, index);
+    this.option[index] = d;
     this.statusModel[index] = d;
-    switch (d) {
-      case 'rtsp':
-        // if (item.output.rtsp.enable === 1 && item.output.rtsp.status === 1) {
-        this.addItem(item, index, 'rtsp');
-        //   this.statusModel[index] = 'rtsp';
-        // }
-        // else this.ser.showInfo('Camera chưa hoạt động');
-        break;
-      case 'mjpeg':
-        // if (item.output.mjpeg.enable === 1 && item.output.mjpeg.status === 1) {
-        //   this.stopVideoPlayerJS();
-
-        this.addItem(item, index, 'mjpeg');
-        console.log('abcd');
-        //  this.statusModel[index] = 'mjpeg';
-        // }
-        // else this.ser.showInfo('Camera chưa hoạt động')
-        break;
-      case 'hls':
-        // if (item.output.hls.enable === 1 && item.output.hls.status === 1) {
-        this.addItem(item, index, 'hls');
-        //  this.statusModel[index] = 'hls';
-        // } else this.ser.showInfo('Camera chưa hoạt động')
-        break;
-    }
+    this.checkModel(item, index);
+    this.addItem(item, index, d);
   }
   checkHls265(item: any) {
     if (item.output.hls.config.codec == 'H264') {
@@ -842,7 +818,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     //  this.statusModel[index] = s
 
     //  this.hls = true;
-    console.log(this.model, this.statusModel)
+    // console.log(this.model, this.statusModel)
   }
   isHls(idx: any) {
     return this.model[idx].hls;
@@ -882,7 +858,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
           isPlayback: false,  //false
           autoPlay: true,    //false
           autoRestart: false, //false
-          service: this.option,      //hls
+          service: this.option[index],      //hls
           isPTZ: false,
           codec: item.output.hls.config.codec == undefined ? '' : item.output.hls.config.codec
         };
@@ -950,7 +926,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.model[index] = '';
       this.statusModel[index] = '';
     }
-    // console.log(this.playerConfig, this.ccid.listOfCurrentCCID, this.ccid.queueOfRestartingCCID);
+    console.log(this.playerConfig, this.model, this.statusModel);
   }
   refreshBtnResize(cameraId): void {
     let t = cameraId + '-player-container';

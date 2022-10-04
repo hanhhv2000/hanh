@@ -18,10 +18,48 @@ export class ServerComponent implements OnInit {
   constructor(private auth: AuthService, private ser: ShareDataService, private api: ApiService, private _clrDialogService: ClrDialogService) { }
 
   ngOnInit(): void {
-
+    this.GetAllServers();
   }
+
+  async GetAllServers() {
+    this.data = [];
+    // if (this.chkVaitroQuyen('camgroup_getall')) {
+    const res = await this.api.getAllServers();
+    if (res.code == 1) {
+      // this.data = res.data;
+      let tam: any = res.data;
+      // for (let i = 0; i < tam.length; i++) {
+      //   let s = tam[i].cameraList;
+      //   if (s.length > 0) {
+
+      //     for (let j = 0; j < s.length; j++) {
+      //       Object.assign(s[j], { idx: j + 1 });
+      //       // console.log(s)
+      //     }
+      //   }
+      //   // let r = {
+      //   //   cameraList: s,
+      //   //   camGroupId: tam[i].camGroupId,
+      //   //   camGroupName: tam[i].camGroupName,
+      //   //   camGroupDescription: tam[i].camGroupDescription,
+      //   //   createdOn: tam[i].createdOn
+      //   // }
+      //   //  Object.assign(unq[i], { roleId: t[0], roleDescription: ar[0] });
+      //   //})
+      //   this.data.push(r);
+      // }
+      //     this.data = this.onCreateArr(unq);
+      console.log(tam)
+    }
+    //  console.log(this.data)
+    // }
+    // else {
+    //   this.ser.showWarn('Chưa được cấp quyền!');
+    //   this.data = [];
+    // }
+  }
+
   chkVaitroQuyen(q: string) {
-    //  let q = 'get_all_roles_pers';
     let str = this.userRole.find(x => x.permissionId === q);
     if (str)
       return true;

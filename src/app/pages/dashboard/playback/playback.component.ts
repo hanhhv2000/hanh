@@ -12,6 +12,7 @@ import { ApiService } from 'src/app/services/api.service';
 import { IvmsplayerComponent } from 'src/app/utilities/ivmsplayer/ivmsplayer.component';
 import { PlaybackTimelineComponent } from 'src/app/utilities/playback-timeline/playback-timeline.component';
 import { isPrefixedOrSuffixedBy } from '@cds/core/internal';
+import { IvmsplayerVideoJSComponent } from 'src/app/utilities/ivmsplayer_videojs/ivmsplayer_videojs.component';
 
 
 //import { createViewChildren } from '@angular/compiler/src/core';
@@ -27,6 +28,7 @@ import { isPrefixedOrSuffixedBy } from '@cds/core/internal';
 })
 export class PlaybackComponent implements OnInit {
   @Input() borderColor: string;
+  // @ViewChildren(IvmsplayerVideoJSComponent) listOfPlayers: QueryList<IvmsplayerVideoJSComponent>;
   @ViewChildren(IvmsplayerComponent) listOfPlayers: QueryList<IvmsplayerComponent>;
   @ViewChild('playBack') playBack: PlaybackTimelineComponent;
   @ViewChildren('grdCamera', { read: ElementRef }) grdCam!: QueryList<ElementRef>;

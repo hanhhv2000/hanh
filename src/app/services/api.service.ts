@@ -103,6 +103,12 @@ export class ApiService {
     getAll: '/sequences',
   };
 
+  private serverUrls = {
+    common: '/servers',
+    commonById: '/servers/{1}',
+    getAll: '/servers',
+  }
+
   private userUrls = {
     common: '/auth/user',
     commonWithUsername: '/auth/user/{1}',
@@ -714,7 +720,78 @@ export class ApiService {
 
     return result.data;
   }
+  // ---------------------------------------- SERVER APIS ----------------------------------------
 
+  public async getAllServers() {
+    const result = await this.get(this.serverUrls.getAll);
+    return result.data;
+  }
+  public async createServers(
+    serverId: string,
+    serverName: string,
+    serverDescription: string,
+    ipAddress: string,
+    domain: string,
+    port: string,
+    hlsPublicPort: string,
+    videoPublicPort: string,
+    mjpegPublicPort: string,
+    wsStreamPublicPort: string,
+    wsPtzPublicPort: string,
+    orgIds: string[]
+  ) {
+    const data = {
+      serverId,
+      serverName,
+      serverDescription,
+      ipAddress,
+      domain,
+      port,
+      hlsPublicPort,
+      videoPublicPort,
+      mjpegPublicPort,
+      wsStreamPublicPort,
+      wsPtzPublicPort,
+      orgIds
+    }
+    const result = await this.post(this.serverUrls.common, data);
+    return result.data;
+  }
+  public async updateServers(
+    serverName: string,
+    serverDescription: string,
+    ipAddress: string,
+    domain: string,
+    port: string,
+    hlsPublicPort: string,
+    videoPublicPort: string,
+    mjpegPublicPort: string,
+    wsStreamPublicPort: string,
+    wsPtzPublicPort: string,
+    orgIds: string[]
+  ) {
+    const data = {
+      serverName,
+      serverDescription,
+      ipAddress,
+      domain,
+      port,
+      hlsPublicPort,
+      videoPublicPort,
+      mjpegPublicPort,
+      wsStreamPublicPort,
+      wsPtzPublicPort,
+      orgIds
+    }
+    const result = await this.put(this.serverUrls.common, data);
+    return result.data;
+  }
+  public async deleteServers(serverId: string) {
+    const url = this.generateUrlWithParams(this.serverUrls.commonById, serverId);
+    const result = await this.delete(url);
+    return result.data;
+
+  }
   // ---------------------------------------- USER APIS ----------------------------------------
 
   public async createOrUpdateUser(
