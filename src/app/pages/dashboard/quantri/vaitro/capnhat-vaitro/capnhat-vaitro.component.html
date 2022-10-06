@@ -7,7 +7,6 @@
     </div>
     <div class="modal-body">
         <form class="clr-form clr-form-compact">
-
             <div class="clr-form-control">
                 <label class="clr-control-label">Mã vai trò</label>
                 <div class="clr-control-container" [class.clr-error]="search.invalid && search.touched">
@@ -33,8 +32,6 @@
                     </div>
                 </div>
             </div>
-
-
             <div class="clr-form-control">
                 <label class="clr-control-label">isDefault</label>
                 <div class="clr-control-container">
@@ -55,10 +52,8 @@
                             <cds-icon shape="ellipsis-horizontal"></cds-icon>&nbsp;
                         </button>
                     </div>
-
                 </div>
             </div>
-
         </form>
     </div>
     <div class="modal-footer">
@@ -66,7 +61,6 @@
             <cds-icon shape="times-circle"></cds-icon>&nbsp;Đóng
         </button>
         <button type="button" class="btn btn-info btn-sm" (click)="setData()" [clrDialogClose]="TheResult">
-            <!-- <cds-icon shape="play" solid status="warning" solid></cds-icon>&nbsp;Chạy tuần tự -->
             <cds-icon shape="{{shape}}" status="warning" solid></cds-icon>&nbsp;{{btn_title}}
         </button>
     </div>

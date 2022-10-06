@@ -16,46 +16,28 @@
                         </button>
                     </div>
                 </clr-dg-action-bar>
-                <clr-dg-column [clrDgField]="'username'" class="width--mand">
-                    Mã máy
+                <clr-dg-column [clrDgField]="'serverId'" class="width--id">
+                    Mã server
                 </clr-dg-column>
-                <clr-dg-column [clrDgField]="'name'" class="width--tennd">
-                    Tên máy
+                <clr-dg-column [clrDgField]="'serverDescription'" class="width--mota">
+                    Tên server
                 </clr-dg-column>
-                <clr-dg-column [clrDgField]="'email'" class="width--mail">
-                    IP
+                <clr-dg-column [clrDgField]="'domain'" class="width--domain">
+                    Tên domain
                 </clr-dg-column>
-                <clr-dg-column [clrDgField]="'birthday'" class="width--ngaysinh">
-                    Mô tả
+                <clr-dg-column [clrDgField]="'ipAddress'" class="width--ngaytao">
+                    Địa chỉ IP
                 </clr-dg-column>
-                <clr-dg-column [clrDgField]="'phoneNumber'" class="width--sdt">
-                    Tên miền
+                <clr-dg-column [clrDgField]="'createdOn'" class="width--ngaytao">
+                    Ngày tạo
                 </clr-dg-column>
-                <clr-dg-column [clrDgField]="'status'" class="width--tt">
-                    Đơn vị
+                <clr-dg-column [clrDgField]="'modifiedOn'" class="width--ngaysua">
+                    Ngày sửa
                 </clr-dg-column>
 
-                <!-- <clr-dg-column [clrDgField]="'orgId'" class="width--donvi">
-                        Port
-                    </clr-dg-column>
-                    <clr-dg-column [clrDgField]="'orgId'" class="width--donvi">
-                        Port HLS
-                    </clr-dg-column>
-                    <clr-dg-column [clrDgField]="'orgId'" class="width--donvi">
-                        Port Video
-                    </clr-dg-column>
-                    <clr-dg-column [clrDgField]="'orgId'" class="width--donvi">
-                        Port Stream
-                    </clr-dg-column>
-                    <clr-dg-column [clrDgField]="'orgId'" class="width--donvi">
-                        Port Ptz
-                    </clr-dg-column>
-                    <clr-dg-column [clrDgField]="'orgId'" class="width--donvi">
-                        Port HLS
-                    </clr-dg-column> -->
 
 
-                <clr-dg-placeholder>Không tìm thấy dữ liệu người dùng !</clr-dg-placeholder>
+                <clr-dg-placeholder>Không tìm thấy dữ liệu !</clr-dg-placeholder>
                 <!-- <clr-dg-column [clrDgField]="'name'" class="width--tenvt">
             Tên người dùng
         </clr-dg-column> -->
@@ -68,56 +50,82 @@
                             <cds-icon shape="trash" status="danger"></cds-icon>&nbsp;Xóa
                         </button>
                     </clr-dg-action-overflow>
-                    <clr-dg-cell> {{ item.username }} </clr-dg-cell>
-                    <clr-dg-cell> {{ item.name }} </clr-dg-cell>
-                    <clr-dg-cell> {{ item.email }} </clr-dg-cell>
-                    <clr-dg-cell> {{ item.birthday }} </clr-dg-cell>
-                    <clr-dg-cell> {{ item.phoneNumber }} </clr-dg-cell>
-                    <clr-dg-cell>
-                        <input type="checkbox" name="item.status" clrCheckbox [(ngModel)]="item.status"
-                            class='switch notoggle' disabled />
-                    </clr-dg-cell>
-                    <!-- <clr-dg-cell> {{ item.orgId }} </clr-dg-cell>
-                    <clr-dg-cell> {{ item.orgId }} </clr-dg-cell>
-                    <clr-dg-cell> {{ item.orgId }} </clr-dg-cell>
-                    <clr-dg-cell> {{ item.orgId }} </clr-dg-cell>
-                    <clr-dg-cell> {{ item.orgId }} </clr-dg-cell>
-                    <clr-dg-cell> {{ item.orgId }} </clr-dg-cell> -->
-                    <!-- <clr-dg-cell> {{ item.orgId }} </clr-dg-cell> -->
-                    <!-- <clr-dg-cell> {{ item.roleDescription }} </clr-dg-cell> -->
-                    <clr-dg-row-detail *clrIfExpanded="let detail">
-                        <clr-dg-detail-header>Mã người dùng :&nbsp; {{ detail.username }} &nbsp;
-                        </clr-dg-detail-header>
+                    <clr-dg-cell> {{ item.serverId }} </clr-dg-cell>
+                    <clr-dg-cell> {{ item.serverDescription }} </clr-dg-cell>
+                    <clr-dg-cell> {{ item.domain }} </clr-dg-cell>
+                    <clr-dg-cell> {{ item.ipAddress }} </clr-dg-cell>
+                    <clr-dg-cell> {{ item.createdOn }} </clr-dg-cell>
+                    <clr-dg-cell> {{ item.modifiedOn }} </clr-dg-cell>
+                    <clr-dg-row-detail clrIfExpanded (clrIfExpandedChange)="rowChange($event,item.serverId)">
+                        <!-- <clr-dg-detail-header style="font-size:12px ;">Mã server :&nbsp; {{ item.serverId }} &nbsp;
+                        </clr-dg-detail-header> -->
                         <clr-dg-detail-body>
                             <div class="limit-height">
                                 <clr-datagrid>
-                                    <clr-dg-column [clrDgField]="'orgId'" class="width--donvi">
+                                    <clr-dg-column [clrDgField]="'serverId'" class="width--donvi">
+                                        Mã server
+                                    </clr-dg-column>
+                                    <clr-dg-column [clrDgField]="'port'" class="width--donvi">
                                         Port
                                     </clr-dg-column>
-                                    <clr-dg-column [clrDgField]="'orgId'" class="width--donvi">
+                                    <clr-dg-column [clrDgField]="'hlsPublicPort'" class="width--donvi">
                                         Port HLS
                                     </clr-dg-column>
-                                    <clr-dg-column [clrDgField]="'orgId'" class="width--donvi">
+                                    <clr-dg-column [clrDgField]="'videoPublicPort'" class="width--donvi">
                                         Port Video
                                     </clr-dg-column>
-                                    <clr-dg-column [clrDgField]="'orgId'" class="width--donvi">
+                                    <clr-dg-column [clrDgField]="'wsStreamPublicPort'" class="width--donvi">
                                         Port Stream
                                     </clr-dg-column>
-                                    <clr-dg-column [clrDgField]="'orgId'" class="width--donvi">
+                                    <clr-dg-column [clrDgField]="'wsPtzPublicPort'" class="width--donvi">
                                         Port Ptz
                                     </clr-dg-column>
-                                    <clr-dg-column [clrDgField]="'orgId'" class="width--donvi">
-                                        Port HLS
-                                    </clr-dg-column>
+
                                     <clr-dg-placeholder>Không tìm thấy dữ liệu !</clr-dg-placeholder>
-                                    <clr-dg-row *clrDgItems="let i of detail.roleId" [clrDgItem]="i">
-                                        <clr-dg-cell class="width--madv">{{i.idx}}</clr-dg-cell>
-                                        <clr-dg-cell class="width--tendv">{{i.roleId}}</clr-dg-cell>
-                                        <clr-dg-cell class="width--dvcha">{{i.roleDescription}}</clr-dg-cell>
-                                        <clr-dg-cell class="width--dvcha">{{i.roleDescription}}</clr-dg-cell>
-                                        <clr-dg-cell class="width--dvcha">{{i.roleDescription}}</clr-dg-cell>
-                                        <clr-dg-cell class="width--dvcha">{{i.roleDescription}}</clr-dg-cell>
+                                    <clr-dg-row *clrDgItems="let i of dataFilter " [clrDgItem]="i">
+                                        <clr-dg-cell class="width--madv">{{i.serverId}}</clr-dg-cell>
+                                        <clr-dg-cell class="width--madv">{{i.port}}</clr-dg-cell>
+                                        <clr-dg-cell class="width--tendv">{{i.hlsPublicPort}}</clr-dg-cell>
+                                        <clr-dg-cell class="width--dvcha">{{i.videoPublicPort}}</clr-dg-cell>
+                                        <clr-dg-cell class="width--dvcha">{{i.wsStreamPublicPort}}</clr-dg-cell>
+                                        <clr-dg-cell class="width--dvcha">{{i.wsPtzPublicPort}}</clr-dg-cell>
+                                        <!--   <clr-dg-cell class="width--dvcha">{{i.roleDescription}}</clr-dg-cell> -->
                                     </clr-dg-row>
+                                    <clr-dg-detail *clrIfDetail="let detail">
+                                        <clr-dg-detail-header style="font-size:12px ;">Mã nhóm :&nbsp; {{
+                                            detail.serverId }} &nbsp;
+                                        </clr-dg-detail-header>
+                                        <clr-dg-detail-body>
+                                            <div class="limit-height">
+                                                <clr-datagrid>
+                                                    <!-- <clr-dg-column [clrDgField]="'idx'" class="width--stt">STT</clr-dg-column> -->
+                                                    <clr-dg-column [clrDgField]="'cameraId'" class="width--camid">Mã
+                                                        camera
+                                                    </clr-dg-column>
+                                                    <clr-dg-column [clrDgField]="'cameraDescription'"
+                                                        class="width--tencam">Tên camera
+                                                    </clr-dg-column>
+                                                    <clr-dg-placeholder>Không tìm thấy dữ liệu !</clr-dg-placeholder>
+                                                    <clr-dg-row *clrDgItems="let i of detail.cameraList"
+                                                        [clrDgItem]="i">
+                                                        <!-- <clr-dg-cell class="width--stt">{{i.idx}}</clr-dg-cell> -->
+                                                        <clr-dg-cell class="width--camid">{{i.cameraId}}</clr-dg-cell>
+                                                        <clr-dg-cell class="width--tencam">{{i.cameraDescription}}
+                                                        </clr-dg-cell>
+                                                    </clr-dg-row>
+                                                    <clr-dg-footer>
+                                                        <clr-dg-pagination #pagination [clrDgPageSize]="10">
+                                                            <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Layout /
+                                                                trang
+                                                            </clr-dg-page-size>
+                                                            {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
+                                                            of {{pagination.totalItems}} Layouts
+                                                        </clr-dg-pagination>
+                                                    </clr-dg-footer>
+                                                </clr-datagrid>
+                                            </div>
+                                        </clr-dg-detail-body>
+                                    </clr-dg-detail>
                                     <clr-dg-footer>
                                         <clr-dg-pagination #pagination [clrDgPageSize]="10">
                                             <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Layout / trang

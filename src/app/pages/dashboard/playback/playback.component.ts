@@ -28,8 +28,8 @@ import { IvmsplayerVideoJSComponent } from 'src/app/utilities/ivmsplayer_videojs
 })
 export class PlaybackComponent implements OnInit {
   @Input() borderColor: string;
-  // @ViewChildren(IvmsplayerVideoJSComponent) listOfPlayers: QueryList<IvmsplayerVideoJSComponent>;
-  @ViewChildren(IvmsplayerComponent) listOfPlayers: QueryList<IvmsplayerComponent>;
+  @ViewChildren(IvmsplayerVideoJSComponent) listOfPlayers: QueryList<IvmsplayerVideoJSComponent>;
+  // @ViewChildren(IvmsplayerComponent) listOfPlayers: QueryList<IvmsplayerComponent>;
   @ViewChild('playBack') playBack: PlaybackTimelineComponent;
   @ViewChildren('grdCamera', { read: ElementRef }) grdCam!: QueryList<ElementRef>;
 
@@ -535,11 +535,11 @@ export class PlaybackComponent implements OnInit {
           if (player['config'].videoID === d.videoID) {
             //  console.log(d.videoID, d.start_time, new Date(d.start_time), d.end_time, new Date(d.end_time))
             if (player.getPlayerStatus()) {
-              if (this.STEP_TIME + player.currentTime * 0.001 < (d.end_time - d.start_time) * 0.001) {
-                //  console.log(player.currentTime)
-                player.seekTime(this.STEP_TIME + player.currentTime * 0.001);
-              } else
-                player.currentTime = 0;
+              // if (this.STEP_TIME + player.currentTime * 0.001 < (d.end_time - d.start_time) * 0.001) {
+              //   //  console.log(player.currentTime)
+              //   player.seekTime(this.STEP_TIME + player.currentTime * 0.001);
+              // } else
+              //   player.currentTime = 0;
             } else
               this.toast.info("Camera chưa được kích hoạt!", 'Thông báo', {
                 tapToDismiss: true
@@ -560,11 +560,11 @@ export class PlaybackComponent implements OnInit {
           if (player['config'].videoID === d.videoID) {
             //  console.log(d.videoID, d.start_time, new Date(d.start_time), d.end_time, new Date(d.end_time))
             if (player.getPlayerStatus()) {
-              if (player.currentTime * 0.001 - this.STEP_TIME > this.STEP_TIME) {
-                // console.log(player.currentTime)
-                player.seekTime(player.currentTime * 0.001 - this.STEP_TIME);
-              } else
-                player.currentTime = 0;
+              // if (player. currentTime * 0.001 - this.STEP_TIME > this.STEP_TIME) {
+              //   // console.log(player.currentTime)
+              //   player.seekTime(player.currentTime * 0.001 - this.STEP_TIME);
+              // } else
+              //   player.currentTime = 0;
             } else
               this.toast.info("Camera chưa được kích hoạt!", 'Thông báo', {
                 tapToDismiss: true

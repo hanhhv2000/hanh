@@ -5,7 +5,7 @@ import { UtilitiesModule } from 'src/app/utilities/utilities.module';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { DashboardRouting } from './dashboard-routing.module';
 import { VideoComponent } from './video/video.component';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { GridsterModule } from 'angular-gridster2';
 import { DisplayCamComponent } from './display-cam/display-cam.component';
 import { ModalModule } from 'angular-custom-modal';
@@ -45,6 +45,7 @@ import { CapnhatCameraComponent } from './quantri/camera/capnhat-camera/capnhat-
 import { ChonComponent } from './quantri/camera/chon/chon.component';
 import { CammeraChinhComponent } from './quantri/camera/cammera-chinh/cammera-chinh.component';
 import { CammeraPhuComponent } from './quantri/camera/cammera-phu/cammera-phu.component';
+import { CapnhatServerComponent } from './quantri/server/capnhat-server/capnhat-server.component';
 //registerLocaleData(localeFr);
 registerLocaleData(localVi);
 ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, userIcon, boltIcon, sadFaceIcon, bugIcon, shieldIcon, certificateIcon, folderIcon, starIcon, administratorIcon,
@@ -80,7 +81,8 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     CapnhatCameraComponent,
     ChonComponent,
     CammeraChinhComponent,
-    CammeraPhuComponent
+    CammeraPhuComponent,
+    CapnhatServerComponent
   ],
   imports: [
     CommonModule,
@@ -92,7 +94,13 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     ModalModule,
     NgFloatingActionMenuModule,
     ClarityModule,
-    ClrDialogModule
+    ClrDialogModule,
+    ReactiveFormsModule
+  ],
+  exports: [
+    VaitroComponent, CapnhatQuyenComponent, CapnhatQuyenComponent,
+    CapnhatVaitroComponent,
+    CapnhatVaitroComponent, CapnhatServerComponent
   ],
   providers: [
     // { provide: LOCALE_ID, useValue: 'fr' },

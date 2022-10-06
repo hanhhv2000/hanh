@@ -31,8 +31,6 @@ export class VaitroQuyenComponent implements OnInit {
 
   ngOnInit(): void {
     this.userRole = this.auth.userRoles;
-    //  console.log(this.auth.userInfo);
-
     this.refresh_Role();
   }
   chkVaitroQuyen(q: string) {

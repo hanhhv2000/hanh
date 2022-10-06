@@ -34,9 +34,9 @@
                 <clr-dg-column [clrDgField]="'createdOn'" class="width--ngaytao">
                     Ngày tạo
                 </clr-dg-column>
-                <clr-dg-column [clrDgField]="'createdOn'" class="width--ngaytao">
+                <!-- <clr-dg-column [clrDgField]="'createdOn'" class="width--ngaytao">
                     Gán camerra
-                </clr-dg-column>
+                </clr-dg-column> -->
                 <clr-dg-placeholder>Không tìm thấy dữ liệu !</clr-dg-placeholder>
                 <!-- <clr-dg-column [clrDgField]="'name'" class="width--tenvt">
             Tên người dùng
@@ -51,14 +51,14 @@
                         </button>
                     </clr-dg-action-overflow>
                     <clr-dg-cell> {{ item.camGroupName }} </clr-dg-cell>
-                    <clr-dg-cell> {{ item.camGroupName }} </clr-dg-cell>
+                    <!-- <clr-dg-cell> {{ item.camGroupName }} </clr-dg-cell> -->
                     <clr-dg-cell> {{ item.camGroupDescription }} </clr-dg-cell>
                     <clr-dg-cell class="width--ngaytao"> {{ item.createdOn }} </clr-dg-cell>
-                    <clr-dg-cell class="width--ngaytao">
+                    <!-- <clr-dg-cell class="width--ngaytao">
                         <button type="button" class="btn btn-sm btn-icon" (click)="onGanCamera(item)">
                             <cds-icon shape="ellipsis-horizontal" solid></cds-icon>&nbsp;
                         </button>
-                    </clr-dg-cell>
+                    </clr-dg-cell> -->
                 </clr-dg-row>
                 <!--<ng-template *ngIf="true" [(clrIfDetail)]="state" let-a (clrIfDetailChange)="onDetailOpen($event)">-->
                 <clr-dg-detail *clrIfDetail="let detail">

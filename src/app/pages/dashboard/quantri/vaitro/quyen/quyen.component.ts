@@ -29,7 +29,7 @@ export class QuyenComponent implements OnInit {
   }
   async refresh_Per() {
     const res = await this.api.getAllPermissions();
-    //  console.log(res);
+    console.log(res);
     this.perName = res['data'];
 
   }

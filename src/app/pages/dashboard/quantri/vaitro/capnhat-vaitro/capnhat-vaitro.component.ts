@@ -91,11 +91,7 @@ export class CapnhatVaitroComponent implements OnInit {
               this.showWarn('Chưa chọn quyền!');
 
             }
-            // else if (this.onchkData() !== '') {
-            //   this.TheResult.push('false');
-            //   this.showWarn('Thông báo : ' + this.onchkData());
-            //   //   this.TheResult.push('false');
-            // }
+
           } else {
             if (this.chkPermission() == true) {
               this.TheResult.push('true');

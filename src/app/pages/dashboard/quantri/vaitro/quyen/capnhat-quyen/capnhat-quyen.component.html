@@ -7,19 +7,6 @@
     </div>
     <div class="modal-body">
         <form class="clr-form clr-form-compact">
-            <!-- <div class="clr-form-control">
-                <label class="clr-control-label">Đơn vị cha</label>
-                <div class="clr-control-container">
-                    <div class="clr-select-wrapper">
-                        <select id="select-basic" class="clr-select" [(ngModel)]="selectedCode"
-                            (change)="selectOption($event.target.value)">
-                            <option *ngFor="let title of parentCode">
-                                {{title.Text}}</option>
-                        </select>
-                    </div>
-                </div>
-            </div> -->
-
             <div class="clr-form-control">
                 <label class="clr-control-label">Mã quyền</label>
                 <div class="clr-control-container" [class.clr-error]="search.invalid && search.touched">

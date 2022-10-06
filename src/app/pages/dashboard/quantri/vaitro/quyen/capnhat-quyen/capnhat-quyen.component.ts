@@ -36,17 +36,11 @@ export class CapnhatQuyenComponent implements OnInit {
       this.shape = this.content.shape;
       // this.status = 'không hoạt động';
       this.quyen = 'false';
-      //  this.toggleTwo = false;
-      // this.content.prCode.forEach((d, idx) => {
-      //   this.parentCode.push({ Value: idx, Text: d })
-      // })
-      // this.selectedCode = this.parentCode[0].Text;
       this.selected = {
         maQuyen: '',
         tenQuyen: '',
         kieu: '',
         API: '',
-
       }
     } else {
       this.title = this.content.title;
@@ -54,13 +48,6 @@ export class CapnhatQuyenComponent implements OnInit {
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
       this.quyen = 'disabled'
-      // this.toggleTwo = this.content.data.status;
-      // this.status = this.toggleTwo == true ? 'hoạt động' : 'không hoạt động';
-      // this.content.prCode.forEach((d, idx) => {
-      //   // if(d.parentCode == this.content.data.parentCode)
-      //   this.parentCode.push({ Value: idx, Text: d })
-      // });
-      // this.selectedCode = this.content.data.parentCode;
       this.selected = {
         maQuyen: this.content.data.permissionId,
         tenQuyen: this.content.data.permissionDescription,
@@ -74,7 +61,7 @@ export class CapnhatQuyenComponent implements OnInit {
   }
   async setData() {
     //let parentcode = this.selectedCode == '' ? this.parentCode[0].Text : this.selectedCode;
-    console.log(this.selected);
+    // console.log(this.selected);
     let res: any;
     // let str: string = '';
     try {

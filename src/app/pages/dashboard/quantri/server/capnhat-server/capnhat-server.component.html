@@ -1,0 +1,222 @@
+<clr-modal [clrModalOpen]="true" [clrModalSize]="'xl'" [clrModalStaticBackdrop]="true">
+    <div class="modal-title">
+        <span class="chu">
+            <cds-icon shape="{{shapeTitle}}" status="info">
+            </cds-icon>&nbsp;{{title}}
+        </span>
+    </div>
+    <div class="modal-body">
+        <form clrForm [formGroup]="signUpForm" clrLayout="vertical">
+            <div class="clr-row">
+                <clr-input-container class="clr-col-12 clr-col-md-3">
+                    <label *ngIf="false">Mã server</label>
+                    <input placeholder="Mã server" clrInput type="text" formControlName="ma" [(ngModel)]="selected.ma"
+                        name="selected.ma" />
+                    <clr-control-helper>Nhập mã server từ 3 đến 12 ký tự</clr-control-helper>
+                    <clr-control-error *clrIfError="'required'">Nhập mã server!</clr-control-error>
+                    <clr-control-error *clrIfError="'minlength'">Tối thiểu 3 ký tự</clr-control-error>
+                    <clr-control-error *clrIfError="'maxlength'">Tối đa 12 ký tự!</clr-control-error>
+                </clr-input-container>
+                <clr-input-container class="clr-col-12 clr-col-md-3">
+                    <label *ngIf="false"> Tên server</label>
+                    <input clrInput type="text" formControlName="confirmPassword" />
+                    <clr-control-helper>Helper text</clr-control-helper>
+                    <clr-control-error *clrIfError="'required'">Confirm Password is required!</clr-control-error>
+                    <clr-control-error *clrIfError="'mismatch'">Password Confirmation must match password
+                    </clr-control-error>
+                </clr-input-container>
+                <clr-input-container class="clr-col-12 clr-col-md-6">
+                    <label *ngIf="false"> Mô tả</label>
+                    <input clrInput type="text" formControlName="confirmPassword" />
+                    <clr-control-error *clrIfError="'required'">Confirm Password is required!</clr-control-error>
+                    <clr-control-error *clrIfError="'mismatch'">Password Confirmation must match password
+                    </clr-control-error>
+                </clr-input-container>
+            </div>
+            <div class="clr-row">
+                <clr-input-container class="clr-col-12 clr-col-lg-3">
+                    <label *ngIf="false">Password</label>
+                    <input clrInput formControlName="password" />
+                    <clr-control-error *clrIfError="'required'">This password is required!</clr-control-error>
+                    <clr-control-error *clrIfError="'minlength'">It must be at least 4 characters!</clr-control-error>
+                    <clr-control-error *clrIfError="'maxlength'">It must be less than 12 characters!</clr-control-error>
+                </clr-input-container>
+                <clr-input-container class="clr-col-12 clr-col-lg-3">
+                    <label *ngIf="false"> Confirm Password</label>
+                    <input clrInput formControlName="confirmPassword" />
+                    <clr-control-error *clrIfError="'required'">Confirm Password is required!</clr-control-error>
+                    <clr-control-error *clrIfError="'mismatch'">Password Confirmation must match password
+                    </clr-control-error>
+                </clr-input-container>
+                <clr-input-container class="clr-col-12 clr-col-lg-3">
+                    <label *ngIf="false">Password</label>
+                    <input clrInput formControlName="password" />
+                    <clr-control-error *clrIfError="'required'">This password is required!</clr-control-error>
+                    <clr-control-error *clrIfError="'minlength'">It must be at least 4 characters!</clr-control-error>
+                    <clr-control-error *clrIfError="'maxlength'">It must be less than 12 characters!</clr-control-error>
+                </clr-input-container>
+                <clr-input-container class="clr-col-12 clr-col-lg-3">
+                    <label *ngIf="false"> Confirm Password</label>
+                    <input clrInput formControlName="confirmPassword" />
+                    <clr-control-error *clrIfError="'required'">Confirm Password is required!</clr-control-error>
+                    <clr-control-error *clrIfError="'mismatch'">Password Confirmation must match password
+                    </clr-control-error>
+                </clr-input-container>
+            </div>
+            <div class="clr-row">
+                <clr-input-container class="clr-col-12 clr-col-lg-3">
+                    <label *ngIf="false">Password</label>
+                    <input clrInput formControlName="password" />
+                    <clr-control-error *clrIfError="'required'">This password is required!</clr-control-error>
+                    <clr-control-error *clrIfError="'minlength'">It must be at least 4 characters!</clr-control-error>
+                    <clr-control-error *clrIfError="'maxlength'">It must be less than 12 characters!</clr-control-error>
+                </clr-input-container>
+                <clr-input-container class="clr-col-12 clr-col-lg-3">
+                    <label *ngIf="false"> Confirm Password</label>
+                    <input clrInput formControlName="confirmPassword" />
+                    <clr-control-error *clrIfError="'required'">Confirm Password is required!</clr-control-error>
+                    <clr-control-error *clrIfError="'mismatch'">Password Confirmation must match password
+                    </clr-control-error>
+                </clr-input-container>
+                <clr-input-container class="clr-col-12 clr-col-lg-3">
+                    <label *ngIf="false">Password</label>
+                    <input clrInput formControlName="password" />
+                    <clr-control-error *clrIfError="'required'">This password is required!</clr-control-error>
+                    <clr-control-error *clrIfError="'minlength'">It must be at least 4 characters!</clr-control-error>
+                    <clr-control-error *clrIfError="'maxlength'">It must be less than 12 characters!</clr-control-error>
+                </clr-input-container>
+                <clr-input-container class="clr-col-12 clr-col-lg-3">
+                    <label *ngIf="false"> Confirm Password</label>
+                    <input clrInput formControlName="confirmPassword" />
+                    <clr-control-error *clrIfError="'required'">Confirm Password is required!</clr-control-error>
+                    <clr-control-error *clrIfError="'mismatch'">Password Confirmation must match password
+                    </clr-control-error>
+                </clr-input-container>
+            </div>
+        </form>
+        <div class="clr-row">
+            <!-- <clr-control-container > -->
+            <clr-datagrid [(clrDgSelected)]="selected" (clrDgSelectedChange)="selectionChanged($event)"
+                class="clr-col-12 clr-col-lg-8">
+                <clr-dg-column [clrDgField]="'orgId'">Tên</clr-dg-column>
+                <clr-dg-column [clrDgField]="'organization'">Số lượng Camera</clr-dg-column>
+                <clr-dg-placeholder>We couldn't find any Preset!</clr-dg-placeholder>
+                <clr-dg-row *clrDgItems="let item of orgList" [clrDgItem]="item" [(clrDgSelected)]="item.selected">
+                    <clr-dg-cell>{{item.orgId}}</clr-dg-cell>
+                    <clr-dg-cell>{{item.organization}}</clr-dg-cell>
+                </clr-dg-row>
+                <clr-dg-footer cds-layout="vertical gap:lg">
+                    <clr-dg-pagination #pagination [clrDgPageSize]="10">
+                        <clr-dg-page-size [clrPageSizeOptions]="[1,3,5,10,20]">Layout / trang</clr-dg-page-size>
+                        {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
+                        of {{pagination.totalItems}} Layouts
+                    </clr-dg-pagination>
+                </clr-dg-footer>
+            </clr-datagrid>
+            <!-- </clr-control-container>
+            <clr-control-container class="clr-col-12 clr-col-lg-4"> -->
+            <clr-datagrid class="clr-col-12 clr-col-lg-4">
+                <clr-dg-column [clrDgField]="'Name'">Tên</clr-dg-column>
+                <!-- <clr-dg-column [clrDgField]="'playerConfig.length'">Số lượng Camera</clr-dg-column> -->
+                <clr-dg-placeholder>We couldn't find any Preset!</clr-dg-placeholder>
+                <clr-dg-row *ngFor="let item of orgSelected">
+                    <clr-dg-cell>{{item.Name}}</clr-dg-cell>
+                    <!-- <clr-dg-cell>{{item.playerConfig.length}}</clr-dg-cell> -->
+                </clr-dg-row>
+                <clr-dg-footer cds-layout="vertical gap:lg">
+                    <clr-dg-pagination #pagination [clrDgPageSize]="10">
+                        <clr-dg-page-size [clrPageSizeOptions]="[1,3,5,10,20]">Layout / trang</clr-dg-page-size>
+                        {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
+                        of {{pagination.totalItems}} Layouts
+                    </clr-dg-pagination>
+                </clr-dg-footer>
+            </clr-datagrid>
+            <!-- </clr-control-container> -->
+
+        </div>
+
+
+
+        <!-- <form class="clr-form clr-form-horizontal" [formGroup]="aForm">
+            <div class="clr-form-control clr-row">
+                <label for="basic" class="clr-control-label">Mã server</label>
+                <div class="clr-control-container clr-col-md-3" [class.clr-error]="search.invalid && search.touched">
+                    <div class="clr-input-wrapper ">
+                        <div class="clr-input-group">
+                        <input class="clr-input" id="basic" type="text" maxlength="30" [disabled]="quyen" required
+                            #search="ngModel" onKeyPress="if(this.value.length==30) return false;"
+                            [(ngModel)]="selected.ma" name="selected.ma" formControlName="ma" />
+                        </div>
+                        <clr-icon class="clr-validate-icon" shape="exclamation-circle"></clr-icon>
+                    </div>
+                    <span class="clr-subtext" *ngIf="search.invalid && search.touched">Nhập mã</span>
+                    <span class="clr-subtext" *ngIf="'maxlength'">Quá dài</span>
+                </div>
+                </div>
+            <div class="clr-form-control">
+                <label class="clr-control-label">Tên server</label>
+                <div class="clr-control-container  clr-col-md-3" [class.clr-error]="search.invalid && search.touched">
+                    <div class="clr-input-wrapper">
+                       
+                        <input class="clr-input" type="text" maxlength="30" [disabled]="quyen" required id="search"
+                            #search="ngModel" onKeyPress="if(this.value.length==30) return false;"
+                            [(ngModel)]="selected.ten" name="selected.ten" />
+                        
+                        <clr-icon class="clr-validate-icon" shape="exclamation-circle"></clr-icon>
+                        <div class="clr-subtext" *ngIf="search.invalid && search.touched">Nhập tên</div>
+                    </div>
+
+                </div>
+                
+               
+                <div class="clr-control-container  clr-col-md-6">
+                    <div class="clr-input-wrapper">
+                        <input class="clr-input" type="text" maxlength="50" id="ten"
+                            onKeyPress="if(this.value.length==50) return false;" [(ngModel)]="selected.Mota"
+                            name="selected.Mota" />
+                    </div>
+                </div>
+            </div>
+            <div class="clr-form-control clr-row">
+               
+                <div class="clr-control-container clr-col-xs-12 clr-col-md-3"
+                    [class.clr-error]="search.invalid && search.touched">
+                    <div class="clr-input-wrapper">
+                       
+                        <input class="clr-input" type="text" maxlength="30" [disabled]="quyen" required id="search"
+                            #search="ngModel" onKeyPress="if(this.value.length==30) return false;"
+                            [(ngModel)]="selected.domain" name="selected.domain" />
+                       
+                        <clr-icon class="clr-validate-icon" shape="exclamation-circle"></clr-icon>
+                        <div class="clr-subtext" *ngIf="search.invalid && search.touched">Nhập tên</div>
+                    </div>
+
+                </div>
+              
+                <div class="clr-control-container clr-col-xs-12 clr-col-md-3"
+                    [class.clr-error]="search.invalid && search.touched">
+                    <div class="clr-input-wrapper">
+                       
+                        <input class="clr-input" type="text" maxlength="30" [disabled]="quyen" required id="search"
+                            #search="ngModel" onKeyPress="if(this.value.length==30) return false;"
+                            [(ngModel)]="selected.ip" name="selected.ip" />
+                       
+                        <clr-icon class="clr-validate-icon" shape="exclamation-circle"></clr-icon>
+
+                    </div>
+                    <span class="clr-subtext" *ngIf="search.invalid && search.touched">Nhập tên</span>
+                </div>
+            </div>
+
+        </form> -->
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-info btn-sm" clrDialogClose>
+            <cds-icon shape="times-circle"></cds-icon>&nbsp;Đóng
+        </button>
+        <button type="button" class="btn btn-info btn-sm" (click)="setData()" [clrDialogClose]="TheResult">
+            <!-- <cds-icon shape="play" solid status="warning" solid></cds-icon>&nbsp;Chạy tuần tự -->
+            <cds-icon shape="{{shape}}" status="warning" solid></cds-icon>&nbsp;{{btn_title}}
+        </button>
+    </div>
+</clr-modal>
