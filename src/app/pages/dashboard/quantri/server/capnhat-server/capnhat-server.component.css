@@ -18,7 +18,8 @@
 
 :host::ng-deep .clr-input,
 .clr-input-wrapper,
-.clr-input-group {
+
+clr-input-container {
     max-width: 100%;
     width: 100%;
 }
@@ -42,6 +43,32 @@
     width: auto;
     overflow: none;
 }
+
+/* :host::ng-deep .clr-form-control {
+    margin-top: 0.5rem !important;
+} */
+:host::ng-deep clr-input-group {
+    margin-left: 0rem !important;
+}
+
+:host::ng-deep clr-input-group>clr-select-container {
+
+    margin-top: 0.05rem;
+}
+
+:host::ng-deep clr-input-group>clr-input-container {
+    margin-top: 0.05rem;
+}
+
+:host::ng-deep clr-input-group>clr-input-container>.clr-control-container>.clr-input-wrapper {
+    /* margin-left: 0rem !important; */
+    width: 9.2rem !important;
+
+}
+
+/* {
+    margin-top: 1.2rem !important;
+} */
 
 /* .clr-control-container,
 .clr-input-wrapper.clr-input {

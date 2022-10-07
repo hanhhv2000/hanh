@@ -37,33 +37,75 @@ export class CapnhatServerComponent implements OnInit {
   signUpForm: FormGroup;
   orgList: any = []
   orgSelected: any = [];
+  options: string;
+  focusSelectGroup: boolean;
   constructor(private fb: FormBuilder, @Inject(CLR_DIALOG_DATA) public data, private ser: ShareDataService, private api: ApiService, private _clrDialogService: ClrDialogService) {
     this.content = data.content;
-    // this.aForm = this.fb.group({
-    //   ma: new FormControl("", [Validators.required, Validators.maxLength(8)]),
-    // });
     this.signUpForm = this.fb.group({
       ma: ['', [
         Validators.required,
         Validators.minLength(3),
         Validators.maxLength(12)
       ]],
-      password: ['', [
+      Ten: ['', [
         Validators.required,
-        Validators.minLength(4),
-        Validators.maxLength(12)
+        // Validators.minLength(3),
+        Validators.maxLength(45)
       ]],
-      confirmPassword: ['', [
+      Mota: ['', [
+        // Validators.required,
+        // Validators.minLength(4),
+        Validators.maxLength(45),
+        // passwordMatchValidator('password')
+      ]],
+      IP: ['', [
         Validators.required,
-        Validators.minLength(4),
-        Validators.maxLength(12),
-        passwordMatchValidator('password')
-      ]]
+        // Validators.minLength(4),
+        Validators.maxLength(45),
+        // passwordMatchValidator('password')
+      ]],
+      port: ['', [
+        Validators.required,
+        // Validators.minLength(4),
+        Validators.maxLength(45),
+        // passwordMatchValidator('password')
+      ]],
+      portHls: ['', [
+        Validators.required,
+        // Validators.minLength(4),
+        Validators.maxLength(45),
+        // passwordMatchValidator('password')
+      ]],
+      portVideo: ['', [
+        Validators.required,
+        // Validators.minLength(4),
+        Validators.maxLength(45),
+        // passwordMatchValidator('password')
+      ]],
+      portMjpeg: ['', [
+        Validators.required,
+        // Validators.minLength(4),
+        Validators.maxLength(45),
+        // passwordMatchValidator('password')
+      ]],
+      portWs: ['', [
+        Validators.required,
+        // Validators.minLength(4),
+        Validators.maxLength(45),
+        // passwordMatchValidator('password')
+      ]],
+      domain: ['', [
+        Validators.required,
+        // Validators.minLength(4),
+        Validators.maxLength(45),
+        // passwordMatchValidator('password')
+      ]],
     });
   }
 
   ngOnInit(): void {
     this.GetInfo();
+    this.refresh_Org();
   }
   GetInfo() {
     if (this.content.data.length === 0) {
@@ -79,11 +121,16 @@ export class CapnhatServerComponent implements OnInit {
       //  console.log(this.don_vi)
       this.selected = {
         ma: '',
-        ten: '',
+        Ten: '',
         Mota: '',
         domain: '',
         ip: '',
-
+        port: '',
+        portHls: '',
+        portVideo: '',
+        portMjpeg: '',
+        portWs: '',
+        portPtz: '',
         cameraIds: [],
       }
     } else {
@@ -104,9 +151,27 @@ export class CapnhatServerComponent implements OnInit {
     // this.getColorClass();
     console.log(this.selected);
   }
+  async refresh_Org() {
+    const res = await this.api.getAllOrganizations();
+    console.log(res);
+    this.orgList = res.data;
+    // this.orgList.forEach(el => {
+    //   if (el.status == 'hoạt động') {
+    //     el.status = true;
+    //     this.prCode.push(el.parentCode);
+    //   }
+    //   else {
+    //     el.status = false;
+    //   }
+    // });
+    //  console.log(this.prCode);
+    // this.pCode = this.prCode.filter(this.onlyUnique);
+    // this.pCode.sort();
+    // this.pCode.reverse();
+    // console.log(this.orgList);
+  }
   async setData() {
     let res: any;
-
     try {
       if (this.onchkData() === '') {
         res = await this.api.createCameraGroup(this.selected.tenNhom, this.selected.Mota);
@@ -153,6 +218,6 @@ export class CapnhatServerComponent implements OnInit {
     return s;
   }
   selectionChanged(e) {
-
+    console.log(e);
   }
 }

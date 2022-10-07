@@ -12,23 +12,71 @@
                     <label *ngIf="false">Mã server</label>
                     <input placeholder="Mã server" clrInput type="text" formControlName="ma" [(ngModel)]="selected.ma"
                         name="selected.ma" />
-                    <clr-control-helper>Nhập mã server từ 3 đến 12 ký tự</clr-control-helper>
-                    <clr-control-error *clrIfError="'required'">Nhập mã server!</clr-control-error>
+                    <!-- <clr-control-helper>Nhập mã server từ 3 đến 12 ký tự</clr-control-helper> -->
+                    <clr-control-error *clrIfError="'required'">Mã không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'minlength'">Tối thiểu 3 ký tự</clr-control-error>
                     <clr-control-error *clrIfError="'maxlength'">Tối đa 12 ký tự!</clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-md-3">
                     <label *ngIf="false"> Tên server</label>
-                    <input clrInput type="text" formControlName="confirmPassword" />
-                    <clr-control-helper>Helper text</clr-control-helper>
-                    <clr-control-error *clrIfError="'required'">Confirm Password is required!</clr-control-error>
-                    <clr-control-error *clrIfError="'mismatch'">Password Confirmation must match password
-                    </clr-control-error>
+                    <input clrInput type="text" formControlName="Ten" placeholder="Tên server"
+                        [(ngModel)]="selected.Ten" name="selected.Ten" />
+                    <!-- <clr-control-helper>Nhập tên server</clr-control-helper> -->
+                    <clr-control-error *clrIfError="'required'">Tên không để trống!</clr-control-error>
+                    <clr-control-error *clrIfError="'maxlength'">Tối đa 45 ký tự </clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-md-6">
                     <label *ngIf="false"> Mô tả</label>
-                    <input clrInput type="text" formControlName="confirmPassword" />
-                    <clr-control-error *clrIfError="'required'">Confirm Password is required!</clr-control-error>
+                    <input clrInput type="text" formControlName="Mota" placeholder="Mô tả" [(ngModel)]="selected.Mota"
+                        name="selected.Mota" />
+                    <!-- <clr-control-helper>Nhập mô tả tối thiểu 3, tối đa 45 ký tự</clr-control-helper> -->
+                    <!-- <clr-control-error *clrIfError="'required'">Confirm Password is required!</clr-control-error> -->
+                    <clr-control-error *clrIfError="'maxlength'">Tối đa 45 ký tự
+                    </clr-control-error>
+                    <!-- </clr-input-group> -->
+                </clr-input-container>
+            </div>
+            <div class="clr-row">
+                <clr-control-container class="clr-col-12 clr-col-lg-3">
+                    <clr-input-group class="clr-row">
+                        <select clrSelect name="options" [(ngModel)]="options">
+                            <option>http://</option>
+                            <option>https://</option>
+                        </select>
+                        <input clrInput type="text" formControlName="domain" placeholder="Domain"
+                            [(ngModel)]="selected.domain" name="selected.domain" />
+                    </clr-input-group>
+                    <clr-control-error *clrIfError="'required'">Nhập domain</clr-control-error>
+                    <clr-control-error *clrIfError="'minlength'">Tối thiểu 3 ký tự</clr-control-error>
+                    <clr-control-error *clrIfError="'maxlength'">Tối đa 45 ký tự!</clr-control-error>
+                    <!-- <clr-control-helper>Nhập tên miền tối thiểu 3, tối đa 45 ký tự </clr-control-helper> -->
+                    <!-- </clr-input-wrapper> -->
+                </clr-control-container>
+                <clr-input-container class="clr-col-12 clr-col-lg-3">
+                    <label *ngIf="false"> Confirm Password</label>
+                    <input clrInput formControlName="IP" placeholder="Địa chỉ IP" [(ngModel)]="selected.ip"
+                        name="selected.ip" />
+
+                    <clr-control-error *clrIfError="'required'">Địa chỉ IP không để trống!</clr-control-error>
+                    <clr-control-error *clrIfError="'mismatch'">Password Confirmation must match password
+                    </clr-control-error>
+                </clr-input-container>
+                <clr-input-container class="clr-col-12 clr-col-lg-3">
+                    <label *ngIf="false">Password</label>
+                    <input clrInput formControlName="port" placeholder="Port" [(ngModel)]="selected.port"
+                        name="selected.port" />
+
+                    <clr-control-error *clrIfError="'required'">Port không để trống!</clr-control-error>
+                    <clr-control-error *clrIfError="'minlength'">It must be at least 4 characters!</clr-control-error>
+                    <clr-control-error *clrIfError="'maxlength'">It must be less than 12 characters!</clr-control-error>
+                </clr-input-container>
+                <clr-input-container class="clr-col-12 clr-col-lg-3">
+                    <label *ngIf="false"> Confirm Password</label>
+
+                    <input clrInput formControlName="portHls" placeholder="Port HLS" [(ngModel)]="selected.portHls"
+                        name="selected.portHls" />
+
+                    <clr-control-error *clrIfError="'required'">Port HLS không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'mismatch'">Password Confirmation must match password
                     </clr-control-error>
                 </clr-input-container>
@@ -36,59 +84,37 @@
             <div class="clr-row">
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
                     <label *ngIf="false">Password</label>
-                    <input clrInput formControlName="password" />
-                    <clr-control-error *clrIfError="'required'">This password is required!</clr-control-error>
+                    <input clrInput formControlName="portVideo" placeholder="Port Video"
+                        [(ngModel)]="selected.portVideo" name="selected.portVideo" />
+                    <!-- <clr-control-helper>Nhập port video tối thiểu 2, tối đa 4 ký tự </clr-control-helper> -->
+                    <clr-control-error *clrIfError="'required'">Port video không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'minlength'">It must be at least 4 characters!</clr-control-error>
                     <clr-control-error *clrIfError="'maxlength'">It must be less than 12 characters!</clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
                     <label *ngIf="false"> Confirm Password</label>
-                    <input clrInput formControlName="confirmPassword" />
-                    <clr-control-error *clrIfError="'required'">Confirm Password is required!</clr-control-error>
+                    <input clrInput formControlName="portMjpeg" placeholder="Port MJPEG"
+                        [(ngModel)]="selected.portMjpeg" name="selected.portMjpeg" />
+                    <!-- <clr-control-helper>Nhập port MJPEG tối thiểu 2, tối đa 4 ký tự </clr-control-helper> -->
+                    <clr-control-error *clrIfError="'required'">Port mjpeg không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'mismatch'">Password Confirmation must match password
                     </clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
                     <label *ngIf="false">Password</label>
-                    <input clrInput formControlName="password" />
-                    <clr-control-error *clrIfError="'required'">This password is required!</clr-control-error>
+                    <input clrInput formControlName="portWs" placeholder="Port WebSocket" [(ngModel)]="selected.portWs"
+                        name="selected.portWs" />
+                    <!-- <clr-control-helper>Nhập port WS tối thiểu 2, tối đa 4 ký tự </clr-control-helper> -->
+                    <clr-control-error *clrIfError="'required'">Port WebSocket không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'minlength'">It must be at least 4 characters!</clr-control-error>
                     <clr-control-error *clrIfError="'maxlength'">It must be less than 12 characters!</clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
                     <label *ngIf="false"> Confirm Password</label>
-                    <input clrInput formControlName="confirmPassword" />
-                    <clr-control-error *clrIfError="'required'">Confirm Password is required!</clr-control-error>
-                    <clr-control-error *clrIfError="'mismatch'">Password Confirmation must match password
-                    </clr-control-error>
-                </clr-input-container>
-            </div>
-            <div class="clr-row">
-                <clr-input-container class="clr-col-12 clr-col-lg-3">
-                    <label *ngIf="false">Password</label>
-                    <input clrInput formControlName="password" />
-                    <clr-control-error *clrIfError="'required'">This password is required!</clr-control-error>
-                    <clr-control-error *clrIfError="'minlength'">It must be at least 4 characters!</clr-control-error>
-                    <clr-control-error *clrIfError="'maxlength'">It must be less than 12 characters!</clr-control-error>
-                </clr-input-container>
-                <clr-input-container class="clr-col-12 clr-col-lg-3">
-                    <label *ngIf="false"> Confirm Password</label>
-                    <input clrInput formControlName="confirmPassword" />
-                    <clr-control-error *clrIfError="'required'">Confirm Password is required!</clr-control-error>
-                    <clr-control-error *clrIfError="'mismatch'">Password Confirmation must match password
-                    </clr-control-error>
-                </clr-input-container>
-                <clr-input-container class="clr-col-12 clr-col-lg-3">
-                    <label *ngIf="false">Password</label>
-                    <input clrInput formControlName="password" />
-                    <clr-control-error *clrIfError="'required'">This password is required!</clr-control-error>
-                    <clr-control-error *clrIfError="'minlength'">It must be at least 4 characters!</clr-control-error>
-                    <clr-control-error *clrIfError="'maxlength'">It must be less than 12 characters!</clr-control-error>
-                </clr-input-container>
-                <clr-input-container class="clr-col-12 clr-col-lg-3">
-                    <label *ngIf="false"> Confirm Password</label>
-                    <input clrInput formControlName="confirmPassword" />
-                    <clr-control-error *clrIfError="'required'">Confirm Password is required!</clr-control-error>
+                    <input clrInput formControlName="portPtz" placeholder="Port PTZ" [(ngModel)]="selected.portPtz"
+                        name="selected.portPtz" />
+                    <!-- <clr-control-helper>Nhập port PTZ tối thiểu 2, tối đa 4 ký tự </clr-control-helper> -->
+                    <clr-control-error *clrIfError="'required'">assword is required!</clr-control-error>
                     <clr-control-error *clrIfError="'mismatch'">Password Confirmation must match password
                     </clr-control-error>
                 </clr-input-container>
@@ -98,12 +124,14 @@
             <!-- <clr-control-container > -->
             <clr-datagrid [(clrDgSelected)]="selected" (clrDgSelectedChange)="selectionChanged($event)"
                 class="clr-col-12 clr-col-lg-8">
-                <clr-dg-column [clrDgField]="'orgId'">Tên</clr-dg-column>
-                <clr-dg-column [clrDgField]="'organization'">Số lượng Camera</clr-dg-column>
+                <clr-dg-column [clrDgField]="'orgId'">Mã đơn vị</clr-dg-column>
+                <clr-dg-column [clrDgField]="'orgDescription'">Tên đơn vị</clr-dg-column>
+                <clr-dg-column [clrDgField]="'parentCode'">Đơn vị cha</clr-dg-column>
                 <clr-dg-placeholder>We couldn't find any Preset!</clr-dg-placeholder>
                 <clr-dg-row *clrDgItems="let item of orgList" [clrDgItem]="item" [(clrDgSelected)]="item.selected">
                     <clr-dg-cell>{{item.orgId}}</clr-dg-cell>
-                    <clr-dg-cell>{{item.organization}}</clr-dg-cell>
+                    <clr-dg-cell>{{item.orgDescription}}</clr-dg-cell>
+                    <clr-dg-cell>{{item.parentCode}}</clr-dg-cell>
                 </clr-dg-row>
                 <clr-dg-footer cds-layout="vertical gap:lg">
                     <clr-dg-pagination #pagination [clrDgPageSize]="10">
@@ -116,11 +144,11 @@
             <!-- </clr-control-container>
             <clr-control-container class="clr-col-12 clr-col-lg-4"> -->
             <clr-datagrid class="clr-col-12 clr-col-lg-4">
-                <clr-dg-column [clrDgField]="'Name'">Tên</clr-dg-column>
+                <clr-dg-column [clrDgField]="'orgId'">Tên</clr-dg-column>
                 <!-- <clr-dg-column [clrDgField]="'playerConfig.length'">Số lượng Camera</clr-dg-column> -->
-                <clr-dg-placeholder>We couldn't find any Preset!</clr-dg-placeholder>
+                <clr-dg-placeholder>We couldn't find any thing!</clr-dg-placeholder>
                 <clr-dg-row *ngFor="let item of orgSelected">
-                    <clr-dg-cell>{{item.Name}}</clr-dg-cell>
+                    <clr-dg-cell>{{item.orgId}}</clr-dg-cell>
                     <!-- <clr-dg-cell>{{item.playerConfig.length}}</clr-dg-cell> -->
                 </clr-dg-row>
                 <clr-dg-footer cds-layout="vertical gap:lg">
