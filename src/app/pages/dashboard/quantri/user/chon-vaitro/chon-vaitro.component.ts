@@ -48,7 +48,7 @@ export class ChonVaitroComponent implements OnInit {
       this.selected = [];
 
     //  }
-    // console.log(this.selected, this.perName, tam)
+    //  console.log(this.selected, tam)
   }
   setRight() {
     if (this.selectedRole.length > 0) {

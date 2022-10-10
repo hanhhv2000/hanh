@@ -104,8 +104,8 @@ export class ApiService {
   };
 
   private serverUrls = {
-    common: '/servers',
-    commonById: '/servers/{1}',
+    common: '/server',
+    commonById: '/server/{1}',
     getAll: '/servers',
   }
 

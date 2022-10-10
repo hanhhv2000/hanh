@@ -45,8 +45,6 @@ export class VaitroUserComponent implements OnInit {
   }
 
   ngOnInit(): void {
-
-    //  this.refresh_Org();
     this.GetInfo();
   }
   async refresh_Org() {
@@ -260,7 +258,7 @@ export class VaitroUserComponent implements OnInit {
         }
 
       }
-      console.log(tam)
+      //  console.log(tam)
       this.openDialog(ChonVaitroComponent, tam);
     });
   }

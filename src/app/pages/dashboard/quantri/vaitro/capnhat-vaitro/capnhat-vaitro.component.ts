@@ -155,7 +155,7 @@ export class CapnhatVaitroComponent implements OnInit {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(result => {
       this.dialogResult = result;
-      //console.log(result);
+      console.log(result);
       if (t == ChonquyenComponent) {
         if (this.dialogResult.length > 0)
           this.selectedpermission = this.dialogResult;

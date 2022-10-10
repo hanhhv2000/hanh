@@ -7,28 +7,28 @@
     </div>
     <div class="modal-body">
         <form clrForm [formGroup]="signUpForm" clrLayout="vertical">
-            <div class="clr-row">
+            <div class="clr-row" style="height: 65px;">
                 <clr-input-container class="clr-col-12 clr-col-md-3">
-                    <label *ngIf="false">Mã server</label>
-                    <input placeholder="Mã server" clrInput type="text" formControlName="ma" [(ngModel)]="selected.ma"
-                        name="selected.ma" />
+                    <label *ngIf="true">Mã server</label>
+                    <input clrInput type="text" formControlName="ma" [(ngModel)]="selectedGroup.ma"
+                        name="selectedGroup.ma" />
                     <!-- <clr-control-helper>Nhập mã server từ 3 đến 12 ký tự</clr-control-helper> -->
                     <clr-control-error *clrIfError="'required'">Mã không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'minlength'">Tối thiểu 3 ký tự</clr-control-error>
                     <clr-control-error *clrIfError="'maxlength'">Tối đa 12 ký tự!</clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-md-3">
-                    <label *ngIf="false"> Tên server</label>
-                    <input clrInput type="text" formControlName="Ten" placeholder="Tên server"
-                        [(ngModel)]="selected.Ten" name="selected.Ten" />
+                    <label *ngIf="true"> Tên server</label>
+                    <input clrInput type="text" formControlName="Ten" [(ngModel)]="selectedGroup.Ten"
+                        name="selectedGroup.Ten" />
                     <!-- <clr-control-helper>Nhập tên server</clr-control-helper> -->
                     <clr-control-error *clrIfError="'required'">Tên không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'maxlength'">Tối đa 45 ký tự </clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-md-6">
-                    <label *ngIf="false"> Mô tả</label>
-                    <input clrInput type="text" formControlName="Mota" placeholder="Mô tả" [(ngModel)]="selected.Mota"
-                        name="selected.Mota" />
+                    <label *ngIf="true"> Mô tả</label>
+                    <input clrInput type="text" formControlName="Mota" [(ngModel)]="selectedGroup.Mota"
+                        name="selectedGroup.Mota" />
                     <!-- <clr-control-helper>Nhập mô tả tối thiểu 3, tối đa 45 ký tự</clr-control-helper> -->
                     <!-- <clr-control-error *clrIfError="'required'">Confirm Password is required!</clr-control-error> -->
                     <clr-control-error *clrIfError="'maxlength'">Tối đa 45 ký tự
@@ -36,15 +36,16 @@
                     <!-- </clr-input-group> -->
                 </clr-input-container>
             </div>
-            <div class="clr-row">
+            <div class="clr-row" style="height: 65px;">
                 <clr-control-container class="clr-col-12 clr-col-lg-3">
+                    <label *ngIf="true">Domain</label>
                     <clr-input-group class="clr-row">
                         <select clrSelect name="options" [(ngModel)]="options">
                             <option>http://</option>
                             <option>https://</option>
                         </select>
-                        <input clrInput type="text" formControlName="domain" placeholder="Domain"
-                            [(ngModel)]="selected.domain" name="selected.domain" />
+                        <input clrInput type="text" formControlName="domain" [(ngModel)]="selectedGroup.domain"
+                            name="selectedGroup.domain" />
                     </clr-input-group>
                     <clr-control-error *clrIfError="'required'">Nhập domain</clr-control-error>
                     <clr-control-error *clrIfError="'minlength'">Tối thiểu 3 ký tự</clr-control-error>
@@ -53,88 +54,85 @@
                     <!-- </clr-input-wrapper> -->
                 </clr-control-container>
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
-                    <label *ngIf="false"> Confirm Password</label>
-                    <input clrInput formControlName="IP" placeholder="Địa chỉ IP" [(ngModel)]="selected.ip"
-                        name="selected.ip" />
-
+                    <label *ngIf="true">Địa chỉ IP </label>
+                    <input clrInput formControlName="IP" [(ngModel)]="selectedGroup.ip" name="selectedGroup.ip" />
                     <clr-control-error *clrIfError="'required'">Địa chỉ IP không để trống!</clr-control-error>
-                    <clr-control-error *clrIfError="'mismatch'">Password Confirmation must match password
+                    <clr-control-error *clrIfError="'maxlength'">Password Confirmation must match password
                     </clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
-                    <label *ngIf="false">Password</label>
-                    <input clrInput formControlName="port" placeholder="Port" [(ngModel)]="selected.port"
-                        name="selected.port" />
-
+                    <label *ngIf="true">Port</label>
+                    <input clrInput formControlName="port" [(ngModel)]="selectedGroup.port" name="selectedGroup.port" />
                     <clr-control-error *clrIfError="'required'">Port không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'minlength'">It must be at least 4 characters!</clr-control-error>
                     <clr-control-error *clrIfError="'maxlength'">It must be less than 12 characters!</clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
-                    <label *ngIf="false"> Confirm Password</label>
-
-                    <input clrInput formControlName="portHls" placeholder="Port HLS" [(ngModel)]="selected.portHls"
-                        name="selected.portHls" />
-
+                    <label *ngIf="true">Port HLS</label>
+                    <input clrInput formControlName="portHls" [(ngModel)]="selectedGroup.portHls"
+                        name="selectedGroup.portHls" />
                     <clr-control-error *clrIfError="'required'">Port HLS không để trống!</clr-control-error>
-                    <clr-control-error *clrIfError="'mismatch'">Password Confirmation must match password
+                    <clr-control-error *clrIfError="'minlength'">It must be at least 4 characters!</clr-control-error>
+                    <clr-control-error *clrIfError="'maxlength'">Password Confirmation must match password
                     </clr-control-error>
                 </clr-input-container>
             </div>
-            <div class="clr-row">
+            <div class="clr-row" style="height: 65px;">
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
-                    <label *ngIf="false">Password</label>
-                    <input clrInput formControlName="portVideo" placeholder="Port Video"
-                        [(ngModel)]="selected.portVideo" name="selected.portVideo" />
+                    <label *ngIf="true">Port video</label>
+                    <input clrInput formControlName="portVideo" [(ngModel)]="selectedGroup.portVideo"
+                        name="selectedGroup.portVideo" />
                     <!-- <clr-control-helper>Nhập port video tối thiểu 2, tối đa 4 ký tự </clr-control-helper> -->
                     <clr-control-error *clrIfError="'required'">Port video không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'minlength'">It must be at least 4 characters!</clr-control-error>
                     <clr-control-error *clrIfError="'maxlength'">It must be less than 12 characters!</clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
-                    <label *ngIf="false"> Confirm Password</label>
-                    <input clrInput formControlName="portMjpeg" placeholder="Port MJPEG"
-                        [(ngModel)]="selected.portMjpeg" name="selected.portMjpeg" />
+                    <label *ngIf="true">Port MJPEG</label>
+                    <input clrInput formControlName="portMjpeg" [(ngModel)]="selectedGroup.portMjpeg"
+                        name="selectedGroup.portMjpeg" />
                     <!-- <clr-control-helper>Nhập port MJPEG tối thiểu 2, tối đa 4 ký tự </clr-control-helper> -->
                     <clr-control-error *clrIfError="'required'">Port mjpeg không để trống!</clr-control-error>
-                    <clr-control-error *clrIfError="'mismatch'">Password Confirmation must match password
+                    <clr-control-error *clrIfError="'minlength'">It must be at least 4 characters!</clr-control-error>
+                    <clr-control-error *clrIfError="'maxlength'">Password Confirmation must match password
                     </clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
-                    <label *ngIf="false">Password</label>
-                    <input clrInput formControlName="portWs" placeholder="Port WebSocket" [(ngModel)]="selected.portWs"
-                        name="selected.portWs" />
+                    <label *ngIf="true">Port WS</label>
+                    <input clrInput formControlName="portWs" [(ngModel)]="selectedGroup.portWs"
+                        name="selectedGroup.portWs" />
                     <!-- <clr-control-helper>Nhập port WS tối thiểu 2, tối đa 4 ký tự </clr-control-helper> -->
                     <clr-control-error *clrIfError="'required'">Port WebSocket không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'minlength'">It must be at least 4 characters!</clr-control-error>
                     <clr-control-error *clrIfError="'maxlength'">It must be less than 12 characters!</clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
-                    <label *ngIf="false"> Confirm Password</label>
-                    <input clrInput formControlName="portPtz" placeholder="Port PTZ" [(ngModel)]="selected.portPtz"
-                        name="selected.portPtz" />
+                    <label *ngIf="true">Port PTZ </label>
+                    <input clrInput formControlName="portPtz" [(ngModel)]="selectedGroup.portPtz"
+                        name="selectedGroup.portPtz" />
                     <!-- <clr-control-helper>Nhập port PTZ tối thiểu 2, tối đa 4 ký tự </clr-control-helper> -->
-                    <clr-control-error *clrIfError="'required'">assword is required!</clr-control-error>
-                    <clr-control-error *clrIfError="'mismatch'">Password Confirmation must match password
-                    </clr-control-error>
+                    <!-- <clr-control-error *clrIfError="'required'">assword is required!</clr-control-error>
+                    <clr-control-error *clrIfError="'maxlength'">Password Confirmation must match password -->
+                    <!-- </clr-control-error> -->
                 </clr-input-container>
             </div>
         </form>
+        <br />
         <div class="clr-row">
             <!-- <clr-control-container > -->
             <clr-datagrid [(clrDgSelected)]="selected" (clrDgSelectedChange)="selectionChanged($event)"
-                class="clr-col-12 clr-col-lg-8">
+                class="clr-col-12 clr-col-lg-6">
                 <clr-dg-column [clrDgField]="'orgId'">Mã đơn vị</clr-dg-column>
                 <clr-dg-column [clrDgField]="'orgDescription'">Tên đơn vị</clr-dg-column>
                 <clr-dg-column [clrDgField]="'parentCode'">Đơn vị cha</clr-dg-column>
-                <clr-dg-placeholder>We couldn't find any Preset!</clr-dg-placeholder>
-                <clr-dg-row *clrDgItems="let item of orgList" [clrDgItem]="item" [(clrDgSelected)]="item.selected">
+                <clr-dg-placeholder>We couldn't find any things!</clr-dg-placeholder>
+                <clr-dg-row *clrDgItems="let item of orgList" [clrDgItem]="item">
                     <clr-dg-cell>{{item.orgId}}</clr-dg-cell>
                     <clr-dg-cell>{{item.orgDescription}}</clr-dg-cell>
                     <clr-dg-cell>{{item.parentCode}}</clr-dg-cell>
                 </clr-dg-row>
-                <clr-dg-footer cds-layout="vertical gap:lg">
-                    <clr-dg-pagination #pagination [clrDgPageSize]="10">
+                <clr-dg-footer>
+                    <clr-dg-pagination #pagination [clrDgPageSize]="5">
                         <clr-dg-page-size [clrPageSizeOptions]="[1,3,5,10,20]">Layout / trang</clr-dg-page-size>
                         {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
                         of {{pagination.totalItems}} Layouts
@@ -143,16 +141,18 @@
             </clr-datagrid>
             <!-- </clr-control-container>
             <clr-control-container class="clr-col-12 clr-col-lg-4"> -->
-            <clr-datagrid class="clr-col-12 clr-col-lg-4">
-                <clr-dg-column [clrDgField]="'orgId'">Tên</clr-dg-column>
-                <!-- <clr-dg-column [clrDgField]="'playerConfig.length'">Số lượng Camera</clr-dg-column> -->
+            <clr-datagrid class="clr-col-12 clr-col-lg-6">
+                <clr-dg-column [clrDgField]="'orgId'">Mã đơn vị</clr-dg-column>
+                <clr-dg-column [clrDgField]="'orgDescription'">Số lượng Camera</clr-dg-column>
+                <clr-dg-column [clrDgField]="'parentCode'">Đơn vị cha</clr-dg-column>
                 <clr-dg-placeholder>We couldn't find any thing!</clr-dg-placeholder>
-                <clr-dg-row *ngFor="let item of orgSelected">
+                <clr-dg-row *clrDgItems="let item of orgSelected" [clrDgItem]="item">
                     <clr-dg-cell>{{item.orgId}}</clr-dg-cell>
-                    <!-- <clr-dg-cell>{{item.playerConfig.length}}</clr-dg-cell> -->
+                    <clr-dg-cell>{{item.orgDescription}}</clr-dg-cell>
+                    <clr-dg-cell>{{item.parentCode}}</clr-dg-cell>
                 </clr-dg-row>
-                <clr-dg-footer cds-layout="vertical gap:lg">
-                    <clr-dg-pagination #pagination [clrDgPageSize]="10">
+                <clr-dg-footer>
+                    <clr-dg-pagination #pagination [clrDgPageSize]="5">
                         <clr-dg-page-size [clrPageSizeOptions]="[1,3,5,10,20]">Layout / trang</clr-dg-page-size>
                         {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
                         of {{pagination.totalItems}} Layouts
@@ -162,81 +162,6 @@
             <!-- </clr-control-container> -->
 
         </div>
-
-
-
-        <!-- <form class="clr-form clr-form-horizontal" [formGroup]="aForm">
-            <div class="clr-form-control clr-row">
-                <label for="basic" class="clr-control-label">Mã server</label>
-                <div class="clr-control-container clr-col-md-3" [class.clr-error]="search.invalid && search.touched">
-                    <div class="clr-input-wrapper ">
-                        <div class="clr-input-group">
-                        <input class="clr-input" id="basic" type="text" maxlength="30" [disabled]="quyen" required
-                            #search="ngModel" onKeyPress="if(this.value.length==30) return false;"
-                            [(ngModel)]="selected.ma" name="selected.ma" formControlName="ma" />
-                        </div>
-                        <clr-icon class="clr-validate-icon" shape="exclamation-circle"></clr-icon>
-                    </div>
-                    <span class="clr-subtext" *ngIf="search.invalid && search.touched">Nhập mã</span>
-                    <span class="clr-subtext" *ngIf="'maxlength'">Quá dài</span>
-                </div>
-                </div>
-            <div class="clr-form-control">
-                <label class="clr-control-label">Tên server</label>
-                <div class="clr-control-container  clr-col-md-3" [class.clr-error]="search.invalid && search.touched">
-                    <div class="clr-input-wrapper">
-                       
-                        <input class="clr-input" type="text" maxlength="30" [disabled]="quyen" required id="search"
-                            #search="ngModel" onKeyPress="if(this.value.length==30) return false;"
-                            [(ngModel)]="selected.ten" name="selected.ten" />
-                        
-                        <clr-icon class="clr-validate-icon" shape="exclamation-circle"></clr-icon>
-                        <div class="clr-subtext" *ngIf="search.invalid && search.touched">Nhập tên</div>
-                    </div>
-
-                </div>
-                
-               
-                <div class="clr-control-container  clr-col-md-6">
-                    <div class="clr-input-wrapper">
-                        <input class="clr-input" type="text" maxlength="50" id="ten"
-                            onKeyPress="if(this.value.length==50) return false;" [(ngModel)]="selected.Mota"
-                            name="selected.Mota" />
-                    </div>
-                </div>
-            </div>
-            <div class="clr-form-control clr-row">
-               
-                <div class="clr-control-container clr-col-xs-12 clr-col-md-3"
-                    [class.clr-error]="search.invalid && search.touched">
-                    <div class="clr-input-wrapper">
-                       
-                        <input class="clr-input" type="text" maxlength="30" [disabled]="quyen" required id="search"
-                            #search="ngModel" onKeyPress="if(this.value.length==30) return false;"
-                            [(ngModel)]="selected.domain" name="selected.domain" />
-                       
-                        <clr-icon class="clr-validate-icon" shape="exclamation-circle"></clr-icon>
-                        <div class="clr-subtext" *ngIf="search.invalid && search.touched">Nhập tên</div>
-                    </div>
-
-                </div>
-              
-                <div class="clr-control-container clr-col-xs-12 clr-col-md-3"
-                    [class.clr-error]="search.invalid && search.touched">
-                    <div class="clr-input-wrapper">
-                       
-                        <input class="clr-input" type="text" maxlength="30" [disabled]="quyen" required id="search"
-                            #search="ngModel" onKeyPress="if(this.value.length==30) return false;"
-                            [(ngModel)]="selected.ip" name="selected.ip" />
-                       
-                        <clr-icon class="clr-validate-icon" shape="exclamation-circle"></clr-icon>
-
-                    </div>
-                    <span class="clr-subtext" *ngIf="search.invalid && search.touched">Nhập tên</span>
-                </div>
-            </div>
-
-        </form> -->
     </div>
     <div class="modal-footer">
         <button type="button" class="btn btn-info btn-sm" clrDialogClose>

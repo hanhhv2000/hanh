@@ -4,6 +4,7 @@ import { ToastrService } from 'ngx-toastr';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 import { AuthService } from 'src/app/services/auth.service';
+import { XacnhanComponent } from 'src/app/utilities/modal/xacnhan/xacnhan.component';
 import { CapnhatServerComponent } from './capnhat-server/capnhat-server.component';
 
 @Component({
@@ -17,49 +18,49 @@ export class ServerComponent implements OnInit {
   loading: boolean = false;
   dialogResult: any
   userRole: any = [];
+  orgList: any = [];
+  currentOrg: any = [];
   constructor(private auth: AuthService, private ser: ShareDataService, private api: ApiService, private _clrDialogService: ClrDialogService) { }
 
   ngOnInit(): void {
     this.userRole = this.auth.userRoles;
     this.GetAllServers();
+    this.GetOrg();
   }
+  async GetOrg() {
+    const res = await this.api.getAllOrganizations();
+    //console.log(res);
+    //  this.orgList = res.data;
+    if (res.data.length > 0) {
+      for (let i = 0; i < res.data.length; i++) {
+        this.orgList.push({
+          orgId: res.data[i].orgId,
+          orgDescription: res.data[i].orgDescription,
+          parentCode: res.data[i].parentCode,
+        })
+      }
+    }
 
+  }
+  getOrgCurrent(id: any) {
+    if (this.data.length > 0) {
+      for (let i = 0; i < this.data.length; i++) {
+        if (this.data[i].serverId === id) {
+          return this.data[i].organizationList
+        }
+      }
+    }
+  }
   async GetAllServers() {
     this.data = [];
     // if (this.chkVaitroQuyen('camgroup_getall')) {
     const res = await this.api.getAllServers();
     if (res.code == 1) {
       this.data = res.data;
-      let tam: any = res.data;
-      // for (let i = 0; i < tam.length; i++) {
-      //   let s = tam[i].cameraList;
-      //   if (s.length > 0) {
-
-      //     for (let j = 0; j < s.length; j++) {
-      //       Object.assign(s[j], { idx: j + 1 });
-      //       // console.log(s)
-      //     }
-      //   }
-      //   // let r = {
-      //   //   cameraList: s,
-      //   //   camGroupId: tam[i].camGroupId,
-      //   //   camGroupName: tam[i].camGroupName,
-      //   //   camGroupDescription: tam[i].camGroupDescription,
-      //   //   createdOn: tam[i].createdOn
-      //   // }
-      //   //  Object.assign(unq[i], { roleId: t[0], roleDescription: ar[0] });
-      //   //})
-      //   this.data.push(r);
-      // }
-      //     this.data = this.onCreateArr(unq);
-      console.log(tam)
+      //let tam: any = res.data;
+      // console.log(tam);
     }
-    //  console.log(this.data)
-    // }
-    // else {
-    //   this.ser.showWarn('Chưa được cấp quyền!');
-    //   this.data = [];
-    // }
+
   }
   rowChange(e: any, id) {
     console.log(e, id)
@@ -92,20 +93,21 @@ export class ServerComponent implements OnInit {
       return false;
   }
   onEdit(e) {
-
-    if (this.chkVaitroQuyen('user_info_update') && this.chkVaitroQuyen('user_org_update')) {
+    if (this.chkVaitroQuyen('server_update')) {
       //   console.log(e);
       let tam = {
-        title: 'Cập nhật người dùng',
+        title: 'Cập nhật máy chủ',
         data: e,
         btn_title: 'Đồng ý',
         shape: 'storage',
-        shapeTitle: 'wrench'
+        shapeTitle: 'wrench',
+        orgList: this.orgList,
+        currentOrg: this.getOrgCurrent(e.serverId),
       }
-      // this.openDialog(VaitroUserComponent, tam);
+      this.openDialog(CapnhatServerComponent, tam);
     }
     else
-      this.ser.showWarn('Chưa được cấp quyền cập nhật người dùng!');
+      this.ser.showWarn('Chưa được cấp quyền cập nhật máy chủ!');
     // });
   }
   onAdd() {
@@ -116,7 +118,9 @@ export class ServerComponent implements OnInit {
         //  prCode: this.pCode,
         btn_title: 'Lưu',
         shape: 'inbox',
-        shapeTitle: 'plus-circle'
+        shapeTitle: 'plus-circle',
+        orgList: this.orgList,
+        currentOrg: [],
       }
       this.openDialog(CapnhatServerComponent, tam);
     } else
@@ -124,23 +128,22 @@ export class ServerComponent implements OnInit {
   }
   onDelete(e) {
 
-    if (this.chkVaitroQuyen('user_delete') && this.auth.userInfo.userId !== e.username) {
-      //let tam  = this.auth.userRoles;
-      // this.openDialog(XacnhanComponent, e.username);
+    if (this.chkVaitroQuyen('server_delete')) {
+      // let tam  = this.auth.userRoles;
+      this.openDialog(XacnhanComponent, e.serverId);
     }
     else
-      this.ser.showWarn('Không được xóa người dùng :' + e.username);
+      this.ser.showWarn('Không cấp quyền xóa!  :' + e.serverId);
   };
-  async deleteUser(user: any) {
+  async deleteServer(serverId: any) {
     try {
-      const res = await this.api.deleteUser(user);
+      const res = await this.api.deleteServers(serverId);
       if (res.code === 1) {
 
-        this.ser.showSuccess('Xóa thành công đơn vị: ' + user);
+        this.ser.showSuccess('Xóa thành công máy chủ: ' + serverId);
       }
     }
     catch (e) {
-
       this.ser.showError(e);
     }
 
@@ -151,14 +154,14 @@ export class ServerComponent implements OnInit {
     dialogRef.afterClosed().subscribe(TheResult => {
       this.dialogResult = TheResult;
       console.log(TheResult)
-      // if (t == VaitroUserComponent) {
-      //   //  if (this.dialogResult) {
-      //   this.refresh_Role();
-      //   //   }
-      // } else if (t == XacnhanComponent) {
-      //   if (TheResult)
-      //     this.deleteUser(s);
-      // }
+      if (t == CapnhatServerComponent) {
+        //  if (this.dialogResult) {
+        this.GetAllServers();
+        //   }
+      } else if (t == XacnhanComponent) {
+        // if (TheResult)
+        //   this.deleteUser(s);
+      }
     });
   }
   // showSuccess(s: string) {

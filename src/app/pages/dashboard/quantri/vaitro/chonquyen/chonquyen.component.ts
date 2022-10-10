@@ -26,7 +26,6 @@ export class ChonquyenComponent implements OnInit {
     //  this.selectedPer = [];
   }
   private refresh_per() {
-
     this.perName = this.content.allPermission;
     let tam = [];
     if (this.content.current.length > 0) {
@@ -46,9 +45,8 @@ export class ChonquyenComponent implements OnInit {
     }
     else
       this.selected = [];
-
     //  }
-    // console.log(this.selected, this.perName, tam)
+    console.log(this.selected)
   }
   setRight() {
     if (this.selectedPer.length > 0) {
