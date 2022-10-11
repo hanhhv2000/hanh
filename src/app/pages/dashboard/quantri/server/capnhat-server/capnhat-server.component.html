@@ -40,7 +40,7 @@
                 <clr-control-container class="clr-col-12 clr-col-lg-3">
                     <label *ngIf="true">Domain</label>
                     <clr-input-group class="clr-row">
-                        <select clrSelect name="options" [(ngModel)]="options">
+                        <select clrSelect name="options" [(ngModel)]="options" formControlName="http">
                             <option>http://</option>
                             <option>https://</option>
                         </select>
@@ -55,14 +55,16 @@
                 </clr-control-container>
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
                     <label *ngIf="true">Địa chỉ IP </label>
-                    <input clrInput formControlName="IP" [(ngModel)]="selectedGroup.ip" name="selectedGroup.ip" />
+                    <input clrInput formControlName="IP" [(ngModel)]="selectedGroup.ip" name="selectedGroup.ip"
+                        type="text" />
                     <clr-control-error *clrIfError="'required'">Địa chỉ IP không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'maxlength'">Password Confirmation must match password
                     </clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
                     <label *ngIf="true">Port</label>
-                    <input clrInput formControlName="port" [(ngModel)]="selectedGroup.port" name="selectedGroup.port" />
+                    <input clrInput formControlName="port" [(ngModel)]="selectedGroup.port" name="selectedGroup.port"
+                        type="number" />
                     <clr-control-error *clrIfError="'required'">Port không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'minlength'">It must be at least 4 characters!</clr-control-error>
                     <clr-control-error *clrIfError="'maxlength'">It must be less than 12 characters!</clr-control-error>
@@ -70,7 +72,7 @@
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
                     <label *ngIf="true">Port HLS</label>
                     <input clrInput formControlName="portHls" [(ngModel)]="selectedGroup.portHls"
-                        name="selectedGroup.portHls" />
+                        name="selectedGroup.portHls" type="number" />
                     <clr-control-error *clrIfError="'required'">Port HLS không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'minlength'">It must be at least 4 characters!</clr-control-error>
                     <clr-control-error *clrIfError="'maxlength'">Password Confirmation must match password
@@ -81,7 +83,7 @@
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
                     <label *ngIf="true">Port video</label>
                     <input clrInput formControlName="portVideo" [(ngModel)]="selectedGroup.portVideo"
-                        name="selectedGroup.portVideo" />
+                        name="selectedGroup.portVideo" type="number" />
                     <!-- <clr-control-helper>Nhập port video tối thiểu 2, tối đa 4 ký tự </clr-control-helper> -->
                     <clr-control-error *clrIfError="'required'">Port video không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'minlength'">It must be at least 4 characters!</clr-control-error>
@@ -90,7 +92,7 @@
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
                     <label *ngIf="true">Port MJPEG</label>
                     <input clrInput formControlName="portMjpeg" [(ngModel)]="selectedGroup.portMjpeg"
-                        name="selectedGroup.portMjpeg" />
+                        name="selectedGroup.portMjpeg" type="number" />
                     <!-- <clr-control-helper>Nhập port MJPEG tối thiểu 2, tối đa 4 ký tự </clr-control-helper> -->
                     <clr-control-error *clrIfError="'required'">Port mjpeg không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'minlength'">It must be at least 4 characters!</clr-control-error>
@@ -100,7 +102,7 @@
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
                     <label *ngIf="true">Port WS</label>
                     <input clrInput formControlName="portWs" [(ngModel)]="selectedGroup.portWs"
-                        name="selectedGroup.portWs" />
+                        name="selectedGroup.portWs" type="number" />
                     <!-- <clr-control-helper>Nhập port WS tối thiểu 2, tối đa 4 ký tự </clr-control-helper> -->
                     <clr-control-error *clrIfError="'required'">Port WebSocket không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'minlength'">It must be at least 4 characters!</clr-control-error>
@@ -109,7 +111,7 @@
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
                     <label *ngIf="true">Port PTZ </label>
                     <input clrInput formControlName="portPtz" [(ngModel)]="selectedGroup.portPtz"
-                        name="selectedGroup.portPtz" />
+                        name="selectedGroup.portPtz" type="number" />
                     <!-- <clr-control-helper>Nhập port PTZ tối thiểu 2, tối đa 4 ký tự </clr-control-helper> -->
                     <!-- <clr-control-error *clrIfError="'required'">assword is required!</clr-control-error>
                     <clr-control-error *clrIfError="'maxlength'">Password Confirmation must match password -->

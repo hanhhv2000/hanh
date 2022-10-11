@@ -58,7 +58,7 @@ export class ServerComponent implements OnInit {
     if (res.code == 1) {
       this.data = res.data;
       //let tam: any = res.data;
-      // console.log(tam);
+      console.log(this.data);
     }
 
   }
@@ -127,25 +127,40 @@ export class ServerComponent implements OnInit {
       this.ser.showWarn('Chưa được cấp quyền tạo mới!');
   }
   onDelete(e) {
+    //  console.log(this.checkExistCameraInServer(e.serverId));
+    if (!this.checkExistCameraInServer(e.serverId)) {
+      if (this.chkVaitroQuyen('server_delete')) {
+        this.openDialog(XacnhanComponent, e.serverId);
+      }
+      else
+        this.ser.showWarn('Không cấp quyền xóa!  :' + e.serverId);
+    } else
+      this.ser.showInfo('Máy chủ : ' + e.serverId + ' đang có camera, không xóa được!');
 
-    if (this.chkVaitroQuyen('server_delete')) {
-      // let tam  = this.auth.userRoles;
-      this.openDialog(XacnhanComponent, e.serverId);
-    }
-    else
-      this.ser.showWarn('Không cấp quyền xóa!  :' + e.serverId);
   };
+  checkExistCameraInServer(serverId: string) {
+    let server = this.data.filter(d => d.serverId == serverId);
+    //  console.log(server);
+    if (server[0].cameraList.length > 0)
+      return true;
+    else
+      return false;
+  }
   async deleteServer(serverId: any) {
-    try {
-      const res = await this.api.deleteServers(serverId);
-      if (res.code === 1) {
-
-        this.ser.showSuccess('Xóa thành công máy chủ: ' + serverId);
+    if (this.chkVaitroQuyen('server_delete')) {
+      try {
+        const res = await this.api.deleteServers(serverId);
+        if (res.code === 1) {
+          this.ser.showSuccess('Xóa thành công máy chủ: ' + serverId);
+          this.GetAllServers();
+        }
+      }
+      catch (e) {
+        this.ser.showError(e);
       }
     }
-    catch (e) {
-      this.ser.showError(e);
-    }
+    else
+      this.ser.showWarn('Chưa được cấp quyền xóa!');
 
 
   }
@@ -155,12 +170,12 @@ export class ServerComponent implements OnInit {
       this.dialogResult = TheResult;
       console.log(TheResult)
       if (t == CapnhatServerComponent) {
-        //  if (this.dialogResult) {
-        this.GetAllServers();
-        //   }
+        if (this.dialogResult == 'true') {
+          this.GetAllServers();
+        }
       } else if (t == XacnhanComponent) {
-        // if (TheResult)
-        //   this.deleteUser(s);
+        if (TheResult)
+          this.deleteServer(s);
       }
     });
   }

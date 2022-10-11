@@ -26,12 +26,12 @@ export class CapnhatServerComponent implements OnInit {
   shape: string;
   status: string;
   selected: any = [];
-  selectedDonvi: any;
+  selectedDonvi: any = [];
   quyen: string;
   TheResult: any = [];
   selectedGroup: any;
-  dialogResult: string;
-  selectedCam: any = [];
+  //dialogResult: string;
+  // selectedCam: any = [];
   signUpForm: FormGroup;
   orgList: any = []
   orgSelected: any = [];
@@ -99,6 +99,7 @@ export class CapnhatServerComponent implements OnInit {
         // passwordMatchValidator('password')
       ]],
       portPtz: ['', []],
+      http: ['', []],
 
     });
   }
@@ -123,7 +124,7 @@ export class CapnhatServerComponent implements OnInit {
     }
     else
       this.selected = [];
-    console.log(this.selected, tam)
+    //  console.log(this.selected, tam)
   }
   GetInfo() {
     this.orgList = this.content.orgList;
@@ -133,7 +134,7 @@ export class CapnhatServerComponent implements OnInit {
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
       this.quyen = '';
-      this.options = '';
+      this.options = 'http://';
       this.selectedGroup = {
         ma: '',
         Ten: '',
@@ -173,7 +174,7 @@ export class CapnhatServerComponent implements OnInit {
       }
     }
     // this.getColorClass();
-    console.log(this.options);
+    //  console.log(this.options);
   }
   // async refresh_Org() {
   //   const res = await this.api.getAllOrganizations();
@@ -197,7 +198,7 @@ export class CapnhatServerComponent implements OnInit {
     let mjpegPublicPort = this.selectedGroup.portMjpeg;
     let wsStreamPublicPort = this.selectedGroup.portWs;
     let wsPtzPublicPort = this.selectedGroup.portPtz;
-    let orgIds = this.selected;
+    let orgIds = this.getOrg(this.selected);
     // let tam = {
     //   serverId: this.selectedGroup.ma,
     //   serverName: this.selectedGroup.Ten,
@@ -218,33 +219,47 @@ export class CapnhatServerComponent implements OnInit {
     //     , port, hlsPublicPort, videoPublicPort, mjpegPublicPort, wsStreamPublicPort, wsPtzPublicPort, orgIds]
     // }, 1000);
 
-    // console.log('abcd', this.TheResult)
+    // console.log('abcd', this.selected, orgIds)
     // }
 
     try {
-      // if (this.onchkData() === '') {
-      res = await this.api.createServers(serverId, serverName, serverDescription, ipAddress, domain
-        , port, hlsPublicPort, videoPublicPort, mjpegPublicPort, wsStreamPublicPort, wsPtzPublicPort, orgIds);
-      console.log(res)
-      if (res.code === 1) {
-        if (this.title == 'Thêm mới server') {
+      if (this.title == 'Thêm mới server') {
+        res = await this.api.createServers(serverId, serverName, serverDescription, ipAddress, domain
+          , port, hlsPublicPort, videoPublicPort, mjpegPublicPort, wsStreamPublicPort, wsPtzPublicPort, orgIds);
+        console.log(res)
+        if (res.code === 1) {
           this.TheResult.push('true');
           this.ser.showSuccess('Thêm mới thành công!');
         } else {
+          this.ser.showWarn('Không cập nhật được tới database!');
+          this.TheResult.push('false');
+        }
+      } else {
+        res = await this.api.updateServers(serverId, serverName, serverDescription, ipAddress, domain
+          , port, hlsPublicPort, videoPublicPort, mjpegPublicPort, wsStreamPublicPort, wsPtzPublicPort, orgIds);
+        console.log(res)
+        if (res.code === 1) {
           this.TheResult.push('true');
           this.ser.showSuccess('Cập nhật thành công!');
+        } else {
+          this.ser.showWarn('Không cập nhật được tới database!');
+          this.TheResult.push('false');
         }
-      } else
-        this.ser.showWarn('Không cập nhật được tới database!');
-      // }
-      // else {
-      //   this.TheResult.push('false');
-      // this.ser.showInfo(this.onchkData());
-      // }
+      }
     }
     catch (er) {
       this.ser.showError('Lỗi: ' + er);
+      this.TheResult.push('false');
     }
+  }
+  getOrg(org: any) {
+    let orgId: any = [];
+    if (org.length > 0) {
+      org.forEach(d => {
+        orgId.push(d.orgId);
+      });
+    }
+    return orgId;
   }
   private onchkData() {
     let s: string = '';

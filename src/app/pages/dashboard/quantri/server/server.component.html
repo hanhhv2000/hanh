@@ -2,7 +2,7 @@
     <div class="content-area">
         <div>
             <span class="chu">
-                <cds-icon shape="users" size="sm" status="info"></cds-icon>&nbsp;quản lý máy chủ
+                <cds-icon shape="host" size="sm" status="info"></cds-icon>&nbsp;quản lý máy chủ
             </span>
         </div>
 
@@ -92,26 +92,25 @@
                                         <!--   <clr-dg-cell class="width--dvcha">{{i.roleDescription}}</clr-dg-cell> -->
                                     </clr-dg-row>
                                     <clr-dg-detail *clrIfDetail="let detail">
-                                        <clr-dg-detail-header style="font-size:12px ;">Mã nhóm :&nbsp; {{
+                                        <clr-dg-detail-header style="font-size:12px ;">Mã máy chủ :&nbsp; {{
                                             detail.serverId }} &nbsp;
                                         </clr-dg-detail-header>
                                         <clr-dg-detail-body>
                                             <div class="limit-height">
                                                 <clr-datagrid>
                                                     <!-- <clr-dg-column [clrDgField]="'idx'" class="width--stt">STT</clr-dg-column> -->
-                                                    <clr-dg-column [clrDgField]="'cameraId'" class="width--camid">Mã
-                                                        camera
+                                                    <clr-dg-column [clrDgField]="'orgId'" class="width--camid">Mã đơn vị
                                                     </clr-dg-column>
-                                                    <clr-dg-column [clrDgField]="'cameraDescription'"
+                                                    <!-- <clr-dg-column [clrDgField]="'cameraDescription'"
                                                         class="width--tencam">Tên camera
-                                                    </clr-dg-column>
+                                                    </clr-dg-column> -->
                                                     <clr-dg-placeholder>Không tìm thấy dữ liệu !</clr-dg-placeholder>
-                                                    <clr-dg-row *clrDgItems="let i of detail.cameraList"
+                                                    <clr-dg-row *clrDgItems="let i of detail.organizationList"
                                                         [clrDgItem]="i">
                                                         <!-- <clr-dg-cell class="width--stt">{{i.idx}}</clr-dg-cell> -->
-                                                        <clr-dg-cell class="width--camid">{{i.cameraId}}</clr-dg-cell>
-                                                        <clr-dg-cell class="width--tencam">{{i.cameraDescription}}
-                                                        </clr-dg-cell>
+                                                        <clr-dg-cell class="width--camid">{{i.orgId}}</clr-dg-cell>
+                                                        <!-- <clr-dg-cell class="width--tencam">{{i.cameraDescription}}
+                                                        </clr-dg-cell> -->
                                                     </clr-dg-row>
                                                     <clr-dg-footer>
                                                         <clr-dg-pagination #pagination [clrDgPageSize]="10">

@@ -758,6 +758,7 @@ export class ApiService {
     return result.data;
   }
   public async updateServers(
+    serverId: string,
     serverName: string,
     serverDescription: string,
     ipAddress: string,
@@ -783,7 +784,9 @@ export class ApiService {
       wsPtzPublicPort,
       orgIds
     }
-    const result = await this.put(this.serverUrls.common, data);
+    const url = this.generateUrlWithParams(this.serverUrls.commonById, serverId);
+    const result = await this.put(url, data);
+    // const result = await this.put(this.serverUrls.common, data);
     return result.data;
   }
   public async deleteServers(serverId: string) {

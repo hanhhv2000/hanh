@@ -561,8 +561,12 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       this.panzoom.zoomOut()
   }
   resetZoom() {
-    if (this.panzoom != null)
+    console.log('reset zoom')
+    try {
       this.panzoom.reset()
+    } catch (error) {
+      console.log(error)
+    }
   }
   uiAndLibsBinding() {
     let self = this
@@ -678,6 +682,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       this.ptzControlGroupLeft.style.width = '20%';
       this.ptzControlGroupRight.style.width = '20%';
     }
+    this.resetZoom();
   }
   private exitFullscreen() {
     let self = <any>document;
@@ -692,6 +697,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       this.ptzControlGroupLeft.style.width = '35%';
       this.ptzControlGroupRight.style.width = '35%';
     }
+    this.resetZoom();
   }
   toggleFullscreen() {
     console.log('fullscreen click')

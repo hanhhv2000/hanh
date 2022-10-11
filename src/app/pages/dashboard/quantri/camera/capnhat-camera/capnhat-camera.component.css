@@ -1,20 +1,34 @@
-input.clr-input {
-    /* background-color: #37474e; */
-    /* border-radius: .2rem;
-    padding: .8rem; */
+/* input.clr-input {
+    background-color: #37474e;
+    border-radius: .2rem;
+    padding: .8rem;
     width: 8rem;
+} */
+:host::ng-deep div.modal-header--accessible {
+    padding: 0 0 0rem !important;
 }
 
-input.clr-input#ten {
+:host::ng-deep input.clr-* {
+    width: 100% !important;
+    max-width: 100%;
+}
+
+:host::ng-deep .clr-control-container,
+.clr-input-wrapper {
+    max-width: 100%;
+    width: 100% !important;
+}
+
+/* input.clr-input#ten {
     background-color: #37474e;
     border-radius: .2rem;
     padding: .8rem;
     width: 18rem;
-}
+} */
 
 
 
-input.clr-input#email,
+/* input.clr-input#email,
 input.clr-input#sodt,
 input.clr-input#search {
     background-color: #37474e;
@@ -25,19 +39,19 @@ input.clr-input#search {
 
 input[type=date] {
     width: 15rem;
-}
+} */
 
-select.clr-select {
+/* select.clr-select {
     border-radius: .2rem;
     padding: .2rem;
     width: 5rem;
-    /* color: var(--text-color); */
-}
+    color: var(--text-color);
+} */
 
-.clr-form-compact .clr-form-control>.clr-control-label {
+/* .clr-form-compact .clr-form-control>.clr-control-label {
     min-width: 3rem;
     width: 6rem;
-}
+} */
 
 .clr-input-wrapper,
 /* .clr-select-wrapper, */
@@ -45,14 +59,15 @@ select.clr-select {
     max-height: none;
 }
 
-.clr-form-control-disabled,
+/* .clr-form-control-disabled,
 .clr-form-control-disabled .clr-control-label,
 .clr-form-control-disabled label,
 .clr-form-control,
 .clr-form-control .clr-control-label,
 .clr-form-control label {
     color: var(--text-color);
-}
+} */
+
 :host::ng-deep span.chu {
     /* font: 16px bolder Georgia, serif; */
     font-size: 13px;
@@ -66,6 +81,7 @@ select.clr-select {
     margin-top: 0px;
     /*text-shadow: 0px 0px 1px #003cb3;*/
 }
+
 fieldset.scheduler-border {
     border: 1px groove #cccccc !important;
     padding: 0 1.2em 1.2em 1.2em !important;
@@ -86,15 +102,19 @@ legend {
     color: snow;
 }
 
-    legend.scheduler-border {
-        width: inherit; /* Or auto */
-        padding: 0 5px; /* To give a bit of padding on the left and right */
-        border-bottom: none;
-    }
+legend.scheduler-border {
+    width: inherit;
+    /* Or auto */
+    padding: 0 5px;
+    /* To give a bit of padding on the left and right */
+    border-bottom: none;
+}
 
 
-    legend.chon {
-        width: inherit; /* Or auto */
-        padding: 0 5px; /* To give a bit of padding on the left and right */
-        border-bottom: none;
-    }
+legend.chon {
+    width: inherit;
+    /* Or auto */
+    padding: 0 5px;
+    /* To give a bit of padding on the left and right */
+    border-bottom: none;
+}

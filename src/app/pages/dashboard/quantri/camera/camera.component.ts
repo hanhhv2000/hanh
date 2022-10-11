@@ -28,64 +28,61 @@ export class CameraComponent implements OnInit {
   constructor(private auth: AuthService, private ser: ShareDataService, private api: ApiService, private _clrDialogService: ClrDialogService) { }
 
   ngOnInit(): void {
-    this.GetAllCameras();
+
     this.GetGroupCameraName();
+    this.GetAllCameras();
     //  console.log(this.auth.userRoles)
   }
   async GetAllCameras() {
     // if()
     try {
       const res = await this.api.getAllCameras(false);
+      console.log(res.data);
       if (res.code == 1) {
         this.cameraList = res.data
-        console.log(res.data);
-        //this.ser.showSuccess('Cập nhật thành công!');
-        // this.allCameras = await this.onCreateArr(res.data);
+
         res.data.forEach(d => {
           let grpName: any
-          // this.GetGroupCameraName().then(x => {
-          grpName = this.groupCamera.find(a => a.camGroupId = d.groupId).camGroupName;
-          //   console.log(grpName);
-          let output: any = [];
-          //  d.output.forEach(b => {
-          //  out.push(b.rtsp.enable)
-          // out.push({ file: b.file.enable, hls: b.hls.enable, mjpeg: b.mjpeg.enable, rtsp: b.rtsp.enable })
-          // })
-          let out = {
-            file: d.output.file.enable,
-            hls: d.output.hls.enable,
-            mjpeg: d.output.mjpeg.enable,
-            rtsp: d.output.rtsp.enable,
-            ws: d.output.ws.enable,
-            ptz: d.ptz.enable
-          }
-          output.push(out);
+          this.GetGroupCameraName().then(x => {
+            grpName = this.groupCamera.find(a => a.camGroupId = d.groupId).camGroupName;
+            //   console.log(grpName);
+            let output: any = [];
+            let out = {
+              file: d.output.file,
+              hls: d.output.hls,
+              mjpeg: d.output.mjpeg,
+              rtsp: d.output.rtsp,
+              ws: d.output.ws,
+              ptz: d.ptz
+            }
+            output.push(out);
+            let input: any = [];
+            let inp = {
+              codec: d.input.codec,
+              rtsp: d.input.rtsp,
+              type: d.input.type
+            }
+            input.push(inp);
 
-          let tam = {
-            cameraId: d.cameraId,
-            cameraDescription: d.cameraDescription,
-            camGroupId: d.camGroupId,
-            createdOn: d.createdOn,
-            organizationIds: d.organizationIds[0],
-            serverId: d.serverId,
-            serviceIds: d.serviceIds,
-            groupId: d.groupId,
-            groupCamName: grpName,
-            tag: d.tag,
-            output: output
-          }
-          this.cameraName.push(tam);
-          // this.allCameras.forEach(d => {
-          //   if (d.cameraId.length > 0) {
-          //     d.cameraId.forEach(s => {
-          //       this.cameraName.push({ cameraId: s.cameraId, cameraDescription: s.cameraDescription });
-          //     })
+            let tam = {
+              cameraId: d.cameraId,
+              cameraDescription: d.cameraDescription,
+              camGroupId: d.camGroupId,
+              createdOn: d.createdOn,
+              organizationIds: d.organizationIds[0],
+              serverId: d.serverId,
+              serviceIds: d.serviceIds,
+              groupId: d.groupId,
+              groupCamName: grpName,
+              tag: d.tag,
+              output: output,
+              input: input
+            }
+            this.cameraName.push(tam);
 
-          //   }
 
-        })
-        //  this.refreshCam();
-        //  })
+          });
+        });
       }
 
       console.log(this.cameraName)
@@ -102,7 +99,7 @@ export class CameraComponent implements OnInit {
       if (res.code == 1) {
         this.groupCamera = res.data
       }
-      console.log(this.groupCamera)
+      // console.log(this.groupCamera)
     }
   }
 
@@ -149,33 +146,20 @@ export class CameraComponent implements OnInit {
         // this.data = res.data;
         let tam: any = res.data;
         for (let i = 0; i < tam.length; i++) {
-          let s = tam[i].cameraList;
-          if (s.length > 0) {
-
-            for (let j = 0; j < s.length; j++) {
-              Object.assign(s[j], { idx: j + 1 });
-              // console.log(s)
-            }
-          }
           let r = {
-            cameraList: s,
             camGroupId: tam[i].camGroupId,
             camGroupName: tam[i].camGroupName,
-            camGroupDescription: tam[i].camGroupDescription,
-            createdOn: tam[i].createdOn
           }
-          //  Object.assign(unq[i], { roleId: t[0], roleDescription: ar[0] });
-          //})
           this.groupCamera.push(r);
         }
         //     this.data = this.onCreateArr(unq);
 
       }
-      //    console.log(this.data)
+      console.log(this.groupCamera)
     }
     else {
       this.ser.showWarn('Chưa được cấp quyền!');
-      this.data = [];
+      this.groupCamera = [];
     }
   }
   chkVaitroQuyen(q: string) {
@@ -212,14 +196,16 @@ export class CameraComponent implements OnInit {
     // });
   }
   onAdd() {
-    if (this.chkVaitroQuyen('camgroup_tao')) {
+    if (this.chkVaitroQuyen('cam_create')) {
       let tam = {
         title: 'Thêm mới camera',
         data: [],
         //  prCode: this.pCode,
         btn_title: 'Lưu',
         shape: 'inbox',
-        shapeTitle: 'plus-circle'
+        shapeTitle: 'plus-circle',
+        groupCamera: this.groupCamera
+
       }
       this.openDialog(CapnhatCameraComponent, tam);
     } else

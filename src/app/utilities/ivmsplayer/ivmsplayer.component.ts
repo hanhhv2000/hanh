@@ -708,6 +708,7 @@ export class IvmsplayerComponent implements OnInit {
     console.log('fullscreen click');
     this.fullscreen ? this.exitFullscreen() : this.launchIntoFullscreen()
     this.fullscreen = !this.fullscreen;
+    this.resetZoom();
   }
   private checkInterval() {
     console.log('Chạy Timeout check luồng')

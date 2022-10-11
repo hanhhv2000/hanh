@@ -815,10 +815,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     rtsp = tam.rtsp.enable == 1 ? true : false; // this.isRtsp(index,item);
     mjpeg = tam.mjpeg.enable == 1 ? true : false;//this.isMjpeg(index,item);
     this.model[index] = { hls: hls, rtsp: rtsp, mjpeg: mjpeg };
-    //  this.statusModel[index] = s
-
-    //  this.hls = true;
-    // console.log(this.model, this.statusModel)
   }
   isHls(idx: any) {
     return this.model[idx].hls;
