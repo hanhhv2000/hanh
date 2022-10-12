@@ -25,12 +25,16 @@ export class CameraComponent implements OnInit {
   allCameras: any = [];
   groupCamera: any = [];
   cameraList: any = [];
+  server: any = [];
+  orgList: any = [];
   constructor(private auth: AuthService, private ser: ShareDataService, private api: ApiService, private _clrDialogService: ClrDialogService) { }
 
   ngOnInit(): void {
 
     this.GetGroupCameraName();
     this.GetAllCameras();
+    this.getOrg();
+    this.getServer();
     //  console.log(this.auth.userRoles)
   }
   async GetAllCameras() {
@@ -162,6 +166,29 @@ export class CameraComponent implements OnInit {
       this.groupCamera = [];
     }
   }
+  async getOrg() {
+    const res = await this.api.getAllOrganizations();
+    if (res.data.length > 0) {
+      for (let i = 0; i < res.data.length; i++) {
+        this.orgList.push({
+          orgId: res.data[i].orgId,
+          orgDescription: res.data[i].orgDescription,
+          parentCode: res.data[i].parentCode,
+        })
+      }
+    }
+
+  }
+  async getServer() {
+    this.server = [];
+    // if (this.chkVaitroQuyen('camgroup_getall')) {
+    const res = await this.api.getAllServers();
+    if (res.code == 1) {
+      this.server = res.data;
+      //let tam: any = res.data;
+      // console.log(this.data);
+    }
+  }
   chkVaitroQuyen(q: string) {
     //  let q = 'get_all_roles_pers';
     let str = this.auth.userRoles.find(x => x.permissionId === q);
@@ -170,15 +197,15 @@ export class CameraComponent implements OnInit {
     else
       return false;
   }
-  chkUserName(q: string) {
-    //  let q = 'get_all_roles_pers';
-    let str = this.data.find(x => x.username === q);
-    console.log(str)
-    if (str)
-      return true;
-    else
-      return false;
-  }
+  // chkUserName(q: string) {
+  //   //  let q = 'get_all_roles_pers';
+  //   let str = this.data.find(x => x.username === q);
+  //   console.log(str)
+  //   if (str)
+  //     return true;
+  //   else
+  //     return false;
+  // }
   onEdit(e) {
     if (this.chkVaitroQuyen('camgroup_update')) {
       //   console.log(e);
@@ -204,7 +231,9 @@ export class CameraComponent implements OnInit {
         btn_title: 'Lưu',
         shape: 'inbox',
         shapeTitle: 'plus-circle',
-        groupCamera: this.groupCamera
+        groupCamera: this.groupCamera,
+        server: this.server,
+        org: this.orgList
 
       }
       this.openDialog(CapnhatCameraComponent, tam);

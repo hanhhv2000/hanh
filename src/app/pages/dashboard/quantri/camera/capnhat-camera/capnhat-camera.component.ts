@@ -11,11 +11,12 @@ import { AuthService } from 'src/app/services/auth.service';
   styleUrls: ['./capnhat-camera.component.css']
 })
 export class CapnhatCameraComponent implements OnInit {
-  don_vi: any = [];
+  orgList: any = [];
   selectedGroup: any = [];
   nhomCamera: any = [];
   GroupCamera: any = [];
   Server: any = [];
+
   maCamera: string;
   tenCamera: string;
   selectedServer: any;
@@ -137,6 +138,8 @@ export class CapnhatCameraComponent implements OnInit {
   // }
   GetInfo() {
     this.nhomCamera = this.content.groupCamera;
+    this.orgList = this.content.org;
+    this.Server = this.content.server;
     if (this.content.data.length === 0) {
       this.title = this.content.title;
       this.shapeTitle = this.content.shapeTitle;

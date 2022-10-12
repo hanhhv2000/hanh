@@ -682,7 +682,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       this.ptzControlGroupLeft.style.width = '20%';
       this.ptzControlGroupRight.style.width = '20%';
     }
-    this.resetZoom();
   }
   private exitFullscreen() {
     let self = <any>document;
@@ -697,12 +696,14 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       this.ptzControlGroupLeft.style.width = '35%';
       this.ptzControlGroupRight.style.width = '35%';
     }
-    this.resetZoom();
   }
   toggleFullscreen() {
     console.log('fullscreen click')
     this.fullscreen ? this.exitFullscreen() : this.launchIntoFullscreen()
     this.fullscreen = !this.fullscreen;
+    setTimeout(() => {
+      this.resetZoom()
+    }, 3500);
   }
   private checkInterval() {
     console.log('Chạy Timeout check luồng')
