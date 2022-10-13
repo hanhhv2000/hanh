@@ -12,8 +12,7 @@
             <div class="clr-row" style="height: 65px;">
                 <clr-input-container class="clr-col-12 clr-col-md-2">
                     <label *ngIf="true">Mã camera</label>
-                    <input clrInput type="text" formControlName="Ma" [(ngModel)]="selectedGroup.ma"
-                        name="selectedGroup.ma" />
+                    <input clrInput type="text" formControlName="Ma" name="Ma" />
                     <!-- <clr-control-helper>Nhập mã server từ 3 đến 12 ký tự</clr-control-helper> -->
                     <clr-control-error *clrIfError="'required'">Mã không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'minlength'">Tối thiểu 3 ký tự</clr-control-error>
@@ -21,15 +20,14 @@
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-md-3">
                     <label *ngIf="true"> Tên camera</label>
-                    <input clrInput type="text" formControlName="Ten" [(ngModel)]="selectedGroup.Ten"
-                        name="selectedGroup.Ten" />
+                    <input clrInput type="text" formControlName="Ten" name="Ten" />
                     <!-- <clr-control-helper>Nhập tên server</clr-control-helper> -->
                     <clr-control-error *clrIfError="'required'">Tên không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'maxlength'">Tối đa 45 ký tự </clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-md-2">
                     <label for="Nhom">Nhóm Camera</label>
-                    <select clrInput name="Nhom" [(ngModel)]="selectedGroup.Nhom" formControlName="Nhom">
+                    <select clrInput name="Nhom" formControlName="Nhom">
                         <option *ngFor="let item of nhomCamera; let i = index" [value]="item.camGroupId">
                             {{item.camGroupName}}
                     </select>
@@ -39,8 +37,7 @@
 
                 <clr-input-container class="clr-col-12 clr-col-md-2">
                     <label *ngIf="true">Server</label>
-                    <select clrInput name="selectedGroup.Server" [(ngModel)]="selectedGroup.Server"
-                        formControlName="Server">
+                    <select clrInput name="selectedGroup.Server" formControlName="Server">
                         <option *ngFor="let item of Server; let i = index" [value]="item.serverId">
                             {{item.serverDescription}}
                     </select>
@@ -56,8 +53,7 @@
                     <label *ngIf="true">Đơn vị</label>
                     <!-- <input clrInput type="text" formControlName="donVi" [(ngModel)]="selectedGroup.donVi"
                         name="selectedGroup.donVi" /> -->
-                    <select clrInput name="selectedGroup.donVi" [(ngModel)]="selectedGroup.donVi"
-                        formControlName="donVi">
+                    <select clrInput name="selectedGroup.donVi" formControlName="donVi">
                         <option *ngFor="let item of orgList; let i = index" [value]="item.orgId">
                             {{item.orgDescription}}
                     </select>
@@ -70,133 +66,249 @@
             </div>
             <div class="clr-row" style="height: 65px;">
                 <clr-input-container class="clr-col-12 clr-col-md-3">
-                    <clr-input-wrapper>
-                        <label *ngIf="true">Nhãn tag</label>
-                        <input clrInput type="text" formControlName="nhan" [(ngModel)]="selectedGroup.nhan"
-                            name="selectedGroup.nhan" />
-                        <!-- <clr-control-error *clrIfError="'required'">Nhập domain</clr-control-error>
+                    <!-- <clr-input-wrapper> -->
+                    <label *ngIf="true">Nhãn tag</label>
+                    <input clrInput type="text" formControlName="nhan" name="nhan" />
+                    <!-- <clr-control-error *clrIfError="'required'">Nhập domain</clr-control-error>
                     <clr-control-error *clrIfError="'minlength'">Tối thiểu 3 ký tự</clr-control-error>
                     <clr-control-error *clrIfError="'maxlength'">Tối đa 45 ký tự!</clr-control-error> -->
-                    </clr-input-wrapper>
+                    <!-- </clr-input-wrapper> -->
                 </clr-input-container>
-                <clr-checkbox-container class="clr-col-12 clr-col-md-2">
+                <clr-checkbox-container class="clr-col-12 clr-col-md-1">
                     <clr-checkbox-wrapper>
-                        <input type="checkbox" clrCheckbox formControlName="ptz" (ngModelChange)="checkPtz()" />
+                        <input type="checkbox" clrCheckbox formControlName="checkPtz" (ngModelChange)="checkPtz()" />
                         <label>PTZ</label>
                     </clr-checkbox-wrapper>
                 </clr-checkbox-container>
-                <clr-input-container class="clr-col-12 clr-col-md-4">
-                    <clr-input-wrapper>
-                        <label *ngIf="true">config PTZ</label>
-                        <input clrInput type="text" formControlName="configPtz" [(ngModel)]="selectedGroup.configPtz"
-                            name="selectedGroup.configPtz" />
-                        <!-- <clr-control-error *clrIfError="'required'">Nhập domain</clr-control-error>
+                <clr-input-container class="clr-col-12 clr-col-md-5" *ngIf="ptzDisable">
+                    <!-- <clr-input-wrapper> -->
+                    <label *ngIf="true">config PTZ</label>
+                    <input clrInput type="text" formControlName="configPtz" name="configPtz" />
+                    <!-- <clr-control-error *clrIfError="'required'">Nhập domain</clr-control-error>
                       <clr-control-error *clrIfError="'minlength'">Tối thiểu 3 ký tự</clr-control-error>
                       <clr-control-error *clrIfError="'maxlength'">Tối đa 45 ký tự!</clr-control-error> -->
-                    </clr-input-wrapper>
+                    <!-- </clr-input-wrapper> -->
                 </clr-input-container>
-
                 <clr-checkbox-container class="clr-col-12 clr-col-md-3">
                     <clr-checkbox-wrapper>
+                        <!-- <label [style.visibility]="'hidden'">config PTZ</label> -->
                         <input type="checkbox" clrCheckbox formControlName="luongPhu"
                             (ngModelChange)="checkLuongPhu()" />
                         <label>Luồng phụ</label>
                     </clr-checkbox-wrapper>
                 </clr-checkbox-container>
             </div>
-            <fieldset class="scheduler-border">
-                <legend class="scheduler-border">Thông tin cơ bản</legend>
-                <div class="clr-row" style="height: 65px;">
-                    <clr-input-container class="clr-col-12 clr-col-md-1">
-                        <clr-input-wrapper>
-                            <label *ngIf="true">PTZ </label>
-                            <input clrInput formControlName="IP" [(ngModel)]="selectedGroup.ip" name="selectedGroup.ip"
-                                type="text" />
-                            <clr-control-error *clrIfError="'required'">Địa chỉ IP không để trống!</clr-control-error>
-                            <clr-control-error *clrIfError="'maxlength'">Password Confirmation must match password
-                            </clr-control-error>
-                            <clr-input-wrapper>
-                    </clr-input-container>
-
-                    <clr-input-container class="clr-col-12 clr-col-md-3">
-                        <label *ngIf="true">Port</label>
-                        <input clrInput formControlName="port" [(ngModel)]="selectedGroup.port"
-                            name="selectedGroup.port" type="number" />
-                        <clr-control-error *clrIfError="'required'">Port không để trống!</clr-control-error>
-                        <clr-control-error *clrIfError="'minlength'">It must be at least 4 characters!
-                        </clr-control-error>
-                        <clr-control-error *clrIfError="'maxlength'">It must be less than 12 characters!
-                        </clr-control-error>
-                    </clr-input-container>
-                    <clr-input-container class="clr-col-12 clr-col-md-3">
-                        <label *ngIf="true">Port HLS</label>
-                        <input clrInput formControlName="portHls" [(ngModel)]="selectedGroup.portHls"
-                            name="selectedGroup.portHls" type="number" />
-                        <clr-control-error *clrIfError="'required'">Port HLS không để trống!</clr-control-error>
-                        <clr-control-error *clrIfError="'minlength'">It must be at least 4 characters!
-                        </clr-control-error>
-                        <clr-control-error *clrIfError="'maxlength'">Password Confirmation must match password
-                        </clr-control-error>
-                    </clr-input-container>
-                </div>
-                <div class="clr-row" style="height: 65px;">
-                    <clr-input-container class="clr-col-12 clr-col-md-3">
-                        <label *ngIf="true">Port video</label>
-                        <input clrInput formControlName="portVideo" [(ngModel)]="selectedGroup.portVideo"
-                            name="selectedGroup.portVideo" type="number" />
-                        <!-- <clr-control-helper>Nhập port video tối thiểu 2, tối đa 4 ký tự </clr-control-helper> -->
-                        <clr-control-error *clrIfError="'required'">Port video không để trống!</clr-control-error>
-                        <clr-control-error *clrIfError="'minlength'">It must be at least 4 characters!
-                        </clr-control-error>
-                        <clr-control-error *clrIfError="'maxlength'">It must be less than 12 characters!
-                        </clr-control-error>
-                    </clr-input-container>
-                    <clr-input-container class="clr-col-12 clr-col-md-3">
-                        <label *ngIf="true">Port MJPEG</label>
-                        <input clrInput formControlName="portMjpeg" [(ngModel)]="selectedGroup.portMjpeg"
-                            name="selectedGroup.portMjpeg" type="number" />
-                        <!-- <clr-control-helper>Nhập port MJPEG tối thiểu 2, tối đa 4 ký tự </clr-control-helper> -->
-                        <clr-control-error *clrIfError="'required'">Port mjpeg không để trống!</clr-control-error>
-                        <clr-control-error *clrIfError="'minlength'">It must be at least 4 characters!
-                        </clr-control-error>
-                        <clr-control-error *clrIfError="'maxlength'">Password Confirmation must match password
-                        </clr-control-error>
-                    </clr-input-container>
-                    <clr-input-container class="clr-col-12 clr-col-lg-3">
-                        <label *ngIf="true">Port WS</label>
-                        <input clrInput formControlName="portWs" [(ngModel)]="selectedGroup.portWs"
-                            name="selectedGroup.portWs" type="number" />
-                        <!-- <clr-control-helper>Nhập port WS tối thiểu 2, tối đa 4 ký tự </clr-control-helper> -->
-                        <clr-control-error *clrIfError="'required'">Port WebSocket không để trống!</clr-control-error>
-                        <clr-control-error *clrIfError="'minlength'">It must be at least 4 characters!
-                        </clr-control-error>
-                        <clr-control-error *clrIfError="'maxlength'">It must be less than 12 characters!
-                        </clr-control-error>
-                    </clr-input-container>
-                    <clr-input-container class="clr-col-12 clr-col-lg-3">
-                        <label *ngIf="true">Port PTZ </label>
-                        <input clrInput formControlName="portPtz" [(ngModel)]="selectedGroup.portPtz"
-                            name="selectedGroup.portPtz" type="number" />
-                        <!-- <clr-control-helper>Nhập port PTZ tối thiểu 2, tối đa 4 ký tự </clr-control-helper> -->
-                        <!-- <clr-control-error *clrIfError="'required'">assword is required!</clr-control-error>
-                    <clr-control-error *clrIfError="'maxlength'">Password Confirmation must match password -->
+            <!-- ============= LUỒNG PHỤ =========================== -->
+            <fieldset class="scheduler-border" *ngIf="phuDisable">
+                <legend class="scheduler-border">Thông tin luồng phụ</legend>
+                <div class="clr-row">
+                    <clr-input-container class="clr-col-12 clr-col-md-9">
+                        <label *ngIf="true">RTSP</label>
+                        <input clrInput formControlName="rtspPhu" name="rtspPhu" type="text" />
+                        <!-- <clr-control-error *clrIfError="'required'">RTSP không để trống!</clr-control-error>
+                            <clr-control-error *clrIfError="'maxlength'">Password Confirmation must match password -->
                         <!-- </clr-control-error> -->
                     </clr-input-container>
+                    <clr-input-container class="clr-col-12 clr-col-md-3">
+                        <label for="codecPhu">Codec</label>
+                        <select clrInput name="codecPhu" formControlName="codecPhu">
+                            <option *ngFor="let item of VideoCodecs; let i = index" [value]="item.id">
+                                {{item.value}}
+                        </select>
+                        <!-- <clr-control-error *clrIfError="'maxlength'"></clr-control-error> -->
+                    </clr-input-container>
                 </div>
+                <div class="clr-row">
+                    <clr-input-container class="clr-col-12 clr-col-md-3">
+                        <label for="codecPhu">Server</label>
+                        <select clrInput name="serverPhu" formControlName="serverPhu">
+                            <option *ngFor="let item of Server; let i = index" [value]="item.serverId">
+                                {{item.serverDescription}}
+                        </select>
+                        <!-- <clr-control-error *clrIfError="'maxlength'"></clr-control-error> -->
+                    </clr-input-container>
+                    <clr-input-container class="clr-col-12 clr-col-md-3">
+                        <label for="RestPhu">RestreamType</label>
+                        <select clrInput name="RestPhu" formControlName="RestPhu" (click)="onClickRestPhu($event)">
+                            <option *ngFor="let item of RestPhu; let i = index" [value]="item.id">
+                                {{item.value}}
+                        </select>
+                        <!-- <clr-control-error *clrIfError="'maxlength'"></clr-control-error> -->
+                    </clr-input-container>
+                    <clr-input-container class="clr-col-12 clr-col-md-3">
+                        <label for="codec_Phu">Codec</label>
+                        <select clrInput name="codec_Phu" [(ngModel)]="selectedGroup.codec_Phu"
+                            formControlName="codec_Phu">
+                            <option *ngFor="let item of codec_Phu; let i = index" [value]="item.id">
+                                {{item.value}}
+                        </select>
+                        <clr-control-error *clrIfError="'maxlength'"></clr-control-error>
+                    </clr-input-container>
 
-                <!-- </fieldset> -->
-                <!-- <fieldset class="scheduler-border">
-                <legend class="scheduler-border">Thông tin chi tiết</legend>
-
+                </div>
             </fieldset>
+            <!-- ============= INPUT =========================== -->
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">Thông tin chi tiết</legend>
-
+                <legend class="scheduler-border">Thông tin đầu vào</legend>
+                <div class="clr-row">
+                    <clr-input-container class="clr-col-12 clr-col-md-9">
+                        <label *ngIf="true">RTSP </label>
+                        <input clrInput formControlName="rtsp" name="selectedGroup.rtsp" type="text" />
+                        <clr-control-error *clrIfError="'required'">RTSP không để trống!</clr-control-error>
+                        <clr-control-error *clrIfError="'maxlength'">Password Confirmation must match password
+                        </clr-control-error>
+                    </clr-input-container>
+                    <clr-input-container class="clr-col-12 clr-col-md-3">
+                        <label for="codecInput">Codec</label>
+                        <select clrInput name="codecInput" formControlName="codecInput">
+                            <option *ngFor="let item of VideoCodecs; let i = index" [value]="item.id">
+                                {{item.value}}
+                        </select>
+                        <clr-control-error *clrIfError="'maxlength'"></clr-control-error>
+                    </clr-input-container>
+                </div>
             </fieldset>
+            <!-- ==================== OUTPUT ======================== -->
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">Thông tin chi tiết</legend>
+                <legend class="scheduler-border">Thông tin đầu ra</legend>
+                <div class="clr-row">
+                    <div class="clr-col-2">
+                        <span class="label label-info">HLS</span>
+                        <clr-checkbox-container>
+                            <clr-checkbox-wrapper>
+                                <input type="checkbox" clrCheckbox formControlName="checkHLS"
+                                    (ngModelChange)="checkHLS()" />
+                                <label>Enable</label>
+                            </clr-checkbox-wrapper>
+                        </clr-checkbox-container>
+                        <clr-input-container *ngIf="hlsDisable">
+                            <label for="restreamHLS">RestreamType</label>
+                            <select clrInput name="restreamHLS" formControlName="restreamHLS"
+                                (click)="onclickrestreamHLS($event)">
+                                <option *ngFor="let item of restreamHLS; let i = index" [value]="item.id">
+                                    {{item.value}}
+                            </select>
+                        </clr-input-container>
+                        <clr-input-container *ngIf="hlsDisable">
+                            <label for="codecOutHLS">Codec</label>
+                            <select clrInput name="codecOutHLS" formControlName="codecOutHLS">
+                                <option *ngFor="let item of codecOutHLS; let i = index" [value]="item.id">
+                                    {{item.value}}
+                            </select>
+                        </clr-input-container>
+                    </div>
+                    <div class="clr-col-2">
+                        <span class="label label-info">FILE</span>
+                        <clr-checkbox-container>
+                            <clr-checkbox-wrapper>
+                                <input type="checkbox" clrCheckbox formControlName="checkFILE"
+                                    (ngModelChange)="checkFILE()" />
+                                <label>Enable</label>
+                            </clr-checkbox-wrapper>
+                        </clr-checkbox-container>
+                        <clr-input-container *ngIf="fileDisable">
+                            <label for="restreamFILE">RestreamType</label>
+                            <select clrInput name="restreamFILE" formControlName="restreamFILE"
+                                (click)="onclickrestreamFILE($event)">
+                                <option *ngFor="let item of restreamFILE; let i = index" [value]="item.id">
+                                    {{item.value}}
+                            </select>
+                        </clr-input-container>
+                        <clr-input-container *ngIf="fileDisable">
+                            <label for="codecOutFILE">Codec</label>
+                            <select clrInput name="codecOutFILE" formControlName="codecOutFILE">
+                                <option *ngFor="let item of codecOutFile; let i = index" [value]="item.id">
+                                    {{item.value}}
+                            </select>
+                        </clr-input-container>
 
-            </fieldset> -->
+                        <clr-input-container *ngIf="fileDisable">
+                            <label>Interval</label>
+                            <input clrInput formControlName="interval" name="interval" type="number" />
+                            <clr-control-error *clrIfError="'required'">Port HLS không để trống!</clr-control-error>
+                            <!-- <clr-control-error *clrIfError="'minlength'">It must be at least 4 characters!
+                            </clr-control-error> -->
+                            <clr-control-error *clrIfError="'maxlength'">Password Confirmation must match password
+                            </clr-control-error>
+                        </clr-input-container>
+                        <clr-input-container *ngIf="fileDisable">
+                            <label for="rateOutFile">Rate</label>
+                            <select clrInput name="rateOutFile" formControlName="rateOutFile">
+                                <option *ngFor="let item of rateOutFile; let i = index" [value]="item.id">
+                                    {{item.value}}
+                            </select>
+                        </clr-input-container>
+                        <clr-input-container *ngIf="fileDisable">
+                            <label for="sizeOutFile">Size</label>
+                            <select clrInput name="sizeOutFile" formControlName="sizeOutFile">
+                                <option *ngFor="let item of sizeOutFile; let i = index" [value]="item.id">
+                                    {{item.value}}
+                            </select>
+                        </clr-input-container>
+                        <clr-input-container *ngIf="fileDisable">
+                            <label *ngIf="true">Type</label>
+                            <input clrInput formControlName="typeOutFile" name="typeOutFile" type="text" />
+                            <!-- <clr-control-helper>Nhập port video tối thiểu 2, tối đa 4 ký tự </clr-control-helper> -->
+                            <clr-control-error *clrIfError="'required'">Port video không để trống!</clr-control-error>
+                            <!-- <clr-control-error *clrIfError="'minlength'">It must be at least 4 characters!
+                            </clr-control-error>
+                            <clr-control-error *clrIfError="'maxlength'">It must be less than 12 characters!
+                            </clr-control-error> -->
+                        </clr-input-container>
+                    </div>
+                    <div class="clr-col-3">
+                        <span class="label label-info">MJPEG</span>
+                        <clr-checkbox-container>
+                            <clr-checkbox-wrapper>
+                                <input type="checkbox" clrCheckbox formControlName="checkMJPEG"
+                                    (ngModelChange)="checkMJPEG()" />
+                                <label>Enable</label>
+                            </clr-checkbox-wrapper>
+                        </clr-checkbox-container>
+                        <clr-input-container *ngIf="mjpegDisable">
+                            <label for="sizeOutMjpeg">Size</label>
+                            <select clrInput name="sizeOutMjpeg" formControlName="sizeOutMjpeg">
+                                <option *ngFor="let item of sizeOutMjpeg; let i = index" [value]="item.id">
+                                    {{item.value}}
+                            </select>
+                        </clr-input-container>
+                    </div>
+                    <div class="clr-col-3">
+                        <span class="label label-info">RTSP</span>
+                        <clr-checkbox-container>
+                            <clr-checkbox-wrapper>
+                                <input type="checkbox" clrCheckbox formControlName="checkRTSP"
+                                    (ngModelChange)="checkRTSP()" />
+                                <label>Enable</label>
+                            </clr-checkbox-wrapper>
+                        </clr-checkbox-container>
+                        <clr-input-container *ngIf="rtspDisable">
+                            <label for="resOutRtsp">RestreamType</label>
+                            <select clrInput name="resOutRtsp" formControlName="resOutRtsp">
+                                <option *ngFor="let item of resOutRtsp; let i = index" [value]="item.restream">
+                                    {{item.restream}}
+                            </select>
+                        </clr-input-container>
+                    </div>
+                    <div class="clr-col-2">
+                        <span class="label label-info">WEBSOCKET</span>
+                        <clr-checkbox-container>
+                            <clr-checkbox-wrapper>
+                                <input type="checkbox" clrCheckbox formControlName="checkWebSocket"
+                                    (ngModelChange)="checkWebSocket()" />
+                                <label>Enable</label>
+                            </clr-checkbox-wrapper>
+                        </clr-checkbox-container>
+                        <clr-input-container *ngIf="webDisable">
+                            <label for="codecOutWeb">Codec</label>
+                            <select clrInput name="codecOutWeb" formControlName="codecOutWeb">
+                                <option *ngFor="let item of VideoCodecs; let i = index" [value]="item.id">
+                                    {{item.value}}
+                            </select>
+                        </clr-input-container>
+                    </div>
+                </div>
+            </fieldset>
         </form>
     </div>
     <div class="modal-footer">

@@ -43,7 +43,7 @@ clr-input-container {
     overflow-y: none;
 }
 
-/* :host::ng-deep .clr-form-control {
+/* :host::ng-deep .clr-input-container {
     margin-top: 0.8rem !important;
 } */
 
