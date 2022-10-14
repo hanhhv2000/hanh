@@ -144,7 +144,7 @@ legend {
     font-weight: bold !important;
     text-align: left !important;
     margin-bottom: 5px;
-    color: snow;
+    color: rgb(32, 112, 150);
 }
 
 legend.scheduler-border {

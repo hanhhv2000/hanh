@@ -37,7 +37,7 @@
 
                 <clr-input-container class="clr-col-12 clr-col-md-2">
                     <label *ngIf="true">Server</label>
-                    <select clrInput name="selectedGroup.Server" formControlName="Server">
+                    <select clrInput name="Server" formControlName="Server">
                         <option *ngFor="let item of Server; let i = index" [value]="item.serverId">
                             {{item.serverDescription}}
                     </select>
@@ -53,7 +53,7 @@
                     <label *ngIf="true">Đơn vị</label>
                     <!-- <input clrInput type="text" formControlName="donVi" [(ngModel)]="selectedGroup.donVi"
                         name="selectedGroup.donVi" /> -->
-                    <select clrInput name="selectedGroup.donVi" formControlName="donVi">
+                    <select clrInput name="donVi" formControlName="donVi">
                         <option *ngFor="let item of orgList; let i = index" [value]="item.orgId">
                             {{item.orgDescription}}
                     </select>
@@ -137,8 +137,7 @@
                     </clr-input-container>
                     <clr-input-container class="clr-col-12 clr-col-md-3">
                         <label for="codec_Phu">Codec</label>
-                        <select clrInput name="codec_Phu" [(ngModel)]="selectedGroup.codec_Phu"
-                            formControlName="codec_Phu">
+                        <select clrInput name="codec_Phu" formControlName="codec_Phu">
                             <option *ngFor="let item of codec_Phu; let i = index" [value]="item.id">
                                 {{item.value}}
                         </select>
@@ -153,7 +152,7 @@
                 <div class="clr-row">
                     <clr-input-container class="clr-col-12 clr-col-md-9">
                         <label *ngIf="true">RTSP </label>
-                        <input clrInput formControlName="rtsp" name="selectedGroup.rtsp" type="text" />
+                        <input clrInput formControlName="rtsp" name="rtsp" type="text" />
                         <clr-control-error *clrIfError="'required'">RTSP không để trống!</clr-control-error>
                         <clr-control-error *clrIfError="'maxlength'">Password Confirmation must match password
                         </clr-control-error>
@@ -184,14 +183,15 @@
                         <clr-input-container *ngIf="hlsDisable">
                             <label for="restreamHLS">RestreamType</label>
                             <select clrInput name="restreamHLS" formControlName="restreamHLS"
-                                (click)="onclickrestreamHLS($event)">
+                                (change)="onclickrestreamHLS($event.target.value)">
                                 <option *ngFor="let item of restreamHLS; let i = index" [value]="item.id">
                                     {{item.value}}
                             </select>
                         </clr-input-container>
                         <clr-input-container *ngIf="hlsDisable">
                             <label for="codecOutHLS">Codec</label>
-                            <select clrInput name="codecOutHLS" formControlName="codecOutHLS">
+                            <select clrInput name="codecOutHLS" formControlName="codecOutHLS"
+                                (change)="onchangeCodecHLS($event.target.value)">
                                 <option *ngFor="let item of codecOutHLS; let i = index" [value]="item.id">
                                     {{item.value}}
                             </select>
@@ -209,7 +209,7 @@
                         <clr-input-container *ngIf="fileDisable">
                             <label for="restreamFILE">RestreamType</label>
                             <select clrInput name="restreamFILE" formControlName="restreamFILE"
-                                (click)="onclickrestreamFILE($event)">
+                                (change)="onclickrestreamFILE($event)">
                                 <option *ngFor="let item of restreamFILE; let i = index" [value]="item.id">
                                     {{item.value}}
                             </select>
@@ -315,7 +315,8 @@
         <button type="button" class="btn btn-info btn-sm" clrDialogClose>
             <cds-icon shape="times-circle"></cds-icon>&nbsp;Đóng
         </button>
-        <button type="button" class="btn btn-info btn-sm" (click)="setData()" [clrDialogClose]="TheResult">
+        <button type="button" class="btn btn-info btn-sm" (click)="submit()" [clrDialogClose]="TheResult">
+            <!-- [disabled]="!signUpForm.dirty || signUpForm.invalid" [clrDialogClose]="TheResult"> -->
 
             <cds-icon shape="{{shape}}" status="warning" solid></cds-icon>&nbsp;{{btn_title}}
         </button>
