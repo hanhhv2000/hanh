@@ -112,7 +112,7 @@ export class CapnhatCameraComponent implements OnInit {
       rtsp: ['', [
         Validators.required,
         // Validators.minLength(4),
-        Validators.maxLength(60),
+        Validators.maxLength(260),
         // passwordMatchValidator('password')
       ]],
       codecInput: ['', []],
@@ -137,13 +137,6 @@ export class CapnhatCameraComponent implements OnInit {
 
       checkWebSocket: ['', []],
       codecOutWeb: ['', []],
-
-
-
-
-
-
-
     });
 
   }
@@ -190,8 +183,6 @@ export class CapnhatCameraComponent implements OnInit {
     // console.log(this.content.data);
   }
   async getMeta() {
-    // let userId = this.api.currentUserData.userInfo.userId;
-    // let url = this.apiService.API_HOST + this.apiService.apiLists.getMeta;
     try {
       const res = await this.api.getAllMeta();
       this.meta = res.data;
@@ -233,7 +224,7 @@ export class CapnhatCameraComponent implements OnInit {
       // this.VideoCodecs.forEach(d => {
       //   this.tamCodecOutPhu.push(d);
       // })
-      console.log(this.resOutRtsp);
+      //    console.log(this.resOutRtsp);
     }
     catch (err) {
       console.log(err);
@@ -262,15 +253,6 @@ export class CapnhatCameraComponent implements OnInit {
     this.signUpForm.controls.Nhom.setValue(d.camGroupId);
     this.signUpForm.controls.Server.setValue(d.serverId);
     this.signUpForm.controls.donVi.setValue(d.organizationIds);
-    // this.signUpForm.controls.Nhom.setValue({ camGroupId: group[0].camGroupId, camGroupName: group[0].camGroupName });
-    // let server: any = this.Server.filter(a => a.serverId == d.serverId);
-    // this.signUpForm.controls.Server.setValue({ serverId: server[0].serverId, serverDescription: server[0].serverDescription });
-    // let orgs = []
-    // d.organizationIds.forEach(org => {
-    //   orgs.push({ orgId: org })
-    // });
-    // let donvi: any = this.orgList.filter(a => a.orgId == d.organizationIds[0]);
-    // this.signUpForm.controls.donVi.setValue({ orgId: donvi[0].orgId, orgDescription: donvi[0].orgDescription });
     this.signUpForm.controls.nhan.setValue(d.tag);
     if (d.ptz.enable == 1) {
       this.ptzDisable = true;
@@ -343,11 +325,11 @@ export class CapnhatCameraComponent implements OnInit {
       this.webDisable = true;
       this.signUpForm.controls.checkWebSocket.setValue(true);
       // let ws = this.VideoCodecs.filter(m=> m.id == d.output.ws.config.restreamType);
-      this.signUpForm.controls.codecOutWeb.setValue(d.output.ws.config.codec);
+      this.signUpForm.controls.codecOutWeb.setValue(d.output.ws.config.codec == 'H264' ? 0 : 1);
     }
 
   }
-  submit() {
+  async submit() {
     let body: any = {
       cameraId: this.signUpForm.controls.Ma.value,
       cameraDescription: this.signUpForm.controls.Ten.value,
@@ -388,7 +370,7 @@ export class CapnhatCameraComponent implements OnInit {
           enable: this.signUpForm.controls.checkFILE.value == true ? 1 : 0,
           config: {
             codec: this.signUpForm.controls.codecOutFILE.value == 1 ? 'H264' : 2 ? 'H265' : '',    // Postman: Get meta by id "VideoCodecs"
-            interval: this.signUpForm.controls.interval.value,           // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
+            interval: this.signUpForm.controls.interval.value > 0 ? parseInt(this.signUpForm.controls.interval.value) : 0,           // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
             rate: this.signUpForm.controls.rateOutFile.value,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
             size: this.signUpForm.controls.sizeOutFile.value,
             fileType: this.signUpForm.controls.typeOutFile.value,                // loại file, tạm thời chưa có tác dụng, mặc định = "mp4"
@@ -432,6 +414,31 @@ export class CapnhatCameraComponent implements OnInit {
     // let url = this.apiService.API_HOST + this.apiService.apiLists.createCamera;
     // console.log(this.signUpForm.controls.Nhom.value);
     console.log('body', body);
+    let res: any;
+    try {
+      if (this.content.data.length === 0) {
+        res = await this.api.createCamera(body);
+        if (res.code == 1) {
+          this.ser.showSuccess('Tạo mới camera thành công!');
+        }
+        else {
+          this.ser.showWarn('Tạo mới camera không thành công!');
+          console.log(res);
+        }
+      }
+      else {
+        res = await this.api.updateCamera(body);
+        if (res.code == 1) {
+          this.ser.showSuccess('Cập nhật camera thành công!');
+        }
+        else {
+          this.ser.showWarn('Cập nhật camera không thành công!');
+          console.log(res);
+        }
+      }
+    } catch (er) {
+      console.log(er);
+    }
 
   }
   getColorClass() {

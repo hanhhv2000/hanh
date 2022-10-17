@@ -81,7 +81,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   private initSetup = false
   private fps
   private fpsCounter = 0;
-  private currentTime = 0;
+  public currentTime = 0;
   private cssStringVar = null
   private isRecording = false
   private frameRecevingTime = null

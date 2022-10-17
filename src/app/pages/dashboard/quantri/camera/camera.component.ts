@@ -3,6 +3,7 @@ import { ClrDialogService } from 'clr-dialog';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 import { AuthService } from 'src/app/services/auth.service';
+import { XacnhanComponent } from 'src/app/utilities/modal/xacnhan/xacnhan.component';
 import { CapnhatCameraComponent } from './capnhat-camera/capnhat-camera.component';
 import { ChonComponent } from './chon/chon.component';
 
@@ -246,27 +247,28 @@ export class CameraComponent implements OnInit {
       this.ser.showWarn('Chưa được cấp quyền cập nhật camera!');
   }
   onDelete(e) {
-
-    if (this.chkVaitroQuyen('camgroup_del')) {
+    if (this.chkVaitroQuyen('cam_delete')) {
       //let tam  = this.auth.userRoles;
-      //  this.openDialog(XacnhanComponent, e.camGroupId);
+      this.openDialog(XacnhanComponent, e.cameraId);
     }
     else
-      this.ser.showWarn('Không được xóa nhóm :' + e.camgroupName);
+      this.ser.showWarn('Không cấp quyền xóa camera: ' + e.cameraId);
   };
-  async deleteCamGroup(CamGroupId: any) {
+  async deleteCam(cameraId: any) {
     try {
-      const res = await this.api.deleteCameraGroup(CamGroupId);
+      const res = await this.api.deleteCamera(cameraId, true);
       if (res.code === 1) {
-
-        this.ser.showSuccess('Xóa thành công nhóm : ' + CamGroupId);
+        this.ser.showSuccess('Xóa thành công camera : ' + cameraId);
+        this.GetAllCameras();
+      }
+      else {
+        this.ser.showWarn('Xóa không thành công camera : ' + cameraId);
+        console.log(res)
       }
     }
     catch (e) {
-
       this.ser.showError(e);
     }
-
 
   }
   openDialog(t: any, s: any) {
@@ -274,19 +276,19 @@ export class CameraComponent implements OnInit {
     dialogRef.afterClosed().subscribe(Result => {
       this.dialogResult = Result;
       console.log(Result)
-      //   if (t == CapnhatNhomComponent) {
-      //  if (this.dialogResult) {
-      this.GetAllCameras();
-      //   }
-      //  } else if (t == ChoncameraComponent) {
-      if (Result.length > 0)
-        this.AssignCamera(s.camGroupId, Result);
-      //  console.log(Result, s.camGroupId)
-      //   } else if (t == XacnhanComponent) {
-      //   if (Result)
-      //     this.deleteCamGroup(s);
-      //   this.GetAllGroupCameras();
-      // }
+      if (t == CapnhatCameraComponent) {
+        //  if (this.dialogResult) {
+        this.GetAllCameras();
+        //   }
+        //  } else if (t == ChoncameraComponent) {
+        // if (Result.length > 0)
+        //   this.AssignCamera(s.camGroupId, Result);
+        //  console.log(Result, s.camGroupId)
+      } else if (t == XacnhanComponent) {
+        if (Result)
+          this.deleteCam(s);
+        //   this.GetAllGroupCameras();
+      }
     });
   }
   onGanCamera(e) {

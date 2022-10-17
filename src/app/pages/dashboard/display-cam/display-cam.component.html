@@ -4,12 +4,12 @@
         <!-- <gridster-item class="button-holder"> -->
         <!-- <ng-container *ngIf="isMode(option);  then videojs else video ">
         </ng-container> -->
-        <ng-container *ngIf="isMode(option[idx])">
+        <ng-container *ngIf="isMode(option[idx],idx)">
             <app-ivmsplayer-videojs *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
                 (fullScreen)="onfullScreen($event)">
             </app-ivmsplayer-videojs>
         </ng-container>
-        <ng-container *ngIf="!isMode(option[idx])">
+        <ng-container *ngIf="!isMode(option[idx],idx)">
             <app-ivmsplayer *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
                 (fullScreen)="onfullScreen($event)">
             </app-ivmsplayer>

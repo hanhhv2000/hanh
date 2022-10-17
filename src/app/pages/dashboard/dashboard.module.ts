@@ -46,6 +46,7 @@ import { ChonComponent } from './quantri/camera/chon/chon.component';
 import { CammeraChinhComponent } from './quantri/camera/cammera-chinh/cammera-chinh.component';
 import { CammeraPhuComponent } from './quantri/camera/cammera-phu/cammera-phu.component';
 import { CapnhatServerComponent } from './quantri/server/capnhat-server/capnhat-server.component';
+import { ChangePasswordComponent } from './quantri/change-password/change-password.component';
 //registerLocaleData(localeFr);
 registerLocaleData(localVi);
 ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, userIcon, boltIcon, sadFaceIcon, bugIcon, shieldIcon, certificateIcon, folderIcon, starIcon, administratorIcon,
@@ -82,7 +83,8 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     ChonComponent,
     CammeraChinhComponent,
     CammeraPhuComponent,
-    CapnhatServerComponent
+    CapnhatServerComponent,
+    ChangePasswordComponent
   ],
   imports: [
     CommonModule,

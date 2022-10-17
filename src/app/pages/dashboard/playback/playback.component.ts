@@ -28,8 +28,8 @@ import { IvmsplayerVideoJSComponent } from 'src/app/utilities/ivmsplayer_videojs
 })
 export class PlaybackComponent implements OnInit {
   @Input() borderColor: string;
-  @ViewChildren(IvmsplayerVideoJSComponent) listOfPlayers: QueryList<IvmsplayerVideoJSComponent>;
-  // @ViewChildren(IvmsplayerComponent) listOfPlayers: QueryList<IvmsplayerComponent>;
+  @ViewChildren(IvmsplayerVideoJSComponent) listOfPlayersJS: QueryList<IvmsplayerVideoJSComponent>;
+  @ViewChildren(IvmsplayerComponent) listOfPlayers: QueryList<IvmsplayerComponent>;
   @ViewChild('playBack') playBack: PlaybackTimelineComponent;
   @ViewChildren('grdCamera', { read: ElementRef }) grdCam!: QueryList<ElementRef>;
 
@@ -83,6 +83,7 @@ export class PlaybackComponent implements OnInit {
   currentTimePick: string
   currDate: number;
   endDate: number;
+  modeHLS: any = [];
 
   options: GridsterConfig = {
     gridType: GridType.Fit,
@@ -345,7 +346,9 @@ export class PlaybackComponent implements OnInit {
     ];
     this.playerConfig = Array(this.dashboard.length).fill('');
     this.pl = Array(this.dashboard.length).fill('');
+    this.modeHLS = Array(this.dashboard.length).fill('');
     this.ser.transferData('Playback', true);
+
     setTimeout(() => {
       this.refresh_size();
     }, 200);
@@ -357,9 +360,23 @@ export class PlaybackComponent implements OnInit {
       this.options.api.optionsChanged();
     }
   }
+  isMode(m: any, index) {
+    // console.log(m)
+    if (m === 'hls') {
+      if (this.modeHLS[index] === 'H264')
+        return true;
+      else
+        return false;
+    }
+    // } else if (m === 'mjpeg')
+    //   return false;
+    // else if (m === 'rtsp')
+    //   return false;
+  }
   drop(ev, target) {
     ev.preventDefault();
     var item = JSON.parse(ev.dataTransfer.getData("item"));
+    this.modeHLS[target.idx] = item.output.hls.config.codec;
     //  setTimeout(() => {
     this.addItem(item, target.idx);
     this.ccid.listOfCurrentCCID[target.idx] = (item.cameraId);
@@ -488,19 +505,14 @@ export class PlaybackComponent implements OnInit {
           }
         })
       });
-      //this.refreshBtn();
-      // }
-      // else {
-      //   this.listOfPlayers.forEach(player => {
-      //     this.playerConfig.forEach(d => {
-      //       if (player['config'].videoID === d.videoID) {
-      //         if (player.getPlayerStatus())
-      //           player.pauseVideo();
-      //       }
-      //     })
-      //   })
-      //   this.refreshBtn();
-      // }
+      this.listOfPlayersJS.forEach(player => {
+        this.playerConfig.forEach(d => {
+          if (player['config'].videoID === d.videoID) {
+            if (!player.getPlayerStatus())
+              player.playVideo();
+          }
+        })
+      });
 
     }
     else
@@ -514,6 +526,14 @@ export class PlaybackComponent implements OnInit {
     this.isPlayClick = false;
     if (this.chkItemArrEmpty(this.playerConfig)) {
       this.listOfPlayers.forEach(player => {
+        this.playerConfig.forEach(d => {
+          if (player['config'].videoID === d.videoID) {
+            if (player.getPlayerStatus())
+              player.pauseVideo();
+          }
+        })
+      })
+      this.listOfPlayersJS.forEach(player => {
         this.playerConfig.forEach(d => {
           if (player['config'].videoID === d.videoID) {
             if (player.getPlayerStatus())
@@ -535,11 +555,28 @@ export class PlaybackComponent implements OnInit {
           if (player['config'].videoID === d.videoID) {
             //  console.log(d.videoID, d.start_time, new Date(d.start_time), d.end_time, new Date(d.end_time))
             if (player.getPlayerStatus()) {
-              // if (this.STEP_TIME + player.currentTime * 0.001 < (d.end_time - d.start_time) * 0.001) {
-              //   //  console.log(player.currentTime)
-              //   player.seekTime(this.STEP_TIME + player.currentTime * 0.001);
-              // } else
-              //   player.currentTime = 0;
+              if (this.STEP_TIME + player.currentTime * 0.001 < (d.end_time - d.start_time) * 0.001) {
+                //  console.log(player.currentTime)
+                player.seekTime(this.STEP_TIME + player.currentTime * 0.001);
+              } else
+                player.currentTime = 0;
+            } else
+              this.toast.info("Camera chưa được kích hoạt!", 'Thông báo', {
+                tapToDismiss: true
+              });
+          }
+        })
+      });
+      this.listOfPlayersJS.forEach(player => {
+        this.playerConfig.forEach(d => {
+          if (player['config'].videoID === d.videoID) {
+            //  console.log(d.videoID, d.start_time, new Date(d.start_time), d.end_time, new Date(d.end_time))
+            if (player.getPlayerStatus()) {
+              if (this.STEP_TIME + player.currentTime * 0.001 < (d.end_time - d.start_time) * 0.001) {
+                //  console.log(player.currentTime)
+                player.seekTime(this.STEP_TIME + player.currentTime * 0.001);
+              } else
+                player.currentTime = 0;
             } else
               this.toast.info("Camera chưa được kích hoạt!", 'Thông báo', {
                 tapToDismiss: true
@@ -560,11 +597,28 @@ export class PlaybackComponent implements OnInit {
           if (player['config'].videoID === d.videoID) {
             //  console.log(d.videoID, d.start_time, new Date(d.start_time), d.end_time, new Date(d.end_time))
             if (player.getPlayerStatus()) {
-              // if (player. currentTime * 0.001 - this.STEP_TIME > this.STEP_TIME) {
-              //   // console.log(player.currentTime)
-              //   player.seekTime(player.currentTime * 0.001 - this.STEP_TIME);
-              // } else
-              //   player.currentTime = 0;
+              if (player.currentTime * 0.001 - this.STEP_TIME > this.STEP_TIME) {
+                // console.log(player.currentTime)
+                player.seekTime(player.currentTime * 0.001 - this.STEP_TIME);
+              } else
+                player.currentTime = 0;
+            } else
+              this.toast.info("Camera chưa được kích hoạt!", 'Thông báo', {
+                tapToDismiss: true
+              });
+          }
+        })
+      });
+      this.listOfPlayersJS.forEach(player => {
+        this.playerConfig.forEach(d => {
+          if (player['config'].videoID === d.videoID) {
+            //  console.log(d.videoID, d.start_time, new Date(d.start_time), d.end_time, new Date(d.end_time))
+            if (player.getPlayerStatus()) {
+              if (player.currentTime * 0.001 - this.STEP_TIME > this.STEP_TIME) {
+                // console.log(player.currentTime)
+                player.seekTime(player.currentTime * 0.001 - this.STEP_TIME);
+              } else
+                player.currentTime = 0;
             } else
               this.toast.info("Camera chưa được kích hoạt!", 'Thông báo', {
                 tapToDismiss: true
@@ -588,6 +642,14 @@ export class PlaybackComponent implements OnInit {
   onRemoveVideo(): void {
     if (this.chkItemArrEmpty(this.playerConfig)) {
       this.listOfPlayers.forEach(player => {
+        this.playerConfig.forEach((d, idx) => {
+          if (player['config'].videoID === d.videoID) {
+            player.pauseVideo();
+            this.rmClick(idx);
+          }
+        })
+      });
+      this.listOfPlayersJS.forEach(player => {
         this.playerConfig.forEach((d, idx) => {
           if (player['config'].videoID === d.videoID) {
             player.pauseVideo();
@@ -641,6 +703,9 @@ export class PlaybackComponent implements OnInit {
       //  console.log('case1')
       let listOfPlayerToKill = [];
       this.listOfPlayers.forEach(player => {
+        listOfPlayerToKill.push(player.killPlayer());
+      });
+      this.listOfPlayersJS.forEach(player => {
         listOfPlayerToKill.push(player.killPlayer());
       });
 
@@ -759,12 +824,12 @@ export class PlaybackComponent implements OnInit {
           })
 
         })
-      console.log(this.timeLineBlock);
+      //  console.log(this.timeLineBlock);
       if (this.timeLineBlock)
         this.timeLineBlock = !this.timeLineBlock;
       // console.log(this.playerConfig);
-      console.log(this.pl);
-      console.log(listOfPlayerToKill);
+      //   console.log(this.pl);
+      //  console.log(listOfPlayerToKill);
     } else {
       // console.log(this.playerConfig, this.chkItemArrEmpty(this.playerConfig));
       if (this.chkItemArrEmpty(this.pl))

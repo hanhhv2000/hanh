@@ -135,6 +135,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   hls: any;
   rtsp: any;
   mjpeg: any;
+  modeHLS: any = [];
 
   options: GridsterConfig = {
     gridType: GridType.Fit,
@@ -464,6 +465,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.model = Array(this.dashboard.length).fill('');
       this.dataPlayer = Array(this.dashboard.length).fill('');
       this.option = Array(this.dashboard.length).fill('');
+      this.modeHLS = Array(this.dashboard.length).fill('');
       this.ser.transferData('Live', true);
       this.changedOptions();
       // console.log(this.dashboard)
@@ -745,17 +747,17 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
 
 
   }
-  isMode(m: any) {
-    //  console.log(m)
+  isMode(m: any, index) {
+    // console.log(m)
     if (m === 'hls') {
-      // if (this.checkMode(this.dataPlayer, m) === 'H264')
-      //   return true;
-      // else
-      return true;
+      if (this.modeHLS[index] === 'H264')
+        return true;
+      else
+        return false;
     } else if (m === 'mjpeg')
       return false;
     else if (m === 'rtsp')
-      return false
+      return false;
   }
   checkMode(mode, d: any) {
     let tam = '';
@@ -765,11 +767,11 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
           tam = d.output.hls.config.codec
         }
         break;
-      case 'mjpeg':
-        if (d.output.mjpeg.enable === 1 && d.output.mjpeg.status === 1 && d.output.mjpeg.link !== '') {
-          tam = d.output.mjpeg.link
-        }
-        break;
+      // case 'mjpeg':
+      //   if (d.output.mjpeg.enable === 1 && d.output.mjpeg.status === 1 && d.output.mjpeg.link !== '') {
+      //     tam = d.output.mjpeg.link
+      //   }
+      //   break;
     }
     return tam;
 
@@ -783,11 +785,17 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     } else {
       var item = JSON.parse(ev.dataTransfer.getData("item"));
       this.dataPlayer[target.idx] = item;
+      let resultCheck = this.checkLiveLink(item);
       // if (item.output.hls.enable && item.output.hls.status == CameraStatusEnum.running) {
       setTimeout(() => {
         // this.option = 'hls'
-        this.option[target.idx] = 'hls';
-        this.statusModel[target.idx] = 'hls';
+        this.option[target.idx] = resultCheck;
+        this.statusModel[target.idx] = resultCheck;
+        if (resultCheck == 'hls')
+          this.modeHLS[target.idx] = this.checkMode('hls', item);
+        else
+          this.modeHLS[target.idx] = resultCheck;
+        // console.log(this.modeHLS);
         this.addItemAll(item, this.option[target.idx], target.idx);
         this.ccid.listOfCurrentCCID.push(item.cameraId);
       }, 100);
@@ -797,14 +805,23 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   addItemAll(item, d, index) {
     this.option[index] = d;
     this.statusModel[index] = d;
+    if (d == 'hls')
+      this.modeHLS[index] = this.checkMode('hls', item);
+    else
+      this.modeHLS[index] = d;
     this.checkModel(item, index);
     this.addItem(item, index, d);
   }
-  checkHls265(item: any) {
-    if (item.output.hls.config.codec == 'H264') {
+  checkLiveLink(item: any) {
+    // let tam:any = item.output;
+    if (item.output.hls.enable == 1 && item.output.hls.status == 1) {
       return 'hls';
-    } else
+    } else if (item.output.mjpeg.enable == 1 && item.output.mjpeg.status == 1)
       return 'mjpeg';
+    else if (item.output.rtsp.enable == 1 && item.output.rtsp.status == 1)
+      return 'rtsp';
+    else
+      return 'ws';
   }
   checkModel(item: any, index: number) {
     let tam: any = [];

@@ -158,8 +158,10 @@ legend.scheduler-border {
 
 legend.chon {
     width: inherit;
-    /* Or auto */
     padding: 0 5px;
-    /* To give a bit of padding on the left and right */
     border-bottom: none;
+}
+
+span.label.label-warning {
+    margin-right: 0px;
 }
