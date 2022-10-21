@@ -729,6 +729,13 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     if (a.byteLength !== b.byteLength) return false;
     return a.every((val, i) => val === b[i]);
   }
+  getCurrentTime()
+  {
+    if(this.canvasAfterReady!=null)
+    return this.canvasAfterReady.currentTime();
+    else
+    return 0;
+  }
   //EVENT LISTENERS
   videoEnded() {
     let self = this;
