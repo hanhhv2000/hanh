@@ -9,7 +9,7 @@ import { SidebarComponent } from './sidebar/sidebar.component';
 import { ClarityModule } from '@clr/angular';
 import { ConfirmComponent } from './confirm/confirm.component';
 import { ModalModule } from 'angular-custom-modal';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SidebarNavComponent } from './sidebar-nav/sidebar-nav.component';
 import { LayoutComponent } from './modal/layout/layout.component';
 import { ClrDialogModule } from 'clr-dialog';
@@ -39,6 +39,8 @@ import { SequenceAppChildComponent } from './modal/sequence-app-child/sequence-a
 import { IvmsplayerVideoJSComponent } from './ivmsplayer_videojs/ivmsplayer_videojs.component';
 import { SidebarplaybackComponent } from './playback/sidebarplayback/sidebarplayback.component';
 import { PlaybackTimelineComponent } from './playback-timeline/playback-timeline.component';
+// import { DashboardModule } from '../pages/dashboard/dashboard.module';
+import { GridsterModule } from 'angular-gridster2';
 
 
 ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, userIcon, boltIcon,
@@ -55,7 +57,8 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     SidebarplaybackComponent, PlaybackTimelineComponent
   ],
   imports: [
-    CommonModule, FlexLayoutModule, RouterModule, ClarityModule, ModalModule, FormsModule, ClrDialogModule, NgxVideoTimelineModule
+    CommonModule, FlexLayoutModule, RouterModule, ClarityModule, ModalModule, FormsModule, ClrDialogModule
+    , NgxVideoTimelineModule, ReactiveFormsModule, GridsterModule
     //  CoreModule
   ],
   exports: [

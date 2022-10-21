@@ -1,5 +1,5 @@
 import { Component, ElementRef, EventEmitter, Input, NgZone, OnInit, Output, QueryList, ViewChild, ViewChildren, ViewEncapsulation } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup } from '@angular/forms';
 import * as moment from 'moment';
 import { Subscription } from 'rxjs';
 import { ShareDataService } from 'src/app/pages/share-data.service';
@@ -41,9 +41,15 @@ export class PlaybackTimelineComponent implements OnInit {
   timeLineStatus = false;
   TIME_DURATION = 1500;
   sig = '';
-
+  unionForm: FormGroup;
   private subscription: Subscription;
-  constructor(private zone: NgZone, private sharedData: ShareDataService) { }
+  constructor(private fb: FormBuilder, private zone: NgZone, private sharedData: ShareDataService) {
+    this.unionForm = this.fb.group({
+      datePicker: ['', []],
+      displayTimeLabel: ['', []],
+      // matKhauMoi2: [''],
+    });
+  }
   emitChangeValue() {
     this.dataChange.emit({
       currentTimePick: this.displayTimeLabel,

@@ -13,7 +13,7 @@ import { NgFloatingActionMenuModule } from 'ng-floating-action-menu';
 import { PlaybackComponent } from './playback/playback.component';
 import { DonviComponent } from './quantri/donvi/donvi.component';
 import { VaitroComponent } from './quantri/vaitro/vaitro.component';
-import { ClarityModule } from '@clr/angular';
+import { ClarityModule, ClrFormsModule } from '@clr/angular';
 
 import {
   ClarityIcons, homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, usersIcon,
@@ -97,7 +97,8 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     NgFloatingActionMenuModule,
     ClarityModule,
     ClrDialogModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    ClrFormsModule
   ],
   exports: [
     VaitroComponent, CapnhatQuyenComponent, CapnhatQuyenComponent,

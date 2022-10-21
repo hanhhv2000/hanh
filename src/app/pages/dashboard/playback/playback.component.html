@@ -28,12 +28,12 @@
         </gridster-item>
     </gridster>
 </div>
-<div fxLayout="row" fxLayoutAlign="start center" class="canvas-box">
-    <!-- <ngx-video-timeline class="canvas" [playTime]="playTime" [isPlayClick]="isPlayClick" [videoCells]="videoCells"
+<!-- <div fxLayout="row" fxLayoutAlign="start center" class="canvas-box"> -->
+<!-- <ngx-video-timeline class="canvas" [playTime]="playTime" [isPlayClick]="isPlayClick" [videoCells]="videoCells"
         [startTimeThreshold]="startTimeThreshold" [endTimeThreshold]="endTimeThreshold" [canvasHeight]="canvasHeight"
         [speed]="speed" (playClick)="onPlayClick($event)"> [ngClass]="{'timelineBlock': timeLineBlock === true}"
     </ngx-video-timeline> -->
-    <app-playback-timeline #playBack (dataChange)="onFiredata($event)" [step]="STEP_TIME"></app-playback-timeline>
-</div>
+<app-playback-timeline #playBack (dataChange)="onFiredata($event)" [step]="STEP_TIME"></app-playback-timeline>
+<!-- </div> -->
 
 <notifier-container></notifier-container>

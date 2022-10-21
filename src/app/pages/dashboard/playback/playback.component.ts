@@ -64,8 +64,6 @@ export class PlaybackComponent implements OnInit {
   box: any;
   strAlarm: any = [];
   CameraID: string = '';
-
-
   speed: number;
   canvasHeight: number;
   startTimeThreshold: number | string | Date;
@@ -360,35 +358,36 @@ export class PlaybackComponent implements OnInit {
       this.options.api.optionsChanged();
     }
   }
-  isMode(m: any, index) {
+  isMode(index) {
     // console.log(m)
-    if (m === 'hls') {
-      if (this.modeHLS[index] === 'H264')
-        return true;
-      else
-        return false;
-    }
-    // } else if (m === 'mjpeg')
-    //   return false;
-    // else if (m === 'rtsp')
-    //   return false;
+    // if (m === 'hls') {
+    if (this.modeHLS[index] === 'H264')
+      return true;
+    else
+      return false;
+    // }
+
   }
   drop(ev, target) {
     ev.preventDefault();
     var item = JSON.parse(ev.dataTransfer.getData("item"));
-    this.modeHLS[target.idx] = item.output.hls.config.codec;
-    //  setTimeout(() => {
-    this.addItem(item, target.idx);
-    this.ccid.listOfCurrentCCID[target.idx] = (item.cameraId);
-    this.refreshBtnResize(item.cameraId);
-    //  }, 100);
+    // console.log(item);
+    if (item.output.file.enable == 1) {
+      this.modeHLS[target.idx] = item.output.file.config.codec;
+      this.addItem(item, target.idx);
+      this.ccid.listOfCurrentCCID[target.idx] = (item.cameraId);
+      this.refreshBtnResize(item.cameraId);
+    }
+    else {
+      this.ser.showInfo('Camera: ' + item.cameraId + ' không có file playback !')
+    }
   }
   async addItem(item, index) {
     let Id = item['cameraId'];
-    console.log(item)
+    //  console.log(item)
     if (this.isNewItem(item)) {
       await this.refreshFileCamList(Id);
-      console.log(this.FileCamList, Id);
+      //   console.log(this.FileCamList, Id);
       if (typeof this.FileCamList !== undefined && this.FileCamList !== null && this.FileCamList.video_id !== undefined) {
         await this.refreshFileVideoList(Id, this.FileCamList.video_id);
         if (this.linkVideoCam !== '') {
@@ -443,7 +442,7 @@ export class PlaybackComponent implements OnInit {
       this.playerConfig.splice(index, 1, '');
       //  console.log(this.FileCamList)
       await this.refreshFileCamList(cam.videoID);
-      console.log(this.FileCamList);
+      // console.log(this.FileCamList);
       if (this.FileCamList !== null) {
         await this.refreshFileVideoList(cam.videoID, this.FileCamList.video_id);
         if (this.linkVideoCam !== '') {
@@ -496,22 +495,23 @@ export class PlaybackComponent implements OnInit {
   }
   onPlay(): void {
     if (this.chkItemArrEmpty(this.playerConfig)) {
-      //  if (this.elementBtn.children[0].shape === 'play') {
-      this.listOfPlayers.forEach(player => {
-        this.playerConfig.forEach(d => {
-          if (player['config'].videoID === d.videoID) {
-            if (!player.getPlayerStatus())
-              player.playVideo();
-          }
-        })
-      });
-      this.listOfPlayersJS.forEach(player => {
-        this.playerConfig.forEach(d => {
-          if (player['config'].videoID === d.videoID) {
-            if (!player.getPlayerStatus())
-              player.playVideo();
-          }
-        })
+      this.playerConfig.forEach((d, idx) => {
+        if (this.modeHLS[idx] == 'H264') {
+          this.listOfPlayersJS.forEach(player => {
+            if (player['config'].videoID === d.videoID) {
+              if (player.getPlayerStatus())
+                player.playVideo();
+            }
+          })
+        }
+        else
+          this.listOfPlayers.forEach(player => {
+            // this.playerConfig.forEach(d => {
+            if (player['config'].videoID === d.videoID) {
+              if (!player.getPlayerStatus())
+                player.playVideo();
+            }
+          })
       });
 
     }
@@ -525,22 +525,26 @@ export class PlaybackComponent implements OnInit {
   onPause(): void {
     this.isPlayClick = false;
     if (this.chkItemArrEmpty(this.playerConfig)) {
-      this.listOfPlayers.forEach(player => {
-        this.playerConfig.forEach(d => {
-          if (player['config'].videoID === d.videoID) {
-            if (player.getPlayerStatus())
-              player.pauseVideo();
-          }
-        })
-      })
-      this.listOfPlayersJS.forEach(player => {
-        this.playerConfig.forEach(d => {
-          if (player['config'].videoID === d.videoID) {
-            if (player.getPlayerStatus())
-              player.pauseVideo();
-          }
-        })
-      })
+      // this.listOfPlayers.forEach(player => {
+      this.playerConfig.forEach((d, idx) => {
+        if (this.modeHLS[idx] == 'H264') {
+          this.listOfPlayersJS.forEach(player => {
+            if (player['config'].videoID === d.videoID) {
+              if (!player.getPlayerStatus())
+                player.pauseVideo();
+            }
+          });
+        }
+        else {
+          this.listOfPlayers.forEach(player => {
+            // this.playerConfig.forEach(d => {
+            if (player['config'].videoID === d.videoID) {
+              if (player.getPlayerStatus())
+                player.pauseVideo();
+            }
+          })
+        }
+      });
     }
     else
       this.toast.info("Camera chưa được thêm vào dashboard", 'Thông báo', {
@@ -549,41 +553,46 @@ export class PlaybackComponent implements OnInit {
   }
   onForward(): void {
     if (this.chkItemArrEmpty(this.playerConfig)) {
-      console.log(this.playerConfig);
-      this.listOfPlayers.forEach(player => {
-        this.playerConfig.forEach(d => {
-          if (player['config'].videoID === d.videoID) {
-            //  console.log(d.videoID, d.start_time, new Date(d.start_time), d.end_time, new Date(d.end_time))
-            if (player.getPlayerStatus()) {
-              if (this.STEP_TIME + player.currentTime * 0.001 < (d.end_time - d.start_time) * 0.001) {
-                //  console.log(player.currentTime)
-                player.seekTime(this.STEP_TIME + player.currentTime * 0.001);
-              } else
-                player.currentTime = 0;
-            } else
-              this.toast.info("Camera chưa được kích hoạt!", 'Thông báo', {
-                tapToDismiss: true
-              });
-          }
-        })
-      });
-      this.listOfPlayersJS.forEach(player => {
-        this.playerConfig.forEach(d => {
-          if (player['config'].videoID === d.videoID) {
-            //  console.log(d.videoID, d.start_time, new Date(d.start_time), d.end_time, new Date(d.end_time))
-            if (player.getPlayerStatus()) {
-              if (this.STEP_TIME + player.currentTime * 0.001 < (d.end_time - d.start_time) * 0.001) {
-                //  console.log(player.currentTime)
-                player.seekTime(this.STEP_TIME + player.currentTime * 0.001);
-              } else
-                player.currentTime = 0;
-            } else
-              this.toast.info("Camera chưa được kích hoạt!", 'Thông báo', {
-                tapToDismiss: true
-              });
-          }
-        })
-      });
+      // console.log(this.playerConfig);
+      // try {
+      this.playerConfig.forEach((d, idx) => {
+        if (this.modeHLS[idx] == 'H264') {
+          this.listOfPlayersJS.forEach(player => {
+            if (player['config'].videoID === d.videoID) {
+              if (!player.getPlayerStatus()) {
+                let testTime = player.getCurrentTime();
+                console.log(this.STEP_TIME + testTime, (d.end_time - d.start_time) * 0.001)
+                if (this.STEP_TIME + testTime < (d.end_time - d.start_time) * 0.001) {
+                  player.seekTime(this.STEP_TIME + testTime);
+                } else
+                  testTime = 0;
+
+              } else {
+                this.toast.info("Camera chưa được kích hoạt!", 'Thông báo', {
+                  tapToDismiss: true
+                });
+              }
+            }
+          })
+        }
+        else {
+          this.listOfPlayers.forEach(player => {
+            if (player['config'].videoID === d.videoID) {
+              if (player.getPlayerStatus()) {
+                let currentTime = player.getCurrentTime();
+                if (this.STEP_TIME + currentTime * 0.001 < (d.end_time - d.start_time) * 0.001) {
+                  player.seekTime(this.STEP_TIME + currentTime * 0.001);
+                } else
+                  currentTime = 0;
+              } else {
+                this.toast.info("Camera chưa được kích hoạt!", 'Thông báo', {
+                  tapToDismiss: true
+                });
+              }
+            }
+          })
+        }
+      })
     }
     else
       this.toast.info("Camera chưa được thêm vào dashboard", 'Thông báo', {
@@ -592,39 +601,45 @@ export class PlaybackComponent implements OnInit {
   }
   onReverse(): void {
     if (this.chkItemArrEmpty(this.playerConfig)) {
-      this.listOfPlayers.forEach(player => {
-        this.playerConfig.forEach(d => {
-          if (player['config'].videoID === d.videoID) {
-            //  console.log(d.videoID, d.start_time, new Date(d.start_time), d.end_time, new Date(d.end_time))
-            if (player.getPlayerStatus()) {
-              if (player.currentTime * 0.001 - this.STEP_TIME > this.STEP_TIME) {
-                // console.log(player.currentTime)
-                player.seekTime(player.currentTime * 0.001 - this.STEP_TIME);
+      // this.listOfPlayers.forEach(player => {
+      this.playerConfig.forEach((d, idx) => {
+        if (this.modeHLS[idx] == 'H264') {
+          this.listOfPlayersJS.forEach(player => {
+            if (player['config'].videoID === d.videoID) {
+              //  console.log(player.getCurrentTime());
+              let currentTime = player.getCurrentTime();
+              console.log(player.getCurrentTime(), currentTime - this.STEP_TIME)
+              if (!player.getPlayerStatus()) {
+                if (currentTime - this.STEP_TIME > this.STEP_TIME) {
+                  player.seekTime(currentTime - this.STEP_TIME);
+                } else
+                  currentTime = 0;
               } else
-                player.currentTime = 0;
-            } else
-              this.toast.info("Camera chưa được kích hoạt!", 'Thông báo', {
-                tapToDismiss: true
-              });
-          }
-        })
-      });
-      this.listOfPlayersJS.forEach(player => {
-        this.playerConfig.forEach(d => {
-          if (player['config'].videoID === d.videoID) {
-            //  console.log(d.videoID, d.start_time, new Date(d.start_time), d.end_time, new Date(d.end_time))
-            if (player.getPlayerStatus()) {
-              if (player.currentTime * 0.001 - this.STEP_TIME > this.STEP_TIME) {
-                // console.log(player.currentTime)
-                player.seekTime(player.currentTime * 0.001 - this.STEP_TIME);
+                this.toast.info("Camera chưa được kích hoạt!", 'Thông báo', {
+                  tapToDismiss: true
+                });
+            }
+          })
+        }
+        else {
+          this.listOfPlayers.forEach(player => {
+            // this.playerConfig.forEach(d => {
+            if (player['config'].videoID === d.videoID) {
+              //  console.log(d.videoID, d.start_time, new Date(d.start_time), d.end_time, new Date(d.end_time))
+              if (player.getPlayerStatus()) {
+                let timeCurrent = player.getCurrentTime();
+                if (timeCurrent * 0.001 - this.STEP_TIME > this.STEP_TIME) {
+                  // console.log(player.currentTime)
+                  player.seekTime(timeCurrent * 0.001 - this.STEP_TIME);
+                } else
+                  timeCurrent = 0;
               } else
-                player.currentTime = 0;
-            } else
-              this.toast.info("Camera chưa được kích hoạt!", 'Thông báo', {
-                tapToDismiss: true
-              });
-          }
-        })
+                this.toast.info("Camera chưa được kích hoạt!", 'Thông báo', {
+                  tapToDismiss: true
+                });
+            }
+          });
+        }
       });
     }
     else
@@ -641,23 +656,27 @@ export class PlaybackComponent implements OnInit {
   }
   onRemoveVideo(): void {
     if (this.chkItemArrEmpty(this.playerConfig)) {
-      this.listOfPlayers.forEach(player => {
-        this.playerConfig.forEach((d, idx) => {
-          if (player['config'].videoID === d.videoID) {
-            player.pauseVideo();
-            this.rmClick(idx);
-          }
-        })
+      // this.listOfPlayers.forEach(player => {
+      this.playerConfig.forEach((d, idx) => {
+        if (this.modeHLS[idx] == 'H264') {
+          this.listOfPlayersJS.forEach(player => {
+            if (player['config'].videoID === d.videoID) {
+              if (!player.getPlayerStatus())
+                player.pauseVideo();
+              this.rmClick(idx);
+            }
+          })
+        }
+        else {
+          this.listOfPlayers.forEach(player => {
+            if (player['config'].videoID === d.videoID) {
+              if (player.getPlayerStatus())
+                player.pauseVideo();
+              this.rmClick(idx);
+            }
+          });
+        }
       });
-      this.listOfPlayersJS.forEach(player => {
-        this.playerConfig.forEach((d, idx) => {
-          if (player['config'].videoID === d.videoID) {
-            player.pauseVideo();
-            this.rmClick(idx);
-          }
-        })
-      });
-      // this.refreshBtn();
     }
     else {
       if (this.chkItemArrEmpty(this.pl)) {

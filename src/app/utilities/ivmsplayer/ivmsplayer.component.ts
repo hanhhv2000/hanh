@@ -85,7 +85,7 @@ export class IvmsplayerComponent implements OnInit {
   private initSetup = false
   private fps
   private fpsCounter = 0;
-  public currentTime = 0;
+  private currentTime = 0;
   private cssStringVar = null
   private isRecording = false
   private frameRecevingTime = null
@@ -562,6 +562,10 @@ export class IvmsplayerComponent implements OnInit {
     } else {
       return true
     }
+  }
+  getCurrentTime()
+  {
+    return this.currentTime;
   }
   uiAndLibsBinding() {
     this.canvas = document.getElementById(this.config.videoID);
