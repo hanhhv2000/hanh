@@ -176,12 +176,7 @@ export class CapnhatServerComponent implements OnInit {
     // this.getColorClass();
     //  console.log(this.options);
   }
-  // async refresh_Org() {
-  //   const res = await this.api.getAllOrganizations();
-  //   console.log(res);
-  //   this.orgList = res.data;
 
-  // }
   selectedFormGroup() {
 
   }

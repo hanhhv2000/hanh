@@ -1,44 +1,6 @@
-<!-- <div class="range"> -->
-<div class="content-container">
-  <div class="content-area">
+<div class="range">
 
-    <!-- <form clrForm [formGroup]="unionForm"> -->
-    <div class="clr-row">
-      <div class="clr-col-sm-12 clr-col-md-6">
-        <!-- <span>clr-col-sm-12 clr-col-md-6</span> -->
-        <span class="label">Austin</span>
-        <!-- <clr-date-container>
-            <label>Basic Demo</label>
-            <input type="date" clrDate formControlName="datePicker" (ngModelChange)="datePickChange()">
-          </clr-date-container> -->
-      </div>
-      <!-- <clr-input-container class="clr-col-sm-12 clr-col-md-6">
-          <label>My name</label>
-          <input clrInput name="displayTimeLabel" formControlName="displayTimeLabel" />
-        </clr-input-container> -->
-      <!-- <div class="btn-group btn-icon clr-col-12 clr-col-md-6">
-          <button class="btn" (click)="onReverse();" title="Dịch chuyển thời gian video về trước : {{step}} giây">
-            <cds-icon shape="angle-double" status="info" solid style="transform: rotate(270deg);"></cds-icon>
-          </button>
-          <button class="btn" (click)="onPlay();" title="Xem các video">
-            <cds-icon shape="play" status="success" solid></cds-icon>
-          </button>
-          <button class="btn" (click)="onPause();" title="Dừng các video">
-            <cds-icon shape="pause" status="info" solid></cds-icon>
-          </button>
-          <button class="btn" (click)="onRemoveVideo();" title="Xóa các video">
-            <cds-icon shape="trash" status="danger" solid></cds-icon>
-          </button>
-          <button class="btn" (click)="onForward();" title="Dịch chuyển thời gian video về sau : {{step}} giây">
-            <cds-icon shape="angle-double" status="info" style="transform: rotate(90deg);" solid></cds-icon>
-          </button>
-
-        </div> -->
-    </div>
-    <!-- </form> -->
-  </div>
-</div>
-<!-- <table style="font-size: 10px; width:100%;">
+  <table style="font-size: 10px; width:100%;">
     <tbody #tableBody style="width:100%;">
       <tr>
         <td style="width:5%;">
@@ -86,8 +48,8 @@
       </tr>
 
     </tbody>
-  </table> -->
-<!-- <div fxLayout="row">
+  </table>
+  <!-- <div fxLayout="row">
     <clr-date-container>
       <label>Date</label>
       <input type="date" (clrDateChange)="datePickChange()" id="datePicker" [(ngModel)]='currentDatePick' clrDate />
@@ -117,14 +79,14 @@
       </div>
     </clr-button-container>
   </div> -->
-<!-- <div class="clr-row" style="height: 65px;"> -->
-<!-- <div id="timeLineContainer">
+  <!-- <div class="clr-row" style="height: 65px;"> -->
+  <div id="timeLineContainer">
     <span (click)="goDate('previous')" class="dateNavBtn">&#8249;</span>
-   
+
     <div #timeline id="timeLine">
       <input (wheel)="slideOnWheel($event)" [(ngModel)]="currentTimePick" (change)="timePickChange($event)" id="myrange"
         type="range" min="-1" max="24" step="0.1" [disabled]="timeLineStatus">
-     
+
       <div #tick class="ticks">
         <span style="visibility: hidden;" class="tick">-0.1</span>
         <span class="tick N0">0</span>
@@ -156,7 +118,7 @@
     </div>
 
     <span (click)="goDate('next')" class="dateNavBtn">&#8250;</span>
-    
+
   </div>
- 
-</div> -->
+
+</div>

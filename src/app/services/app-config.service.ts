@@ -10,6 +10,7 @@ export class AppConfigService {
   enableRestartHlsOnScheduler: boolean;
   appTitle: string;
   customerName: string;
+  primaryColor: string;
 
   load() {
     return new Promise((resolve, reject) => {
@@ -23,6 +24,7 @@ export class AppConfigService {
         this.enableRestartHlsOnScheduler = config.enableRestartHlsOnScheduler;
         this.appTitle = config.appTitle;
         this.customerName = config.customerName;
+        this.primaryColor = config.primaryColor;
         resolve(this);
       };
       req.send();

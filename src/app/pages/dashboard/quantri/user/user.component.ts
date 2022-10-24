@@ -53,6 +53,7 @@ export class UserComponent implements OnInit {
   async refreshUsers() {
     if (this.chkVaitroQuyen('user_select_multiple')) {
       const res = await this.api.getAllUsers(false);
+      console.log(res.data)
       if (res.code == 1) {
         // this.data = res.data;
         let unq: any = [] = res.data;

@@ -5,6 +5,7 @@ import * as moment from 'moment';
 import fixWebmDuration from "fix-webm-duration";
 declare var videojs: any;
 declare var Panzoom
+import { AppConfigService } from '../../services/app-config.service';
 
 @Component({
   selector: 'app-ivmsplayer-videojs',
@@ -97,8 +98,9 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   private playtimeNumber = 0;
   private playtimeCounter = null;
   private defaultRefreshPlayerTime = 3600000;
+  listOfSVG: string[];
 
-  constructor(private el: ElementRef, private zone: NgZone, public host: ElementRef<HTMLElement>) { }
+  constructor(public appConfig:AppConfigService,private el: ElementRef, private zone: NgZone, public host: ElementRef<HTMLElement>) { }
 
   refreshPlayer() {
     console.log('Player has run over ' + this.defaultRefreshPlayerTime)
@@ -153,16 +155,16 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       display: flex;
       margin-right: 20px;
       text-align: center;
-      color: #4deeea;
+      color: ${this.appConfig.primaryColor};
     }
     .${this.config.videoID}-speed-list li {
-      color: #4deeea;
+      color: ${this.appConfig.primaryColor};
       padding: 5px;
       cursor: pointer;
     }
     .${this.config.videoID}-speed-list li:hover,
     .${this.config.videoID}-speed-list li.${this.config.videoID}-active {
-      color: #4deeea;
+      color: ${this.appConfig.primaryColor};
       font-weight: bold;
     }
     .${this.config.videoID}-time {
@@ -269,7 +271,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       width:25px;
       padding-top: 5px;
       padding-bottom: 5px;
-      border: solid 1px #4deeea;
+      border: solid 1px ${this.appConfig.primaryColor};
       border-radius:15px;
     }
     .${this.config.videoID}-player-zoom-btns div{
@@ -279,7 +281,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       height:33%;
       font-weight: bold;
       font-size: 0.8rem;
-      color: #4deeea;
+      color: ${this.appConfig.primaryColor};
     }  
     .${this.config.videoID}-player:fullscreen {
       padding-bottom: 100vh;
@@ -484,6 +486,11 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       height: ${this.controlIconSize};  
       cursor: pointer;
     }
+    #${this.config.videoID}-record-btn-svg
+    {
+      width: ${this.controlIconSize};
+      height: ${this.controlIconSize};  
+    }
     .${this.config.videoID}-record-btn-blink {
       animation: ${this.config.videoID}-record-btn-blink-animation 1s steps(5, start) infinite;
       -webkit-animation: ${this.config.videoID}-record-btn-blink-animation 1s steps(5, start) infinite;
@@ -515,7 +522,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     .${this.config.videoID}-play-btn:after {
       content: "";
       position: absolute;
-      background: #4deeea;
+      background: ${this.appConfig.primaryColor};
       width: 100%;
       height: 100%;
       top: 0;
@@ -569,6 +576,14 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     }
   }
   uiAndLibsBinding() {
+    this.listOfSVG = [
+      `${this.config.videoID}-record-btn-svg`,
+      `${this.config.videoID}-reset-btn-svg`,
+      `${this.config.videoID}-snapshot-btn-svg`,
+      `${this.config.videoID}-download-btn-svg`,
+      `${this.config.videoID}-ptzSwitchBtn-svg`,
+      `${this.config.videoID}-fullscreenBtn-svg`
+    ]
     let self = this
     this.panzoom = Panzoom(document.getElementById(`${this.config.videoID}`), {
       panOnlyWhenZoomed: true,
@@ -602,8 +617,26 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     setTimeout(() => {
       this.speedBtns = document.querySelectorAll(`.${this.config.videoID}-speed-item`);
     }, 1000);
+    for(let i=0; i<this.listOfSVG.length; ++i)
+    {
+      this.coloringSVG(this.listOfSVG[i])
+    }  
   }
 
+  coloringSVG(id)
+  {
+    try {
+      let self =this;
+      let svg = document.getElementById(id) as HTMLObjectElement
+      svg.addEventListener("load", function () {
+        var doc = this.getSVGDocument();
+        var rect = doc.querySelector("g"); // suppose our image contains a <rect>
+        rect.setAttribute("fill", self.appConfig.primaryColor);
+      });      
+    } catch (error) {
+      
+    }
+  }
   ngAfterViewInit() {
     this.styleSetup();
     this.uiAndLibsBinding();

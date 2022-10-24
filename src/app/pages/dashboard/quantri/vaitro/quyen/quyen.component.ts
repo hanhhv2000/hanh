@@ -30,8 +30,9 @@ export class QuyenComponent implements OnInit {
   async refresh_Per() {
     const res = await this.api.getAllPermissions();
     console.log(res);
-    this.perName = res['data'];
-
+    this.perName = res.data;
+    //CoreAPI
+    this.perName = res.data.filter(i => i.includes(i.permissionId.indexOf('CoreAPI') !== -1))
   }
   async deletePer(perId: any) {
     try {
@@ -40,6 +41,8 @@ export class QuyenComponent implements OnInit {
         this.toast.success('Xóa thành công quyền: ' + perId, 'Thông báo', {
           tapToDismiss: true
         });
+      } else {
+        this.ser.showWarn('Xóa không thành công, ' + res.msg)
       }
     }
     catch (e) {
@@ -96,7 +99,8 @@ export class QuyenComponent implements OnInit {
       this.dialogResult = result;
       console.log(result);
       if (t == XacnhanComponent) {
-        this.deletePer(s);
+        if (result)
+          this.deletePer(s);
       }
       if (this.dialogResult) {
         this.refresh_Per();

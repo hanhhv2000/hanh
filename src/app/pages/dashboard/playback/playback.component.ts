@@ -155,12 +155,26 @@ export class PlaybackComponent implements OnInit {
     for (let i = 0; i < this.pl.length; i++) {
       //  this.pl.every((d, idx) => {
       if (this.pl[i] === '') {
-        this.addItem(item, i);
-        this.refreshBtnResize(item.cameraId);
+        // this.addItem(item, i);
+        // this.refreshBtnResize(item.cameraId);
+        this.checkAndAddPlayer(item, i);
         break;
       }
     }
   }
+  checkAndAddPlayer(item, index) {
+    if (item.output.file.enable == 1) {
+      this.modeHLS[index] = item.output.file.config.codec;
+      this.addItem(item, index);
+      this.ccid.listOfCurrentCCID[index] = (item.cameraId);
+      this.refreshBtnResize(item.cameraId);
+    }
+    else {
+      this.ser.showInfo('Camera: ' + item.cameraId + ' không có file playback !')
+    }
+
+  }
+
   public refreshFileCamList(Id: string) {
     this.FileCamList = [];
     return new Promise(async resolve => {
@@ -359,8 +373,6 @@ export class PlaybackComponent implements OnInit {
     }
   }
   isMode(index) {
-    // console.log(m)
-    // if (m === 'hls') {
     if (this.modeHLS[index] === 'H264')
       return true;
     else
@@ -371,16 +383,17 @@ export class PlaybackComponent implements OnInit {
   drop(ev, target) {
     ev.preventDefault();
     var item = JSON.parse(ev.dataTransfer.getData("item"));
-    // console.log(item);
-    if (item.output.file.enable == 1) {
-      this.modeHLS[target.idx] = item.output.file.config.codec;
-      this.addItem(item, target.idx);
-      this.ccid.listOfCurrentCCID[target.idx] = (item.cameraId);
-      this.refreshBtnResize(item.cameraId);
-    }
-    else {
-      this.ser.showInfo('Camera: ' + item.cameraId + ' không có file playback !')
-    }
+    console.log(item);
+    this.checkAndAddPlayer(item, target.idx);
+    // if (item.output.file.enable == 1) {
+    //   this.modeHLS[target.idx] = item.output.file.config.codec;
+    //   this.addItem(item, target.idx);
+    //   this.ccid.listOfCurrentCCID[target.idx] = (item.cameraId);
+    //   this.refreshBtnResize(item.cameraId);
+    // }
+    // else {
+    //   this.ser.showInfo('Camera: ' + item.cameraId + ' không có file playback !')
+    // }
   }
   async addItem(item, index) {
     let Id = item['cameraId'];
@@ -398,7 +411,7 @@ export class PlaybackComponent implements OnInit {
               videoName: item.cameraDescription,    //api/cameras/all?orgId=superorg
               isPlayback: true,  //false
               autoPlay: true,    //false
-              autoRestart: false, //false
+              autoRestart: true, //false
               service: 'hls',      //hls
               isPTZ: false,
               codec: item.output.hls.config.codec == undefined ? 'H264' : item.output.hls.config.codec,

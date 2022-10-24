@@ -5,6 +5,7 @@ import { setupCanvas } from '../../../assets/web-gl-render.js';
 import { bind, getFps, rendererClear } from '../../../assets/wcjs-render.js';
 import * as moment from 'moment';
 import fixWebmDuration from "fix-webm-duration";
+import { AppConfigService } from '../../services/app-config.service';
 //import { ShareDataService } from 'src/app/pages/share-data.service.js';
 declare var Panzoom
 @Component({
@@ -80,7 +81,7 @@ export class IvmsplayerComponent implements OnInit {
   private playerPlaceholder
   private ptzControlGroupLeft
   private ptzControlGroupRight
-
+  private listOfSVG
   //STATUS CONTROLLERS
   private initSetup = false
   private fps
@@ -102,7 +103,7 @@ export class IvmsplayerComponent implements OnInit {
   private playtimeCounter = null;
   private defaultRefreshPlayerTime = 3600000;
 
-  constructor(private el: ElementRef, private zone: NgZone, public host: ElementRef<HTMLElement>) { }
+  constructor(public appConfig:AppConfigService,private el: ElementRef, private zone: NgZone, public host: ElementRef<HTMLElement>) { }
 
   refreshPlayer() {
     console.log('Player has run over ' + this.defaultRefreshPlayerTime)
@@ -157,16 +158,16 @@ export class IvmsplayerComponent implements OnInit {
       display: flex;
       margin-right: 20px;
       text-align: center;
-      color: #4deeea;
+      color: ${this.appConfig.primaryColor};
     }
     .${this.config.videoID}-speed-list li {
-      color: #4deeea;
+      color: ${this.appConfig.primaryColor};
       padding: 5px;
       cursor: pointer;
     }
     .${this.config.videoID}-speed-list li:hover,
     .${this.config.videoID}-speed-list li.${this.config.videoID}-active {
-      color: #4deeea;
+      color: ${this.appConfig.primaryColor};
       font-weight: bold;
     }
     .${this.config.videoID}-time {
@@ -192,7 +193,7 @@ export class IvmsplayerComponent implements OnInit {
       height: 10px;
     }
     .${this.config.videoID}-progress-filled {
-      background-color: #a8dab5;
+      background-color: ${this.appConfig.primaryColor};
       width: 0%;
       height: 100%;
       border-radius: 6px;
@@ -261,7 +262,7 @@ export class IvmsplayerComponent implements OnInit {
       width:25px;
       padding-top: 5px;
       padding-bottom: 5px;
-      border: solid 1px #4deeea;
+      border: solid 1px ${this.appConfig.primaryColor};
       border-radius:15px;
     }
     .${this.config.videoID}-player-zoom-btns div{
@@ -271,7 +272,7 @@ export class IvmsplayerComponent implements OnInit {
       height:33%;
       font-weight: bold;
       font-size: 0.8rem;
-      color: #4deeea;
+      color: ${this.appConfig.primaryColor};
     }   
     .${this.config.videoID}-player:fullscreen {
       padding-bottom: 100vh;
@@ -472,8 +473,13 @@ export class IvmsplayerComponent implements OnInit {
     .${this.config.videoID}-record-btn
     {
       width: ${this.controlIconSize};
-      height: ${this.controlIconSize};  
+      height: ${this.controlIconSize}; 
       cursor: pointer;
+    }
+    #${this.config.videoID}-record-btn-svg
+    {
+      width: ${this.controlIconSize};
+      height: ${this.controlIconSize};  
     }
     .${this.config.videoID}-record-btn-blink {
       animation: ${this.config.videoID}-record-btn-blink-animation 1s steps(5, start) infinite;
@@ -506,7 +512,7 @@ export class IvmsplayerComponent implements OnInit {
     .${this.config.videoID}-play-btn:after {
       content: "";
       position: absolute;
-      background: #4deeea;
+      background: ${this.appConfig.primaryColor};
       width: 100%;
       height: 100%;
       top: 0;
@@ -536,7 +542,6 @@ export class IvmsplayerComponent implements OnInit {
       display: flex;
       justify-content: center;
       cursor: pointer;
-      padding-bottom: 5px;
       height:${this.controlIconSize};
       width:${this.controlIconSize};
     }
@@ -563,11 +568,18 @@ export class IvmsplayerComponent implements OnInit {
       return true
     }
   }
-  getCurrentTime()
-  {
+  getCurrentTime() {
     return this.currentTime;
   }
   uiAndLibsBinding() {
+    this.listOfSVG = [
+      `${this.config.videoID}-record-btn-svg`,
+      `${this.config.videoID}-reset-btn-svg`,
+      `${this.config.videoID}-snapshot-btn-svg`,
+      `${this.config.videoID}-download-btn-svg`,
+      `${this.config.videoID}-ptzSwitchBtn-svg`,
+      `${this.config.videoID}-fullscreenBtn-svg`
+    ]
     this.canvas = document.getElementById(this.config.videoID);
     this.panzoom = Panzoom(this.canvas, {
       panOnlyWhenZoomed: true,
@@ -610,6 +622,26 @@ export class IvmsplayerComponent implements OnInit {
     setTimeout(() => {
       this.speedBtns = document.querySelectorAll(`.${this.config.videoID}-speed-item`);
     }, 1000);
+
+    for(let i=0; i<this.listOfSVG.length; ++i)
+    {
+      this.coloringSVG(this.listOfSVG[i])
+    }  
+  }
+
+  coloringSVG(id)
+  {
+    try {
+      let self =this;
+      let svg = document.getElementById(id) as HTMLObjectElement
+      svg.addEventListener("load", function () {
+        var doc = this.getSVGDocument();
+        var rect = doc.querySelector("g"); // suppose our image contains a <rect>
+        rect.setAttribute("fill", self.appConfig.primaryColor);
+      });      
+    } catch (error) {
+      
+    }
   }
 
   ngAfterViewInit() {

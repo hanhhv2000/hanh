@@ -1,4 +1,4 @@
-input.clr-input {
+/* input.clr-input {
     background-color: #37474e;
     border-radius: .2rem;
     padding: .8rem;
@@ -11,6 +11,15 @@ input.clr-input#search {
     border-radius: .2rem;
     padding: .8rem;
     width: 15rem;
+} */
+input.clr-input {
+    max-width: 100%;
+    width: 100% !important;
+}
+
+:host::ng-deep .clr-control-container {
+    max-width: 100% !important;
+    width: 100% !important;
 }
 
 /* input.clr-toggle {
@@ -20,24 +29,58 @@ input.clr-input#search {
     width: var(--switch-width);
     height: var(--switch-height);
 } */
-
 select.clr-select {
     border-radius: .2rem;
-    padding: .2rem;
-    width: 15rem;
+    /* padding: .2rem; */
+    /* width: 8rem !important; */
+    max-width: 100%;
+    width: 100% !important;
     /* color: var(--text-color); */
 }
 
-.clr-form-compact .clr-form-control>.clr-control-label {
+/* select.clr-select {
+    border-radius: .2rem;
+    padding: .2rem;
+    width: 15rem;
+   
+} */
+:host::ng-deep option {
+    color: rgb(240, 231, 231) !important;
+    background-color: #21333b !important;
+}
+
+/* :host::ng-deep clr-checkbox-container>.clr-control-container {
+    margin-top: 5px;
+    outline: none;
+} */
+
+:host::ng-deep clr-input-container {
+    margin-top: 0.1rem !important;
+    max-width: 100%;
+    width: 100%;
+}
+
+:host::ng-deep input.clr-* {
+    width: 100% !important;
+    max-width: 100%;
+}
+
+.clr-input,
+.clr-input-wrapper {
+    max-width: 100%;
+    width: 100%;
+}
+
+/* .clr-form-compact .clr-form-control>.clr-control-label {
     min-width: 3rem;
     width: 4.5rem;
 }
 
 .clr-input-wrapper,
-/* .clr-select-wrapper, */
+.clr-select-wrapper,
 .clr-toggle-wrapper {
     max-height: none;
-}
+} */
 
 .clr-form-control-disabled,
 .clr-form-control-disabled .clr-control-label,

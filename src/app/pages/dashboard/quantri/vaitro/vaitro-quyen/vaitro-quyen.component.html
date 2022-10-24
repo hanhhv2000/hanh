@@ -36,13 +36,13 @@
             <clr-dg-detail-body>
                 <div class="limit-height">
                     <clr-datagrid>
-                        <clr-dg-column [clrDgField]="'idx'" class="width--madv">STT</clr-dg-column>
+                        <!-- <clr-dg-column [clrDgField]="'idx'" class="width--madv">STT</clr-dg-column> -->
                         <clr-dg-column [clrDgField]="'permissionId'" class="width--tendv">Mã quyền</clr-dg-column>
                         <clr-dg-column [clrDgField]="'permissionDescription'" class="width--dvcha">Tên quyền
                         </clr-dg-column>
                         <clr-dg-placeholder>Không tìm thấy dữ liệu quyền !</clr-dg-placeholder>
                         <clr-dg-row *clrDgItems="let i of detail.permissionId" [clrDgItem]="i">
-                            <clr-dg-cell class="width--madv">{{i.idx}}</clr-dg-cell>
+                            <!-- <clr-dg-cell class="width--madv">{{i.idx}}</clr-dg-cell> -->
                             <clr-dg-cell class="width--tendv">{{i.permissionId}}</clr-dg-cell>
                             <clr-dg-cell class="width--dvcha">{{i.permissionDescription}}</clr-dg-cell>
                         </clr-dg-row>

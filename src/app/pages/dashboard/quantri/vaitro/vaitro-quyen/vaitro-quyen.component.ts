@@ -82,7 +82,8 @@ export class VaitroQuyenComponent implements OnInit {
       var groups = arr.reduce(function (obj, item, index) {
         //  console.log(item.permissionId)
         obj[item.roleId] = obj[item.roleId] || [];
-        obj[item.roleId].push({ idx: index + 1, permissionId: item.permissionId, permissionDescription: item.permissionDescription });
+        // obj[item.roleId].push({ idx: index + 1, permissionId: item.permissionId, permissionDescription: item.permissionDescription });
+        obj[item.roleId].push({ permissionId: item.permissionId, permissionDescription: item.permissionDescription });
         //obj[item.roleDescription]
         return obj;
       }, {});

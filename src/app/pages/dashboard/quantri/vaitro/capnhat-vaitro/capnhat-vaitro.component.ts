@@ -1,4 +1,5 @@
 import { Component, Inject, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ClrDialogService, CLR_DIALOG_DATA } from 'clr-dialog';
 import { ToastrService } from 'ngx-toastr';
 import { ApiService } from 'src/app/services/api.service';
@@ -26,11 +27,33 @@ export class CapnhatVaitroComponent implements OnInit {
   options: number;
   permission: any = [];
   selectedpermission: any = [];
-  constructor(@Inject(CLR_DIALOG_DATA) public data, private toast: ToastrService, private api: ApiService, private _clrDialogService: ClrDialogService) {
+  selectedPer: any = [];
+  vaitroForm: FormGroup;
+  constructor(private fb: FormBuilder, @Inject(CLR_DIALOG_DATA) public data, private toast: ToastrService, private api: ApiService, private _clrDialogService: ClrDialogService) {
     this.content = data.content;
+    this.vaitroForm = this.fb.group({
+      maVaitro: ['', [
+        Validators.required,
+        Validators.minLength(3),
+        Validators.maxLength(24)
+      ]],
+      tenVaitro: ['', [
+        Validators.required,
+        // Validators.minLength(3),
+        Validators.maxLength(45)
+      ]],
+      isDefault: ['', [
+        // Validators.required,
+        // Validators.minLength(4),
+        // Validators.maxLength(45),
+        // passwordMatchValidator('password')
+      ]],
+    })
+
   }
 
   ngOnInit(): void {
+    console.log(this.content);
     if (this.content.data.length === 0) {
       this.title = this.content.title;
       this.shapeTitle = this.content.shapeTitle;
@@ -38,85 +61,74 @@ export class CapnhatVaitroComponent implements OnInit {
       this.shape = this.content.shape;
       // this.status = 'không hoạt động';
       this.quyen = 'false';
-      this.options = 1;
-      this.selected = {
-        maVaitro: '',
-        tenVaitro: '',
-        isDefault: '',
-        permission: ''
-      }
+      this.vaitroForm.controls.maVaitro.setValue('');
+      this.vaitroForm.controls.tenVaitro.setValue('');
+      this.selectedPer = [];
+
+      // this.options = 1;
+      // this.selected = {
+      //   maVaitro: '',
+      //   tenVaitro: '',
+      //   isDefault: '',
+      //   permission: ''
+      // }
     } else {
       this.title = this.content.title;
       this.shapeTitle = this.content.shapeTitle;
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
-      this.quyen = 'disabled'
+      this.quyen = 'disabled';
+      this.vaitroForm.get('maVaitro').disable();
       // this.permission = this.content.data.permissionId;
+      this.vaitroForm.controls.maVaitro.setValue(this.content.data.roleId);
+      this.vaitroForm.controls.tenVaitro.setValue(this.content.data.roleDescription);
+      this.selectedPer = this.content.data.permissionId;
 
-      this.selected = {
-        maVaitro: this.content.data.roleId,
-        tenVaitro: this.content.data.roleDescription,
-        isDefault: this.content.data.isDefault,
-        permission: this.content.data.permissionId
-        // kieu: this.content.data.assetType == null ? null : this.content.data.assetType,
-        // vido: this.content.data.lat == null ? null : this.content.data.lat,
-      }
-      this.options = this.selected.isDefault;
-      //  console.log(this.options);
+
     }
   }
   async setData() {
 
     let res: any;
-    let is = this.options === 1 ? true : false;
+    let ma = this.vaitroForm.controls.maVaitro.value;
+    let ten = this.vaitroForm.controls.tenVaitro.value;
+    let selected_Per: any = [];
+    let str = this.onchkData();
 
-    if (this.selectedpermission.length == 0 && this.selected.permission.length > 0)
-      this.selected.permission.forEach(d => {
-        this.selectedpermission.push(d.permissionId)
+
+    if (str == '') {
+      this.selectedpermission.forEach(d => {
+        selected_Per.push(d.permissionId);
       });
-    //  console.log(this.selected.permission, this.selected.maVaitro, this.selected.tenVaitro, is, this.selectedpermission);
-    try {
-      if (this.onchkData() === '') {
-        res = await this.api.createRole(this.selected.maVaitro, this.selected.tenVaitro, is, this.selectedpermission);
+
+      console.log(ma, ten, selected_Per);
+      try {
+        res = await this.api.createRole(ma, ten, true, selected_Per);
         console.log(res)
         if (res.code === 1) {
           if (this.title == 'Thêm mới vai trò') {
-            if (this.chkPermission() == true) {
-              this.TheResult.push('true');
-              this.showSuccess('Thêm mới thành công!');
-              // }
-            }
-            else {
-              this.TheResult.push('false');
-              this.showWarn('Chưa chọn quyền!');
-
-            }
-
+            this.TheResult.push('true');
+            this.showSuccess('Thêm mới thành công!');
           } else {
-            if (this.chkPermission() == true) {
-              this.TheResult.push('true');
-              this.showSuccess('Cập nhật thành công!');
-            }
-            else
-              this.showWarn('Chưa chọn quyền!')
+            this.TheResult.push('true');
+            this.showSuccess('Cập nhật thành công!');
           }
         } else
           this.showWarn('Không cập nhật được tới database!')
       }
-      else {
-        this.TheResult.push('false');
-        this.showWarn('Thông báo : ' + this.onchkData());
+      catch (er) {
+        this.showError('Lỗi: ' + er);
       }
     }
-    catch (er) {
-      this.showError('Lỗi: ' + er);
-    }
+    else
+      this.showWarn(str);
   }
   private onchkData() {
     let s: string = '';
-    if (this.selected.maVaitro == '')
-      s = 'Chưa nhập mã vai trò ';
-
+    if (this.vaitroForm.controls.maVaitro.value == '' || this.vaitroForm.controls.tenVaitro.value == '')
+      s = 'Chưa nhập mã vai trò hoặc tên vai trò! , ';
+    if (!this.chkPermission())
+      s = s + ' Chưa chọn quyền!';
     return s;
   }
   private chkPermission() {
@@ -129,7 +141,6 @@ export class CapnhatVaitroComponent implements OnInit {
   selectOption(e) {
     // console.log(e)
     this.options = e;
-
   }
   onCapquyen() {
     let tam: any;
@@ -187,6 +198,14 @@ export class CapnhatVaitroComponent implements OnInit {
 
     }
     //  console.log(this.allPermission)
+  }
+  onChange(e) {
+    // console.log(e);
+    if (e.length > 0) {
+      this.selectedpermission = e;
+    }
+    // this.vaitroForm.controls.maVaitro.v = false
+    console.log(this.selectedpermission);
   }
 
   // }
