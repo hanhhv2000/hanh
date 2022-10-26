@@ -47,7 +47,7 @@ export class VaitroQuyenComponent implements OnInit {
       this.allUserRole = res.data;
       this.data = this.onCreateArr(this.allUserRole);
     }
-    console.log(this.data)
+    // console.log(this.data)
   }
   async refreshGetRoleId(RoleId: string) {
     try {

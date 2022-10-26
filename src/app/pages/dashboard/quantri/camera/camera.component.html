@@ -18,7 +18,7 @@
                     </div>
                 </clr-dg-action-bar>
                 <clr-dg-column [clrDgField]="'cameraId'" class="width--magrp">
-                    <ng-container *clrDgHideableColumn="{hidden: false}">
+                    <ng-container>
                         Mã camera
                     </ng-container>
                 </clr-dg-column>
@@ -75,40 +75,26 @@
                     <clr-dg-detail-body>
                         <div class="limit-height">
                             <clr-datagrid>
-                                <clr-dg-column [clrDgField]="'file'" class="width--stt">FILE</clr-dg-column>
-                                <clr-dg-column [clrDgField]="'hls'" class="width--camid">HLS
+                                <clr-dg-column [clrDgField]="'rtsp'" class="width--stt">RTSP</clr-dg-column>
+                                <clr-dg-column [clrDgField]="'codec'" class="width--camid">CODEC
                                 </clr-dg-column>
-                                <clr-dg-column [clrDgField]="'mjpeg'" class="width--tencam">MJPEG
+                                <clr-dg-column [clrDgField]="'type'" class="width--tencam">TYPE
                                 </clr-dg-column>
                                 <!-- <clr-dg-column [clrDgField]="'cameraDescription'" class="width--tencam">MJPEG
                                 </clr-dg-column> -->
-                                <clr-dg-column [clrDgField]="'rtsp'" class="width--tencam">RTSP
+                                <!-- <clr-dg-column [clrDgField]="'rtsp'" class="width--tencam">RTSP
                                 </clr-dg-column>
                                 <clr-dg-column [clrDgField]="'ws'" class="width--tencam">WS
                                 </clr-dg-column>
                                 <clr-dg-column [clrDgField]="'ptz'" class="width--tencam">PTZ
-                                </clr-dg-column>
+                                </clr-dg-column> -->
                                 <clr-dg-placeholder>Không tìm thấy dữ liệu vai trò !</clr-dg-placeholder>
-                                <clr-dg-row *clrDgItems="let i of detail.output" [clrDgItem]="i">
-                                    <clr-dg-cell class="width--output">
-                                        <!-- <clr-checkbox-container>
-                                            <clr-checkbox-wrapper> -->
-                                        <!-- <clr-icon id="severity-error" shape="minus-circle" class="is-solid"></clr-icon> -->
-                                        <input type="checkbox" name="i.file" clrCheckbox [(ngModel)]="i.file"
-                                            class='switch notoggle' disabled />
-                                        <!-- </clr-checkbox-wrapper>
-                                        </clr-checkbox-container> -->
+                                <clr-dg-row *clrDgItems="let i of detail.input" [clrDgItem]="i">
 
-                                    </clr-dg-cell>
-                                    <clr-dg-cell class="width--output">
-                                        <input type="checkbox" name="i.hls" clrCheckbox [(ngModel)]="i.hls"
-                                            class='switch notoggle' disabled />
-                                    </clr-dg-cell>
-                                    <clr-dg-cell class="width--output">
-                                        <input type="checkbox" name="i.mjpeg" clrCheckbox [(ngModel)]="i.mjpeg"
-                                            class='switch notoggle' disabled />
-                                    </clr-dg-cell>
-                                    <clr-dg-cell class="width--output">
+                                    <clr-dg-cell class="width--camid">{{i.rtsp}}</clr-dg-cell>
+                                    <clr-dg-cell class="width--camid">{{i.codec}}</clr-dg-cell>
+                                    <clr-dg-cell class="width--camid">{{i.type}}</clr-dg-cell>
+                                    <!-- <clr-dg-cell class="width--output">
                                         <input type="checkbox" name="i.rtsp" clrCheckbox [(ngModel)]="i.rtsp"
                                             class='switch notoggle' disabled />
                                     </clr-dg-cell>
@@ -119,7 +105,7 @@
                                     <clr-dg-cell class="width--output">
                                         <input type="checkbox" name="i.ptz" clrCheckbox [(ngModel)]="i.ptz"
                                             class='switch notoggle' disabled />
-                                    </clr-dg-cell>
+                                    </clr-dg-cell> -->
                                 </clr-dg-row>
                                 <clr-dg-footer>
                                     <clr-dg-pagination #pagination [clrDgPageSize]="10">

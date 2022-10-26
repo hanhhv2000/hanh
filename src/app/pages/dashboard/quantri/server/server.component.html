@@ -35,8 +35,6 @@
                     Ngày sửa
                 </clr-dg-column>
 
-
-
                 <clr-dg-placeholder>Không tìm thấy dữ liệu !</clr-dg-placeholder>
                 <!-- <clr-dg-column [clrDgField]="'name'" class="width--tenvt">
             Tên người dùng
@@ -71,6 +69,9 @@
                                     <clr-dg-column [clrDgField]="'hlsPublicPort'" class="width--donvi">
                                         Port HLS
                                     </clr-dg-column>
+                                    <clr-dg-column [clrDgField]="'mjpegPublicPort'" class="width--donvi">
+                                        Port MJPEG
+                                    </clr-dg-column>
                                     <clr-dg-column [clrDgField]="'videoPublicPort'" class="width--donvi">
                                         Port Video
                                     </clr-dg-column>
@@ -86,6 +87,7 @@
                                         <clr-dg-cell class="width--madv">{{i.serverId}}</clr-dg-cell>
                                         <clr-dg-cell class="width--madv">{{i.port}}</clr-dg-cell>
                                         <clr-dg-cell class="width--tendv">{{i.hlsPublicPort}}</clr-dg-cell>
+                                        <clr-dg-cell class="width--tendv">{{i.mjpegPublicPort}}</clr-dg-cell>
                                         <clr-dg-cell class="width--dvcha">{{i.videoPublicPort}}</clr-dg-cell>
                                         <clr-dg-cell class="width--dvcha">{{i.wsStreamPublicPort}}</clr-dg-cell>
                                         <clr-dg-cell class="width--dvcha">{{i.wsPtzPublicPort}}</clr-dg-cell>

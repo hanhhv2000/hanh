@@ -56,7 +56,7 @@ export class CapnhatDonviComponent implements OnInit {
       this.shapeTitle = this.content.shapeTitle;
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
-      this.donvi = 'disabled'
+      this.donvi = 'disabled';
       this.toggleTwo = this.content.data.status;
       this.status = this.toggleTwo == true ? 'hoạt động' : 'không hoạt động';
       this.content.prCode.forEach((d, idx) => {

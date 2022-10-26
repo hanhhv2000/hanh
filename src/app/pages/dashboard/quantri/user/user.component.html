@@ -72,14 +72,14 @@
                     <clr-dg-detail-body>
                         <div class="limit-height">
                             <clr-datagrid>
-                                <clr-dg-column [clrDgField]="'idx'" class="width--madv">STT</clr-dg-column>
+                                <!-- <clr-dg-column [clrDgField]="'idx'" class="width--madv">STT</clr-dg-column> -->
                                 <clr-dg-column [clrDgField]="'roleId'" class="width--tendv">Mã vai trò
                                 </clr-dg-column>
                                 <clr-dg-column [clrDgField]="'roleDescription'" class="width--dvcha">Tên vai trò
                                 </clr-dg-column>
                                 <clr-dg-placeholder>Không tìm thấy dữ liệu vai trò !</clr-dg-placeholder>
                                 <clr-dg-row *clrDgItems="let i of detail.roleId" [clrDgItem]="i">
-                                    <clr-dg-cell class="width--madv">{{i.idx}}</clr-dg-cell>
+                                    <!-- <clr-dg-cell class="width--madv">{{i.idx}}</clr-dg-cell> -->
                                     <clr-dg-cell class="width--tendv">{{i.roleId}}</clr-dg-cell>
                                     <clr-dg-cell class="width--dvcha">{{i.roleDescription}}</clr-dg-cell>
                                 </clr-dg-row>

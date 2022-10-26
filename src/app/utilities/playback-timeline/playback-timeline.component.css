@@ -23,7 +23,7 @@ input[type=range] {
 input[type=range]::-webkit-slider-runnable-track {
     -webkit-appearance: none;
     width: 100%;
-    height: 30px;
+    height: 25px;
     color: transparent;
     background: lightgray;
     border-radius: 999px;
@@ -33,7 +33,7 @@ input[type=range]::-webkit-slider-runnable-track {
 input[type=range]::-moz-range-track {
     -webkit-appearance: none;
     width: 100%;
-    height: 30px;
+    height: 25px;
     color: transparent;
     background: lightgray;
     border-radius: 999px;
@@ -43,7 +43,7 @@ input[type=range]::-moz-range-track {
 input[type=range]::-ms-track {
     -webkit-appearance: none;
     width: 100%;
-    height: 30px;
+    height: 25px;
     color: transparent;
     background: lightgray;
     border-radius: 999px;
@@ -60,7 +60,7 @@ input[type=range]::-ms-fill-upper {
 
 input[type=range]::-webkit-slider-thumb {
     -webkit-appearance: none;
-    height: 30px;
+    height: 25px;
     width: 5px;
     border-radius: 5px;
     background: #393b21;
@@ -69,7 +69,7 @@ input[type=range]::-webkit-slider-thumb {
 
 input[type=range]::-moz-range-thumb {
     -webkit-appearance: none;
-    height: 30px;
+    height: 25px;
     width: 5px;
     border-radius: 5px;
     background: black;
@@ -78,7 +78,7 @@ input[type=range]::-moz-range-thumb {
 
 input[type=range]::-ms-thumb {
     -webkit-appearance: none;
-    height: 30px;
+    height: 25px;
     width: 5px;
     border-radius: 5px;
     background: black;
@@ -88,8 +88,8 @@ input[type=range]::-ms-thumb {
 .ticks {
     display: flex;
     justify-content: space-between;
-    padding-top: 5px;
-    font-size: 10px;
+    padding-top: 3px;
+    font-size: 9px;
 }
 
 .tick {
@@ -104,7 +104,7 @@ input[type=range]::-ms-thumb {
     margin-bottom: 20px;
 }
 
-/* #datePicker, */
+#datePicker,
 #time {
     margin-left: 5px;
     border-radius: 5px;
@@ -117,17 +117,17 @@ input[type=range]::-ms-thumb {
     width: 100%;
     display: flex;
     flex-direction: row;
-    height: 60px;
+    height: 50px;
 }
 
 #timeLine {
     width: 100%;
     margin-top: 5px;
-    height: 60px;
+    height: 50px;
 }
 
 .dateNavBtn {
-    margin-top: -5px;
+    margin-top: -8px;
     margin-right: 5px;
     margin-left: 5px;
     cursor: pointer;
@@ -151,8 +151,8 @@ input[type=range]::-ms-thumb {
     outline: none;
     font-size: 10px;
     background-color: transparent;
-    border: solid 1px cadetblue;
-    padding: 0.28rem 0.5rem 0.28rem 0.5rem !important;
+    border: solid 1px rgb(74, 167, 170);
+    /* padding: 0.28rem 0.5rem 0.28rem 0.5rem !important; */
 }
 
 /* .btn>cds-icon {
@@ -166,6 +166,7 @@ input[type=range]::-ms-thumb {
 }
 
 /* .btn-group {
+    display: flex;
     border: solid 1px cadetblue;
     border-radius: 5px;
 } */

@@ -82,7 +82,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   private initSetup = false
   private fps
   private fpsCounter = 0;
-  public currentTime = 0;
+  private currentTime = 0;
   private cssStringVar = null
   private isRecording = false
   private frameRecevingTime = null
@@ -100,7 +100,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   private defaultRefreshPlayerTime = 3600000;
   listOfSVG: string[];
 
-  constructor(public appConfig:AppConfigService,private el: ElementRef, private zone: NgZone, public host: ElementRef<HTMLElement>) { }
+  constructor(public appConfig: AppConfigService, private el: ElementRef, private zone: NgZone, public host: ElementRef<HTMLElement>) { }
 
   refreshPlayer() {
     console.log('Player has run over ' + this.defaultRefreshPlayerTime)
@@ -617,24 +617,22 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     setTimeout(() => {
       this.speedBtns = document.querySelectorAll(`.${this.config.videoID}-speed-item`);
     }, 1000);
-    for(let i=0; i<this.listOfSVG.length; ++i)
-    {
+    for (let i = 0; i < this.listOfSVG.length; ++i) {
       this.coloringSVG(this.listOfSVG[i])
-    }  
+    }
   }
 
-  coloringSVG(id)
-  {
+  coloringSVG(id) {
     try {
-      let self =this;
+      let self = this;
       let svg = document.getElementById(id) as HTMLObjectElement
       svg.addEventListener("load", function () {
         var doc = this.getSVGDocument();
         var rect = doc.querySelector("g"); // suppose our image contains a <rect>
         rect.setAttribute("fill", self.appConfig.primaryColor);
-      });      
+      });
     } catch (error) {
-      
+
     }
   }
   ngAfterViewInit() {
@@ -668,8 +666,12 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     );
   }
   private updateProgress() {
-    let currenTime = this.canvasAfterReady.currentTime()
-    this.progressFill.style.width = `${currenTime / this.canvasAfterReady.duration() * 100}%`;
+    try {
+      let currenTime = this.canvasAfterReady.currentTime()
+      this.progressFill.style.width = `${currenTime / this.canvasAfterReady.duration() * 100}%`;
+    } catch (error) {
+
+    }
   }
   seekTime(time) {
     //time input is in seconds
@@ -762,12 +764,11 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     if (a.byteLength !== b.byteLength) return false;
     return a.every((val, i) => val === b[i]);
   }
-  getCurrentTime()
-  {
-    if(this.canvasAfterReady!=null)
-    return this.canvasAfterReady.currentTime();
+  getCurrentTime() {
+    if (this.canvasAfterReady != null)
+      return this.canvasAfterReady.currentTime();
     else
-    return 0;
+      return 0;
   }
   //EVENT LISTENERS
   videoEnded() {
@@ -798,16 +799,21 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       clearInterval(this.currentTimeUpdateInterval);
 
     this.currentTimeUpdateInterval = setInterval(function () {
-      if (self.config.isPlayback) {
-        let whereYouAt = self.canvasAfterReady.currentTime();
-        let minutes = Math.floor(whereYouAt / 60);
-        let seconds = Math.round(whereYouAt - (minutes * 60))
+      try {
+        if (self.config.isPlayback) {
+          let whereYouAt = self.canvasAfterReady.currentTime();
+          let minutes = Math.floor(whereYouAt / 60);
+          let seconds = Math.round(whereYouAt - (minutes * 60))
 
-        if (seconds < 10)
-          self.textCurrent.innerHTML = `${minutes}:0${seconds}`
-        else
-          self.textCurrent.innerHTML = `${minutes}:${seconds}`
+          if (seconds < 10)
+            self.textCurrent.innerHTML = `${minutes}:0${seconds}`
+          else
+            self.textCurrent.innerHTML = `${minutes}:${seconds}`
+        }
+      } catch (error) {
+
       }
+
       if (self.isPlayerInitialized == null) {
         self.playerPlaceholder.style.visibility = "hidden";
         self.isPlayerInitialized = true
@@ -890,7 +896,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       } catch (error) {
         console.log(error);
         reject(false);
-        resolve(true);
+        // resolve(true);
       }
     })
 

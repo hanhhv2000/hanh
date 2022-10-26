@@ -29,10 +29,10 @@ export class QuyenComponent implements OnInit {
   }
   async refresh_Per() {
     const res = await this.api.getAllPermissions();
-    console.log(res);
+    //  console.log(res);
     this.perName = res.data;
     //CoreAPI
-    this.perName = res.data.filter(i => i.includes(i.permissionId.indexOf('CoreAPI') !== -1))
+    this.perName = res.data.filter(i => !i.permissionId.includes('CoreAPI_'));
   }
   async deletePer(perId: any) {
     try {
@@ -41,6 +41,7 @@ export class QuyenComponent implements OnInit {
         this.toast.success('Xóa thành công quyền: ' + perId, 'Thông báo', {
           tapToDismiss: true
         });
+        this.refresh_Per();
       } else {
         this.ser.showWarn('Xóa không thành công, ' + res.msg)
       }
@@ -66,7 +67,7 @@ export class QuyenComponent implements OnInit {
     }
   }
   onEdit(e) {
-    console.log(e);
+    // console.log(e);
     let tam = {
       title: 'Cập nhật quyền',
       data: e,

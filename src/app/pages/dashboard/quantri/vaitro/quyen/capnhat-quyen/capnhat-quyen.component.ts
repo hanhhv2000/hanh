@@ -39,7 +39,7 @@ export class CapnhatQuyenComponent implements OnInit {
       this.selected = {
         maQuyen: '',
         tenQuyen: '',
-        kieu: '',
+        kieu: 'api',
         API: '',
       }
     } else {
@@ -60,8 +60,7 @@ export class CapnhatQuyenComponent implements OnInit {
     console.log(this.selected)
   }
   async setData() {
-    //let parentcode = this.selectedCode == '' ? this.parentCode[0].Text : this.selectedCode;
-    // console.log(this.selected);
+
     let res: any;
     // let str: string = '';
     try {

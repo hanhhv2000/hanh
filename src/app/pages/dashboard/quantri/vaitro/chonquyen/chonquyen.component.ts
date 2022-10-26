@@ -27,31 +27,14 @@ export class ChonquyenComponent implements OnInit {
     // console.log(this.content);
     setTimeout(() => {
       this.refresh_per();
+    }, 300);
 
-    }, 500);
-
-    //  this.selectedPer = [];
-    // if (this.selectedPermission.length > 0) {
-    //   let tam = [];
-    //   this.selectedPermission.forEach(d => {
-    //     tam.push(d.permissionId);
-    //   });
-    //   if (tam.length > 0) {
-    //     this.selectedPermission.forEach(x => {
-    //       if (tam.includes(x.permissionId)) {
-    //         this.selected.push(x);
-    //       }
-    //     });
-    //   }
-    //   console.log(this.selectedPermission);
-    // }
   }
   async refreshPer() {
     const res = await this.api.getAllPermissions();
     // console.log(res)
     if (res.code === 1) {
       this.perName = res.data;
-
     }
     //  console.log(this.allPermission)
   }

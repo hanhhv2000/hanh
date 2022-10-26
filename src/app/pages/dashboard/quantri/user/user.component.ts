@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ClrDialogService } from 'clr-dialog';
-import { ToastrService } from 'ngx-toastr';
+// import { ToastrService } from 'ngx-toastr';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 import { AuthService } from 'src/app/services/auth.service';
@@ -53,7 +53,7 @@ export class UserComponent implements OnInit {
   async refreshUsers() {
     if (this.chkVaitroQuyen('user_select_multiple')) {
       const res = await this.api.getAllUsers(false);
-      console.log(res.data)
+      //  console.log(res.data)
       if (res.code == 1) {
         // this.data = res.data;
         let unq: any = [] = res.data;
@@ -63,11 +63,17 @@ export class UserComponent implements OnInit {
           let t = [...new Set(r)];
           let arr = this.userToName.rolePermissions.map(obj => obj.roleDescription);
           let ar = [...new Set(arr)];
-          Object.assign(unq[i], { roleId: t[0], roleDescription: ar[0] });
+          let mang: any = [];
+          for (let j = 0; j < t.length; j++) {
+            mang.push({ roleId: t[j], roleDescription: ar[j] });
+          }
+          Object.assign(unq[i], { roleId: mang });
           //})
+          //      console.log(unq[i]);
         }
-        this.data = this.onCreateArr(unq);
-
+        // this.data = this.onCreateArr(unq);
+        this.data = unq;
+        // console.log(unq);
       }
     }
     else {
@@ -84,7 +90,7 @@ export class UserComponent implements OnInit {
 
         //this.data = this.onCreateArr(this.allUserRole);
       }
-      //  console.log(this.roleToId);
+      // console.log(this.userToName);
     }
     catch (e) {
       this.ser.showError(e);
@@ -105,7 +111,7 @@ export class UserComponent implements OnInit {
       let arr = myarr.filter((obj) => {
         return obj.username === d;
       });
-      // console.log(arr)
+      //   console.log(arr)
       var groups = arr.reduce((obj, item, index) => {
         //  console.log(item.roleId, item.name);
         obj[item.username] = obj[item.username] || [];
@@ -162,9 +168,7 @@ export class UserComponent implements OnInit {
     });
   }
   onEdit(e) {
-
     if (this.chkVaitroQuyen('user_info_update') && this.chkVaitroQuyen('user_org_update')) {
-      //   console.log(e);
       let tam = {
         title: 'Cập nhật người dùng',
         data: e,
@@ -176,14 +180,12 @@ export class UserComponent implements OnInit {
     }
     else
       this.ser.showWarn('Chưa được cấp quyền cập nhật người dùng!');
-    // });
   }
   onAdd() {
     if (this.chkVaitroQuyen('user_create')) {
       let tam = {
         title: 'Thêm mới người dùng',
         data: [],
-        //  prCode: this.pCode,
         btn_title: 'Lưu',
         shape: 'inbox',
         shapeTitle: 'plus-circle'

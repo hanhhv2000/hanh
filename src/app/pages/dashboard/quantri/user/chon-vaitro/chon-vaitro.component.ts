@@ -1,4 +1,5 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { debugOutputAstAsTypeScript } from '@angular/compiler';
+import { Component, EventEmitter, Inject, Input, OnInit, Output } from '@angular/core';
 import { CLR_DIALOG_DATA } from 'clr-dialog';
 import { ApiService } from 'src/app/services/api.service';
 
@@ -8,6 +9,8 @@ import { ApiService } from 'src/app/services/api.service';
   styleUrls: ['./chon-vaitro.component.css']
 })
 export class ChonVaitroComponent implements OnInit {
+  @Input() seletedVaitro: any;
+  @Output() changeChon = new EventEmitter<any>();
   roleName: any = [];
   selected: any = [];
   selectedRole: any = [];
@@ -21,34 +24,46 @@ export class ChonVaitroComponent implements OnInit {
 
   ngOnInit(): void {
     //this.refresh_per();
+    this.refresh_roles();
     // console.log(this.content);
     this.refresh_per();
     //  this.selectedPer = [];
   }
+  async refresh_roles() {
+    const res = await this.api.getAllRoles(false);
+    // console.log(res)
+    if (res.code === 1) {
+      this.roleName = res.data;
+
+    }
+    //  console.log(this.allRoles)
+  }
   private refresh_per() {
 
-    this.roleName = this.content.allRoles;
-    let tam = [];
-    if (this.content.current.length > 0) {
-      this.content.current.forEach(d => {
-        tam.push(d.roleId);
-      });
-    }
-    if (tam.length > 0) {
-      this.roleName.forEach(x => {
-        if (tam.includes(x.roleId)) {
-          this.selected.push(x);
-        }
-      })
-      // this.selected.forEach(el => {
-      //   this.selectedPer.push({ permissionId: el.permissionId, permissionDescription: el.permissionDescription })
-      // });
-    }
-    else
-      this.selected = [];
 
+    let tam = [];
+    this.refresh_roles().then(ax => {
+      if (this.seletedVaitro.length > 0) {
+        this.seletedVaitro.forEach(d => {
+          tam.push(d.roleId);
+        });
+        // }
+        if (tam.length > 0) {
+          this.roleName.forEach(x => {
+            if (tam.includes(x.roleId)) {
+              this.selected.push(x);
+            }
+          })
+          this.selected.forEach(el => {
+            this.selectedRole.push({ roleId: el.roleId, roleDescription: el.roleDescription })
+          });
+        }
+      }
+      else
+        this.selected = [];
+    });
     //  }
-    //  console.log(this.selected, tam)
+    // console.log(this.roleName, tam)
   }
   setRight() {
     if (this.selectedRole.length > 0) {
@@ -63,7 +78,8 @@ export class ChonVaitroComponent implements OnInit {
     // console.log(e);
     this.selectedRole = [];
     e.forEach(el => {
-      this.selectedRole.push({ roleId: el.roleId, roleDescription: el.roleDescription })
+      this.selectedRole.push({ roleId: el.roleId, roleDescription: el.roleDescription });
+      this.changeChon.emit(this.selectedRole);
     });
     this.len = this.selectedRole.length;
   }

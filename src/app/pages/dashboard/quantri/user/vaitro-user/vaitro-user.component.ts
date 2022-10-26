@@ -1,10 +1,13 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { ClrDialogService, CLR_DIALOG_DATA } from 'clr-dialog';
-import { ToastrService } from 'ngx-toastr';
+// import { ToastrService } from 'ngx-toastr';
 import { ApiService } from 'src/app/services/api.service';
 import { ChonVaitroComponent } from '../chon-vaitro/chon-vaitro.component';
-import { registerLocaleData } from '@angular/common';
+// import { registerLocaleData } from '@angular/common';
 import { isDate } from 'moment';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { ShareDataService } from 'src/app/pages/share-data.service';
+// import * as moment from 'moment';
 // import localeFr from '@angular/common/locales/fr';
 // import localEn from '@angular/common/locales/en';
 // import localVi from '@angular/common/locales/vi';
@@ -32,151 +35,180 @@ export class VaitroUserComponent implements OnInit {
   selectedCode: any;
   selected: any;
   selectedDonvi: any;
-  quyen: string;
+  quyen: boolean;
   TheResult: any = [];
-  selectedOption: string;
+  selectedVaitro: any = [];
   dialogResult: string;
   options: number;
   role: any = [];
   selectedRole: any = [];
   don_vi: any = [];
-  constructor(@Inject(CLR_DIALOG_DATA) public data, private toast: ToastrService, private api: ApiService, private _clrDialogService: ClrDialogService) {
+  userForm: FormGroup;
+  tinhtrang: string;
+  selectVaitroUser: any = [];
+  toggleStatus: boolean = true;
+  constructor(private fb: FormBuilder, @Inject(CLR_DIALOG_DATA) public data, private api: ApiService,
+    private _clrDialogService: ClrDialogService, private ser: ShareDataService) {
     this.content = data.content;
+    this.userForm = this.fb.group({
+      maUser: ['', [
+        Validators.required,
+        Validators.minLength(3),
+        Validators.maxLength(12)
+      ]],
+      tenUser: ['', [
+        Validators.required,
+        // Validators.minLength(3),
+        Validators.maxLength(45),
+      ]],
+      ngaysinh: ['', []],
+
+      sodt: ['', [
+        // Validators.required,
+        Validators.min(999999999),
+        Validators.max(99999999999),
+        // Validators.pattern('^((\\+91-?)|0)?[0-9]{10}$'),
+        // passwordMatchValidator('password')
+      ]],
+      email: ['', [
+        // Validators.required,
+        // Validators.minLength(4),
+        Validators.maxLength(32),
+        Validators.pattern('^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+.[a-zA-Z0-9-.]+$'),
+
+        // passwordMatchValidator('password')
+      ]],
+      selectedDonvi: ['', [
+        // Validators.required,
+        // Validators.minLength(4),
+        // Validators.maxLength(32),
+        // Validators.pattern('^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+.[a-zA-Z0-9-.]+$'),
+
+        // passwordMatchValidator('password')
+      ]],
+      tinhtrang: ['', []],
+    })
   }
 
   ngOnInit(): void {
+
+    this.refresh_Org();
     this.GetInfo();
   }
   async refresh_Org() {
     const res = await this.api.getAllOrganizations();
     // console.log(res);
-    let tam = res.data;
-    for (let i = 0; i < tam.length; i++) {
-      this.don_vi.push({ Value: tam[i].orgId, Text: tam[i].orgDescription });
-    }
-    // tam.forEach(el => {
-    //   this.don_vi.push({ Value: el.orgId, Text: el.orgDescription });
-    // });
+    this.don_vi = res.data;
+    // for (let i = 0; i < tam.length; i++) {
+    //   this.don_vi.push({ Value: tam[i].orgId, Text: tam[i].orgDescription });
+    // }
 
   }
   GetInfo() {
+    // console.log(this.content);
     if (this.content.data.length === 0) {
       this.title = this.content.title;
       this.shapeTitle = this.content.shapeTitle;
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
-      this.quyen = 'false';
-      this.refresh_Org().then(ax => {
-        this.selectedDonvi = this.don_vi[0].Value;
-      })
+      this.userForm.controls.tinhtrang.setValue(true);
+      this.tinhtrang = this.userForm.controls.tinhtrang.value == true ? 'mở' : 'khóa';
 
-      //  console.log(this.don_vi)
-      this.selected = {
-        maUser: '',
-        tenUser: '',
-        ngaysinh: '',
-        dienthoai: '',
-        email: '',
-        tinhtrang: 1,
-        vaitro: [],
-      }
     } else {
-      let tam;
+      // let dateMomentObject = moment(this.content.data.birthday, "DD/MM/YYYY");
+      // let dateObject = dateMomentObject.toDate();
+      //  let tam = this.formatDateToDate(this.content.data.birthday);
       this.title = this.content.title;
       this.shapeTitle = this.content.shapeTitle;
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
-      this.quyen = 'disabled'
-      // this.content.orgId.forEach((d, idx) => {
-      //   tam.push({ Value: idx, Text: d })
-      // });
-      // this.permission = this.content.data.permissionId;
+
+      this.userForm.get('maUser').disable();
+      this.userForm.controls.maUser.setValue(this.content.data.username);
+      this.userForm.controls.tenUser.setValue(this.content.data.name);
+      this.userForm.controls.email.setValue(this.content.data.email);
+      this.userForm.controls.tinhtrang.setValue(this.content.data.status);
+      this.tinhtrang = this.content.data.status ? 'mở' : 'khóa';
+      // this.quyen = true;
       this.refresh_Org().then(ax => {
-        this.selectedDonvi = this.content.data.orgId;
-      })
-      // this.selectedDonvi = this.content.data.orgId
-      this.selected = {
-        maUser: this.content.data.username,
-        tenUser: this.content.data.name,
-        ngaysinh: this.formatDateToDate(this.content.data.birthday),
-        dienthoai: this.content.data.phoneNumber,
-        email: this.chkEmail(this.content.data.email) == true ? this.content.data.email : '',
-        //  donvi: this.content.data.orgId,
-        tinhtrang: this.content.data.status == true ? 1 : 0,
-        vaitro: this.content.data.roleId
-      }
-      this.selected.vaitro.forEach(d => {
-        this.selectedRole.push(d.roleId)
+        this.userForm.controls.selectedDonvi.setValue(this.content.data.orgId);
       });
+      if (this.content.data.roleId.length > 0) {
+        this.content.data.roleId.forEach(r => {
+          this.selectVaitroUser.push({ roleId: r.roleId, roleDescription: r.roleDescription.replace(/^\s+/g, '') })
+        })
+      }
+
+      this.userForm.controls.sodt.setValue(this.content.data.phoneNumber);
+      this.userForm.controls.ngaysinh.patchValue(this.content.data.birthday);
     }
-    this.getColorClass();
-    console.log(this.selected);
+    // this.getColorClass();
+
   }
   async setData() {
     let res: any;
+    console.log(this.selectVaitroUser, this.selectedVaitro);
+    let vaitroUser: any = [];
     //  let is = this.options === 1 ? true : false;
-    if (this.selectedRole.length == 0 && this.selected.vaitro.length > 0)
-      this.selected.vaitro.forEach(d => {
-        this.selectedRole.push(d.roleId)
+    if (this.selectedVaitro.length > 0) {
+      this.selectedVaitro.forEach(d => {
+        vaitroUser.push(d.roleId)
       });
-
-    // console.log(this.selected.maUser,
-    //   this.selected.tenUser,
-    //   this.selected.dienthoai,
-    //   this.selected.email,
-    //   this.selectedDonvi,
-    //   this.selectedRole,
-    //   this.selected.ngaysinh,
-    //   this.selected.tinhtrang);
+    } else {
+      this.selectVaitroUser.forEach(d => {
+        vaitroUser.push(d.roleId)
+      });
+    }
+    let user: string = this.userForm.controls.maUser.value;
+    let ten: string = this.userForm.controls.tenUser.value;
+    let sodt: string = this.userForm.controls.sodt.value.toString();
+    let email: string = this.userForm.controls.email.value;
+    let donvi: string = this.userForm.controls.selectedDonvi.value;
+    let vaitro: string[] = vaitroUser;
+    let ngaysinh: string = this.userForm.controls.ngaysinh.value;
+    let tinhtrang: string = this.userForm.controls.tinhtrang.value ? 'mở' : 'khóa';
+    console.log(user, ten, sodt, email, donvi, vaitro, ngaysinh, tinhtrang);
     try {
       if (this.onchkData() === '') {
-        res = await this.api.createOrUpdateUser(this.selected.maUser,
-          this.selected.tenUser,
-          this.selected.dienthoai,
-          this.selected.email,
-          this.selectedDonvi,
-          this.selectedRole,
-          this.formatDate(this.selected.ngaysinh),
-          '',
-          this.selected.tinhtrang == 1 ? 'mở' : 'đóng');
+        res = await this.api.createOrUpdateUser(user, ten, sodt, email, donvi, vaitro, ngaysinh, '', tinhtrang);
         console.log(res)
         if (res.code === 1) {
           if (this.title == 'Thêm mới người dùng') {
             if (this.chkPermission() == true) {
               this.TheResult.push('true');
-              this.showSuccess('Thêm mới thành công!');
+              this.ser.showSuccess('Thêm mới thành công!');
               // }
             }
             else {
               this.TheResult.push('false');
-              this.showInfo('Chưa chọn vai trò!');
+              this.ser.showInfo('Chưa chọn vai trò!');
             }
 
           } else {
             if (this.chkPermission() == true) {
               this.TheResult.push('true');
-              this.showSuccess('Cập nhật thành công!');
+              this.ser.showSuccess('Cập nhật thành công!');
             }
             else
-              this.showInfo('Chưa chọn quyền!')
+              this.ser.showInfo('Chưa chọn vai trò!')
           }
         } else
-          this.showWarn('Không cập nhật được tới database!');
+          this.ser.showWarn('Không cập nhật được tới database! ' + res.msg);
       }
       else {
         this.TheResult.push('false');
-        this.showInfo(this.onchkData());
+        this.ser.showInfo(this.onchkData());
       }
     }
     catch (er) {
-      this.showError('Lỗi: ' + er);
+      this.ser.showError('Lỗi: ' + er);
     }
   }
   private onchkData() {
     let s: string = '';
-    if (this.selected.maUser === '')
+    if (this.userForm.controls.maUser.value === '')
       s = 'Chưa nhập mã người dùng';
-    else if (!this.chkEmail(this.selected.email)) {
+    else if (!this.chkEmail(this.userForm.controls.email.value)) {
       if (s === '')
         s = 'Email chưa chuẩn!';
       else
@@ -187,7 +219,7 @@ export class VaitroUserComponent implements OnInit {
     return s;
   }
   private chkPermission() {
-    if (this.selectedRole.length > 0)
+    if (this.selectedVaitro.length > 0 || this.selectVaitroUser.length > 0)
       return true;
     else
       return false;
@@ -212,15 +244,6 @@ export class VaitroUserComponent implements OnInit {
   }
   selectOrg(e) {
     console.log(e);
-    this.refresh_Org().then(sx => {
-      // let tam = this.don_vi.find(d => {
-      //   d.Text = e
-      //   //  return d;
-      // })
-      // console.log(tam);
-      this.selectedDonvi = e;
-    })
-
 
     //  console.log(this.selectedDonvi);
   }
@@ -278,26 +301,7 @@ export class VaitroUserComponent implements OnInit {
 
     });
   }
-  showSuccess(s: string) {
-    this.toast.success(s, 'Thông báo', {
-      tapToDismiss: true
-    });
-  }
-  showError(s: string) {
-    this.toast.error(s, 'Lỗi', {
-      tapToDismiss: true
-    });
-  }
-  showWarn(s: string) {
-    this.toast.warning(s, 'Thông báo', {
-      tapToDismiss: true
-    });
-  }
-  showInfo(s: string) {
-    this.toast.info(s, 'Thông báo', {
-      tapToDismiss: true
-    });
-  }
+
 
   async refresh_roles() {
     const res = await this.api.getAllRoles(false);
@@ -317,6 +321,15 @@ export class VaitroUserComponent implements OnInit {
       //  console.log('bbb');
       return ColorClass.off;
     }
+  }
+  onChange(e) {
+
+  }
+  onChonVaitro(e) {
+    if (e.length > 0) {
+      this.selectedVaitro = e;
+    }
+    console.log(e);
   }
 
 }

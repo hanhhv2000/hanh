@@ -103,7 +103,7 @@ export class IvmsplayerComponent implements OnInit {
   private playtimeCounter = null;
   private defaultRefreshPlayerTime = 3600000;
 
-  constructor(public appConfig:AppConfigService,private el: ElementRef, private zone: NgZone, public host: ElementRef<HTMLElement>) { }
+  constructor(public appConfig: AppConfigService, private el: ElementRef, private zone: NgZone, public host: ElementRef<HTMLElement>) { }
 
   refreshPlayer() {
     console.log('Player has run over ' + this.defaultRefreshPlayerTime)
@@ -623,24 +623,22 @@ export class IvmsplayerComponent implements OnInit {
       this.speedBtns = document.querySelectorAll(`.${this.config.videoID}-speed-item`);
     }, 1000);
 
-    for(let i=0; i<this.listOfSVG.length; ++i)
-    {
+    for (let i = 0; i < this.listOfSVG.length; ++i) {
       this.coloringSVG(this.listOfSVG[i])
-    }  
+    }
   }
 
-  coloringSVG(id)
-  {
+  coloringSVG(id) {
     try {
-      let self =this;
+      let self = this;
       let svg = document.getElementById(id) as HTMLObjectElement
       svg.addEventListener("load", function () {
         var doc = this.getSVGDocument();
         var rect = doc.querySelector("g"); // suppose our image contains a <rect>
         rect.setAttribute("fill", self.appConfig.primaryColor);
-      });      
+      });
     } catch (error) {
-      
+
     }
   }
 
@@ -935,7 +933,7 @@ export class IvmsplayerComponent implements OnInit {
       } catch (error) {
         console.log(error);
         reject(false);
-        resolve(true);
+        // resolve(true);
       }
     })
 

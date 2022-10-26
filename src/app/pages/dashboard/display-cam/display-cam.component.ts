@@ -712,10 +712,10 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     switch (e.target.value) {
       case 'rtsp':
         // this.option = 'rtsp';
-        this.statusModel[idx] = 'rtsp';// : true , mjpeg : false};
+        // this.statusModel[idx] = 'rtsp';// : true , mjpeg : false};
         //  this.model[idx] = { hls: false, rtsp: true, mjpeg: false };
 
-        //    this.runPlayerMode('rtsp', idx,item);
+        this.runPlayerMode('rtsp', idx, this.dataPlayer[idx]);
         break;
       case 'mjpeg':
         // this.option = 'mjpeg';
@@ -850,15 +850,19 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   addItem(item, index, model) {
     console.log(item)
     let url_link: string = '';
+    let codec: string = '';
     switch (model) {
       case 'mjpeg':
         url_link = item.output.mjpeg.link;
+        codec = '';
         break;
       case 'hls':
         url_link = item.output.hls.link;
+        codec = item.output.hls.config.codec;
         break;
       case 'rtsp':
         url_link = item.output.rtsp.link;
+        codec = item.output.rtsp.config.codec;
         break;
     }
 
@@ -871,9 +875,9 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
           isPlayback: false,  //false
           autoPlay: true,    //false
           autoRestart: false, //false
-          service: this.option[index],      //hls
+          service: this.option[index].toUpperCase(),      //hls
           isPTZ: false,
-          codec: item.output.hls.config.codec == undefined ? '' : item.output.hls.config.codec
+          codec: codec
         };
         //  so--;
       } else

@@ -1,7 +1,7 @@
 .grid-height {
   display: flex;
   align-items: stretch;
-  height: 82.5%;
+  height: 85%;
   min-height: 65vh;
   width: 100%;
 }

@@ -46,29 +46,10 @@ export class CameraComponent implements OnInit {
       //   console.log(res.data);
       if (res.code == 1) {
         this.cameraList = res.data
-
         res.data.forEach(d => {
           let grpName: any
           this.GetGroupCameraName().then(x => {
             grpName = this.groupCamera.find(a => a.camGroupId = d.groupId).camGroupName;
-            //   console.log(grpName);
-            // let output: any = [];
-            // let out = {
-            //   file: d.output.file,
-            //   hls: d.output.hls,
-            //   mjpeg: d.output.mjpeg,
-            //   rtsp: d.output.rtsp,
-            //   ws: d.output.ws,
-            //   ptz: d.ptz
-            // }
-            // output.push(out);
-            // let input: any = [];
-            // let inp = {
-            //   codec: d.input.codec,
-            //   rtsp: d.input.rtsp,
-            //   type: d.input.type
-            // }
-            // input.push(inp);
 
             let tam = {
               cameraId: d.cameraId,
@@ -86,15 +67,10 @@ export class CameraComponent implements OnInit {
               ptz: d.ptz
             }
             this.cameraName.push(tam);
-
-
           });
         });
+        console.log(this.cameraName);
       }
-
-      //  console.log(this.cameraName)
-
-
     } catch (e) {
       this.ser.showError(e);
 

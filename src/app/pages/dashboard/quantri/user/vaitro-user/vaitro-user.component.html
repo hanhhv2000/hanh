@@ -1,4 +1,4 @@
-<clr-modal [clrModalOpen]="true" [clrModalSize]="'md'">
+<clr-modal [clrModalOpen]="true" [clrModalSize]="'xl'">
     <div class="modal-title">
         <span class="chu">
             <cds-icon shape="{{shapeTitle}}" status="info">
@@ -6,122 +6,65 @@
         </span>
     </div>
     <div class="modal-body">
-        <form class="clr-form clr-form-compact">
-            <div class="clr-form-control">
-                <label class="clr-control-label">Mã người dùng</label>
-                <div class="clr-control-container" [class.clr-error]="search.invalid && search.touched">
-                    <div class="clr-input-wrapper">
-                        <div class="clr-input-group">
-                            <input class="clr-input" type="text" maxlength="30" [disabled]="quyen" required id="search"
-                                #search="ngModel" onKeyPress="if(this.value.length==30) return false;"
-                                [(ngModel)]="selected.maUser" name="selected.maUser" />
-                        </div>
-                        <clr-icon class="clr-validate-icon" shape="exclamation-circle"></clr-icon>
-                        <div class="clr-subtext" *ngIf="search.invalid && search.touched">Nhập mã</div>
-                    </div>
-
-                </div>
+        <form clrForm [formGroup]="userForm" clrLayout="vertical">
+            <div class="clr-row" style="height: 65px;">
+                <clr-input-container class="clr-col-12 clr-col-md-2">
+                    <label *ngIf="true">Mã người dùng</label>
+                    <input clrInput type="text" formControlName="maUser" name="maUser" [disabled]="quyen" />
+                    <!-- <clr-control-helper>Nhập mã server từ 3 đến 12 ký tự</clr-control-helper> -->
+                    <clr-control-error *clrIfError="'required'">Mã không để trống!</clr-control-error>
+                    <clr-control-error *clrIfError="'minlength'">Tối thiểu 3 ký tự</clr-control-error>
+                    <clr-control-error *clrIfError="'maxlength'">Tối đa 12 ký tự!</clr-control-error>
+                </clr-input-container>
+                <clr-input-container class="clr-col-12 clr-col-md-4">
+                    <label *ngIf="true"> Tên người dùng</label>
+                    <input clrInput type="text" formControlName="tenUser" name="tenUser" />
+                    <!-- <clr-control-helper>Nhập tên server</clr-control-helper> -->
+                    <clr-control-error *clrIfError="'required'">Tên không để trống!</clr-control-error>
+                    <clr-control-error *clrIfError="'maxlength'">Tối đa 45 ký tự </clr-control-error>
+                </clr-input-container>
+                <clr-date-container class="clr-col-12 clr-col-md-3">
+                    <label>Ngày sinh</label>
+                    <input clrDate type="date" formControlName="ngaysinh" name="ngaysinh">
+                </clr-date-container>
+                <clr-input-container class="clr-col-12 clr-col-md-3">
+                    <label *ngIf="true"> Số điện thoại</label>
+                    <input clrInput type="number" formControlName="sodt" name="sodt" />
+                    <!-- <clr-control-helper>Nhập tên server</clr-control-helper> -->
+                    <!-- <clr-control-error *clrIfError="'required'">Tên không để trống!</clr-control-error> -->
+                    <clr-control-error *clrIfError="'min'">Tối thiểu 10 số </clr-control-error>
+                    <clr-control-error *clrIfError="'max'">Tối đa 11 số </clr-control-error>
+                </clr-input-container>
             </div>
-            <div class="clr-form-control">
-                <label class="clr-control-label">Tên người dùng</label>
-                <div class="clr-control-container">
-                    <div class="clr-input-wrapper">
-                        <input class="clr-input" type="text" maxlength="50" id="ten"
-                            onKeyPress="if(this.value.length==50) return false;" [(ngModel)]="selected.tenUser"
-                            name="selected.tenUser" />
-                    </div>
-                </div>
+            <div class="clr-row" style="height: 75px;">
+                <clr-input-container class="clr-col-12 clr-col-md-3">
+                    <label *ngIf="true"> Email</label>
+                    <input clrInput type="text" formControlName="email" name="email" />
+                    <!-- <clr-control-helper>Nhập tên server</clr-control-helper> -->
+                    <clr-control-error *clrIfError="'maxlength'">Tối đa 32 ký tự </clr-control-error>
+                    <clr-control-error *clrIfError="'pattern'">Nhập không đúng định dạng Email!</clr-control-error>
+
+                </clr-input-container>
+                <clr-input-container class="clr-col-12 clr-col-md-3">
+                    <label for="selectedDonvi">Đơn vị</label>
+                    <select clrInput (change)="selectOrg($event.target.value)" formControlName="selectedDonvi"
+                        name="selectedDonvi">
+                        <option *ngFor="let item of don_vi" [value]="item.orgId"> {{item.orgDescription}}
+                        </option>
+                    </select>
+                </clr-input-container>
+                <clr-toggle-container class="clr-col-12 clr-col-md-3">
+                    <label *ngIf="true">Tình trạng</label>
+                    <clr-toggle-wrapper>
+                        <input type="checkbox" clrToggle name="tinhtrang" formControlName="tinhtrang"
+                            (change)="onChange($event.target.value);" />
+                        <label>{{tinhtrang}}</label>
+                    </clr-toggle-wrapper>
+                </clr-toggle-container>
             </div>
-            <!-- <div class="clr-form-control"> -->
-            <!-- <label class="clr-control-label">Ngày sinh</label> -->
-            <!-- <div class="clr-control-container"> -->
-            <!-- <div class="clr-input-wrapper"> -->
-            <!-- <input class="clr-input" type="text" maxlength="20"
-                            onKeyPress="if(this.value.length==20) return false;" [(ngModel)]="selected.ngaysinh"
-                            name="selected.ngaysinh" /> -->
-            <clr-date-container>
-                <label>Ngày sinh</label>
-                <input clrDate type="date" [(clrDate)]="selected.ngaysinh">
-            </clr-date-container>
-
-            <!-- </div> -->
-
-            <!-- </div> -->
-            <!-- </div> -->
-            <div class="clr-form-control">
-                <label class="clr-control-label">Số điện thoại</label>
-                <div class="clr-control-container">
-                    <div class="clr-input-wrapper">
-                        <input class="clr-input" type="text" maxlength="12" id="sodt"
-                            placeholder="0913915446-(12 chữ số)" onKeyPress="if(this.value.length==12) return false;"
-                            (keypress)="keyPress($event)" [(ngModel)]="selected.dienthoai" name="selected.dienthoai" />
-                        <!-- <input class="clr-input" type="number" maxlength="8" max="12" step="10" id="sodt"
-                            #sodt="ngModel" onKeyPress="if(this.value.length==12) return false;"
-                            placeholder="Nhập chữ số với max=12" [(ngModel)]="selected.dienthoai"
-                            name="selected.dienthoai" /> -->
-
-
-                    </div>
-                    <!-- <clr-icon class="clr-validate-icon" shape="exclamation-circle"></clr-icon>
-                    <div class="clr-subtext" *ngIf="sodt.invalid && sodt.touched">sai email</div> -->
-                </div>
-            </div>
-            <div class="clr-form-control">
-                <label class="clr-control-label">Email</label>
-                <div class="clr-control-container" [class.clr-error]="email.invalid && email.touched">
-                    <div class="clr-input-wrapper">
-                        <input class="clr-input" type="text" maxlength="20" placeholder="email@.vnpt.vn" id="email"
-                            #email="ngModel" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3}$"
-                            onKeyPress="if(this.value.length==20) return false;" [(ngModel)]="selected.email"
-                            name="selected.email" />
-                    </div>
-                    <clr-icon class="clr-validate-icon" shape="exclamation-circle"></clr-icon>
-                    <div class="clr-subtext" *ngIf="email.invalid && email.touched">sai email</div>
-                </div>
-            </div>
-            <div class="clr-form-control">
-                <label class="clr-control-label">Đơn vị</label>
-                <div class="clr-control-container">
-                    <div class="clr-select-wrapper">
-                        <select class="clr-select" (change)="selectOrg($event.target.value)" [(ngModel)]="selectedDonvi"
-                            name="selectedDonvi" required>
-                            <option *ngFor="let item of don_vi" [value]="item.Value"> {{item.Text}}
-                            </option>
-                        </select>
-
-                        <!-- <input class="clr-input" type="text" maxlength="50"
-                            onKeyPress="if(this.value.length==50) return false;" [(ngModel)]="selected.donvi"
-                            name="selected.donvi" /> -->
-                    </div>
-                </div>
-            </div>
-
-            <div class="clr-form-control">
-                <label class="clr-control-label">Tình trạng</label>
-                <div class="clr-control-container">
-                    <div class="clr-select-wrapper">
-                        <select id="select-basic" class="clr-select" [(ngModel)]="selected.tinhtrang"
-                            name="selected.tinhtrang" (change)="selectOption($event.target.value)">
-                            <option value="1">mở</option>
-                            <option value="0">đóng</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
-            <div class="clr-form-control">
-                <label class="clr-control-label">Gán vai trò</label>
-                <div class="clr-control-container">
-                    <div class="clr-input-wrapper" [ngClass]="getColorClass()">
-                        <button type="button" class="btn btn-sm btn-icon" (click)="onCapquyen()">
-                            <cds-icon shape="ellipsis-horizontal" solid></cds-icon>&nbsp;
-                        </button>
-
-                    </div>
-
-                </div>
-            </div>
-
         </form>
+        <app-chon-vaitro (changeChon)="onChonVaitro($event);" [seletedVaitro]="selectVaitroUser"></app-chon-vaitro>
+
     </div>
     <div class="modal-footer">
         <button type="button" class="btn btn-info btn-sm" clrDialogClose>

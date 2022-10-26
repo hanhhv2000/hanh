@@ -166,7 +166,7 @@ export class PlaybackComponent implements OnInit {
     if (item.output.file.enable == 1) {
       this.modeHLS[index] = item.output.file.config.codec;
       this.addItem(item, index);
-      this.ccid.listOfCurrentCCID[index] = (item.cameraId);
+      // this.ccid.listOfCurrentCCID[index] = (item.cameraId);
       this.refreshBtnResize(item.cameraId);
     }
     else {
@@ -383,7 +383,7 @@ export class PlaybackComponent implements OnInit {
   drop(ev, target) {
     ev.preventDefault();
     var item = JSON.parse(ev.dataTransfer.getData("item"));
-    console.log(item);
+    // console.log(item);
     this.checkAndAddPlayer(item, target.idx);
     // if (item.output.file.enable == 1) {
     //   this.modeHLS[target.idx] = item.output.file.config.codec;
@@ -412,9 +412,9 @@ export class PlaybackComponent implements OnInit {
               isPlayback: true,  //false
               autoPlay: true,    //false
               autoRestart: true, //false
-              service: 'hls',      //hls
+              service: 'file',      //hls
               isPTZ: false,
-              codec: item.output.hls.config.codec == undefined ? 'H264' : item.output.hls.config.codec,
+              codec: item.output.file.config.codec,// == undefined ? 'H264' : item.output.file.config.codec,
               start_time: this.FileCamList.start_time,
               end_time: this.FileCamList.end_time
 
@@ -620,13 +620,13 @@ export class PlaybackComponent implements OnInit {
           this.listOfPlayersJS.forEach(player => {
             if (player['config'].videoID === d.videoID) {
               //  console.log(player.getCurrentTime());
-              let currentTime = player.getCurrentTime();
-              console.log(player.getCurrentTime(), currentTime - this.STEP_TIME)
+              let current_Time = player.getCurrentTime();
+              console.log(player.getCurrentTime(), current_Time - this.STEP_TIME)
               if (!player.getPlayerStatus()) {
-                if (currentTime - this.STEP_TIME > this.STEP_TIME) {
-                  player.seekTime(currentTime - this.STEP_TIME);
+                if (current_Time - this.STEP_TIME > this.STEP_TIME) {
+                  player.seekTime(current_Time - this.STEP_TIME);
                 } else
-                  currentTime = 0;
+                  current_Time = 0;
               } else
                 this.toast.info("Camera chưa được kích hoạt!", 'Thông báo', {
                   tapToDismiss: true
@@ -637,10 +637,11 @@ export class PlaybackComponent implements OnInit {
         else {
           this.listOfPlayers.forEach(player => {
             // this.playerConfig.forEach(d => {
+            let timeCurrent = player.getCurrentTime();
             if (player['config'].videoID === d.videoID) {
               //  console.log(d.videoID, d.start_time, new Date(d.start_time), d.end_time, new Date(d.end_time))
               if (player.getPlayerStatus()) {
-                let timeCurrent = player.getCurrentTime();
+
                 if (timeCurrent * 0.001 - this.STEP_TIME > this.STEP_TIME) {
                   // console.log(player.currentTime)
                   player.seekTime(timeCurrent * 0.001 - this.STEP_TIME);
@@ -676,6 +677,7 @@ export class PlaybackComponent implements OnInit {
             if (player['config'].videoID === d.videoID) {
               if (!player.getPlayerStatus())
                 player.pauseVideo();
+              // player.killPlayer();
               this.rmClick(idx);
             }
           })
@@ -684,6 +686,7 @@ export class PlaybackComponent implements OnInit {
           this.listOfPlayers.forEach(player => {
             if (player['config'].videoID === d.videoID) {
               if (player.getPlayerStatus())
+                // player.killPlayer();
                 player.pauseVideo();
               this.rmClick(idx);
             }

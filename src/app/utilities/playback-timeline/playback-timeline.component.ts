@@ -176,8 +176,8 @@ export class PlaybackTimelineComponent implements OnInit {
       if (d.length > 0) {
         d.forEach(e => {
           setTimeout(() => {
-            let el = this.ele.getElementsByClassName('N' + e);
-            el[0].setAttribute('style', 'color: #f9ab00; font-size:10px');
+            let el = this.ele.getElementsByClassName('tick N' + e);
+            el[0].setAttribute('style', 'color: #f9ab00; font-size:10px;  border-radius: 50% !important;');
           }, 100);
         })
       }

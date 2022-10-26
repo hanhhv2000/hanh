@@ -1,11 +1,10 @@
 input.clr-input {
-    /* background-color: #37474e; */
-    /* border-radius: .2rem;
-    padding: .8rem; */
-    width: 13rem;
+
+    max-width: 100%;
+    width: 100% !important;
 }
 
-input.clr-input#ten {
+/* input.clr-input#ten {
     background-color: #37474e;
     border-radius: .2rem;
     padding: .8rem;
@@ -21,38 +20,54 @@ input.clr-input#search {
     border-radius: .2rem;
     padding: .8rem;
     width: 15rem;
-}
+} */
 
-input[type=date] {
+/* input[type=date] {
     width: 15rem;
+} */
+:host::ng-deep .clr-control-container {
+    max-width: 100% !important;
+    width: 100% !important;
 }
 
-select.clr-select {
-    border-radius: .2rem;
+:host::ng-deep select.clr-input {
+
+    max-width: 100%;
+    width: 100% !important;
+
+}
+
+:host::ng-deep clr-input-container {
+    /* border-radius: .2rem;
     padding: .2rem;
-    width: 15rem;
+    width: 15rem; */
+    max-width: 100% !important;
+    width: 100% !important;
     /* color: var(--text-color); */
+    /* border-radius: .2rem; */
 }
 
-.clr-form-compact .clr-form-control>.clr-control-label {
-    min-width: 3rem;
-    width: 6rem;
-}
+/* .clr-form-compact .clr-form-control>.clr-control-label {
+   
+    max-width: 100%;
+    width: 100% !important;
+} */
 
-.clr-input-wrapper,
+
+/* .clr-input-wrapper, */
 /* .clr-select-wrapper, */
-.clr-toggle-wrapper {
+/* .clr-toggle-wrapper {
     max-height: none;
-}
+} */
 
-.clr-form-control-disabled,
+/* .clr-form-control-disabled,
 .clr-form-control-disabled .clr-control-label,
 .clr-form-control-disabled label,
 .clr-form-control,
 .clr-form-control .clr-control-label,
 .clr-form-control label {
     color: var(--text-color);
-}
+} */
 
 :host::ng-deep span.chu {
     /* font: 16px bolder Georgia, serif; */
@@ -86,12 +101,12 @@ button {
     outline: none;
 }
 
-.clr-input-wrapper.status-off button {
+/* .clr-input-wrapper.status-off button {
     background-color: transparent !important;
 }
 
 .clr-input-wrapper.status-on button {
-    /* border: 1px solid #a0adbb; */
+   
     background-color: rgb(99, 100, 97) !important;
 }
 
@@ -101,4 +116,16 @@ button {
 
 .clr-input-wrapper.status-on button:hover {
     background-color: #999b79 !important;
+} */
+
+:host::ng-deep option {
+    color: rgb(240, 231, 231) !important;
+    background-color: #21333b !important;
+}
+
+:host::ng-deep .cdk-overlay-pane {
+    /* Do you changes here */
+    min-width: 200px;
+    line-height: 100% !important;
+    background-color: cadetblue;
 }

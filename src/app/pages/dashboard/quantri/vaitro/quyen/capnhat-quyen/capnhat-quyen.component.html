@@ -44,10 +44,14 @@
             <div class="clr-form-control">
                 <label class="clr-control-label">Kiểu</label>
                 <div class="clr-control-container">
-                    <div class="clr-input-wrapper">
-                        <input class="clr-input" type="text" maxlength="8" id="kieu" #kieu="ngModel"
-                            placeholder="ví dụ : api" [(ngModel)]="selected.kieu" name="selected.kieu" />
-
+                    <div class="clr-select-wrapper">
+                        <select id="kieu" class="clr-select" [(ngModel)]="selected.kieu"
+                            (change)="selectOption($event.target.value)">
+                            <option value="api">api</option>
+                            <option value="menu">menu</option>
+                        </select>
+                        <!-- <input class="clr-input" type="text" maxlength="8" id="kieu" #kieu="ngModel"
+                            placeholder="ví dụ : api" [(ngModel)]="selected.kieu" name="selected.kieu" /> -->
                     </div>
 
                 </div>

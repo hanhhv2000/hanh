@@ -66,36 +66,36 @@ export class CapnhatServerComponent implements OnInit {
       IP: ['', [
         Validators.required,
         // Validators.minLength(4),
-        Validators.maxLength(45),
+        Validators.maxLength(18),
         // passwordMatchValidator('password')
       ]],
       port: ['', [
         Validators.required,
-        Validators.minLength(4),
-        Validators.maxLength(45),
+        Validators.min(10),
+        Validators.max(65535),
       ]],
       portHls: ['', [
         Validators.required,
-        Validators.minLength(4),
-        Validators.maxLength(45),
+        Validators.min(10),
+        Validators.max(65535),
         // passwordMatchValidator('password')
       ]],
       portVideo: ['', [
         Validators.required,
-        Validators.minLength(4),
-        Validators.maxLength(45),
+        Validators.min(10),
+        Validators.max(65535),
         // passwordMatchValidator('password')
       ]],
       portMjpeg: ['', [
         Validators.required,
-        Validators.minLength(4),
-        Validators.maxLength(45),
+        Validators.min(10),
+        Validators.max(65535),
         // passwordMatchValidator('password')
       ]],
       portWs: ['', [
         Validators.required,
-        Validators.minLength(4),
-        Validators.maxLength(45),
+        Validators.min(10),
+        Validators.max(65535),
         // passwordMatchValidator('password')
       ]],
       portPtz: ['', []],
