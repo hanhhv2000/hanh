@@ -30,6 +30,7 @@ export interface ICameraInfo {
       enable: number;
       config?: {
         codec: string;
+        restreamType: string;
       };
       status?: number;
       link?: string;
@@ -39,6 +40,10 @@ export interface ICameraInfo {
       config?: {
         interval?: number;
         type?: string;
+        codec: string;
+        recordType: string;
+        rate: string;
+        size: string;
       };
       status?: number;
     };

@@ -169,7 +169,6 @@ export class CameraComponent implements OnInit {
     }
   }
   chkVaitroQuyen(q: string) {
-    //  let q = 'get_all_roles_pers';
     let str = this.auth.userRoles.find(x => x.permissionId === q);
     if (str)
       return true;

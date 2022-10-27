@@ -64,7 +64,8 @@
         <div class="clr-control-container clr-control-inline">
           <div class="service-block" [ngClass]="getServiceBlockColorClass('hls')">
             <label>HLS restream</label>
-            <span class="service-status">{{selectedCamera.output.hls?.enable === 1 ? 'Đã kích hoạt' : 'Chưa kích hoạt'}}</span>
+            <span class="service-status">{{selectedCamera.output.hls?.enable === 1 ? 'Đã kích hoạt' : 'Chưa kích
+              hoạt'}}</span>
             <button type="button" class="btn btn-sm" (click)="activateService('hls')"
               *ngIf="selectedCamera.output.hls?.enable === 0 || selectedCamera.output.hls?.status === 2">
               Kích hoạt
@@ -77,7 +78,8 @@
 
           <div class="service-block" [ngClass]="getServiceBlockColorClass('recording')">
             <label>Recording</label>
-            <span class="service-status">{{selectedCamera.output.file?.enable === 1 ? 'Đã kích hoạt' : 'Chưa kích hoạt'}}</span>
+            <span class="service-status">{{selectedCamera.output.file?.enable === 1 ? 'Đã kích hoạt' : 'Chưa kích
+              hoạt'}}</span>
             <button type="button" class="btn btn-sm" (click)="activateService('recording')"
               *ngIf="selectedCamera.output.file?.enable === 0 || selectedCamera.output.file?.status === 2">
               Kích hoạt
@@ -87,10 +89,24 @@
               Hủy kích hoạt
             </button>
           </div>
+          <div class="service-block" [ngClass]="getServiceBlockColorClass('mjpeg')">
+            <label>Mjpeg restream</label>
+            <span class="service-status">{{selectedCamera.output.mjpeg?.enable === 1 ? 'Đã kích hoạt' : 'Chưa kích
+              hoạt'}}</span>
+            <button type="button" class="btn btn-sm" (click)="activateService('mjpeg')"
+              *ngIf="selectedCamera.output.mjpeg?.enable === 0 || selectedCamera.output.mjpeg?.status === 2">
+              Kích hoạt
+            </button>
+            <button type="button" class="btn btn-sm" (click)="deactivateService('mjpeg')"
+              *ngIf="selectedCamera.output.mjpeg?.enable && selectedCamera.output.mjpeg?.status !== 2">
+              Hủy kích hoạt
+            </button>
+          </div>
 
           <div class="service-block" [ngClass]="getServiceBlockColorClass('ws')">
             <label>WebSocket restream</label>
-            <span class="service-status">{{selectedCamera.output.ws?.enable === 1 ? 'Đã kích hoạt' : 'Chưa kích hoạt'}}</span>
+            <span class="service-status">{{selectedCamera.output.ws?.enable === 1 ? 'Đã kích hoạt' : 'Chưa kích
+              hoạt'}}</span>
             <button type="button" class="btn btn-sm" (click)="activateService('ws')"
               *ngIf="selectedCamera.output.ws?.enable === 0 || selectedCamera.output.ws?.status === 2">
               Kích hoạt

@@ -1,11 +1,13 @@
 import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+// import { ClrDialogService } from 'clr-dialog/lib/clr-dialog.service';
 import { ToastrService } from 'ngx-toastr';
-
 import { ICameraInfo } from 'src/app/interfaces/camera-info';
 import { ShareDataService } from 'src/app/pages/share-data.service';
-
 import { ApiService } from 'src/app/services/api.service';
 import { CamStatusManagerService } from 'src/app/services/cam-status-manager.service';
+import { CameraActiveComponent } from '../modal/camera-active/camera-active.component';
+import { AuthService } from 'src/app/services/auth.service';
+import { ClrDialogService } from 'clr-dialog';
 
 enum ColorClass {
   on = 'on',
@@ -26,7 +28,7 @@ enum HlsColorClass {
   down = 'down is-solid',
 }
 
-type ServiceName = 'hls' | 'ptz' | 'recording' | 'rtsp' | 'ws';
+type ServiceName = 'hls' | 'ptz' | 'recording' | 'mjpeg' | 'rtsp' | 'ws';
 
 @Component({
   selector: 'app-camera-tree-list',
@@ -39,12 +41,16 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   cameraGroups: any = [];
   cameraModalVisible = false;
   selectedCamera: ICameraInfo;
+  dialogResult: any;
+  mode: string;
 
   constructor(
     private toastr: ToastrService,
     private api: ApiService,
     private ser: ShareDataService,
     private cameraStatus: CamStatusManagerService,
+    private _clrDialogService: ClrDialogService,
+    private auth: AuthService
   ) { }
 
   async ngOnInit() {
@@ -56,7 +62,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
 
       organizationIds.forEach((orgId: string) => {
         const camerasInOrg = cameras.filter((c: any) => c.organizationIds.includes(orgId));
-
         this.cameraGroups.push({
           orgId,
           cameras: camerasInOrg,
@@ -124,12 +129,12 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         if (this.selectedCamera.output.ws?.enable) {
           return ServiceBlockColorClass.on;
         }
-
         return ServiceBlockColorClass.off;
     }
   }
 
   showCameraModal(camera: any) {
+    console.log(camera);
     this.selectedCamera = camera;
     this.cameraModalVisible = true;
   }
@@ -150,7 +155,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       clickedGroup.expanded = !clickedGroup.expanded;
     }
   }
-
   closeModal() {
     this.cameraModalVisible = false;
   }
@@ -159,26 +163,27 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     switch (serviceName) {
       case 'hls':
         try {
-          await this.api.activateHls(this.selectedCamera.cameraId, 'H264');
+          await this.api.activateHls(this.selectedCamera.cameraId, this.selectedCamera.output.hls.config.codec, this.selectedCamera.output.hls.config.restreamType);
           await this.refreshCamera(this.selectedCamera.cameraId);
           this.toastr.success('Kích hoạt dịch vụ HLS streaming thành công');
         } catch {
           this.toastr.error('Không kích hoạt được dịch vụ HLS streaming', 'Lỗi');
         }
-
         break;
-
       case 'recording':
-        try {
-          await this.api.activateRecording(this.selectedCamera.cameraId);
-          await this.refreshCamera(this.selectedCamera.cameraId);
-          this.toastr.success('Kích hoạt dịch vụ recording thành công');
-        } catch {
-          this.toastr.error('Không kích hoạt được dịch vụ recording', 'Lỗi');
-        }
+        this.mode = 'file';
+        this.onActive(this.selectedCamera, this.mode);
 
         break;
-
+      case 'mjpeg':
+        try {
+          await this.api.activateMjpeg(this.selectedCamera.cameraId, this.selectedCamera.output.mjpeg.config.size);
+          await this.refreshCamera(this.selectedCamera.cameraId);
+          this.toastr.success('Kích hoạt dịch vụ mjpeg thành công');
+        } catch {
+          this.toastr.error('Không kích hoạt được dịch vụ mjpeg', 'Lỗi');
+        }
+        break;
       case 'ws':
         try {
           await this.api.activateWs(this.selectedCamera.cameraId);
@@ -187,11 +192,18 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         } catch {
           this.toastr.error('Không kích hoạt được dịch vụ WebSocket streaming', 'Lỗi');
         }
-
         break;
     }
   }
-
+  async onactiveFile(cam: any) {
+    try {
+      await this.api.activateRecording(this.selectedCamera.cameraId, cam.codec, cam.recordType, cam.rate, cam.size);
+      await this.refreshCamera(this.selectedCamera.cameraId);
+      this.toastr.success('Kích hoạt dịch vụ recording thành công');
+    } catch {
+      this.toastr.error('Không kích hoạt được dịch vụ recording', 'Lỗi');
+    }
+  }
   async deactivateService(serviceName: ServiceName) {
     switch (serviceName) {
       case 'hls':
@@ -213,7 +225,15 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         } catch {
           this.toastr.error('Không hủy kích hoạt được dịch vụ recording', 'Lỗi');
         }
-
+        break;
+      case 'mjpeg':
+        try {
+          await this.api.deactivateMjpeg(this.selectedCamera.cameraId);
+          await this.refreshCamera(this.selectedCamera.cameraId);
+          this.toastr.success('Hủy kích hoạt dịch vụ mjpeg thành công');
+        } catch {
+          this.toastr.error('Không hủy kích hoạt được dịch vụ mjpeg', 'Lỗi');
+        }
         break;
 
       case 'ws':
@@ -265,5 +285,49 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       }
     });
   }
-
+  onActive(e, mode) {
+    if (this.chkVaitroQuyen('cam_update')) {
+      let tam = {
+        title: 'Kích hoạt camera(' + mode + ')',
+        data: e,
+        btn_title: 'Đồng ý',
+        shape: 'storage',
+        shapeTitle: 'wrench',
+        hls: false,
+        file: true,
+        mjpeg: false,
+        ws: false,
+        mode: mode
+        // orgList: this.orgList,
+        // currentOrg: this.getOrgCurrent(e.serverId),
+      }
+      this.openDialog(CameraActiveComponent, tam);
+    }
+    else
+      this.ser.showWarn('Chưa được cấp quyền cập nhật camera!');
+    // });
+  }
+  openDialog(t: any, s: any) {
+    const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
+    dialogRef.afterClosed().subscribe(TheResult => {
+      this.dialogResult = TheResult;
+      console.log(TheResult)
+      if (t == CameraActiveComponent) {
+        if (this.dialogResult.length > 0) {
+          this.onactiveFile(this.dialogResult[0]);
+        }
+      }
+      // else if (t == XacnhanComponent) {
+      //   if (TheResult)
+      //     this.deleteServer(s);
+      // }
+    });
+  }
+  chkVaitroQuyen(q: string) {
+    let str = this.auth.userRoles.find(x => x.permissionId === q);
+    if (str)
+      return true;
+    else
+      return false;
+  }
 }

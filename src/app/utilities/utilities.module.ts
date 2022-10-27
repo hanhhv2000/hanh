@@ -41,6 +41,7 @@ import { SidebarplaybackComponent } from './playback/sidebarplayback/sidebarplay
 import { PlaybackTimelineComponent } from './playback-timeline/playback-timeline.component';
 // import { DashboardModule } from '../pages/dashboard/dashboard.module';
 import { GridsterModule } from 'angular-gridster2';
+import { CameraActiveComponent } from './modal/camera-active/camera-active.component';
 
 
 ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, userIcon, boltIcon,
@@ -54,7 +55,7 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     ConfirmComponent, SidebarNavComponent, ConfirmModalComponent, LayoutComponent, PresetComponent,
     CameraTreeListComponent, ChildpresetComponent, SequenceComponent, ChildsequenceComponent, ListpresetComponent,
     ChildlistpresetComponent, XacnhanComponent, SequenceAppComponent, SequenceAppChildComponent, IvmsplayerVideoJSComponent,
-    SidebarplaybackComponent, PlaybackTimelineComponent
+    SidebarplaybackComponent, PlaybackTimelineComponent, CameraActiveComponent
   ],
   imports: [
     CommonModule, FlexLayoutModule, RouterModule, ClarityModule, ModalModule, FormsModule, ClrDialogModule

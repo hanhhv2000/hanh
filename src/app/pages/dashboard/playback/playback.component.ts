@@ -412,7 +412,7 @@ export class PlaybackComponent implements OnInit {
               isPlayback: true,  //false
               autoPlay: true,    //false
               autoRestart: true, //false
-              service: 'file',      //hls
+              service: 'FILE',      //hls
               isPTZ: false,
               codec: item.output.file.config.codec,// == undefined ? 'H264' : item.output.file.config.codec,
               start_time: this.FileCamList.start_time,
@@ -465,8 +465,8 @@ export class PlaybackComponent implements OnInit {
             videoName: cam.videoID,    //api/cameras/all?orgId=superorg
             isPlayback: true,  //false
             autoPlay: true,    //false
-            autoRestart: false, //false
-            service: 'hls',      //hls
+            autoRestart: true, //false
+            service: 'FILE',      //hls
             isPTZ: false,
             codec: cam.codec,
             start_time: this.FileCamList.start_time,

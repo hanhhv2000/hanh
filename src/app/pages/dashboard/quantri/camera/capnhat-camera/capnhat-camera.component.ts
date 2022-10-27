@@ -297,8 +297,8 @@ export class CapnhatCameraComponent implements OnInit {
       this.signUpForm.controls.checkFILE.setValue(true);
       this.signUpForm.controls.restreamFILE.setValue(d.output.file.config.recordType)
       setTimeout(() => {
-        this.codecOutFILE = d.output.file.config.recordType == '0' ? this.tamCodecOutPhu.filter(d => d.id == '0') : this.tamCodecOutPhu.filter(d => d.id == '1' || d.id == '2');
-        console.log(this.codecOutHLS);
+        this.codecOutFile = d.output.file.config.recordType == '0' ? this.tamCodecOutPhu.filter(c => c.id == '0') : this.tamCodecOutPhu.filter(c => c.id == '1' || c.id == '2');
+        console.log(d.output.file.config.codec);
       }, 200);
       this.signUpForm.controls.codecOutFILE.setValue(d.output.file.config.codec == 'H264' ? 1 : 2);
       this.signUpForm.controls.interval.setValue(d.output.file.config.interval);
@@ -318,7 +318,7 @@ export class CapnhatCameraComponent implements OnInit {
       this.rtspDisable = true;
       this.signUpForm.controls.checkRTSP.setValue(true);
       // let rtsp = this.resOutRtsp.filter(m => m.id == d.output.rtsp.config.restreamType);
-      this.signUpForm.controls.resOutRtsp.setValue(d.output.rtsp.config.restream_type)
+      this.signUpForm.controls.resOutRtsp.setValue(d.output.rtsp.config.restreamType)
       // this.signUpForm.controls.resOutRtsp.setValue({ id: d.output.rtsp.config.size, value: rtsp[0].value })
     }
     if (d.output.ws.enable == 1) {

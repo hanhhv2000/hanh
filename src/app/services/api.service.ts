@@ -339,10 +339,20 @@ export class ApiService {
 
   // ---------------------------------------- HLS STREAM APIS ----------------------------------------
 
-  public async activateHls(cameraId: string, codec: string) {
+  // public async activateHls(cameraId: string, codec: string) {
+  //   const data = {
+  //     cameraId,
+  //     codec,
+  //   };
+  //   const result = await this.post(this.hlsStreamUrls.activate, data);
+
+  //   return result.data;
+  // }
+  public async activateHls(cameraId: string, codec: string, restreamType: string) {
     const data = {
       cameraId,
       codec,
+      restreamType,
     };
     const result = await this.post(this.hlsStreamUrls.activate, data);
 
@@ -568,11 +578,24 @@ export class ApiService {
 
   // ---------------------------------------- RECORDING APIS ----------------------------------------
 
-  public async activateRecording(cameraId: string, interval?: number, output?: string) {
+  // public async activateRecording(cameraId: string, interval?: number, output?: string) {
+  //   const data = {
+  //     cameraId,
+  //     interval,
+  //     output,
+  //   };
+  //   const result = await this.post(this.recordingUrls.activate, data);
+
+  //   return result.data;
+  // }
+
+  public async activateRecording(cameraId: string, codec: string, recordType: string, rate?: string, size?: string) {
     const data = {
       cameraId,
-      interval,
-      output,
+      codec,
+      recordType,
+      rate,
+      size,
     };
     const result = await this.post(this.recordingUrls.activate, data);
 
