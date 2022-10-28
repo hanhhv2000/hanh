@@ -68,12 +68,39 @@ export class CameraActiveComponent implements OnInit {
     this.shapeTitle = this.content.shapeTitle;
     this.btn_title = this.content.btn_title;
     this.shape = this.content.shape;
-    this.hlsDisable = this.content.hls;
-    this.fileDisable = this.content.file;
-    this.mjpegDisable = this.content.mjpeg;
-    this.webDisable = this.content.ws;
-    // switch (this.content.mode) {
-    //   case 'file':
+    // this.hlsDisable = this.content.hls;
+    // this.fileDisable = this.content.file;
+    // this.mjpegDisable = this.content.mjpeg;
+    // this.webDisable = this.content.ws;
+    switch (this.content.mode) {
+      case 'file':
+        this.fileDisable = true;
+        this.hlsDisable = false;
+        // this.fileDisable = false;
+        this.mjpegDisable = false;
+        this.webDisable = false
+        break;
+      case 'ws':
+        this.webDisable = true;
+        // this.fileDisable = true;
+        this.hlsDisable = false;
+        this.fileDisable = false;
+        this.mjpegDisable = false;
+        break;
+      case 'mjpeg':
+        this.mjpegDisable = true;
+        // this.fileDisable = true;
+        this.hlsDisable = false;
+        this.fileDisable = false;
+        this.webDisable = false
+        break;
+      case 'hls':
+        this.hlsDisable = true;
+        this.webDisable = false;
+        this.mjpegDisable = false;
+        this.fileDisable = false;
+        break;
+    }
     this.getMeta();
 
     // }
@@ -146,5 +173,6 @@ export class CameraActiveComponent implements OnInit {
   onclickrestreamFILE(e) {
     this.codecOutFile = e.target.value == 0 ? this.tamCodecOutPhu.filter(d => d.id == '0') : this.tamCodecOutPhu.filter(d => d.id == '1' || d.id == '2');
   }
+  onchangeCodecHLS(e) { }
 
 }

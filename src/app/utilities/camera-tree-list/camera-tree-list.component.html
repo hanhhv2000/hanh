@@ -21,8 +21,35 @@
     </clr-tree-node>
   </clr-tree>
 </div>
+<clr-modal [clrModalOpen]="modal" [clrModalSize]="'lg'" [clrModalClosable]="false" [clrModalStaticBackdrop]="true">
+  <div class="modal-title">
+    <span class="chu">
+      <cds-icon shape="video-camera" status="info">
+      </cds-icon>&nbsp;Thông Tin Camera
+    </span>
+  </div>
+  <div class="modal-body">
+    <form clrForm [formGroup]="camForm" clrLayout="horizontal">
+      <!-- <div class="clr-row" style="height: 65px;"> -->
+      <clr-input-container class="clr-col-12 clr-col-md-6">
+        <label>Mã camera</label>
+        <input clrInput type="text" formControlName="camId" readonly />
+      </clr-input-container>
+      <clr-input-container class="clr-col-12 clr-col-md-6">
+        <label>Tên camera</label>
+        <input clrInput type="text" formControlName="temCam" readonly />
+      </clr-input-container>
+      <!-- </div> -->
+    </form>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-primary" (click)="modal = false">
+      close
+    </button>
+  </div>
+</clr-modal>
 
-<cds-modal size="lg" *ngIf="cameraModalVisible" (closeChange)="closeModal()">
+<!-- <cds-modal size="lg" *ngIf="cameraModalVisible" (closeChange)="closeModal()">
   <cds-modal-header>
     <span class="chu" cds-text="section">
       <clr-icon shape="video-camera" size="17" class="is-solid"></clr-icon>
@@ -40,7 +67,6 @@
           </div>
         </div>
       </div>
-
       <div class="clr-form-control">
         <label class="clr-control-label">Tên camera</label>
         <div class="clr-control-container">
@@ -49,7 +75,6 @@
           </div>
         </div>
       </div>
-
       <div class="clr-form-control">
         <label class="clr-control-label">RTSP nguồn</label>
         <div class="clr-control-container clr-control-inline source-container">
@@ -57,15 +82,14 @@
           <span class="label label-warning">{{selectedCamera.input.codec}}</span>
         </div>
       </div>
-
       <div class="clr-form-control clr-form-control-disabled">
         <label class="clr-control-label">Dịch vụ</label>
 
         <div class="clr-control-container clr-control-inline">
           <div class="service-block" [ngClass]="getServiceBlockColorClass('hls')">
             <label>HLS restream</label>
-            <span class="service-status">{{selectedCamera.output.hls?.enable === 1 ? 'Đã kích hoạt' : 'Chưa kích
-              hoạt'}}</span>
+            <span class="service-status">{{(selectedCamera.output.hls?.enable === 1 && selectedCamera.output.hls?.status
+              == 1 )? 'Đã kích hoạt' : 'Chưa kích hoạt'}}</span>
             <button type="button" class="btn btn-sm" (click)="activateService('hls')"
               *ngIf="selectedCamera.output.hls?.enable === 0 || selectedCamera.output.hls?.status === 2">
               Kích hoạt
@@ -78,7 +102,8 @@
 
           <div class="service-block" [ngClass]="getServiceBlockColorClass('recording')">
             <label>Recording</label>
-            <span class="service-status">{{selectedCamera.output.file?.enable === 1 ? 'Đã kích hoạt' : 'Chưa kích
+            <span class="service-status">{{(selectedCamera.output.file?.enable === 1 &&
+              selectedCamera.output.file?.status === 1 ) ? 'Đã kích hoạt' : 'Chưa kích
               hoạt'}}</span>
             <button type="button" class="btn btn-sm" (click)="activateService('recording')"
               *ngIf="selectedCamera.output.file?.enable === 0 || selectedCamera.output.file?.status === 2">
@@ -91,7 +116,8 @@
           </div>
           <div class="service-block" [ngClass]="getServiceBlockColorClass('mjpeg')">
             <label>Mjpeg restream</label>
-            <span class="service-status">{{selectedCamera.output.mjpeg?.enable === 1 ? 'Đã kích hoạt' : 'Chưa kích
+            <span class="service-status">{{(selectedCamera.output.mjpeg?.enable === 1 &&
+              selectedCamera.output.mjpeg?.status === 1) ? 'Đã kích hoạt' : 'Chưa kích
               hoạt'}}</span>
             <button type="button" class="btn btn-sm" (click)="activateService('mjpeg')"
               *ngIf="selectedCamera.output.mjpeg?.enable === 0 || selectedCamera.output.mjpeg?.status === 2">
@@ -105,7 +131,8 @@
 
           <div class="service-block" [ngClass]="getServiceBlockColorClass('ws')">
             <label>WebSocket restream</label>
-            <span class="service-status">{{selectedCamera.output.ws?.enable === 1 ? 'Đã kích hoạt' : 'Chưa kích
+            <span class="service-status">{{(selectedCamera.output.ws?.enable === 1 && selectedCamera.output.ws?.status
+              === 1)? 'Đã kích hoạt' : 'Chưa kích
               hoạt'}}</span>
             <button type="button" class="btn btn-sm" (click)="activateService('ws')"
               *ngIf="selectedCamera.output.ws?.enable === 0 || selectedCamera.output.ws?.status === 2">
@@ -119,7 +146,8 @@
         </div>
       </div>
 
-      <div class="clr-form-control" *ngIf="selectedCamera.output.hls?.enable">
+      <div class="clr-form-control" *ngIf="selectedCamera.output.hls?.enable == 1 && selectedCamera.output.hls?.status
+      == 1">
         <label class="clr-control-label">Link stream HLS</label>
         <div class="clr-control-container">
           <div class="clr-input-wrapper">
@@ -128,7 +156,8 @@
         </div>
       </div>
 
-      <div class="clr-form-control" *ngIf="selectedCamera.output.ws?.enable">
+      <div class="clr-form-control" *ngIf="selectedCamera.output.ws?.enable ==1 && selectedCamera.output.ws?.status
+      == 1">
         <label class="clr-control-label">Link stream WebSocket</label>
         <div class="clr-control-container">
           <div class="clr-input-wrapper">
@@ -138,4 +167,4 @@
       </div>
     </form>
   </cds-modal-content>
-</cds-modal>
+</cds-modal> -->

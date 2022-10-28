@@ -364,7 +364,7 @@ export class ApiService {
       cameraId,
     };
     const result = await this.post(this.hlsStreamUrls.deactivate, data);
-
+    console.log(result);
     return result.data;
   }
 

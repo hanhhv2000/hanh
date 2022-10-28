@@ -73,30 +73,7 @@ select.clr-select {
     margin-top: 0.1rem !important;
 }
 
-/* input.clr-input#email,
-input.clr-input#sodt,
-input.clr-input#search {
-    background-color: #37474e;
-    border-radius: .2rem;
-    padding: .8rem;
-    width: 5rem;
-}
 
-input[type=date] {
-    width: 15rem;
-} */
-
-/* select.clr-select {
-    border-radius: .2rem;
-    padding: .2rem;
-    width: 5rem;
-    color: var(--text-color);
-} */
-
-/* .clr-form-compact .clr-form-control>.clr-control-label {
-    min-width: 3rem;
-    width: 6rem;
-} */
 
 .clr-input-wrapper,
 /* .clr-select-wrapper, */
@@ -104,14 +81,7 @@ input[type=date] {
     max-height: none;
 }
 
-/* .clr-form-control-disabled,
-.clr-form-control-disabled .clr-control-label,
-.clr-form-control-disabled label,
-.clr-form-control,
-.clr-form-control .clr-control-label,
-.clr-form-control label {
-    color: var(--text-color);
-} */
+
 
 :host::ng-deep span.chu {
     /* font: 16px bolder Georgia, serif; */
