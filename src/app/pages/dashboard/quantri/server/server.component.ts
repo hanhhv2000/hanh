@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ClrDialogService } from 'clr-dialog';
 import { ToastrService } from 'ngx-toastr';
+import { Subscription } from 'rxjs';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 import { AuthService } from 'src/app/services/auth.service';
@@ -20,12 +21,14 @@ export class ServerComponent implements OnInit {
   userRole: any = [];
   orgList: any = [];
   currentOrg: any = [];
+  subscription: Subscription;
   constructor(private auth: AuthService, private ser: ShareDataService, private api: ApiService, private _clrDialogService: ClrDialogService) { }
 
   ngOnInit(): void {
     this.userRole = this.auth.userRoles;
     this.GetAllServers();
     this.GetOrg();
+    this.receiveChangeServer();
   }
   async GetOrg() {
     const res = await this.api.getAllOrganizations();
@@ -41,6 +44,14 @@ export class ServerComponent implements OnInit {
       }
     }
 
+  }
+  receiveChangeServer() {
+    this.subscription = this.ser.subscribe('InsertServer', d => {
+      console.log(d)
+      if (d) {
+        this.GetAllServers();
+      }
+    })
   }
   getOrgCurrent(id: any) {
     if (this.data.length > 0) {
@@ -168,7 +179,7 @@ export class ServerComponent implements OnInit {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(TheResult => {
       this.dialogResult = TheResult;
-      console.log(TheResult)
+      console.log(TheResult);
       if (t == CapnhatServerComponent) {
         if (this.dialogResult == 'true') {
           this.GetAllServers();
@@ -199,5 +210,9 @@ export class ServerComponent implements OnInit {
   //     tapToDismiss: true
   //   });
   // }
-
+  ngOnDestroy(): void {
+    if (this.subscription) {
+      this.subscription.unsubscribe();
+    }
+  }
 }

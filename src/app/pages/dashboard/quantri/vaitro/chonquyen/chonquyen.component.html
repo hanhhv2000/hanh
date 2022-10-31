@@ -8,13 +8,14 @@
     <div class="modal-body">-->
 <div class="clr-row">
     <div class="clr-col-6">
+        <label class="label label-info">Chọn quyền</label>
         <div class="limit-height">
             <clr-datagrid [clrDgSelected]="selected" (clrDgSelectedChange)="selectionChanged($event)">
                 <clr-dg-column [clrDgField]="'permissionId'" class="width--madv">Mã quyền
                 </clr-dg-column>
                 <clr-dg-column [clrDgField]="'permissionDescription'" class="width--tendv">Tên quyền
                 </clr-dg-column>
-                <clr-dg-placeholder>Không tìm thấy dữ liệu quyền !</clr-dg-placeholder>
+                <clr-dg-placeholder>Không có dữ liệu!</clr-dg-placeholder>
                 <clr-dg-row *clrDgItems="let item of perName" [clrDgItem]="item">
                     <clr-dg-cell class="width--madv">{{item.permissionId}}</clr-dg-cell>
                     <clr-dg-cell class="width--tendv">{{item.permissionDescription}}</clr-dg-cell>
@@ -31,17 +32,17 @@
         </div>
     </div>
     <div class="clr-col-6">
-        <!-- <div class="clr-select-wrapper"> -->
+        <label class="label label-info">Quyền được chọn</label>
         <div class="limit-height">
             <clr-datagrid>
                 <clr-dg-column [clrDgField]="'permissionId'" class="width--madv">
                     <ng-container *clrDgHideableColumn="{hidden: true}">Mã quyền
                     </ng-container>
                 </clr-dg-column>
-                <clr-dg-column [clrDgField]="'permissionDescription'" class="width--tendv">Tên quyền được
-                    chọn ({{len}})
+                <clr-dg-column [clrDgField]="'permissionDescription'" class="width--tendv">Tên quyền
+
                 </clr-dg-column>
-                <clr-dg-placeholder>Không tìm thấy dữ liệu quyền !</clr-dg-placeholder>
+                <clr-dg-placeholder>Không có dữ liệu!</clr-dg-placeholder>
                 <clr-dg-row *clrDgItems="let per of selectedPer" [clrDgItem]="per">
                     <clr-dg-cell class="width--madv">{{per.permissionId}}</clr-dg-cell>
                     <clr-dg-cell class="width--tendv">{{per.permissionDescription}}</clr-dg-cell>

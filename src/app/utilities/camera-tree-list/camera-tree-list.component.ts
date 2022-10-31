@@ -45,9 +45,13 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   dialogResult: any;
   mode: string;
   modal: boolean = false;
-  codecOutHLS: any = [];
-  restreamHLS: any = [];
-  camForm: FormGroup;
+  // codecOutHLS: any = [];
+  // restreamHLS: any = [];
+  // linkHls: string = '';
+  // linkWs: string = '';
+  // kich_hoat: boolean = false;
+  // huy_kichhoat: boolean = false;
+  // camForm: FormGroup;
 
   constructor(
     private toastr: ToastrService,
@@ -58,30 +62,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     private auth: AuthService,
     private fb: FormBuilder
   ) {
-    this.camForm = this.fb.group({
-      codecOutHLS: ['', [
-        // Validators.required,
-        // Validators.minLength(3),
-        // Validators.maxLength(24)
-      ]],
-      camId: ['', [
-        // Validators.required,
-        // Validators.minLength(3),
-        // Validators.maxLength(45)
-      ]],
-      temCam: ['', [
-        // Validators.required,
-        // Validators.minLength(4),
-        Validators.maxLength(45),
-        // passwordMatchValidator('password')
-      ]],
-      domain: ['', [
-        Validators.required,
-        Validators.minLength(4),
-        Validators.maxLength(45),
-        // passwordMatchValidator('password')
-      ]],
-    });
+
   }
 
   async ngOnInit() {
@@ -109,10 +90,29 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       },
     });
   }
-  selectedCam() {
-    this.camForm.controls.camId.setValue(this.selectedCamera.cameraId);
-    this.camForm.controls.temCam.setValue(this.selectedCamera.cameraDescription);
-  }
+  // selectedCam() {
+  //   this.camForm.controls.camId.setValue(this.selectedCamera.cameraId);
+  //   this.camForm.controls.temCam.setValue(this.selectedCamera.cameraDescription);
+  //   // this.kichhoatControls()
+
+  // }
+  // kichhoat(name: string) {
+  //   switch (name) {
+  //     case 'hls':
+  //       return this.kich_hoat = this.selectedCamera.output.hls?.enable == 0 || this.selectedCamera.output.hls?.status == 2 ? true : false;
+  //     // this.huykichhoat = this.selectedCamera.output.hls.enable == 1 && this.selectedCamera.output.hls.status !== 2 ? true : false;
+  //   }
+
+  // }
+  // huykichhoat(name: string) {
+  //   switch (name) {
+  //     case 'hls':
+  //       return this.huy_kichhoat = this.selectedCamera.output.hls?.enable == 1 && this.selectedCamera.output.hls?.status !== 2 ? true : false;
+  //     // this.huykichhoat = this.selectedCamera.output.hls.enable == 1 && this.selectedCamera.output.hls.status !== 2 ? true : false;
+
+
+  //   }
+  // }
   ngOnDestroy(): void {
     this.cameraStatus.socketEventWithNoFilter.unsubscribe();
   }
@@ -168,6 +168,30 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
           return ServiceBlockColorClass.on;
         } else
           return ServiceBlockColorClass.off;
+
+
+      // case 'hls':
+      //   if (this.selectedCamera.output.hls?.enable == 1 && this.selectedCamera.output.hls?.status == 1) {
+      //     return ServiceBlockColorClass.on;
+      //   } else
+      //     return ServiceBlockColorClass.off;
+
+      // case 'recording':
+      //   if (this.selectedCamera.output.file?.enable == 1 && this.selectedCamera.output.file?.status == 1) {
+      //     return ServiceBlockColorClass.on;
+      //   } else
+      //     return ServiceBlockColorClass.off;
+      // case 'mjpeg':
+      //   if (this.selectedCamera.output.mjpeg?.enable == 1 && this.selectedCamera.output.mjpeg?.status == 1) {
+      //     return ServiceBlockColorClass.on;
+      //   } else
+      //     return ServiceBlockColorClass.off;
+
+      // case 'ws':
+      //   if (this.selectedCamera.output.ws?.enable && this.selectedCamera.output.ws?.status == 1) {
+      //     return ServiceBlockColorClass.on;
+      //   } else
+      //     return ServiceBlockColorClass.off;
     }
   }
 
@@ -176,8 +200,9 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     this.selectedCamera = camera;
     this.cameraModalVisible = true;
     this.modal = true;
-    this.selectedCam();
+    // this.selectedCam();
   }
+
 
   nodeExpandedChange(event: any, orgId: string) {
     this.cameraGroups.find((g: any) => g.orgId === orgId).expanded = event;

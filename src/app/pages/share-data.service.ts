@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { BehaviorSubject, filter, map, Subject, Subscription } from 'rxjs';
 import { change_icon, dTimeVideo, fileCamList, resize_scr, ShareData, share_layoutConfigCam, spiner_sig, userInformation, video } from '../pages/share-data';
@@ -142,6 +143,17 @@ export class ShareDataService {
     this.toast.info(s, 'Thông báo', {
       tapToDismiss: true
     });
+  }
+  checkIfAllControlsAreValid(form: FormGroup) {
+    let check = true
+    Object.keys(form.controls).forEach(key => {
+      // debugger;
+      // console.log(key)
+      console.log(form.controls[key].invalid)
+      if (form.controls[key].invalid)
+        check = false
+    });
+    return check;
   }
 
 }

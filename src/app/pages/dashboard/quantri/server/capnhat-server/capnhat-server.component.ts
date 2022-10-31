@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
 import { ClrDialogService, CLR_DIALOG_DATA } from 'clr-dialog';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
@@ -11,6 +11,43 @@ function passwordMatchValidator(password: string): ValidatorFn {
       return null;
     }
     return control.parent.get(password).value === control.value ? null : { mismatch: true };
+  };
+}
+function customValidator(ip: string): ValidatorFn {
+  // if (ip !== null || ip !== '') {
+  // console.log(ip)
+  return (control: FormControl) => {
+    if (!control || !control.parent) {
+      return null;
+    }
+    // console.log(control.parent.get(ip).value)
+    if (control.parent.get(ip).value !== '') {
+      const regex = /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/;
+      // const regex = /^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$/;
+      if (regex.test(control.parent.get(ip).value)) {
+        return null;
+      }
+    } else return null;
+
+    return { ipError: true };
+  };
+  // }
+}
+function customdomainValidator(domain: string): ValidatorFn {
+  return (control: FormControl) => {
+    if (!control || !control.parent) {
+      return null;
+    }
+    if (control.parent.get(domain).value !== '') {
+      const regex = /^(?!.* .*)(?:[a-z0-9]{0,61}[a-z0-9]\.)+[a-z0-9]{0,61}[a-z0-9-]$/;
+      if (regex.test(control.value)) {
+        return null;
+      }
+    }
+    else return null;
+    // if (control.value == null)
+    //   return null
+    return { domainError: true };
   };
 }
 @Component({
@@ -37,6 +74,7 @@ export class CapnhatServerComponent implements OnInit {
   orgSelected: any = [];
   options: string;
   focusSelectGroup: boolean;
+  modal: boolean = true;
   public is_edit: boolean = true;
   constructor(private fb: FormBuilder, @Inject(CLR_DIALOG_DATA) public data, private ser: ShareDataService, private api: ApiService, private _clrDialogService: ClrDialogService) {
     this.content = data.content;
@@ -59,14 +97,16 @@ export class CapnhatServerComponent implements OnInit {
       ]],
       domain: ['', [
         Validators.required,
-        Validators.minLength(4),
+        // Validators.minLength(4),
         Validators.maxLength(45),
+        customdomainValidator('domain'),
         // passwordMatchValidator('password')
       ]],
       IP: ['', [
         Validators.required,
         // Validators.minLength(4),
         Validators.maxLength(18),
+        customValidator('IP'),
         // passwordMatchValidator('password')
       ]],
       port: ['', [
@@ -182,69 +222,63 @@ export class CapnhatServerComponent implements OnInit {
   }
   async setData() {
     let res: any;
-    let serverId = this.selectedGroup.ma;
-    let serverName = this.selectedGroup.Ten;
-    let serverDescription = this.selectedGroup.Mota;
-    let ipAddress = this.selectedGroup.ip;
-    let domain = this.options + this.selectedGroup.domain;
-    let port = this.selectedGroup.port;
-    let hlsPublicPort = this.selectedGroup.portHls;
-    let videoPublicPort = this.selectedGroup.portVideo;
-    let mjpegPublicPort = this.selectedGroup.portMjpeg;
-    let wsStreamPublicPort = this.selectedGroup.portWs;
-    let wsPtzPublicPort = this.selectedGroup.portPtz;
-    let orgIds = this.getOrg(this.selected);
-    // let tam = {
-    //   serverId: this.selectedGroup.ma,
-    //   serverName: this.selectedGroup.Ten,
-    //   serverDescription: this.selectedGroup.Mota,
-    //   ipAddress: this.selectedGroup.ip,
-    //   domain: this.options + this.selectedGroup.domain,
-    //   port: this.selectedGroup.port,
-    //   hlsPublicPort: this.selectedGroup.portHls,
-    //   videoPublicPort: this.selectedGroup.portVideo,
-    //   mjpegPublicPort: this.selectedGroup.portMjpeg,
-    //   wsStreamPublicPort: this.selectedGroup.portWs,
-    //   wsPtzPublicPort: this.selectedGroup.portPtz,
-    //   orgIds: this.selected
-    // }
-    // this.TheResult = 'true';//JSON.stringify(tam);
-    // setTimeout(() => {
-    //   this.TheResult = [serverId, serverName, serverDescription, ipAddress, domain
-    //     , port, hlsPublicPort, videoPublicPort, mjpegPublicPort, wsStreamPublicPort, wsPtzPublicPort, orgIds]
-    // }, 1000);
 
-    // console.log('abcd', this.selected, orgIds)
-    // }
 
-    try {
-      if (this.title == 'Thêm mới server') {
-        res = await this.api.createServers(serverId, serverName, serverDescription, ipAddress, domain
-          , port, hlsPublicPort, videoPublicPort, mjpegPublicPort, wsStreamPublicPort, wsPtzPublicPort, orgIds);
-        console.log(res)
-        if (res.code === 1) {
-          this.TheResult.push('true');
-          this.ser.showSuccess('Thêm mới thành công!');
+    console.log(this.selected);
+    // console.log(serverId, serverName, serverDescription, ipAddress, domain
+    //   , port, hlsPublicPort, videoPublicPort, mjpegPublicPort, wsStreamPublicPort, wsPtzPublicPort, orgIds)
+    // }
+    if (!this.ser.checkIfAllControlsAreValid(this.signUpForm) && this.selected == null) {
+      this.ser.showInfo("Vui lòng kiểm tra thông tin (*) !");
+      this.modal = true;
+    } else {
+      let serverId = this.selectedGroup.ma;
+      let serverName = this.selectedGroup.Ten;
+      let serverDescription = this.selectedGroup.Mota;
+      let ipAddress = this.selectedGroup.ip;
+      let domain = this.options + this.selectedGroup.domain;
+      let port = this.selectedGroup.port.toString();
+      let hlsPublicPort = this.selectedGroup.portHls.toString();
+      let videoPublicPort = this.selectedGroup.portVideo.toString();
+      let mjpegPublicPort = this.selectedGroup.portMjpeg.toString();
+      let wsStreamPublicPort = this.selectedGroup.portWs.toString();
+      let wsPtzPublicPort = this.selectedGroup.portPtz !== null ? this.selectedGroup.portPtz.toString() : '';
+      let orgIds = this.getOrg(this.selected);
+      try {
+        if (this.title == 'Thêm mới server') {
+          res = await this.api.createServers(serverId, serverName, serverDescription, ipAddress, domain
+            , port, hlsPublicPort, videoPublicPort, mjpegPublicPort, wsStreamPublicPort, wsPtzPublicPort, orgIds);
+          console.log(res)
+          if (res.code === 1) {
+            this.ser.showSuccess('Thêm mới thành công!');
+            this.modal = false;
+            this.ser.transferData('InsertServer', 'true');
+          } else {
+            this.ser.showWarn('Không cập nhật được tới database!');
+            this.TheResult.push('false');
+            this.modal = true;
+          }
         } else {
-          this.ser.showWarn('Không cập nhật được tới database!');
-          this.TheResult.push('false');
-        }
-      } else {
-        res = await this.api.updateServers(serverId, serverName, serverDescription, ipAddress, domain
-          , port, hlsPublicPort, videoPublicPort, mjpegPublicPort, wsStreamPublicPort, wsPtzPublicPort, orgIds);
-        console.log(res)
-        if (res.code === 1) {
-          this.TheResult.push('true');
-          this.ser.showSuccess('Cập nhật thành công!');
-        } else {
-          this.ser.showWarn('Không cập nhật được tới database!');
-          this.TheResult.push('false');
+          res = await this.api.updateServers(serverId, serverName, serverDescription, ipAddress, domain
+            , port, hlsPublicPort, videoPublicPort, mjpegPublicPort, wsStreamPublicPort, wsPtzPublicPort, orgIds);
+          console.log(res)
+          if (res.code === 1) {
+            this.TheResult.push('true');
+            this.ser.showSuccess('Cập nhật thành công!');
+            this.modal = false;
+            this.ser.transferData('InsertServer', 'true');
+          } else {
+            this.ser.showWarn('Không cập nhật được tới database!');
+            this.TheResult.push('false');
+            this.modal = true;
+          }
         }
       }
-    }
-    catch (er) {
-      this.ser.showError('Lỗi: ' + er);
-      this.TheResult.push('false');
+      catch (er) {
+        this.ser.showError('Lỗi: ' + er);
+        this.TheResult.push('false');
+        this.modal = true;
+      }
     }
   }
   getOrg(org: any) {
@@ -271,7 +305,7 @@ export class CapnhatServerComponent implements OnInit {
     return s;
   }
   selectionChanged(e) {
-    // console.log(e);
+    console.log(e);
     this.orgSelected = [];
     e.forEach(el => {
       this.orgSelected.push({

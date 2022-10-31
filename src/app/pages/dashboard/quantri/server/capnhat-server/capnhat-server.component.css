@@ -73,9 +73,10 @@ clr-input-container {
 
 }
 
-/* {
-    margin-top: 1.2rem !important;
-} */
+.btn {
+    outline: none;
+}
+
 
 /* .clr-control-container,
 .clr-input-wrapper.clr-input {

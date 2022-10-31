@@ -21,25 +21,50 @@
     </clr-tree-node>
   </clr-tree>
 </div>
-<clr-modal [clrModalOpen]="modal" [clrModalSize]="'lg'" [clrModalClosable]="false" [clrModalStaticBackdrop]="true">
+<!-- <clr-modal [clrModalOpen]="modal" [clrModalSize]="'lg'" [clrModalClosable]="false" [clrModalStaticBackdrop]="true">
   <div class="modal-title">
     <span class="chu">
-      <cds-icon shape="video-camera" status="info">
+      <cds-icon shape="video-camera" status="info" solid>
       </cds-icon>&nbsp;Thông Tin Camera
     </span>
   </div>
-  <div class="modal-body">
-    <form clrForm [formGroup]="camForm" clrLayout="horizontal">
-      <!-- <div class="clr-row" style="height: 65px;"> -->
-      <clr-input-container class="clr-col-12 clr-col-md-6">
+  <div class="modal-body"> -->
+<!-- <form clrForm [formGroup]="camForm" clrLayout="horizontal">
+    
+      <clr-input-container class="clr-col-12 clr-col-lg-12">
         <label>Mã camera</label>
         <input clrInput type="text" formControlName="camId" readonly />
       </clr-input-container>
-      <clr-input-container class="clr-col-12 clr-col-md-6">
+      <clr-input-container class="clr-col-12 clr-col-lg-12">
         <label>Tên camera</label>
         <input clrInput type="text" formControlName="temCam" readonly />
       </clr-input-container>
-      <!-- </div> -->
+
+      <div class="clr-row">
+     
+        <label>Dịch vụ</label>
+        
+        <div class="service-block">
+          <label>HLS restream</label>
+          <span class="service-status"></span>
+          <button class="btn btn-link btn-sm" (click)="activateService('hls')" *ngIf="kichhoat('hls')">
+            Kích hoạt
+          </button>
+          <button class="btn btn-link btn-sm" (click)="deactivateService('hls')" *ngIf="huykichhoat('hls')">
+            Hủy kích hoạt
+          </button>
+        </div>
+
+      
+      </div>
+      <clr-textarea-container class="clr-col-12 clr-col-lg-12">
+        <label>Link stream HLS</label>
+        <textarea clrTextarea formControlName="linkHls" readonly>{{linkHls}}</textarea>
+      </clr-textarea-container>
+      <clr-textarea-container class="clr-col-12 clr-col-lg-12">
+        <label>Link stream WebSocket</label>
+        <textarea clrTextarea formControlName="linkWs" readonly> {{linkWs}}</textarea>
+      </clr-textarea-container>
     </form>
   </div>
   <div class="modal-footer">
@@ -47,16 +72,15 @@
       close
     </button>
   </div>
-</clr-modal>
+</clr-modal> -->
 
-<!-- <cds-modal size="lg" *ngIf="cameraModalVisible" (closeChange)="closeModal()">
+<cds-modal size="lg" *ngIf="cameraModalVisible" (closeChange)="closeModal()">
   <cds-modal-header>
     <span class="chu" cds-text="section">
       <clr-icon shape="video-camera" size="17" class="is-solid"></clr-icon>
       Thông Tin Camera
     </span>
   </cds-modal-header>
-
   <cds-modal-content>
     <form class="clr-form clr-form-compact">
       <div class="clr-form-control">
@@ -88,7 +112,8 @@
         <div class="clr-control-container clr-control-inline">
           <div class="service-block" [ngClass]="getServiceBlockColorClass('hls')">
             <label>HLS restream</label>
-            <span class="service-status">{{(selectedCamera.output.hls?.enable === 1 && selectedCamera.output.hls?.status
+            <span class="service-status">{{(selectedCamera.output.hls?.enable === 1 &&
+              selectedCamera.output.hls?.status
               == 1 )? 'Đã kích hoạt' : 'Chưa kích hoạt'}}</span>
             <button type="button" class="btn btn-sm" (click)="activateService('hls')"
               *ngIf="selectedCamera.output.hls?.enable === 0 || selectedCamera.output.hls?.status === 2">
@@ -131,7 +156,8 @@
 
           <div class="service-block" [ngClass]="getServiceBlockColorClass('ws')">
             <label>WebSocket restream</label>
-            <span class="service-status">{{(selectedCamera.output.ws?.enable === 1 && selectedCamera.output.ws?.status
+            <span class="service-status">{{(selectedCamera.output.ws?.enable === 1 &&
+              selectedCamera.output.ws?.status
               === 1)? 'Đã kích hoạt' : 'Chưa kích
               hoạt'}}</span>
             <button type="button" class="btn btn-sm" (click)="activateService('ws')"
@@ -167,4 +193,4 @@
       </div>
     </form>
   </cds-modal-content>
-</cds-modal> -->
+</cds-modal>

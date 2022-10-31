@@ -28,55 +28,7 @@
         </form>
         <!-- <div class="clr-row"> -->
         <app-chonquyen (messageChanged)="onChange($event)" [selectedPermission]="selectedPer"></app-chonquyen>
-        <!-- </div> -->
-        <!-- <form class="clr-form clr-form-compact">
-            <div class="clr-form-control">
-                <label class="clr-control-label">Mã vai trò</label>
-                <div class="clr-control-container" [class.clr-error]="search.invalid && search.touched">
-                    <div class="clr-input-wrapper">
-                        <div class="clr-input-group">
-                            <input class="clr-input" type="text" maxlength="30" [disabled]="quyen" required id="search"
-                                #search="ngModel" onKeyPress="if(this.value.length==30) return false;"
-                                [(ngModel)]="selected.maVaitro" name="selected.maVaitro" />
-                        </div>
-                        <clr-icon class="clr-validate-icon" shape="exclamation-circle"></clr-icon>
-                        <div class="clr-subtext" *ngIf="search.invalid && search.touched">Nhập mã vai trò</div>
-                    </div>
-                </div>
-            </div>
-            <div class="clr-form-control">
-                <label class="clr-control-label">Tên vai trò</label>
-                <div class="clr-control-container">
-                    <div class="clr-input-wrapper">
-                        <input class="clr-input" type="text" maxlength="50"
-                            onKeyPress="if(this.value.length==50) return false;" [(ngModel)]="selected.tenVaitro"
-                            name="selected.tenVaitro" />
-                    </div>
-                </div>
-            </div>
-            <div class="clr-form-control">
-                <label class="clr-control-label">isDefault</label>
-                <div class="clr-control-container">
-                    <div class="clr-select-wrapper">
-                        <select id="select-basic" class="clr-select" [(ngModel)]="options"
-                            (change)="selectOption($event.target.value)">
-                            <option value="1">true</option>
-                            <option value="0">false</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
-            <div class="clr-form-control">
-                <label class="clr-control-label">Cấp quyền</label>
-                <div class="clr-control-container">
-                    <div class="clr-input-wrapper">
-                        <button type="button" class="btn btn-sm btn-icon" (click)="onCapquyen()">
-                            <cds-icon shape="ellipsis-horizontal"></cds-icon>&nbsp;
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </form> -->
+
     </div>
     <div class="modal-footer">
         <button type="button" class="btn btn-info btn-sm" clrDialogClose>
