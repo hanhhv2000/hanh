@@ -33,6 +33,15 @@
     width: 15rem;
 }
 
+:host::ng-deep .clr-checkbox-wrapper>label {
+    /* background-color: #37474e;
+    border-radius: .2rem;
+    padding: .8rem; */
+    margin-left: 2rem !important;
+
+    /* width: 15rem; */
+}
+
 :host::ng-deep span.chu {
     /* font: 16px bolder Georgia, serif; */
     font-size: 13px;

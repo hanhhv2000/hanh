@@ -30,6 +30,9 @@ export class CapnhatVaitroComponent implements OnInit {
   selectedpermission: any = [];
   selectedPer: any = [];
   vaitroForm: FormGroup;
+  quyenSelected: boolean = false;
+  modal: boolean = true;
+
   constructor(private fb: FormBuilder, @Inject(CLR_DIALOG_DATA) public data, private ser: ShareDataService, private api: ApiService, private _clrDialogService: ClrDialogService) {
     this.content = data.content;
     this.vaitroForm = this.fb.group({
@@ -43,18 +46,13 @@ export class CapnhatVaitroComponent implements OnInit {
         // Validators.minLength(3),
         Validators.maxLength(45)
       ]],
-      isDefault: ['', [
-        // Validators.required,
-        // Validators.minLength(4),
-        // Validators.maxLength(45),
-        // passwordMatchValidator('password')
-      ]],
+
     })
 
   }
 
   ngOnInit(): void {
-    console.log(this.content);
+    // console.log(this.content);
     if (this.content.data.length === 0) {
       this.title = this.content.title;
       this.shapeTitle = this.content.shapeTitle;
@@ -65,16 +63,15 @@ export class CapnhatVaitroComponent implements OnInit {
       this.vaitroForm.controls.maVaitro.setValue('');
       this.vaitroForm.controls.tenVaitro.setValue('');
       this.selectedPer = [];
-
-
     } else {
+      this.quyenSelected = false;
+      this.quyenSelected = this.content.data.permissionId.length > 0 ? true : false;
       this.title = this.content.title;
       this.shapeTitle = this.content.shapeTitle;
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
       // this.quyen = 'disabled';
       this.vaitroForm.get('maVaitro').disable();
-      // this.permission = this.content.data.permissionId;
       this.vaitroForm.controls.maVaitro.setValue(this.content.data.roleId);
       this.vaitroForm.controls.tenVaitro.setValue(this.content.data.roleDescription);
       if (this.content.data.permissionId.length > 0) {
@@ -83,14 +80,17 @@ export class CapnhatVaitroComponent implements OnInit {
     }
   }
   async setData() {
-
     let res: any;
     let ma = this.vaitroForm.controls.maVaitro.value;
     let ten = this.vaitroForm.controls.tenVaitro.value;
     let selected_Per: any = [];
-    let str = this.onchkData();
+    // let str = this.onchkData();
 
-    if (str == '') {
+    if (!this.ser.checkIfAllControlsAreValid(this.vaitroForm)) {
+      this.ser.showInfo("Vui lòng kiểm tra dữ liệu đã nhập !");
+      this.modal = true;
+    }
+    else {
       if (this.selectedpermission.length > 0) {
         this.selectedpermission.forEach(d => {
           selected_Per.push(d.permissionId);
@@ -99,7 +99,6 @@ export class CapnhatVaitroComponent implements OnInit {
         this.selectedPer.forEach(d => {
           selected_Per.push(d.permissionId);
         });
-        // selected_Per = this.selectedPer;
       }
       //  console.log(ma, ten, selected_Per);
       try {
@@ -107,21 +106,28 @@ export class CapnhatVaitroComponent implements OnInit {
         // console.log(res)
         if (res.code === 1) {
           if (this.title == 'Thêm mới vai trò') {
-            this.TheResult.push('true');
+            // this.TheResult.push('true');
             this.ser.showSuccess('Thêm mới thành công!');
+            this.modal = false;
+            this.ser.transferData('InsertVaitro', true);
           } else {
-            this.TheResult.push('true');
+            // this.TheResult.push('true');
             this.ser.showSuccess('Cập nhật thành công!');
+            this.modal = false;
+            this.ser.transferData('InsertVaitro', true);
           }
-        } else
-          this.ser.showWarn('Không cập nhật được tới database!')
+        } else {
+          this.ser.showWarn('Không cập nhật được tới database!');
+          this.modal = true;
+        }
       }
       catch (er) {
         this.ser.showError('Lỗi: ' + er);
+        this.modal = true;
       }
     }
-    else
-      this.ser.showWarn(str);
+    // else
+    //   this.ser.showWarn(str);
   }
   private onchkData() {
     let s: string = '';
@@ -142,39 +148,6 @@ export class CapnhatVaitroComponent implements OnInit {
     // console.log(e)
     this.options = e;
   }
-  onCapquyen() {
-    let tam: any;
-    this.refresh_per().then(ax => {
-      if (this.selected.permission === '') {
-        tam = {
-          current: this.selected.permission,
-          allPermission: this.allPermission
-        }
-      }
-      else {
-        tam = {
-          current: this.selected.permission,
-          allPermission: this.allPermission
-        }
-        //  this.openDialog(ChonquyenComponent, tam);
-      }
-      this.openDialog(ChonquyenComponent, tam);
-    });
-  }
-  openDialog(t: any, s: any) {
-    // console.log(this.selected.permission);
-    const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
-    dialogRef.afterClosed().subscribe(result => {
-      this.dialogResult = result;
-      console.log(result);
-      if (t == ChonquyenComponent) {
-        if (this.dialogResult.length > 0)
-          this.selectedpermission = this.dialogResult;
-      }
-
-    });
-  }
-
 
   async refresh_per() {
     const res = await this.api.getAllPermissions();
@@ -187,10 +160,14 @@ export class CapnhatVaitroComponent implements OnInit {
   }
   onChange(e) {
     // console.log(e);
+    this.selectedpermission = [];
+    this.quyenSelected = false;
     if (e.length > 0) {
       this.selectedpermission = e;
-    }
-    //  console.log(this.selectedpermission);
+    } else
+      this.selectedpermission = [];
+    this.quyenSelected = this.selectedpermission.length > 0 ? true : false;
+    // console.log(e, this.selectedpermission);
   }
 
   // }

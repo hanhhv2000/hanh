@@ -79,8 +79,8 @@ export class ChonVaitroComponent implements OnInit {
     this.selectedRole = [];
     e.forEach(el => {
       this.selectedRole.push({ roleId: el.roleId, roleDescription: el.roleDescription });
-      this.changeChon.emit(this.selectedRole);
     });
+    this.changeChon.emit(this.selectedRole);
     this.len = this.selectedRole.length;
   }
 

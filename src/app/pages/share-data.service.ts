@@ -149,7 +149,7 @@ export class ShareDataService {
     Object.keys(form.controls).forEach(key => {
       // debugger;
       // console.log(key)
-      console.log(form.controls[key].invalid)
+      // console.log(form.controls[key].invalid)
       if (form.controls[key].invalid)
         check = false
     });

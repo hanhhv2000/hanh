@@ -6,7 +6,7 @@ import { ApiService } from 'src/app/services/api.service';
 
 function passwordMatchValidator(password: string): ValidatorFn {
   return (control: FormControl) => {
-    console.log(control)
+    // console.log(control)
     if (!control || !control.parent) {
       return null;
     }
@@ -67,8 +67,7 @@ export class CapnhatServerComponent implements OnInit {
   quyen: string;
   TheResult: any = [];
   selectedGroup: any;
-  //dialogResult: string;
-  // selectedCam: any = [];
+  donviSelected: boolean = false;
   signUpForm: FormGroup;
   orgList: any = []
   orgSelected: any = [];
@@ -175,22 +174,24 @@ export class CapnhatServerComponent implements OnInit {
       this.shape = this.content.shape;
       this.quyen = '';
       this.options = 'http://';
-      this.selectedGroup = {
-        ma: '',
-        Ten: '',
-        Mota: '',
-        domain: '',
-        ip: '',
-        port: '',
-        portHls: '',
-        portVideo: '',
-        portMjpeg: '',
-        portWs: '',
-        portPtz: '',
-        // cameraIds: [],
-      }
-    } else {
+      this.signUpForm.controls.ma.setValue('');
+      this.signUpForm.controls.Ten.setValue('');
 
+      this.signUpForm.controls.Mota.setValue('');
+      this.signUpForm.controls.domain.setValue('');
+      this.signUpForm.controls.IP.setValue('');
+      this.signUpForm.controls.port.setValue('');
+      this.signUpForm.controls.portHls.setValue('');
+      this.signUpForm.controls.portVideo.setValue('');
+      this.signUpForm.controls.portMjpeg.setValue('');
+      this.signUpForm.controls.portWs.setValue('');
+      this.signUpForm.controls.portPtz.setValue('');
+
+
+
+    } else {
+      this.donviSelected = false;
+      this.donviSelected = this.content.currentOrg.length > 0 ? true : false;
       this.title = this.content.title;
       this.shapeTitle = this.content.shapeTitle;
       this.btn_title = this.content.btn_title;
@@ -199,19 +200,22 @@ export class CapnhatServerComponent implements OnInit {
       this.getCurrentOrg(this.content.currentOrg);
       let tam = this.content.data.domain.substr(this.content.data.domain.search('//') + 2);
       this.options = this.content.data.domain.substr(0, this.content.data.domain.search('//') + 2);
-      this.selectedGroup = {
-        ma: this.content.data.serverId,
-        Ten: this.content.data.serverName,
-        Mota: this.content.data.serverDescription,
-        domain: tam, //this.content.data.domain,
-        ip: this.content.data.ipAddress,
-        port: this.content.data.port,
-        portHls: this.content.data.hlsPublicPort,
-        portVideo: this.content.data.videoPublicPort,
-        portMjpeg: this.content.data.mjpegPublicPort,
-        portWs: this.content.data.wsStreamPublicPort,
-        portPtz: this.content.data.wsPtzPublicPort,
-      }
+      this.signUpForm.controls.ma.setValue(this.content.data.serverId);
+      this.signUpForm.controls.Ten.setValue(this.content.data.serverName);
+
+      this.signUpForm.controls.Mota.setValue(this.content.data.serverDescription);
+      this.signUpForm.controls.domain.setValue(tam);
+      this.signUpForm.controls.IP.setValue(this.content.data.ipAddress);
+      this.signUpForm.controls.port.patchValue(this.content.data.port);
+      this.signUpForm.controls.portHls.patchValue(this.content.data.hlsPublicPort);
+      this.signUpForm.controls.portVideo.patchValue(this.content.data.videoPublicPort);
+      this.signUpForm.controls.portMjpeg.patchValue(this.content.data.mjpegPublicPort);
+      this.signUpForm.controls.portWs.patchValue(this.content.data.wsStreamPublicPort);
+      this.signUpForm.controls.portPtz.patchValue(this.content.data.wsPtzPublicPort);
+      // if (!this.ser.checkIfAllControlsAreValid(this.signUpForm)) {
+      //   this.ser.showInfo("Kiểm tra dữ liệu nhập !");
+      // }
+      // console.log(this.content.currentOrg, this.donviSelected);
     }
     // this.getColorClass();
     //  console.log(this.options);
@@ -223,32 +227,29 @@ export class CapnhatServerComponent implements OnInit {
   async setData() {
     let res: any;
 
-
-    console.log(this.selected);
-    // console.log(serverId, serverName, serverDescription, ipAddress, domain
-    //   , port, hlsPublicPort, videoPublicPort, mjpegPublicPort, wsStreamPublicPort, wsPtzPublicPort, orgIds)
-    // }
-    if (!this.ser.checkIfAllControlsAreValid(this.signUpForm) && this.selected == null) {
-      this.ser.showInfo("Vui lòng kiểm tra thông tin (*) !");
+    if (!this.ser.checkIfAllControlsAreValid(this.signUpForm)) {
+      this.ser.showInfo("Vui lòng kiểm tra dữ liệu đã nhập !");
       this.modal = true;
     } else {
-      let serverId = this.selectedGroup.ma;
-      let serverName = this.selectedGroup.Ten;
-      let serverDescription = this.selectedGroup.Mota;
-      let ipAddress = this.selectedGroup.ip;
-      let domain = this.options + this.selectedGroup.domain;
-      let port = this.selectedGroup.port.toString();
-      let hlsPublicPort = this.selectedGroup.portHls.toString();
-      let videoPublicPort = this.selectedGroup.portVideo.toString();
-      let mjpegPublicPort = this.selectedGroup.portMjpeg.toString();
-      let wsStreamPublicPort = this.selectedGroup.portWs.toString();
-      let wsPtzPublicPort = this.selectedGroup.portPtz !== null ? this.selectedGroup.portPtz.toString() : '';
+      let serverId = this.signUpForm.controls.ma.value;
+      let serverName = this.signUpForm.controls.Ten.value;
+      let serverDescription = this.signUpForm.controls.Mota.value;
+      let ipAddress = this.signUpForm.controls.IP.value;
+      let domain = this.signUpForm.controls.http.value + this.signUpForm.controls.domain.value;
+      let port = this.signUpForm.controls.port.value.toString();
+      let hlsPublicPort = this.signUpForm.controls.portHls.value.toString();
+      let videoPublicPort = this.signUpForm.controls.portVideo.value.toString();
+      let mjpegPublicPort = this.signUpForm.controls.portMjpeg.value.toString();
+      let wsStreamPublicPort = this.signUpForm.controls.portWs.value.toString();
+      let wsPtzPublicPort = this.signUpForm.controls.portPtz.value !== null ? this.signUpForm.controls.portPtz.value.toString() : '';
       let orgIds = this.getOrg(this.selected);
+      // console.log(serverId, serverName, serverDescription, ipAddress, domain
+      //   , port, hlsPublicPort, videoPublicPort, mjpegPublicPort, wsStreamPublicPort, wsPtzPublicPort, orgIds)
       try {
         if (this.title == 'Thêm mới server') {
           res = await this.api.createServers(serverId, serverName, serverDescription, ipAddress, domain
             , port, hlsPublicPort, videoPublicPort, mjpegPublicPort, wsStreamPublicPort, wsPtzPublicPort, orgIds);
-          console.log(res)
+          // console.log(res)
           if (res.code === 1) {
             this.ser.showSuccess('Thêm mới thành công!');
             this.modal = false;
@@ -261,7 +262,7 @@ export class CapnhatServerComponent implements OnInit {
         } else {
           res = await this.api.updateServers(serverId, serverName, serverDescription, ipAddress, domain
             , port, hlsPublicPort, videoPublicPort, mjpegPublicPort, wsStreamPublicPort, wsPtzPublicPort, orgIds);
-          console.log(res)
+          // console.log(res)
           if (res.code === 1) {
             this.TheResult.push('true');
             this.ser.showSuccess('Cập nhật thành công!');
@@ -305,8 +306,9 @@ export class CapnhatServerComponent implements OnInit {
     return s;
   }
   selectionChanged(e) {
-    console.log(e);
+    // console.log(e);
     this.orgSelected = [];
+    this.donviSelected = false;
     e.forEach(el => {
       this.orgSelected.push({
         orgId: el.orgId,
@@ -314,6 +316,7 @@ export class CapnhatServerComponent implements OnInit {
         parentCode: el.parentCode,
       })
     });
+    this.donviSelected = this.orgSelected.length > 0 ? true : false;
     // this.len = this.orgSelected.length;
   }
 }

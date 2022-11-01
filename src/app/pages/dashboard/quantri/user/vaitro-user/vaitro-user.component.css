@@ -133,3 +133,7 @@ button {
 :host::ng-deep clr-control-container {
     margin-top: 0.2rem !important;
 }
+
+:host::ng-deep span.datagrid-placeholder-content {
+    font-size: 12px;
+}

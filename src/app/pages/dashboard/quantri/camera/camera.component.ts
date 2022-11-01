@@ -69,7 +69,7 @@ export class CameraComponent implements OnInit {
             this.cameraName.push(tam);
           });
         });
-        console.log(this.cameraName);
+        // console.log(this.cameraName);
       }
     } catch (e) {
       this.ser.showError(e);
@@ -138,7 +138,7 @@ export class CameraComponent implements OnInit {
         //     this.data = this.onCreateArr(unq);
 
       }
-      console.log(this.groupCamera)
+      //  console.log(this.groupCamera)
     }
     else {
       this.ser.showWarn('Chưa được cấp quyền!');

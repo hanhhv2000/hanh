@@ -1,11 +1,3 @@
-<!-- <clr-modal [clrModalOpen]="true" [clrModalSize]="'xl'">
-    <div class="modal-title">
-        <span class="chu">
-            <cds-icon shape="administrator" solid status="info">
-            </cds-icon>&nbsp; Chọn quyền
-        </span>
-    </div>
-    <div class="modal-body">-->
 <div class="clr-row">
     <div class="clr-col-6">
         <label class="label label-info">Chọn quyền</label>
@@ -36,8 +28,8 @@
         <div class="limit-height">
             <clr-datagrid>
                 <clr-dg-column [clrDgField]="'permissionId'" class="width--madv">
-                    <ng-container *clrDgHideableColumn="{hidden: true}">Mã quyền
-                    </ng-container>
+                    Mã quyền
+
                 </clr-dg-column>
                 <clr-dg-column [clrDgField]="'permissionDescription'" class="width--tendv">Tên quyền
 
@@ -59,14 +51,3 @@
         </div>
     </div>
 </div>
-<!--  </div>
-    <div class="modal-footer">
-        <button type="button" class="btn btn-info btn-sm" clrDialogClose>
-            <cds-icon shape="times-circle"></cds-icon>&nbsp;Đóng
-        </button>
-        <button type="button" class="btn btn-info btn-sm" (click)="setRight()" [clrDialogClose]="result">
-            <cds-icon shape="play" solid status="warning" solid></cds-icon>&nbsp;Chạy tuần tự
-            <cds-icon shape="success-standard" status="warning" solid></cds-icon>&nbsp;Đồng ý
-        </button>
-    </div>
-</clr-modal> -->

@@ -3,8 +3,35 @@
     --switch-padding: 0.8rem;
     --switch-width: calc((var(--switch-height) * 2) - var(--switch-padding));
 } */
+:host::ng-deep input.clr-* {
+    width: 100%;
+}
 
 input.clr-input {
+    max-width: 100%;
+    width: 100% !important;
+}
+
+:host::ng-deep .clr-control-container {
+    max-width: 100% !important;
+    width: 100% !important;
+}
+
+:host::ng-deep select.clr-input {
+    max-width: 100%;
+    width: 100% !important;
+}
+
+:host::ng-deep clr-input-container {
+    max-width: 100% !important;
+    width: 100% !important;
+}
+
+:host::ng-deep div.modal-header--accessible {
+    padding: 0 0 0rem !important;
+}
+
+/* input.clr-input {
     background-color: #37474e;
     border-radius: .2rem;
     padding: .8rem;
@@ -17,7 +44,7 @@ input.clr-input#search {
     border-radius: .2rem;
     padding: .8rem;
     width: 15rem;
-}
+} */
 
 /* input.clr-toggle {
     background-color: #37474e;
@@ -27,17 +54,17 @@ input.clr-input#search {
     height: var(--switch-height);
 } */
 
-select.clr-select {
+/* select.clr-select {
     border-radius: .2rem;
-    /* padding: .8rem; */
+    padding: .8rem;
     width: 15rem;
-    /* color: var(--text-color); */
+    color: var(--text-color);
 }
 
 .clr-form-compact .clr-form-control>.clr-control-label {
     min-width: 3rem;
     width: 4.5rem;
-}
+} */
 
 .clr-input-wrapper,
 /* .clr-select-wrapper, */
@@ -70,6 +97,11 @@ select.clr-select {
 
 div.modal-header {
     padding-bottom: 0rem !important;
+}
+
+:host::ng-deep option {
+    color: rgb(240, 231, 231) !important;
+    background-color: #21333b !important;
 }
 
 /* *:focus {

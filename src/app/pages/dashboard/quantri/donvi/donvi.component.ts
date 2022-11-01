@@ -1,8 +1,10 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ClrDialogService } from 'clr-dialog';
 import { ToastrService } from 'ngx-toastr';
+import { Subscription } from 'rxjs';
 import { Preset } from 'src/app/pages/share-data';
 import { ApiService } from 'src/app/services/api.service';
+import { AuthService } from 'src/app/services/auth.service';
 import { XacnhanComponent } from 'src/app/utilities/modal/xacnhan/xacnhan.component';
 import { ShareDataService } from '../../../share-data.service';
 import { CapnhatDonviComponent } from './capnhat-donvi/capnhat-donvi.component';
@@ -25,20 +27,34 @@ export class DonviComponent implements OnInit {
   prCode: any = [];
   pCode: any = [];
   search: string = '';
+  subscription: Subscription;
+  userRole: any = [];
 
 
-  constructor(private ser: ShareDataService, private api: ApiService, private toast: ToastrService, private _clrDialogService: ClrDialogService) { }
+  constructor(private ser: ShareDataService, private api: ApiService,
+    private auth: AuthService,
+    private _clrDialogService: ClrDialogService) { }
 
   ngOnInit(): void {
     this.ser.transferData("Admin", true);
+    this.userRole = this.auth.userRoles;
     this.refresh_Org();
+    this.receiveChangeDonvi();
   }
   onMessageChange(e: any) {
 
   }
+  receiveChangeDonvi() {
+    this.subscription = this.ser.subscribe('InsertDonvi', d => {
+      // console.log(d)
+      if (d) {
+        this.refresh_Org();
+      }
+    })
+  }
   async refresh_Org() {
     const res = await this.api.getAllOrganizations();
-    console.log(res);
+    // console.log(res);
     this.orgName = res['data'];
     this.orgName.forEach(el => {
       if (el.status == 'hoạt động') {
@@ -56,25 +72,24 @@ export class DonviComponent implements OnInit {
     // console.log(this.orgName);
   }
   async deleteOrg(orgId: any) {
+
     try {
       const res = await this.api.deleteOrganization(orgId);
       if (res.code === 1) {
-        this.toast.success('Xóa thành công đơn vị: ' + orgId, 'Thông báo', {
-          tapToDismiss: true
-        });
+        this.ser.showSuccess('Xóa thành công đơn vị: ' + orgId);
       }
     }
     catch (e) {
-      this.toast.error('Lỗi: ' + e, 'Lỗi', {
-        tapToDismiss: true
-      });
+      this.ser.showError('Lỗi: ' + e);
     }
-
-
   }
   onDelete(e) {
     //console.log(e);
-    this.openDialog(XacnhanComponent, e.orgId);
+    if (this.chkVaitroQuyen('org_delete')) {
+      this.openDialog(XacnhanComponent, e.orgId);
+    }
+    else
+      this.ser.showWarn('Chưa có quyền xóa!');
   };
   onlyUnique(value, index, self) {
     if (value !== '')
@@ -86,29 +101,41 @@ export class DonviComponent implements OnInit {
     }
   }
   onEdit(e) {
-    console.log(e);
-    let tam = {
-      title: 'Cập nhật đơn vị',
-      data: e,
-      prCode: this.pCode,
-      btn_title: 'Đồng ý',
-      shape: 'storage',
-      shapeTitle: 'wrench'
-    }
-    this.openDialog(CapnhatDonviComponent, tam);
-
+    // console.log(e);
+    if (this.chkVaitroQuyen('org_create')) {
+      let tam = {
+        title: 'Cập nhật đơn vị',
+        data: e,
+        prCode: this.pCode,
+        btn_title: 'Đồng ý',
+        shape: 'storage',
+        shapeTitle: 'wrench'
+      }
+      this.openDialog(CapnhatDonviComponent, tam);
+    } else
+      this.ser.showWarn('Chưa có quyền cập nhật!');
   }
   onAdd() {
-    let tam = {
-      title: 'Thêm mới đơn vị',
-      data: [],
-      prCode: this.pCode,
-      btn_title: 'Lưu',
-      shape: 'inbox',
-      shapeTitle: 'plus-circle'
+    if (this.chkVaitroQuyen('org_create')) {
+      let tam = {
+        title: 'Thêm mới đơn vị',
+        data: [],
+        prCode: this.pCode,
+        btn_title: 'Lưu',
+        shape: 'inbox',
+        shapeTitle: 'plus-circle'
+      }
+      this.openDialog(CapnhatDonviComponent, tam);
     }
-
-    this.openDialog(CapnhatDonviComponent, tam);
+    else
+      this.ser.showWarn('Chưa có quyền tạo mới!');
+  }
+  chkVaitroQuyen(q: string) {
+    let str = this.userRole.find(x => x.permissionId === q);
+    if (str)
+      return true;
+    else
+      return false;
   }
   selectionChanged(e) {
 
@@ -117,7 +144,7 @@ export class DonviComponent implements OnInit {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(result => {
       this.dialogResult = result;
-      console.log(result);
+      // console.log(result);
       if (t == XacnhanComponent) {
         this.deleteOrg(s);
       }
@@ -125,5 +152,10 @@ export class DonviComponent implements OnInit {
         this.refresh_Org();
       }
     });
+  }
+  ngOnDestroy(): void {
+    if (this.subscription) {
+      this.subscription.unsubscribe();
+    }
   }
 }

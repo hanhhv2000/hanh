@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ClrDialogService } from 'clr-dialog';
 import { ToastrService } from 'ngx-toastr';
+import { Subscription } from 'rxjs';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 import { AuthService } from 'src/app/services/auth.service';
@@ -25,6 +26,7 @@ export class VaitroQuyenComponent implements OnInit {
   allUserRole: any = [];
   roles: any = [];
   roleToId: any;
+  subscription: Subscription;
 
   constructor(private auth: AuthService, private ser: ShareDataService, private api: ApiService, private toast: ToastrService, private _clrDialogService: ClrDialogService) { }
   loading = false;
@@ -32,6 +34,7 @@ export class VaitroQuyenComponent implements OnInit {
   ngOnInit(): void {
     this.userRole = this.auth.userRoles;
     this.refresh_Role();
+    this.receiverVaitro();
   }
   chkVaitroQuyen(q: string) {
     //  let q = 'get_all_roles_pers';
@@ -40,6 +43,14 @@ export class VaitroQuyenComponent implements OnInit {
       return true;
     else
       return false;
+  }
+  receiverVaitro() {
+    this.subscription = this.ser.subscribe('InsertVaitro', d => {
+      //   console.log(d)
+      if (d) {
+        this.refresh_Role();
+      }
+    })
   }
   async refreshRoles() {
     const res = await this.api.getAllRolesPermissions();
@@ -148,31 +159,28 @@ export class VaitroQuyenComponent implements OnInit {
         this.openDialog(CapnhatVaitroComponent, tam);
       }
       else
-        this.showWanrnInfo('Chưa được cấp quyền cập nhật vai trò!')
+        this.ser.showInfo('Chưa được cấp quyền cập nhật vai trò!')
     });
   }
   onAdd() {
-    // let s='role_create';
-    // let str = this.userRole.find(x => x.permissionId === s);
     if (this.chkVaitroQuyen('role_create')) {
       let tam = {
         title: 'Thêm mới vai trò',
         data: [],
-        //  prCode: this.pCode,
         btn_title: 'Lưu',
         shape: 'inbox',
         shapeTitle: 'plus-circle'
       }
       this.openDialog(CapnhatVaitroComponent, tam);
     } else
-      this.showWanrnInfo('Chưa được cấp quyền tạo vai trò!');
+      this.ser.showInfo('Chưa được cấp quyền tạo vai trò!');
   }
   onDelete(e) {
     //console.log(e);
     if (this.chkVaitroQuyen('role_delete')) {
       this.openDialog(XacnhanComponent, e.roleId);
     } else {
-      this.showWanrnInfo('Chưa được cấp quyền xóa!')
+      this.ser.showInfo('Chưa được cấp quyền xóa!')
     }
   };
   async deleteRole(roleId: any) {
@@ -200,10 +208,11 @@ export class VaitroQuyenComponent implements OnInit {
 
   }
   openDialog(t: any, s: any) {
+    // console.log(t, s);
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(TheResult => {
       this.dialogResult = TheResult;
-      console.log(TheResult)
+      //  console.log(TheResult)
       if (t == CapnhatVaitroComponent) {
         //  if (this.dialogResult) {
         this.refresh_Role();
@@ -223,9 +232,9 @@ export class VaitroQuyenComponent implements OnInit {
 
     this.loading = false;
   }
-  showWanrnInfo(s: string) {
-    this.toast.warning(s, 'Thông báo', {
-      tapToDismiss: true
-    })
+  ngOnDestroy(): void {
+    if (this.subscription) {
+      this.subscription.unsubscribe();
+    }
   }
 }

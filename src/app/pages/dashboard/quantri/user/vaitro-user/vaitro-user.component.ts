@@ -47,6 +47,10 @@ export class VaitroUserComponent implements OnInit {
   tinhtrang: string;
   selectVaitroUser: any = [];
   toggleStatus: boolean = true;
+  modal: boolean = true;
+  chonVaitro: boolean = false;
+  toggleTwo: boolean = false;
+
   constructor(private fb: FormBuilder, @Inject(CLR_DIALOG_DATA) public data, private api: ApiService,
     private _clrDialogService: ClrDialogService, private ser: ShareDataService) {
     this.content = data.content;
@@ -65,8 +69,8 @@ export class VaitroUserComponent implements OnInit {
 
       sodt: ['', [
         // Validators.required,
-        Validators.min(999999999),
-        Validators.max(99999999999),
+        Validators.min(99999999),
+        Validators.max(19999999999),
         // Validators.pattern('^((\\+91-?)|0)?[0-9]{10}$'),
         // passwordMatchValidator('password')
       ]],
@@ -79,12 +83,7 @@ export class VaitroUserComponent implements OnInit {
         // passwordMatchValidator('password')
       ]],
       selectedDonvi: ['', [
-        // Validators.required,
-        // Validators.minLength(4),
-        // Validators.maxLength(32),
-        // Validators.pattern('^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+.[a-zA-Z0-9-.]+$'),
 
-        // passwordMatchValidator('password')
       ]],
       tinhtrang: ['', []],
     })
@@ -99,10 +98,6 @@ export class VaitroUserComponent implements OnInit {
     const res = await this.api.getAllOrganizations();
     // console.log(res);
     this.don_vi = res.data;
-    // for (let i = 0; i < tam.length; i++) {
-    //   this.don_vi.push({ Value: tam[i].orgId, Text: tam[i].orgDescription });
-    // }
-
   }
   GetInfo() {
     // console.log(this.content);
@@ -115,9 +110,8 @@ export class VaitroUserComponent implements OnInit {
       this.tinhtrang = this.userForm.controls.tinhtrang.value == true ? 'mở' : 'khóa';
 
     } else {
-      // let dateMomentObject = moment(this.content.data.birthday, "DD/MM/YYYY");
-      // let dateObject = dateMomentObject.toDate();
-      //  let tam = this.formatDateToDate(this.content.data.birthday);
+      this.chonVaitro = false;
+      this.chonVaitro = this.content.data.roleId.length > 0 ? true : false;
       this.title = this.content.title;
       this.shapeTitle = this.content.shapeTitle;
       this.btn_title = this.content.btn_title;
@@ -138,16 +132,18 @@ export class VaitroUserComponent implements OnInit {
           this.selectVaitroUser.push({ roleId: r.roleId, roleDescription: r.roleDescription.replace(/^\s+/g, '') })
         })
       }
-
       this.userForm.controls.sodt.setValue(this.content.data.phoneNumber);
       this.userForm.controls.ngaysinh.patchValue(this.content.data.birthday);
+      if (!this.ser.checkIfAllControlsAreValid(this.userForm)) {
+        this.ser.showInfo("Vui lòng kiểm tra dữ liệu đã nhập !");
+      }
     }
     // this.getColorClass();
 
   }
   async setData() {
     let res: any;
-    console.log(this.selectVaitroUser, this.selectedVaitro);
+    // console.log(this.selectVaitroUser, this.selectedVaitro);
     let vaitroUser: any = [];
     //  let is = this.options === 1 ? true : false;
     if (this.selectedVaitro.length > 0) {
@@ -169,39 +165,38 @@ export class VaitroUserComponent implements OnInit {
     let tinhtrang: string = this.userForm.controls.tinhtrang.value ? 'mở' : 'khóa';
     console.log(user, ten, sodt, email, donvi, vaitro, ngaysinh, tinhtrang);
     try {
-      if (this.onchkData() === '') {
+      if (!this.ser.checkIfAllControlsAreValid(this.userForm)) {
+        this.ser.showInfo("Vui lòng kiểm tra dữ liệu đã nhập !");
+        this.modal = true;
+      } else {
         res = await this.api.createOrUpdateUser(user, ten, sodt, email, donvi, vaitro, ngaysinh, '', tinhtrang);
         console.log(res)
         if (res.code === 1) {
           if (this.title == 'Thêm mới người dùng') {
-            if (this.chkPermission() == true) {
-              this.TheResult.push('true');
-              this.ser.showSuccess('Thêm mới thành công!');
-              // }
-            }
-            else {
-              this.TheResult.push('false');
-              this.ser.showInfo('Chưa chọn vai trò!');
-            }
-
+            // if (this.chkPermission() == true) {
+            this.ser.showSuccess('Thêm mới thành công!');
+            this.modal = false;
+            this.ser.transferData('InsertUser', true);
           } else {
-            if (this.chkPermission() == true) {
-              this.TheResult.push('true');
-              this.ser.showSuccess('Cập nhật thành công!');
-            }
-            else
-              this.ser.showInfo('Chưa chọn vai trò!')
+            // if (this.chkPermission() == true) {
+            // this.TheResult.push('true');
+            this.ser.showSuccess('Cập nhật thành công!');
+            this.modal = false;
+            this.ser.transferData('InsertUser', true);
           }
-        } else
+        } else {
           this.ser.showWarn('Không cập nhật được tới database! ' + res.msg);
+          this.modal = true;
+        }
       }
-      else {
-        this.TheResult.push('false');
-        this.ser.showInfo(this.onchkData());
-      }
+      // else {
+      //   this.TheResult.push('false');
+      //   this.ser.showInfo(this.onchkData());
+      // }
     }
     catch (er) {
       this.ser.showError('Lỗi: ' + er);
+      this.modal = true;
     }
   }
   private onchkData() {
@@ -323,12 +318,17 @@ export class VaitroUserComponent implements OnInit {
     }
   }
   onChange(e) {
-
+    // console.log(e, this.toggleTwo)
+    this.toggleTwo = !this.toggleTwo;
+    this.tinhtrang = this.toggleTwo == true ? 'mở' : 'khóa';
   }
   onChonVaitro(e) {
     if (e.length > 0) {
       this.selectedVaitro = e;
-    }
+    } else
+      this.selectedVaitro = [];
+
+    this.chonVaitro = this.selectedVaitro.length > 0 ? true : false;
     console.log(e);
   }
 

@@ -77,6 +77,9 @@ clr-input-container {
     outline: none;
 }
 
+:host::ng-deep span.datagrid-placeholder-content {
+    font-size: 12px;
+}
 
 /* .clr-control-container,
 .clr-input-wrapper.clr-input {

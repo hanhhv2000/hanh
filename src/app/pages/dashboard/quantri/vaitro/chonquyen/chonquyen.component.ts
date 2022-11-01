@@ -60,15 +60,17 @@ export class ChonquyenComponent implements OnInit {
     else
       this.selected = [];
     //  }
-    console.log(this.selected)
+    // console.log(this.selected)
   }
 
   selectionChanged(e: any) {
     this.selectedPer = [];
     e.forEach(el => {
       this.selectedPer.push({ permissionId: el.permissionId, permissionDescription: el.permissionDescription });
-      this.messageChanged.emit(this.selectedPer);
+
     });
+    this.messageChanged.emit(this.selectedPer);
     this.len = this.selectedPer.length;
+    // console.log(this.selectedPer);
   }
 }

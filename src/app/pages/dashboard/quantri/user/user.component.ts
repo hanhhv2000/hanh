@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ClrDialogService } from 'clr-dialog';
+import { Subscription } from 'rxjs';
 // import { ToastrService } from 'ngx-toastr';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
@@ -25,6 +26,7 @@ export class UserComponent implements OnInit {
   allUsers: any = [];
   roles: any = [];
   userToName: any;
+  subscription: Subscription;
 
   constructor(private auth: AuthService, private ser: ShareDataService, private api: ApiService, private _clrDialogService: ClrDialogService) { }
   loading = false;
@@ -32,6 +34,15 @@ export class UserComponent implements OnInit {
   ngOnInit(): void {
     this.userRole = this.auth.userRoles;
     this.refreshUsers();
+    this.receiveChangeUser();
+  }
+  receiveChangeUser() {
+    this.subscription = this.ser.subscribe('InsertUser', d => {
+      console.log(d)
+      if (d) {
+        this.refreshUsers();
+      }
+    })
   }
   chkVaitroQuyen(q: string) {
     //  let q = 'get_all_roles_pers';
@@ -58,6 +69,10 @@ export class UserComponent implements OnInit {
         // this.data = res.data;
         let unq: any = [] = res.data;
         for (let i = 0; i < unq.length; i++) {
+          if (unq[i].status === 'mở')
+            unq[i].status = true;
+          else
+            unq[i].status = false;
           await this.refreshGetUserName(unq[i].username);
           let r = this.userToName.rolePermissions.map(p => p.roleId);
           let t = [...new Set(r)];
@@ -71,9 +86,9 @@ export class UserComponent implements OnInit {
           //})
           //      console.log(unq[i]);
         }
-        // this.data = this.onCreateArr(unq);
+
         this.data = unq;
-        // console.log(unq);
+        console.log(unq);
       }
     }
     else {
@@ -87,10 +102,8 @@ export class UserComponent implements OnInit {
       //   console.log(res)
       if (res.code == 1) {
         this.userToName = res.data;
-
-        //this.data = this.onCreateArr(this.allUserRole);
       }
-      // console.log(this.userToName);
+      console.log(this.userToName);
     }
     catch (e) {
       this.ser.showError(e);
@@ -99,7 +112,6 @@ export class UserComponent implements OnInit {
   }
   loadData() {
     this.data = this.onCreateArr(this.userRole);
-
   }
   onCreateArr(myarr: any) {
     // console.log(myarr)
@@ -198,7 +210,6 @@ export class UserComponent implements OnInit {
   onDelete(e) {
 
     if (this.chkVaitroQuyen('user_delete') && this.auth.userInfo.userId !== e.username) {
-      //let tam  = this.auth.userRoles;
       this.openDialog(XacnhanComponent, e.username);
     }
     else
@@ -208,7 +219,7 @@ export class UserComponent implements OnInit {
     try {
       const res = await this.api.deleteUser(user);
       if (res.code === 1) {
-        this.ser.showSuccess('Xóa thành công đơn vị: ' + user)
+        this.ser.showSuccess('Xóa thành công : ' + user)
         this.refreshUsers();
       }
     }
@@ -242,10 +253,10 @@ export class UserComponent implements OnInit {
 
     this.loading = false;
   }
-  // showWanrnInfo(s: string) {
-  //   this.toast.warning(s, 'Thông báo', {
-  //     tapToDismiss: true
-  //   })
-  // }
+  ngOnDestroy(): void {
+    if (this.subscription) {
+      this.subscription.unsubscribe();
+    }
+  }
 
 }

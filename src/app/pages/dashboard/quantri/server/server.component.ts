@@ -190,26 +190,7 @@ export class ServerComponent implements OnInit {
       }
     });
   }
-  // showSuccess(s: string) {
-  //   this.toast.success(s, 'Thông báo', {
-  //     tapToDismiss: true
-  //   });
-  // }
-  // showError(s: string) {
-  //   this.toast.error(s, 'Lỗi', {
-  //     tapToDismiss: true
-  //   });
-  // }
-  // showWarn(s: string) {
-  //   this.toast.warning(s, 'Thông báo', {
-  //     tapToDismiss: true
-  //   });
-  // }
-  // showInfo(s: string) {
-  //   this.toast.info(s, 'Thông báo', {
-  //     tapToDismiss: true
-  //   });
-  // }
+
   ngOnDestroy(): void {
     if (this.subscription) {
       this.subscription.unsubscribe();
