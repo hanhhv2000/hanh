@@ -114,6 +114,7 @@ export class ServerComponent implements OnInit {
         shapeTitle: 'wrench',
         orgList: this.orgList,
         currentOrg: this.getOrgCurrent(e.serverId),
+        serverList: this.data
       }
       this.openDialog(CapnhatServerComponent, tam);
     }
@@ -132,6 +133,7 @@ export class ServerComponent implements OnInit {
         shapeTitle: 'plus-circle',
         orgList: this.orgList,
         currentOrg: [],
+        serverList: this.data
       }
       this.openDialog(CapnhatServerComponent, tam);
     } else

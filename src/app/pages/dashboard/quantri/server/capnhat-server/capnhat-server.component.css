@@ -43,6 +43,15 @@ clr-input-container {
     overflow-y: none;
 }
 
+.clr-form-control-disabled,
+.clr-form-control-disabled .clr-control-label,
+.clr-form-control-disabled label,
+.clr-form-control,
+.clr-form-control .clr-control-label,
+.clr-form-control label {
+    color: var(--text-color);
+}
+
 /* :host::ng-deep .clr-input-container {
     margin-top: 0.8rem !important;
 } */

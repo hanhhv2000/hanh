@@ -134,9 +134,9 @@ export class VaitroUserComponent implements OnInit {
       }
       this.userForm.controls.sodt.setValue(this.content.data.phoneNumber);
       this.userForm.controls.ngaysinh.patchValue(this.content.data.birthday);
-      if (!this.ser.checkIfAllControlsAreValid(this.userForm)) {
-        this.ser.showInfo("Vui lòng kiểm tra dữ liệu đã nhập !");
-      }
+      // if (!this.ser.checkIfAllControlsAreValid(this.userForm)) {
+      //   this.ser.showInfo("Vui lòng kiểm tra dữ liệu đã nhập !");
+      // }
     }
     // this.getColorClass();
 

@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { AbstractControl, FormBuilder, FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormControl, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { ClrDialogService, CLR_DIALOG_DATA } from 'clr-dialog';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
@@ -71,6 +71,7 @@ export class CapnhatServerComponent implements OnInit {
   signUpForm: FormGroup;
   orgList: any = []
   orgSelected: any = [];
+  serverList: any = [];
   options: string;
   focusSelectGroup: boolean;
   modal: boolean = true;
@@ -139,8 +140,8 @@ export class CapnhatServerComponent implements OnInit {
       ]],
       portPtz: ['', []],
       http: ['', []],
-
     });
+    this.signUpForm.setValidators(this.compPort());
   }
 
   ngOnInit(): void {
@@ -166,6 +167,8 @@ export class CapnhatServerComponent implements OnInit {
     //  console.log(this.selected, tam)
   }
   GetInfo() {
+    this.serverList =this.content.serverList;
+    
     this.orgList = this.content.orgList;
     if (this.content.data.length === 0) {
       this.title = this.content.title;
@@ -197,12 +200,11 @@ export class CapnhatServerComponent implements OnInit {
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
       this.signUpForm.get('ma').disable();
+      this.signUpForm.controls.ma.setValue(this.content.data.serverId);
       this.getCurrentOrg(this.content.currentOrg);
       let tam = this.content.data.domain.substr(this.content.data.domain.search('//') + 2);
       this.options = this.content.data.domain.substr(0, this.content.data.domain.search('//') + 2);
-      this.signUpForm.controls.ma.setValue(this.content.data.serverId);
       this.signUpForm.controls.Ten.setValue(this.content.data.serverName);
-
       this.signUpForm.controls.Mota.setValue(this.content.data.serverDescription);
       this.signUpForm.controls.domain.setValue(tam);
       this.signUpForm.controls.IP.setValue(this.content.data.ipAddress);
@@ -212,13 +214,10 @@ export class CapnhatServerComponent implements OnInit {
       this.signUpForm.controls.portMjpeg.patchValue(this.content.data.mjpegPublicPort);
       this.signUpForm.controls.portWs.patchValue(this.content.data.wsStreamPublicPort);
       this.signUpForm.controls.portPtz.patchValue(this.content.data.wsPtzPublicPort);
-      // if (!this.ser.checkIfAllControlsAreValid(this.signUpForm)) {
-      //   this.ser.showInfo("Kiểm tra dữ liệu nhập !");
-      // }
-      // console.log(this.content.currentOrg, this.donviSelected);
+     
     }
     // this.getColorClass();
-    //  console.log(this.options);
+    console.log(this.content);
   }
 
   selectedFormGroup() {
@@ -318,5 +317,46 @@ export class CapnhatServerComponent implements OnInit {
     });
     this.donviSelected = this.orgSelected.length > 0 ? true : false;
     // this.len = this.orgSelected.length;
+  }
+  public compPort(): ValidatorFn {
+    return (group: FormGroup): ValidationErrors => {
+      const port = group.controls['port'];
+      const hls = group.controls['hlsPublicPort'];
+      const video = group.controls['videoPublicPort'];
+      const mjpeg = group.controls['mjpegPublicPort'];
+      const ws = group.controls['wsStreamPublicPort'];
+      const domain = group.controls['domain'];
+      // this.serList.forEach(d => {
+      console.log(domain.value);
+      if(this.serverList.length > 0){
+        for(let i = 0; i< this.serverList.length; i++ )
+        {
+          
+          
+        }
+
+
+      if (this.selectedServer === undefined) {
+        if (this.domainPort.some(x => (x.domain == 'http://' + domain.value && x.port == port.value))) {
+          port.setErrors({ notEquivalent: true })
+        }
+        else if (this.hls.some((item) => item == hls.value))
+          hls.setErrors({ notEquivalent: true })
+        else if (this.video.some((item) => item == video.value))
+          video.setErrors({ notEquivalent: true })
+        else if (this.mjpeg.some((item) => item == mjpeg.value))
+          mjpeg.setErrors({ notEquivalent: true })
+        else if (this.ws.some((item) => item == ws.value))
+          ws.setErrors({ notEquivalent: true });
+        else {
+          group.setErrors(null);
+        }
+      } else
+
+        group.setErrors(null);
+    }
+
+      return;
+    };
   }
 }

@@ -1,16 +1,52 @@
 input.clr-input {
-    background-color: #37474e;
-    border-radius: .2rem;
-    padding: .8rem;
-    width: 20rem;
+
+    max-width: 100%;
+    width: 100% !important;
 }
 
-input[type=number].clr-input,
+/* input[type=number].clr-input,
 input.clr-input#search {
     background-color: #37474e;
     border-radius: .2rem;
     padding: .8rem;
     width: 15rem;
+} */
+:host::ng-deep .clr-control-container {
+    max-width: 100% !important;
+    width: 100% !important;
+}
+
+:host::ng-deep select.clr-input {
+
+    max-width: 100%;
+    width: 100% !important;
+
+}
+
+:host::ng-deep clr-input-container {
+    /* border-radius: .2rem;
+    padding: .2rem;
+    width: 15rem; */
+    max-width: 100% !important;
+    width: 100% !important;
+    /* color: var(--text-color); */
+    /* border-radius: .2rem; */
+}
+
+:host::ng-deep option {
+    color: rgb(240, 231, 231) !important;
+    background-color: #21333b !important;
+}
+
+:host::ng-deep .cdk-overlay-pane {
+    /* Do you changes here */
+    min-width: 200px;
+    line-height: 100% !important;
+    background-color: cadetblue;
+}
+
+:host::ng-deep clr-control-container {
+    margin-top: 0.2rem !important;
 }
 
 /* input.clr-toggle {
@@ -21,16 +57,19 @@ input.clr-input#search {
     height: var(--switch-height);
 } */
 
-select.clr-select {
+/* select.clr-select {
     border-radius: .2rem;
-    /* padding: .8rem; */
+    padding: .8rem;
     width: 15rem;
-    /* color: var(--text-color); */
+    color: var(--text-color);
 }
 
 .clr-form-compact .clr-form-control>.clr-control-label {
     min-width: 3rem;
     width: 4.5rem;
+} */
+:host::ng-deep div.modal-header--accessible {
+    padding: 0 0 0rem !important;
 }
 
 .clr-input-wrapper,
@@ -64,6 +103,13 @@ select.clr-select {
 
 div.modal-header {
     padding-bottom: 0rem !important;
+}
+
+:host::ng-deep div.modal-body {
+    min-height: 22vh;
+    /* height: 80vh; */
+    width: auto;
+    overflow-y: none;
 }
 
 /* *:focus {

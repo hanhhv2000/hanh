@@ -1,8 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { ClrDialogService } from 'clr-dialog';
 import { ToastrService } from 'ngx-toastr';
+import { Subscription } from 'rxjs';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
+import { AuthService } from 'src/app/services/auth.service';
 import { XacnhanComponent } from 'src/app/utilities/modal/xacnhan/xacnhan.component';
 import { CapnhatQuyenComponent } from './capnhat-quyen/capnhat-quyen.component';
 
@@ -15,17 +17,20 @@ export class QuyenComponent implements OnInit {
   title = "Thông tin đơn vị";
   thisIsTheResult = true;
   perName: any = [];
-  //Preset: Preset;
+  userRole: any = [];
   selected: any = [];
   options = true;
   dialogResult: string;
   prCode: any = [];
   pCode: any = [];
   search: string = '';
-  constructor(private ser: ShareDataService, private api: ApiService, private toast: ToastrService, private _clrDialogService: ClrDialogService) { }
+  subscription: Subscription;
+  constructor(private auth: AuthService, private ser: ShareDataService, private api: ApiService, private _clrDialogService: ClrDialogService) { }
 
   ngOnInit(): void {
+    this.userRole = this.auth.userRoles;
     this.refresh_Per();
+    this.receiveChangeQuyen();
   }
   async refresh_Per() {
     const res = await this.api.getAllPermissions();
@@ -34,28 +39,42 @@ export class QuyenComponent implements OnInit {
     //CoreAPI
     this.perName = res.data.filter(i => !i.permissionId.includes('CoreAPI_'));
   }
+  receiveChangeQuyen() {
+    this.subscription = this.ser.subscribe('InsertQuyen', d => {
+      console.log(d)
+      if (d) {
+        this.refresh_Per();
+      }
+    })
+  }
+  chkVaitroQuyen(q: string) {
+    //  let q = 'get_all_roles_pers';
+    let str = this.userRole.find(x => x.permissionId === q);
+    if (str)
+      return true;
+    else
+      return false;
+  }
   async deletePer(perId: any) {
     try {
       const res = await this.api.deletePermission(perId);
       if (res.code === 1) {
-        this.toast.success('Xóa thành công quyền: ' + perId, 'Thông báo', {
-          tapToDismiss: true
-        });
+        this.ser.showSuccess('Xóa thành công quyền: ' + perId);
         this.refresh_Per();
       } else {
-        this.ser.showWarn('Xóa không thành công, ' + res.msg)
+        this.ser.showInfo('Xóa không thành công, ' + res.msg)
       }
     }
     catch (e) {
-      this.toast.error('Lỗi: ' + e, 'Lỗi', {
-        tapToDismiss: true
-      });
+      this.ser.showError('Lỗi: ' + e);
     }
 
   }
   onDelete(e) {
-    //console.log(e);
-    this.openDialog(XacnhanComponent, e.permissionId);
+    if (this.chkVaitroQuyen('permission_delete')) {
+      this.openDialog(XacnhanComponent, e.permissionId);
+    } else
+      this.ser.showInfo('Chưa có quyền xóa!');
   };
   onlyUnique(value, index, self) {
     if (value !== '')
@@ -67,29 +86,31 @@ export class QuyenComponent implements OnInit {
     }
   }
   onEdit(e) {
-    // console.log(e);
-    let tam = {
-      title: 'Cập nhật quyền',
-      data: e,
-      //prCode: this.pCode,
-      btn_title: 'Đồng ý',
-      shape: 'storage',
-      shapeTitle: 'wrench'
-    }
-    this.openDialog(CapnhatQuyenComponent, tam);
-
+    if (this.chkVaitroQuyen('permission_update')) {
+      let tam = {
+        title: 'Cập nhật quyền',
+        data: e,
+        //prCode: this.pCode,
+        btn_title: 'Đồng ý',
+        shape: 'storage',
+        shapeTitle: 'wrench'
+      }
+      this.openDialog(CapnhatQuyenComponent, tam);
+    } else
+      this.ser.showInfo('Chưa có quyền cập nhật!');
   }
   onAdd() {
-    let tam = {
-      title: 'Thêm mới quyền',
-      data: [],
-      //  prCode: this.pCode,
-      btn_title: 'Lưu',
-      shape: 'inbox',
-      shapeTitle: 'plus-circle'
-    }
-
-    this.openDialog(CapnhatQuyenComponent, tam);
+    if (this.chkVaitroQuyen('permission_create')) {
+      let tam = {
+        title: 'Thêm mới quyền',
+        data: [],
+        btn_title: 'Lưu',
+        shape: 'inbox',
+        shapeTitle: 'plus-circle'
+      }
+      this.openDialog(CapnhatQuyenComponent, tam);
+    } else
+      this.ser.showInfo('Chưa có quyền thêm mới!');
   }
   selectionChanged(e) {
 

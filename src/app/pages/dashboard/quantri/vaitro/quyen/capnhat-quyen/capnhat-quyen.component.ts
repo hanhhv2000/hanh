@@ -1,6 +1,8 @@
 import { Component, Inject, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CLR_DIALOG_DATA } from 'clr-dialog';
 import { ToastrService } from 'ngx-toastr';
+import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 
 @Component({
@@ -17,15 +19,37 @@ export class CapnhatQuyenComponent implements OnInit {
   status: string;
   toggleTwo: boolean;
   err: string = '';
-  errVido: string = '';
+  modal: boolean = true;
   parentCode: any = [];
   selectedCode: any;
   selected: any;
   quyen: string;
   TheResult: string = 'true';
   selectedOption: string;
-  constructor(@Inject(CLR_DIALOG_DATA) public data, private toast: ToastrService, private api: ApiService) {
+  quyenForm: FormGroup;
+  constructor(private fb: FormBuilder, @Inject(CLR_DIALOG_DATA) public data, private ser: ShareDataService, private api: ApiService) {
     this.content = data.content;
+    this.quyenForm = this.fb.group({
+      maQuyen: ['', [
+        Validators.required,
+        Validators.minLength(3),
+        Validators.maxLength(12)
+      ]],
+      tenQuyen: ['', [
+        Validators.required,
+        Validators.maxLength(45),
+      ]],
+      api: ['', [
+        Validators.required,
+        Validators.maxLength(45),
+      ]],
+
+      modelControl: ['', [
+        Validators.required,
+
+      ]],
+
+    })
   }
 
   ngOnInit(): void {
@@ -35,78 +59,85 @@ export class CapnhatQuyenComponent implements OnInit {
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
       // this.status = 'không hoạt động';
-      this.quyen = 'false';
-      this.selected = {
-        maQuyen: '',
-        tenQuyen: '',
-        kieu: 'api',
-        API: '',
-      }
+      // this.quyen = 'false';
+      this.quyenForm.controls.maQuyen.setValue('');
+      this.quyenForm.controls.tenQuyen.setValue('');
+      this.quyenForm.controls.api.setValue('');
+      this.quyenForm.controls.modelControl.setValue('');
+
+      // this.selected = {
+      //   maQuyen: '',
+      //   tenQuyen: '',
+      //   kieu: 'api',
+      //   API: '',
+      // }
     } else {
       this.title = this.content.title;
       this.shapeTitle = this.content.shapeTitle;
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
-      this.quyen = 'disabled'
-      this.selected = {
-        maQuyen: this.content.data.permissionId,
-        tenQuyen: this.content.data.permissionDescription,
-        api: this.content.data.api == null ? null : this.content.data.api,
-        kieu: this.content.data.assetType == null ? null : this.content.data.assetType,
-        // vido: this.content.data.lat == null ? null : this.content.data.lat,
-      }
+      // this.quyen = 'disabled'
+      this.quyenForm.get('maQuyen').disable();
+
+      this.quyenForm.controls.maQuyen.setValue(this.content.data.permissionId);
+      this.quyenForm.controls.tenQuyen.setValue(this.content.data.permissionDescription);
+      this.quyenForm.controls.api.setValue(this.content.data.api);
+      this.quyenForm.controls.modelControl.setValue(this.content.data.assetType);
+      // this.selected = {
+      //   maQuyen: this.content.data.permissionId,
+      //   tenQuyen: this.content.data.permissionDescription,
+      //   api: this.content.data.api == null ? null : this.content.data.api,
+      //   kieu: this.content.data.assetType == null ? null : this.content.data.assetType,
+      //   // vido: this.content.data.lat == null ? null : this.content.data.lat,
+      // }
     }
 
-    console.log(this.selected)
+    console.log(this.content)
   }
   async setData() {
 
     let res: any;
-    // let str: string = '';
-    try {
-      if (this.title == 'Thêm mới quyền') {
-        if (this.onchkData() == '') {
-          res = await this.api.createPermission(this.selected.maQuyen, this.selected.tenQuyen, this.selected.api, this.selected.kieu);
-          // str = 'Thêm mới thành công!';
+    let maQuyen = this.quyenForm.controls.maQuyen.value;
+    let tenQuyen = this.quyenForm.controls.tenQuyen.value;
+    let api = this.quyenForm.controls.api.value;
+    let kieu = this.quyenForm.controls.modelControl.value;
+
+    if (!this.ser.checkIfAllControlsAreValid(this.quyenForm)) {
+      this.ser.showInfo("Vui lòng kiểm tra dữ liệu đã nhập !");
+      this.modal = true;
+    } else {
+      try {
+        if (this.title == 'Thêm mới quyền') {
+          res = await this.api.createPermission(maQuyen, tenQuyen, api, kieu);
           if (res.code === 1) {
-            this.toast.success('Thêm mới thành công!', 'Thông báo', {
-              tapToDismiss: true
-            });
-            this.TheResult = 'true';
+            this.ser.showSuccess('Thêm mới thành công!');
+            this.modal = false;
+            this.ser.transferData('InsertQuyen', true);
           }
-        }
-        else {
-          this.toast.warning('Thông báo :' + this.onchkData(), 'Thông báo', {
-            tapToDismiss: true
-          });
-          this.TheResult = 'false';
+          else {
+            this.ser.showWarn('Thêm mới không thành công ' + res.msg);
+            this.modal = true;
+          }
+
+        } else {
+          res = await this.api.updatePermission(maQuyen, tenQuyen, api, kieu);
+          if (res.code === 1) {
+            this.ser.showSuccess('Cập nhật thành công!');
+            this.modal = false;
+            this.ser.transferData('InsertQuyen', true);
+
+          }
+          else {
+            this.ser.showWarn('Cập nhật không thành công ' + res.msg);
+            this.modal = true;
+          }
         }
 
-      } else {
-        if (this.onchkData() == '') {
-          res = await this.api.updatePermission(this.selected.maQuyen, this.selected.tenQuyen, this.selected.api, this.selected.kieu);
-          //str = 'Cập nhật thành công!';
-          if (res.code === 1) {
-            this.toast.success('Cập nhật thành công!', 'Thông báo', {
-              tapToDismiss: true
-            });
-            this.TheResult = 'true';
-          }
-        }
-        else {
-          this.toast.warning('Thông báo :' + this.onchkData(), 'Thông báo', {
-            tapToDismiss: true
-          });
-          this.TheResult = 'false';
-        }
       }
-
-    }
-    catch (er) {
-      this.toast.error('Lỗi: ' + er, 'Lỗi', {
-        tapToDismiss: true
-      });
-      this.TheResult = 'false';
+      catch (er) {
+        this.ser.showError('Lỗi: ' + er);
+        this.modal = true;
+      }
     }
   }
   private onchkData() {
@@ -151,18 +182,18 @@ export class CapnhatQuyenComponent implements OnInit {
       num.preventDefault();
     }
   }
-  onchkNumVido(num: any) {
-    console.log(num.target.value)
-    let input = num.target.value;
-    if (input > 12) {
-      this.errVido = 'Số lớn hơn 12'
-    }
-    else if (input < 10 && input > 0) {
-      this.errVido = 'Số nhỏ hơn 10'
-    }
-    else
-      this.errVido = '';
-  }
+  // onchkNumVido(num: any) {
+  //   console.log(num.target.value)
+  //   let input = num.target.value;
+  //   if (input > 12) {
+  //     this.errVido = 'Số lớn hơn 12'
+  //   }
+  //   else if (input < 10 && input > 0) {
+  //     this.errVido = 'Số nhỏ hơn 10'
+  //   }
+  //   else
+  //     this.errVido = '';
+  // }
   selectOption(e) {
     // console.log(e)
     this.selectedCode = e;
