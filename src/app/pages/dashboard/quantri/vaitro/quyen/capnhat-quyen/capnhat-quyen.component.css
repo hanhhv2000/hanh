@@ -4,6 +4,10 @@ input.clr-input {
     width: 100% !important;
 }
 
+:host::ng-deep {
+    --text-color: rgb(131, 222, 250);
+}
+
 /* input[type=number].clr-input,
 input.clr-input#search {
     background-color: #37474e;
@@ -85,6 +89,8 @@ input.clr-input#search {
 .clr-form-control .clr-control-label,
 .clr-form-control label {
     color: var(--text-color);
+    font-weight: lighter;
+    font-size: 11px;
 }
 
 :host::ng-deep span.chu {

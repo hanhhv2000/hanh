@@ -186,7 +186,7 @@ export class CameraComponent implements OnInit {
   // }
   onEdit(e) {
     if (this.chkVaitroQuyen('cam_update')) {
-      console.log(e);
+      // console.log(e);
       let tam = {
         title: 'Cập nhật camera',
         data: e,
@@ -238,7 +238,7 @@ export class CameraComponent implements OnInit {
       }
       else {
         this.ser.showWarn('Xóa không thành công camera : ' + cameraId);
-        console.log(res)
+        //   console.log(res)
       }
     }
     catch (e) {
@@ -250,7 +250,7 @@ export class CameraComponent implements OnInit {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(Result => {
       this.dialogResult = Result;
-      console.log(Result)
+      //   console.log(Result)
       if (t == CapnhatCameraComponent) {
         //  if (this.dialogResult) {
         this.GetAllCameras();
@@ -271,7 +271,7 @@ export class CameraComponent implements OnInit {
   }
   async AssignCamera(Id: string, cam) {
     if (this.chkVaitroQuyen('assignCamerasToGroup')) {
-      console.log(Id, cam);
+      //   console.log(Id, cam);
       try {
         const res = await this.api.assignCamerasToGroup(Id, cam);
         if (res.code == 1) {

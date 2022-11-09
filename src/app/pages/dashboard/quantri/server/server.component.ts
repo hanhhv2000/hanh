@@ -47,7 +47,7 @@ export class ServerComponent implements OnInit {
   }
   receiveChangeServer() {
     this.subscription = this.ser.subscribe('InsertServer', d => {
-      console.log(d)
+      //  console.log(d)
       if (d) {
         this.GetAllServers();
       }
@@ -69,12 +69,12 @@ export class ServerComponent implements OnInit {
     if (res.code == 1) {
       this.data = res.data;
       //let tam: any = res.data;
-      console.log(this.data);
+      //  console.log(this.data);
     }
 
   }
   rowChange(e: any, id) {
-    console.log(e, id)
+    //console.log(e, id)
     this.dataFilter = [];
     if (e)
       this.data.forEach(d => {
@@ -85,7 +85,7 @@ export class ServerComponent implements OnInit {
     //   return ;
     // });
 
-    console.log(this.dataFilter)
+    //console.log(this.dataFilter)
   }
   chkVaitroQuyen(q: string) {
     let str = this.userRole.find(x => x.permissionId === q);
@@ -97,7 +97,7 @@ export class ServerComponent implements OnInit {
   chkUserName(q: string) {
     //  let q = 'get_all_roles_pers';
     let str = this.data.find(x => x.username === q);
-    console.log(str)
+    // console.log(str)
     if (str)
       return true;
     else
@@ -181,7 +181,7 @@ export class ServerComponent implements OnInit {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(TheResult => {
       this.dialogResult = TheResult;
-      console.log(TheResult);
+      //  console.log(TheResult);
       if (t == CapnhatServerComponent) {
         if (this.dialogResult == 'true') {
           this.GetAllServers();

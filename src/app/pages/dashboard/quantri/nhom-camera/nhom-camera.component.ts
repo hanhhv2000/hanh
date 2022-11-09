@@ -72,7 +72,7 @@ export class NhomCameraComponent implements OnInit {
   chkUserName(q: string) {
     //  let q = 'get_all_roles_pers';
     let str = this.data.find(x => x.username === q);
-    console.log(str)
+    // console.log(str)
     if (str)
       return true;
     else
@@ -136,7 +136,7 @@ export class NhomCameraComponent implements OnInit {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(Result => {
       this.dialogResult = Result;
-      console.log(Result)
+      // console.log(Result)
       if (t == CapnhatNhomComponent) {
         //  if (this.dialogResult) {
         this.GetAllGroupCameras();
@@ -161,7 +161,7 @@ export class NhomCameraComponent implements OnInit {
   }
   async AssignCamera(Id: string, cam) {
     if (this.chkVaitroQuyen('assignCamerasToGroup')) {
-      console.log(Id, cam);
+      // console.log(Id, cam);
       try {
         const res = await this.api.assignCamerasToGroup(Id, cam);
         if (res.code == 1) {

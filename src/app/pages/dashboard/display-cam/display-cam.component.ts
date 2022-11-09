@@ -472,7 +472,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     }
   }
   GridData(datashare: share_layoutConfigCam) {
-    // console.log(datashare);
     this.addCCID(datashare.playerConfig);
     // console.log(this.ccid.listOfCurrentCCID);
     this.playerConfig = [];
@@ -481,26 +480,64 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         this.options.maxCols = datashare.cols;
         this.options.maxRows = datashare.rows;
         this.dashboard = Array.from(datashare.dashboard);
+
         // console.log(this.dashboard)
         for (let i = 0; i < this.dashboard.length; i++) {
           if (!('id' in this.dashboard[i]))
             this.dashboard[i].id = i;
         }
-        if (datashare.playerConfig.length > 0) {
-          this.playerConfig = Array.from(datashare.playerConfig);
-        }
-        else {
-          this.playerConfig = Array(datashare.dashboard.length).fill('');
-        }
+        // if (datashare.playerConfig.length === 0) {
+        //   this.playerConfig = Array.from(datashare.playerConfig);
 
+        // }
+        // else {
+        this.playerConfig = Array(datashare.dashboard.length).fill('');
+        this.model = Array(this.dashboard.length).fill('');
+        this.dataPlayer = Array(this.dashboard.length).fill('');
+        this.option = Array(this.dashboard.length).fill('');
+        this.modeHLS = Array(this.dashboard.length).fill('');
+
+        // }
         this.changedOptions();
-        if (this.chkItemArrEmpty(this.playerConfig)) {
+        // if (this.chkItemArrEmpty(datashare.playerConfig)) {
+        // setTimeout(() => {
+        console.log(datashare.playerConfig);
+        for (let j = 0; j < datashare.playerConfig.length; j++) {
+          this.dataPlayer[j] = datashare.playerConfig[j];
+          // let resultCheck = this.checkLiveLink(datashare.playerConfig[j]);
+          this.option[j] = datashare.playerConfig[j].service;
+          this.statusModel[j] = datashare.playerConfig[j].service;
+          //   if (resultCheck == 'hls')
+          //     this.modeHLS[j] = this.checkMode('hls', datashare.playerConfig[j]);
+          //   else
+          //     this.modeHLS[j] = resultCheck;
+          //   // console.log(this.modeHLS);
+          this.modeHLS[j] = datashare.playerConfig[j].codec
+          // this.addItemAll(datashare.playerConfig[j], this.option[j], j);
+          // if (this.playerConfig[j] === '') {
+          this.playerConfig[j] = {
+            url: datashare.playerConfig[j].url, //this.arrLiveStreams[Math.floor(Math.random() * this.arrLiveStreams.length)],// this.arrLiveStreams[this.idx], //item.output.hls.link,          //api/cameras/status?orgId=superorg
+            videoID: datashare.playerConfig[j].videoID,      //api/cameras/all?orgId=superorg
+            videoName: datashare.playerConfig[j].videoName,    //api/cameras/all?orgId=superorg
+            isPlayback: false,  //false
+            autoPlay: true,    //false
+            autoRestart: false, //false
+            service: this.option[j].toUpperCase(),      //hls
+            isPTZ: false,
+            codec: datashare.playerConfig[j].codec
+          };
+          //   this.ccid.listOfCurrentCCID.push(datashare.playerConfig[j].cameraId);
           setTimeout(() => {
-            this.playerConfig.forEach(d => {
-              this.refreshBtnResize(d.videoID);
-            })
-          }, 500);
+            this.refreshBtnResize(datashare.playerConfig[j].videoID);
+          }, 200);
 
+          // }
+          // this.playerConfig.forEach(d => {
+          //   this.refreshBtnResize(d.videoID);
+          // })
+          // }, 100);
+
+          console.log(this.dataPlayer);
         }
         resolve(true);
       } catch (error) {
@@ -800,6 +837,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         this.ccid.listOfCurrentCCID.push(item.cameraId);
       }, 100);
       this.refreshBtnResize(item.cameraId);
+      console.log(this.option, this.statusModel, this.modeHLS, target.idx)
     }
   }
   addItemAll(item, d, index) {

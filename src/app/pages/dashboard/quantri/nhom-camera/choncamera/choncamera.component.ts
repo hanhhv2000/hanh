@@ -32,7 +32,7 @@ export class ChoncameraComponent implements OnInit {
       if (d === 'true') {
         this.GetAllCameras();
       }
-      console.log(d)
+      //   console.log(d)
     })
   }
   async GetAllCameras() {
@@ -51,7 +51,7 @@ export class ChoncameraComponent implements OnInit {
         })
         this.refreshCam();
       }
-      console.log(this.allCameras)
+      //   console.log(this.allCameras)
 
 
     } catch (e) {

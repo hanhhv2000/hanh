@@ -163,14 +163,14 @@ export class VaitroUserComponent implements OnInit {
     let vaitro: string[] = vaitroUser;
     let ngaysinh: string = this.userForm.controls.ngaysinh.value;
     let tinhtrang: string = this.userForm.controls.tinhtrang.value ? 'mở' : 'khóa';
-    console.log(user, ten, sodt, email, donvi, vaitro, ngaysinh, tinhtrang);
+    // console.log(user, ten, sodt, email, donvi, vaitro, ngaysinh, tinhtrang);
     try {
       if (!this.ser.checkIfAllControlsAreValid(this.userForm)) {
         this.ser.showInfo("Vui lòng kiểm tra dữ liệu đã nhập !");
         this.modal = true;
       } else {
         res = await this.api.createOrUpdateUser(user, ten, sodt, email, donvi, vaitro, ngaysinh, '', tinhtrang);
-        console.log(res)
+        //  console.log(res)
         if (res.code === 1) {
           if (this.title == 'Thêm mới người dùng') {
             // if (this.chkPermission() == true) {
@@ -285,7 +285,7 @@ export class VaitroUserComponent implements OnInit {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(result => {
       this.dialogResult = result;
-      console.log(result);
+      //  console.log(result);
       if (t == ChonVaitroComponent) {
         if (this.dialogResult.length > 0)
           this.selectedRole = this.dialogResult;
@@ -329,7 +329,7 @@ export class VaitroUserComponent implements OnInit {
       this.selectedVaitro = [];
 
     this.chonVaitro = this.selectedVaitro.length > 0 ? true : false;
-    console.log(e);
+    //console.log(e);
   }
 
 }

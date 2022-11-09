@@ -74,7 +74,7 @@ export class CapnhatNhomComponent implements OnInit {
       this.shapeTitle = this.content.shapeTitle;
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
-      this.quyen = 'false'
+      this.quyen = 'disabled';
       this.selected = {
         maNhom: this.content.data.camGroupId,
         tenNhom: this.content.data.camGroupName,
@@ -84,7 +84,7 @@ export class CapnhatNhomComponent implements OnInit {
 
     }
     this.getColorClass();
-    console.log(this.selected);
+    // console.log(this.selected);
   }
   async setData() {
     let res: any;
@@ -92,7 +92,7 @@ export class CapnhatNhomComponent implements OnInit {
     try {
       if (this.onchkData() === '') {
         res = await this.api.createCameraGroup(this.selected.tenNhom, this.selected.Mota);
-        console.log(res)
+        // console.log(res)
         if (res.code === 1) {
           if (this.title == 'Thêm mới nhóm camera') {
 
@@ -186,7 +186,7 @@ export class CapnhatNhomComponent implements OnInit {
       }
 
     }
-    console.log(tam)
+    // console.log(tam)
     this.openDialog(ChoncameraComponent, tam);
     // });
   }
@@ -195,7 +195,7 @@ export class CapnhatNhomComponent implements OnInit {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(result => {
       this.dialogResult = result;
-      console.log(result);
+      // console.log(result);
       if (t == ChoncameraComponent) {
         if (this.dialogResult.length > 0)
           this.selectedCam = this.dialogResult;

@@ -41,7 +41,7 @@ export class QuyenComponent implements OnInit {
   }
   receiveChangeQuyen() {
     this.subscription = this.ser.subscribe('InsertQuyen', d => {
-      console.log(d)
+      //  console.log(d)
       if (d) {
         this.refresh_Per();
       }
@@ -119,7 +119,7 @@ export class QuyenComponent implements OnInit {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(result => {
       this.dialogResult = result;
-      console.log(result);
+      // console.log(result);
       if (t == XacnhanComponent) {
         if (result)
           this.deletePer(s);

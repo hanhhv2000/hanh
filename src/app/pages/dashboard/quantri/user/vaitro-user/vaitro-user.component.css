@@ -4,6 +4,10 @@ input.clr-input {
     width: 100% !important;
 }
 
+:host::ng-deep {
+    --text-color: rgb(131, 222, 250);
+}
+
 /* input.clr-input#ten {
     background-color: #37474e;
     border-radius: .2rem;
@@ -59,6 +63,16 @@ input.clr-input#search {
 /* .clr-toggle-wrapper {
     max-height: none;
 } */
+.clr-form-control-disabled,
+.clr-form-control-disabled .clr-control-label,
+.clr-form-control-disabled label,
+.clr-form-control,
+.clr-form-control .clr-control-label,
+.clr-form-control label {
+    color: var(--text-color);
+    font-weight: lighter;
+    font-size: 11px;
+}
 
 /* .clr-form-control-disabled,
 .clr-form-control-disabled .clr-control-label,

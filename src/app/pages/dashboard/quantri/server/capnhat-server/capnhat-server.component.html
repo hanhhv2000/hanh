@@ -64,6 +64,7 @@
                     <clr-control-error *clrIfError="'required'">Port không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'min'"> Port tối thiểu bằng 10 </clr-control-error>
                     <clr-control-error *clrIfError="'max'">Port tối đa bằng 65535 </clr-control-error>
+                    <clr-control-error *clrIfError="'port'">Port đã sử dụng! </clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
                     <label *ngIf="true">Port HLS</label>
@@ -71,6 +72,7 @@
                     <clr-control-error *clrIfError="'required'">Port HLS không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'min'"> Port tối thiểu bằng 10 </clr-control-error>
                     <clr-control-error *clrIfError="'max'">Port tối đa bằng 65535 </clr-control-error>
+                    <clr-control-error *clrIfError="'hlsport'">Port HLS đã sử dụng! </clr-control-error>
                 </clr-input-container>
             </div>
             <div class="clr-row" style="height: 65px;">
@@ -81,6 +83,7 @@
                     <clr-control-error *clrIfError="'required'">Port video không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'min'"> Port tối thiểu bằng 10 </clr-control-error>
                     <clr-control-error *clrIfError="'max'">Port tối đa bằng 65535 </clr-control-error>
+                    <clr-control-error *clrIfError="'videoport'">Port video đã sử dụng! </clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
                     <label *ngIf="true">Port MJPEG</label>
@@ -89,6 +92,7 @@
                     <clr-control-error *clrIfError="'required'">Port mjpeg không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'min'"> Port tối thiểu bằng 10 </clr-control-error>
                     <clr-control-error *clrIfError="'max'">Port tối đa bằng 65535 </clr-control-error>
+                    <clr-control-error *clrIfError="'mjpegport'">Port MJPEG đã sử dụng! </clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
                     <label *ngIf="true">Port WS</label>
@@ -97,6 +101,7 @@
                     <clr-control-error *clrIfError="'required'">Port WebSocket không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'min'"> Port tối thiểu bằng 10 </clr-control-error>
                     <clr-control-error *clrIfError="'max'">Port tối đa bằng 65535 </clr-control-error>
+                    <clr-control-error *clrIfError="'wsport'">Port WS đã sử dụng! </clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
                     <label *ngIf="true">Port PTZ </label>

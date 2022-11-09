@@ -41,7 +41,7 @@ export class CapnhatQuyenComponent implements OnInit {
       ]],
       api: ['', [
         Validators.required,
-        Validators.maxLength(45),
+        Validators.maxLength(60),
       ]],
 
       modelControl: ['', [
@@ -92,7 +92,7 @@ export class CapnhatQuyenComponent implements OnInit {
       // }
     }
 
-    console.log(this.content)
+    // console.log(this.content)
   }
   async setData() {
 
@@ -148,7 +148,7 @@ export class CapnhatQuyenComponent implements OnInit {
     return s;
   }
   onChange() {
-    console.log(this.toggleTwo, this.status)
+    //console.log(this.toggleTwo, this.status)
     this.toggleTwo = !this.toggleTwo;
     if (this.toggleTwo)
       this.status = 'hoạt động';

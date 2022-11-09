@@ -3,6 +3,10 @@
     --switch-padding: 0.8rem;
     --switch-width: calc((var(--switch-height) * 2) - var(--switch-padding));
 } */
+:host::ng-deep {
+    --text-color: rgb(131, 222, 250);
+}
+
 :host::ng-deep input.clr-* {
     width: 100%;
 }
@@ -79,6 +83,8 @@ input.clr-input#search {
 .clr-form-control .clr-control-label,
 .clr-form-control label {
     color: var(--text-color);
+    font-weight: lighter;
+    font-size: 11px;
 }
 
 :host::ng-deep span.chu {

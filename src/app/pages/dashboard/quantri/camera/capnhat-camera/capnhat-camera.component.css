@@ -1,3 +1,7 @@
+:host::ng-deep {
+    --text-color: rgb(131, 222, 250);
+}
+
 input.clr-input {
     max-width: 100%;
     width: 100% !important;
@@ -111,6 +115,8 @@ input[type=date] {
 .clr-form-control .clr-control-label,
 .clr-form-control label {
     color: var(--text-color);
+    font-weight: lighter;
+    font-size: 11px;
 }
 
 :host::ng-deep span.chu {

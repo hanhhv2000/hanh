@@ -11,3 +11,12 @@
     margin-top: 0px;
     /*text-shadow: 0px 0px 1px #003cb3;*/
 }
+
+:host::ng-deep clr-dg-cell.width--madv.datagrid-cell,
+clr-dg-cell.width--camid.datagrid-cell {
+    padding-top: 11px;
+}
+
+:host::ng-deep div.datagrid-detail-caret.datagrid-fixed-column.datagrid-cell {
+    padding-top: 6px;
+}

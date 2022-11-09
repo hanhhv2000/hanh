@@ -38,7 +38,7 @@ export class UserComponent implements OnInit {
   }
   receiveChangeUser() {
     this.subscription = this.ser.subscribe('InsertUser', d => {
-      console.log(d)
+      // console.log(d)
       if (d) {
         this.refreshUsers();
       }
@@ -55,7 +55,7 @@ export class UserComponent implements OnInit {
   chkUserName(q: string) {
     //  let q = 'get_all_roles_pers';
     let str = this.data.find(x => x.username === q);
-    console.log(str)
+    // console.log(str)
     if (str)
       return true;
     else
@@ -88,7 +88,7 @@ export class UserComponent implements OnInit {
         }
 
         this.data = unq;
-        console.log(unq);
+        // console.log(unq);
       }
     }
     else {
@@ -103,7 +103,7 @@ export class UserComponent implements OnInit {
       if (res.code == 1) {
         this.userToName = res.data;
       }
-      console.log(this.userToName);
+      //  console.log(this.userToName);
     }
     catch (e) {
       this.ser.showError(e);
@@ -233,7 +233,7 @@ export class UserComponent implements OnInit {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(TheResult => {
       this.dialogResult = TheResult;
-      console.log(TheResult)
+      //  console.log(TheResult)
       if (t == VaitroUserComponent) {
         //  if (this.dialogResult) {
         this.refresh_Role();

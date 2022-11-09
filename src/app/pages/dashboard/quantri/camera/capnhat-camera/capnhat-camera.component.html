@@ -1,4 +1,4 @@
-<clr-modal [clrModalOpen]="true" [clrModalSize]="'xl'">
+<clr-modal [clrModalOpen]="modal" [clrModalSize]="'xl'">
     <div class="modal-title">
         <span class="chu">
             <cds-icon shape="{{shapeTitle}}" status="info">
@@ -207,7 +207,7 @@
                             </clr-checkbox-wrapper>
                         </clr-checkbox-container>
                         <clr-input-container *ngIf="fileDisable">
-                            <label for="restreamFILE">RestreamType</label>
+                            <label for="restreamFILE">RecordType</label>
                             <select clrInput name="restreamFILE" formControlName="restreamFILE"
                                 (change)="onclickrestreamFILE($event)">
                                 <option *ngFor="let item of restreamFILE; let i = index" [value]="item.id">
@@ -315,7 +315,7 @@
         <button type="button" class="btn btn-info btn-sm" clrDialogClose>
             <cds-icon shape="times-circle"></cds-icon>&nbsp;Đóng
         </button>
-        <button type="button" class="btn btn-info btn-sm" (click)="submit()" [clrDialogClose]="TheResult">
+        <button type="button" class="btn btn-info btn-sm" (click)="submit()">
             <!-- [disabled]="!signUpForm.dirty || signUpForm.invalid" [clrDialogClose]="TheResult"> -->
 
             <cds-icon shape="{{shape}}" status="warning" solid></cds-icon>&nbsp;{{btn_title}}

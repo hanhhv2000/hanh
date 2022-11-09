@@ -1,3 +1,7 @@
+:host::ng-deep {
+    --text-color: rgb(131, 222, 250);
+}
+
 :host::ng-deep span.chu {
     /* font: 16px bolder Georgia, serif; */
     font-size: 13px;
@@ -50,6 +54,8 @@ clr-input-container {
 .clr-form-control .clr-control-label,
 .clr-form-control label {
     color: var(--text-color);
+    font-weight: lighter;
+    font-size: 11px;
 }
 
 /* :host::ng-deep .clr-input-container {

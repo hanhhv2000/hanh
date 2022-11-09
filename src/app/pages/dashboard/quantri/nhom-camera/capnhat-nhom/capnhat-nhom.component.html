@@ -8,14 +8,14 @@
     <div class="modal-body">
         <form class="clr-form clr-form-compact">
             <div class="clr-form-control">
-                <label class="clr-control-label">Tên nhóm</label>
+                <label class="clr-control-label">Mã nhóm</label>
                 <div class="clr-control-container" [class.clr-error]="search.invalid && search.touched">
                     <div class="clr-input-wrapper">
-                        <div class="clr-input-group">
-                            <input class="clr-input" type="text" maxlength="30" [disabled]="quyen" required id="search"
-                                #search="ngModel" onKeyPress="if(this.value.length==30) return false;"
-                                [(ngModel)]="selected.tenNhom" name="selected.tenNhom" />
-                        </div>
+                        <!-- <div class="clr-input-group"> -->
+                        <input class="clr-input" type="text" maxlength="30" [disabled]="quyen" required id="search"
+                            #search="ngModel" onKeyPress="if(this.value.length==30) return false;"
+                            [(ngModel)]="selected.tenNhom" name="selected.tenNhom" />
+                        <!-- </div> -->
                         <clr-icon class="clr-validate-icon" shape="exclamation-circle"></clr-icon>
                         <div class="clr-subtext" *ngIf="search.invalid && search.touched">Nhập mã</div>
                     </div>

@@ -707,7 +707,6 @@ export class ApiService {
     return result.data;
   }
 
-
   // ---------------------------------------- SEQUENCE APIS ----------------------------------------
 
   public async createUpdateSequence(

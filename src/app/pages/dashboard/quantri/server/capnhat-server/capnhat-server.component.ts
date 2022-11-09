@@ -1,18 +1,19 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject, OnInit, ViewChild } from '@angular/core';
 import { AbstractControl, FormBuilder, FormControl, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
+import { ClrForm } from '@clr/angular';
 import { ClrDialogService, CLR_DIALOG_DATA } from 'clr-dialog';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 
-function passwordMatchValidator(password: string): ValidatorFn {
-  return (control: FormControl) => {
-    // console.log(control)
-    if (!control || !control.parent) {
-      return null;
-    }
-    return control.parent.get(password).value === control.value ? null : { mismatch: true };
-  };
-}
+// function passwordMatchValidator(password: string): ValidatorFn {
+//   return (control: FormControl) => {
+//     // console.log(control)
+//     if (!control || !control.parent) {
+//       return null;
+//     }
+//     return control.parent.get(password).value === control.value ? null : { mismatch: true };
+//   };
+// }
 function customValidator(ip: string): ValidatorFn {
   // if (ip !== null || ip !== '') {
   // console.log(ip)
@@ -39,7 +40,7 @@ function customdomainValidator(domain: string): ValidatorFn {
       return null;
     }
     if (control.parent.get(domain).value !== '') {
-      const regex = /^(?!.* .*)(?:[a-z0-9]{0,61}[a-z0-9]\.)+[a-z0-9]{0,61}[a-z0-9-]$/;
+      const regex = /^(?!.* .*)(?:[a-z0-9]{0,61}[a-z0-9]\.)+[a-z0-9]{0,61}[a-z0-9]$/;
       if (regex.test(control.value)) {
         return null;
       }
@@ -56,6 +57,7 @@ function customdomainValidator(domain: string): ValidatorFn {
   styleUrls: ['./capnhat-server.component.css']
 })
 export class CapnhatServerComponent implements OnInit {
+  @ViewChild(ClrForm) frm: ClrForm;
   content: any;
   title = '';
   shapeTitle: string
@@ -76,6 +78,12 @@ export class CapnhatServerComponent implements OnInit {
   focusSelectGroup: boolean;
   modal: boolean = true;
   public is_edit: boolean = true;
+  portList: any = [];
+  hlsList: any = [];
+  videoList: any = [];
+  mjpegList: any = [];
+  wsList: any = [];
+  domainPort: any = [];
   constructor(private fb: FormBuilder, @Inject(CLR_DIALOG_DATA) public data, private ser: ShareDataService, private api: ApiService, private _clrDialogService: ClrDialogService) {
     this.content = data.content;
     this.signUpForm = this.fb.group({
@@ -167,8 +175,8 @@ export class CapnhatServerComponent implements OnInit {
     //  console.log(this.selected, tam)
   }
   GetInfo() {
-    this.serverList =this.content.serverList;
-    
+    this.serverList = this.content.serverList;
+    this.groupServer(this.serverList);
     this.orgList = this.content.orgList;
     if (this.content.data.length === 0) {
       this.title = this.content.title;
@@ -179,7 +187,6 @@ export class CapnhatServerComponent implements OnInit {
       this.options = 'http://';
       this.signUpForm.controls.ma.setValue('');
       this.signUpForm.controls.Ten.setValue('');
-
       this.signUpForm.controls.Mota.setValue('');
       this.signUpForm.controls.domain.setValue('');
       this.signUpForm.controls.IP.setValue('');
@@ -189,8 +196,6 @@ export class CapnhatServerComponent implements OnInit {
       this.signUpForm.controls.portMjpeg.setValue('');
       this.signUpForm.controls.portWs.setValue('');
       this.signUpForm.controls.portPtz.setValue('');
-
-
 
     } else {
       this.donviSelected = false;
@@ -206,6 +211,7 @@ export class CapnhatServerComponent implements OnInit {
       this.options = this.content.data.domain.substr(0, this.content.data.domain.search('//') + 2);
       this.signUpForm.controls.Ten.setValue(this.content.data.serverName);
       this.signUpForm.controls.Mota.setValue(this.content.data.serverDescription);
+      this.signUpForm.controls.http.setValue(this.options);
       this.signUpForm.controls.domain.setValue(tam);
       this.signUpForm.controls.IP.setValue(this.content.data.ipAddress);
       this.signUpForm.controls.port.patchValue(this.content.data.port);
@@ -214,10 +220,22 @@ export class CapnhatServerComponent implements OnInit {
       this.signUpForm.controls.portMjpeg.patchValue(this.content.data.mjpegPublicPort);
       this.signUpForm.controls.portWs.patchValue(this.content.data.wsStreamPublicPort);
       this.signUpForm.controls.portPtz.patchValue(this.content.data.wsPtzPublicPort);
-     
+
     }
     // this.getColorClass();
-    console.log(this.content);
+    // console.log(this.content);
+  }
+  groupServer(s) {
+    if (s.length > 0) {
+      for (let i = 0; i < s.length; i++) {
+        this.hlsList.push(s[i].hlsPublicPort);
+        this.mjpegList.push(s[i].mjpegPublicPort);
+        this.videoList.push(s[i].videoPublicPort);
+        this.wsList.push(s[i].wsStreamPublicPort);
+        this.portList.push(s[i].port);
+        this.domainPort.push({ domain: s[i].domain, port: s[i].port });
+      }
+    }
   }
 
   selectedFormGroup() {
@@ -229,6 +247,8 @@ export class CapnhatServerComponent implements OnInit {
     if (!this.ser.checkIfAllControlsAreValid(this.signUpForm)) {
       this.ser.showInfo("Vui lòng kiểm tra dữ liệu đã nhập !");
       this.modal = true;
+      this.frm.markAsTouched();
+      if (this.signUpForm.invalid) return;
     } else {
       let serverId = this.signUpForm.controls.ma.value;
       let serverName = this.signUpForm.controls.Ten.value;
@@ -320,43 +340,45 @@ export class CapnhatServerComponent implements OnInit {
   }
   public compPort(): ValidatorFn {
     return (group: FormGroup): ValidationErrors => {
+      // const ma = group.controls['ma'];
+      // const ten = group.controls['Ten'];
+      // const mota = group.controls['Mota'];
+      // const ip = group.controls['IP'];
       const port = group.controls['port'];
-      const hls = group.controls['hlsPublicPort'];
-      const video = group.controls['videoPublicPort'];
-      const mjpeg = group.controls['mjpegPublicPort'];
-      const ws = group.controls['wsStreamPublicPort'];
+      const hls = group.controls['portHls'];
+      const video = group.controls['portVideo'];
+      const mjpeg = group.controls['portMjpeg'];
+      const ws = group.controls['portWs'];
       const domain = group.controls['domain'];
-      // this.serList.forEach(d => {
-      console.log(domain.value);
-      if(this.serverList.length > 0){
-        for(let i = 0; i< this.serverList.length; i++ )
-        {
-          
-          
-        }
+      const http = group.controls['http'];
 
-
-      if (this.selectedServer === undefined) {
-        if (this.domainPort.some(x => (x.domain == 'http://' + domain.value && x.port == port.value))) {
-          port.setErrors({ notEquivalent: true })
-        }
-        else if (this.hls.some((item) => item == hls.value))
-          hls.setErrors({ notEquivalent: true })
-        else if (this.video.some((item) => item == video.value))
-          video.setErrors({ notEquivalent: true })
-        else if (this.mjpeg.some((item) => item == mjpeg.value))
-          mjpeg.setErrors({ notEquivalent: true })
-        else if (this.ws.some((item) => item == ws.value))
-          ws.setErrors({ notEquivalent: true });
+      if (this.content.data.length === 0) {
+        if (this.domainPort.some(x => (x.domain == http.value + domain.value && x.port == port.value.toString())))
+          port.setErrors({ port: true });
+        else
+          port.setErrors(null);
+        if (this.hlsList.some((item) => item == hls.value.toString()))//hlsPublicPort == hls.value.toString())
+          hls.setErrors({ hlsport: true });
+        else
+          hls.setErrors(null);
+        if (this.videoList.some((item) => item == video.value.toString()))
+          video.setErrors({ videoport: true });
+        else
+          video.setErrors(null);
+        if (this.mjpegList.some((item) => item == mjpeg.value.toString()))
+          mjpeg.setErrors({ mjpegport: true });
+        else
+          mjpeg.setErrors(null);
+        if (this.wsList.some((item) => item == ws.value.toString()))
+          ws.setErrors({ wsport: true });
         else {
-          group.setErrors(null);
+          ws.setErrors(null);
         }
+        return;
       } else
-
         group.setErrors(null);
+      // console.log(hls);
     }
-
-      return;
-    };
   }
+
 }
