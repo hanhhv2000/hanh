@@ -58,6 +58,42 @@
         <cds-icon shape="window-close" solid *ngIf="playerConfig[idx] !== ''" (click)="rmClick(idx)" size="md"
             style="background:transparent; --color: white ; position: absolute; top: 0; right: 0; z-index: 1000;cursor: pointer;">
         </cds-icon>
+        <div class="flex-item-right" *ngIf="playerConfig[idx] !== ''"
+            style="background:transparent; color: white ; position: absolute; top: 2.8rem; right: 0; z-index: 1000;cursor: pointer;">
+            <clr-button-group [clrMenuPosition]="'bottom-right'" class="btn-icon">
+                <clr-button class="btn" [clrInMenu]="true" (click)="changeStream($event,idx);">
+                    <cds-icon shape="note" status="info"></cds-icon>&nbsp; Sửa
+                </clr-button>
+                <clr-button class="btn" [clrInMenu]="true" (click)="changeStream($event,idx);">
+                    <cds-icon shape="trash" status="danger"></cds-icon>&nbsp; Xóa
+                </clr-button>
+            </clr-button-group>
+
+        </div>
+
+        <!-- <div class="btn-group btn-primary" *ngIf="playerConfig[idx] !== ''"
+            style="background:transparent; color: white ; position: absolute; top: 2.8rem; right: 0; z-index: 1000;cursor: pointer;">
+            <div class="btn-group-overflow open">
+                <button class="btn dropdown-toggle">
+                    <cds-icon shape="ellipsis-horizontal"></cds-icon>
+                </button>
+                <div class="dropdown-menu">
+                    <clr-radio-container>
+                        <label>Chọn luồng:</label>
+                        <clr-radio-wrapper *ngIf="isChinh(idx)">
+                            <input type="radio" clrRadio name="option" required value="chinh"
+                                [(ngModel)]="statusStream[idx]" (change)="changeStream($event,idx)" />
+                            <label>Chính</label>
+                        </clr-radio-wrapper>
+                        <clr-radio-wrapper *ngIf="isPhu(idx)">
+                            <input type="radio" clrRadio name="option" required value="phu"
+                                [(ngModel)]="statusStream[idx]" (change)="changeStream($event,idx)" />
+                            <label>Phụ</label>
+                        </clr-radio-wrapper>
+                    </clr-radio-container>
+                </div>
+            </div>
+        </div> -->
         <!--  -->
 
     </gridster-item>
