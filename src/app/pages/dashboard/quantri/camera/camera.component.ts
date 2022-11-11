@@ -43,7 +43,7 @@ export class CameraComponent implements OnInit {
     // if()
     try {
       const res = await this.api.getAllCameras(false);
-      //   console.log(res.data);
+      console.log(res.data);
       if (res.code == 1) {
         this.cameraList = res.data
         res.data.forEach(d => {
@@ -64,7 +64,8 @@ export class CameraComponent implements OnInit {
               tag: d.tag,
               output: d.output,
               input: d.input,
-              ptz: d.ptz
+              ptz: d.ptz,
+              subChannel: d.subChannel
             }
             this.cameraName.push(tam);
           });

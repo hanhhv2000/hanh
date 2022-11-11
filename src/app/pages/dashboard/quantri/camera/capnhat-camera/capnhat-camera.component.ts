@@ -241,7 +241,7 @@ export class CapnhatCameraComponent implements OnInit {
     this.signUpForm.controls.Ma.setValue(d.cameraId);
     this.signUpForm.controls.Ten.setValue(d.cameraDescription);
     let group: any = this.nhomCamera.filter(a => a.camGroupId == d.camGroupId);
-    //console.log(group);
+    console.log(d);
     this.signUpForm.controls.Nhom.setValue(d.camGroupId);
     this.signUpForm.controls.Server.setValue(d.serverId);
     this.signUpForm.controls.donVi.setValue(d.organizationIds);
@@ -256,11 +256,14 @@ export class CapnhatCameraComponent implements OnInit {
       this.signUpForm.controls.luongPhu.setValue(true);
       this.phuDisable = true;
       this.signUpForm.controls.rtspPhu.setValue(d.subChannel.rtsp);
-      this.signUpForm.controls.codecPhu.setValue({ id: d.subChannel.codec == 'H264' ? 0 : 1, value: d.subChannel.codec });
-      let serPhu = this.Server.filter(a => a.serverId == d.serverId);
-      this.signUpForm.controls.serverPhu.setValue({ serverId: serPhu[0].serverId, serverDescription: serPhu[0].serverDescription });
-      this.signUpForm.controls.RestPhu.setValue({ id: d.subChannel.output.hls.config.restreamType, value: d.subChannel.output.hls.config.restreamType == '1' ? 'Transcode' : 'Copy' });
-      this.signUpForm.controls.codec_Phu.setValue({ id: d.subChannel.output.hls.config.codec == 'H264' ? 1 : 'H265' ? 2 : 0, value: d.subChannel.output.hls.config.codec });
+      this.signUpForm.controls.codecPhu.setValue(d.subChannel.codec == 'H264' ? 0 : 1);
+      // let serPhu = this.Server.filter(a => a.serverId == d.serverId);
+      this.signUpForm.controls.serverPhu.setValue(d.serverId);
+      this.signUpForm.controls.RestPhu.setValue(d.subChannel.output.hls.config.restreamType);
+      setTimeout(() => {
+        this.codec_Phu = d.subChannel.output.hls.config.restreamType == '0' ? this.tamCodecOutPhu.filter(d => d.id == '0') : this.tamCodecOutPhu.filter(d => d.id == '1' || d.id == '2');
+      }, 200);
+      this.signUpForm.controls.codec_Phu.setValue(d.subChannel.output.hls.config.restreamType == '0' ? 0 : d.subChannel.output.hls.config.codec == 'H264' ? 1 : 2);
     }
     this.signUpForm.controls.rtsp.setValue(d.input.rtsp);
     this.signUpForm.controls.codecInput.setValue(d.input.codec == 'H264' ? 0 : 1);
@@ -272,7 +275,6 @@ export class CapnhatCameraComponent implements OnInit {
       this.signUpForm.controls.restreamHLS.setValue(d.output.hls.config.restreamType);
       setTimeout(() => {
         this.codecOutHLS = d.output.hls.config.restreamType == '0' ? this.tamCodecOutPhu.filter(d => d.id == '0') : this.tamCodecOutPhu.filter(d => d.id == '1' || d.id == '2');
-
       }, 200);
       //let codecOutHLS: any = this.codecOutHLS.filter(a => a.value == d.output.hls.config.codec);
       this.signUpForm.controls.codecOutHLS.setValue(d.output.hls.config.restreamType == '0' ? 0 : d.output.hls.config.codec == 'H264' ? 1 : 2);
@@ -402,7 +404,7 @@ export class CapnhatCameraComponent implements OnInit {
       body.ptz.enable = 0;
     // let url = this.apiService.API_HOST + this.apiService.apiLists.createCamera;
     // console.log(this.signUpForm.controls.Nhom.value);
-    //  console.log('body', body);
+    console.log('body', body, this.signUpForm.controls.luongPhu.value);
     let res: any;
     if (!this.ser.checkIfAllControlsAreValid(this.signUpForm)) {
       this.ser.showInfo("Vui lòng kiểm tra dữ liệu đã nhập !");

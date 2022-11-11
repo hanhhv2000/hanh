@@ -77,6 +77,16 @@ gridster-item {
   } */
 }
 
+.btn {
+  min-width: 1rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  padding: 0px;
+  border: none;
+  outline: none;
+  color: #b2bdcd;
+}
+
 /* .mfb-component--tl{
   @extend .mfb-component;
   left: 0; top: 0;
@@ -328,6 +338,9 @@ clr-radio-wrapper>input[type="radio"] {
   font-size: 9px !important;
 }
 
+/* .signpost-item{
+  
+} */
 .signpost-wrap {
   background-color: transparent;
   color: whitesmoke;
@@ -356,9 +369,9 @@ label.clr-control-label {
   color: whitesmoke;
 }
 
-.btn {
+/* .btn {
   outline: none;
-}
+} */
 
 /* :host {
   font-family: Orbitron;

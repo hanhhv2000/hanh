@@ -132,11 +132,15 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   dataPlayer: any = [];
   model: any = [];
   statusModel: any = [];
+  statusLuong: any = [];
+  // statusLuongPhu: any = [];
+  luong: any = [];
   hls: any;
   rtsp: any;
   mjpeg: any;
   modeHLS: any = [];
   cameraArr: any = [];
+  opt: any = [];
 
   options: GridsterConfig = {
     gridType: GridType.Fit,
@@ -467,6 +471,9 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.dataPlayer = Array(this.dashboard.length).fill('');
       this.option = Array(this.dashboard.length).fill('');
       this.modeHLS = Array(this.dashboard.length).fill('');
+      this.luong = Array(this.dashboard.length).fill('');
+      this.opt = Array(this.dashboard.length).fill('');
+      this.statusLuong = Array(this.dashboard.length).fill('');
       this.ser.transferData('Live', true);
       this.changedOptions();
       // console.log(this.dashboard)
@@ -497,7 +504,9 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         this.dataPlayer = Array(this.dashboard.length).fill('');
         this.option = Array(this.dashboard.length).fill('');
         this.modeHLS = Array(this.dashboard.length).fill('');
-
+        this.luong = Array(this.dashboard.length).fill('');
+        this.opt = Array(this.dashboard.length).fill('');
+        this.statusLuong = Array(this.dashboard.length).fill('');
         // }
         this.changedOptions();
         // if (this.chkItemArrEmpty(datashare.playerConfig)) {
@@ -505,6 +514,8 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         console.log(datashare.playerConfig);
         for (let j = 0; j < datashare.playerConfig.length; j++) {
           this.getCameraById(datashare.playerConfig[j].videoID).then(data => {
+            this.luong[j] = data.subChannel ? true : false;
+            this.statusLuong[j] = this.luong[j] == true ? 'phu' : 'chinh';
             //   console.log('value', data);
             this.dataPlayer[j] = data;
             let resultCheck = this.checkLiveLink(data);
@@ -518,51 +529,13 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
             this.addItemAll(data, this.option[j], j);
             this.ccid.listOfCurrentCCID.push(data.cameraId);
           })
-          // console.log(camArr);
-          // if(this.cameraArr)
-          //   this.dataPlayer[j] = item;
-          //   let resultCheck = this.checkLiveLink(item);
-          //   // let resultCheck = this.checkLiveLink(datashare.playerConfig[j]);
-          //   this.option[j] = datashare.playerConfig[j].service;
-          //   this.statusModel[j] = datashare.playerConfig[j].service;
-          // // })
 
-
-          // this.dataPlayer[j] = datashare.playerConfig[j];
-          // // let resultCheck = this.checkLiveLink(datashare.playerConfig[j]);
-          // this.option[j] = datashare.playerConfig[j].service;
-          // this.statusModel[j] = datashare.playerConfig[j].service;
-          //   if (resultCheck == 'hls')
-          //     this.modeHLS[j] = this.checkMode('hls', datashare.playerConfig[j]);
-          //   else
-          //     this.modeHLS[j] = resultCheck;
-          //   // console.log(this.modeHLS);
-          // this.modeHLS[j] = datashare.playerConfig[j].codec
-          // // this.addItemAll(datashare.playerConfig[j], this.option[j], j);
-          // // if (this.playerConfig[j] === '') {
-          // this.playerConfig[j] = {
-          //   url: datashare.playerConfig[j].url, //this.arrLiveStreams[Math.floor(Math.random() * this.arrLiveStreams.length)],// this.arrLiveStreams[this.idx], //item.output.hls.link,          //api/cameras/status?orgId=superorg
-          //   videoID: datashare.playerConfig[j].videoID,      //api/cameras/all?orgId=superorg
-          //   videoName: datashare.playerConfig[j].videoName,    //api/cameras/all?orgId=superorg
-          //   isPlayback: false,  //false
-          //   autoPlay: true,    //false
-          //   autoRestart: false, //false
-          //   service: this.option[j].toUpperCase(),      //hls
-          //   isPTZ: false,
-          //   codec: datashare.playerConfig[j].codec
-          // };
-          // //   this.ccid.listOfCurrentCCID.push(datashare.playerConfig[j].cameraId);
+          this.ccid.listOfCurrentCCID.push(datashare.playerConfig[j].videoID);
           setTimeout(() => {
             this.refreshBtnResize(datashare.playerConfig[j].videoID);
           }, 200);
 
-          // }
-          // this.playerConfig.forEach(d => {
-          //   this.refreshBtnResize(d.videoID);
-          // })
-          // }, 100);
 
-          //console.log(this.dataPlayer);
         }
         resolve(true);
       } catch (error) {
@@ -624,10 +597,15 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     this.dataPlayer = Array(this.dashboard.length).fill('');
     this.option = Array(this.dashboard.length).fill('');
     this.modeHLS = Array(this.dashboard.length).fill('');
+    this.luong = Array(this.dashboard.length).fill('');
+    this.opt = Array(this.dashboard.length).fill('');
+    this.statusLuong = Array(this.dashboard.length).fill('');
 
     // console.log(datashare)
     for (let j = 0; j < datashare.playerConfig.length; j++) {
       this.getCameraById(datashare.playerConfig[j].videoID).then(data => {
+        this.luong[j] = data.subChannel ? true : false;
+        this.statusLuong[j] = this.luong[j] == true ? 'phu' : 'chinh';
         //   console.log('value', data);
         this.dataPlayer[j] = data;
         let resultCheck = this.checkLiveLink(data);
@@ -807,39 +785,22 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     console.log(element);
   }
   changeMode(e, idx) {
-    console.log(e.target.value, idx);
+    //  console.log(e.target.value, idx);
     switch (e.target.value) {
       case 'rtsp':
-        // this.option = 'rtsp';
-        // this.statusModel[idx] = 'rtsp';// : true , mjpeg : false};
-        //  this.model[idx] = { hls: false, rtsp: true, mjpeg: false };
-
         this.runPlayerMode('rtsp', idx, this.dataPlayer[idx]);
         break;
       case 'mjpeg':
-        // this.option = 'mjpeg';
-        // this.statusModel[idx] = 'mjpeg';
-        // this.model[idx] = { hls: false, rtsp: false, mjpeg: true };
         this.runPlayerMode('mjpeg', idx, this.dataPlayer[idx]);
-
         break;
       case 'hls':
-        //  this.hls = true;
-        // this.option = 'hls';
-        // this.statusModel[idx] = 'hls';//{hls:true,rtsp : false , mjpeg : false};
-        // this.model[idx] = { hls: true, rtsp: false, mjpeg: false };
         this.runPlayerMode('hls', idx, this.dataPlayer[idx]);
-
         break;
     }
-    console.log(this.dataPlayer)
+    //  console.log(this.dataPlayer)
   }
   runPlayerMode(s: string, idx, data) {
     this.rmClick(idx);
-    // if (this.isMode(s))
-    //   this.stopVideoPlayerJS();
-    // else
-    //   this.stopVideoPlayer();
     setTimeout(() => {
       this.addItemAll(data, s, idx);
     }, 200);
@@ -883,6 +844,8 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       });
     } else {
       var item = JSON.parse(ev.dataTransfer.getData("item"));
+      this.luong[target.idx] = item.subChannel ? true : false;
+      this.statusLuong[target.idx] = this.luong[target.idx] == true ? 'phu' : 'chinh';
       this.dataPlayer[target.idx] = item;
       let resultCheck = this.checkLiveLink(item);
       // if (item.output.hls.enable && item.output.hls.status == CameraStatusEnum.running) {
@@ -902,6 +865,18 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       //  console.log(this.option, this.statusModel, this.modeHLS, target.idx)
     }
   }
+  checkLuong(item: any) {
+    let d = item.subChannel;
+    if (d)
+      if (item.subChannel.hls.enable == 1 && item.output.hls.status == 1) {
+        return 'hls';
+      } else if (item.output.mjpeg.enable == 1 && item.output.mjpeg.status == 1)
+        return 'mjpeg';
+      else if (item.output.rtsp.enable == 1 && item.output.rtsp.status == 1)
+        return 'rtsp';
+      else
+        return 'ws';
+  }
   addItemAll(item, d, index) {
     this.option[index] = d;
     this.statusModel[index] = d;
@@ -913,7 +888,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     this.addItem(item, index, d);
   }
   checkLiveLink(item: any) {
-    // let tam:any = item.output;
     if (item.output.hls.enable == 1 && item.output.hls.status == 1) {
       return 'hls';
     } else if (item.output.mjpeg.enable == 1 && item.output.mjpeg.status == 1)
@@ -948,23 +922,33 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     // return this.dataPlayer[idx].ouput[service].enable;
   }
   addItem(item, index, model) {
-    console.log(item)
+    console.log(item);
     let url_link: string = '';
     let codec: string = '';
+    // if(this.luong[index]== false){
     switch (model) {
       case 'mjpeg':
         url_link = item.output.mjpeg.link;
         codec = '';
         break;
       case 'hls':
-        url_link = item.output.hls.link;
-        codec = item.output.hls.config.codec;
+        if (this.statusLuong[index] == 'chinh') {
+          url_link = item.output.hls.link;
+          codec = item.output.hls.config.codec;
+        }
+        else {
+          url_link = item.subChannel.output.hls.link;
+          codec = item.subChannel.output.hls.config.codec;
+        }
         break;
       case 'rtsp':
         url_link = item.output.rtsp.link;
         codec = item.output.rtsp.config.codec;
         break;
     }
+    // }
+    // else
+    console.log(url_link, codec)
 
     if (this.isNewItem(item) === true) {
       if (this.playerConfig[index] === '') {
@@ -990,12 +974,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         tapToDismiss: true
       });
     }
-    // }
-    // else
-    //   this.toast.info("Camera chưa hoạt động", 'Thông báo', {
-    //     tapToDismiss: true
-    //   });
-    // console.log(this.dashboard, this.playerConfig)
+
 
   }
   isNewItem(newItem): boolean {
@@ -1107,7 +1086,13 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     }
   }
   changeStream(e, id) {
-
+    console.log(e.target.value, id);
+    switch (e.target.value) {
+      case 'chinh':
+        return this.runPlayerLuong('hls', id, this.dataPlayer[id]);
+      case 'phu':
+        return this.runPlayerLuong('hls', id, this.dataPlayer[id]);
+    }
   }
   isChinh(id) {
     return true
@@ -1115,5 +1100,22 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   isPhu(id) {
     return true;
   }
+  runPlayerLuong(s: string, idx, data) {
+    this.rmClick(idx);
+    setTimeout(() => {
+      this.addItemAllLuong(data, s, idx);
+    }, 200);
+  }
+  addItemAllLuong(item, d, index) {
+    this.option[index] = d;
+    this.statusModel[index] = d;
+    if (d == 'hls')
+      this.modeHLS[index] = this.checkMode('hls', item);
+    else
+      this.modeHLS[index] = d;
 
+    console.log(this.modeHLS[index])
+    this.checkModel(item, index);
+    this.addItem(item, index, d);
+  }
 }
