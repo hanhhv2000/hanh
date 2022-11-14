@@ -24,7 +24,8 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     autoRestart: boolean,
     service: string,
     isPTZ: boolean,
-    codec: string
+    codec: string,
+    restream: string
   };
 
   //LIBRAY SETUP
@@ -255,7 +256,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       left: 10px;
       color: whitesmoke;
       font-weight:bold;
-      font-size: 1.2em;
+      font-size: 1em;
       vertical-align : middle;
       text-overflow: ellipsis; 
       overflow: hidden; 

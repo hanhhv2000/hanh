@@ -7,7 +7,7 @@
         </abbr></span>
       {{config.videoName}}</span>
     <span [class]="config.videoID + '-player-codec-txt'">
-      {{config.codec}} - {{config.service}}</span>
+      {{config.codec}} - {{config.service}} &nbsp; {{config.restream}}</span>
     <div [class]="config.videoID + '-player-zoom-btns'">
       <div (click)="zoomin()" title="Phóng lớn">+</div>
       <div (click)="zoomout()" title="Thu nhỏ">-</div>
@@ -132,15 +132,15 @@
           </div>
 
           <div (click)="togglePTZMode()" [hidden]="!config.isPTZ" [class]="config.videoID + '-ptzSwitchBtn'">
-            <object [id]="config.videoID + '-ptzSwitchBtn-svg'" data="../../../assets/imgs/ptz.svg"
-              type="image/svg+xml" style="pointer-events: none;">
+            <object [id]="config.videoID + '-ptzSwitchBtn-svg'" data="../../../assets/imgs/ptz.svg" type="image/svg+xml"
+              style="pointer-events: none;">
               <img src="assets/imgs/ptz.svg" />
             </object>
           </div>
 
           <!-- <img (click)="togglePTZMode()" [hidden]="!config.isPTZ" [class]="config.videoID + '-ptzSwitchBtn'"
             src="../../../assets/imgs/ptz.svg" (error)="changeImgSource($event, 'assets/imgs/ptz.svg')" /> -->
-            
+
           <div [class]="config.videoID + '-fullscreen'" (click)="toggleFullscreen()" title="Phóng lớn toàn màn hình">
             <object [id]="config.videoID + '-fullscreenBtn-svg'" data="../../../assets/imgs/fullscreen.svg"
               type="image/svg+xml" style="pointer-events: none;">

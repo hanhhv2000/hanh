@@ -9,6 +9,7 @@ import { environment } from 'src/environments/environment';
 import { ShareDataService } from './pages/share-data.service';
 import { Subscription } from 'rxjs';
 import { HeaderComponent } from './utilities/header/header.component';
+import { CamStatusManagerService } from './services/cam-status-manager.service';
 declare var onOffFullScreen: Function;
 @Component({
   selector: 'app-root',
@@ -26,7 +27,8 @@ export class AppComponent implements OnInit {
     private api: ApiService,
     private appConfig: AppConfigService,
     private auth: AuthService,
-    private ser: ShareDataService
+    private ser: ShareDataService,
+    private cam_status_manager: CamStatusManagerService
   ) { }
 
   async ngOnInit() {
@@ -95,7 +97,7 @@ export class AppComponent implements OnInit {
         }
       }
     }
-
+    this.cam_status_manager.startSocket();
     this.router.initialNavigation();
   }
   // emitChangeValue(d) {

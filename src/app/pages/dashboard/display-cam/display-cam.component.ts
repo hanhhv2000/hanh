@@ -206,7 +206,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   ngOnInit() {
     window.display_cam_global_this = this;
     this.ccid.socketEventWithFilter.subscribe(data => {
-      console.log(data);
+      console.log('cam trả về : ' + data);
       // let t = '';
       // console.log(data['value'].cameraId + '-play-btn');
       // if (data['service'] === 'HLS')
@@ -925,6 +925,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     console.log(item);
     let url_link: string = '';
     let codec: string = '';
+    let luong: string = 'Chính';
     // if(this.luong[index]== false){
     switch (model) {
       case 'mjpeg':
@@ -935,10 +936,16 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         if (this.statusLuong[index] == 'chinh') {
           url_link = item.output.hls.link;
           codec = item.output.hls.config.codec;
+          luong = 'Chính';
         }
         else {
-          url_link = item.subChannel.output.hls.link;
-          codec = item.subChannel.output.hls.config.codec;
+          luong = 'Phụ';
+          if (item.subChannel.output.hls.status == 1) {
+            url_link = item.subChannel.output.hls.link;
+            codec = item.subChannel.output.hls.config.codec;
+
+          } else
+            this.ser.showInfo("Luồng phụ chưa tốt, chọn luồng khác!");
         }
         break;
       case 'rtsp':
@@ -961,7 +968,8 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
           autoRestart: false, //false
           service: this.option[index].toUpperCase(),      //hls
           isPTZ: false,
-          codec: codec
+          codec: codec,
+          restream: luong,
         };
         //  so--;
       } else
