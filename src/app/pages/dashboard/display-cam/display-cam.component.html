@@ -6,12 +6,14 @@
         </ng-container> -->
         <ng-container *ngIf="isMode(option[idx],idx)">
             <app-ivmsplayer-videojs *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
-                (fullScreen)="onfullScreen($event)">
+                (fullScreen)="onfullScreen($event)" (dichVu)="onEventDichVu($event,idx);" [mode]="dichvu"
+                [kieu]="model[idx]">
             </app-ivmsplayer-videojs>
         </ng-container>
         <ng-container *ngIf="!isMode(option[idx],idx)">
             <app-ivmsplayer *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
-                (fullScreen)="onfullScreen($event)">
+                (fullScreen)="onfullScreen($event)" (dichVu)="onEventDichVu($event,idx);" [mode]="dichvu"
+                [kieu]="model[idx]">
             </app-ivmsplayer>
         </ng-container>
         <ng-template #elseBlock>
@@ -19,9 +21,9 @@
                 <img src="../../../../assets/imgs/nocam.gif" alt="Girl in a jacket" width="100%" height="100%">
             </div>
         </ng-template>
-        <div class="signpost-item" *ngIf="playerConfig[idx] !== ''"
+        <!-- <div class="signpost-item" *ngIf="playerConfig[idx] !== ''" title="Chọn kiểu"
             style="background:transparent; color: white ; position: absolute; top: 1.2rem; right: 0; z-index: 1000;cursor: pointer;">
-            <!-- <h6>Clarity Icon</h6> -->
+           
             <clr-signpost>
                 <button class="btn btn-link btn-icon" aria-label="Icon Button Trigger" clrSignpostTrigger>
                     <clr-icon shape="cog" class="is-solid" style="color: white ;font-size: 16px;"
@@ -49,8 +51,9 @@
                     </clr-radio-container>
                 </clr-signpost-content>
             </clr-signpost>
-        </div>
+        </div> -->
         <cds-icon shape="window-close" solid *ngIf="playerConfig[idx] !== ''" (click)="rmClick(idx)" size="md"
+            title="Đóng"
             style="background:transparent; --color: white ; position: absolute; top: 0; right: 0; z-index: 1000;cursor: pointer;">
         </cds-icon>
         <!-- <div class="flex-item-right" *ngIf="playerConfig[idx] !== ''"
@@ -66,10 +69,9 @@
 
         </div> -->
 
-        <div class="signpost-item" *ngIf="playerConfig[idx] !== '' && luong[idx] == true"
+        <!-- <div class="signpost-item" *ngIf="playerConfig[idx] !== '' && luong[idx] == true" title="Chọn luồng"
             style="background:transparent; color: white ; position: absolute; top: 2.5rem; right: 0; z-index: 1000;cursor: pointer; ">
-            <!-- <h6>Clarity Icon</h6> -->
-            <clr-signpost>
+               <clr-signpost>
                 <button class="btn btn-link btn-icon" aria-label="Icon Button Trigger" clrSignpostTrigger>
                     <clr-icon shape="vmw-app" class="is-solid" style="color: white ;font-size: 16px;  ">
                     </clr-icon>
@@ -87,16 +89,12 @@
                                 (change)="changeStream($event,idx);" />
                             <label>Phụ</label>
                         </clr-radio-wrapper>
-                        <!--   <clr-radio-wrapper *ngIf="isMjpeg(idx)">
-                        <input type="radio" clrRadio name="option" required value="mjpeg"
-                            [(ngModel)]="statusModel[idx]" (change)="changeMode($event,idx)" />
-                        <label>MJPEG</label>
-                    </clr-radio-wrapper> -->
+                      
                     </clr-radio-container>
                 </clr-signpost-content>
             </clr-signpost>
-        </div>
-        <!--  -->
+        </div> -->
+
 
     </gridster-item>
 </gridster>

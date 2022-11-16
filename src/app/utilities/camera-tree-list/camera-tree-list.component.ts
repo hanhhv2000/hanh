@@ -86,7 +86,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
 
     this.cameraStatus.socketEventWithNoFilter.subscribe({
       next: (data: any) => {
-        console.log('Socket received in camera tree', JSON.stringify(data, null, 2));
+        // console.log('Socket received in camera tree', JSON.stringify(data, null, 2));
       },
     });
   }
@@ -359,7 +359,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   }
 
   private refreshCamera(cameraId: string) {
-    console.log(cameraId);
+    //console.log(cameraId);
     return new Promise(async resolve => {
       try {
         const result = await this.api.getCameraById(cameraId);

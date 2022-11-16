@@ -16,6 +16,7 @@ declare var Panzoom
 export class IvmsplayerComponent implements OnInit {
   @Output('fullScreen') fullScreen = new EventEmitter<any>();
   @Output('downloadVideo') downloadVideo = new EventEmitter<any>();
+  @Output('dichVu') dichVu = new EventEmitter<any>();
   @Input() config: {
     url: string,
     videoID: string,
@@ -28,6 +29,9 @@ export class IvmsplayerComponent implements OnInit {
     codec: string,
     restream: string
   };
+  @Input() mode: string;
+  @Input() kieu: any;
+  statusModel: any = [];
 
   //LIBRAY SETUP
   private panzoom
@@ -103,6 +107,7 @@ export class IvmsplayerComponent implements OnInit {
   private playtimeNumber = 0;
   private playtimeCounter = null;
   private defaultRefreshPlayerTime = 3600000;
+  luong = false;
 
   constructor(public appConfig: AppConfigService, private el: ElementRef, private zone: NgZone, public host: ElementRef<HTMLElement>) { }
 
@@ -115,6 +120,12 @@ export class IvmsplayerComponent implements OnInit {
   }
   ngOnInit(): void {
     this.setDefaultInput();
+    switch (this.mode) {
+      case '1': this.statusModel = 1; break;
+      case '2': this.statusModel = 2; break;
+      default: this.statusModel = 0;
+    }
+    console.log(this.kieu);
   }
   setDefaultInput() {
     if (this.config.autoPlay == null)
@@ -254,6 +265,19 @@ export class IvmsplayerComponent implements OnInit {
       overflow: hidden; 
       white-space: nowrap;
     }  
+    .${this.config.videoID}-player-right-luong{
+      width: 18px ;
+      height: 18px;  
+      z-index: 9999;
+      position: absolute;
+      top: 6%;
+      right: 5px;
+      color: whitesmoke;
+      cursor: pointer; 
+      --color_fill: #000;
+      font-size:1em;
+    }  
+    
     .${this.config.videoID}-player-zoom-btns{
       z-index: 9999;
       position: absolute;
@@ -579,7 +603,8 @@ export class IvmsplayerComponent implements OnInit {
       `${this.config.videoID}-snapshot-btn-svg`,
       `${this.config.videoID}-download-btn-svg`,
       `${this.config.videoID}-ptzSwitchBtn-svg`,
-      `${this.config.videoID}-fullscreenBtn-svg`
+      `${this.config.videoID}-fullscreenBtn-svg`,
+      // `${this.config.videoID}-player-right-luong-svg`
     ]
     this.canvas = document.getElementById(this.config.videoID);
     this.panzoom = Panzoom(this.canvas, {
@@ -1201,4 +1226,25 @@ export class IvmsplayerComponent implements OnInit {
       this.ptzControlGroup.style.visibility = "visible";
     }
   }
+  onClickLuong() {
+    this.luong = !this.luong;
+    console.log(this.luong);
+  }
+  changeMode() {
+    console.log(this.statusModel);
+    let tam: any;
+    switch (this.statusModel) {
+      case 1:
+        tam = 'rtsp';
+        break;
+      case 2:
+        tam = 'mjpeg';
+        break;
+      default:
+        tam = 'hls'
+    }
+    this.dichVu.emit(tam);
+
+  }
+
 }

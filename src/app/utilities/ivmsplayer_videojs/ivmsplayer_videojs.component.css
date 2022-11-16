@@ -1,2 +1,31 @@
+.signpost-content {
+    max-width: 10rem;
+    min-width: 2rem;
+    max-height: 9rem;
+    min-height: 3rem;
+    width: 8rem;
+    height: 9rem;
+    background-color: transparent !important;
+    color: whitesmoke;
+}
 
+label.clr-control-label {
+    font-size: 10px !important;
+    color: whitesmoke;
+}
 
+.btn {
+    outline: none;
+}
+
+.signpost-content-body {
+    font-size: 9px !important;
+    background: transparent;
+    color: white;
+    margin-top: 10px;
+    padding: .8em;
+}
+
+clr-radio-wrapper>input[type="radio"] {
+    font-size: 9px !important;
+}

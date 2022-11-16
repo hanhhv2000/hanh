@@ -141,6 +141,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   modeHLS: any = [];
   cameraArr: any = [];
   opt: any = [];
+  dichvu: string;
 
   options: GridsterConfig = {
     gridType: GridType.Fit,
@@ -906,6 +907,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     rtsp = tam.rtsp.enable == 1 ? true : false; // this.isRtsp(index,item);
     mjpeg = tam.mjpeg.enable == 1 ? true : false;//this.isMjpeg(index,item);
     this.model[index] = { hls: hls, rtsp: rtsp, mjpeg: mjpeg };
+
   }
   isHls(idx: any) {
     return this.model[idx].hls;
@@ -945,7 +947,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
             codec = item.subChannel.output.hls.config.codec;
 
           } else
-            this.ser.showInfo("Luồng phụ chưa tốt, chọn luồng khác!");
+            this.ser.showInfo("Luồng phụ camera " + item.cameraId + " chưa tốt, chọn luồng khác!");
         }
         break;
       case 'rtsp':
@@ -955,7 +957,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     }
     // }
     // else
-    console.log(url_link, codec)
+    console.log(url_link, codec);
 
     if (this.isNewItem(item) === true) {
       if (this.playerConfig[index] === '') {
@@ -1102,6 +1104,15 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         return this.runPlayerLuong('hls', id, this.dataPlayer[id]);
     }
   }
+  onEventLuong(e, id) {
+    console.log(e.target.value, id);
+    switch (e.target.value) {
+      case 'chinh':
+        return this.runPlayerLuong('hls', id, this.dataPlayer[id]);
+      case 'phu':
+        return this.runPlayerLuong('hls', id, this.dataPlayer[id]);
+    }
+  }
   isChinh(id) {
     return true
   }
@@ -1125,5 +1136,23 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     console.log(this.modeHLS[index])
     this.checkModel(item, index);
     this.addItem(item, index, d);
+  }
+
+  onEventDichVu(e, id) {
+    console.log(e);
+    switch (e) {
+      case 'rtsp':
+        this.runPlayerMode('rtsp', id, this.dataPlayer[id]);
+        this.dichvu = '1';
+        break;
+      case 'mjpeg':
+        this.runPlayerMode('mjpeg', id, this.dataPlayer[id]);
+        this.dichvu = '2';
+        break;
+      case 'hls':
+        this.runPlayerMode('hls', id, this.dataPlayer[id]);
+        this.dichvu = '0';
+        break;
+    }
   }
 }

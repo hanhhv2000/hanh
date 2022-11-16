@@ -15,6 +15,7 @@ import { AppConfigService } from '../../services/app-config.service';
 export class IvmsplayerVideoJSComponent implements OnInit {
   @Output('downloadVideo') downloadVideo = new EventEmitter<any>();
   @Output('fullScreen') fullScreen = new EventEmitter<any>();
+  @Output('dichVu') dichVu = new EventEmitter<any>();
   @Input() config: {
     url: string,
     videoID: string,
@@ -27,7 +28,9 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     codec: string,
     restream: string
   };
-
+  @Input() mode: string;
+  @Input() kieu: any;
+  statusModel: any = [];
   //LIBRAY SETUP
   private canvas
   private html5Video
@@ -112,6 +115,11 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   }
   ngOnInit(): void {
     this.setDefaultInput();
+    switch (this.mode) {
+      case '1': this.statusModel = 1; break;
+      case '2': this.statusModel = 2; break;
+      default: this.statusModel = 0;
+    }
   }
   setDefaultInput() {
     if (this.config.autoPlay == null)
@@ -262,6 +270,18 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       overflow: hidden; 
       white-space: nowrap;
       z-index: 3
+    }  
+    .${this.config.videoID}-player-right-luong{
+      width: 18px ;
+      height: 18px;  
+      z-index: 9999;
+      position: absolute;
+      top: 6%;
+      right: 5px;
+      color: whitesmoke;
+      cursor: pointer; 
+      --color_fill: #000;
+      font-size:1em;
     }  
     .${this.config.videoID}-player-zoom-btns{
       z-index: 9999;
@@ -1075,5 +1095,21 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   }
   onDownloadVideo() {
     this.downloadVideo.emit(`${this.config.videoID}`);
+  }
+  changeMode() {
+    console.log(this.statusModel);
+    let tam: any;
+    switch (this.statusModel) {
+      case 1:
+        tam = 'rtsp';
+        break;
+      case 2:
+        tam = 'mjpeg';
+        break;
+      default:
+        tam = 'hls'
+    }
+    this.dichVu.emit(tam);
+
   }
 }

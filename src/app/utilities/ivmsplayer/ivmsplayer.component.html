@@ -13,6 +13,51 @@
       <div (click)="zoomout()" title="Thu nhỏ">-</div>
       <div (click)="resetZoom()" title="Về kích thước lúc đầu"><span>⟳</span></div>
     </div>
+    <!-- <div (click)="onClickLuong()"> -->
+    <!-- <div style="pointer-events: none;"> -->
+    <!-- <button (click)="onClickLuong()" [class]="config.videoID + '-player-right-luong'"> -->
+    <!-- <img src="assets/imgs/cog.svg" [class]="config.videoID + '-player-right-luong'" (click)="onClickLuong()" /> -->
+    <div [class]="config.videoID + '-player-right-luong'" title="Chọn dịch vụ">
+      <clr-signpost>
+        <button class="btn btn-link btn-icon" aria-label="Icon Button Trigger" clrSignpostTrigger>
+          <clr-icon shape="cog" class="is-solid" style="color: white ;font-size: 16px;" aria-placeholder="Chọn dịch vụ">
+          </clr-icon>
+        </button>
+        <clr-signpost-content [clrPosition]="'left-bottom'" *clrIfOpen>
+          <clr-radio-container style="font-size: 10px;">
+            <label>Chọn dịch vụ</label>
+            <clr-radio-wrapper *ngIf="kieu.hls">
+              <input type="radio" clrRadio name="option" [value]="0" [(ngModel)]="statusModel"
+                (change)="changeMode()" />
+              <label>HLS</label>
+            </clr-radio-wrapper>
+            <clr-radio-wrapper *ngIf="kieu.rtsp">
+              <input type="radio" clrRadio name="option" [value]="1" [(ngModel)]="statusModel"
+                (change)="changeMode()" />
+              <label>RTSP</label>
+            </clr-radio-wrapper>
+            <clr-radio-wrapper *ngIf="kieu.mjpeg">
+              <input type="radio" clrRadio name="option" [value]="2" [(ngModel)]="statusModel"
+                (change)="changeMode()" />
+              <label>MJPEG</label>
+            </clr-radio-wrapper>
+          </clr-radio-container>
+        </clr-signpost-content>
+      </clr-signpost>
+    </div>
+
+
+
+    <!-- </button> -->
+    <!-- </div> -->
+    <!-- </div> -->
+    <!-- <div *ngIf="luong"  [class]="config.videoID + '-player-right-luong'">
+      <input type="radio" id="chinh" name="option" value="chinh">
+      <label for="chinh">Chính</label>
+      <input checked="checked" type="radio" id="phu" name="option" value="phu">
+      <label for="phu">Phụ</label>
+    </div> -->
+
     <div [class]="config.videoID + '-player-placeholder'">
       <img src="../../../assets/imgs/nocam.gif" (error)="changeImgSource($event, 'assets/imgs/nocam.gif')" />
     </div>
@@ -53,7 +98,6 @@
           </div>
         </div>
       </div>
-
     </section>
 
 
@@ -66,7 +110,6 @@
         </div>
       </ng-container>
       <div [class]="config.videoID + '-controls-main'">
-
         <div [class]="config.videoID + '-controls-left'">
           <div (click)="recordPlayback()" [class]="config.videoID + '-record-btn'">
             <object [id]="config.videoID + '-record-btn-svg'" type="image/svg+xml"
