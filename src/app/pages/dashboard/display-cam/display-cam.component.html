@@ -7,13 +7,15 @@
         <ng-container *ngIf="isMode(option[idx],idx)">
             <app-ivmsplayer-videojs *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
                 (fullScreen)="onfullScreen($event)" (dichVu)="onEventDichVu($event,idx);" [mode]="dichvu"
-                [kieu]="model[idx]">
+                [kieu]="model[idx]" (stream)="onEventLuong($event,idx)" [modeLuong]="modeluong"
+                [kieuLuong]="luong[idx]">
             </app-ivmsplayer-videojs>
         </ng-container>
         <ng-container *ngIf="!isMode(option[idx],idx)">
             <app-ivmsplayer *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
                 (fullScreen)="onfullScreen($event)" (dichVu)="onEventDichVu($event,idx);" [mode]="dichvu"
-                [kieu]="model[idx]">
+                [kieu]="model[idx]" (stream)="onEventLuong($event,idx)" [modeLuong]="modeluong"
+                [kieuLuong]="luong[idx]">
             </app-ivmsplayer>
         </ng-container>
         <ng-template #elseBlock>

@@ -16,6 +16,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   @Output('downloadVideo') downloadVideo = new EventEmitter<any>();
   @Output('fullScreen') fullScreen = new EventEmitter<any>();
   @Output('dichVu') dichVu = new EventEmitter<any>();
+  @Output('stream') stream = new EventEmitter<any>();
   @Input() config: {
     url: string,
     videoID: string,
@@ -29,8 +30,11 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     restream: string
   };
   @Input() mode: string;
+  @Input() modeLuong: any;
   @Input() kieu: any;
+  @Input() kieuLuong: boolean;
   statusModel: any = [];
+  statusLuong: any = [];
   //LIBRAY SETUP
   private canvas
   private html5Video
@@ -120,6 +124,12 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       case '2': this.statusModel = 2; break;
       default: this.statusModel = 0;
     }
+    switch (this.modeLuong) {
+      case '0': this.statusLuong = 0; break;
+      // case '2': this.statusModel = 2; break;
+      default: this.statusLuong = 1; break;
+    }
+    console.log(this.modeLuong)
   }
   setDefaultInput() {
     if (this.config.autoPlay == null)
@@ -271,12 +281,24 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       white-space: nowrap;
       z-index: 3
     }  
+    .${this.config.videoID}-player-right-dichvu{
+      width: 18px ;
+      height: 18px;  
+      z-index: 9999;
+      position: absolute;
+      top: 8%;
+      right: 5px;
+      color: whitesmoke;
+      cursor: pointer; 
+      --color_fill: #000;
+      font-size:1em;
+    }  
     .${this.config.videoID}-player-right-luong{
       width: 18px ;
       height: 18px;  
       z-index: 9999;
       position: absolute;
-      top: 6%;
+      top: 18%;
       right: 5px;
       color: whitesmoke;
       cursor: pointer; 
@@ -1110,6 +1132,17 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         tam = 'hls'
     }
     this.dichVu.emit(tam);
-
+  }
+  changeStream() {
+    let tam: any;
+    switch (this.statusLuong) {
+      case 0:
+        tam = 'chinh';
+        break;
+      default:
+        tam = 'phu'
+    }
+    console.log(tam);
+    this.stream.emit(tam);
   }
 }

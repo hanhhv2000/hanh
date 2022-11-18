@@ -15,7 +15,7 @@
       <div (click)="zoomout()" title="Thu nhỏ">-</div>
       <div (click)="resetZoom()" title="Về kích thước lúc đầu"><span>⟳</span></div>
     </div>
-    <div [class]="config.videoID + '-player-right-luong'" title="Chọn dịch vụ">
+    <div [class]="config.videoID + '-player-right-dichvu'" title="Chọn dịch vụ" *ngIf="!config.isPlayback">
       <clr-signpost>
         <button class="btn btn-link btn-icon" aria-label="Icon Button Trigger" clrSignpostTrigger>
           <clr-icon shape="cog" class="is-solid" style="color: white ;font-size: 16px;" aria-placeholder="Chọn dịch vụ">
@@ -43,7 +43,30 @@
         </clr-signpost-content>
       </clr-signpost>
     </div>
-
+    <div [class]="config.videoID + '-player-right-luong'" *ngIf="kieuLuong == true && config.isPlayback !== true"
+      title="Chọn luồng">
+      <clr-signpost>
+        <button class="btn btn-link btn-icon" aria-label="Icon Button Trigger" clrSignpostTrigger>
+          <clr-icon shape="vmw-app" class="is-solid" style="color: white ;font-size: 16px;  ">
+          </clr-icon>
+        </button>
+        <clr-signpost-content [clrPosition]="'left-bottom'" *clrIfOpen>
+          <clr-radio-container>
+            <label>Chọn luồng:</label>
+            <clr-radio-wrapper>
+              <input type="radio" clrRadio name="opt" [value]="0" [(ngModel)]="statusLuong"
+                (change)="changeStream();" />
+              <label>Chính</label>
+            </clr-radio-wrapper>
+            <clr-radio-wrapper>
+              <input type="radio" clrRadio name="opt" [value]="1" [(ngModel)]="statusLuong"
+                (change)="changeStream();" />
+              <label>Phụ</label>
+            </clr-radio-wrapper>
+          </clr-radio-container>
+        </clr-signpost-content>
+      </clr-signpost>
+    </div>
 
     <div [class]="config.videoID + '-player-placeholder'">
       <img src="../../../assets/imgs/nocam.gif" (error)="changeImgSource($event, 'assets/imgs/nocam.gif')" />
@@ -148,6 +171,7 @@
             (error)="changeImgSource($event, 'assets/imgs/video_download.svg')" title="Tải file video" /> -->
 
         </div>
+
         <div [class]="config.videoID + '-play-btn' + ' ' + config.videoID + '-paused'" (click)="togglePlay()"></div>
         <div [class]="config.videoID + '-controls-right'">
 

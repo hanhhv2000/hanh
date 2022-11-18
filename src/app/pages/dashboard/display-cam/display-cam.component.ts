@@ -142,6 +142,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   cameraArr: any = [];
   opt: any = [];
   dichvu: string;
+  modeluong: string;
 
   options: GridsterConfig = {
     gridType: GridType.Fit,
@@ -935,19 +936,27 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         codec = '';
         break;
       case 'hls':
-        if (this.statusLuong[index] == 'chinh') {
+        if (this.modeluong == '0') {
           url_link = item.output.hls.link;
           codec = item.output.hls.config.codec;
           luong = 'Chính';
         }
         else {
-          luong = 'Phụ';
-          if (item.subChannel.output.hls.status == 1) {
-            url_link = item.subChannel.output.hls.link;
-            codec = item.subChannel.output.hls.config.codec;
+          if (this.luong[index]) {
+            luong = 'Phụ';
+            if (item.subChannel.output.hls.status == 1) {
+              url_link = item.subChannel.output.hls.link;
+              codec = item.subChannel.output.hls.config.codec;
 
-          } else
-            this.ser.showInfo("Luồng phụ camera " + item.cameraId + " chưa tốt, chọn luồng khác!");
+            } else
+              this.ser.showInfo("Luồng phụ camera " + item.cameraId + " chưa tốt, chọn luồng khác!");
+          }
+          else {
+            url_link = item.output.hls.link;
+            codec = item.output.hls.config.codec;
+            luong = 'Chính';
+            this.ser.showInfo("Luồng phụ camera " + item.cameraId + " chưa được thiết lập!");
+          }
         }
         break;
       case 'rtsp':
@@ -957,7 +966,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     }
     // }
     // else
-    console.log(url_link, codec);
+    console.log(luong, codec);
 
     if (this.isNewItem(item) === true) {
       if (this.playerConfig[index] === '') {
@@ -1105,12 +1114,16 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     }
   }
   onEventLuong(e, id) {
-    console.log(e.target.value, id);
-    switch (e.target.value) {
+    console.log(e, id);
+    switch (e) {
       case 'chinh':
-        return this.runPlayerLuong('hls', id, this.dataPlayer[id]);
+        this.modeluong = '0';
+        this.runPlayerLuong('hls', id, this.dataPlayer[id]);
+        break;
       case 'phu':
-        return this.runPlayerLuong('hls', id, this.dataPlayer[id]);
+        this.modeluong = '1';
+        this.runPlayerLuong('hls', id, this.dataPlayer[id]);
+        break;
     }
   }
   isChinh(id) {
@@ -1133,7 +1146,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     else
       this.modeHLS[index] = d;
 
-    console.log(this.modeHLS[index])
+    // console.log(this.modeHLS[index])
     this.checkModel(item, index);
     this.addItem(item, index, d);
   }
