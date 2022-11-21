@@ -1,20 +1,31 @@
 <header class="header-7">
-  <!-- <div class="branding">
+  <div class="branding">
     <a routerLink="/dashboard/display-cam" class="nav-link">
-      <img src="./../../../assets/imgs/ivms.svg" alt="My Happy SVG"
-        style="background-color: rgba(250, 250, 250, 0.15); display: block; object-fit: cover; width: 200px;" />
-     
+      <img src="./../../../assets/imgs/Neon.png" alt="My Happy SVG"
+        style="background-color: rgba(250, 250, 250, 0.15); display: block; object-fit: cover; width: 194px;" />
+
     </a>
-  </div> -->
+  </div>
   <div class="header-nav">
+    <!-- <cds-icon shape="atom" size="xs" solid direction="left"></cds-icon> -->
     <a routerLink="/dashboard/display-cam" class="nav-link nav-text" routerLinkActive="active">
-      <!-- <cds-icon shape="atom" size="xs" solid direction="left"></cds-icon> -->
-      <!-- <span style="float:right ; margin-left: 30px;"> -->
-      Trực tiếp
-      <!-- </span> -->
+      <cds-icon shape="image-gallery" size="xs" direction="left" status="warning"></cds-icon>
+      <span style="float:right ; margin-left: 15px;">
+        Trực tiếp
+      </span>
     </a>
-    <a routerLink="/dashboard/playback" class="nav-link nav-text" routerLinkActive="active">Phát lại</a>
-    <a routerLink="/dashboard/quantri/donvi" class="nav-link nav-text" routerLinkActive="active">Quản trị</a>
+    <a routerLink="/dashboard/playback" class="nav-link nav-text" routerLinkActive="active">
+      <cds-icon shape="video-gallery" size="xs" direction="left" status="warning"></cds-icon>
+      <span style="float:right ; margin-left: 15px;">
+        Phát lại
+      </span>
+    </a>
+    <a routerLink="/dashboard/quantri/donvi" class="nav-link nav-text" routerLinkActive="active">
+      <cds-icon shape="administrator" size="xs" direction="left" status="warning"></cds-icon>
+      <span style="float:right ; margin-left: 15px;">
+        Quản trị
+      </span>
+    </a>
   </div>
   <div #resizeBtn class="header-actions">
     <div class="btn-group btn-icon">
