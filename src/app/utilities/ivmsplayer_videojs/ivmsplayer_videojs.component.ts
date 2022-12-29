@@ -281,18 +281,36 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       white-space: nowrap;
       z-index: 3
     }  
-    .${this.config.videoID}-player-right-dichvu{
+  .${this.config.videoID}-player-right-dichvu{
       width: 18px ;
       height: 18px;  
       z-index: 9999;
       position: absolute;
-      top: 8%;
+      top: 10%;
       right: 5px;
       color: whitesmoke;
       cursor: pointer; 
-      --color_fill: #000;
+      color_fill: #000;
       font-size:1em;
-    }  
+  }  
+
+  .${this.config.videoID}-player:hover .${this.config.videoID}-player-right-dichvu 
+     {
+        height: auto;
+        color:yellow;
+        right: 5px;
+        transition: all 0.2s ease-out;
+      
+    }
+    .${this.config.videoID}-player-right-dichvu-main {
+        top: 10px;
+        width: 300px;
+        margin: auto;
+        height: 100%;
+        display: flex;
+        justify-content: space-between;
+        transition: all 0.2s ease-in 5s;
+    }
     .${this.config.videoID}-player-right-luong{
       width: 18px ;
       height: 18px;  
@@ -302,7 +320,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       right: 5px;
       color: whitesmoke;
       cursor: pointer; 
-      --color_fill: #000;
+      color_fill: #000;
       font-size:1em;
     }  
     .${this.config.videoID}-player-zoom-btns{
@@ -444,6 +462,34 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     .${this.config.videoID}-player:hover .${this.config.videoID}-controls {
       bottom: 0;
       transition: all 0.2s ease-out;
+    }
+
+    .${this.config.videoID}-controlsRight {
+      padding: 0;
+      position: absolute;
+      z-index: 100;
+      top : 10px;
+      right: 3px;
+      width: 20px;
+      height: 50%;
+      overflow : hidden;
+      box-sizing: border-box;
+      background: transparent;
+      
+    }
+    .${this.config.videoID}-player:hover .${this.config.videoID}-controlsRight {
+      bottom: 0;
+      transition: all 0.2s ease-out;
+    }
+   
+    .${this.config.videoID}-controlsRight-main {
+      top: 10px;
+      width: 20px;
+      margin: auto;
+      height: 100%;
+      display: flex;
+      justify-content: space-between;
+      transition: all 0.2s ease-in 5s;
     }
     
     .${this.config.videoID}-controls-main {

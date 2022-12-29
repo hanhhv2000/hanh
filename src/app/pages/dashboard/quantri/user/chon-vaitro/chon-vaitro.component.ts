@@ -39,8 +39,6 @@ export class ChonVaitroComponent implements OnInit {
     //  console.log(this.allRoles)
   }
   private refresh_per() {
-
-
     let tam = [];
     this.refresh_roles().then(ax => {
       if (this.seletedVaitro.length > 0) {

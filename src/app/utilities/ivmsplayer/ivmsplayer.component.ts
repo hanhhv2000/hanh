@@ -134,7 +134,7 @@ export class IvmsplayerComponent implements OnInit {
       // case '2': this.statusModel = 2; break;
       default: this.statusLuong = 0;
     }
-    console.log(this.kieu);
+    // console.log(this.kieu);
   }
   setDefaultInput() {
     if (this.config.autoPlay == null)
@@ -283,7 +283,7 @@ export class IvmsplayerComponent implements OnInit {
       right: 5px;
       color: whitesmoke;
       cursor: pointer; 
-      --color_fill: #000;
+      color_fill: #000;
       font-size:1em;
     }  
     .${this.config.videoID}-player-right-luong{
@@ -295,10 +295,9 @@ export class IvmsplayerComponent implements OnInit {
       right: 5px;
       color: whitesmoke;
       cursor: pointer; 
-      --color_fill: #000;
+      color_fill: #000;
       font-size:1em;
     }  
-
     
     .${this.config.videoID}-player-zoom-btns{
       z-index: 9999;
@@ -745,9 +744,9 @@ export class IvmsplayerComponent implements OnInit {
   togglePlay() {
     console.log(this.webChimeraPlayer)
     if (!this.webChimeraPlayer.playing) {
-      this.playVideo()
+      this.playVideo();
     } else {
-      this.pauseVideo()
+      this.pauseVideo();
     }
   }
   private launchIntoFullscreen() {

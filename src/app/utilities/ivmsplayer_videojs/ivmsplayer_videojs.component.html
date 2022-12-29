@@ -22,6 +22,7 @@
           </clr-icon>
         </button>
         <clr-signpost-content [clrPosition]="'left-bottom'" *clrIfOpen>
+
           <clr-radio-container style="font-size: 10px;">
             <label>Chọn dịch vụ</label>
             <clr-radio-wrapper *ngIf="kieu.hls">
@@ -40,6 +41,8 @@
               <label>MJPEG</label>
             </clr-radio-wrapper>
           </clr-radio-container>
+
+
         </clr-signpost-content>
       </clr-signpost>
     </div>
@@ -47,7 +50,7 @@
       title="Chọn luồng">
       <clr-signpost>
         <button class="btn btn-link btn-icon" aria-label="Icon Button Trigger" clrSignpostTrigger>
-          <clr-icon shape="vmw-app" class="is-solid" style="color: white ;font-size: 16px;  ">
+          <clr-icon shape="vmw-app" class="is-solid" style="color: white ;font-size: 16px;">
           </clr-icon>
         </button>
         <clr-signpost-content [clrPosition]="'left-bottom'" *clrIfOpen>
@@ -120,6 +123,43 @@
         </div>
       </div>
     </section>
+    <!--------------------------------------------------->
+    <!-- <div [class]="config.videoID + '-controlsRight'">
+      <div [class]="config.videoID + '-controlsRight-main'">
+
+        
+        <clr-signpost>
+          <button class="btn btn-link btn-icon" aria-label="Icon Button Trigger" clrSignpostTrigger>
+            <clr-icon shape="cog" class="is-solid" style="color: white ; font-size: 16px;"
+              aria-placeholder="Chọn dịch vụ">
+            </clr-icon>
+          </button>
+          <clr-signpost-content [clrPosition]="'left-middle'" *clrIfOpen>
+            <clr-radio-container style="font-size: 10px;">
+              <label>Chọn dịch vụ</label>
+              <clr-radio-wrapper *ngIf="kieu.hls">
+                <input type="radio" clrRadio name="option" [value]="0" [(ngModel)]="statusModel"
+                  (change)="changeMode()" />
+                <label>HLS</label>
+              </clr-radio-wrapper>
+              <clr-radio-wrapper *ngIf="kieu.rtsp">
+                <input type="radio" clrRadio name="option" [value]="1" [(ngModel)]="statusModel"
+                  (change)="changeMode()" />
+                <label>RTSP</label>
+              </clr-radio-wrapper>
+              <clr-radio-wrapper *ngIf="kieu.mjpeg">
+                <input type="radio" clrRadio name="option" [value]="2" [(ngModel)]="statusModel"
+                  (change)="changeMode()" />
+                <label>MJPEG</label>
+              </clr-radio-wrapper>
+            </clr-radio-container>
+          </clr-signpost-content>
+        </clr-signpost>
+       
+
+      </div>
+    </div> -->
+    <!--------------------------------------------------->
     <div [class]="config.videoID + '-controls'">
       <ng-container *ngIf="config.isPlayback">
         <div [class]="config.videoID + '-time'"><span [class]="config.videoID + '-time-current'"></span><span
@@ -130,28 +170,29 @@
       </ng-container>
       <div [class]="config.videoID + '-controls-main'">
         <div [class]="config.videoID + '-controls-left'">
-          <div (click)="recordPlayback()" [class]="config.videoID + '-record-btn'">
+          <div (click)="recordPlayback()" [class]="config.videoID + '-record-btn'" title="Ghi video">
             <object [id]="config.videoID + '-record-btn-svg'" type="image/svg+xml"
               data="../../../assets/imgs/video_recording.svg" style="pointer-events: none;">
               <img src="assets/imgs/video_recording.svg" />
             </object>
           </div>
 
-          <div (click)="restartPlayer()" [class]="config.videoID + '-reset-btn'">
+          <div (click)="restartPlayer()" [class]="config.videoID + '-reset-btn'" title="Khởi động">
             <object [id]="config.videoID + '-reset-btn-svg'" type="image/svg+xml"
               data="../../../assets/imgs/video_refresh.svg" style="pointer-events: none;">
               <img src="assets/imgs/video_refresh.svg" />
             </object>
           </div>
 
-          <div (click)="snapshotTaking()" [class]="config.videoID + '-snapshot-btn'">
+          <div (click)="snapshotTaking()" [class]="config.videoID + '-snapshot-btn'" title="Chụp hình">
             <object [id]="config.videoID + '-snapshot-btn-svg'" data="../../../assets/imgs/video_snapshot.svg"
               type="image/svg+xml" style="pointer-events: none;">
               <img src="assets/imgs/video_snapshot.svg" />
             </object>
           </div>
 
-          <div (click)="onDownloadVideo()" *ngIf="config.isPlayback" [class]="config.videoID + '-download-btn'">
+          <div (click)="onDownloadVideo()" *ngIf="config.isPlayback" [class]="config.videoID + '-download-btn'"
+            title="Tải file">
             <object [id]="config.videoID + '-download-btn-svg'" data="../../../assets/imgs/video_download.svg"
               type="image/svg+xml" style="pointer-events: none;">
               <img src="assets/imgs/video_download.svg" />
@@ -172,7 +213,8 @@
 
         </div>
 
-        <div [class]="config.videoID + '-play-btn' + ' ' + config.videoID + '-paused'" (click)="togglePlay()"></div>
+        <div [class]="config.videoID + '-play-btn' + ' ' + config.videoID + '-paused'" (click)="togglePlay()"
+          title="Dừng/Phát video"></div>
         <div [class]="config.videoID + '-controls-right'">
 
           <div *ngIf="config.isPlayback" [class]="config.videoID + '-speed'">

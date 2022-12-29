@@ -490,17 +490,11 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         this.options.maxCols = datashare.cols;
         this.options.maxRows = datashare.rows;
         this.dashboard = Array.from(datashare.dashboard);
-
         // console.log(this.dashboard)
         for (let i = 0; i < this.dashboard.length; i++) {
           if (!('id' in this.dashboard[i]))
             this.dashboard[i].id = i;
         }
-        // if (datashare.playerConfig.length === 0) {
-        //   this.playerConfig = Array.from(datashare.playerConfig);
-
-        // }
-        // else {
         this.playerConfig = Array(datashare.dashboard.length).fill('');
         this.model = Array(this.dashboard.length).fill('');
         this.dataPlayer = Array(this.dashboard.length).fill('');
@@ -625,15 +619,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         this.refreshBtnResize(datashare.playerConfig[j].videoID);
       }, 300);
     }
-    // datashare.playerConfig.forEach(d => {
-    //   setTimeout(() => {
-    //     this.playerConfig.push(d)
-    //   }, 100);
-    // })
-    //  this.playerConfig = datashare.playerConfig;
-    // this.addCCID(datashare.playerConfig);
-    //  this.changedOptions();
-    // console.log(this.dashboard, this.playerConfig);
+
     this.changedOptions();
 
   }
@@ -966,12 +952,12 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     }
     // }
     // else
-    console.log(luong, codec);
+    console.log(luong, codec, url_link);
 
     if (this.isNewItem(item) === true) {
       if (this.playerConfig[index] === '') {
         this.playerConfig[index] = {
-          url: url_link, //this.arrLiveStreams[Math.floor(Math.random() * this.arrLiveStreams.length)],// this.arrLiveStreams[this.idx], //item.output.hls.link,          //api/cameras/status?orgId=superorg
+          url: url_link,
           videoID: item.cameraId,      //api/cameras/all?orgId=superorg
           videoName: item.cameraDescription,    //api/cameras/all?orgId=superorg
           isPlayback: false,  //false
@@ -1150,7 +1136,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     this.checkModel(item, index);
     this.addItem(item, index, d);
   }
-
   onEventDichVu(e, id) {
     console.log(e);
     switch (e) {
