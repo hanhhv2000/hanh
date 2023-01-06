@@ -73,7 +73,8 @@ select.clr-select {
     outline: none;
 } */
 
-:host::ng-deep clr-input-container {
+:host::ng-deep clr-input-container,
+clr-password-container {
     margin-top: 0.1rem !important;
 }
 

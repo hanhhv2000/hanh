@@ -15,16 +15,12 @@ import { ApiService } from 'src/app/services/api.service';
 //   };
 // }
 function customValidator(ip: string): ValidatorFn {
-  // if (ip !== null || ip !== '') {
-  // console.log(ip)
   return (control: FormControl) => {
     if (!control || !control.parent) {
       return null;
     }
-    // console.log(control.parent.get(ip).value)
     if (control.parent.get(ip).value !== '') {
       const regex = /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/;
-      // const regex = /^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$/;
       if (regex.test(control.parent.get(ip).value)) {
         return null;
       }

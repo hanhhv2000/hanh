@@ -53,6 +53,11 @@ export class CameraComponent implements OnInit {
 
             let tam = {
               cameraId: d.cameraId,
+              name: d.name,
+              brand: d.brand,
+              long: d.long,
+              lat: d.lat,
+              address: d.address,
               cameraDescription: d.cameraDescription,
               camGroupId: d.camGroupId,
               createdOn: d.createdOn,
@@ -64,6 +69,7 @@ export class CameraComponent implements OnInit {
               tag: d.tag,
               output: d.output,
               input: d.input,
+              enabledPtz: d.enabledPtz,
               ptz: d.ptz,
               subChannel: d.subChannel
             }
@@ -176,15 +182,7 @@ export class CameraComponent implements OnInit {
     else
       return false;
   }
-  // chkUserName(q: string) {
-  //   //  let q = 'get_all_roles_pers';
-  //   let str = this.data.find(x => x.username === q);
-  //   console.log(str)
-  //   if (str)
-  //     return true;
-  //   else
-  //     return false;
-  // }
+
   onEdit(e) {
     if (this.chkVaitroQuyen('cam_update')) {
       // console.log(e);
@@ -251,8 +249,8 @@ export class CameraComponent implements OnInit {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(Result => {
       this.dialogResult = Result;
-      //   console.log(Result)
-      if (t == CapnhatCameraComponent) {
+      console.log(Result)
+      if (t === CapnhatCameraComponent) {
         //  if (this.dialogResult) {
         this.GetAllCameras();
 

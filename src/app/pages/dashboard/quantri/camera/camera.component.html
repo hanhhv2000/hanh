@@ -12,7 +12,7 @@
                 <clr-dg-action-bar>
                     <div class="btn-group btn-outline-primary btn-sm">
                         <button id="edit" class="btn" (click)="onAdd()" style="outline:none;">
-                            <cds-icon shape="plus-circle" status="info"></cds-icon>
+                            <clr-icon shape="plus-circle" class="is-highlight"></clr-icon>
                             Thêm
                         </button>
                     </div>
@@ -49,10 +49,10 @@
                 <clr-dg-row *clrDgItems="let item of cameraName" [clrDgItem]="item">
                     <clr-dg-action-overflow>
                         <button class="action-item" (click)="onEdit(item)" style="font-size:12px;color:azure">
-                            <cds-icon shape="note" status="info"></cds-icon>&nbsp;Sửa
+                            <clr-icon shape="note" class="is-highlight"></clr-icon>&nbsp;Sửa
                         </button>
                         <button class="action-item" (click)="onDelete(item)" style="font-size:12px;color:azure">
-                            <cds-icon shape="trash" status="danger"></cds-icon>&nbsp;Xóa
+                            <clr-icon shape="trash" class="is-error"></clr-icon>&nbsp;Xóa
                         </button>
                     </clr-dg-action-overflow>
                     <clr-dg-cell> {{ item.cameraId }} </clr-dg-cell>
@@ -68,8 +68,8 @@
                         </button>
                     </clr-dg-cell> -->
                 </clr-dg-row>
-                <!--<ng-template *ngIf="true" [(clrIfDetail)]="state" let-a (clrIfDetailChange)="onDetailOpen($event)">-->
-                <clr-dg-detail *clrIfDetail="let detail">
+                <!--<ng-template *ngIf="true" [(clrIfDetail)]="state" let-a (clrIfDetailChange)="onDetailOpen($event)">
+                 <clr-dg-detail *clrIfDetail="let detail">
                     <clr-dg-detail-header style="font-size:12px ;">Dịch vụ camera :&nbsp;{{ detail.cameraId }}
                     </clr-dg-detail-header>
                     <clr-dg-detail-body>
@@ -80,32 +80,21 @@
                                 </clr-dg-column>
                                 <clr-dg-column [clrDgField]="'type'" class="width--tencam">TYPE
                                 </clr-dg-column>
-                                <!-- <clr-dg-column [clrDgField]="'cameraDescription'" class="width--tencam">MJPEG
-                                </clr-dg-column> -->
-                                <!-- <clr-dg-column [clrDgField]="'rtsp'" class="width--tencam">RTSP
+                               <clr-dg-column [clrDgField]="'cameraDescription'" class="width--tencam">MJPEG
+                                </clr-dg-column> 
+                               <clr-dg-column [clrDgField]="'rtsp'" class="width--tencam">RTSP
                                 </clr-dg-column>
                                 <clr-dg-column [clrDgField]="'ws'" class="width--tencam">WS
                                 </clr-dg-column>
                                 <clr-dg-column [clrDgField]="'ptz'" class="width--tencam">PTZ
-                                </clr-dg-column> -->
+                                </clr-dg-column> 
                                 <clr-dg-placeholder>Không tìm thấy dữ liệu vai trò !</clr-dg-placeholder>
                                 <clr-dg-row *clrDgItems="let i of detail.input" [clrDgItem]="i">
 
                                     <clr-dg-cell class="width--camid">{{i.rtsp}}</clr-dg-cell>
                                     <clr-dg-cell class="width--camid">{{i.codec}}</clr-dg-cell>
                                     <clr-dg-cell class="width--camid">{{i.type}}</clr-dg-cell>
-                                    <!-- <clr-dg-cell class="width--output">
-                                        <input type="checkbox" name="i.rtsp" clrCheckbox [(ngModel)]="i.rtsp"
-                                            class='switch notoggle' disabled />
-                                    </clr-dg-cell>
-                                    <clr-dg-cell class="width--output">
-                                        <input type="checkbox" name="i.ws" clrCheckbox [(ngModel)]="i.ws"
-                                            class='switch notoggle' disabled />
-                                    </clr-dg-cell>
-                                    <clr-dg-cell class="width--output">
-                                        <input type="checkbox" name="i.ptz" clrCheckbox [(ngModel)]="i.ptz"
-                                            class='switch notoggle' disabled />
-                                    </clr-dg-cell> -->
+                                 
                                 </clr-dg-row>
                                 <clr-dg-footer>
                                     <clr-dg-pagination #pagination [clrDgPageSize]="10">
@@ -118,7 +107,7 @@
                             </clr-datagrid>
                         </div>
                     </clr-dg-detail-body>
-                </clr-dg-detail>
+                </clr-dg-detail> -->
                 <clr-dg-footer>
                     <clr-dg-pagination #pagination [clrDgPageSize]="10">
                         <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Layout / trang</clr-dg-page-size>

@@ -37,7 +37,7 @@ export class QuyenComponent implements OnInit {
     //  console.log(res);
     this.perName = res.data;
     //CoreAPI
-    this.perName = res.data.filter(i => !i.permissionId.includes('CoreAPI_'));
+    // this.perName = res.data.filter(i => !i.permissionId.includes('CoreAPI_'));
   }
   receiveChangeQuyen() {
     this.subscription = this.ser.subscribe('InsertQuyen', d => {

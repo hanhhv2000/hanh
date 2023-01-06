@@ -14,6 +14,9 @@ import { PlaybackComponent } from './playback/playback.component';
 import { DonviComponent } from './quantri/donvi/donvi.component';
 import { VaitroComponent } from './quantri/vaitro/vaitro.component';
 import { ClarityModule, ClrFormsModule } from '@clr/angular';
+import '@cds/core/icon/register.js';
+import '@cds/core/modal/register';
+import '@cds/core/button/register';
 
 import {
   ClarityIcons, homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, usersIcon,

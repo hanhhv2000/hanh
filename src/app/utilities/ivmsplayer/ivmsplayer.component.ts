@@ -279,13 +279,31 @@ export class IvmsplayerComponent implements OnInit {
       height: 18px;  
       z-index: 9999;
       position: absolute;
-      top: 8%;
+      top: 10%;
       right: 5px;
       color: whitesmoke;
       cursor: pointer; 
       color_fill: #000;
       font-size:1em;
-    }  
+  }  
+
+  .${this.config.videoID}-player:hover .${this.config.videoID}-player-right-dichvu 
+     {
+        height: auto;
+        color:yellow;
+        right: 5px;
+        transition: all 0.2s ease-out;
+      
+    }
+    .${this.config.videoID}-player-right-dichvu-main {
+        top: 10px;
+        width: 300px;
+        margin: auto;
+        height: 100%;
+        display: flex;
+        justify-content: space-between;
+        transition: all 0.2s ease-in 5s;
+    }
     .${this.config.videoID}-player-right-luong{
       width: 18px ;
       height: 18px;  

@@ -54,10 +54,9 @@
                 </clr-signpost-content>
             </clr-signpost>
         </div> -->
-        <cds-icon shape="window-close" solid *ngIf="playerConfig[idx] !== ''" (click)="rmClick(idx)" size="md"
-            title="Đóng"
-            style="background:transparent; --color: white ; position: absolute; top: 0; right: 0; z-index: 1000;cursor: pointer;">
-        </cds-icon>
+        <clr-icon shape="window-close" *ngIf="playerConfig[idx] !== ''" (click)="rmClick(idx)" size="22" title="Đóng"
+            style="background:transparent; --color: white ; position: absolute; top: 5px; right: 5px; z-index: 1000;cursor: pointer;">
+        </clr-icon>
         <!-- <div class="flex-item-right" *ngIf="playerConfig[idx] !== ''"
             style="background:transparent; color: white ; position: absolute; top: 2.8rem; right: 0; z-index: 1000;cursor: pointer;">
             <clr-button-group [clrMenuPosition]="'bottom-right'" class="btn-icon">

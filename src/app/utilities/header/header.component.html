@@ -9,19 +9,19 @@
   <div class="header-nav">
     <!-- <cds-icon shape="atom" size="xs" solid direction="left"></cds-icon> -->
     <a routerLink="/dashboard/display-cam" class="nav-link nav-text" routerLinkActive="active">
-      <cds-icon shape="image-gallery" size="xs" solid direction="left"></cds-icon>
+      <clr-icon shape="tablet" class="is-solid"></clr-icon>
       <span style="float:right ; margin-left: 15px;">
         Trực tiếp
       </span>
     </a>
     <a routerLink="/dashboard/playback" class="nav-link nav-text" routerLinkActive="active">
-      <cds-icon shape="video-gallery" size="xs" solid direction="left"></cds-icon>
+      <clr-icon shape="play" class="is-solid"></clr-icon>
       <span style="float:right ; margin-left: 15px;">
         Phát lại
       </span>
     </a>
     <a routerLink="/dashboard/quantri/donvi" class="nav-link nav-text" routerLinkActive="active">
-      <cds-icon shape="administrator" size="xs" solid direction="left"></cds-icon>
+      <clr-icon shape="administrator" class="is-solid"></clr-icon>
       <span style="float:right ; margin-left: 15px;">
         Quản trị
       </span>
@@ -30,7 +30,7 @@
   <div #resizeBtn class="header-actions">
     <div class="btn-group btn-icon">
       <button class="btn" (click)="onResize();" title="Phóng lớn">
-        <cds-icon shape="resize" status="info"></cds-icon>
+        <clr-icon shape="resize" class="is-solid"></clr-icon>
       </button>
 
     </div>
@@ -42,7 +42,7 @@
       </button>
       <clr-dropdown-menu *clrIfOpen clrPosition="bottom-right">
         <a routerLink="/dashboard/quantri/change-password" clrDropdownItem>
-          <clr-icon shape="key"></clr-icon>
+          <clr-icon shape="key" class="is-solid" size="12"></clr-icon>
           Đổi mật khẩu
         </a>
         <a href="javascript://" (click)="logMeOut()" clrDropdownItem>

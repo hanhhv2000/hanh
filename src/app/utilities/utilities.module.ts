@@ -14,13 +14,15 @@ import { SidebarNavComponent } from './sidebar-nav/sidebar-nav.component';
 import { LayoutComponent } from './modal/layout/layout.component';
 import { ClrDialogModule } from 'clr-dialog';
 import { NgxVideoTimelineModule } from 'ngx-video-timeline';
+import "@cds/core/icon/register.js"
+// import '@cds/core/icon/register.js';
 import {
   ClarityIcons, homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon,
   userIcon, boltIcon, sadFaceIcon, bugIcon, shieldIcon, certificateIcon, folderIcon, starIcon,
   mapIcon, lineChartIcon, dashboardIcon, fileIcon, rewindIcon, plusCircleIcon, videoCameraIcon,
   plusIcon, recycleIcon, vmwAppIcon, playIcon, storageIcon, warningStandardIcon, noteIcon, trashIcon,
   cogIcon, gridViewIcon, objectsIcon, wrenchIcon, atomIcon, inboxIcon, timesCircleIcon, pauseIcon, shuffleIcon, stopIcon, stepForwardIcon,
-  angleDoubleIcon, resizeIcon, shrinkIcon, videoGalleryIcon, imageGalleryIcon
+  angleDoubleIcon, resizeIcon, shrinkIcon, videoGalleryIcon, imageGalleryIcon, networkGlobeIcon, shieldCheckIcon, shieldXIcon
 } from '@cds/core/icon';
 import '@cds/core/alert/register.js';
 import '@cds/core/modal/register';
@@ -43,6 +45,9 @@ import { PlaybackTimelineComponent } from './playback-timeline/playback-timeline
 // import { DashboardModule } from '../pages/dashboard/dashboard.module';
 import { GridsterModule } from 'angular-gridster2';
 import { CameraActiveComponent } from './modal/camera-active/camera-active.component';
+// import { ClrIconModule } from '@clr/angular';
+
+// import { BrowserModule } from '@angular/platform-browser';
 
 
 ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, userIcon, boltIcon,
@@ -50,7 +55,7 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
   sadFaceIcon, shieldIcon, certificateIcon, bugIcon, folderIcon, mapIcon, warningStandardIcon, noteIcon, trashIcon,
   lineChartIcon, cogIcon, gridViewIcon, objectsIcon, wrenchIcon, recycleIcon, atomIcon, resizeIcon, shrinkIcon,
   dashboardIcon, inboxIcon, timesCircleIcon, pauseIcon, shuffleIcon, stopIcon, stepForwardIcon,
-  angleDoubleIcon, videoGalleryIcon, imageGalleryIcon);
+  angleDoubleIcon, videoGalleryIcon, imageGalleryIcon, networkGlobeIcon, shieldCheckIcon, shieldXIcon);
 @NgModule({
   declarations: [
     IvmsplayerComponent, HeaderComponent, FooterComponent, SidebarComponent, SidebarCamComponent,
@@ -72,6 +77,6 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
   providers: [],
   // providers: [{ provide: LOCALE_ID, useValue: 'en-GB' }],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  entryComponents: [SequenceComponent]
+  // entryComponents: [SequenceComponent]
 })
 export class UtilitiesModule { }

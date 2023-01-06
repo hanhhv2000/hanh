@@ -1,10 +1,30 @@
 import { Component, Inject, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
 import { ClrForm } from '@clr/angular';
 import { ClrDialogService, CLR_DIALOG_DATA } from 'clr-dialog';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 import { AuthService } from 'src/app/services/auth.service';
+
+function IPValidator(ip: string): ValidatorFn {
+  return (control: FormControl) => {
+    if (!control || !control.parent) {
+      return null;
+    }
+    if (control.parent.get(ip).value !== '') {
+      const regex = /(^\s*((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]))\s*$)/;
+      //  const regex = /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/;
+      if (regex.test(control.parent.get(ip).value)) {
+        return null;
+      }
+    } else return null;
+
+    return { ipError: true };
+  };
+  // }
+}
+
+
 
 @Component({
   selector: 'app-capnhat-camera',
@@ -68,6 +88,7 @@ export class CapnhatCameraComponent implements OnInit {
   sizeOutMjpeg: any = [];
   resOutRtsp: any = [];
   modal: boolean = true;
+  bands: any = [];
 
   constructor(private auth: AuthService, private fb: FormBuilder, @Inject(CLR_DIALOG_DATA) public data, private ser: ShareDataService, private api: ApiService, private _clrDialogService: ClrDialogService) {
     this.content = data.content;
@@ -101,9 +122,28 @@ export class CapnhatCameraComponent implements OnInit {
         Validators.maxLength(45),
         // passwordMatchValidator('password')
       ]],
+      kinhdo: ['', [
+        Validators.min(102),
+        Validators.max(110),
+      ]],
+      vido: ['', [
+        Validators.min(8),
+        Validators.max(24),
+      ]],
+      diachi: ['', [
+        // Validators.required,
+        // Validators.minLength(4),
+        Validators.maxLength(45),
+        // passwordMatchValidator('password')
+      ]],
       nhan: ['', []],
+      chungloai: ['', []],
+
       checkPtz: ['', []],
-      configPtz: ['', []],
+      addressPtz: ['', [Validators.maxLength(18), IPValidator('addressPtz'),]],
+      portPtz: ['', [Validators.min(10), Validators.max(65535),]],
+      userPtz: ['', [Validators.maxLength(18)]],
+      passPtz: ['', []],
 
       luongPhu: ['', []],
       rtspPhu: ['', []],
@@ -189,7 +229,8 @@ export class CapnhatCameraComponent implements OnInit {
     try {
       const res = await this.api.getAllMeta();
       this.meta = res.data;
-      let tam = []
+      let tam = [];
+      let s: any = [];
       this.meta.forEach(d => {
         if (d.metaId === 'VideoCodecs')
           tam.push(JSON.parse(d.metaValue))
@@ -203,7 +244,14 @@ export class CapnhatCameraComponent implements OnInit {
           this.MjpegResolutions.push(JSON.parse(d.metaValue));
         else if (d.metaId === 'RtspRestreamTypes')
           this.RtspRestreamTypes.push(JSON.parse(d.metaValue));
+        else if (d.metaId === 'VideoBrands') {
+          s = JSON.parse(d.metaValue);
+        }
       })
+      const arr = s.map(object => object);
+      for (var i = 0; i < arr.length; i++) {
+        this.bands.push({ value: arr[i].id, text: arr[i].value });
+      }
       for (let i = 0; i < tam[0].length; i++) {
         this.VideoCodecs.push({ id: i, value: tam[0][i] });
         this.tamCodecOutPhu.push({ id: i + 1, value: tam[0][i] });
@@ -237,27 +285,38 @@ export class CapnhatCameraComponent implements OnInit {
 
   }
   selectedCamera(d: any) {
-
+    this.clearControls();
     this.signUpForm.controls.Ma.setValue(d.cameraId);
     this.signUpForm.controls.Ten.setValue(d.cameraDescription);
-    let group: any = this.nhomCamera.filter(a => a.camGroupId == d.camGroupId);
+    // let group: any = this.nhomCamera.filter(a => a.camGroupId == d.camGroupId);
     console.log(d);
     this.signUpForm.controls.Nhom.setValue(d.camGroupId);
     this.signUpForm.controls.Server.setValue(d.serverId);
     this.signUpForm.controls.donVi.setValue(d.organizationIds);
     this.signUpForm.controls.nhan.setValue(d.tag);
+    this.signUpForm.controls.diachi.setValue(d.address);
+    this.signUpForm.controls.kinhdo.setValue(d.long);
+    this.signUpForm.controls.vido.setValue(d.lat);
+    this.signUpForm.controls.chungloai.setValue(d.brand);
+
     if (d.ptz.enable == 1) {
+      let ptz = JSON.parse(d.ptz.config);
+      this.signUpForm.controls.checkPtz.setValue(true);
+      this.signUpForm.controls.addressPtz.setValue(ptz.params.address);
+      this.signUpForm.controls.userPtz.setValue(ptz.params.user);
+      this.signUpForm.controls.passPtz.setValue(ptz.params.pass);
+      this.signUpForm.controls.portPtz.setValue(ptz.params.port);
       this.ptzDisable = true;
-      this.signUpForm.controls.checkPtz.setValue(d.ptz.enable == 1 ? true : false);
-      this.signUpForm.controls.configPtz.setValue(d.ptz.config);
-    }
+      // this.signUpForm.controls.checkPtz.setValue(d.ptz.enable == 1 ? true : false);
+      // this.signUpForm.controls.configPtz.setValue(d.ptz.config);
+    } else
+      this.signUpForm.controls.checkPtz.setValue(false);
 
     if (d.subChannel !== undefined) {
       this.signUpForm.controls.luongPhu.setValue(true);
       this.phuDisable = true;
       this.signUpForm.controls.rtspPhu.setValue(d.subChannel.rtsp);
       this.signUpForm.controls.codecPhu.setValue(d.subChannel.codec == 'H264' ? 0 : 1);
-      // let serPhu = this.Server.filter(a => a.serverId == d.serverId);
       this.signUpForm.controls.serverPhu.setValue(d.serverId);
       this.signUpForm.controls.RestPhu.setValue(d.subChannel.output.hls.config.restreamType);
       setTimeout(() => {
@@ -328,11 +387,28 @@ export class CapnhatCameraComponent implements OnInit {
       serverId: this.signUpForm.controls.Server.value,
       organizationIds: [this.signUpForm.controls.donVi.value],
       tag: this.signUpForm.controls.nhan.value,
-      ptz: {
-        enable: this.signUpForm.controls.checkPtz.value == true ? 1 : 0,//'' this.signUpForm.controls.checkPtz.value,
-        config: this.signUpForm.controls.configPtz.value
-      },
-      subChannel: {                         // Nếu không có luồng phụ thì không cần param này khi khai báo cam
+      brand: this.signUpForm.controls.chungloai.value,
+      long: this.signUpForm.controls.kinhdo.value == null ? '' : this.signUpForm.controls.kinhdo.value.toString(),
+      lat: this.signUpForm.controls.vido.value == null ? '' : this.signUpForm.controls.vido.value.toString(),
+      address: this.signUpForm.controls.diachi.value,
+
+      ptz: this.signUpForm.controls.checkPtz.value == true ? {
+        enable: 1, //'' this.formGroup.controls.checkPtz.value,
+        config: JSON.stringify({
+          method: "connect",
+          params: {
+            address: this.signUpForm.controls.addressPtz.value,
+            port: this.signUpForm.controls.portPtz.value == null ? '' : this.signUpForm.controls.portPtz.value.toString(),
+            user: this.signUpForm.controls.userPtz.value,
+            pass: this.signUpForm.controls.passPtz.value
+          }
+        })
+      } : { enable: 0 },
+      // ptz: {
+      //   enable: this.signUpForm.controls.checkPtz.value == true ? 1 : 0,//'' this.signUpForm.controls.checkPtz.value,
+      //   config: this.signUpForm.controls.configPtz.value
+      // },
+      subChannel: {  // Nếu không có luồng phụ thì không cần param này khi khai báo cam
         rtsp: this.signUpForm.controls.rtspPhu.value,
         codec: this.signUpForm.controls.codecPhu.value == 0 ? 'H264' : 'H265',             // Postman: Get meta by id "VideoCodecs"
         serverId: this.signUpForm.controls.serverPhu.value,
@@ -400,8 +476,8 @@ export class CapnhatCameraComponent implements OnInit {
       body.output.ws = undefined;
     if (this.signUpForm.controls.luongPhu.value == false)
       body.subChannel = undefined;
-    if (this.signUpForm.controls.checkPtz.value == false)
-      body.ptz.enable = 0;
+    // if (this.signUpForm.controls.checkPtz.value == false)
+    //   body.ptz.enable = 0;
     // let url = this.apiService.API_HOST + this.apiService.apiLists.createCamera;
     // console.log(this.signUpForm.controls.Nhom.value);
     console.log('body', body, this.signUpForm.controls.luongPhu.value);
@@ -418,6 +494,7 @@ export class CapnhatCameraComponent implements OnInit {
           if (res.code == 1) {
             this.ser.showSuccess('Tạo mới camera thành công!');
             this.modal = false;
+            // this.ser.transferData('InsertCamera', 'true');
           }
           else {
             this.ser.showWarn('Tạo mới camera không thành công!');
@@ -517,6 +594,11 @@ export class CapnhatCameraComponent implements OnInit {
     this.signUpForm.controls.Server.setValue('');
     this.signUpForm.controls.donVi.setValue('');
     this.signUpForm.controls.nhan.setValue('');
+    this.signUpForm.controls.kinhdo.setValue('');
+    this.signUpForm.controls.vido.setValue('');
+    this.signUpForm.controls.diachi.setValue('');
+    this.signUpForm.controls.chungloai.setValue('');
+
     // this.signUpForm.controls.configPtz.setValue('');
 
     // this.signUpForm.controls.checkPtz.setValue(false);
@@ -569,7 +651,10 @@ export class CapnhatCameraComponent implements OnInit {
     // this.OptionsCodecOutFile = [];
   }
   clearPtz() {
-    this.signUpForm.controls.configPtz.setValue("");
+    this.signUpForm.controls.addressPtz.setValue("");
+    this.signUpForm.controls.portPtz.setValue("");
+    this.signUpForm.controls.userPtz.setValue("");
+    this.signUpForm.controls.passPtz.setValue("");
   }
   onClickRestPhu(e) {
     // console.log(e.target.value);

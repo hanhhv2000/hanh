@@ -13,6 +13,7 @@ import { UtilitiesModule } from './utilities/utilities.module';
 import { ModalModule } from 'angular-custom-modal';
 import { AppConfigService } from './services/app-config.service';
 import { NgxVideoTimelineModule } from 'ngx-video-timeline';
+import '@cds/core/icon/register.js';
 
 // AFTER: import the ClarityIcons API and any icon shapes you need
 import {
@@ -22,21 +23,21 @@ import {
 // AFTER: import the file that creates the cds-icon component
 import '@cds/core/alert/register.js';
 import '@cds/core/button/register.js';
-import '@cds/core/icon/register.js';
 import '@cds/core/modal/register.js';
 import '@cds/core/radio/register.js';
 import '@cds/core/select/register.js';
 import '@cds/core/tag/register.js';
-import '@clr/icons';
 import { ToastrModule } from 'ngx-toastr';
 import { AutofocusDirective } from './pages/autofocus.directive';
+
 // import { CameraActiveComponent } from './utilities/modal/camera-active/camera-active.component';
 //import { CamidshowComponent } from './pages/camidshow/camidshow.component';
 // import { PlaybackComponent } from './pages/playback/playback.component';
 // import { SidebarplaybackComponent } from './pages/utilities/playback/sidebarplayback/sidebarplayback.component';
 
 // add the icons to the @cds/core ClarityIcons API
-ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, playIcon, cloudIcon);
+ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon
+  , playIcon, cloudIcon);
 
 @NgModule({
   declarations: [
@@ -64,7 +65,8 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
       preventDuplicates: true,
     }),
     ModalModule,
-    NgxVideoTimelineModule
+    NgxVideoTimelineModule,
+
   ],
   providers: [
     {

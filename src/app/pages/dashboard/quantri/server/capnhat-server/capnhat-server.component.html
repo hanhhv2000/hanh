@@ -167,12 +167,12 @@
     </div>
     <div class="modal-footer">
         <button type="button" class="btn btn-info btn-sm" clrDialogClose>
-            <cds-icon shape="times-circle"></cds-icon>&nbsp;Đóng
+            <clr-icon shape="times-circle"></clr-icon>&nbsp;Đóng
         </button>
         <button type="button" class="btn btn-info btn-sm" (click)="setData();"
             [disabled]="signUpForm.invalid || !donviSelected">
             <!-- <cds-icon shape="play" solid status="warning" solid></cds-icon>&nbsp;Chạy tuần tự -->
-            <cds-icon shape="{{shape}}" status="warning" solid></cds-icon>&nbsp;{{btn_title}}
+            <clr-icon [attr.shape]="shape" class="is-warning"></clr-icon>&nbsp;{{btn_title}}
         </button>
     </div>
 </clr-modal>

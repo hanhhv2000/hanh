@@ -166,11 +166,13 @@ textarea.clr-input {
 }
 
 .service-block button {
+  /* border: 1px solid #16e8f0; */
   border: 1px solid #6b6161;
   color: var(--text-color);
   margin: .2rem 0;
   outline: none;
   text-transform: none;
+  padding: 0px 3px 0px 3px;
 }
 
 .service-block button:active {
@@ -196,4 +198,91 @@ textarea.clr-input {
 
 .service-block.status-on button:hover {
   background-color: #696b47;
+}
+
+input.clr-input {
+  max-width: 100%;
+  width: 100% !important;
+}
+
+.clr-form-control {
+  align-items: unset;
+}
+
+:host::ng-deep div.modal-header--accessible {
+  padding: 0 0 0rem !important;
+}
+
+:host::ng-deep input.clr-* {
+  width: 100% !important;
+  max-width: 100%;
+}
+
+.clr-input,
+.clr-input-wrapper {
+  max-width: 100%;
+  width: 100%;
+}
+
+:host::ng-deep div.modal-body-wrapper {
+  max-height: 90vh;
+  /* height: 80vh; */
+  width: auto;
+  /* overflow-y: none; */
+}
+
+.modal-footer {
+  padding-top: 0px;
+}
+
+button {
+  outline: none;
+}
+
+select.clr-select {
+  border-radius: .2rem;
+  /* padding: .2rem; */
+  /* width: 8rem !important; */
+  max-width: 100%;
+  width: 100% !important;
+  /* color: var(--text-color); */
+}
+
+/* input.clr-input#ten {
+  background-color: #37474e;
+  border-radius: .2rem;
+  padding: .8rem;
+  width: 18rem;
+} */
+:host::ng-deep .cdk-overlay-pane {
+  /* Do you changes here */
+  min-width: 200px;
+  line-height: 100% !important;
+  background-color: cadetblue;
+}
+
+:host::ng-deep option {
+  color: rgb(240, 231, 231) !important;
+  background-color: #21333b !important;
+}
+
+/* :host::ng-deep clr-checkbox-container>.clr-control-container {
+  margin-top: 5px;
+  outline: none;
+} */
+
+:host::ng-deep clr-input-container {
+  margin-top: 0.1rem !important;
+}
+
+:host::ng-deep cds-modal-actions {
+  padding-top: 0px !important;
+}
+
+:host::ng-deep form {
+  width: 100% !important;
+}
+
+:host::ng-deep cds-icon {
+  color: rgb(240, 231, 231) !important;
 }
