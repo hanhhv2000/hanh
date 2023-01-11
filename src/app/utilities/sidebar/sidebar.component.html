@@ -1,11 +1,14 @@
 <div class="tree-wrapper" [ngStyle]="{'height.px': height}">
   <clr-tree>
     <clr-tree-node *ngFor="let directory of camList" [(clrExpanded)]="directory.expanded">
-      <cds-icon [attr.shape]="directory.icon" solid></cds-icon>
+      <cds-icon [attr.shape]="directory.icon" solid *ngIf="!directory.expanded"></cds-icon>
+      <cds-icon shape="folder-open" solid *ngIf="directory.expanded"></cds-icon>
       {{directory.name}}
       <ng-template [(clrIfExpanded)]="directory.expanded">
         <clr-tree-node *ngFor="let file of directory.files" [(clrExpanded)]="file.expanded">
-          <cds-icon [attr.shape]="file.icon" solid></cds-icon> {{file.name}}
+          <cds-icon [attr.shape]="file.icon" solid *ngIf="!file.expanded"></cds-icon>
+          <cds-icon shape="folder-open" solid *ngIf="file.expanded"></cds-icon>
+          {{file.name}}
           <ng-template [(clrIfExpanded)]="file.expanded">
             <clr-tree-node *ngFor="let fil of file.files" class="node_children"
               (dblclick)="openFile(fil.name, fil.style,$event); activeNode=fil "

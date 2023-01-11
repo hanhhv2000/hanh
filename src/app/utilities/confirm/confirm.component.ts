@@ -41,7 +41,7 @@ export class ConfirmComponent implements OnInit {
   openModal = false;
   //btnText = 'OK!';
   open(lst: any) {
-
+    // console.log('layout:' + lst);
     this.list = 'u';
     if (lst.Id !== '') {
       this.ten = lst.Name;

@@ -39,7 +39,9 @@ export class ShareDataService {
     playerConfig: [],
     Name: '',
     Id: '',
-    status: false
+    status: false,
+    codec: '',
+    restream: ''
   }
   userInfo: userInformation = {
     username: '',
@@ -73,6 +75,7 @@ export class ShareDataService {
     startTime: 12
   }
   tamLayout: any = [];
+  popups: any = [];
   private handlerInfor = new Subject<MessageInfor>();
 
   transferData(type: string, dataload: any = null) {
@@ -154,6 +157,21 @@ export class ShareDataService {
         check = false
     });
     return check;
+  }
+  async loadExtraWindows(wd: Window, data) {
+
+    let parsedUrl = new URL(wd.location.href);
+    let baseUrl = parsedUrl.origin;
+    let params = 'scrollbars=no,resizable=no,status=no,location=no,toolbar=no,menubar=no,width=600,height=300,left=100,top=100';
+    for (let i = 0; i < 1; ++i) {
+      let id = 'popup_' + i
+      await localStorage.setItem(id, JSON.stringify(data))
+      let item = {
+        id: 'popup_' + i,
+        popup_window: open(baseUrl + '/preset-popup' + '?id=' + id, id, params)
+      }
+      this.popups.push(item);
+    }
   }
 
 }

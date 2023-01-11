@@ -10,7 +10,7 @@ import { AuthService } from 'src/app/services/auth.service';
 import { XacnhanComponent } from '../modal/xacnhan/xacnhan.component';
 import { ClrDialogService } from 'clr-dialog';
 
-
+declare var window: any;
 @Component({
   selector: 'app-sidebar-cam',
   templateUrl: './sidebar-cam.component.html',
@@ -73,10 +73,14 @@ export class SidebarCamComponent implements OnInit {
             tam.cols = d.maxCols;
             tam.rows = d.maxRows;
             tam.dashboard = this.checkisJson(d.dashboard) === false ? '' : JSON.parse(d.dashboard);
+            // tam.playerConfig = JSON.parse(d.playerConfig);
             tam.playerConfig = this.checkisJson(d.playerConfig) === false ? '' : JSON.parse(d.playerConfig);
+            //  console.log(d.playerConfig);
             this.username.push(tam);
           })
+          //   console.log(this.username)
           this.username.sort((a, b) => (a.Name > b.Name) ? 1 : ((b.Name > a.Name) ? -1 : 0));
+
           resolve(true);
         }
       } catch (err) {
@@ -85,16 +89,18 @@ export class SidebarCamComponent implements OnInit {
         });
         resolve(true);
       }
+
     });
-    // console.log(this.username)
+
   }
   checkisJson(str): boolean {
+    let kq = true;
     try {
       JSON.parse(str);
     } catch (e) {
-      return false;
+      kq = false;
     }
-    return true;
+    return kq;
   }
   refresh_userInfor() {
     this.username = [];
@@ -211,7 +217,7 @@ export class SidebarCamComponent implements OnInit {
   }
   onclick(Id) {
     // if (this.ansModal)
-    console.log(Id)
+    // console.log(Id)
   }
   receiveChildData(e) {
     // console.log(e);
@@ -318,6 +324,10 @@ export class SidebarCamComponent implements OnInit {
   }
   // onDrag(ev, id) {
   //   ev.dataTransfer.setData("id", JSON.stringify(id));
-  //   // console.log(ev, id, this.username);
+  //  
+  // console.log(ev, id, this.username);
   // }
+  Popup(data: any) {
+    this.ser.loadExtraWindows(window, data);
+  }
 }

@@ -120,7 +120,7 @@ textarea.clr-input {
 
 .clr-form-compact .clr-form-control>.clr-control-label {
   min-width: 3rem;
-  width: 7.5rem;
+  width: 6rem;
 }
 
 .clr-input-wrapper {
@@ -285,4 +285,8 @@ select.clr-select {
 
 :host::ng-deep cds-icon {
   color: rgb(240, 231, 231) !important;
+}
+
+:host::ng-deep div.clr-treenode-content {
+  padding-left: 10px !important;
 }

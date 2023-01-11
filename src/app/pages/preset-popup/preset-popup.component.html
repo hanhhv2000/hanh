@@ -1,0 +1,26 @@
+<gridster #grdCam [options]="options">
+    <gridster-item [item]="item" *ngFor="let item of dashboard;let idx=index;">
+        <ng-container *ngIf="isMode(option[idx],idx)">
+            <app-ivmsplayer-videojs *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
+                (fullScreen)="onfullScreen($event)" (dichVu)="onEventDichVu($event,idx);" [mode]="dichvu"
+                [kieu]="model[idx]" (stream)="onEventLuong($event,idx)" [modeLuong]="modeluong"
+                [kieuLuong]="luong[idx]">
+            </app-ivmsplayer-videojs>
+        </ng-container>
+        <ng-container *ngIf="!isMode(option[idx],idx)">
+            <app-ivmsplayer *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
+                (fullScreen)="onfullScreen($event)" (dichVu)="onEventDichVu($event,idx);" [mode]="dichvu"
+                [kieu]="model[idx]" (stream)="onEventLuong($event,idx)" [modeLuong]="modeluong"
+                [kieuLuong]="luong[idx]">
+            </app-ivmsplayer>
+        </ng-container>
+        <ng-template #elseBlock>
+            <div style="height: 100%;">
+                <img src="../../../../assets/imgs/nocam.gif" alt="Girl in a jacket" width="100%" height="100%">
+            </div>
+        </ng-template>
+        <clr-icon shape="window-close" *ngIf="playerConfig[idx] !== ''" (click)="rmClick(idx)" size="22" title="Đóng"
+            style="background:transparent; --color: white ; position: absolute; top: 5px; right: 5px; z-index: 1000;cursor: pointer;">
+        </clr-icon>
+    </gridster-item>
+</gridster>

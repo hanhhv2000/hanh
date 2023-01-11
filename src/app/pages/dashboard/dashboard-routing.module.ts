@@ -12,6 +12,7 @@ import { ChangePasswordComponent } from './quantri/change-password/change-passwo
 import { CameraComponent } from './quantri/camera/camera.component';
 import { NhomCameraComponent } from './quantri/nhom-camera/nhom-camera.component';
 import { ServerComponent } from './quantri/server/server.component';
+import { PresetPopupComponent } from '../preset-popup/preset-popup.component';
 
 const routes: Routes = [
   {
@@ -73,6 +74,12 @@ const routes: Routes = [
         data: { link: '/dashboard/quantri/server' },
         component: ServerComponent,
       },
+      // {
+      //   canActivate: [RouteGuardService],
+      //   path: 'preset-popup',
+      //   data: { link: '/dashboard/preset-popup' },
+      //   component: PresetPopupComponent,
+      // },
     ]
   }
 ];

@@ -65,13 +65,13 @@ export class SidebarComponent implements OnInit {
     try {
       const res = await this.api.getAllMeta();
       if (res.code == 1 && res.data.length > 0) {
-        this.responseData = res.data;
+        // this.responseData = res.data;
         this.camList = JSON.parse(res.data[1].metaValue);
         this.dashboardList = JSON.parse(res.data[0].metaValue);
         this.trans_sig_pin(true);
       }
 
-      // console.log(res.data);
+      console.log(res.data);
     }
     catch (err) {
       this.toast.error('Lỗi load data: ' + err, 'Lỗi', {

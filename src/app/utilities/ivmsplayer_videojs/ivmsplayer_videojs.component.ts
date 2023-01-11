@@ -1188,7 +1188,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       default:
         tam = 'phu'
     }
-    console.log(tam);
+    // console.log(tam);
     this.stream.emit(tam);
   }
 }

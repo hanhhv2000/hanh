@@ -29,6 +29,8 @@ import '@cds/core/select/register.js';
 import '@cds/core/tag/register.js';
 import { ToastrModule } from 'ngx-toastr';
 import { AutofocusDirective } from './pages/autofocus.directive';
+import { PresetPopupComponent } from './pages/preset-popup/preset-popup.component';
+import { GridsterModule } from 'angular-gridster2';
 
 // import { CameraActiveComponent } from './utilities/modal/camera-active/camera-active.component';
 //import { CamidshowComponent } from './pages/camidshow/camidshow.component';
@@ -44,6 +46,7 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     AppComponent,
     LoginComponent,
     AutofocusDirective,
+    PresetPopupComponent
     // CameraActiveComponent,
     // CamidshowComponent,
     // PlaybackComponent,
@@ -59,6 +62,7 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     FormsModule,
     ClarityModule,
     HttpClientModule,
+    GridsterModule,
     ToastrModule.forRoot({
       timeOut: 3000,
       positionClass: 'toast-top-right',

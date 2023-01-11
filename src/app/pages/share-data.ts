@@ -32,6 +32,8 @@ export class share_layoutConfigCam {
     Name: string;
     Id: string;
     status: boolean;
+    codec: string;
+    restream: string;
     //complete: boolean;
 }
 export class userInformation {

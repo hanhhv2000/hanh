@@ -1292,7 +1292,7 @@ export class IvmsplayerComponent implements OnInit {
         tam = 'chinh';
         break;
       default:
-        tam = 'phu'
+        tam = 'phu';
     }
     this.stream.emit(tam);
   }

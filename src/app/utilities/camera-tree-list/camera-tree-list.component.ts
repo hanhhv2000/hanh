@@ -9,6 +9,7 @@ import { CameraActiveComponent } from '../modal/camera-active/camera-active.comp
 import { AuthService } from 'src/app/services/auth.service';
 import { ClrDialogService } from 'clr-dialog';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Subscription } from 'rxjs';
 
 enum ColorClass {
   on = 'on',
@@ -50,6 +51,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   fileDisable: boolean = false;
   mjpegDisable: boolean = false;
   webDisable: boolean = false;
+  rtspdisable: boolean = false;
   cameraForm: FormGroup;
   titleActive: string;
   meta: any = [];
@@ -67,13 +69,10 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   RtspRestreamTypes: any = [];
   VideoCodecs: any = [];
   tamCodecOutPhu: any = [{ id: 0, value: 'None' }];
-  // codecOutHLS: any = [];
-  // restreamHLS: any = [];
-  // linkHls: string = '';
-  // linkWs: string = '';
-  // kich_hoat: boolean = false;
-  // huy_kichhoat: boolean = false;
-  // camForm: FormGroup;
+  ResOutRtsp: any = [];
+  subscription: Subscription;
+  cameraOnboard: any = [];
+
 
   constructor(
     private toastr: ToastrService,
@@ -97,6 +96,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
 
       // checkMJPEG: ['', []],
       sizeOutMjpeg: ['', []],
+      RestreamTypeRtsp: ['', []],
 
       // checkRTSP: ['', []],
       resOutRtsp: ['', []],
@@ -107,7 +107,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   }
 
   async ngOnInit() {
-
+    this.getMeta();
     const result = await this.api.getAllCameras(false);
 
     if (result.code === 1) {
@@ -122,41 +122,38 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
           expanded: false,
         });
       });
-      console.log(this.cameraGroups);
+      // console.log(this.cameraGroups);
     }
+    this.subscription = this.ser.subscribe('playersStatus', d => {
+      this.cameraOnboard = d
+    })
 
-    this.cameraStatus.socketEventWithNoFilter.subscribe({
-      next: (data: any) => {
-        // console.log('Socket received in camera tree', JSON.stringify(data, null, 2));
-      },
-    });
-    this.getMeta();
+    // this.cameraStatus.socketEventWithNoFilter.subscribe({
+    //   next: (data: any) => {
+    //     // console.log('Socket received in camera tree', JSON.stringify(data, null, 2));
+    //   },
+    // });
+
+
+    // console.log(this.cameraOnboard);
   }
-  // selectedCam() {
-  //   this.camForm.controls.camId.setValue(this.selectedCamera.cameraId);
-  //   this.camForm.controls.temCam.setValue(this.selectedCamera.cameraDescription);
-  //   // this.kichhoatControls()
+  onChange(tenCamera: any) {
+    let tam = [];
+    this.cameraOnboard.forEach(d => {
+      if (d.cameraId !== '')
+        tam.push(d.cameraId);
+    })
+    //   console.log(tam, tenCamera)
+    if (tam.includes(tenCamera))
+      return '#ff9900';//'#ff3300';//#000099';
+    else
+      return '#ffffff00';
+  }
 
-  // }
-  // kichhoat(name: string) {
-  //   switch (name) {
-  //     case 'hls':
-  //       return this.kich_hoat = this.selectedCamera.output.hls?.enable == 0 || this.selectedCamera.output.hls?.status == 2 ? true : false;
-  //     // this.huykichhoat = this.selectedCamera.output.hls.enable == 1 && this.selectedCamera.output.hls.status !== 2 ? true : false;
-  //   }
-
-  // }
-  // huykichhoat(name: string) {
-  //   switch (name) {
-  //     case 'hls':
-  //       return this.huy_kichhoat = this.selectedCamera.output.hls?.enable == 1 && this.selectedCamera.output.hls?.status !== 2 ? true : false;
-  //     // this.huykichhoat = this.selectedCamera.output.hls.enable == 1 && this.selectedCamera.output.hls.status !== 2 ? true : false;
-
-
-  //   }
-  // }
   ngOnDestroy(): void {
     this.cameraStatus.socketEventWithNoFilter.unsubscribe();
+    if (this.subscription)
+      this.subscription.unsubscribe();
 
   }
 
@@ -350,44 +347,90 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     }
   }
   async onActiveFile(cam: any) {
-    try {
-      await this.api.activateRecording(this.selectedCamera.cameraId, cam.codec, cam.recordType, cam.rate, cam.size);
-      await this.refreshCamera(this.selectedCamera.cameraId);
-      this.toastr.success('Kích hoạt dịch vụ recording thành công');
-    } catch {
-      this.toastr.error('Không kích hoạt được dịch vụ recording', 'Lỗi');
+    if (cam.code == '' || cam.recordType == '') {
+      this.toastr.info('Chưa nhập thông số để kích hoạt!');
+      this.modalHls = true;
     }
-    this.modalHls = false;
+    else {
+      try {
+        let res = await this.api.activateRecording(this.selectedCamera.cameraId, cam.codec, cam.recordType, cam.rate, cam.size);
+        if (res.code === 1) {
+          await this.refreshCamera(this.selectedCamera.cameraId);
+          this.toastr.success('Kích hoạt dịch vụ recording thành công');
+        } else
+          this.toastr.warning('Kích hoạt recording không thành công');
+      } catch {
+        this.toastr.error('Không kích hoạt được dịch vụ recording', 'Lỗi');
+      }
+      this.modalHls = false;
+    }
   }
   async onActiveHls(cam: any) {
-    try {
-      await this.api.activateHls(this.selectedCamera.cameraId, cam.codec, cam.restreamType);
-      await this.refreshCamera(this.selectedCamera.cameraId);
-      this.toastr.success('Kích hoạt dịch vụ HLS streaming thành công!');
-    } catch {
-      this.toastr.error('Không kích hoạt được dịch vụ HLS streaming', 'Lỗi');
+    //  console.log(cam)
+    if (cam.doc === '' || cam.restreamType == '') {
+      this.toastr.info('Chưa nhập thông số để kích hoạt!');
+      this.modalHls = true;
     }
-    this.modalHls = false;
+    else {
+      try {
+        let res = await this.api.activateHls(this.selectedCamera.cameraId, cam.codec, cam.restreamType);
+        if (res.code === 1) {
+          await this.refreshCamera(this.selectedCamera.cameraId);
+          this.toastr.success('Kích hoạt dịch vụ HLS streaming thành công!');
+
+        }
+        else
+          this.toastr.warning('Kích hoạt HLS streaming không thành công!');
+      } catch {
+        this.toastr.error('Không kích hoạt được dịch vụ HLS streaming', 'Lỗi');
+      }
+      this.modalHls = false;
+    }
+
   }
   async onActiveMjpeg(cam: any) {
-    try {
-      await this.api.activateMjpeg(this.selectedCamera.cameraId, cam.size);
-      await this.refreshCamera(this.selectedCamera.cameraId);
-      this.toastr.success('Kích hoạt dịch vụ mjpeg thành công');
-    } catch {
-      this.toastr.error('Không kích hoạt được dịch vụ mjpeg', 'Lỗi');
+    if (cam.size === '') {
+      this.toastr.info('Chưa nhập thông số để kích hoạt!');
+      this.modalHls = true;
     }
-    this.modalHls = false;
+    else {
+      try {
+        let res = await this.api.activateMjpeg(this.selectedCamera.cameraId, cam.size);
+        if (res.code == 1) {
+          await this.refreshCamera(this.selectedCamera.cameraId);
+          this.toastr.success('Kích hoạt dịch vụ mjpeg thành công');
+        }
+        else
+          this.toastr.warning('Kích hoạt mjpeg không thành công');
+      } catch {
+        this.toastr.error('Không kích hoạt được dịch vụ mjpeg', 'Lỗi');
+      }
+      this.modalHls = false;
+    }
   }
   async onActiveWs(cam: any) {
+
     try {
-      await this.api.activateWs(this.selectedCamera.cameraId);
-      await this.refreshCamera(this.selectedCamera.cameraId);
-      this.toastr.success('Kích hoạt dịch vụ WebSocket streaming thành công');
+      let res = await this.api.activateWs(this.selectedCamera.cameraId);
+      if (res.code == 1) {
+        await this.refreshCamera(this.selectedCamera.cameraId);
+        this.toastr.success('Kích hoạt dịch vụ WebSocket streaming thành công!');
+      } else
+        this.toastr.warning('Kích hoạt WebSocket không thành công');
     } catch {
       this.toastr.error('Không kích hoạt được dịch vụ WebSocket streaming', 'Lỗi');
     }
     this.modalHls = false;
+  }
+  async onActiveRtsp(cam: any) {
+    // try {
+    //   await this.api.ac(this.selectedCamera.cameraId, cam.size);
+    //   await this.refreshCamera(this.selectedCamera.cameraId);
+    //   this.toastr.success('Kích hoạt dịch vụ mjpeg thành công');
+    // } catch {
+    //   this.toastr.error('Không kích hoạt được dịch vụ mjpeg', 'Lỗi');
+    // }
+    // this.modalHls = false;
   }
   async deactivateService(serviceName: ServiceName) {
     switch (serviceName) {
@@ -489,28 +532,15 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         this.titleActive = 'Kích hoạt mjpeg';
         break;
       // case 'rtsp':
-      //   this.rtspDisable = true;
-      //   this.titleActive = 'Kích hoạt File';
-      //   break;  
+      //   // this.rtspDisable = true;
+      //   this.titleActive = 'Kích hoạt rtsp';
+      //   break;
       default:
         // this.hlsDisable = true;
         this.titleActive = 'Kích hoạt HLS';
         break;
     }
-    // if (this.chkVaitroQuyen('cam_update')) {
-    //   let tam = {
-    //     title: 'Kích hoạt camera(' + mode + ')',
-    //     data: e,
-    //     btn_title: 'Đồng ý',
-    //     shape: 'storage',
-    //     shapeTitle: 'wrench',
-    //     mode: mode
-    //   }
-    //   this.openDialog(CameraActiveComponent, tam);
-    // }
-    // else
-    //   this.ser.showWarn('Chưa được cấp quyền cập nhật camera!');
-    // });
+
   }
   onclickrestreamHLS(e) {
     this.codecOutHLS = e == 0 ? this.tamCodecOutPhu.filter(d => d.id == '0') : this.tamCodecOutPhu.filter(d => d.id == '1' || d.id == '2');
@@ -520,35 +550,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   }
   onchangeCodecHLS(e) { }
 
-  // openDialog(t: any, s: any) {
-  //   const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
-  //   dialogRef.afterClosed().subscribe(TheResult => {
-  //     this.dialogResult = TheResult;
-  //     console.log(TheResult)
-  //     if (t == CameraActiveComponent) {
-  //       if (this.dialogResult.length > 0) {
-  //         switch (s.mode) {
-  //           case 'file':
-  //             this.onActiveFile(this.dialogResult[0]);
-  //             break;
-  //           case 'hls':
-  //             this.onActiveHls(this.dialogResult[0]);
-  //             break;
-  //           case 'mjpeg':
-  //             this.onActiveMjpeg(this.dialogResult[0]);
-  //             break;
-  //           case 'ws':
-  //             this.onActiveWs(this.dialogResult[0]);
-  //             break;
-  //         }
-  //       }
-  //     }
-  //     // else if (t == XacnhanComponent) {
-  //     //   if (TheResult)
-  //     //     this.deleteServer(s);
-  //     // }
-  //   });
-  // }
+
   chkVaitroQuyen(q: string) {
     let str = this.auth.userRoles.find(x => x.permissionId === q);
     if (str)
@@ -563,6 +565,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         this.hlsDisable = false;
         this.mjpegDisable = false;
         this.webDisable = false
+        // this.rtspdisable = false;
         break;
       case 'ws':
         this.webDisable = true;
@@ -570,20 +573,30 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         this.hlsDisable = false;
         this.fileDisable = false;
         this.mjpegDisable = false;
+        //   this.rtspdisable = false;
         break;
       case 'mjpeg':
         this.mjpegDisable = true;
         // this.fileDisable = true;
         this.hlsDisable = false;
         this.fileDisable = false;
-        this.webDisable = false
+        this.webDisable = false;
+        this.rtspdisable = false;
         break;
       case 'hls':
         this.hlsDisable = true;
         this.webDisable = false;
         this.mjpegDisable = false;
         this.fileDisable = false;
+        //  this.rtspdisable = false;
         break;
+      //   case 'rtsp':
+      //     this.hlsDisable = false;
+      //     this.webDisable = false;
+      //     this.mjpegDisable = false;
+      //     this.fileDisable = false;
+      //  //   this.rtspdisable = true;
+      //     break;
     }
   }
   setData() {
@@ -612,11 +625,12 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       this.onActiveMjpeg(tam);
     }
     else if (this.webDisable) {
-      // tam = {
-
-      // }
       this.onActiveWs(tam);
     }
+    // else if (this.rtspdisable) {
+    //   tam = { restreamType: this.cameraForm.controls.RestreamTypeRtsp.value }
+    //   this.onActiveRtsp(tam);
+    // }
     // console.log(tam);
     // this.TheResult.push(tam);
   }

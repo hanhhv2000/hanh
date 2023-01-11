@@ -33,11 +33,12 @@ ul li {
 .flex-item-left {
     background-color: transparent;
     padding-top: 5px;
+    margin-left: 20px;
     /* font-size: 10px; */
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    flex: 80%;
+    flex: 70%;
     margin-top: 5px;
 }
 
@@ -67,32 +68,6 @@ ul li {
     -ms-text-size-adjust: 12px;
 }
 
-/* div.btn-group.btn-outline-primary.btn-icon {
-    min-width: 1.5rem !important;
-    height: 4vh !important;
-    margin: 0px;
-
-
-} */
-
-/* div.btn-group-overflow {
-    min-width: 1.5rem !important;
-    height: 4vh !important;
-}
-
-div.btn.dropdown-toggle {
-    min-width: 1.5rem !important;
-    height: 4vh !important;
-}
-
-div.flex-item-right {
-    min-width: 1.5rem !important;
-    height: 4vh !important;
-}*/
-
-/* div.flex-item-right:hover {
-    text-decoration: none;
-} */
 
 
 button.btn.dropdown-toggle {

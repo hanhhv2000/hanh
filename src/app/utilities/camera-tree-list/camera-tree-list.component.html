@@ -6,6 +6,7 @@
       <div>{{group.orgId}}</div>
       <clr-tree-node (dblclick)="ondblClick(camera);" *ngFor="let camera of group.cameras" draggable="true"
         (dragstart)="onDrag($event, camera)">
+        <clr-icon shape="star" class="is-solid" [ngStyle]="{'color': onChange(camera.cameraId)}"></clr-icon>
         <clr-icon shape="video-camera" [ngClass]="getHlsColorClass(camera)"></clr-icon>
         <div class="camera-name" [title]="camera.cameraId">{{camera.cameraId}}</div>
         <div class="status-wrapper">
@@ -21,58 +22,6 @@
     </clr-tree-node>
   </clr-tree>
 </div>
-<!-- <clr-modal [clrModalOpen]="modal" [clrModalSize]="'lg'" [clrModalClosable]="false" [clrModalStaticBackdrop]="true">
-  <div class="modal-title">
-    <span class="chu">
-      <cds-icon shape="video-camera" status="info" solid>
-      </cds-icon>&nbsp;Thông Tin Camera
-    </span>
-  </div>
-  <div class="modal-body"> -->
-<!-- <form clrForm [formGroup]="camForm" clrLayout="horizontal">
-    
-      <clr-input-container class="clr-col-12 clr-col-lg-12">
-        <label>Mã camera</label>
-        <input clrInput type="text" formControlName="camId" readonly />
-      </clr-input-container>
-      <clr-input-container class="clr-col-12 clr-col-lg-12">
-        <label>Tên camera</label>
-        <input clrInput type="text" formControlName="temCam" readonly />
-      </clr-input-container>
-
-      <div class="clr-row">
-     
-        <label>Dịch vụ</label>
-        
-        <div class="service-block">
-          <label>HLS restream</label>
-          <span class="service-status"></span>
-          <button class="btn btn-link btn-sm" (click)="activateService('hls')" *ngIf="kichhoat('hls')">
-            Kích hoạt
-          </button>
-          <button class="btn btn-link btn-sm" (click)="deactivateService('hls')" *ngIf="huykichhoat('hls')">
-            Hủy kích hoạt
-          </button>
-        </div>
-
-      
-      </div>
-      <clr-textarea-container class="clr-col-12 clr-col-lg-12">
-        <label>Link stream HLS</label>
-        <textarea clrTextarea formControlName="linkHls" readonly>{{linkHls}}</textarea>
-      </clr-textarea-container>
-      <clr-textarea-container class="clr-col-12 clr-col-lg-12">
-        <label>Link stream WebSocket</label>
-        <textarea clrTextarea formControlName="linkWs" readonly> {{linkWs}}</textarea>
-      </clr-textarea-container>
-    </form>
-  </div>
-  <div class="modal-footer">
-    <button type="button" class="btn btn-primary" (click)="modal = false">
-      close
-    </button>
-  </div>
-</clr-modal> -->
 
 <cds-modal size="lg" *ngIf="cameraModalVisible" (closeChange)="closeModal()">
   <cds-modal-header>
@@ -156,7 +105,7 @@
               <cds-icon shape="shield-x" solid></cds-icon> Hủy
             </button>
           </div>
-
+          <!-- 
           <div class="service-block" [ngClass]="getServiceBlockColorClass('rtsp')">
             <label><u>Rtsp</u></label>
             <span class="service-status">{{(selectedCamera.output.rtsp?.enable === 1 &&
@@ -169,7 +118,7 @@
               *ngIf="selectedCamera.output.rtsp?.enable && selectedCamera.output.rtsp?.status !== 2">
               <cds-icon shape="shield-x" solid></cds-icon> Hủy
             </button>
-          </div>
+          </div> -->
 
           <div class="service-block" [ngClass]="getServiceBlockColorClass('ws')">
             <label><u>WebSocket</u></label>
@@ -254,7 +203,6 @@
         </clr-input-container>
       </div>
       <div class="clr-row" style="height: 65px;" *ngIf="fileDisable">
-
         <clr-input-container class="clr-col-12 clr-col-md-6">
           <label for="rateOutFile">Rate</label>
           <select clrInput name="rateOutFile" formControlName="rateOutFile">
@@ -269,7 +217,6 @@
               {{item.value}}
           </select>
         </clr-input-container>
-
       </div>
       <div class="clr-row" style="height: 65px;" *ngIf="mjpegDisable">
         <clr-input-container class="clr-col-12 clr-col-md-12">
@@ -280,6 +227,15 @@
           </select>
         </clr-input-container>
       </div>
+      <!-- <div class="clr-row" style="height: 65px;" *ngIf="rtspdisable">
+        <clr-input-container class="clr-col-12 clr-col-md-12">
+          <label for="RestreamTypeRtsp">RestreamType</label>
+          <select clrInput name="RestreamTypeRtsp" formControlName="RestreamTypeRtsp">
+            <option *ngFor="let item of RtspRestreamTypes; let i = index" [value]="item.id">
+              {{item.value}}
+          </select>
+        </clr-input-container>
+      </div> -->
       <div class="clr-row" style="height: 65px;" *ngIf="webDisable">
         <clr-input-container class="clr-col-12 clr-col-md-12">
           <label for="codecOutWeb">Codec</label>
