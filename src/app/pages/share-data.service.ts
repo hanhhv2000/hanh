@@ -172,6 +172,7 @@ export class ShareDataService {
       }
       this.popups.push(item);
     }
+    console.log(this.popups, baseUrl + '/preset-popup' + '?id= popup_0,' + 'popup_0,' + params);
   }
 
 }

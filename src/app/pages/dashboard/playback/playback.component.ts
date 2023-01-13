@@ -131,6 +131,7 @@ export class PlaybackComponent implements OnInit {
     this.GridResize();
     this.EventBtnGroup();
     this.receiveCamDoubleClick();
+    this.ser.transferData('playersStatus', '');
   }
   ngAfterViewInit() {
     // this.refresh_size();

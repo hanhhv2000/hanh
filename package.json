@@ -105,7 +105,7 @@
   "chromium-args": "--enable-spell-checking --child-clean-exit --enable-webgl --ignore-gpu-blacklist --disable-pinch --max-active-webgl-contexts=32 --enable-experimental-web-platform-features --memory-pressure-off",
   "build": {
     "nwVersion": "0.18.7",
-    "nwFlavor": "normal",
+    "nwFlavor": "sdk",
     "packed": true,
     "files": [
       "**/*"

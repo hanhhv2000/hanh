@@ -24,12 +24,16 @@ export class DashboardComponent implements AfterViewInit, OnInit {
     console.log('Dashboard component constructor');
     this.subscription = this.ser.currentSig.subscribe(msg => {
       this.sig = msg
-      console.log(this.sig.signal);
+      //  console.log(this.sig.signal);
       if (this.sig.signal) {
         this.downloadingFile = false;
       }
-      console.log(this.downloadingFile);
+      // console.log(this.downloadingFile);
     });
+    this.subscription = this.ser.subscribe('resizeSignal', d => {
+      if (d)
+        this.downloadingFile = false;
+    })
 
   }
 

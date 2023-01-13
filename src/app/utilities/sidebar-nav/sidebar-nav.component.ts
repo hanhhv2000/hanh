@@ -125,6 +125,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     // console.log('sidebarExpandedGroupCount: ' + this.sidebarExpandedGroupCount);
     this.calculateSidebarHeight();
     this.calculateGroupHeight();
+    this.trans_sig_button(true);
     //}
   }
 

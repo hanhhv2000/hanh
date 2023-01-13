@@ -29,3 +29,29 @@ label.clr-control-label {
 clr-radio-wrapper>input[type="radio"] {
     font-size: 9px !important;
 }
+
+:host::ng-deep div .signpost-content-header {
+    bottom: 130px !important;
+}
+
+:host::ng-deep clr-radio-container {
+    margin-top: 0px !important;
+}
+
+:host::ng-deep div.signpost-content-body {
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+}
+
+:host::ng-deep h6 {
+    display: block;
+    font-size: 1em;
+    margin: 0;
+    /* margin-top: 0;
+    margin-bottom: 0.33em;
+    margin-left: 0;
+    margin-right: 0; */
+    font-weight: bold;
+    color: #48d4f7;
+    /* text-decoration-line: underline; */
+}

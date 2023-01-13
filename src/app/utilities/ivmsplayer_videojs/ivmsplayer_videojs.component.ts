@@ -35,6 +35,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   @Input() kieuLuong: boolean;
   statusModel: any = [];
   statusLuong: any = [];
+  kieuDichVu: any = [];
   //LIBRAY SETUP
   private canvas
   private html5Video
@@ -119,6 +120,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   }
   ngOnInit(): void {
     this.setDefaultInput();
+    this.kieuDichVu = this.kieu;
     switch (this.mode) {
       case '1': this.statusModel = 1; break;
       case '2': this.statusModel = 2; break;
@@ -127,9 +129,14 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     switch (this.modeLuong) {
       case '0': this.statusLuong = 0; break;
       // case '2': this.statusModel = 2; break;
-      default: this.statusLuong = 1; break;
+      default:
+        this.statusLuong = 1;
+        this.kieu.rtsp = false;
+        this.kieu.mjpeg = false;
+        this.statusModel = 0;
+        break;
     }
-    console.log(this.modeLuong)
+    // console.log(this.modeLuong)
   }
   setDefaultInput() {
     if (this.config.autoPlay == null)
@@ -1165,7 +1172,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     this.downloadVideo.emit(`${this.config.videoID}`);
   }
   changeMode() {
-    console.log(this.statusModel);
+    //console.log(this.statusModel);
     let tam: any;
     switch (this.statusModel) {
       case 1:
@@ -1184,11 +1191,17 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     switch (this.statusLuong) {
       case 0:
         tam = 'chinh';
+        this.kieu.mjpeg = this.kieuDichVu.mjpeg;
+        this.kieu.rtsp = this.kieuDichVu.rtsp;
         break;
       default:
-        tam = 'phu'
+        tam = 'phu';
+        this.kieu.rtsp = false;
+        this.kieu.mjpeg = false;
+        this.statusModel = 0;
+        break;
     }
-    // console.log(tam);
+    //  console.log(this.kieu);
     this.stream.emit(tam);
   }
 }

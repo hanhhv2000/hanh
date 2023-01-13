@@ -7,7 +7,7 @@
         </abbr></span>
       {{config.videoName}}</span>
     <span [class]="config.videoID + '-player-codec-txt'">
-      {{config.codec}} - {{config.service}} &nbsp; {{config.restream}} </span>
+      {{config.service}} - {{config.codec}} &nbsp; {{config.restream}} </span>
     <!-- <span [class]="config.videoID + '-player-codec-txt'">
       {{config.restream}}</span> -->
     <div [class]="config.videoID + '-player-zoom-btns'">
@@ -22,8 +22,10 @@
           </clr-icon>
         </button>
         <clr-signpost-content [clrPosition]="'left-bottom'" *clrIfOpen>
-          <clr-radio-container style="font-size: 10px;">
-            <label>Chọn dịch vụ</label>
+          <h6>Chọn dịch vụ</h6>
+          <hr style="text-align:left;margin-left:0; margin-top: 0px; margin-bottom: 0px;">
+          <clr-radio-container style="font-size: 11px;">
+            <!-- <label style="color: #ff9900;"><u>Chọn dịch vụ</u></label> -->
             <clr-radio-wrapper *ngIf="kieu.hls">
               <input type="radio" clrRadio name="option" [value]="0" [(ngModel)]="statusModel"
                 (change)="changeMode()" />
@@ -31,17 +33,15 @@
             </clr-radio-wrapper>
             <clr-radio-wrapper *ngIf="kieu.rtsp">
               <input type="radio" clrRadio name="option" [value]="1" [(ngModel)]="statusModel"
-                (change)="changeMode()" />
+                (change)="changeMode();" />
               <label>RTSP</label>
             </clr-radio-wrapper>
             <clr-radio-wrapper *ngIf="kieu.mjpeg">
               <input type="radio" clrRadio name="option" [value]="2" [(ngModel)]="statusModel"
-                (change)="changeMode()" />
+                (change)="changeMode();" />
               <label>MJPEG</label>
             </clr-radio-wrapper>
           </clr-radio-container>
-
-
         </clr-signpost-content>
       </clr-signpost>
     </div>
@@ -53,8 +53,10 @@
           </clr-icon>
         </button>
         <clr-signpost-content [clrPosition]="'left-bottom'" *clrIfOpen>
+          <h6>Chọn luồng</h6>
+          <hr style="text-align:left;margin-left:0; margin-top: 0px; margin-bottom: 0px;">
           <clr-radio-container>
-            <label>Chọn luồng:</label>
+            <!-- <label style="color: #ff9900;"><u>Chọn luồng:</u></label> -->
             <clr-radio-wrapper>
               <input type="radio" clrRadio name="opt" [value]="0" [(ngModel)]="statusLuong"
                 (change)="changeStream();" />

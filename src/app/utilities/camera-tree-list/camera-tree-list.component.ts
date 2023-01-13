@@ -139,10 +139,14 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   }
   onChange(tenCamera: any) {
     let tam = [];
-    this.cameraOnboard.forEach(d => {
-      if (d.cameraId !== '')
-        tam.push(d.cameraId);
-    })
+    if (this.cameraOnboard.length === 0)
+      return '#ffffff00';
+    else {
+      this.cameraOnboard.forEach(d => {
+        if (d.cameraId !== '')
+          tam.push(d.cameraId);
+      })
+    }
     //   console.log(tam, tenCamera)
     if (tam.includes(tenCamera))
       return '#ff9900';//'#ff3300';//#000099';
@@ -151,7 +155,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   }
 
   ngOnDestroy(): void {
-    this.cameraStatus.socketEventWithNoFilter.unsubscribe();
+    // this.cameraStatus.socketEventWithNoFilter.unsubscribe();
     if (this.subscription)
       this.subscription.unsubscribe();
 

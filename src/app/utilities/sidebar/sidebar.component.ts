@@ -195,6 +195,7 @@ export class SidebarComponent implements OnInit {
     // console.log(this.shared.layoutConfigCam);
     // this.ser.currentDetail.next(new_data);
     this.ser.transferData('Layout', new_data);
+    this.ser.transferData('playersStatus', '');
     // this.ser.changeDetail(new_data);
 
   }

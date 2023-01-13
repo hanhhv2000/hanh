@@ -164,6 +164,7 @@ export class SidebarCamComponent implements OnInit {
       }
     }
     this.ser.transferData('Layout', new_data);
+    this.ser.transferData('playersStatus', '');
   }
   onMouseDown(e: MouseEvent) {
     if (e.detail > 1) e.preventDefault();

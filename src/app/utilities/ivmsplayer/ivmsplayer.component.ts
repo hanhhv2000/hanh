@@ -1,6 +1,6 @@
 /// <reference types="@types/dom-mediacapture-record" />
 
-import { Component, ElementRef, Input, OnInit, NgZone, Output, EventEmitter } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, NgZone, Output, EventEmitter, SimpleChanges } from '@angular/core';
 import { setupCanvas } from '../../../assets/web-gl-render.js';
 import { bind, getFps, rendererClear } from '../../../assets/wcjs-render.js';
 import * as moment from 'moment';
@@ -31,11 +31,12 @@ export class IvmsplayerComponent implements OnInit {
     restream: string
   };
   @Input() mode: string;
-  @Input() modeLuong: boolean;
+  @Input() modeLuong: any;
   @Input() kieu: any;
   @Input() kieuLuong: any;
   statusModel: any = [];
   statusLuong: any = [];
+  kieuDichVu: any = [];
 
   //LIBRAY SETUP
   private panzoom
@@ -124,15 +125,23 @@ export class IvmsplayerComponent implements OnInit {
   }
   ngOnInit(): void {
     this.setDefaultInput();
+    this.kieuDichVu = this.kieu;
+    // console.log('start: ' + this.mode, this.modeLuong);
     switch (this.mode) {
       case '1': this.statusModel = 1; break;
       case '2': this.statusModel = 2; break;
-      default: this.statusModel = 0;
+      default: this.statusModel = 0; break;
     }
-    switch (this.kieuLuong) {
-      case '1': this.statusLuong = 1; break;
+    switch (this.modeLuong) {
+      case '0':
+        this.statusLuong = 0;
+        break;
       // case '2': this.statusModel = 2; break;
-      default: this.statusLuong = 0;
+      default: this.statusLuong = 1;
+        this.kieu.rtsp = false;
+        this.kieu.mjpeg = false;
+        this.statusModel = 0;
+        break;
     }
     // console.log(this.kieu);
   }
@@ -1270,7 +1279,7 @@ export class IvmsplayerComponent implements OnInit {
   //   console.log(this.luong);
   // }
   changeMode() {
-    console.log(this.statusModel);
+    // console.log(this.statusModel);
     let tam: any;
     switch (this.statusModel) {
       case 1:
@@ -1287,14 +1296,52 @@ export class IvmsplayerComponent implements OnInit {
   }
   changeStream() {
     let tam: any;
+    console.log(this.statusLuong);
     switch (this.statusLuong) {
-      case 1:
+      case 0:
         tam = 'chinh';
+        this.kieu.mjpeg = this.kieuDichVu.mjpeg;
+        this.kieu.rtsp = this.kieuDichVu.rtsp;
         break;
-      default:
+      case 1:
         tam = 'phu';
+        this.kieu.rtsp = false;
+        this.kieu.mjpeg = false;
+        this.statusModel = 0;
+        break;
     }
+    //   console.log(tam);
     this.stream.emit(tam);
+  }
+
+  // ngOnChanges(changes: SimpleChanges) {
+  //   for (let property in changes) {
+  //     if (property === 'modeLuong') {
+  //       console.log('Previous:', changes[property].previousValue);
+  //       console.log('Current:', changes[property].currentValue);
+  //       console.log('FirstChange:', changes[property].firstChange);
+  //       // this.checked = changes[property].currentValue == 'mở' ? true : false;
+  //       this.modeLuong = changes[property].currentValue;
+  //       // if (this.setRole.length > 0)
+  //       //   setTimeout(() => {
+  //       this.changeLuong(this.modeLuong);
+  //       //   }, 200);
+
+  //     }
+  //   }
+  // }
+  changeLuong(luong) {
+    switch (luong) {
+      case '0':
+        this.statusLuong = 0;
+        break;
+      // case '2': this.statusModel = 2; break;
+      default: this.statusLuong = 1;
+        this.kieu.rtsp = false;
+        this.kieu.mjpeg = false;
+        this.statusModel = 0;
+        break;
+    }
   }
 
 }
