@@ -13,7 +13,7 @@ header .header-nav .nav-link:last-of-type::after {
 }
 
 header .header-nav .nav-link.active {
-  background-color: #333a3e;
+  background-color: #33383e;
 }
 
 header .header-nav .nav-link:hover {

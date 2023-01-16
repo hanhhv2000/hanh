@@ -1,8 +1,10 @@
 import { Injectable } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { BehaviorSubject, filter, map, Subject, Subscription } from 'rxjs';
 import { change_icon, dTimeVideo, fileCamList, resize_scr, ShareData, share_layoutConfigCam, spiner_sig, userInformation, video } from '../pages/share-data';
+import { AppConfigService } from '../services/app-config.service';
 
 interface MessageInfor {
   type: string;
@@ -97,7 +99,7 @@ export class ShareDataService {
   currenttinhieu = this.detailTinhieu.asObservable();
   currentPreset = this.detailPreset.asObservable();
   //currentDetail = new Subject();
-  constructor(private toast: ToastrService) { }
+  constructor(private toast: ToastrService, private router: Router, private globalConfig: AppConfigService) { }
 
   //private layoutConfigCam = new <ShareData>this.sharedData
   changeDetail(sharedData: share_layoutConfigCam) {
@@ -151,8 +153,8 @@ export class ShareDataService {
     let check = true
     Object.keys(form.controls).forEach(key => {
       // debugger;
-      // console.log(key)
-      // console.log(form.controls[key].invalid)
+      console.log(key)
+      console.log(form.controls[key].invalid)
       if (form.controls[key].invalid)
         check = false
     });
@@ -160,19 +162,26 @@ export class ShareDataService {
   }
   async loadExtraWindows(wd: Window, data) {
 
-    let parsedUrl = new URL(wd.location.href);
-    let baseUrl = parsedUrl.origin;
+    let parsedUrl = this.router.url;//new URL(wd.location.href);
+    let baseUrl = this.router.url;// parsedUrl.origin;
     let params = 'scrollbars=no,resizable=no,status=no,location=no,toolbar=no,menubar=no,width=600,height=300,left=100,top=100';
     for (let i = 0; i < 1; ++i) {
       let id = 'popup_' + i
       await localStorage.setItem(id, JSON.stringify(data))
-      let item = {
-        id: 'popup_' + i,
-        popup_window: open(baseUrl + '/preset-popup' + '?id=' + id, id, params)
-      }
+      let item;
+      if (this.globalConfig.isProd)
+        item = {
+          id: 'popup_' + i,
+          popup_window: open(baseUrl + '/dist-ng/index.html', id, params)
+        }
+      else
+        item = {
+          id: 'popup_' + i,
+          popup_window: open(baseUrl + '/preset-popup' + '?id=' + id, id, params)
+        }
       this.popups.push(item);
     }
-    console.log(this.popups, baseUrl + '/preset-popup' + '?id= popup_0,' + 'popup_0,' + params);
+    // console.log(this.popups, baseUrl + '/preset-popup' + '?id= popup_0,' + 'popup_0,' + params);
   }
 
 }

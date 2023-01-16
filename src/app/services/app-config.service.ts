@@ -11,7 +11,7 @@ export class AppConfigService {
   appTitle: string;
   customerName: string;
   primaryColor: string;
-
+  isProd: boolean;
   load() {
     return new Promise((resolve, reject) => {
       const req = new XMLHttpRequest();
@@ -25,6 +25,7 @@ export class AppConfigService {
         this.appTitle = config.appTitle;
         this.customerName = config.customerName;
         this.primaryColor = config.primaryColor;
+        this.isProd = config.isProd;
         resolve(this);
       };
       req.send();

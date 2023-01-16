@@ -1,6 +1,7 @@
 import { Component, ElementRef, OnInit, QueryList, ViewChildren } from '@angular/core';
 import { GridsterConfig, GridsterItem, GridType } from 'angular-gridster2';
 import { ApiService } from 'src/app/services/api.service';
+import { AppConfigService } from 'src/app/services/app-config.service';
 import { share_layoutConfigCam } from '../share-data';
 //import { Style } from 'util';
 import { ShareDataService } from '../share-data.service';
@@ -59,7 +60,7 @@ export class PresetPopupComponent implements OnInit {
     // compactType: 'none'
   };
   // popups: any = [];
-  constructor(private share: ShareDataService, private api: ApiService, private toast: ShareDataService) { }
+  constructor(private globalConfig: AppConfigService, private share: ShareDataService, private api: ApiService, private toast: ShareDataService) { }
 
   ngOnInit(): void {
     let self = this;
@@ -70,10 +71,15 @@ export class PresetPopupComponent implements OnInit {
       }
       win.close(true);
     })
-    this.setUpData();
+    if (this.globalConfig.isProd)
+      this.setUpDataProd();
+    else
+      this.setUpDataDev();
+
     this.box = this.grdCam.first.nativeElement;
   }
-  async setUpData() {
+
+  async setUpDataDev() {
     let queryString = window.location.search;
     let urlParams = new URLSearchParams(queryString);
     try {
@@ -87,6 +93,27 @@ export class PresetPopupComponent implements OnInit {
     } catch (error) {
       console.log(error)
     }
+  }
+
+  async setUpDataProd() {
+    return new Promise((resolve, reject) => {
+      try {
+        for (const [key, value] of Object.entries(localStorage)) {
+          if (key.includes('popup'))
+            this.popup_id = key
+          this.popup_data = value
+          this.onClearPreset();
+          let tam = JSON.parse(this.popup_data);
+          //setTimeout(() => {
+          this.GridData(tam);
+          console.log(this.popup_data)
+        }
+        resolve(true)
+      } catch (error) {
+        reject(false)
+      }
+    });
+
   }
   GridData(datashare: share_layoutConfigCam) {
     console.log(datashare);

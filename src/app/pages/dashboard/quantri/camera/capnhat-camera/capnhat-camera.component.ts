@@ -167,10 +167,10 @@ export class CapnhatCameraComponent implements OnInit {
       checkFILE: ['', []],
       restreamFILE: ['', []],
       codecOutFILE: ['', []],
-      interval: ['', [Validators.required, Validators.maxLength(45),]],
+      interval: ['', [Validators.maxLength(5),]],
       rateOutFile: ['', []],
       sizeOutFile: ['', []],
-      typeOutFile: ['', [Validators.required]],
+      typeOutFile: ['', []],
 
       checkMJPEG: ['', []],
       sizeOutMjpeg: ['', []],
@@ -437,7 +437,7 @@ export class CapnhatCameraComponent implements OnInit {
           enable: this.signUpForm.controls.checkFILE.value == true ? 1 : 0,
           config: {
             codec: this.signUpForm.controls.codecOutFILE.value == 1 ? 'H264' : 2 ? 'H265' : '',    // Postman: Get meta by id "VideoCodecs"
-            interval: this.signUpForm.controls.interval.value > 0 ? parseInt(this.signUpForm.controls.interval.value) : 0,           // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
+            interval: this.signUpForm.controls.interval.value > 0 ? parseInt(this.signUpForm.controls.interval.value) : 300,           // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
             rate: this.signUpForm.controls.rateOutFile.value,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
             size: this.signUpForm.controls.sizeOutFile.value,
             fileType: this.signUpForm.controls.typeOutFile.value,                // loại file, tạm thời chưa có tác dụng, mặc định = "mp4"
@@ -480,7 +480,7 @@ export class CapnhatCameraComponent implements OnInit {
     //   body.ptz.enable = 0;
     // let url = this.apiService.API_HOST + this.apiService.apiLists.createCamera;
     // console.log(this.signUpForm.controls.Nhom.value);
-    console.log('body', body, this.signUpForm.controls.luongPhu.value);
+    console.log('body:', body);
     let res: any;
     if (!this.ser.checkIfAllControlsAreValid(this.signUpForm)) {
       this.ser.showInfo("Vui lòng kiểm tra dữ liệu đã nhập !");

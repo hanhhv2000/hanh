@@ -106,7 +106,7 @@
   "build": {
     "nwVersion": "0.18.7",
     "nwFlavor": "sdk",
-    "packed": true,
+    "packed": false,
     "files": [
       "**/*"
     ],

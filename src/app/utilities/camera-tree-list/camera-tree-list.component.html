@@ -2,7 +2,8 @@
   <clr-tree>
     <clr-tree-node *ngFor="let group of cameraGroups" [(clrExpanded)]="group.expanded"
       (clrExpandedChange)="nodeExpandedChange($event, group.orgId)" (click)="onNodeClick($event, group.orgId)">
-      <clr-icon shape="organization"></clr-icon>
+      <clr-icon shape="folder" class="is-solid is-warning" *ngIf="!group.expanded"></clr-icon>
+      <clr-icon shape="folder-open" class="is-solid is-warning" *ngIf="group.expanded"></clr-icon>
       <div>{{group.orgId}}</div>
       <clr-tree-node (dblclick)="ondblClick(camera);" *ngFor="let camera of group.cameras" draggable="true"
         (dragstart)="onDrag($event, camera)">

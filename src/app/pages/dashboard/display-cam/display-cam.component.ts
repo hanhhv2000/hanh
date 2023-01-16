@@ -18,6 +18,8 @@ import { IvmsplayerComponent } from 'src/app/utilities/ivmsplayer/ivmsplayer.com
 import { ClrDialogService } from 'clr-dialog';
 import { RecursiveTreeNodeModel } from '@clr/angular/data/tree-view/models/recursive-tree-node.model';
 import { IvmsplayerVideoJSComponent } from 'src/app/utilities/ivmsplayer_videojs/ivmsplayer_videojs.component';
+import { Router } from '@angular/router';
+import { AppConfigService } from 'src/app/services/app-config.service';
 
 //import {Ivms}
 
@@ -99,14 +101,19 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   ];
   constructor(
     // private router: Router,
+    private globalConfig: AppConfigService,
     private ser: ShareDataService,
     private toast: ToastrService,
     private auth: AuthService,
     private api: ApiService,
     private dialog: DialogService,
     private ccid: CamStatusManagerService,
-    private _clrDialogService: ClrDialogService
+    private _clrDialogService: ClrDialogService,
+    private router: Router
   ) {
+
+
+
     this.config = {
       placment: 'br',
       effect: 'mfb-zoomin',
@@ -121,6 +128,8 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     //   itemResizeCallback: this.itemResize.bind(this),
     //  // gridType: 'scrollHorizontal'
     // };
+
+
   }
   sharedData: share_layoutConfigCam = null;
   subscription: Subscription;
@@ -206,30 +215,65 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   // ]
 
   ngOnInit() {
-    window.display_cam_global_this = this;
-    this.ccid.socketEventWithFilter.subscribe(data => {
-      //  console.log('cam trả về : ' + data);
-      // let t = '';
-      // console.log(data['value'].cameraId + '-play-btn');
-      // if (data['service'] === 'HLS')
-      //   t = data['service'].hls['status'];
-      // else
-      //   t = data['value'].rtsp['status'];
+    if (this.globalConfig.isProd) {
+      let checkIfThisIsPopup = false
+      for (const [key, value] of Object.entries(localStorage)) {
+        if (key.includes('popup')) {
+          checkIfThisIsPopup = true; break;
+        }
+      }
+      if (checkIfThisIsPopup)
+        this.router.navigate(['/preset-popup'])
 
-      // if (t === '1' && data['service'] === 'HLS') {
-      //   // let nodebtn = document.getElementsByClassName(data['value'].cameraId + '-play-btn');
-      //   // console.log(nodebtn);
-      //   this.listOfPlayers.forEach(player => {
-      //     console.log(player['config'].videoID);
-      //     if (data['value'].cameraId === player['config'].videoID) {
-      //       player.restartPlayer();
-      //       console.log('đã restart luồng : ' + player['config'].videoID + '-' + player['config'].url);
-      //     }
-      //   });
-      // }
-      // this.IvmsPlayer.restartPlayer();
-    });
+      window.display_cam_global_this = this;
+      this.ccid.socketEventWithFilter.subscribe(data => {
+        //  console.log('cam trả về : ' + data);
+        // let t = '';
+        // console.log(data['value'].cameraId + '-play-btn');
+        // if (data['service'] === 'HLS')
+        //   t = data['service'].hls['status'];
+        // else
+        //   t = data['value'].rtsp['status'];
 
+        // if (t === '1' && data['service'] === 'HLS') {
+        //   // let nodebtn = document.getElementsByClassName(data['value'].cameraId + '-play-btn');
+        //   // console.log(nodebtn);
+        //   this.listOfPlayers.forEach(player => {
+        //     console.log(player['config'].videoID);
+        //     if (data['value'].cameraId === player['config'].videoID) {
+        //       player.restartPlayer();
+        //       console.log('đã restart luồng : ' + player['config'].videoID + '-' + player['config'].url);
+        //     }
+        //   });
+        // }
+        // this.IvmsPlayer.restartPlayer();
+      });
+    }
+    else {
+      window.display_cam_global_this = this;
+      this.ccid.socketEventWithFilter.subscribe(data => {
+        //  console.log('cam trả về : ' + data);
+        // let t = '';
+        // console.log(data['value'].cameraId + '-play-btn');
+        // if (data['service'] === 'HLS')
+        //   t = data['service'].hls['status'];
+        // else
+        //   t = data['value'].rtsp['status'];
+
+        // if (t === '1' && data['service'] === 'HLS') {
+        //   // let nodebtn = document.getElementsByClassName(data['value'].cameraId + '-play-btn');
+        //   // console.log(nodebtn);
+        //   this.listOfPlayers.forEach(player => {
+        //     console.log(player['config'].videoID);
+        //     if (data['value'].cameraId === player['config'].videoID) {
+        //       player.restartPlayer();
+        //       console.log('đã restart luồng : ' + player['config'].videoID + '-' + player['config'].url);
+        //     }
+        //   });
+        // }
+        // this.IvmsPlayer.restartPlayer();
+      });
+    }
   }
   ngAfterViewInit() {
     //  console.log(`Current route: ${this.router.url}`);
@@ -763,10 +807,15 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
 
   }
   ngOnDestroy() {
-    if (this.subscription) {
-      this.subscription.unsubscribe();
+    try {
+      if (this.subscription) {
+        this.subscription.unsubscribe();
+      }
+      // this.ccid.socketEventWithFilter.unsubscribe();
+    } catch (error) {
+
     }
-    // this.ccid.socketEventWithFilter.unsubscribe();
+
   }
   layoutmodalHit(element) {
     console.log(element);
@@ -835,7 +884,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       });
     } else {
       var item = JSON.parse(ev.dataTransfer.getData("item"));
-      //  console.log(item);
+      console.log(item);
       let resultCheck = this.checkLiveLink(item);
       if (resultCheck === 'not') {
         this.toast.info('Camera chưa kích hoạt!');
@@ -938,7 +987,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     // return this.dataPlayer[idx].ouput[service].enable;
   }
   addItem(item, index, model) {
-    console.log('luong:' + this.luong[index], this.modeluong);
+    //   console.log('luong:' + this.luong[index], this.modeluong);
     let url_link: string = '';
     let codec: string = '';
     let luongCamera: string = '';
