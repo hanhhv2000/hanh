@@ -99,15 +99,16 @@ export class PresetPopupComponent implements OnInit {
     return new Promise((resolve, reject) => {
       try {
         for (const [key, value] of Object.entries(localStorage)) {
-          if (key.includes('popup'))
+          if (key.includes('popup')) {
             this.popup_id = key
-          this.popup_data = value
-          this.onClearPreset();
-          let tam = JSON.parse(this.popup_data);
-          //setTimeout(() => {
-          this.GridData(tam);
-          console.log(this.popup_data)
+            this.popup_data = value
+          }
         }
+        this.onClearPreset();
+        let tam = JSON.parse(this.popup_data);
+        //setTimeout(() => {
+        this.GridData(tam);
+        console.log(this.popup_data)
         resolve(true)
       } catch (error) {
         reject(false)

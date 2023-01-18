@@ -1,10 +1,15 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule, ExtraOptions } from '@angular/router';
+import { HomeComponent } from './home/home.component';
 import { LoginComponent } from './pages/login/login.component';
 import { PresetPopupComponent } from './pages/preset-popup/preset-popup.component';
 import { RouteGuardService } from './services/route-guard.service';
 
 const routes: Routes = [
+  {
+    path: 'home',
+    component: HomeComponent,
+  },
   {
     path: 'login',
     component: LoginComponent,
@@ -19,8 +24,8 @@ const routes: Routes = [
     path: 'dashboard',
     loadChildren: () => import('./pages/dashboard/dashboard.module').then(m => m.DashboardModule),
   },
-  { path: '', redirectTo: 'dashboard/display-cam', pathMatch: 'full' },
-  { path: '**', redirectTo: 'dashboard/display-cam' },
+  { path: '', redirectTo: 'home', pathMatch: 'full' },
+  { path: '**', redirectTo: 'home' },
 ];
 const config: ExtraOptions = {
   useHash: false,

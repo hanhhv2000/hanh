@@ -130,6 +130,7 @@ export class IvmsplayerComponent implements OnInit {
     switch (this.mode) {
       case '1': this.statusModel = 1; break;
       case '2': this.statusModel = 2; break;
+      case '3': this.statusModel = 3; break;
       default: this.statusModel = 0; break;
     }
     switch (this.modeLuong) {
@@ -140,6 +141,7 @@ export class IvmsplayerComponent implements OnInit {
       default: this.statusLuong = 1;
         this.kieu.rtsp = false;
         this.kieu.mjpeg = false;
+        this.kieu.ws = false;
         this.statusModel = 0;
         break;
     }
@@ -288,7 +290,7 @@ export class IvmsplayerComponent implements OnInit {
       height: 18px;  
       z-index: 9999;
       position: absolute;
-      top: 10%;
+      top: 8%;
       right: 5px;
       color: whitesmoke;
       cursor: pointer; 
@@ -1287,6 +1289,9 @@ export class IvmsplayerComponent implements OnInit {
         break;
       case 2:
         tam = 'mjpeg';
+        break;
+      case 3:
+        tam = 'ws';
         break;
       default:
         tam = 'hls'

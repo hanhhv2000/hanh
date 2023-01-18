@@ -161,14 +161,13 @@ export class ShareDataService {
     return check;
   }
   async loadExtraWindows(wd: Window, data) {
-
-    let parsedUrl = this.router.url;//new URL(wd.location.href);
-    let baseUrl = this.router.url;// parsedUrl.origin;
+    let parsedUrl = new URL(wd.location.href);
+    let baseUrl = parsedUrl.origin;
     let params = 'scrollbars=no,resizable=no,status=no,location=no,toolbar=no,menubar=no,width=600,height=300,left=100,top=100';
     for (let i = 0; i < 1; ++i) {
       let id = 'popup_' + i
       await localStorage.setItem(id, JSON.stringify(data))
-      let item;
+      let item = null;
       if (this.globalConfig.isProd)
         item = {
           id: 'popup_' + i,
@@ -181,7 +180,6 @@ export class ShareDataService {
         }
       this.popups.push(item);
     }
-    // console.log(this.popups, baseUrl + '/preset-popup' + '?id= popup_0,' + 'popup_0,' + params);
   }
 
 }

@@ -71,7 +71,7 @@ export class SidebarComponent implements OnInit {
         this.trans_sig_pin(true);
       }
 
-      console.log(res.data);
+      //  console.log(res.data);
     }
     catch (err) {
       this.toast.error('Lỗi load data: ' + err, 'Lỗi', {

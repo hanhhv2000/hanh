@@ -142,7 +142,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     this.ser.transferData('resizeSignal', sig);
   }
   on_click(e: any) {
-    // console.log(e.target.className);
+    console.log(e.target.className);
     //  setTimeout(() => {
     if (this.prst)
       this.ser.transferData('resizeSignalLive', true);

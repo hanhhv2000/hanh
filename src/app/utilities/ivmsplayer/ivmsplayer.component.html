@@ -40,6 +40,11 @@
                 (change)="changeMode()" />
               <label>MJPEG</label>
             </clr-radio-wrapper>
+            <clr-radio-wrapper *ngIf="kieu.ws">
+              <input type="radio" clrRadio name="option" [value]="3" [(ngModel)]="statusModel"
+                (change)="changeMode()" />
+              <label>WEBSOCKET</label>
+            </clr-radio-wrapper>
           </clr-radio-container>
         </clr-signpost-content>
       </clr-signpost>

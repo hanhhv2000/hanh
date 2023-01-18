@@ -31,6 +31,7 @@ import { ToastrModule } from 'ngx-toastr';
 import { AutofocusDirective } from './pages/autofocus.directive';
 import { PresetPopupComponent } from './pages/preset-popup/preset-popup.component';
 import { GridsterModule } from 'angular-gridster2';
+import { HomeComponent } from './home/home.component';
 
 // import { CameraActiveComponent } from './utilities/modal/camera-active/camera-active.component';
 //import { CamidshowComponent } from './pages/camidshow/camidshow.component';
@@ -46,7 +47,8 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     AppComponent,
     LoginComponent,
     AutofocusDirective,
-    PresetPopupComponent
+    PresetPopupComponent,
+    HomeComponent
     // CameraActiveComponent,
     // CamidshowComponent,
     // PlaybackComponent,
