@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { ConfirmComponent } from '../confirm/confirm.component';
 import { share_layoutConfigCam, spiner_sig, userInformation } from 'src/app/pages/share-data';
 import { ShareDataService } from 'src/app/pages/share-data.service';
@@ -21,12 +21,14 @@ export class SidebarCamComponent implements OnInit {
   @ViewChild('confirmModal') modal: ConfirmModalComponent;
   @ViewChild(XacnhanComponent) modalconfirm: XacnhanComponent;
   @ViewChild(ConfirmComponent) modalUpdate: ConfirmComponent;
+  @ViewChildren('grdCam', { read: ElementRef }) grdCam!: QueryList<ElementRef>;
   username: any = [];
   layout: any = [];
   tenLayout: string = '';
   private subscription: Subscription = new Subscription();
   ShareData: share_layoutConfigCam;
   dialogResult: string;
+  box: any;
   //th: spiner_sig;
   constructor(private api: ApiService, private ser: ShareDataService,
     private toast: ToastrService,
@@ -50,7 +52,7 @@ export class SidebarCamComponent implements OnInit {
     // Handle the dialog result
     dialogRef.afterClosed().subscribe(result => {
       this.dialogResult = result;
-      console.log(this.dialogResult);
+      //  console.log(this.dialogResult);
       if (this.dialogResult) {
         this.del_record(this.tenLayout);
       }
@@ -170,16 +172,18 @@ export class SidebarCamComponent implements OnInit {
     if (e.detail > 1) e.preventDefault();
   }
   ListOnHover(e, Id) {
+    // this.box = this.grdCam.first.nativeElement;
+    // console.log(this.box);
     let c = document.getElementById('ng_' + Id);
     c.style.visibility = 'visible';
     const btn_group = document.getElementsByTagName("CLR-BUTTON-GROUP");
     //  for (var i = 0; i < btn_group.length; i++) {
-    let a = btn_group[e].getElementsByTagName("CDS-ICON")[0];
+    //  let a = btn_group[e].getElementsByTagName("CDS-ICON")[0];
     //a.setAttribute('style', 'color : white');
     let b = btn_group[e].firstElementChild.getElementsByTagName("BUTTON")[0];
     b.setAttribute('style', 'min-width:1.8rem;padding: 0px;border: none;outline: none;');
     b.addEventListener('click', this.onClickButton.bind(this));
-    //  console.log(e);
+    //console.log(b);
     //  this.refreshbutton(e);
   }
   ListOutHover(e, Id) {
@@ -330,5 +334,8 @@ export class SidebarCamComponent implements OnInit {
   // }
   Popup(data: any) {
     this.ser.loadExtraWindows(window, data);
+  }
+  Close(file) {
+    this.ser.CloseApp(file);
   }
 }

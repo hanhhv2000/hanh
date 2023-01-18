@@ -38,7 +38,7 @@ ul li {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    flex: 70%;
+    flex: 60%;
     margin-top: 5px;
 }
 
@@ -51,9 +51,19 @@ ul li {
     flex: 20%;
 }
 
+.flex-item-right_ {
+    background-color: transparent;
+    margin-left: 0px;
+    /* font-size: 10px; */
+    /* min-width: 1.5rem !important; */
+    width: auto;
+    flex: 20%;
+}
+
 @media (max-width: 220px) {
 
     .flex-item-right,
+    .flex-item-right_,
     .flex-item-left {
         flex: 100%;
     }

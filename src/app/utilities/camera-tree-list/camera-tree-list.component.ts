@@ -128,14 +128,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       this.cameraOnboard = d
     })
 
-    // this.cameraStatus.socketEventWithNoFilter.subscribe({
-    //   next: (data: any) => {
-    //     // console.log('Socket received in camera tree', JSON.stringify(data, null, 2));
-    //   },
-    // });
 
-
-    // console.log(this.cameraOnboard);
   }
   onChange(tenCamera: any) {
     let tam = [];

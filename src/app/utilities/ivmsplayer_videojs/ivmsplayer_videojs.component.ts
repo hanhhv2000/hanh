@@ -138,7 +138,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         this.statusModel = 0;
         break;
     }
-    console.log(this.kieu, this.mode)
+    //  console.log(this.kieu, this.mode)
   }
   setDefaultInput() {
     if (this.config.autoPlay == null)
@@ -666,7 +666,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       this.panzoom.zoomOut()
   }
   resetZoom() {
-    console.log('reset zoom')
+    // console.log('reset zoom')
     try {
       this.panzoom.reset()
     } catch (error) {
@@ -746,7 +746,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
 
   //PLAYER FUNCTIONS
   setSpeed(e, rate) {
-    console.log(rate)
+    // console.log(rate)
     this.speedBtns.forEach(speedBtn => {
       speedBtn.classList.remove(`${this.config.videoID}-active`)
     }

@@ -78,6 +78,8 @@ export class ShareDataService {
   }
   tamLayout: any = [];
   popups: any = [];
+  popup_id = null;
+  popup_data = null;
   private handlerInfor = new Subject<MessageInfor>();
 
   transferData(type: string, dataload: any = null) {
@@ -98,6 +100,7 @@ export class ShareDataService {
   currentSig = this.detailSig.asObservable();
   currenttinhieu = this.detailTinhieu.asObservable();
   currentPreset = this.detailPreset.asObservable();
+
   //currentDetail = new Subject();
   constructor(private toast: ToastrService, private router: Router, private globalConfig: AppConfigService) { }
 
@@ -170,16 +173,29 @@ export class ShareDataService {
       let item = null;
       if (this.globalConfig.isProd)
         item = {
-          id: 'popup_' + i,
+          id: id,//'popup_' + i,
           popup_window: open(baseUrl + '/dist-ng/index.html', id, params)
         }
       else
         item = {
-          id: 'popup_' + i,
+          id: id,//'popup_' + i,
           popup_window: open(baseUrl + '/preset-popup' + '?id=' + id, id, params)
         }
       this.popups.push(item);
     }
+  }
+  CloseApp(data) {
+    let self = this;
+
+    var win = window.nw.Window.get();
+    console.log('win:' + win.location.href);
+    win.on('close', function () {
+      if (window.location.href.includes('preset-popup')) {
+        localStorage.removeItem(self.popup_id);
+        self.popups = self.popups.filter(e => e.id == self.popup_id);
+      }
+      win.close(true);
+    })
   }
 
 }

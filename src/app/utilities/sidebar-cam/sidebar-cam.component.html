@@ -1,4 +1,5 @@
 <div class="tree-wrapper" [ngStyle]="{'height.px': height}">
+
   <ul cds-list *ngIf="username.length > 0">
     <li *ngFor="let file of username ;let idx=index;" (mouseover)="ListOnHover(idx,file.Id)"
       (mouseout)="ListOutHover(idx,file.Id)" (dblclick)="LayoutToCam(file.Id, file.Name,$event); activeNode=file.Id"
@@ -12,17 +13,32 @@
         <div class="flex-item-right">
           <clr-button-group [clrMenuPosition]="'bottom-right'" class="btn-icon" style="visibility: hidden;"
             id="ng_{{file.Id}}">
+            <clr-button class="btn" [clrInMenu]="true" (click)="Popup(file);">
+              <clr-icon shape="application" status="info"></clr-icon>&nbsp; Mở
+            </clr-button>
+            <clr-button class="btn" [clrInMenu]="true" (click)="Close(file);">
+              <clr-icon shape="times-circle" status="info"></clr-icon>&nbsp; Đóng
+            </clr-button>
             <clr-button class="btn" [clrInMenu]="true" (click)="updateLayout(file);">
               <cds-icon shape="note" status="info"></cds-icon>&nbsp; Sửa
             </clr-button>
             <clr-button class="btn" [clrInMenu]="true" (click)="deletelayout(file.Id);">
               <cds-icon shape="trash" status="danger"></cds-icon>&nbsp; Xóa
             </clr-button>
-            <clr-button class="btn" [clrInMenu]="true" (click)="Popup(file);">
-              <clr-icon shape="applications" status="info"></clr-icon>&nbsp; Popup
-            </clr-button>
+
           </clr-button-group>
         </div>
+        <!-- <div class="flex-item-right_">
+          <clr-button-group [clrMenuPosition]="'bottom-right'" class="btn-icon" style="visibility: hidden;"
+            id="ngx_{{file.Id}}">
+            <clr-button class="btn" [clrInMenu]="true" (click)="Popup(file);">
+              <clr-icon shape="applications" status="info"></clr-icon>&nbsp; Mở
+            </clr-button>
+            <clr-button class="btn" [clrInMenu]="true" (click)="deletelayout(file.Id);">
+              <cds-icon shape="trash" status="danger"></cds-icon>&nbsp; Đóng
+            </clr-button>
+          </clr-button-group>
+        </div> -->
       </div>
     </li>
   </ul>

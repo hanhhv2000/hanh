@@ -32,9 +32,9 @@ export class PresetPopupComponent implements OnInit {
   statusLuong: any = [];
   statusModel: any = [];
   cameraArr: any = [];
-  // opt: any = [];
   dichvu: string;
   modeluong: string;
+  dataPlayer: any = [];
 
   options: GridsterConfig = {
     gridType: GridType.Fit,
@@ -60,7 +60,8 @@ export class PresetPopupComponent implements OnInit {
     // compactType: 'none'
   };
   // popups: any = [];
-  constructor(private globalConfig: AppConfigService, private share: ShareDataService, private api: ApiService, private toast: ShareDataService) { }
+  constructor(private globalConfig: AppConfigService, private share: ShareDataService
+    , private api: ApiService, private toast: ShareDataService) { }
 
   ngOnInit(): void {
     let self = this;
@@ -76,7 +77,7 @@ export class PresetPopupComponent implements OnInit {
     else
       this.setUpDataDev();
 
-    this.box = this.grdCam.first.nativeElement;
+
   }
 
   async setUpDataDev() {
@@ -89,10 +90,13 @@ export class PresetPopupComponent implements OnInit {
       let tam = JSON.parse(this.popup_data);
       //setTimeout(() => {
       this.GridData(tam);
-      console.log(this.popup_data)
+      //console.log(tam);
     } catch (error) {
       console.log(error)
     }
+  }
+  ngAfterViewInit() {
+    this.box = this.grdCam.first.nativeElement;
   }
 
   async setUpDataProd() {
@@ -117,7 +121,7 @@ export class PresetPopupComponent implements OnInit {
 
   }
   GridData(datashare: share_layoutConfigCam) {
-    console.log(datashare);
+    //   console.log(datashare);
     //   this.addCCID(datashare.playerConfig);
     // console.log(this.ccid.listOfCurrentCCID);
     this.playerConfig = [];
@@ -133,7 +137,7 @@ export class PresetPopupComponent implements OnInit {
         }
         this.playerConfig = Array(datashare.dashboard.length).fill('');
         this.model = Array(this.dashboard.length).fill('');
-        // this.dataPlayer = Array(this.dashboard.length).fill('');
+        this.dataPlayer = Array(this.dashboard.length).fill('');
         this.option = Array(this.dashboard.length).fill('');
         this.modeHLS = Array(this.dashboard.length).fill('');
         this.luong = Array(this.dashboard.length).fill('');
@@ -149,7 +153,7 @@ export class PresetPopupComponent implements OnInit {
             this.luong[j] = data.subChannel ? true : false;
             this.statusLuong[j] = this.luong[j] == true ? 'phu' : 'chinh';
             //   console.log('value', data);
-            // this.dataPlayer[j] = data;
+            this.dataPlayer[j] = data;
             let resultCheck = this.checkLiveLink(data);
             this.option[j] = resultCheck;
             this.statusModel[j] = resultCheck;
@@ -164,7 +168,7 @@ export class PresetPopupComponent implements OnInit {
           // this.ccid.listOfCurrentCCID.push(datashare.playerConfig[j].videoID);
           setTimeout(() => {
             this.refreshBtnResize(datashare.playerConfig[j].videoID);
-          }, 200);
+          }, 400);
         }
         resolve(true);
       } catch (error) {
@@ -381,6 +385,99 @@ export class PresetPopupComponent implements OnInit {
       return false;
     else if (m === 'rtsp')
       return false;
+  }
+  changeStream(e, id) {
+    // console.log(e.target.value, id);
+    switch (e.target.value) {
+      case 'chinh':
+        return this.runPlayerLuong('hls', id, this.dataPlayer[id]);
+      case 'phu':
+        return this.runPlayerLuong('hls', id, this.dataPlayer[id]);
+    }
+  }
+  onEventLuong(e, id) {
+    //console.log(e, id);
+    switch (e) {
+      case 'chinh':
+        this.modeluong = '0';
+        this.runPlayerLuong('hls', id, this.dataPlayer[id]);
+        break;
+      case 'phu':
+        this.modeluong = '1';
+        this.runPlayerLuong('hls', id, this.dataPlayer[id]);
+        break;
+    }
+  }
+  isChinh(id) {
+    return true
+  }
+  isPhu(id) {
+    return true;
+  }
+  rmClick(index) {
+    // console.log(this.playerConfig);
+    if (index > -1) {
+      let tam = this.playerConfig[index];
+      // this.ccid.listOfCurrentCCID.splice(this.ccid.listOfCurrentCCID.indexOf(tam), 1);
+      // this.ccid.queueOfRestartingCCID[index] = '';
+      this.playerConfig[index] = '';
+      this.dataPlayer[index] = '';
+      this.model[index] = '';
+      this.statusModel[index] = '';
+      this.share.transferData('playersStatus', this.dataPlayer);
+    }
+    //   console.log(this.dataPlayer);
+  }
+  runPlayerLuong(s: string, idx, data) {
+    this.rmClick(idx);
+    setTimeout(() => {
+      this.addItemAllLuong(data, s, idx);
+    }, 200);
+  }
+  addItemAllLuong(item, d, index) {
+    this.option[index] = d;
+    this.statusModel[index] = d;
+    if (d == 'hls')
+      this.modeHLS[index] = this.checkMode('hls', item);
+    else
+      this.modeHLS[index] = d;
+
+    // console.log(this.modeHLS[index])
+    this.dataPlayer[index] = item;
+    this.checkModel(item, index);
+    this.addItem(item, index, d);
+  }
+  runPlayerMode(s: string, idx, data) {
+    // let tam: any = this.dataPlayer;
+    //console.log(this.dataPlayer);
+    this.rmClick(idx);
+    // console.log('tam: ' + tam);
+    setTimeout(() => {
+      this.addItemAll(data, s, idx);
+    }, 200);
+
+
+  }
+  onEventDichVu(e, id) {
+    //   console.log(this.dichvu, this.model);
+    switch (e) {
+      case 'rtsp':
+        this.runPlayerMode('rtsp', id, this.dataPlayer[id]);
+        this.dichvu = '1';
+        break;
+      case 'mjpeg':
+        this.runPlayerMode('mjpeg', id, this.dataPlayer[id]);
+        this.dichvu = '2';
+        break;
+      case 'ws':
+        this.runPlayerMode('ws', id, this.dataPlayer[id]);
+        this.dichvu = '3';
+        break;
+      case 'hls':
+        this.runPlayerMode('hls', id, this.dataPlayer[id]);
+        this.dichvu = '0';
+        break;
+    }
   }
 
 
