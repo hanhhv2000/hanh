@@ -65,6 +65,8 @@ export class CutPicturesComponent implements OnInit {
     maxRows: this.row,
     // compactType: 'none'
   };
+
+  checkIfPlayerDisplayed = false;
   constructor(private ser: ShareDataService, private api: ApiService, private route: ActivatedRoute) { }
 
   ngOnInit(): void {
@@ -101,6 +103,7 @@ export class CutPicturesComponent implements OnInit {
     this.options.maxRows = lst.Detail.maxRows;
     this.dashboard = Array.from(lst.Detail.dashboard);
     // console.log(this.dashboard)
+
     for (let i = 0; i < this.dashboard.length; i++) {
       if (!('id' in this.dashboard[i]))
         this.dashboard[i].id = i;
@@ -143,6 +146,10 @@ export class CutPicturesComponent implements OnInit {
           }, 500);
         }
       }
+      setTimeout(() => {
+        this.checkIfPlayerDisplayed = true;
+        console.log(this.listOfPlayers)
+      }, 500);
     }
   }
   isMode(m: any, index) {

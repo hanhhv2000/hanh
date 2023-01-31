@@ -45,6 +45,7 @@ import { PlaybackTimelineComponent } from './playback-timeline/playback-timeline
 // import { DashboardModule } from '../pages/dashboard/dashboard.module';
 import { GridsterModule } from 'angular-gridster2';
 import { CameraActiveComponent } from './modal/camera-active/camera-active.component';
+import { SubviewComponent } from './subview/subview.component';
 // import { ClrIconModule } from '@clr/angular';
 
 // import { BrowserModule } from '@angular/platform-browser';
@@ -62,15 +63,14 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     ConfirmComponent, SidebarNavComponent, ConfirmModalComponent, LayoutComponent, PresetComponent,
     CameraTreeListComponent, ChildpresetComponent, SequenceComponent, ChildsequenceComponent, ListpresetComponent,
     ChildlistpresetComponent, XacnhanComponent, SequenceAppComponent, SequenceAppChildComponent, IvmsplayerVideoJSComponent,
-    SidebarplaybackComponent, PlaybackTimelineComponent, CameraActiveComponent
-  ],
+    SidebarplaybackComponent, PlaybackTimelineComponent, CameraActiveComponent, SubviewComponent],
   imports: [
     CommonModule, FlexLayoutModule, RouterModule, ClarityModule, ModalModule, FormsModule, ClrDialogModule
     , NgxVideoTimelineModule, ReactiveFormsModule, GridsterModule
     //  CoreModule
   ],
   exports: [
-    IvmsplayerComponent, HeaderComponent, FooterComponent, SidebarComponent, ConfirmComponent, SidebarNavComponent,
+    SubviewComponent, IvmsplayerComponent, HeaderComponent, FooterComponent, SidebarComponent, ConfirmComponent, SidebarNavComponent,
     ConfirmModalComponent, LayoutComponent, PresetComponent, ChildpresetComponent, SequenceComponent, CameraTreeListComponent,
     ChildsequenceComponent, SequenceAppComponent, SequenceAppChildComponent, IvmsplayerVideoJSComponent, PlaybackTimelineComponent
   ],

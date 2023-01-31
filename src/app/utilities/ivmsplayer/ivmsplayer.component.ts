@@ -37,6 +37,28 @@ export class IvmsplayerComponent implements OnInit {
   statusModel: any = [];
   statusLuong: any = [];
   kieuDichVu: any = [];
+  //Extra Canvas Att for Drawing
+  private canvasOverlay1
+  private canvasOverlay2
+  private canvasCTX1
+  private canvasCTX2
+  // this flage is true when the user is dragging the mouse
+  private isDown = false;
+  // these vars will hold the starting mouse position
+  private startX;
+  private startY;
+  private prevStartX = 0;
+  private prevStartY = 0;
+  private prevWidth = 0;
+  private prevHeight = 0;
+  private gl_startX;
+  private gl_startY;
+  private gl_prevStartX = 0;
+  private gl_prevStartY = 0;
+  private gl_prevWidth = 0;
+  private gl_prevHeight = 0;
+  public currentRecList = []
+
 
   //LIBRAY SETUP
   private panzoom
@@ -116,6 +138,174 @@ export class IvmsplayerComponent implements OnInit {
 
   constructor(public appConfig: AppConfigService, private el: ElementRef, private zone: NgZone, public host: ElementRef<HTMLElement>) { }
 
+  canvasOnMouseDown(e) {
+    if (this.webChimeraPlayer.playing) {
+      console.log('mousedown')
+      e.preventDefault();
+      e.stopPropagation();
+      // save the starting x/y of the rectangle  
+      let canvasOverlayMouse = this.getMousePos(this.canvasOverlay1, e)
+      let webGLMouse = this.getMousePos(this.canvas, e)
+      this.startX = canvasOverlayMouse.x;
+      this.startY = canvasOverlayMouse.y;
+      this.gl_startX = webGLMouse.x;
+      this.gl_startY = webGLMouse.y;
+      // set a flag indicating the drag has begun
+      this.isDown = true;
+      // console.log('canvasOverlayMouse: ', canvasOverlayMouse)
+      // console.log('webGLMouse: ', webGLMouse)
+    }
+
+  }
+  canvasOnMouseUp(e) {
+    if (this.webChimeraPlayer.playing) {
+      // console.log('mouseup')
+
+      e.preventDefault();
+      e.stopPropagation();
+      // the drag is over, clear the dragging flag
+      this.isDown = false;
+      try {
+        this.canvasCTX2.strokeRect(this.prevStartX, this.prevStartY, this.prevWidth, this.prevHeight);
+        this.currentRecList.push({
+          x: this.prevStartX, y: this.prevStartY, width: this.prevWidth, height: this.prevHeight,
+          gl_x: this.gl_prevStartX, gl_y: this.gl_prevStartY, gl_width: this.gl_prevWidth, gl_height: this.gl_prevHeight,
+        })
+        this.canvasCTX2.fillText(this.currentRecList.length, this.prevStartX + 5, this.prevStartY + 5);
+      } catch (error) {
+        console.log(error)
+      }
+    }
+
+  }
+  canvasOnMouseMove(e) {
+    if (this.webChimeraPlayer.playing) {
+      // console.log('mousemove')
+
+      e.preventDefault();
+      e.stopPropagation();
+      // if we're not dragging, just return
+      if (!this.isDown) {
+        return;
+      }
+      // get the current mouse position
+      let canvasMouse = this.getMousePos(this.canvasOverlay1, e)
+      let glMouse = this.getMousePos(this.canvas, e)
+
+      // console.log(canvasMouse, glMouse)
+      let mouseX = canvasMouse.x;
+      let mouseY = canvasMouse.y;
+      let gl_mouseX = glMouse.x;
+      let gl_mouseY = glMouse.y;
+      // Put your mousemove stuff here
+
+
+      // calculate the rectangle width/height based
+      // on starting vs current mouse position
+      let width = mouseX - this.startX;
+      let height = mouseY - this.startY;
+      let gl_width = gl_mouseX - this.gl_startX;
+      let gl_height = gl_mouseY - this.gl_startY;
+      // clear the canvas
+      this.canvasCTX1.clearRect(0, 0, this.canvasOverlay1.width, this.canvasOverlay1.height);
+
+      // draw a new rect from the start position 
+      // to the current mouse position
+      this.canvasCTX1.strokeRect(this.startX, this.startY, width, height);
+
+      this.prevStartX = this.startX;
+      this.prevStartY = this.startY;
+
+      this.prevWidth = width;
+      this.prevHeight = height;
+
+      this.gl_prevStartX = this.gl_startX;
+      this.gl_prevStartY = this.gl_startY;
+
+      this.gl_prevWidth = gl_width;
+      this.gl_prevHeight = gl_height;
+    }
+
+  }
+  canvasOnMouseOut(e) {
+    if (this.webChimeraPlayer.playing) {
+      // console.log('mouseout')
+
+      e.preventDefault();
+      e.stopPropagation();
+      // the drag is over, clear the dragging flag
+      this.isDown = false;
+    }
+
+  }
+  getMousePos(canvas, evt) {
+    var rect = canvas.getBoundingClientRect(), // abs. size of element
+      scaleX = canvas.width / rect.width,    // relationship bitmap vs. element for x
+      scaleY = canvas.height / rect.height;  // relationship bitmap vs. element for y
+
+    return {
+      x: (evt.clientX - rect.left) * scaleX,   // scale mouse coordinates after they have
+      y: (evt.clientY - rect.top) * scaleY     // been adjusted to be relative to element
+    }
+  }
+  clearRec(indexToRemove) {
+    //Pop the rec from current list. then clear all recs
+    this.currentRecList.splice(indexToRemove, 1);
+    this.canvasCTX2.clearRect(0, 0, this.canvasOverlay2.width, this.canvasOverlay2.height);
+    this.canvasCTX1.clearRect(0, 0, this.canvasOverlay1.width, this.canvasOverlay1.height);
+    // Redraw the rest in the list
+    for (let i = 0; i < this.currentRecList.length; ++i) {
+      let rec = this.currentRecList[i];
+      this.canvasCTX2.strokeRect(rec.x, rec.y, rec.width, rec.height);
+      this.canvasCTX2.fillText((i + 1) + '', rec.x + 5, rec.y + 5);
+    }
+
+  }
+  cutFrameToSubview() {
+    return new Promise((resolve, reject) => {
+      try {
+        for (let i = 0; i < this.currentRecList.length; ++i) {
+          let rec = this.currentRecList[i];
+          // console.log(rec)
+          let cropWidth = rec.gl_width
+          let cropHeight = rec.gl_height
+          let subview = <any>document.getElementById(this.config.videoID + '-subview-' + i);
+          subview.width = Math.round(this.canvas.width / 3);
+          var ctx2 = subview.getContext('2d');
+
+          //preserver the aspect ratio of the original frame cut
+          let ratio = cropWidth / cropHeight;
+          // console.log(ratio, rec.width/rec.height)
+          let height = Math.round(subview.width / ratio);
+          subview.height = height;
+          // console.log(subview.width, subview.height)
+          // console.log(rec.gl_x, rec.gl_y, cropWidth, cropHeight)
+          ctx2.drawImage(this.canvas, rec.gl_x, rec.gl_y, cropWidth, cropHeight, 0, 0, subview.width, subview.height);
+        }
+        resolve(true)
+      } catch (error) {
+        console.log(error)
+      }
+    })
+
+  }
+  resizeCanvasToDisplaySize(canvas) {
+    // Lookup the size the browser is displaying the canvas in CSS pixels.
+    const displayWidth = canvas.clientWidth;
+    const displayHeight = canvas.clientHeight;
+
+    // Check if the canvas is not the same size.
+    const needResize = canvas.width !== displayWidth ||
+      canvas.height !== displayHeight;
+
+    if (needResize) {
+      // Make the canvas the same size
+      canvas.width = displayWidth;
+      canvas.height = displayHeight;
+    }
+
+    return needResize;
+  }
   refreshPlayer() {
     console.log('Player has run over ' + this.defaultRefreshPlayerTime)
     this.pauseVideo();
@@ -657,10 +847,10 @@ export class IvmsplayerComponent implements OnInit {
       // `${this.config.videoID}-player-right-luong-svg`
     ]
     this.canvas = document.getElementById(this.config.videoID);
-    this.panzoom = Panzoom(this.canvas, {
-      panOnlyWhenZoomed: true,
-      contain: "outside"
-    })
+    // this.panzoom = Panzoom(this.canvas, {
+    //   panOnlyWhenZoomed: true,
+    //   contain: "outside"
+    // })
     // this.renderContext = window.nw.require("webgl-video-renderer").setupCanvas(this.canvas);
     this.renderContext = setupCanvas(this.canvas);
     // console.log(this.renderContext.gl.getSupportedExtensions());
@@ -674,6 +864,31 @@ export class IvmsplayerComponent implements OnInit {
       // "--height=360"
     ]
     this.webChimeraPlayer = window.nw.require("webchimera.js").createPlayer(vlcOptions);
+
+
+    //For Drawing Rec
+    this.canvasOverlay1 = document.getElementById(this.config.videoID + '_canvasOverlay1') as HTMLCanvasElement;
+    this.canvasOverlay2 = document.getElementById(this.config.videoID + '_canvasOverlay2') as HTMLCanvasElement;
+    this.canvasOverlay1.width = this.canvas.clientWidth;
+    this.canvasOverlay1.height = this.canvas.clientHeight;
+    this.canvasOverlay2.width = this.canvas.clientWidth;
+    this.canvasOverlay2.height = this.canvas.clientHeight;
+
+    this.canvasCTX1 = this.canvasOverlay1.getContext("2d");
+    this.canvasCTX2 = this.canvasOverlay2.getContext("2d");
+    this.canvasCTX1.strokeStyle = "blue";
+    this.canvasCTX1.setLineDash([6]);
+    this.canvasCTX1.lineWidth = 1;
+    this.canvasCTX2.strokeStyle = "blue";
+    this.canvasCTX2.fillStyle = "red";
+    this.canvasCTX2.font = "10px";
+    this.canvasCTX2.setLineDash([6]);
+    this.canvasCTX2.lineWidth = 1;
+    this.prevStartX = 0;
+    this.prevStartY = 0;
+    this.prevWidth = 0;
+    this.prevHeight = 0;
+
 
     //ELEMENT SELECTORS
     this.progressSlider = document.querySelector(`.${this.config.videoID}-progress`);
@@ -956,8 +1171,12 @@ export class IvmsplayerComponent implements OnInit {
             try {
               if (self.renderContext === null || self.renderContext === undefined) { }
               else {
-                if (self.windowHasFocus)
+                if (self.windowHasFocus) {
                   self.renderContext.render(frame, frame.width, frame.height, frame.uOffset, frame.vOffset);
+                  //In case we have subview, then display them
+                  if (self.currentRecList.length > 0)
+                    self.cutFrameToSubview();
+                }
               }
             } catch (error) {
               console.log('Render error --------------------------------------')

@@ -14,6 +14,10 @@
                 [kieuLuong]="luong[idx]">
             </app-ivmsplayer>
         </ng-container>
+        <app-subview *ngIf="idx!=3 && checkIfPlayerDisplayed" [config]="{
+            index: idx>=4?idx-1:idx,
+            videoID: listOfPlayers._results[0].config.videoID
+          }"></app-subview>
         <ng-template #elseBlock>
             <div style="height: 100%;">
                 <img src="../../../../assets/imgs/nocam.gif" alt="Girl in a jacket" width="100%" height="100%">

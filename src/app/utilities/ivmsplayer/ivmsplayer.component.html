@@ -79,8 +79,20 @@
     <div [class]="config.videoID + '-player-placeholder'">
       <img src="../../../assets/imgs/nocam.gif" (error)="changeImgSource($event, 'assets/imgs/nocam.gif')" />
     </div>
+
+
+    <canvas [attr.id]="config.videoID + '_canvasOverlay2'" style="position: absolute; width: 100%;
+height:100%; z-index:90">
+    </canvas>
+    <canvas [attr.id]="config.videoID + '_canvasOverlay1'" style="position: absolute; width: 100%;
+height:100%; z-index:90" (mousedown)="canvasOnMouseDown($event)" (mouseup)="canvasOnMouseUp($event)"
+      (mousemove)="canvasOnMouseMove($event)" (mouseout)="canvasOnMouseOut($event)">
+    </canvas>
+
     <canvas [attr.id]="config.videoID" style="width: 100%;
-      height:100%"></canvas>
+height:100%"></canvas>
+
+
     <section [hidden]="!config.isPTZ">
       <div hidden [class]="config.videoID + '-ptz-controls'">
         <div [class]="config.videoID + '-ptz-controls-left'">

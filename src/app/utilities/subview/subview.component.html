@@ -1,0 +1,8 @@
+<div style="position:relative">
+    <div [class]="config.videoID +  '-subview-' + config.index + '-player-zoom-btns'">
+        <div (click)="zoomin()">+</div>
+        <div (click)="zoomout()">-</div>
+        <div (click)="resetZoom()"><span style="font-size:1rem">⟳</span></div>
+    </div>
+    <canvas style="max-width:100% !important" [id]="config.videoID + '-subview-' + config.index"></canvas>
+</div>
