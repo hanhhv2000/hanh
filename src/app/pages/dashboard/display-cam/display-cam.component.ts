@@ -16,7 +16,7 @@ import { SequenceAppComponent } from 'src/app/utilities/modal/sequence-app/seque
 import { ConfirmComponent } from 'src/app/utilities/confirm/confirm.component';
 import { IvmsplayerComponent } from 'src/app/utilities/ivmsplayer/ivmsplayer.component';
 import { ClrDialogService } from 'clr-dialog';
-import { RecursiveTreeNodeModel } from '@clr/angular/data/tree-view/models/recursive-tree-node.model';
+//import { RecursiveTreeNodeModel } from '@clr/angular/data/tree-view/models/recursive-tree-node.model';
 import { IvmsplayerVideoJSComponent } from 'src/app/utilities/ivmsplayer_videojs/ivmsplayer_videojs.component';
 import { Router } from '@angular/router';
 import { AppConfigService } from 'src/app/services/app-config.service';
@@ -188,6 +188,15 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   camConfig: any = [];
   dialogResult: any;
+  cutDashboard: any = {
+    Id: "botleft_1_5",
+    Name: "Bottom Left Corner",
+    cols: 3,
+    rows: 3,
+    dashboard: [{
+    }
+    ]
+  }
 
   public modalHit(): void {
     this.lst = new share_layoutConfigCam();
@@ -505,13 +514,11 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.statusLuong = Array(this.dashboard.length).fill('');
       this.ser.transferData('Live', true);
       this.changedOptions();
+      this.ser.transferData('statusT', false);
       // console.log(this.dashboard)
     }
   }
   GridData(datashare: share_layoutConfigCam) {
-    //    console.log(datashare);
-    //   this.addCCID(datashare.playerConfig);
-    // console.log(this.ccid.listOfCurrentCCID);
     this.playerConfig = [];
     return new Promise((resolve, reject) => {
       try {

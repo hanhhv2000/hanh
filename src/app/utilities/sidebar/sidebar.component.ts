@@ -71,7 +71,7 @@ export class SidebarComponent implements OnInit {
         this.trans_sig_pin(true);
       }
 
-      //  console.log(res.data);
+      console.log(this.dashboardList);
     }
     catch (err) {
       this.toast.error('Lỗi load data: ' + err, 'Lỗi', {
@@ -166,6 +166,7 @@ export class SidebarComponent implements OnInit {
     }
   }
   openFile(ten: string, fileName: string, ele) {
+    this.ser.transferData('statusT', false);
     let new_data = new share_layoutConfigCam();
     let tam_playCof: any = [];
     let t: number = 0;
@@ -190,12 +191,13 @@ export class SidebarComponent implements OnInit {
     new_data.Id = fileName;
     new_data.Name = ten;
     this.shared.layoutConfigCam = new_data;
-    // console.log(new_data);
+    console.log(new_data);
     // console.log(new_data.dashboard, new_data.playerConfig);
     // console.log(this.shared.layoutConfigCam);
     // this.ser.currentDetail.next(new_data);
     this.ser.transferData('Layout', new_data);
     this.ser.transferData('playersStatus', '');
+
     // this.ser.changeDetail(new_data);
 
   }

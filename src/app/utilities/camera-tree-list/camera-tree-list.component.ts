@@ -10,6 +10,7 @@ import { AuthService } from 'src/app/services/auth.service';
 import { ClrDialogService } from 'clr-dialog';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Subscription } from 'rxjs';
+import { NavigationExtras, Router } from '@angular/router';
 
 enum ColorClass {
   on = 'on',
@@ -72,6 +73,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   ResOutRtsp: any = [];
   subscription: Subscription;
   cameraOnboard: any = [];
+  isOn: boolean = false;
 
 
   constructor(
@@ -81,7 +83,8 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     private cameraStatus: CamStatusManagerService,
     // private _clrDialogService: ClrDialogService,
     private auth: AuthService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private router: Router
   ) {
     this.cameraForm = this.fb.group({
       restreamHLS: ['', []],
@@ -105,6 +108,10 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       codecOutWeb: ['', []],
     });
   }
+  // const routes: RouterConfig = [
+  //   {path: '', redirectTo: '/heroes', pathMatch: 'full'},
+  //   {path: 'heroes', component: HeroDetailComponent, data: {some_data: 'some value'}}
+  // ];
 
   async ngOnInit() {
     this.getMeta();
@@ -125,7 +132,10 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       // console.log(this.cameraGroups);
     }
     this.subscription = this.ser.subscribe('playersStatus', d => {
-      this.cameraOnboard = d
+      this.cameraOnboard = d;
+    })
+    this.subscription = this.ser.subscribe('statusT', d => {
+      this.isOn = d;
     })
 
 
@@ -475,8 +485,18 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   }
 
   ondblClick(camera: any) {
-    //console.log(event)
-    this.ser.transferData('sendCamDoubleClick', JSON.stringify(camera));
+    console.log(this.isOn);
+    // isOn :boolean =false;
+    if (this.isOn === false) {
+      let navigationExtras: NavigationExtras = {
+        queryParams: {
+          "data": JSON.stringify(camera)
+        }
+      };
+      this.router.navigate(['/dashboard/cut-pictures'], navigationExtras);
+    }
+    else
+      this.ser.transferData('sendCamDoubleClick', JSON.stringify(camera));
   }
 
   private isElementHasClass(element: any, className: string) {

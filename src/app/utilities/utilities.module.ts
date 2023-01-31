@@ -71,7 +71,7 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
   ],
   exports: [
     IvmsplayerComponent, HeaderComponent, FooterComponent, SidebarComponent, ConfirmComponent, SidebarNavComponent,
-    ConfirmModalComponent, LayoutComponent, PresetComponent, ChildpresetComponent, SequenceComponent,
+    ConfirmModalComponent, LayoutComponent, PresetComponent, ChildpresetComponent, SequenceComponent, CameraTreeListComponent,
     ChildsequenceComponent, SequenceAppComponent, SequenceAppChildComponent, IvmsplayerVideoJSComponent, PlaybackTimelineComponent
   ],
   providers: [],

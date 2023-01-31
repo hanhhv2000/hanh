@@ -13,6 +13,7 @@ import { CameraComponent } from './quantri/camera/camera.component';
 import { NhomCameraComponent } from './quantri/nhom-camera/nhom-camera.component';
 import { ServerComponent } from './quantri/server/server.component';
 import { PresetPopupComponent } from '../preset-popup/preset-popup.component';
+import { CutPicturesComponent } from './cut-pictures/cut-pictures.component';
 
 const routes: Routes = [
   {
@@ -74,12 +75,12 @@ const routes: Routes = [
         data: { link: '/dashboard/quantri/server' },
         component: ServerComponent,
       },
-      // {
-      //   canActivate: [RouteGuardService],
-      //   path: 'preset-popup',
-      //   data: { link: '/dashboard/preset-popup' },
-      //   component: PresetPopupComponent,
-      // },
+      {
+        canActivate: [RouteGuardService],
+        path: 'cut-pictures',
+        data: { link: '/dashboard/cut-pictures' },
+        component: CutPicturesComponent,
+      },
     ]
   }
 ];

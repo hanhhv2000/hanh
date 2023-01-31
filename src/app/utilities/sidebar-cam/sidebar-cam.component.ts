@@ -151,6 +151,7 @@ export class SidebarCamComponent implements OnInit {
   }
   // b.setAttribute('style', 'min-width:1.5rem; height:4vh;padding: 0px;border:transparent;');
   LayoutToCam(id: string, ten: string, el) {
+    this.ser.transferData('statusT', false);
     let new_data = new share_layoutConfigCam();
     let layoutItem: any = this.username;
     for (let i = 0; i < layoutItem.length; i++) {
@@ -167,6 +168,7 @@ export class SidebarCamComponent implements OnInit {
     }
     this.ser.transferData('Layout', new_data);
     this.ser.transferData('playersStatus', '');
+
   }
   onMouseDown(e: MouseEvent) {
     if (e.detail > 1) e.preventDefault();
