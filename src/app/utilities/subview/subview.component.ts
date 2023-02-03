@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, OnInit } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnInit, Output } from '@angular/core';
 declare var Panzoom
 
 @Component({
@@ -11,16 +11,34 @@ export class SubviewComponent implements OnInit {
     index: number,
     videoID: string
   }
+  @Output('cutVideo') cutVideo = new EventEmitter<any>();
   private panzoom
   style: string = ''
   constructor(private el: ElementRef) { }
   ngOnInit(): void {
     // console.log(this.config)
-    this.style=`
+    this.style = `
+    .${this.config.videoID}-subview-${this.config.index}-player-number{
+      z-index: 9999;
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      height:30px;
+      width:30px;
+    }
+    .${this.config.videoID}-subview-${this.config.index}-player-number div{
+      text-align: center;
+      cursor: pointer;
+      width:100%;
+      height:100%;
+      font-weight: bold;
+      font-size: 1rem;
+      color: rgb(255, 153, 0);
+    } 
     .${this.config.videoID}-subview-${this.config.index}-player-zoom-btns{
       z-index: 9999;
       position: absolute;
-      top: 19%;
+      top: 15%;
       left: 5px;
       height:25%;
       width:40px;
@@ -33,9 +51,9 @@ export class SubviewComponent implements OnInit {
       text-align: center;
       cursor: pointer;
       width:100%;
-      height:33%;
+      height:30%;
       font-weight: bold;
-      font-size: 1.5rem;
+      font-size: 0.8rem;
       color: #4deeea;
     }   `
     this.createStyle(this.style);
@@ -46,13 +64,12 @@ export class SubviewComponent implements OnInit {
     styleElement.appendChild(document.createTextNode(style));
     this.el.nativeElement.appendChild(styleElement);
   }
-  ngAfterViewInit()
-  {
+  ngAfterViewInit() {
     this.panzoom = Panzoom(document.getElementById(this.config.videoID + '-subview-' + this.config.index), {
       panOnlyWhenZoomed: true,
       contain: "outside"
     })
-    this.resetZoom();
+    // this.resetZoom();
   }
 
   zoomin() {
@@ -66,5 +83,9 @@ export class SubviewComponent implements OnInit {
   resetZoom() {
     if (this.panzoom != null)
       this.panzoom.reset()
+  }
+  rmClick(camId, index) {
+    //   console.log(camId, index);
+    this.cutVideo.emit({ id: camId, idx: index });
   }
 }

@@ -6,6 +6,7 @@ import { GridsterConfig, GridsterItem, GridType } from 'angular-gridster2';
 import { ActivatedRoute } from '@angular/router';
 import { IvmsplayerVideoJSComponent } from 'src/app/utilities/ivmsplayer_videojs/ivmsplayer_videojs.component';
 import { IvmsplayerComponent } from 'src/app/utilities/ivmsplayer/ivmsplayer.component';
+import { SubviewComponent } from 'src/app/utilities/subview/subview.component';
 //import { share_layoutConfigCam } from '../../share-data';
 
 @Component({
@@ -17,6 +18,7 @@ export class CutPicturesComponent implements OnInit {
   @ViewChildren('grdCam', { read: ElementRef }) grdCam!: QueryList<ElementRef>;
   @ViewChildren(IvmsplayerVideoJSComponent) listOfPlayersJS: QueryList<IvmsplayerVideoJSComponent>;
   @ViewChildren(IvmsplayerComponent) listOfPlayers: QueryList<IvmsplayerComponent>;
+  @ViewChildren(SubviewComponent) listOfSubView: QueryList<SubviewComponent>;
   dashboard: Array<GridsterItem>;
   subscription: Subscription;
   dashboardList: any = [];
@@ -41,6 +43,8 @@ export class CutPicturesComponent implements OnInit {
   modeluong: string;
   option: any = [];
   dataCamera: any = [];
+  recVideo: any = [];
+  arrSub: any = [];
 
   options: GridsterConfig = {
     gridType: GridType.Fit,
@@ -54,10 +58,10 @@ export class CutPicturesComponent implements OnInit {
     disableScrollHorizontal: true,
     disableScrollVertical: true,
     resizable: {
-      enabled: true
+      enabled: false
     },
     draggable: {
-      enabled: true,
+      enabled: false,
     },
     swap: true,
     pushItems: true,
@@ -71,6 +75,10 @@ export class CutPicturesComponent implements OnInit {
 
   ngOnInit(): void {
     this.refreshLayout();
+    // let tam ={
+    //   index: idx>=4?idx-1:idx,
+    //   videoID: this.listOfPlayers._results[0].config.videoID
+    // }
   }
   public async refreshLayout() {
     this.dashboardList = [];
@@ -89,15 +97,49 @@ export class CutPicturesComponent implements OnInit {
   receiveCamera() {
     this.subscription = this.ser.subscribe('sendCamDoubleClick', msg => {
       this.dataCamera = JSON.parse(msg);
-      if (this.playerConfig[3] !== '')
+      if (this.dataCamera !== '') {
+        this.checkIfPlayerDisplayed = false;
         this.rmClick(3);
-      setTimeout(() => {
-        this.addCameraId(this.playerConfig, this.dataCamera);
-      }, 300);
+        // this.checkIfPlayerDisplayed = false;
+        setTimeout(() => {
+          // this.changedOptions();
+          // this.GridData(this.dashboardList);
+          this.addCameraId(this.playerConfig, this.dataCamera);
+        }, 20);
+      }
+      //   console.log(this.dataCamera);
     });
   }
-  GridData(lst: any) {
+  receiveRecVideo() {
+    this.subscription = this.ser.subscribe('recVideo', msg => {
+      let d = msg;
+      if (msg) {
+        // this.recVideo.forEach(d => {
+        // if (d.idx < 3)
+        //   this.playerConfig[d.idx] = d.id;
+        // else
+        //   this.playerConfig[d.idx + 1] = d.id;
+        this.refreshBtnSub(d.id, d.idx);
+        this.resetZoom();
+        // });
+      }
+      //  console.log(this.playerConfig);
+      // console.log(msg);
+    });
 
+  }
+  resetZoom() {
+    this.listOfSubView.forEach(p => {
+      // if (p.config['index'] == d.idx)
+      setTimeout(() => {
+        p.resetZoom();
+        // p.resetZoom();
+        // console.log('sub', p);
+      }, 100);
+
+    })
+  }
+  GridData(lst: any) {
     this.playerConfig = [];
     this.options.maxCols = lst.Detail.maxCols;
     this.options.maxRows = lst.Detail.maxRows;
@@ -122,34 +164,35 @@ export class CutPicturesComponent implements OnInit {
 
   }
   addCameraId(playerConfig, dataCamera) {
-
+    //   console.log(playerConfig)
     if (playerConfig.length > 0) {
-      for (let j = 0; j < playerConfig.length; j++) {
-        // this.getCameraById(datashare.playerConfig[j].videoID).then(data => {
-        if (j == 3) {
-          //  this.playerConfig[j] = this.dataCamera;
-          this.luong[j] = dataCamera.subChannel ? true : false;
-          this.statusLuong[j] = this.luong[j] == true ? 'phu' : 'chinh';
-          //   //   console.log('value', data);
-          this.dataPlayer[j] = this.dataCamera;
-          let resultCheck = this.checkLiveLink(dataCamera);
-          this.option[j] = resultCheck;
-          this.statusModel[j] = resultCheck;
-          if (resultCheck == 'hls')
-            this.modeHLS[j] = this.checkMode('hls', dataCamera);
-          else
-            this.modeHLS[j] = resultCheck;
-          //   // console.log(this.modeHLS);
-          this.addItemAll(dataCamera, this.option[j], j);
-          setTimeout(() => {
-            this.refreshBtnResize(dataCamera.cameraId);
-          }, 500);
-        }
-      }
+      let j = 3;
+      // for (let j = 0; j < playerConfig.length; j++) {
+      // this.getCameraById(datashare.playerConfig[j].videoID).then(data => {
+      // if (j == 3) {
+      //  this.playerConfig[j] = this.dataCamera;
+      this.luong[j] = dataCamera.subChannel ? true : false;
+      this.statusLuong[j] = this.luong[j] == true ? 'phu' : 'chinh';
+      //   //   console.log('value', data);
+      this.dataPlayer[j] = this.dataCamera;
+      let resultCheck = this.checkLiveLink(dataCamera);
+      this.option[j] = resultCheck;
+      this.statusModel[j] = resultCheck;
+      if (resultCheck == 'hls')
+        this.modeHLS[j] = this.checkMode('hls', dataCamera);
+      else
+        this.modeHLS[j] = resultCheck;
+      //   // console.log(this.modeHLS);
+      this.addItemAll(dataCamera, this.option[j], j);
       setTimeout(() => {
-        this.checkIfPlayerDisplayed = true;
-        console.log(this.listOfPlayers)
+        this.refreshBtnResize(dataCamera.cameraId);
       }, 500);
+      // this.listOfPlayers.forEach(player=>{
+      //   player[]
+      // })
+      // }
+      // }
+
     }
   }
   isMode(m: any, index) {
@@ -186,6 +229,43 @@ export class CutPicturesComponent implements OnInit {
       return 'not';
     }
 
+  }
+  refreshBtnSub(cameraId, index): void {
+    //  let t = cameraId + '-player-container';
+    //  console.log('abcdef')
+    let tam, tam1, tam2: any;
+    let idx = index < 3 ? index : index + 1;
+    setTimeout(() => {
+      tam = this.box.getElementsByTagName('gridster-item')[idx];
+      //   tam = tam2.offsetHeight;
+      tam1 = this.box.getElementsByClassName(cameraId + '-player-zoom-btns');
+      //   tam2 = this.box.getElementsByClassName(cameraId + '-player-codec-txt');
+      //  console.log(cameraId, index);
+      //  console.log(tam.offsetHeight);
+      if (tam.offsetHeight <= 105) {
+        tam1[0].setAttribute('style', 'height:60%; width:20px; top:30%');
+        //   tam2[0].setAttribute('style', 'top: 20%; font-size: 0.8em;');
+      } else if (tam.offsetHeight < 212 && tam.offsetHeight >= 105) {
+        tam1[0].setAttribute('style', 'height:25%; width:22px; top:5%');
+        //  tam2[0].setAttribute('style', 'top: 18%; font-size: 0.9em;');
+      } else if (tam.offsetHeight < 320 && tam.offsetHeight >= 212) {
+        tam1[0].setAttribute('style', 'height:25%; width:25px; top:15%');
+        //   tam2[0].setAttribute('style', 'top: 12%; font-size: 1em;');
+      } else if (tam.offsetHeight < 430 && tam.offsetHeight >= 320) {
+        tam1[0].setAttribute('style', 'height:18%; width:25px; top: 15% ');
+        // tam2[0].setAttribute('style', 'top: 8%;');
+      } else if (tam.offsetHeight < 641 && tam.offsetHeight >= 430) {
+        tam1[0].setAttribute('style', 'height:15%; width:25px; top:10%');
+        // tam2[0].setAttribute('style', 'top:6%');
+      } else if (tam.offsetHeight < 650 && tam.offsetHeight >= 641) {
+        tam1[0].setAttribute('style', 'height:10%; width:25px; top:10%');
+        //  tam2[0].setAttribute('style', 'top:6%');
+      }
+      else if (tam.offsetHeight >= 650) {
+        tam1[0].setAttribute('style', 'height:9%; width:25px; top:9%');
+        //  tam2[0].setAttribute('style', 'top:5%;');
+      }
+    }, 500);
   }
   refreshBtnResize(cameraId): void {
     let t = cameraId + '-player-container';
@@ -234,15 +314,19 @@ export class CutPicturesComponent implements OnInit {
   }
   ngAfterViewInit() {
     //console.log('abc');
+
     this.route.queryParams.subscribe(params => {
       this.dataCamera = JSON.parse(params["data"]);
     });
+    this.receiveCamera();
+    this.receiveRecVideo();
     // console.log(this.dataCamera);
     this.box = this.grdCam.first.nativeElement;
-    this.receiveCamera();
+
+
   }
   addItemAll(item, d, index) {
-    console.log(index, item);
+    // console.log(index, item);
     this.option[index] = d;
     this.statusModel[index] = d;
     if (d === 'hls')
@@ -286,7 +370,7 @@ export class CutPicturesComponent implements OnInit {
 
   }
   addItem(item, index, model) {
-    console.log('luong:' + this.luong[index], model);
+    //  console.log('luong:' + this.luong[index], model);
     let url_link: string = '';
     let codec: string = '';
     let luongCamera: string = '';
@@ -379,7 +463,13 @@ export class CutPicturesComponent implements OnInit {
         codec: codec,
         restream: luongCamera,
       };
-      // console.log(this.dataPlayer);
+      console.log('config:' + this.playerConfig);
+      // this.checkIfPlayerDisplayed = true;
+      setTimeout(() => {
+        this.checkIfPlayerDisplayed = true;
+        // console.log(this.listOfSubView);
+      }, 100);
+      this.arrSub = this.playerConfig.slice();
       this.ser.transferData('playersStatus', this.dataPlayer);
       this.ser.transferData('statusT', true);
       //  so--;
@@ -391,15 +481,6 @@ export class CutPicturesComponent implements OnInit {
 
 
   }
-  // isNewItem(newItem): boolean {
-  //   let isNew = true;
-  //   this.playerConfig.forEach((item: any) => {
-  //     if (isNew == true && videoID == newItem.cameraId) {
-  //       isNew = false;
-  //     }
-  //   });
-  //   return isNew;
-  // }
   onfullScreen(e: any) {
     //  console.log(e);
     // this.refreshBtnResize(e);
@@ -488,5 +569,15 @@ export class CutPicturesComponent implements OnInit {
     this.dataPlayer[index] = item;
     this.checkModel(item, index);
     this.addItem(item, index, d);
+  }
+  onCutVideo(e) {
+    console.log(e);
+    this.listOfPlayers.forEach(player => {
+      console.log(player['config'])
+      player.clearRec(e.idx);
+
+    })
+    if (e.idx !== 3)
+      this.playerConfig[e.idx] = '';
   }
 }

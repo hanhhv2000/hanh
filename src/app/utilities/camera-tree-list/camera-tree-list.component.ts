@@ -5,9 +5,9 @@ import { ICameraInfo } from 'src/app/interfaces/camera-info';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 import { CamStatusManagerService } from 'src/app/services/cam-status-manager.service';
-import { CameraActiveComponent } from '../modal/camera-active/camera-active.component';
+//import { CameraActiveComponent } from '../modal/camera-active/camera-active.component';
 import { AuthService } from 'src/app/services/auth.service';
-import { ClrDialogService } from 'clr-dialog';
+//import { ClrDialogService } from 'clr-dialog';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { NavigationExtras, Router } from '@angular/router';
@@ -134,11 +134,15 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     this.subscription = this.ser.subscribe('playersStatus', d => {
       this.cameraOnboard = d;
     })
+
+
+
+  }
+  ngAfterViewInit() {
     this.subscription = this.ser.subscribe('statusT', d => {
       this.isOn = d;
     })
-
-
+    console.log(this.isOn);
   }
   onChange(tenCamera: any) {
     let tam = [];
@@ -485,7 +489,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   }
 
   ondblClick(camera: any) {
-    console.log(this.isOn);
+    // console.log(this.isOn);
     // isOn :boolean =false;
     if (this.isOn === false) {
       let navigationExtras: NavigationExtras = {

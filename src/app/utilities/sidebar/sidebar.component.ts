@@ -166,7 +166,7 @@ export class SidebarComponent implements OnInit {
     }
   }
   openFile(ten: string, fileName: string, ele) {
-    this.ser.transferData('statusT', false);
+    //  this.ser.transferData('statusT', false);
     let new_data = new share_layoutConfigCam();
     let tam_playCof: any = [];
     let t: number = 0;

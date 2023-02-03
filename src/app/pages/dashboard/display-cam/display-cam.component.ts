@@ -342,7 +342,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       id = favoritelist.Id;
       str = 'Cập nhật ';
     }
-    console.log(this.playerConfig, this.sharedData);
+    // console.log(this.playerConfig, this.sharedData);
     try {
       const res = await this.api.createUpdateFavorite(id, favoritelist.Name, JSON.stringify(this.sharedData.dashboard), JSON.stringify(this.playerConfig), this.sharedData.cols, this.sharedData.rows, 1);
       //console.log(res);

@@ -1,8 +1,15 @@
 <div style="position:relative">
+    <div [class]="config.videoID +  '-subview-' + config.index + '-player-number'">
+        <div>{{config.index + 1 }}</div>
+    </div>
     <div [class]="config.videoID +  '-subview-' + config.index + '-player-zoom-btns'">
         <div (click)="zoomin()">+</div>
         <div (click)="zoomout()">-</div>
-        <div (click)="resetZoom()"><span style="font-size:1rem">⟳</span></div>
+        <div (click)="resetZoom()"><span>⟳</span></div>
     </div>
     <canvas style="max-width:100% !important" [id]="config.videoID + '-subview-' + config.index"></canvas>
+    <clr-icon shape="window-close" *ngIf="config.videoID !== ''"
+        (click)="rmClick(config.videoID + '-subview-' + config.index,config.index)" size="22" title="Đóng"
+        style="background:transparent; color: rgb(247, 243, 243) ; position: absolute; top: 5px; right: 5px; z-index: 1000;cursor: pointer;">
+    </clr-icon>
 </div>

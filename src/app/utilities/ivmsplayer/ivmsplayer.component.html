@@ -89,8 +89,7 @@ height:100%; z-index:90" (mousedown)="canvasOnMouseDown($event)" (mouseup)="canv
       (mousemove)="canvasOnMouseMove($event)" (mouseout)="canvasOnMouseOut($event)">
     </canvas>
 
-    <canvas [attr.id]="config.videoID" style="width: 100%;
-height:100%"></canvas>
+    <canvas [attr.id]="config.videoID" style="width: 100%;height:100%"></canvas>
 
 
     <section [hidden]="!config.isPTZ">

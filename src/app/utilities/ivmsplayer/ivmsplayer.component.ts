@@ -6,6 +6,7 @@ import { bind, getFps, rendererClear } from '../../../assets/wcjs-render.js';
 import * as moment from 'moment';
 import fixWebmDuration from "fix-webm-duration";
 import { AppConfigService } from '../../services/app-config.service';
+import { ShareDataService } from 'src/app/pages/share-data.service';
 //import { ShareDataService } from 'src/app/pages/share-data.service.js';
 declare var Panzoom
 @Component({
@@ -18,6 +19,7 @@ export class IvmsplayerComponent implements OnInit {
   @Output('downloadVideo') downloadVideo = new EventEmitter<any>();
   @Output('dichVu') dichVu = new EventEmitter<any>();
   @Output('stream') stream = new EventEmitter<any>();
+  @Input() arrSub: any;
   @Input() config: {
     url: string,
     videoID: string,
@@ -37,6 +39,7 @@ export class IvmsplayerComponent implements OnInit {
   statusModel: any = [];
   statusLuong: any = [];
   kieuDichVu: any = [];
+  a_sub: any = [];
   //Extra Canvas Att for Drawing
   private canvasOverlay1
   private canvasOverlay2
@@ -136,11 +139,14 @@ export class IvmsplayerComponent implements OnInit {
   private defaultRefreshPlayerTime = 3600000;
   // luong = false;
 
-  constructor(public appConfig: AppConfigService, private el: ElementRef, private zone: NgZone, public host: ElementRef<HTMLElement>) { }
+  constructor(public appConfig: AppConfigService, private el: ElementRef,
+    private zone: NgZone, public host: ElementRef<HTMLElement>, private ser: ShareDataService
+  ) { }
 
   canvasOnMouseDown(e) {
-    if (this.webChimeraPlayer.playing) {
-      console.log('mousedown')
+
+    if (this.webChimeraPlayer.playing && this.currentRecList.length <= 5) {
+      //  console.log('mousedown')
       e.preventDefault();
       e.stopPropagation();
       // save the starting x/y of the rectangle  
@@ -159,19 +165,57 @@ export class IvmsplayerComponent implements OnInit {
   }
   canvasOnMouseUp(e) {
     if (this.webChimeraPlayer.playing) {
-      // console.log('mouseup')
-
+      // console.log('mouseup') 
       e.preventDefault();
       e.stopPropagation();
-      // the drag is over, clear the dragging flag
+      // the drag is over, clear the dragging flag 
       this.isDown = false;
       try {
-        this.canvasCTX2.strokeRect(this.prevStartX, this.prevStartY, this.prevWidth, this.prevHeight);
-        this.currentRecList.push({
-          x: this.prevStartX, y: this.prevStartY, width: this.prevWidth, height: this.prevHeight,
-          gl_x: this.gl_prevStartX, gl_y: this.gl_prevStartY, gl_width: this.gl_prevWidth, gl_height: this.gl_prevHeight,
-        })
-        this.canvasCTX2.fillText(this.currentRecList.length, this.prevStartX + 5, this.prevStartY + 5);
+        if (this.diffPercent(this.prevHeight, this.prevWidth) > 20 && this.prevWidth > 5) {
+          //  this.canvasCTX2.beginPath();
+          // this.canvasCTX2.arc(this.prevStartX + 10, this.prevStartY, 5, 0, 2 * Math.PI);
+          this.canvasCTX2.strokeRect(this.prevStartX, this.prevStartY, this.prevWidth, this.prevHeight);
+          let t = {
+            x: this.prevStartX, y: this.prevStartY, width: this.prevWidth, height: this.prevHeight,
+            gl_x: this.gl_prevStartX, gl_y: this.gl_prevStartY, gl_width: this.gl_prevWidth, gl_height: this.gl_prevHeight,
+          }
+          let tam = { id: this.config.videoID + '-subview-' + (this.currentRecList.length - 1), idx: this.currentRecList.length - 1 }
+          if (this.currentRecList.length < 5) {
+            this.currentRecList.push({
+              x: this.prevStartX, y: this.prevStartY, width: this.prevWidth, height: this.prevHeight,
+              gl_x: this.gl_prevStartX, gl_y: this.gl_prevStartY, gl_width: this.gl_prevWidth, gl_height: this.gl_prevHeight,
+            })
+            this.canvasCTX2.fillText(this.currentRecList.length, this.prevStartX + 5, this.prevStartY + 2);
+          } else if (this.currentRecList.length === 5) {
+            for (let i = 0; i < this.currentRecList.length; ++i) {
+              if (this.currentRecList[i] === null) {
+                this.currentRecList[i] = t;
+                this.canvasCTX2.fillText(i + 1, this.prevStartX + 5, this.prevStartY + 2);
+                setTimeout(() => {
+                  this.ser.transferData('recVideo', tam);
+                }, 200);
+                return false;
+              }
+            }
+          }
+          else
+            this.ser.showInfo('Đã cắt đủ !');
+          this.canvasCTX2.stroke();
+          if (this.currentRecList.length - 1 < 3)
+            this.arrSub[this.currentRecList.length - 1] = t;
+          else
+            this.arrSub[this.currentRecList.length] = t;
+
+          this.a_sub.push({ id: this.config.videoID + '-subview-' + (this.currentRecList.length - 1), idx: this.currentRecList.length - 1 });
+
+          setTimeout(() => {
+            this.ser.transferData('recVideo', tam);
+          }, 200);
+          console.log(this.arrSub, this.currentRecList);
+        }
+        else {
+          this.canvasCTX1.clearRect(0, 0, this.canvasOverlay1.width, this.canvasOverlay1.height);
+        }
       } catch (error) {
         console.log(error)
       }
@@ -180,55 +224,59 @@ export class IvmsplayerComponent implements OnInit {
   }
   canvasOnMouseMove(e) {
     if (this.webChimeraPlayer.playing) {
-      // console.log('mousemove')
+      // console.log('mousemove') 
 
       e.preventDefault();
       e.stopPropagation();
-      // if we're not dragging, just return
+      // if we're not dragging, just return 
       if (!this.isDown) {
         return;
       }
-      // get the current mouse position
+      // get the current mouse position 
       let canvasMouse = this.getMousePos(this.canvasOverlay1, e)
       let glMouse = this.getMousePos(this.canvas, e)
 
-      // console.log(canvasMouse, glMouse)
-      let mouseX = canvasMouse.x;
-      let mouseY = canvasMouse.y;
-      let gl_mouseX = glMouse.x;
-      let gl_mouseY = glMouse.y;
-      // Put your mousemove stuff here
+      //checkIfMouseReallyMove 
+      if (canvasMouse.x != this.startX && canvasMouse.y != this.startY) {
+        // console.log(canvasMouse, glMouse) 
+        let mouseX = canvasMouse.x;
+        let mouseY = canvasMouse.y;
+        let gl_mouseX = glMouse.x;
+        let gl_mouseY = glMouse.y;
+        // Put your mousemove stuff here 
 
 
-      // calculate the rectangle width/height based
-      // on starting vs current mouse position
-      let width = mouseX - this.startX;
-      let height = mouseY - this.startY;
-      let gl_width = gl_mouseX - this.gl_startX;
-      let gl_height = gl_mouseY - this.gl_startY;
-      // clear the canvas
-      this.canvasCTX1.clearRect(0, 0, this.canvasOverlay1.width, this.canvasOverlay1.height);
+        // calculate the rectangle width/height based 
+        // on starting vs current mouse position 
+        let width = mouseX - this.startX;
+        let height = mouseY - this.startY;
+        let gl_width = gl_mouseX - this.gl_startX;
+        let gl_height = gl_mouseY - this.gl_startY;
+        // clear the canvas 
+        this.canvasCTX1.clearRect(0, 0, this.canvasOverlay1.width, this.canvasOverlay1.height);
 
-      // draw a new rect from the start position 
-      // to the current mouse position
-      this.canvasCTX1.strokeRect(this.startX, this.startY, width, height);
+        // draw a new rect from the start position  
+        // to the current mouse position 
+        this.canvasCTX1.strokeRect(this.startX, this.startY, width, height);
 
-      this.prevStartX = this.startX;
-      this.prevStartY = this.startY;
+        this.prevStartX = this.startX;
+        this.prevStartY = this.startY;
 
-      this.prevWidth = width;
-      this.prevHeight = height;
+        this.prevWidth = width;
+        this.prevHeight = height;
 
-      this.gl_prevStartX = this.gl_startX;
-      this.gl_prevStartY = this.gl_startY;
+        this.gl_prevStartX = this.gl_startX;
+        this.gl_prevStartY = this.gl_startY;
 
-      this.gl_prevWidth = gl_width;
-      this.gl_prevHeight = gl_height;
+        this.gl_prevWidth = gl_width;
+        this.gl_prevHeight = gl_height;
+      }
+
     }
 
   }
   canvasOnMouseOut(e) {
-    if (this.webChimeraPlayer.playing) {
+    if (this.webChimeraPlayer.playing && this.currentRecList.length < 5) {
       // console.log('mouseout')
 
       e.preventDefault();
@@ -250,44 +298,62 @@ export class IvmsplayerComponent implements OnInit {
   }
   clearRec(indexToRemove) {
     //Pop the rec from current list. then clear all recs
-    this.currentRecList.splice(indexToRemove, 1);
+    this.currentRecList[indexToRemove] = null;
+    // this.currentRecList.splice(indexToRemove, 1);
     this.canvasCTX2.clearRect(0, 0, this.canvasOverlay2.width, this.canvasOverlay2.height);
     this.canvasCTX1.clearRect(0, 0, this.canvasOverlay1.width, this.canvasOverlay1.height);
     // Redraw the rest in the list
     for (let i = 0; i < this.currentRecList.length; ++i) {
-      let rec = this.currentRecList[i];
-      this.canvasCTX2.strokeRect(rec.x, rec.y, rec.width, rec.height);
-      this.canvasCTX2.fillText((i + 1) + '', rec.x + 5, rec.y + 5);
+      if (this.currentRecList[i] !== null) {
+        let rec = this.currentRecList[i];
+        this.canvasCTX2.strokeRect(rec.x, rec.y, rec.width, rec.height);
+        this.canvasCTX2.fillText((i + 1) + '', rec.x + 5, rec.y + 2);
+      }
     }
+    // const index = .indexOf(5);
+    // if (index > -1) { // only splice array when item is found
+    // this.a_sub.splice(indexToRemove, 1);
+    this.arrSub[indexToRemove] = ''; // 2nd parameter means remove one item only
+    console.log(this.currentRecList);
+    // }
 
+    //this.a_sub.
   }
   cutFrameToSubview() {
+    //  console.log(this.currentRecList);
+    let subview: any;
     return new Promise((resolve, reject) => {
       try {
         for (let i = 0; i < this.currentRecList.length; ++i) {
-          let rec = this.currentRecList[i];
-          // console.log(rec)
-          let cropWidth = rec.gl_width
-          let cropHeight = rec.gl_height
-          let subview = <any>document.getElementById(this.config.videoID + '-subview-' + i);
-          subview.width = Math.round(this.canvas.width / 3);
-          var ctx2 = subview.getContext('2d');
+          if (this.currentRecList[i] !== null) {
+            let rec = this.currentRecList[i];
+            // console.log(rec)
+            let cropWidth = rec.gl_width
+            let cropHeight = rec.gl_height
+            subview = <any>document.getElementById(this.config.videoID + '-subview-' + i);
+            subview.width = Math.round(this.canvas.width / 3);
+            var ctx2 = subview.getContext('2d');
 
-          //preserver the aspect ratio of the original frame cut
-          let ratio = cropWidth / cropHeight;
-          // console.log(ratio, rec.width/rec.height)
-          let height = Math.round(subview.width / ratio);
-          subview.height = height;
-          // console.log(subview.width, subview.height)
-          // console.log(rec.gl_x, rec.gl_y, cropWidth, cropHeight)
-          ctx2.drawImage(this.canvas, rec.gl_x, rec.gl_y, cropWidth, cropHeight, 0, 0, subview.width, subview.height);
+            //preserver the aspect ratio of the original frame cut
+            let ratio = cropWidth / cropHeight;
+            // console.log(ratio, rec.width/rec.height)
+            let height = Math.round(subview.width / ratio);
+            subview.height = height;
+            // console.log(subview.width, subview.height)
+            // console.log(rec.gl_x, rec.gl_y, cropWidth, cropHeight)
+            ctx2.drawImage(this.canvas, rec.gl_x, rec.gl_y, cropWidth, cropHeight, 0, 0, subview.width, subview.height);
+          }
         }
-        resolve(true)
+
+        resolve(true);
       } catch (error) {
         console.log(error)
       }
     })
 
+  }
+  diffPercent(a, b) {
+    return 100 * Math.abs((a - b) / ((a + b) / 2));
   }
   resizeCanvasToDisplaySize(canvas) {
     // Lookup the size the browser is displaying the canvas in CSS pixels.
@@ -314,6 +380,7 @@ export class IvmsplayerComponent implements OnInit {
     }, 5000);
   }
   ngOnInit(): void {
+    //this.arrSub = [];
     this.setDefaultInput();
     this.kieuDichVu = this.kieu;
     // console.log('start: ' + this.mode, this.modeLuong);
@@ -869,21 +936,22 @@ export class IvmsplayerComponent implements OnInit {
     //For Drawing Rec
     this.canvasOverlay1 = document.getElementById(this.config.videoID + '_canvasOverlay1') as HTMLCanvasElement;
     this.canvasOverlay2 = document.getElementById(this.config.videoID + '_canvasOverlay2') as HTMLCanvasElement;
-    this.canvasOverlay1.width = this.canvas.clientWidth;
-    this.canvasOverlay1.height = this.canvas.clientHeight;
-    this.canvasOverlay2.width = this.canvas.clientWidth;
-    this.canvasOverlay2.height = this.canvas.clientHeight;
+    this.canvasOverlay1.width = this.canvas.width;
+    this.canvasOverlay1.height = this.canvas.height;
+    this.canvasOverlay2.width = this.canvas.width;
+    this.canvasOverlay2.height = this.canvas.height;
 
     this.canvasCTX1 = this.canvasOverlay1.getContext("2d");
     this.canvasCTX2 = this.canvasOverlay2.getContext("2d");
-    this.canvasCTX1.strokeStyle = "blue";
+    this.canvasCTX1.strokeStyle = "rgb(255, 153, 0)";
     this.canvasCTX1.setLineDash([6]);
     this.canvasCTX1.lineWidth = 1;
-    this.canvasCTX2.strokeStyle = "blue";
-    this.canvasCTX2.fillStyle = "red";
-    this.canvasCTX2.font = "10px";
+    this.canvasCTX2.strokeStyle = "rgb(255, 153, 0)";
+    this.canvasCTX2.fillStyle = "#3ef456";
+    this.canvasCTX2.font = "bold 8px serif";
+    this.canvasCTX2.textAlign = 'left';
     this.canvasCTX2.setLineDash([6]);
-    this.canvasCTX2.lineWidth = 1;
+    this.canvasCTX2.lineWidth = 0.8;
     this.prevStartX = 0;
     this.prevStartY = 0;
     this.prevWidth = 0;
@@ -934,6 +1002,7 @@ export class IvmsplayerComponent implements OnInit {
   }
 
   ngAfterViewInit() {
+
     this.styleSetup();
     this.uiAndLibsBinding();
     if (this.config.autoPlay) {
@@ -942,6 +1011,7 @@ export class IvmsplayerComponent implements OnInit {
         this.togglePlay();
       }, randomNumber * 1000);
     }
+    console.log('arr :' + this.arrSub);
   }
 
   //PLAYER FUNCTIONS
@@ -1520,7 +1590,7 @@ export class IvmsplayerComponent implements OnInit {
   }
   changeStream() {
     let tam: any;
-    console.log(this.statusLuong);
+    // console.log(this.statusLuong);
     switch (this.statusLuong) {
       case 0:
         tam = 'chinh';

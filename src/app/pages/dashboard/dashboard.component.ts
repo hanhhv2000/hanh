@@ -76,4 +76,7 @@ export class DashboardComponent implements AfterViewInit, OnInit {
   //   this.data = searchObj;
   //   console.log(this.data);
   // }
+  onActivate(componentRef) {
+    console.log(componentRef);
+  }
 }

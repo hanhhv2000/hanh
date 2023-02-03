@@ -5,7 +5,7 @@
       <div class="content-container">
         <app-sidebar-nav></app-sidebar-nav>
         <div class="content-area">
-          <router-outlet></router-outlet>
+          <router-outlet (activate)="onActivate($event)"></router-outlet>
         </div>
       </div>
     </div>
