@@ -39,6 +39,7 @@ export class IvmsplayerComponent implements OnInit {
   statusModel: any = [];
   statusLuong: any = [];
   kieuDichVu: any = [];
+  lenArrSub: number;
   a_sub: any = [];
   //Extra Canvas Att for Drawing
   private canvasOverlay1
@@ -60,7 +61,8 @@ export class IvmsplayerComponent implements OnInit {
   private gl_prevStartY = 0;
   private gl_prevWidth = 0;
   private gl_prevHeight = 0;
-  public currentRecList = []
+  public currentRecList = [];
+
 
 
   //LIBRAY SETUP
@@ -145,7 +147,7 @@ export class IvmsplayerComponent implements OnInit {
 
   canvasOnMouseDown(e) {
 
-    if (this.webChimeraPlayer.playing && this.currentRecList.length <= 5) {
+    if (this.webChimeraPlayer.playing && this.chkItemOfArrNull(this.currentRecList)) {
       //  console.log('mousedown')
       e.preventDefault();
       e.stopPropagation();
@@ -160,7 +162,8 @@ export class IvmsplayerComponent implements OnInit {
       this.isDown = true;
       // console.log('canvasOverlayMouse: ', canvasOverlayMouse)
       // console.log('webGLMouse: ', webGLMouse)
-    }
+    } else
+      this.ser.showInfo('Đã cắt đủ layer!')
 
   }
   canvasOnMouseUp(e) {
@@ -168,6 +171,7 @@ export class IvmsplayerComponent implements OnInit {
       // console.log('mouseup') 
       e.preventDefault();
       e.stopPropagation();
+      let tam: any;
       // the drag is over, clear the dragging flag 
       this.isDown = false;
       try {
@@ -179,39 +183,32 @@ export class IvmsplayerComponent implements OnInit {
             x: this.prevStartX, y: this.prevStartY, width: this.prevWidth, height: this.prevHeight,
             gl_x: this.gl_prevStartX, gl_y: this.gl_prevStartY, gl_width: this.gl_prevWidth, gl_height: this.gl_prevHeight,
           }
-          let tam = { id: this.config.videoID + '-subview-' + (this.currentRecList.length - 1), idx: this.currentRecList.length - 1 }
+
           if (this.currentRecList.length < 5) {
             this.currentRecList.push({
               x: this.prevStartX, y: this.prevStartY, width: this.prevWidth, height: this.prevHeight,
               gl_x: this.gl_prevStartX, gl_y: this.gl_prevStartY, gl_width: this.gl_prevWidth, gl_height: this.gl_prevHeight,
             })
+            tam = { id: this.config.videoID + '-subview-' + (this.currentRecList.length - 1), idx: this.currentRecList.length - 1 }
+            setTimeout(() => {
+              this.ser.transferData('recVideo', tam);
+            }, 300);
             this.canvasCTX2.fillText(this.currentRecList.length, this.prevStartX + 5, this.prevStartY + 2);
-          } else if (this.currentRecList.length === 5) {
+          } else {
             for (let i = 0; i < this.currentRecList.length; ++i) {
               if (this.currentRecList[i] === null) {
                 this.currentRecList[i] = t;
+                // this.canvasCTX2.scale(1, 1);
                 this.canvasCTX2.fillText(i + 1, this.prevStartX + 5, this.prevStartY + 2);
+                // this.canvasCTX2.filter = 'none';
+                tam = { id: this.config.videoID + '-subview-' + i, idx: i }
                 setTimeout(() => {
                   this.ser.transferData('recVideo', tam);
-                }, 200);
+                }, 300);
                 return false;
               }
             }
           }
-          else
-            this.ser.showInfo('Đã cắt đủ !');
-          this.canvasCTX2.stroke();
-          if (this.currentRecList.length - 1 < 3)
-            this.arrSub[this.currentRecList.length - 1] = t;
-          else
-            this.arrSub[this.currentRecList.length] = t;
-
-          this.a_sub.push({ id: this.config.videoID + '-subview-' + (this.currentRecList.length - 1), idx: this.currentRecList.length - 1 });
-
-          setTimeout(() => {
-            this.ser.transferData('recVideo', tam);
-          }, 200);
-          console.log(this.arrSub, this.currentRecList);
         }
         else {
           this.canvasCTX1.clearRect(0, 0, this.canvasOverlay1.width, this.canvasOverlay1.height);
@@ -225,7 +222,6 @@ export class IvmsplayerComponent implements OnInit {
   canvasOnMouseMove(e) {
     if (this.webChimeraPlayer.playing) {
       // console.log('mousemove') 
-
       e.preventDefault();
       e.stopPropagation();
       // if we're not dragging, just return 
@@ -244,14 +240,13 @@ export class IvmsplayerComponent implements OnInit {
         let gl_mouseX = glMouse.x;
         let gl_mouseY = glMouse.y;
         // Put your mousemove stuff here 
-
-
         // calculate the rectangle width/height based 
         // on starting vs current mouse position 
         let width = mouseX - this.startX;
         let height = mouseY - this.startY;
         let gl_width = gl_mouseX - this.gl_startX;
         let gl_height = gl_mouseY - this.gl_startY;
+        // console.log(width, height);
         // clear the canvas 
         this.canvasCTX1.clearRect(0, 0, this.canvasOverlay1.width, this.canvasOverlay1.height);
 
@@ -948,10 +943,10 @@ export class IvmsplayerComponent implements OnInit {
     this.canvasCTX1.lineWidth = 1;
     this.canvasCTX2.strokeStyle = "rgb(255, 153, 0)";
     this.canvasCTX2.fillStyle = "#3ef456";
-    this.canvasCTX2.font = "bold 8px serif";
+    this.canvasCTX2.font = "9px sans-serif";
     this.canvasCTX2.textAlign = 'left';
     this.canvasCTX2.setLineDash([6]);
-    this.canvasCTX2.lineWidth = 0.8;
+    this.canvasCTX2.lineWidth = 1;
     this.prevStartX = 0;
     this.prevStartY = 0;
     this.prevWidth = 0;
@@ -1012,6 +1007,12 @@ export class IvmsplayerComponent implements OnInit {
       }, randomNumber * 1000);
     }
     console.log('arr :' + this.arrSub);
+    this.lenArrSub = this.arrSub.length - 1;
+    if (this.lenArrSub > 0) {
+      for (let i = 0; i < this.lenArrSub; ++i) {
+        this.currentRecList[i] = null;
+      }
+    }
   }
 
   //PLAYER FUNCTIONS
@@ -1636,6 +1637,14 @@ export class IvmsplayerComponent implements OnInit {
         this.statusModel = 0;
         break;
     }
+  }
+  chkItemOfArrNull(arr): boolean {
+    for (let i = 0; i < arr.length; i++) {
+      if (arr[i] === null)
+        return true;
+    }
+    // console.log(arr)
+    return false;
   }
 
 }

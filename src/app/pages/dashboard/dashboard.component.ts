@@ -77,6 +77,6 @@ export class DashboardComponent implements AfterViewInit, OnInit {
   //   console.log(this.data);
   // }
   onActivate(componentRef) {
-    console.log(componentRef);
+    //   console.log(componentRef);
   }
 }

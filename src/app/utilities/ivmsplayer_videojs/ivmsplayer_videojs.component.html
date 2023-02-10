@@ -80,9 +80,8 @@
     <div [class]="config.videoID + '-player-placeholder'">
       <img src="../../../assets/imgs/nocam.gif" (error)="changeImgSource($event, 'assets/imgs/nocam.gif')" />
     </div>
-
-    <video style="object-fit:fill;" (loadedmetadata)="videoDoneLoadingMeta()" (ended)="videoEnded()"
-      (pause)="videoPaused()" (playing)="videoIsPlaying()" [id]="config.videoID" class="video-js"
+    <video hidden (loadedmetadata)="videoDoneLoadingMeta()" (ended)="videoEnded()" (pause)="videoPaused()"
+      (playing)="videoIsPlaying()" [id]="config.videoID" class="video-js"
       data-setup='{"controls": false, "autoplay": false, "preload": "metadata", "fluid": true}'>
       <source [src]="config.url" />
       <p class="vjs-no-js">
@@ -92,6 +91,12 @@
       </p>
     </video>
     <canvas [id]="config.videoID + '-canvas-wraper'"></canvas>
+    <canvas [id]="config.videoID + '-canvas-wraper-display'"></canvas>
+
+    <canvas [id]="config.videoID + '-canvas-wraper-overlay2'"></canvas>
+    <canvas [id]="config.videoID + '-canvas-wraper-overlay1'" (mousedown)="canvasOnMouseDown($event)"
+      (mouseup)="canvasOnMouseUp($event)" (mousemove)="canvasOnMouseMove($event)"
+      (mouseout)="canvasOnMouseOut($event)"></canvas>
 
     <section [hidden]="!config.isPTZ">
       <div hidden [class]="config.videoID + '-ptz-controls'">

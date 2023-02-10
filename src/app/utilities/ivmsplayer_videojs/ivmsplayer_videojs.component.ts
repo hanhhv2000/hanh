@@ -6,6 +6,7 @@ import fixWebmDuration from "fix-webm-duration";
 declare var videojs: any;
 declare var Panzoom
 import { AppConfigService } from '../../services/app-config.service';
+import { ShareDataService } from 'src/app/pages/share-data.service';
 
 @Component({
   selector: 'app-ivmsplayer-videojs',
@@ -17,6 +18,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   @Output('fullScreen') fullScreen = new EventEmitter<any>();
   @Output('dichVu') dichVu = new EventEmitter<any>();
   @Output('stream') stream = new EventEmitter<any>();
+  @Input() arrSub: any;
   @Input() config: {
     url: string,
     videoID: string,
@@ -36,6 +38,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   statusModel: any = [];
   statusLuong: any = [];
   kieuDichVu: any = [];
+  lenArrSub: number;
   //LIBRAY SETUP
   private canvas
   private html5Video
@@ -109,7 +112,29 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   private defaultRefreshPlayerTime = 3600000;
   listOfSVG: string[];
 
-  constructor(public appConfig: AppConfigService, private el: ElementRef, private zone: NgZone, public host: ElementRef<HTMLElement>) { }
+
+  //PLAYER WRAPPER
+  timeoutForReDrawing = null
+  //Extra Canvas Att for Drawing
+  private canvas_display;
+  private canvasDisplaylayCTX;
+  private canvas_overlay1
+  private canvas_overlay2
+  private canvasOverlayCTX1
+  private canvasOverlayCTX2
+  // this flage is true when the user is dragging the mouse
+  private isDown = false;
+  // these vars will hold the starting mouse position
+  private startX;
+  private startY;
+  private prevStartX = 0;
+  private prevStartY = 0;
+  private prevWidth = 0;
+  private prevHeight = 0;
+  public currentRecList = []
+
+  constructor(public appConfig: AppConfigService, private el: ElementRef, private zone: NgZone
+    , public host: ElementRef<HTMLElement>, private ser: ShareDataService) { }
 
   refreshPlayer() {
     console.log('Player has run over ' + this.defaultRefreshPlayerTime)
@@ -249,6 +274,24 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       height:100%;
       position: absolute;
       z-index:0;
+     }
+     #${this.config.videoID}-canvas-wraper-display{
+      width:100%;
+      height:100%;
+      position: absolute;
+      z-index:2
+     }
+     #${this.config.videoID}-canvas-wraper-overlay1{
+      width:100%;
+      height:100%;
+      position: absolute;
+      z-index:3
+     }
+     #${this.config.videoID}-canvas-wraper-overlay2{
+      width:100%;
+      height:100%;
+      position: absolute;
+      z-index:3
      }
      #${this.config.videoID}{
       width:100%;
@@ -455,7 +498,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     .${this.config.videoID}-controls {
       padding: 0;
       position: absolute;
-      z-index: 2;
+      z-index: 4;
       bottom: -80px;
       width: 100%;
       height: 48px;
@@ -683,10 +726,10 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       `${this.config.videoID}-fullscreenBtn-svg`
     ]
     let self = this
-    this.panzoom = Panzoom(document.getElementById(`${this.config.videoID}`), {
-      panOnlyWhenZoomed: true,
-      contain: "outside"
-    })
+    // this.panzoom = Panzoom(document.getElementById(`${this.config.videoID}`), {
+    //   panOnlyWhenZoomed: true,
+    //   contain: "outside"
+    // })
 
     this.canvas = videojs(`${this.config.videoID}`);
     this.canvas.ready(function () {
@@ -694,6 +737,31 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     });
     this.html5Video = document.getElementById(`${this.config.videoID}`)
     // console.log(this.html5Video)
+
+    //For Drawing Rec
+    try {
+      this.canvas_display = document.getElementById(`${this.config.videoID}-canvas-wraper-display`)
+      this.canvasDisplaylayCTX = this.canvas_display.getContext("2d");
+      this.canvas_overlay1 = document.getElementById(`${this.config.videoID}-canvas-wraper-overlay1`) as HTMLCanvasElement
+      this.canvas_overlay1.width = this.canvas_display.clientWidth;
+      this.canvas_overlay1.height = this.canvas_display.clientHeight;
+      this.canvas_overlay2 = document.getElementById(`${this.config.videoID}-canvas-wraper-overlay2`) as HTMLCanvasElement
+      this.canvas_overlay2.width = this.canvas_display.clientWidth;
+      this.canvas_overlay2.height = this.canvas_display.clientHeight;
+      this.canvasOverlayCTX1 = this.canvas_overlay1.getContext("2d");
+      this.canvasOverlayCTX2 = this.canvas_overlay2.getContext("2d");
+    } catch (error) {
+      console.log(error)
+    }
+
+
+    this.prevStartX = 0;
+    this.prevStartY = 0;
+    this.prevWidth = 0;
+    this.prevHeight = 0;
+
+
+
     //ELEMENT SELECTORS
     this.progressSlider = document.querySelector(`.${this.config.videoID}-progress`);
     this.progressFill = document.querySelector(`.${this.config.videoID}-progress-filled`);
@@ -742,6 +810,13 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         this.togglePlay();
       }, randomNumber * 1000);
     }
+    this.lenArrSub = this.arrSub.length - 1;
+    if (this.lenArrSub > 0) {
+      for (let i = 0; i < this.lenArrSub; ++i) {
+        this.currentRecList[i] = null;
+      }
+    }
+    //  console.log(this.currentRecList)
   }
 
   //PLAYER FUNCTIONS
@@ -890,6 +965,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       clearInterval(this.currentTimeUpdateInterval)
   }
   videoIsPlaying() {
+    this.initCanvasDisplay();
     this.resetZoom();
     console.log('Video is Playing')
     let self = this;
@@ -1013,6 +1089,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         this.canvas.pause()
       }
       this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
+      clearTimeout(this.timeoutForReDrawing);
     }
 
   };
@@ -1208,5 +1285,229 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     }
     //  console.log(this.kieu);
     this.stream.emit(tam);
+  }
+  videoFrameUpdate() {
+    // console.log('Frame Updated')
+    this.canvasDisplaylayCTX.drawImage(
+      document.getElementById(this.config.videoID + '_html5_api'),
+      0,
+      0,
+      this.canvas_display.width,
+      this.canvas_display.height
+    );
+    this.cutFrameToSubview();
+    //wait approximately 16ms and run again
+    this.timeoutForReDrawing = setTimeout(() => {
+      this.videoFrameUpdate();
+    }, 16);
+  }
+  initCanvasDisplay() {
+    let video = <any>document.getElementById(this.config.videoID + '_html5_api')
+    // console.log(video)
+    this.canvas_display.width = video.videoWidth;
+    this.canvas_display.height = video.videoHeight;
+    this.resizeCanvasToDisplaySize(this.canvas_display);
+
+    this.canvas_overlay1.width = this.canvas_display.videoWidth;
+    this.canvas_overlay1.height = this.canvas_display.videoHeight;
+    this.resizeCanvasToDisplaySize(this.canvas_overlay1);
+
+    this.canvas_overlay2.width = this.canvas_display.videoWidth;
+    this.canvas_overlay2.height = this.canvas_display.videoHeight;
+    this.resizeCanvasToDisplaySize(this.canvas_overlay2);
+
+    this.canvasOverlayCTX1.font = "bold 20px verdana, sans-serif";
+    this.canvasOverlayCTX1.fillStyle = "#00F000";
+    this.canvasOverlayCTX1.strokeStyle = "#00F000";
+    this.canvasOverlayCTX1.setLineDash([6]);
+    this.canvasOverlayCTX1.lineWidth = 4;
+
+    this.canvasOverlayCTX2.font = "bold 20px verdana, sans-serif";
+    this.canvasOverlayCTX2.fillStyle = "#00F000";
+    this.canvasOverlayCTX2.strokeStyle = "#00F000";
+    this.canvasOverlayCTX2.setLineDash([6]);
+    this.canvasOverlayCTX2.lineWidth = 4;
+
+    this.videoFrameUpdate()
+  }
+
+  canvasOnMouseDown(e) {
+    if (!this.canvas.paused() && this.chkItemOfArrNull(this.currentRecList)) {
+      // console.log('mousedown')
+      e.preventDefault();
+      e.stopPropagation();
+      // save the starting x/y of the rectangle  
+      let canvasOverlayMouse = this.getMousePos(this.canvas_overlay2, e)
+      this.startX = canvasOverlayMouse.x;
+      this.startY = canvasOverlayMouse.y;
+      // set a flag indicating the drag has begun
+      this.isDown = true;
+      // console.log('canvasOverlayMouse: ', canvasOverlayMouse)    }
+
+    }
+  }
+  canvasOnMouseUp(e) {
+    if (!this.canvas.paused()) {
+      // console.log('mouseup')
+      e.preventDefault();
+      e.stopPropagation();
+      // the drag is over, clear the dragging flag
+      this.isDown = false;
+      let tam;
+      try {
+        this.canvasOverlayCTX1.clearRect(0, 0, this.canvas_overlay1.width, this.canvas_overlay1.height);
+        this.canvasOverlayCTX2.strokeRect(this.prevStartX, this.prevStartY, this.prevWidth, this.prevHeight);
+        let t = {
+          x: this.prevStartX, y: this.prevStartY, width: this.prevWidth, height: this.prevHeight,
+          // gl_x: this.gl_prevStartX, gl_y: this.gl_prevStartY, gl_width: this.gl_prevWidth, gl_height: this.gl_prevHeight,
+        }
+        for (let i = 0; i < this.currentRecList.length; ++i) {
+          if (this.currentRecList[i] === null) {
+            this.currentRecList[i] = t;
+            // this.canvasCTX2.scale(1, 1);
+            this.canvasOverlayCTX2.fillText(i + 1, this.prevStartX + 5, this.prevStartY + 2);
+            // this.canvasCTX2.filter = 'none';
+            tam = { id: this.config.videoID + '-subview-' + i, idx: i }
+            setTimeout(() => {
+              this.ser.transferData('recVideo', tam);
+            }, 300);
+            return false;
+          }
+        }
+        // this.currentRecList.push({
+        //   x: this.prevStartX, y: this.prevStartY, width: this.prevWidth, height: this.prevHeight
+        // })
+        // this.canvasOverlayCTX2.fillText(this.currentRecList.length, this.prevStartX + 5, this.prevStartY + 5);
+      } catch (error) {
+        console.log(error)
+      }
+    }
+
+  }
+  canvasOnMouseMove(e) {
+    if (!this.canvas.paused()) {
+      // console.log('mousemove')
+
+      e.preventDefault();
+      e.stopPropagation();
+      // if we're not dragging, just return
+      if (!this.isDown) {
+        return;
+      }
+
+      // get the current mouse position
+      let canvasMouse = this.getMousePos(this.canvas_overlay1, e)
+
+      // console.log(canvasMouse, glMouse)
+      let mouseX = canvasMouse.x;
+      let mouseY = canvasMouse.y;
+
+      // calculate the rectangle width/height based
+      // on starting vs current mouse position
+      let width = mouseX - this.startX;
+      let height = mouseY - this.startY;
+
+      // clear the canvas
+      this.canvasOverlayCTX1.clearRect(0, 0, this.canvas_overlay1.width, this.canvas_overlay2.height);
+      // draw a new rect from the start position 
+      // to the current mouse position
+      this.canvasOverlayCTX1.strokeRect(this.startX, this.startY, width, height);
+
+      this.prevStartX = this.startX;
+      this.prevStartY = this.startY;
+
+      this.prevWidth = width;
+      this.prevHeight = height;
+    }
+
+  }
+  canvasOnMouseOut(e) {
+    if (!this.canvas.paused()) {
+      // console.log('mouseout')
+
+      e.preventDefault();
+      e.stopPropagation();
+      // the drag is over, clear the dragging flag
+      this.isDown = false;
+    }
+
+  }
+  getMousePos(canvas, evt) {
+    var rect = canvas.getBoundingClientRect(), // abs. size of element
+      scaleX = canvas.width / rect.width,    // relationship bitmap vs. element for x
+      scaleY = canvas.height / rect.height;  // relationship bitmap vs. element for y
+
+    return {
+      x: (evt.clientX - rect.left) * scaleX,   // scale mouse coordinates after they have
+      y: (evt.clientY - rect.top) * scaleY     // been adjusted to be relative to element
+    }
+  }
+  clearRec(indexToRemove) {
+    //Pop the rec from current list. then clear all recs;
+    this.currentRecList[indexToRemove] = null;
+    // this.currentRecList.splice(indexToRemove, 1);
+    this.canvasOverlayCTX2.clearRect(0, 0, this.canvas_overlay2.width, this.canvas_overlay2.height);
+
+    // Redraw the rest in the list
+    for (let i = 0; i < this.currentRecList.length; ++i) {
+      if (this.currentRecList[i] !== null) {
+        let rec = this.currentRecList[i];
+        this.canvasOverlayCTX2.strokeRect(rec.x, rec.y, rec.width, rec.height);
+        this.canvasOverlayCTX2.fillText((i + 1) + '', rec.x + 5, rec.y + 2);
+      }
+    }
+  }
+  cutFrameToSubview() {
+    return new Promise((resolve, reject) => {
+      try {
+        for (let i = 0; i < this.currentRecList.length; ++i) {
+          let rec = this.currentRecList[i];
+          // console.log(rec)
+          let cropWidth = rec.width
+          let cropHeight = rec.height
+          let subview = <any>document.getElementById(this.config.videoID + '-subview-' + i);
+          subview.width = Math.round(this.canvas_display.width / 3);
+          var ctxSub = subview.getContext('2d');
+
+          //preserver the aspect ratio of the original frame cut
+          let ratio = cropWidth / cropHeight;
+          // console.log(ratio, rec.width/rec.height)
+          let height = Math.round(subview.width / ratio);
+          subview.height = height;
+          // console.log(subview.width, subview.height)
+          // console.log(rec.gl_x, rec.gl_y, cropWidth, cropHeight)
+          ctxSub.drawImage(this.canvas_display, rec.x, rec.y, cropWidth, cropHeight, 0, 0, subview.width, subview.height);
+        }
+        resolve(true)
+      } catch (error) {
+        console.log(error)
+      }
+    })
+
+  }
+  resizeCanvasToDisplaySize(canvas) {
+    // Lookup the size the browser is displaying the canvas in CSS pixels.
+    const displayWidth = canvas.clientWidth;
+    const displayHeight = canvas.clientHeight;
+
+    // Check if the canvas is not the same size.
+    const needResize = canvas.width !== displayWidth ||
+      canvas.height !== displayHeight;
+
+    if (needResize) {
+      // Make the canvas the same size
+      canvas.width = displayWidth;
+      canvas.height = displayHeight;
+    }
+
+    return needResize;
+  }
+  chkItemOfArrNull(arr): boolean {
+    for (let i = 0; i < arr.length; i++) {
+      if (arr[i] === null)
+        return true;
+    }
+    // console.log(arr)
+    return false;
   }
 }

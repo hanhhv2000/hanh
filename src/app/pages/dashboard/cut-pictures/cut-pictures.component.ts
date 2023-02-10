@@ -105,20 +105,16 @@ export class CutPicturesComponent implements OnInit {
           // this.changedOptions();
           // this.GridData(this.dashboardList);
           this.addCameraId(this.playerConfig, this.dataCamera);
-        }, 20);
+        }, 100);
       }
-      //   console.log(this.dataCamera);
+      console.log(this.dataCamera);
     });
   }
   receiveRecVideo() {
     this.subscription = this.ser.subscribe('recVideo', msg => {
       let d = msg;
       if (msg) {
-        // this.recVideo.forEach(d => {
-        // if (d.idx < 3)
-        //   this.playerConfig[d.idx] = d.id;
-        // else
-        //   this.playerConfig[d.idx + 1] = d.id;
+        //console.log(d.id, d.idx);
         this.refreshBtnSub(d.id, d.idx);
         this.resetZoom();
         // });
@@ -233,7 +229,7 @@ export class CutPicturesComponent implements OnInit {
   refreshBtnSub(cameraId, index): void {
     //  let t = cameraId + '-player-container';
     //  console.log('abcdef')
-    let tam, tam1, tam2: any;
+    let tam, tam1: any;
     let idx = index < 3 ? index : index + 1;
     setTimeout(() => {
       tam = this.box.getElementsByTagName('gridster-item')[idx];
@@ -241,7 +237,7 @@ export class CutPicturesComponent implements OnInit {
       tam1 = this.box.getElementsByClassName(cameraId + '-player-zoom-btns');
       //   tam2 = this.box.getElementsByClassName(cameraId + '-player-codec-txt');
       //  console.log(cameraId, index);
-      //  console.log(tam.offsetHeight);
+      console.log(tam.offsetHeight, idx);
       if (tam.offsetHeight <= 105) {
         tam1[0].setAttribute('style', 'height:60%; width:20px; top:30%');
         //   tam2[0].setAttribute('style', 'top: 20%; font-size: 0.8em;');
@@ -249,7 +245,7 @@ export class CutPicturesComponent implements OnInit {
         tam1[0].setAttribute('style', 'height:25%; width:22px; top:5%');
         //  tam2[0].setAttribute('style', 'top: 18%; font-size: 0.9em;');
       } else if (tam.offsetHeight < 320 && tam.offsetHeight >= 212) {
-        tam1[0].setAttribute('style', 'height:25%; width:25px; top:15%');
+        tam1[0].setAttribute('style', 'height:25%; width:22px; top:15%');
         //   tam2[0].setAttribute('style', 'top: 12%; font-size: 1em;');
       } else if (tam.offsetHeight < 430 && tam.offsetHeight >= 320) {
         tam1[0].setAttribute('style', 'height:18%; width:25px; top: 15% ');
@@ -453,6 +449,7 @@ export class CutPicturesComponent implements OnInit {
     if (this.playerConfig[index] === '') {
       this.playerConfig[index] = {
         url: url_link,
+        // url: 'https://filesamples.com/samples/video/webm/sample_1280x720.webm',
         videoID: item.cameraId,      //api/cameras/all?orgId=superorg
         videoName: item.cameraId,    //api/cameras/all?orgId=superorg
         isPlayback: false,  //false
@@ -463,10 +460,11 @@ export class CutPicturesComponent implements OnInit {
         codec: codec,
         restream: luongCamera,
       };
-      console.log('config:' + this.playerConfig);
+
       // this.checkIfPlayerDisplayed = true;
       setTimeout(() => {
         this.checkIfPlayerDisplayed = true;
+        console.log('config:' + this.playerConfig[3].codec);
         // console.log(this.listOfSubView);
       }, 100);
       this.arrSub = this.playerConfig.slice();
@@ -527,7 +525,7 @@ export class CutPicturesComponent implements OnInit {
   rmClick(index) {
     // console.log(this.playerConfig);
     if (index > -1) {
-      let tam = this.playerConfig[index];
+      //  let tam = this.playerConfig[index];
       // this.ccid.listOfCurrentCCID.splice(this.ccid.listOfCurrentCCID.indexOf(tam), 1);
       // this.ccid.queueOfRestartingCCID[index] = '';
       this.playerConfig[index] = '';
@@ -552,7 +550,16 @@ export class CutPicturesComponent implements OnInit {
     }
   }
   runPlayerLuong(s: string, idx, data) {
+
+    this.checkIfPlayerDisplayed = false;
     this.rmClick(idx);
+    // this.rmClick(3);
+    // this.checkIfPlayerDisplayed = false;
+    // setTimeout(() => {
+    //   // this.changedOptions();
+    //   // this.GridData(this.dashboardList);
+    //   this.addCameraId(this.playerConfig, this.dataCamera);
+    // }, 20);
     setTimeout(() => {
       this.addItemAllLuong(data, s, idx);
     }, 200);
@@ -572,12 +579,16 @@ export class CutPicturesComponent implements OnInit {
   }
   onCutVideo(e) {
     console.log(e);
-    this.listOfPlayers.forEach(player => {
-      console.log(player['config'])
-      player.clearRec(e.idx);
-
-    })
+    if (this.playerConfig[3].codec == 'H264')
+      this.listOfPlayersJS.forEach(player => {
+        player.clearRec(e.idx);
+      });
+    else
+      this.listOfPlayers.forEach(player => {
+        player.clearRec(e.idx);
+      })
     if (e.idx !== 3)
       this.playerConfig[e.idx] = '';
   }
+
 }

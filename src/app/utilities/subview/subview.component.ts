@@ -69,7 +69,7 @@ export class SubviewComponent implements OnInit {
       panOnlyWhenZoomed: true,
       contain: "outside"
     })
-    // this.resetZoom();
+    this.resetZoom();
   }
 
   zoomin() {
@@ -82,7 +82,7 @@ export class SubviewComponent implements OnInit {
   }
   resetZoom() {
     if (this.panzoom != null)
-      this.panzoom.reset()
+      this.panzoom.reset();
   }
   rmClick(camId, index) {
     //   console.log(camId, index);

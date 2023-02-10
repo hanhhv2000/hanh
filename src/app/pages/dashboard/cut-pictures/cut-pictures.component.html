@@ -1,19 +1,27 @@
 <gridster #grdCam [options]="options">
     <gridster-item [item]="item" *ngFor="let item of dashboard;let idx=index;">
-
-        <app-subview
-            *ngIf="idx!=3 && checkIfPlayerDisplayed && listOfPlayers._results[0].currentRecList[idx>=4?idx-1:idx]!=null"
-            [config]="{
+        <ng-container *ngIf="playerConfig[idx].codec == 'H264'; else khac">
+            <app-subview
+                *ngIf="idx!=3 && checkIfPlayerDisplayed && listOfPlayersJS._results[0].currentRecList[idx>=4?idx-1:idx]!=null"
+                [config]="{
             index: idx>=4?idx-1:idx,
-            videoID: listOfPlayers._results[0].config.videoID}" (cutVideo)="onCutVideo($event)">
-        </app-subview>
-
+            videoID: listOfPlayersJS._results[0].config.videoID}" (cutVideo)="onCutVideo($event)">
+            </app-subview>
+        </ng-container>
+        <ng-container #khac>
+            <app-subview
+                *ngIf="idx!=3 && checkIfPlayerDisplayed && listOfPlayers._results[0].currentRecList[idx>=4?idx-1:idx]!=null"
+                [config]="{
+                index: idx>=4?idx-1:idx,
+                videoID: listOfPlayers._results[0].config.videoID}" (cutVideo)="onCutVideo($event)">
+            </app-subview>
+        </ng-container>
         <ng-container *ngIf="idx==3">
             <ng-container *ngIf="isMode(option[idx],idx)">
                 <app-ivmsplayer-videojs *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
                     (fullScreen)="onfullScreen($event)" (dichVu)="onEventDichVu($event,idx);" [mode]="dichvu"
                     [kieu]="model[idx]" (stream)="onEventLuong($event,idx)" [modeLuong]="modeluong"
-                    [kieuLuong]="luong[idx]">
+                    [kieuLuong]="luong[idx]" [arrSub]="arrSub">
                 </app-ivmsplayer-videojs>
             </ng-container>
             <ng-container *ngIf="!isMode(option[idx],idx)">
