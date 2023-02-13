@@ -1,16 +1,16 @@
 <gridster #grdCam [options]="options">
     <gridster-item [item]="item" *ngFor="let item of dashboard;let idx=index;">
-        <ng-container *ngIf="playerConfig[idx].codec == 'H264'; else khac">
+        <ng-container *ngIf="isMode(option[indexArr],indexArr)">
             <app-subview
-                *ngIf="idx!=3 && checkIfPlayerDisplayed && listOfPlayersJS._results[0].currentRecList[idx>=4?idx-1:idx]!=null"
+                *ngIf="idx!=3 && checkIfPlayerDisplayed && listOfPlayersJS._results[0]?.currentRecList[idx>=4?idx-1:idx]!=null"
                 [config]="{
             index: idx>=4?idx-1:idx,
             videoID: listOfPlayersJS._results[0].config.videoID}" (cutVideo)="onCutVideo($event)">
             </app-subview>
         </ng-container>
-        <ng-container #khac>
+        <ng-container *ngIf="!isMode(option[indexArr],indexArr)">
             <app-subview
-                *ngIf="idx!=3 && checkIfPlayerDisplayed && listOfPlayers._results[0].currentRecList[idx>=4?idx-1:idx]!=null"
+                *ngIf="idx!=3 && checkIfPlayerDisplayed && listOfPlayers._results[0]?.currentRecList[idx>=4?idx-1:idx]!=null"
                 [config]="{
                 index: idx>=4?idx-1:idx,
                 videoID: listOfPlayers._results[0].config.videoID}" (cutVideo)="onCutVideo($event)">

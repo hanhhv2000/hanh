@@ -30,7 +30,8 @@ export class IvmsplayerComponent implements OnInit {
     service: string,
     isPTZ: boolean,
     codec: string,
-    restream: string
+    restream: string,
+    cutPicture: boolean
   };
   @Input() mode: string;
   @Input() modeLuong: any;
@@ -410,6 +411,8 @@ export class IvmsplayerComponent implements OnInit {
       this.config.isPlayback = false;
     if (this.config.codec == null)
       this.config.codec = 'h264';
+    if (this.config.cutPicture == null)
+      this.config.cutPicture = false;
   }
 
   styleSetup() {
@@ -909,10 +912,11 @@ export class IvmsplayerComponent implements OnInit {
       // `${this.config.videoID}-player-right-luong-svg`
     ]
     this.canvas = document.getElementById(this.config.videoID);
-    // this.panzoom = Panzoom(this.canvas, {
-    //   panOnlyWhenZoomed: true,
-    //   contain: "outside"
-    // })
+    if (!this.config.cutPicture)
+      this.panzoom = Panzoom(this.canvas, {
+        panOnlyWhenZoomed: true,
+        contain: "outside"
+      })
     // this.renderContext = window.nw.require("webgl-video-renderer").setupCanvas(this.canvas);
     this.renderContext = setupCanvas(this.canvas);
     // console.log(this.renderContext.gl.getSupportedExtensions());
@@ -981,7 +985,6 @@ export class IvmsplayerComponent implements OnInit {
       this.coloringSVG(this.listOfSVG[i])
     }
   }
-
   coloringSVG(id) {
     try {
       let self = this;
@@ -995,7 +998,6 @@ export class IvmsplayerComponent implements OnInit {
 
     }
   }
-
   ngAfterViewInit() {
 
     this.styleSetup();
@@ -1006,7 +1008,7 @@ export class IvmsplayerComponent implements OnInit {
         this.togglePlay();
       }, randomNumber * 1000);
     }
-    console.log('arr :' + this.arrSub);
+    //   console.log('arr :' + this.arrSub);
     this.lenArrSub = this.arrSub.length - 1;
     if (this.lenArrSub > 0) {
       for (let i = 0; i < this.lenArrSub; ++i) {

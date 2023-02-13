@@ -8,7 +8,7 @@
       {{config.videoName}}</span>
     <span [class]="config.videoID + '-player-codec-txt'">
       {{config.service}} - {{config.codec}}&nbsp; {{config.restream}}</span>
-    <div [class]="config.videoID + '-player-zoom-btns'">
+    <div *ngIf="!config.cutPicture" [class]="config.videoID + '-player-zoom-btns'">
       <div (click)="zoomin()" title="Phóng lớn">+</div>
       <div (click)="zoomout()" title="Thu nhỏ">-</div>
       <div (click)="resetZoom()" title="Về kích thước lúc đầu"><span>⟳</span></div>
@@ -130,7 +130,7 @@ height:100%; z-index:90" (mousedown)="canvasOnMouseDown($event)" (mouseup)="canv
     </section>
 
 
-    <div [class]="config.videoID + '-controls'">
+    <div *ngIf="!config.cutPicture" [class]="config.videoID + '-controls'">
       <ng-container *ngIf="config.isPlayback">
         <div [class]="config.videoID + '-time'"><span [class]="config.videoID + '-time-current'"></span><span
             [class]="config.videoID + '-time-total'"></span></div>

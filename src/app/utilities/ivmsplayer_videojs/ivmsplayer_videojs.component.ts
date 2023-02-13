@@ -18,7 +18,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   @Output('fullScreen') fullScreen = new EventEmitter<any>();
   @Output('dichVu') dichVu = new EventEmitter<any>();
   @Output('stream') stream = new EventEmitter<any>();
-  @Input() arrSub: any;
+  @Input() arrSub: any = [];
   @Input() config: {
     url: string,
     videoID: string,
@@ -29,7 +29,8 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     service: string,
     isPTZ: boolean,
     codec: string,
-    restream: string
+    restream: string,
+    cutPicture: boolean
   };
   @Input() mode: string;
   @Input() modeLuong: any;
@@ -176,6 +177,8 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       this.config.isPlayback = false;
     if (this.config.codec == null)
       this.config.codec = 'h264';
+    if (this.config.cutPicture == null)
+      this.config.cutPicture = false;
   }
 
   styleSetup() {
@@ -711,7 +714,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   resetZoom() {
     // console.log('reset zoom')
     try {
-      this.panzoom.reset()
+      this.panzoom.reset();
     } catch (error) {
       console.log(error)
     }
@@ -726,10 +729,11 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       `${this.config.videoID}-fullscreenBtn-svg`
     ]
     let self = this
-    // this.panzoom = Panzoom(document.getElementById(`${this.config.videoID}`), {
-    //   panOnlyWhenZoomed: true,
-    //   contain: "outside"
-    // })
+    if (!this.config.cutPicture)
+      this.panzoom = Panzoom(document.getElementById(`${this.config.videoID}`), {
+        panOnlyWhenZoomed: true,
+        contain: "outside"
+      })
 
     this.canvas = videojs(`${this.config.videoID}`);
     this.canvas.ready(function () {
@@ -740,7 +744,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
 
     //For Drawing Rec
     try {
-      this.canvas_display = document.getElementById(`${this.config.videoID}-canvas-wraper-display`)
+      this.canvas_display = document.getElementById(`${this.config.videoID}-canvas-wraper-display`);
       this.canvasDisplaylayCTX = this.canvas_display.getContext("2d");
       this.canvas_overlay1 = document.getElementById(`${this.config.videoID}-canvas-wraper-overlay1`) as HTMLCanvasElement
       this.canvas_overlay1.width = this.canvas_display.clientWidth;
@@ -810,13 +814,13 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         this.togglePlay();
       }, randomNumber * 1000);
     }
-    this.lenArrSub = this.arrSub.length - 1;
-    if (this.lenArrSub > 0) {
-      for (let i = 0; i < this.lenArrSub; ++i) {
+    // this.lenArrSub = this.arrSub.length - 1;
+    if (this.arrSub.length - 1 > 0) {
+      for (let i = 0; i < this.arrSub.length - 1; ++i) {
         this.currentRecList[i] = null;
       }
     }
-    //  console.log(this.currentRecList)
+    // console.log(this.currentRecList)
   }
 
   //PLAYER FUNCTIONS
@@ -966,7 +970,10 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   }
   videoIsPlaying() {
     this.initCanvasDisplay();
-    this.resetZoom();
+    // this.resetZoom();
+    // setTimeout(() => {
+    //   this.resetZoom();
+    // }, 500);
     console.log('Video is Playing')
     let self = this;
     if (this.currentTimeUpdateInterval != null)
@@ -1113,7 +1120,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
 
     console.log('Restart Hit --------------')
     this.resetBtn.classList.add(`${this.config.videoID}-reset-btn-rotation`);
-
     // if (!this.playBtn.classList.contains(`${this.config.videoID}-paused`))
     //   this.playBtn.classList.add(`${this.config.videoID}-paused`)
 
@@ -1287,7 +1293,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     this.stream.emit(tam);
   }
   videoFrameUpdate() {
-    // console.log('Frame Updated')
+    //  console.log('Frame Updated:' + this.canvas_display.width)
     this.canvasDisplaylayCTX.drawImage(
       document.getElementById(this.config.videoID + '_html5_api'),
       0,
@@ -1303,15 +1309,15 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   }
   initCanvasDisplay() {
     let video = <any>document.getElementById(this.config.videoID + '_html5_api')
-    // console.log(video)
+    // console.log(video);
     this.canvas_display.width = video.videoWidth;
     this.canvas_display.height = video.videoHeight;
     this.resizeCanvasToDisplaySize(this.canvas_display);
-
+    // console.log(this.canvas_display.width);
     this.canvas_overlay1.width = this.canvas_display.videoWidth;
     this.canvas_overlay1.height = this.canvas_display.videoHeight;
     this.resizeCanvasToDisplaySize(this.canvas_overlay1);
-
+    // console.log(this.canvas_overlay1);
     this.canvas_overlay2.width = this.canvas_display.videoWidth;
     this.canvas_overlay2.height = this.canvas_display.videoHeight;
     this.resizeCanvasToDisplaySize(this.canvas_overlay2);
@@ -1323,14 +1329,16 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     this.canvasOverlayCTX1.lineWidth = 4;
 
     this.canvasOverlayCTX2.font = "bold 20px verdana, sans-serif";
-    this.canvasOverlayCTX2.fillStyle = "#00F000";
+    // this.canvasOverlayCTX2.fillStyle = "#00F000";
     this.canvasOverlayCTX2.strokeStyle = "#00F000";
+    this.canvasOverlayCTX2.fillStyle = "#3ef456";
+    // this.canvasOverlayCTX2.font = "9px sans-serif";
+    this.canvasOverlayCTX2.textAlign = 'left';
     this.canvasOverlayCTX2.setLineDash([6]);
     this.canvasOverlayCTX2.lineWidth = 4;
 
     this.videoFrameUpdate()
   }
-
   canvasOnMouseDown(e) {
     if (!this.canvas.paused() && this.chkItemOfArrNull(this.currentRecList)) {
       // console.log('mousedown')
@@ -1343,8 +1351,9 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       // set a flag indicating the drag has begun
       this.isDown = true;
       // console.log('canvasOverlayMouse: ', canvasOverlayMouse)    }
-
-    }
+      // }
+    } else
+      this.ser.showInfo('Đã cắt đủ layer!');
   }
   canvasOnMouseUp(e) {
     if (!this.canvas.paused()) {
@@ -1394,7 +1403,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       if (!this.isDown) {
         return;
       }
-
       // get the current mouse position
       let canvasMouse = this.getMousePos(this.canvas_overlay1, e)
 
@@ -1458,25 +1466,29 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     }
   }
   cutFrameToSubview() {
+    let subview: any;
     return new Promise((resolve, reject) => {
       try {
         for (let i = 0; i < this.currentRecList.length; ++i) {
-          let rec = this.currentRecList[i];
-          // console.log(rec)
-          let cropWidth = rec.width
-          let cropHeight = rec.height
-          let subview = <any>document.getElementById(this.config.videoID + '-subview-' + i);
-          subview.width = Math.round(this.canvas_display.width / 3);
-          var ctxSub = subview.getContext('2d');
+          if (this.currentRecList[i] !== null) {
+            let rec = this.currentRecList[i];
+            // console.log(rec)
+            let cropWidth = rec.width
+            let cropHeight = rec.height
+            subview = <any>document.getElementById(this.config.videoID + '-subview-' + i);
+            subview.width = Math.round(this.canvas_display.width / 3);
+            var ctxSub = subview.getContext('2d');
 
-          //preserver the aspect ratio of the original frame cut
-          let ratio = cropWidth / cropHeight;
-          // console.log(ratio, rec.width/rec.height)
-          let height = Math.round(subview.width / ratio);
-          subview.height = height;
-          // console.log(subview.width, subview.height)
-          // console.log(rec.gl_x, rec.gl_y, cropWidth, cropHeight)
-          ctxSub.drawImage(this.canvas_display, rec.x, rec.y, cropWidth, cropHeight, 0, 0, subview.width, subview.height);
+            //preserver the aspect ratio of the original frame cut
+            let ratio = cropWidth / cropHeight;
+            // console.log(ratio, rec.width/rec.height)
+            let height = Math.round(subview.width / ratio);
+            subview.height = height;
+            // console.log(subview.width, subview.height)
+            // console.log(rec.gl_x, rec.gl_y, cropWidth, cropHeight)
+            ctxSub.drawImage(this.canvas_display, rec.x, rec.y, cropWidth, cropHeight, 0, 0, subview.width, subview.height);
+          }
+
         }
         resolve(true)
       } catch (error) {
@@ -1487,6 +1499,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   }
   resizeCanvasToDisplaySize(canvas) {
     // Lookup the size the browser is displaying the canvas in CSS pixels.
+    //  console.log(canvas);
     const displayWidth = canvas.clientWidth;
     const displayHeight = canvas.clientHeight;
 

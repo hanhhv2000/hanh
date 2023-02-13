@@ -45,6 +45,7 @@ export class CutPicturesComponent implements OnInit {
   dataCamera: any = [];
   recVideo: any = [];
   arrSub: any = [];
+  indexArr: number;
 
   options: GridsterConfig = {
     gridType: GridType.Fit,
@@ -100,6 +101,7 @@ export class CutPicturesComponent implements OnInit {
       if (this.dataCamera !== '') {
         this.checkIfPlayerDisplayed = false;
         this.rmClick(3);
+
         // this.checkIfPlayerDisplayed = false;
         setTimeout(() => {
           // this.changedOptions();
@@ -163,6 +165,7 @@ export class CutPicturesComponent implements OnInit {
     //   console.log(playerConfig)
     if (playerConfig.length > 0) {
       let j = 3;
+      this.indexArr = j;
       // for (let j = 0; j < playerConfig.length; j++) {
       // this.getCameraById(datashare.playerConfig[j].videoID).then(data => {
       // if (j == 3) {
@@ -180,9 +183,9 @@ export class CutPicturesComponent implements OnInit {
         this.modeHLS[j] = resultCheck;
       //   // console.log(this.modeHLS);
       this.addItemAll(dataCamera, this.option[j], j);
-      setTimeout(() => {
-        this.refreshBtnResize(dataCamera.cameraId);
-      }, 500);
+      // setTimeout(() => {
+      //   this.refreshBtnResize(dataCamera.cameraId);
+      // }, 500);
       // this.listOfPlayers.forEach(player=>{
       //   player[]
       // })
@@ -233,11 +236,14 @@ export class CutPicturesComponent implements OnInit {
     let idx = index < 3 ? index : index + 1;
     setTimeout(() => {
       tam = this.box.getElementsByTagName('gridster-item')[idx];
-      //   tam = tam2.offsetHeight;
+      let tam2 = tam.getElementsByTagName('div')[0];
+      if (tam2.offsetHeight < tam.offsetHeight)
+        tam2.setAttribute('style', 'height:' + tam.offsetHeight);
+      // console.log(tam2.offsetHeight);
       tam1 = this.box.getElementsByClassName(cameraId + '-player-zoom-btns');
       //   tam2 = this.box.getElementsByClassName(cameraId + '-player-codec-txt');
       //  console.log(cameraId, index);
-      console.log(tam.offsetHeight, idx);
+      //  console.log(tam.offsetHeight, idx);
       if (tam.offsetHeight <= 105) {
         tam1[0].setAttribute('style', 'height:60%; width:20px; top:30%');
         //   tam2[0].setAttribute('style', 'top: 20%; font-size: 0.8em;');
@@ -245,7 +251,7 @@ export class CutPicturesComponent implements OnInit {
         tam1[0].setAttribute('style', 'height:25%; width:22px; top:5%');
         //  tam2[0].setAttribute('style', 'top: 18%; font-size: 0.9em;');
       } else if (tam.offsetHeight < 320 && tam.offsetHeight >= 212) {
-        tam1[0].setAttribute('style', 'height:25%; width:22px; top:15%');
+        tam1[0].setAttribute('style', 'height:30%; width:22px; top:15%');
         //   tam2[0].setAttribute('style', 'top: 12%; font-size: 1em;');
       } else if (tam.offsetHeight < 430 && tam.offsetHeight >= 320) {
         tam1[0].setAttribute('style', 'height:18%; width:25px; top: 15% ');
@@ -459,14 +465,16 @@ export class CutPicturesComponent implements OnInit {
         isPTZ: false,
         codec: codec,
         restream: luongCamera,
+        cutPicture: true
       };
 
       // this.checkIfPlayerDisplayed = true;
       setTimeout(() => {
         this.checkIfPlayerDisplayed = true;
-        console.log('config:' + this.playerConfig[3].codec);
+        // console.log('config:' + this.playerConfig[3].codec);
         // console.log(this.listOfSubView);
       }, 100);
+      //if()
       this.arrSub = this.playerConfig.slice();
       this.ser.transferData('playersStatus', this.dataPlayer);
       this.ser.transferData('statusT', true);
@@ -553,13 +561,8 @@ export class CutPicturesComponent implements OnInit {
 
     this.checkIfPlayerDisplayed = false;
     this.rmClick(idx);
-    // this.rmClick(3);
-    // this.checkIfPlayerDisplayed = false;
-    // setTimeout(() => {
-    //   // this.changedOptions();
-    //   // this.GridData(this.dashboardList);
-    //   this.addCameraId(this.playerConfig, this.dataCamera);
-    // }, 20);
+    this.indexArr = idx;
+
     setTimeout(() => {
       this.addItemAllLuong(data, s, idx);
     }, 200);
@@ -578,8 +581,8 @@ export class CutPicturesComponent implements OnInit {
     this.addItem(item, index, d);
   }
   onCutVideo(e) {
-    console.log(e);
-    if (this.playerConfig[3].codec == 'H264')
+    //  console.log(e);
+    if (this.playerConfig[this.indexArr].codec == 'H264')
       this.listOfPlayersJS.forEach(player => {
         player.clearRec(e.idx);
       });
