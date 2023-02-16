@@ -100,16 +100,21 @@ export class CutPicturesComponent implements OnInit {
       this.dataCamera = JSON.parse(msg);
       if (this.dataCamera !== '') {
         this.checkIfPlayerDisplayed = false;
+        // setTimeout(() => {
+        //   this.removePlayer();
+        // }, 500);
+
         this.rmClick(3);
 
         // this.checkIfPlayerDisplayed = false;
         setTimeout(() => {
+
           // this.changedOptions();
           // this.GridData(this.dashboardList);
           this.addCameraId(this.playerConfig, this.dataCamera);
         }, 100);
       }
-      console.log(this.dataCamera);
+      //  console.log(this.dataCamera);
     });
   }
   receiveRecVideo() {
@@ -118,7 +123,7 @@ export class CutPicturesComponent implements OnInit {
       if (msg) {
         //console.log(d.id, d.idx);
         this.refreshBtnSub(d.id, d.idx);
-        this.resetZoom();
+        // this.resetZoom();
         // });
       }
       //  console.log(this.playerConfig);
@@ -267,7 +272,7 @@ export class CutPicturesComponent implements OnInit {
         tam1[0].setAttribute('style', 'height:9%; width:25px; top:9%');
         //  tam2[0].setAttribute('style', 'top:5%;');
       }
-    }, 500);
+    }, 200);
   }
   refreshBtnResize(cameraId): void {
     let t = cameraId + '-player-container';
@@ -592,6 +597,24 @@ export class CutPicturesComponent implements OnInit {
       })
     if (e.idx !== 3)
       this.playerConfig[e.idx] = '';
+  }
+  removePlayer() {
+    //  console.log(this.playerConfig);
+    if (this.playerConfig[this.indexArr].codec === 'H264') {
+      // setTimeout(() => {
+      this.listOfPlayersJS.forEach(player => {
+        player.killPlayer();
+      });
+      // }, 200);
+    }
+    else {
+      // setTimeout(() => {
+      this.listOfPlayers.forEach(player => {
+        player.killPlayer();
+      })
+      // }, 200);
+
+    }
   }
 
 }

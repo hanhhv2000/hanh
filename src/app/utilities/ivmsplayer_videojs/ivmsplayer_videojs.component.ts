@@ -767,6 +767,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
 
 
     //ELEMENT SELECTORS
+
     this.progressSlider = document.querySelector(`.${this.config.videoID}-progress`);
     this.progressFill = document.querySelector(`.${this.config.videoID}-progress-filled`);
     this.textCurrent = document.querySelector(`.${this.config.videoID}-time-current`);
@@ -974,7 +975,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     // setTimeout(() => {
     //   this.resetZoom();
     // }, 500);
-    console.log('Video is Playing')
+    //console.log('Video is Playing')
     let self = this;
     if (this.currentTimeUpdateInterval != null)
       clearInterval(this.currentTimeUpdateInterval);
@@ -1061,8 +1062,9 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       }
       else
         this.canvas.play();
-
-      this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
+      //    console.log(this.playBtn);
+      if (!this.config.cutPicture)
+        this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
     }
 
 
@@ -1215,27 +1217,29 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     setTimeout(() => {
       if (this.statusIcon == null) {
         this.statusIcon = document.querySelector(`.${this.config.videoID}-player-status-icon`);
+        //  console.log(this.statusIcon)
       }
       try {
-        switch (status) {
-          case "loading":
-            this.statusIcon.style.backgroundColor = this.statusConfig.loading.iconColor
-            break;
-          case "end":
-            this.statusIcon.style.backgroundColor = this.statusConfig.end.iconColor
-            break;
-          case "running":
-            this.statusIcon.style.backgroundColor = this.statusConfig.running.iconColor
-            break;
-          case "stop":
-            this.statusIcon.style.backgroundColor = this.statusConfig.stop.iconColor
-            break;
-          case "restarting":
-            this.statusIcon.style.backgroundColor = this.statusConfig.restarting.iconColor
-            break;
-          default:
-            this.statusIcon.style.backgroundColor = "red"
-        }
+        if (this.statusIcon != null)
+          switch (status) {
+            case "loading":
+              this.statusIcon.style.backgroundColor = this.statusConfig.loading.iconColor
+              break;
+            case "end":
+              this.statusIcon.style.backgroundColor = this.statusConfig.end.iconColor
+              break;
+            case "running":
+              this.statusIcon.style.backgroundColor = this.statusConfig.running.iconColor
+              break;
+            case "stop":
+              this.statusIcon.style.backgroundColor = this.statusConfig.stop.iconColor
+              break;
+            case "restarting":
+              this.statusIcon.style.backgroundColor = this.statusConfig.restarting.iconColor
+              break;
+            default:
+              this.statusIcon.style.backgroundColor = "red"
+          }
       } catch (error) {
         console.log(error)
       }
@@ -1293,19 +1297,22 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     this.stream.emit(tam);
   }
   videoFrameUpdate() {
-    //  console.log('Frame Updated:' + this.canvas_display.width)
-    this.canvasDisplaylayCTX.drawImage(
-      document.getElementById(this.config.videoID + '_html5_api'),
-      0,
-      0,
-      this.canvas_display.width,
-      this.canvas_display.height
-    );
-    this.cutFrameToSubview();
-    //wait approximately 16ms and run again
-    this.timeoutForReDrawing = setTimeout(() => {
-      this.videoFrameUpdate();
-    }, 16);
+    let tam = document.getElementById(this.config.videoID + '_html5_api');
+    // console.log('Frame Updated:' + tam)
+    if (tam !== null) {
+      this.canvasDisplaylayCTX.drawImage(
+        document.getElementById(this.config.videoID + '_html5_api'),
+        0,
+        0,
+        this.canvas_display.width,
+        this.canvas_display.height
+      );
+      this.cutFrameToSubview();
+      //wait approximately 16ms and run again
+      this.timeoutForReDrawing = setTimeout(() => {
+        this.videoFrameUpdate();
+      }, 160);
+    }
   }
   initCanvasDisplay() {
     let video = <any>document.getElementById(this.config.videoID + '_html5_api')
@@ -1328,10 +1335,11 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     this.canvasOverlayCTX1.setLineDash([6]);
     this.canvasOverlayCTX1.lineWidth = 4;
 
-    this.canvasOverlayCTX2.font = "bold 20px verdana, sans-serif";
+    // this.canvasOverlayCTX2.font = "bold 20px verdana, sans-serif";
     // this.canvasOverlayCTX2.fillStyle = "#00F000";
     this.canvasOverlayCTX2.strokeStyle = "#00F000";
-    this.canvasOverlayCTX2.fillStyle = "#3ef456";
+    this.canvasOverlayCTX2.fillStyle = "#00F000";
+    this.canvasOverlayCTX2.font = "bold 20px verdana, sans-serif";
     // this.canvasOverlayCTX2.font = "9px sans-serif";
     this.canvasOverlayCTX2.textAlign = 'left';
     this.canvasOverlayCTX2.setLineDash([6]);
@@ -1349,6 +1357,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       this.startX = canvasOverlayMouse.x;
       this.startY = canvasOverlayMouse.y;
       // set a flag indicating the drag has begun
+
       this.isDown = true;
       // console.log('canvasOverlayMouse: ', canvasOverlayMouse)    }
       // }
@@ -1364,7 +1373,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       this.isDown = false;
       let tam;
       try {
-        this.canvasOverlayCTX1.clearRect(0, 0, this.canvas_overlay1.width, this.canvas_overlay1.height);
+        // this.canvasOverlayCTX1.clearRect(0, 0, this.canvas_overlay1.width, this.canvas_overlay1.height);
         this.canvasOverlayCTX2.strokeRect(this.prevStartX, this.prevStartY, this.prevWidth, this.prevHeight);
         let t = {
           x: this.prevStartX, y: this.prevStartY, width: this.prevWidth, height: this.prevHeight,
@@ -1414,9 +1423,9 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       // on starting vs current mouse position
       let width = mouseX - this.startX;
       let height = mouseY - this.startY;
-
+      //  console.log(width, height);
       // clear the canvas
-      this.canvasOverlayCTX1.clearRect(0, 0, this.canvas_overlay1.width, this.canvas_overlay2.height);
+      this.canvasOverlayCTX1.clearRect(0, 0, this.canvas_overlay1.width, this.canvas_overlay1.height);
       // draw a new rect from the start position 
       // to the current mouse position
       this.canvasOverlayCTX1.strokeRect(this.startX, this.startY, width, height);
@@ -1454,6 +1463,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     //Pop the rec from current list. then clear all recs;
     this.currentRecList[indexToRemove] = null;
     // this.currentRecList.splice(indexToRemove, 1);
+    this.canvasOverlayCTX1.clearRect(0, 0, this.canvas_overlay1.width, this.canvas_overlay1.height);
     this.canvasOverlayCTX2.clearRect(0, 0, this.canvas_overlay2.width, this.canvas_overlay2.height);
 
     // Redraw the rest in the list
@@ -1476,17 +1486,12 @@ export class IvmsplayerVideoJSComponent implements OnInit {
             let cropWidth = rec.width
             let cropHeight = rec.height
             subview = <any>document.getElementById(this.config.videoID + '-subview-' + i);
-            subview.width = Math.round(this.canvas_display.width / 3);
+            let height = subview.height;
             var ctxSub = subview.getContext('2d');
-
             //preserver the aspect ratio of the original frame cut
-            let ratio = cropWidth / cropHeight;
-            // console.log(ratio, rec.width/rec.height)
-            let height = Math.round(subview.width / ratio);
-            subview.height = height;
-            // console.log(subview.width, subview.height)
-            // console.log(rec.gl_x, rec.gl_y, cropWidth, cropHeight)
-            ctxSub.drawImage(this.canvas_display, rec.x, rec.y, cropWidth, cropHeight, 0, 0, subview.width, subview.height);
+            let ratio = cropHeight / cropWidth;
+            let width = Math.round(subview.height / ratio);
+            ctxSub.drawImage(this.canvas_display, rec.x, rec.y, cropWidth, cropHeight, subview.width / 2 - width / 2, subview.height / 2 - height / 2, width, height);
           }
 
         }

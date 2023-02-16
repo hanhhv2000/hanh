@@ -327,17 +327,12 @@ export class IvmsplayerComponent implements OnInit {
             let cropWidth = rec.gl_width
             let cropHeight = rec.gl_height
             subview = <any>document.getElementById(this.config.videoID + '-subview-' + i);
-            subview.width = Math.round(this.canvas.width / 3);
             var ctx2 = subview.getContext('2d');
-
+            let height = subview.height;
             //preserver the aspect ratio of the original frame cut
-            let ratio = cropWidth / cropHeight;
-            // console.log(ratio, rec.width/rec.height)
-            let height = Math.round(subview.width / ratio);
-            subview.height = height;
-            // console.log(subview.width, subview.height)
-            // console.log(rec.gl_x, rec.gl_y, cropWidth, cropHeight)
-            ctx2.drawImage(this.canvas, rec.gl_x, rec.gl_y, cropWidth, cropHeight, 0, 0, subview.width, subview.height);
+            let ratio = cropHeight / cropWidth;
+            let width = Math.round(subview.height / ratio);
+            ctx2.drawImage(this.canvas, rec.gl_x, rec.gl_y, cropWidth, cropHeight, subview.width / 2 - width / 2, subview.height / 2 - height / 2, width, height);
           }
         }
 
@@ -1283,8 +1278,8 @@ export class IvmsplayerComponent implements OnInit {
         }
         else
           this.webChimeraPlayer.play(this.config.url)
-
-        this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
+        if (!this.config.cutPicture)
+          this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
 
       } catch (error) {
         console.log(error)
@@ -1332,7 +1327,8 @@ export class IvmsplayerComponent implements OnInit {
           }
         }
       }
-      this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
+      if (!this.config.cutPicture)
+        this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
     }
   };
   private createStyle(style: string): void {
@@ -1533,25 +1529,26 @@ export class IvmsplayerComponent implements OnInit {
         this.statusIcon = document.querySelector(`.${this.config.videoID}-player-status-icon`);
       }
       try {
-        switch (status) {
-          case "loading":
-            this.statusIcon.style.backgroundColor = this.statusConfig.loading.iconColor
-            break;
-          case "end":
-            this.statusIcon.style.backgroundColor = this.statusConfig.end.iconColor
-            break;
-          case "running":
-            this.statusIcon.style.backgroundColor = this.statusConfig.running.iconColor
-            break;
-          case "stop":
-            this.statusIcon.style.backgroundColor = this.statusConfig.stop.iconColor
-            break;
-          case "restarting":
-            this.statusIcon.style.backgroundColor = this.statusConfig.restarting.iconColor
-            break;
-          default:
-            this.statusIcon.style.backgroundColor = "red"
-        }
+        if (this.statusIcon != null)
+          switch (status) {
+            case "loading":
+              this.statusIcon.style.backgroundColor = this.statusConfig.loading.iconColor
+              break;
+            case "end":
+              this.statusIcon.style.backgroundColor = this.statusConfig.end.iconColor
+              break;
+            case "running":
+              this.statusIcon.style.backgroundColor = this.statusConfig.running.iconColor
+              break;
+            case "stop":
+              this.statusIcon.style.backgroundColor = this.statusConfig.stop.iconColor
+              break;
+            case "restarting":
+              this.statusIcon.style.backgroundColor = this.statusConfig.restarting.iconColor
+              break;
+            default:
+              this.statusIcon.style.backgroundColor = "red"
+          }
       } catch (error) {
         console.log(error)
       }

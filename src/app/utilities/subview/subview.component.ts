@@ -65,13 +65,18 @@ export class SubviewComponent implements OnInit {
     this.el.nativeElement.appendChild(styleElement);
   }
   ngAfterViewInit() {
+    this.adjustCanvas();
     this.panzoom = Panzoom(document.getElementById(this.config.videoID + '-subview-' + this.config.index), {
       panOnlyWhenZoomed: true,
       contain: "outside"
     })
     this.resetZoom();
   }
-
+  adjustCanvas() {
+    let canvas = document.getElementById(this.config.videoID + '-subview-' + this.config.index);
+    canvas.style.height = '100%';
+    canvas.style.width = '100%'
+  }
   zoomin() {
     if (this.panzoom != null)
       this.panzoom.zoomIn()
