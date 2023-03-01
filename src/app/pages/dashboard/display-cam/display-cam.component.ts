@@ -844,7 +844,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       });
     } else {
       var item = JSON.parse(ev.dataTransfer.getData("item"));
-      console.log(item);
+      //  console.log(item);
       let resultCheck = this.checkLiveLink(item);
       if (resultCheck === 'not') {
         this.toast.info('Camera chưa kích hoạt!');
@@ -870,13 +870,8 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
           this.ccid.listOfCurrentCCID.push(item.cameraId);
           this.refreshBtnResize(item.cameraId);
         }, 400);
-
-
-
       }
-
     }
-
   }
   checkLuong(item: any) {
     let d = item.subChannel;
@@ -1045,7 +1040,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
           codec: codec,
           restream: luongCamera,
         };
-        // console.log(this.dataPlayer);
+        console.log(this.playerConfig);
         this.ser.transferData('playersStatus', this.dataPlayer);
         //  so--;
       } else
@@ -1058,8 +1053,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         tapToDismiss: true
       });
     }
-
-
   }
   isNewItem(newItem): boolean {
     let isNew = true;

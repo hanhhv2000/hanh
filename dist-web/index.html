@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>iVMS</title>
+  <base href="http://10.70.123.100:8087">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="assets/styles/roboto.css">
+  <link rel="stylesheet" href="assets/styles/material-icons.css">
+  <link rel="stylesheet" href="assets/styles/ionicons.min.css">
+  <link href="assets/styles/videojs.css" rel="stylesheet" type="text/css">
+  <script defer="" type="module" src="assets/web-gl-render.js"></script>
+  <script defer="" type="module" src="assets/wcjs-render.js"></script>
+  <script defer="" src="assets/socket.io.js"></script>
+  <script defer="" src="assets/videojs.js"></script>
+  <script defer="" src="assets/upclose.js"></script>
+  <!-- <link rel="stylesheet" href="https://unpkg.com/clarity-icons/clarity-icons.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/@clr/ui/clr-ui-dark.min.css" /> -->
+  <!-- <link rel="stylesheet" href="../node_modules/@clr/ui/clr-ui.min.css">
+  <link rel="stylesheet" href="../node_modules/@clr/icons/clr-icons.min.css">
+  <script src="../node_modules/@webcomponents/webcomponentsjs/custom-elements-es5-adapter.js"></script>
+  <script src="../node_modules/@webcomponents/webcomponentsjs/webcomponents-bundle.js"></script>
+  <script src="../node_modules/@clr/icons/clr-icons.min.js"></script> -->
+  <!-- <script src="https://unpkg.com/@webcomponents/webcomponentsjs/custom-elements-es5-adapter.js"></script>
+  <script src="https://unpkg.com/@webcomponents/custom-elements/custom-elements.min.js"></script>
+  <script src="https://unpkg.com/clarity-icons/clarity-icons.min.js"></script> -->
+
+  <script>
+    window.global = undefined; // can be accessed with window.nw.global
+    window.require = undefined; // can be accessed with window.nw.require
+    window.process = undefined; // can be accessed with window.nw.process
+    var getGlobal = function () {
+      if (typeof self !== 'undefined') { return self; }
+      if (typeof window !== 'undefined') { return window; }
+      if (typeof global !== 'undefined') { return global; }
+      throw new Error('unable to locate global object');
+    };
+    window.globalThis = getGlobal();
+    //Thêm ngày 29/07/2022 
+    window.openFullscreen = () => {
+      let elem = document.documentElement;
+      if (elem.requestFullscreen) {
+        elem.requestFullscreen();
+      } else if (elem.webkitRequestFullscreen) {
+        elem.webkitRequestFullscreen();
+      } else if (elem.msRequestFullscreen) {
+        elem.msRequestFullscreen();
+      }
+      window.isFullScreen = true
+    }
+    window.exitFullscreen = () => {
+      if (document.exitFullscreen) {
+        document.exitFullscreen();
+      } else if (document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      } else if (document.msExitFullscreen) {
+        document.msExitFullscreen();
+      }
+      window.isFullScreen = false
+    }
+
+    if (!Array.prototype.flat) {
+      Object.defineProperty(Array.prototype, 'flat',
+        {
+          value: function (depth = 1, stack = []) {
+            for (let item of this) {
+              if (item instanceof Array && depth > 0) {
+                item.flat(depth - 1, stack);
+              }
+              else {
+                stack.push(item);
+              }
+            }
+
+            return stack;
+          }
+        });
+    }
+
+    Object.fromEntries = function fromEntries(iterable) {
+      return [...iterable].reduce((obj, [key, val]) => {
+        obj[key] = val
+        return obj
+      }, {})
+    }
+    var onOffFullScreen = function () {
+      if (window.isFullScreen)
+        window.exitFullscreen()
+      else
+        window.openFullscreen()
+      // console.log('afsdfs')
+    }
+  </script>
+
+<link rel="stylesheet" href="styles.6ce7d6ce75dfb9f2dcd5.css"></head>
+
+<body cds-text="body">
+  <app-root></app-root>
+  <!-- <app-root (dataResize)='onOffFullScreen($event);'></app-root> -->
+<script src="runtime.76b2a285cbed216f06f5.js" defer></script><script src="polyfills.0061612c94acedd51a67.js" defer></script><script src="scripts.1e45ebcfd166952b08cc.js" defer></script><script src="main.867dbe8db1380f8ed05e.js" defer></script></body>
+
+</html>
