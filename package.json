@@ -29,7 +29,8 @@
     "generate": "ng generate",
     "test": "ng test",
     "lint": "ng lint",
-    "e2e": "ng e2e"
+    "e2e": "ng e2e",
+    "build:web": "ng build --prod --output-path ./dist-web --base-href http://10.70.123.100:8087"
   },
   "private": true,
   "dependencies": {

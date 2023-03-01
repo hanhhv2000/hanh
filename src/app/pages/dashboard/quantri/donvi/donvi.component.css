@@ -24,68 +24,64 @@ clr-datagrid {
 }
 
 .width--madv {
-    width: 12% !important;
-    min-width: 12%;
-    /* text-align: center !important; */
-    /* margin-left: 30px; */
+    width: 10% !important;
+    min-width: 10%;
+    font-size: 11px !important;
+
 }
 
 .width--tendv {
     width: 18% !important;
     min-width: 18%;
-    /* text-align: center !important;
-    margin-left: 30px; */
+    font-size: 11px !important;
+
 }
 
 .width--dvcha {
-    width: 12% !important;
-    min-width: 12%;
-    /* text-align: center !important;
-    margin-left: 30px; */
+    width: 10% !important;
+    min-width: 10%;
+    font-size: 11px !important;
 }
 
 .width--addr {
-    width: 20% !important;
-    min-width: 20%;
-    /* text-align: center !important;
-    margin-left: 30px; */
+    width: 23% !important;
+    min-width: 23%;
+    font-size: 11px !important;
 }
 
 .width--kinhdo {
     width: 9% !important;
     min-width: 9%;
-    /* text-align: center !important;
-    margin-left: 30px; */
+    font-size: 11px !important;
 }
 
 .width--vido {
     width: 9% !important;
     min-width: 9%;
-    /* text-align: center !important;
-    margin-left: 30px; */
+    font-size: 11px !important;
 }
 
 .width--status {
     width: 5% !important;
     min-width: 5%;
     text-align: center !important;
-    margin-left: 30px;
+    margin-left: 35px;
+    padding-bottom: 0px;
 }
 
 .width--createdOn {
     width: 10% !important;
     min-width: 10%;
-    /* text-align: center !important;
-    margin-left: 30px; */
+    font-size: 11px !important;
 }
 
-span>cds-icon {
+/* span>cds-icon {
     fill: aliceblue;
-}
+} */
 
-input.clr-input {
+/* input.clr-input {
     background-color: #37474e;
     border-radius: .2rem;
     padding: .8rem;
     width: 15rem;
-}
+} */

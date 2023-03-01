@@ -2,7 +2,7 @@
     <div class="content-area">
         <div>
             <span class="chu">
-                <clr-icon shape="user" class="is-solid"></clr-icon>&nbsp;quản lý người dùng
+                <cds-icon shape="user" solid status="info"></cds-icon>&nbsp;quản lý người dùng
             </span>
         </div>
 
@@ -16,7 +16,7 @@
                         </button>
                     </div>
                 </clr-dg-action-bar>
-                <clr-dg-column [clrDgField]="'username'" class="width--mand">
+                <clr-dg-column [clrDgField]="'username'">
                     Mã người dùng
                 </clr-dg-column>
                 <clr-dg-column [clrDgField]="'name'" class="width--tennd">
@@ -29,9 +29,9 @@
                     Ngày sinh
                 </clr-dg-column>
                 <clr-dg-column [clrDgField]="'phoneNumber'" class="width--sdt">
-                    Số điện thoại
+                    Điện thoại
                 </clr-dg-column>
-                <clr-dg-column [clrDgField]="'status'" class="width--tt">
+                <clr-dg-column [clrDgField]="'status'" class="width--status">
                     Tình trạng
                 </clr-dg-column>
                 <clr-dg-column [clrDgField]="'orgId'" class="width--donvi">
@@ -50,16 +50,16 @@
                             <cds-icon shape="trash" status="danger"></cds-icon>&nbsp;Xóa
                         </button>
                     </clr-dg-action-overflow>
-                    <clr-dg-cell> {{ item.username }} </clr-dg-cell>
-                    <clr-dg-cell> {{ item.name }} </clr-dg-cell>
-                    <clr-dg-cell> {{ item.email }} </clr-dg-cell>
-                    <clr-dg-cell> {{ item.birthday }} </clr-dg-cell>
-                    <clr-dg-cell> {{ item.phoneNumber }} </clr-dg-cell>
+                    <clr-dg-cell class="width--mand"> {{ item.username }} </clr-dg-cell>
+                    <clr-dg-cell class="width--tennd"> {{ item.name }} </clr-dg-cell>
+                    <clr-dg-cell class="width--mail"> {{ item.email }} </clr-dg-cell>
+                    <clr-dg-cell class="width--ngaysinh"> {{ item.birthday }} </clr-dg-cell>
+                    <clr-dg-cell class="width--sdt"> {{ item.phoneNumber }} </clr-dg-cell>
                     <clr-dg-cell class="width--status">
                         <input type="checkbox" name="item.status" clrCheckbox [(ngModel)]="item.status"
                             class='switch notoggle' disabled />
                     </clr-dg-cell>
-                    <clr-dg-cell> {{ item.orgId }} </clr-dg-cell>
+                    <clr-dg-cell class="width--donvi"> {{ item.orgId }} </clr-dg-cell>
                     <!-- <clr-dg-cell> {{ item.roleDescription }} </clr-dg-cell> -->
                     <!-- <clr-dg-row-detail *clrIfExpanded>
             Lorem ipsum...

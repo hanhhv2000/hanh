@@ -1,34 +1,24 @@
 .width--tendv {
-    /* background-color: #37474e;
-    border-radius: .2rem;
-    padding: .8rem; */
+    font-size: 11px !important;
     width: 8rem;
 }
 
 .width--madv {
-    /* background-color: #37474e;
-    border-radius: .2rem;
-    padding: .8rem; */
+    font-size: 11px !important;
     width: 2rem;
 }
 
 .width--dvcha {
-    /* background-color: #37474e;
-    border-radius: .2rem;
-    padding: .8rem; */
+    font-size: 11px !important;
     width: 10rem;
 }
 
 .width--mavt {
-    /* background-color: #37474e;
-    border-radius: .2rem;
-    padding: .8rem; */
     width: 10rem;
+    font-size: 11px !important;
 }
 
 .width--tenvt {
-    /* background-color: #37474e;
-    border-radius: .2rem;
-    padding: .8rem; */
+    font-size: 11px !important;
     width: 15rem;
 }

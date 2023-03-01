@@ -289,7 +289,7 @@ export class CapnhatCameraComponent implements OnInit {
     this.signUpForm.controls.Ma.setValue(d.cameraId);
     this.signUpForm.controls.Ten.setValue(d.cameraDescription);
     // let group: any = this.nhomCamera.filter(a => a.camGroupId == d.camGroupId);
-    console.log(d);
+    //console.log(d);
     this.signUpForm.controls.Nhom.setValue(d.camGroupId);
     this.signUpForm.controls.Server.setValue(d.serverId);
     this.signUpForm.controls.donVi.setValue(d.organizationIds);
@@ -480,7 +480,7 @@ export class CapnhatCameraComponent implements OnInit {
     //   body.ptz.enable = 0;
     // let url = this.apiService.API_HOST + this.apiService.apiLists.createCamera;
     // console.log(this.signUpForm.controls.Nhom.value);
-    console.log('body:', body);
+    //  console.log('body:', body);
     let res: any;
     if (!this.ser.checkIfAllControlsAreValid(this.signUpForm)) {
       this.ser.showInfo("Vui lòng kiểm tra dữ liệu đã nhập !");

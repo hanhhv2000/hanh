@@ -51,6 +51,9 @@ import { CammeraPhuComponent } from './quantri/camera/cammera-phu/cammera-phu.co
 import { CapnhatServerComponent } from './quantri/server/capnhat-server/capnhat-server.component';
 import { ChangePasswordComponent } from './quantri/change-password/change-password.component';
 import { CutPicturesComponent } from './cut-pictures/cut-pictures.component';
+import { LogComponent } from './quantri/log/log.component';
+import { LogchitietComponent } from './quantri/log/logchitiet/logchitiet.component';
+import { TestComponent } from './quantri/test/test.component';
 //import { PresetPopupComponent } from '../preset-popup/preset-popup.component';
 //registerLocaleData(localeFr);
 registerLocaleData(localVi);
@@ -91,6 +94,9 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     CapnhatServerComponent,
     ChangePasswordComponent,
     CutPicturesComponent,
+    LogComponent,
+    LogchitietComponent,
+    TestComponent,
     // PresetPopupComponent
   ],
   imports: [
@@ -109,7 +115,7 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
   ],
   exports: [
     VaitroComponent, CapnhatQuyenComponent, CapnhatQuyenComponent,
-    CapnhatVaitroComponent,
+    CapnhatVaitroComponent, LogComponent,
     CapnhatVaitroComponent, CapnhatServerComponent
   ],
   providers: [

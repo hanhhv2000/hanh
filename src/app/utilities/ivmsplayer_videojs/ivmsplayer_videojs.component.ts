@@ -1348,104 +1348,111 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     this.videoFrameUpdate()
   }
   canvasOnMouseDown(e) {
-    if (!this.canvas.paused() && this.chkItemOfArrNull(this.currentRecList)) {
-      // console.log('mousedown')
-      e.preventDefault();
-      e.stopPropagation();
-      // save the starting x/y of the rectangle  
-      let canvasOverlayMouse = this.getMousePos(this.canvas_overlay2, e)
-      this.startX = canvasOverlayMouse.x;
-      this.startY = canvasOverlayMouse.y;
-      // set a flag indicating the drag has begun
-
-      this.isDown = true;
-      // console.log('canvasOverlayMouse: ', canvasOverlayMouse)    }
-      // }
-    } else
-      this.ser.showInfo('Đã cắt đủ layer!');
+    if (this.config.cutPicture) {
+      if (!this.canvas.paused() && this.chkItemOfArrNull(this.currentRecList)) {
+        // console.log('mousedown')
+        e.preventDefault();
+        e.stopPropagation();
+        // save the starting x/y of the rectangle  
+        let canvasOverlayMouse = this.getMousePos(this.canvas_overlay2, e)
+        this.startX = canvasOverlayMouse.x;
+        this.startY = canvasOverlayMouse.y;
+        // set a flag indicating the drag has begun
+        this.isDown = true;
+        // console.log('canvasOverlayMouse: ', canvasOverlayMouse)    }
+        // }
+      } else
+        this.ser.showInfo('Đã cắt đủ layer!');
+    }
   }
   canvasOnMouseUp(e) {
-    if (!this.canvas.paused()) {
-      // console.log('mouseup')
-      e.preventDefault();
-      e.stopPropagation();
-      // the drag is over, clear the dragging flag
-      this.isDown = false;
-      let tam;
-      try {
-        // this.canvasOverlayCTX1.clearRect(0, 0, this.canvas_overlay1.width, this.canvas_overlay1.height);
-        this.canvasOverlayCTX2.strokeRect(this.prevStartX, this.prevStartY, this.prevWidth, this.prevHeight);
-        let t = {
-          x: this.prevStartX, y: this.prevStartY, width: this.prevWidth, height: this.prevHeight,
-          // gl_x: this.gl_prevStartX, gl_y: this.gl_prevStartY, gl_width: this.gl_prevWidth, gl_height: this.gl_prevHeight,
-        }
-        for (let i = 0; i < this.currentRecList.length; ++i) {
-          if (this.currentRecList[i] === null) {
-            this.currentRecList[i] = t;
-            // this.canvasCTX2.scale(1, 1);
-            this.canvasOverlayCTX2.fillText(i + 1, this.prevStartX + 5, this.prevStartY + 2);
-            // this.canvasCTX2.filter = 'none';
-            tam = { id: this.config.videoID + '-subview-' + i, idx: i }
-            setTimeout(() => {
-              this.ser.transferData('recVideo', tam);
-            }, 300);
-            return false;
+    if (this.config.cutPicture) {
+      if (!this.canvas.paused()) {
+        // console.log('mouseup')
+        e.preventDefault();
+        e.stopPropagation();
+        // the drag is over, clear the dragging flag
+        this.isDown = false;
+        let tam;
+        try {
+          this.canvasOverlayCTX1.clearRect(0, 0, this.canvas_overlay1.width, this.canvas_overlay1.height);
+          this.canvasOverlayCTX2.strokeRect(this.prevStartX, this.prevStartY, this.prevWidth, this.prevHeight);
+          let t = {
+            x: this.prevStartX, y: this.prevStartY, width: this.prevWidth, height: this.prevHeight,
+            // gl_x: this.gl_prevStartX, gl_y: this.gl_prevStartY, gl_width: this.gl_prevWidth, gl_height: this.gl_prevHeight,
           }
+          // console.log(this.currentRecList);
+          for (let i = 0; i < this.currentRecList.length; ++i) {
+            if (this.currentRecList[i] === null) {
+              this.currentRecList[i] = t;
+              // this.canvasCTX2.scale(1, 1);
+              this.canvasOverlayCTX2.fillText(i + 1, this.prevStartX + 5, this.prevStartY + 2);
+              // this.canvasCTX2.filter = 'none';
+              tam = { id: this.config.videoID + '-subview-' + i, idx: i }
+              setTimeout(() => {
+                this.ser.transferData('recVideo', tam);
+              }, 300);
+              return false;
+            }
+          }
+          // this.currentRecList.push({
+          //   x: this.prevStartX, y: this.prevStartY, width: this.prevWidth, height: this.prevHeight
+          // })
+          // this.canvasOverlayCTX2.fillText(this.currentRecList.length, this.prevStartX + 5, this.prevStartY + 5);
+        } catch (error) {
+          console.log(error)
         }
-        // this.currentRecList.push({
-        //   x: this.prevStartX, y: this.prevStartY, width: this.prevWidth, height: this.prevHeight
-        // })
-        // this.canvasOverlayCTX2.fillText(this.currentRecList.length, this.prevStartX + 5, this.prevStartY + 5);
-      } catch (error) {
-        console.log(error)
       }
     }
 
   }
   canvasOnMouseMove(e) {
-    if (!this.canvas.paused()) {
-      // console.log('mousemove')
+    if (this.config.cutPicture) {
+      if (!this.canvas.paused()) {
+        // console.log('mousemove')
 
-      e.preventDefault();
-      e.stopPropagation();
-      // if we're not dragging, just return
-      if (!this.isDown) {
-        return;
+        e.preventDefault();
+        e.stopPropagation();
+        // if we're not dragging, just return
+        if (!this.isDown) {
+          return;
+        }
+        // get the current mouse position
+        let canvasMouse = this.getMousePos(this.canvas_overlay1, e)
+
+        // console.log(canvasMouse, glMouse)
+        let mouseX = canvasMouse.x;
+        let mouseY = canvasMouse.y;
+
+        // calculate the rectangle width/height based
+        // on starting vs current mouse position
+        let width = mouseX - this.startX;
+        let height = mouseY - this.startY;
+        //  console.log(width, height);
+        // clear the canvas
+        this.canvasOverlayCTX1.clearRect(0, 0, this.canvas_overlay1.width, this.canvas_overlay1.height);
+        // draw a new rect from the start position 
+        // to the current mouse position
+        this.canvasOverlayCTX1.strokeRect(this.startX, this.startY, width, height);
+
+        this.prevStartX = this.startX;
+        this.prevStartY = this.startY;
+
+        this.prevWidth = width;
+        this.prevHeight = height;
       }
-      // get the current mouse position
-      let canvasMouse = this.getMousePos(this.canvas_overlay1, e)
-
-      // console.log(canvasMouse, glMouse)
-      let mouseX = canvasMouse.x;
-      let mouseY = canvasMouse.y;
-
-      // calculate the rectangle width/height based
-      // on starting vs current mouse position
-      let width = mouseX - this.startX;
-      let height = mouseY - this.startY;
-      //  console.log(width, height);
-      // clear the canvas
-      this.canvasOverlayCTX1.clearRect(0, 0, this.canvas_overlay1.width, this.canvas_overlay1.height);
-      // draw a new rect from the start position 
-      // to the current mouse position
-      this.canvasOverlayCTX1.strokeRect(this.startX, this.startY, width, height);
-
-      this.prevStartX = this.startX;
-      this.prevStartY = this.startY;
-
-      this.prevWidth = width;
-      this.prevHeight = height;
     }
-
   }
   canvasOnMouseOut(e) {
-    if (!this.canvas.paused()) {
-      // console.log('mouseout')
+    if (this.config.cutPicture) {
+      if (!this.canvas.paused()) {
+        // console.log('mouseout')
 
-      e.preventDefault();
-      e.stopPropagation();
-      // the drag is over, clear the dragging flag
-      this.isDown = false;
+        e.preventDefault();
+        e.stopPropagation();
+        // the drag is over, clear the dragging flag
+        this.isDown = false;
+      }
     }
 
   }

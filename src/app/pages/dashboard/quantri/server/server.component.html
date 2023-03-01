@@ -2,7 +2,7 @@
     <div class="content-area">
         <div>
             <span class="chu">
-                <cds-icon shape="host" size="sm" status="info"></cds-icon>&nbsp;quản lý máy chủ
+                <cds-icon shape="host" size="sm" status="info" solid></cds-icon>&nbsp;quản lý máy chủ
             </span>
         </div>
 
@@ -25,7 +25,7 @@
                 <clr-dg-column [clrDgField]="'domain'" class="width--domain">
                     Tên domain
                 </clr-dg-column>
-                <clr-dg-column [clrDgField]="'ipAddress'" class="width--ngaytao">
+                <clr-dg-column [clrDgField]="'ipAddress'" class="width--ip">
                     Địa chỉ IP
                 </clr-dg-column>
                 <clr-dg-column [clrDgField]="'createdOn'" class="width--ngaytao">
@@ -48,12 +48,12 @@
                             <cds-icon shape="trash" status="danger"></cds-icon>&nbsp;Xóa
                         </button>
                     </clr-dg-action-overflow>
-                    <clr-dg-cell> {{ item.serverId }} </clr-dg-cell>
-                    <clr-dg-cell> {{ item.serverDescription }} </clr-dg-cell>
-                    <clr-dg-cell> {{ item.domain }} </clr-dg-cell>
-                    <clr-dg-cell> {{ item.ipAddress }} </clr-dg-cell>
-                    <clr-dg-cell> {{ item.createdOn }} </clr-dg-cell>
-                    <clr-dg-cell> {{ item.modifiedOn }} </clr-dg-cell>
+                    <clr-dg-cell class="width--id"> {{ item.serverId }} </clr-dg-cell>
+                    <clr-dg-cell class="width--mota"> {{ item.serverDescription }} </clr-dg-cell>
+                    <clr-dg-cell class="width--domain"> {{ item.domain }} </clr-dg-cell>
+                    <clr-dg-cell class="width--ip"> {{ item.ipAddress }} </clr-dg-cell>
+                    <clr-dg-cell class="width--ngaytao"> {{ item.createdOn }} </clr-dg-cell>
+                    <clr-dg-cell class="width--ngaysua"> {{ item.modifiedOn }} </clr-dg-cell>
                     <clr-dg-row-detail clrIfExpanded (clrIfExpandedChange)="rowChange($event,item.serverId)">
                         <!-- <clr-dg-detail-header style="font-size:12px ;">Mã server :&nbsp; {{ item.serverId }} &nbsp;
                         </clr-dg-detail-header> -->

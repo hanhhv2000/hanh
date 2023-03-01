@@ -6,7 +6,7 @@
       [ngClass]="{ 'background-highlight': activeNode === file.Id }">
       <div class="side_cam">
         <div class="flex-item-left">
-          <cds-icon shape="video-camera" solid status="success"></cds-icon>
+          <cds-icon shape="video-camera" solid status="info"></cds-icon>
           <span style="cursor:default;" onselectstart='return false;' title="{{file.Name}}">&nbsp;&nbsp;{{file.Name}}
           </span>
         </div>
@@ -14,11 +14,11 @@
           <clr-button-group [clrMenuPosition]="'bottom-right'" class="btn-icon" style="visibility: hidden;"
             id="ng_{{file.Id}}">
             <clr-button class="btn" [clrInMenu]="true" (click)="Popup(file);">
-              <clr-icon shape="application" status="info"></clr-icon>&nbsp; Mở
+              <clr-icon shape="application" status="info"></clr-icon>&nbsp; Mở rộng
             </clr-button>
-            <clr-button class="btn" [clrInMenu]="true" (click)="Close(file);">
+            <!-- <clr-button class="btn" [clrInMenu]="true" (click)="Close(file);">
               <clr-icon shape="times-circle" status="info"></clr-icon>&nbsp; Đóng
-            </clr-button>
+            </clr-button> -->
             <clr-button class="btn" [clrInMenu]="true" (click)="updateLayout(file);">
               <cds-icon shape="note" status="info"></cds-icon>&nbsp; Sửa
             </clr-button>

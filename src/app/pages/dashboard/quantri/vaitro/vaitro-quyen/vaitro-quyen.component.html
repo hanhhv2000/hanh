@@ -23,8 +23,8 @@
                     <cds-icon shape="trash" status="danger"></cds-icon>&nbsp;Xóa
                 </button>
             </clr-dg-action-overflow>
-            <clr-dg-cell> {{ item.roleId }} </clr-dg-cell>
-            <clr-dg-cell> {{ item.roleDescription }} </clr-dg-cell>
+            <clr-dg-cell class="width--mavt"> {{ item.roleId }} </clr-dg-cell>
+            <clr-dg-cell class="width--tenvt"> {{ item.roleDescription }} </clr-dg-cell>
 
         </clr-dg-row>
         <!--<ng-template *ngIf="true" [(clrIfDetail)]="state" let-a (clrIfDetailChange)="onDetailOpen($event)">-->
@@ -48,9 +48,9 @@
                         </clr-dg-row>
                         <clr-dg-footer>
                             <clr-dg-pagination #pagination [clrDgPageSize]="10">
-                                <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Layout / trang</clr-dg-page-size>
+                                <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Hàng / trang</clr-dg-page-size>
                                 {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
-                                of {{pagination.totalItems}} Layouts
+                                of {{pagination.totalItems}} Hàng
                             </clr-dg-pagination>
                         </clr-dg-footer>
                     </clr-datagrid>

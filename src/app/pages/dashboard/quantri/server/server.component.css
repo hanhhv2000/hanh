@@ -20,3 +20,38 @@ clr-dg-cell.width--camid.datagrid-cell {
 :host::ng-deep div.datagrid-detail-caret.datagrid-fixed-column.datagrid-cell {
     padding-top: 6px;
 }
+
+.width--id {
+    width: 20% !important;
+    min-width: 20%;
+    /* text-align: center !important; */
+    /* margin-left: 30px; */
+    font-size: 11px !important;
+}
+
+.width--domain {
+    width: 20% !important;
+    min-width: 20%;
+    font-size: 11px !important;
+}
+
+.width--mota {
+    width: 25% !important;
+    min-width: 25%;
+    font-size: 11px !important;
+}
+
+.width--ip {
+    width: 15% !important;
+    min-width: 15%;
+    font-size: 11px !important;
+}
+
+.width--ngaytao,
+.width--ngaysua {
+    width: 10% !important;
+    min-width: 10%;
+    font-size: 11px !important;
+    text-align: center !important;
+    /* margin-left: 30px; */
+}

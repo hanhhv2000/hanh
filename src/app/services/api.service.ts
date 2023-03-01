@@ -132,6 +132,11 @@ export class ApiService {
     stop: '/ws-streaming/stop',
   };
 
+  private loggedUrls = {
+    getAll: '/log',
+    getById: '/log/{1}',
+  };
+
   constructor(
     private appConfig: AppConfigService,
     private auth: AuthService
@@ -942,6 +947,18 @@ export class ApiService {
 
     return result.data;
   }
+  // ---------------------------------------- LOG ----------------------------------------
+  public async getAllLogged() {
+    const result = await this.get(this.loggedUrls.getAll);
+    // console.log(result);
+    return result.data;
+  }
+
+  public async getLoggedBySesion(sessionId: string) {
+    const url = this.generateUrlWithParams(this.loggedUrls.getById, sessionId);
+    const result = await this.get(url);
+    return result.data;
+  }
 
   /************************************************************************************************
    *                                          PRIVATE REGION
@@ -988,7 +1005,6 @@ export class ApiService {
     if (query) {
       url += this.generateQueryString(query);
     }
-
     return await this.axiosCaller.delete(url, this.getBearerHeader());
   }
 
@@ -1003,7 +1019,6 @@ export class ApiService {
     if (token === '') {
       return undefined;
     }
-
     return {
       headers: {
         authorization: `Bearer ${token || this.auth.userInfo.token}`,
@@ -1023,7 +1038,6 @@ export class ApiService {
         queryArr.push(`${key}=${encodeURIComponent(query[key].toString())}`);
       }
     }
-
     return '?' + queryArr.join('&');
   }
 
@@ -1039,7 +1053,6 @@ export class ApiService {
       const regExp = new RegExp(`\\{${i + 1}\\}`);
       url = url.replace(regExp, encodeURIComponent(params[i].toString()));
     }
-
     return url;
   }
 }

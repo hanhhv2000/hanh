@@ -147,55 +147,57 @@ export class IvmsplayerComponent implements OnInit {
   ) { }
 
   canvasOnMouseDown(e) {
-
-    if (this.webChimeraPlayer.playing && this.chkItemOfArrNull(this.currentRecList)) {
-      //  console.log('mousedown')
-      e.preventDefault();
-      e.stopPropagation();
-      // save the starting x/y of the rectangle  
-      let canvasOverlayMouse = this.getMousePos(this.canvasOverlay1, e)
-      let webGLMouse = this.getMousePos(this.canvas, e)
-      this.startX = canvasOverlayMouse.x;
-      this.startY = canvasOverlayMouse.y;
-      this.gl_startX = webGLMouse.x;
-      this.gl_startY = webGLMouse.y;
-      // set a flag indicating the drag has begun
-      this.isDown = true;
-      // console.log('canvasOverlayMouse: ', canvasOverlayMouse)
-      // console.log('webGLMouse: ', webGLMouse)
-    } else
-      this.ser.showInfo('Đã cắt đủ layer!')
+    if (this.config.cutPicture) {
+      if (this.webChimeraPlayer.playing && this.chkItemOfArrNull(this.currentRecList)) {
+        //  console.log('mousedown')
+        e.preventDefault();
+        e.stopPropagation();
+        // save the starting x/y of the rectangle  
+        let canvasOverlayMouse = this.getMousePos(this.canvasOverlay1, e)
+        let webGLMouse = this.getMousePos(this.canvas, e)
+        this.startX = canvasOverlayMouse.x;
+        this.startY = canvasOverlayMouse.y;
+        this.gl_startX = webGLMouse.x;
+        this.gl_startY = webGLMouse.y;
+        // set a flag indicating the drag has begun
+        this.isDown = true;
+        // console.log('canvasOverlayMouse: ', canvasOverlayMouse)
+        // console.log('webGLMouse: ', webGLMouse)
+      } else
+        this.ser.showInfo('Đã cắt đủ layer!');
+    }
 
   }
   canvasOnMouseUp(e) {
-    if (this.webChimeraPlayer.playing) {
-      // console.log('mouseup') 
-      e.preventDefault();
-      e.stopPropagation();
-      let tam: any;
-      // the drag is over, clear the dragging flag 
-      this.isDown = false;
-      try {
-        if (this.diffPercent(this.prevHeight, this.prevWidth) > 20 && this.prevWidth > 5) {
-          //  this.canvasCTX2.beginPath();
-          // this.canvasCTX2.arc(this.prevStartX + 10, this.prevStartY, 5, 0, 2 * Math.PI);
-          this.canvasCTX2.strokeRect(this.prevStartX, this.prevStartY, this.prevWidth, this.prevHeight);
-          let t = {
-            x: this.prevStartX, y: this.prevStartY, width: this.prevWidth, height: this.prevHeight,
-            gl_x: this.gl_prevStartX, gl_y: this.gl_prevStartY, gl_width: this.gl_prevWidth, gl_height: this.gl_prevHeight,
-          }
-
-          if (this.currentRecList.length < 5) {
-            this.currentRecList.push({
+    if (this.config.cutPicture) {
+      if (this.webChimeraPlayer.playing) {
+        // console.log('mouseup') 
+        e.preventDefault();
+        e.stopPropagation();
+        let tam: any;
+        // the drag is over, clear the dragging flag 
+        this.isDown = false;
+        try {
+          if (this.diffPercent(this.prevHeight, this.prevWidth) > 20 && this.prevWidth > 5) {
+            //  this.canvasCTX2.beginPath();
+            // this.canvasCTX2.arc(this.prevStartX + 10, this.prevStartY, 5, 0, 2 * Math.PI);
+            this.canvasCTX2.strokeRect(this.prevStartX, this.prevStartY, this.prevWidth, this.prevHeight);
+            let t = {
               x: this.prevStartX, y: this.prevStartY, width: this.prevWidth, height: this.prevHeight,
               gl_x: this.gl_prevStartX, gl_y: this.gl_prevStartY, gl_width: this.gl_prevWidth, gl_height: this.gl_prevHeight,
-            })
-            tam = { id: this.config.videoID + '-subview-' + (this.currentRecList.length - 1), idx: this.currentRecList.length - 1 }
-            setTimeout(() => {
-              this.ser.transferData('recVideo', tam);
-            }, 300);
-            this.canvasCTX2.fillText(this.currentRecList.length, this.prevStartX + 5, this.prevStartY + 2);
-          } else {
+            }
+
+            // if (this.currentRecList.length < 5) {
+            //   this.currentRecList.push({
+            //     x: this.prevStartX, y: this.prevStartY, width: this.prevWidth, height: this.prevHeight,
+            //     gl_x: this.gl_prevStartX, gl_y: this.gl_prevStartY, gl_width: this.gl_prevWidth, gl_height: this.gl_prevHeight,
+            //   })
+            //   tam = { id: this.config.videoID + '-subview-' + (this.currentRecList.length - 1), idx: this.currentRecList.length - 1 }
+            //   setTimeout(() => {
+            //     this.ser.transferData('recVideo', tam);
+            //   }, 300);
+            //   this.canvasCTX2.fillText(this.currentRecList.length, this.prevStartX + 5, this.prevStartY + 2);
+            // } else {
             for (let i = 0; i < this.currentRecList.length; ++i) {
               if (this.currentRecList[i] === null) {
                 this.currentRecList[i] = t;
@@ -210,77 +212,79 @@ export class IvmsplayerComponent implements OnInit {
               }
             }
           }
+          // }
+          // else {
+          //   this.canvasCTX1.clearRect(0, 0, this.canvasOverlay1.width, this.canvasOverlay1.height);
+          // }
+        } catch (error) {
+          console.log(error)
         }
-        else {
-          this.canvasCTX1.clearRect(0, 0, this.canvasOverlay1.width, this.canvasOverlay1.height);
-        }
-      } catch (error) {
-        console.log(error)
       }
     }
-
   }
   canvasOnMouseMove(e) {
-    if (this.webChimeraPlayer.playing) {
-      // console.log('mousemove') 
-      e.preventDefault();
-      e.stopPropagation();
-      // if we're not dragging, just return 
-      if (!this.isDown) {
-        return;
+    if (this.config.cutPicture) {
+      if (this.webChimeraPlayer.playing) {
+        // console.log('mousemove') 
+        e.preventDefault();
+        e.stopPropagation();
+        // if we're not dragging, just return 
+        if (!this.isDown) {
+          return;
+        }
+        // get the current mouse position 
+        let canvasMouse = this.getMousePos(this.canvasOverlay1, e)
+        let glMouse = this.getMousePos(this.canvas, e)
+
+        //checkIfMouseReallyMove 
+        if (canvasMouse.x != this.startX && canvasMouse.y != this.startY) {
+          // console.log(canvasMouse, glMouse) 
+          let mouseX = canvasMouse.x;
+          let mouseY = canvasMouse.y;
+          let gl_mouseX = glMouse.x;
+          let gl_mouseY = glMouse.y;
+          // Put your mousemove stuff here 
+          // calculate the rectangle width/height based 
+          // on starting vs current mouse position 
+          let width = mouseX - this.startX;
+          let height = mouseY - this.startY;
+          let gl_width = gl_mouseX - this.gl_startX;
+          let gl_height = gl_mouseY - this.gl_startY;
+          // console.log(width, height);
+          // clear the canvas 
+          this.canvasCTX1.clearRect(0, 0, this.canvasOverlay1.width, this.canvasOverlay1.height);
+
+          // draw a new rect from the start position  
+          // to the current mouse position 
+          this.canvasCTX1.strokeRect(this.startX, this.startY, width, height);
+
+          this.prevStartX = this.startX;
+          this.prevStartY = this.startY;
+
+          this.prevWidth = width;
+          this.prevHeight = height;
+
+          this.gl_prevStartX = this.gl_startX;
+          this.gl_prevStartY = this.gl_startY;
+
+          this.gl_prevWidth = gl_width;
+          this.gl_prevHeight = gl_height;
+        }
       }
-      // get the current mouse position 
-      let canvasMouse = this.getMousePos(this.canvasOverlay1, e)
-      let glMouse = this.getMousePos(this.canvas, e)
-
-      //checkIfMouseReallyMove 
-      if (canvasMouse.x != this.startX && canvasMouse.y != this.startY) {
-        // console.log(canvasMouse, glMouse) 
-        let mouseX = canvasMouse.x;
-        let mouseY = canvasMouse.y;
-        let gl_mouseX = glMouse.x;
-        let gl_mouseY = glMouse.y;
-        // Put your mousemove stuff here 
-        // calculate the rectangle width/height based 
-        // on starting vs current mouse position 
-        let width = mouseX - this.startX;
-        let height = mouseY - this.startY;
-        let gl_width = gl_mouseX - this.gl_startX;
-        let gl_height = gl_mouseY - this.gl_startY;
-        // console.log(width, height);
-        // clear the canvas 
-        this.canvasCTX1.clearRect(0, 0, this.canvasOverlay1.width, this.canvasOverlay1.height);
-
-        // draw a new rect from the start position  
-        // to the current mouse position 
-        this.canvasCTX1.strokeRect(this.startX, this.startY, width, height);
-
-        this.prevStartX = this.startX;
-        this.prevStartY = this.startY;
-
-        this.prevWidth = width;
-        this.prevHeight = height;
-
-        this.gl_prevStartX = this.gl_startX;
-        this.gl_prevStartY = this.gl_startY;
-
-        this.gl_prevWidth = gl_width;
-        this.gl_prevHeight = gl_height;
-      }
-
     }
 
   }
   canvasOnMouseOut(e) {
-    if (this.webChimeraPlayer.playing && this.currentRecList.length < 5) {
-      // console.log('mouseout')
+    if (this.config.cutPicture) {
+      if (this.webChimeraPlayer.playing && this.currentRecList.length < 5) {
+        // console.log('mouseout')
 
-      e.preventDefault();
-      e.stopPropagation();
-      // the drag is over, clear the dragging flag
-      this.isDown = false;
+        e.preventDefault();
+        e.stopPropagation();
+        // the drag is over, clear the dragging flag
+        this.isDown = false;
+      }
     }
-
   }
   getMousePos(canvas, evt) {
     var rect = canvas.getBoundingClientRect(), // abs. size of element
@@ -327,12 +331,26 @@ export class IvmsplayerComponent implements OnInit {
             let cropWidth = rec.gl_width
             let cropHeight = rec.gl_height
             subview = <any>document.getElementById(this.config.videoID + '-subview-' + i);
+            subview = <any>document.getElementById(this.config.videoID + '-subview-' + i);
+            subview.width = Math.round(this.canvas.width / 3);
             var ctx2 = subview.getContext('2d');
-            let height = subview.height;
             //preserver the aspect ratio of the original frame cut
-            let ratio = cropHeight / cropWidth;
-            let width = Math.round(subview.height / ratio);
-            ctx2.drawImage(this.canvas, rec.gl_x, rec.gl_y, cropWidth, cropHeight, subview.width / 2 - width / 2, subview.height / 2 - height / 2, width, height);
+            let ratio = cropWidth / cropHeight;
+            // console.log(ratio, rec.width/rec.height)
+            let height = Math.round(subview.width / ratio);
+            subview.height = height;
+            // console.log(subview.width, subview.height)
+            // console.log(rec.gl_x, rec.gl_y, cropWidth, cropHeight)
+            ctx2.drawImage(this.canvas, rec.gl_x, rec.gl_y, cropWidth, cropHeight, 0, 0, subview.width, subview.height);
+
+
+
+            // var ctx2 = subview.getContext('2d');
+            // let height = subview.height;
+            // //preserver the aspect ratio of the original frame cut
+            // let ratio = cropHeight / cropWidth;
+            // let width = Math.round(subview.height / ratio);
+            // ctx2.drawImage(this.canvas, rec.gl_x, rec.gl_y, cropWidth, cropHeight, subview.width / 2 - width / 2, subview.height / 2 - height / 2, width, height);
           }
         }
 
@@ -1010,6 +1028,7 @@ export class IvmsplayerComponent implements OnInit {
         this.currentRecList[i] = null;
       }
     }
+    // console.log(this.currentRecList);
   }
 
   //PLAYER FUNCTIONS

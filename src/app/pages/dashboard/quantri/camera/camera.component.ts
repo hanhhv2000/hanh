@@ -43,7 +43,7 @@ export class CameraComponent implements OnInit {
     // if()
     try {
       const res = await this.api.getAllCameras(false);
-      console.log(res.data);
+      // console.log(res.data);
       if (res.code == 1) {
         this.cameraList = res.data
         res.data.forEach(d => {

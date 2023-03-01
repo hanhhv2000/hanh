@@ -1,22 +1,22 @@
-<gridster #grdCam [options]="options">
+<gridster #grdCam [options]="options" (drop)="drop($event,this)" (dragover)="allow_Drop($event)">
     <gridster-item [item]="item" *ngFor="let item of dashboard;let idx=index;">
         <ng-container *ngIf="isMode(option[indexArr],indexArr)">
             <app-subview
-                *ngIf="idx!=3 && checkIfPlayerDisplayed && listOfPlayersJS._results[0]?.currentRecList[idx>=4?idx-1:idx]!=null"
+                *ngIf="idx!=indexArr && checkIfPlayerDisplayed && listOfPlayersJS._results[0]?.currentRecList[idx>=indexArr?idx-1:idx]!=null"
                 [config]="{
-            index: idx>=4?idx-1:idx,
+            index: idx>=indexArr?idx-1:idx,
             videoID: listOfPlayersJS._results[0].config.videoID}" (cutVideo)="onCutVideo($event)">
             </app-subview>
         </ng-container>
         <ng-container *ngIf="!isMode(option[indexArr],indexArr)">
             <app-subview
-                *ngIf="idx!=3 && checkIfPlayerDisplayed && listOfPlayers._results[0]?.currentRecList[idx>=4?idx-1:idx]!=null"
+                *ngIf="idx!=indexArr && checkIfPlayerDisplayed && listOfPlayers._results[0]?.currentRecList[idx>=indexArr?idx-1:idx]!=null"
                 [config]="{
-                index: idx>=4?idx-1:idx,
+                index: idx>=indexArr?idx-1:idx,
                 videoID: listOfPlayers._results[0].config.videoID}" (cutVideo)="onCutVideo($event)">
             </app-subview>
         </ng-container>
-        <ng-container *ngIf="idx==3">
+        <ng-container *ngIf="idx==indexArr">
             <ng-container *ngIf="isMode(option[idx],idx)">
                 <app-ivmsplayer-videojs *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
                     (fullScreen)="onfullScreen($event)" (dichVu)="onEventDichVu($event,idx);" [mode]="dichvu"

@@ -71,11 +71,12 @@ export class SubviewComponent implements OnInit {
       contain: "outside"
     })
     this.resetZoom();
+    // console.log(this.config);
   }
   adjustCanvas() {
     let canvas = document.getElementById(this.config.videoID + '-subview-' + this.config.index);
     canvas.style.height = '100%';
-    canvas.style.width = '100%'
+    canvas.style.width = '100%';
   }
   zoomin() {
     if (this.panzoom != null)

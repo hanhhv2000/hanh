@@ -2,7 +2,7 @@
     <div class="content-area">
         <div>
             <span class="chu">
-                <clr-icon shape="video-gallery" size="sm" status="info" class="is-solid"></clr-icon>&nbsp;quản lý nhóm
+                <cds-icon shape="video-gallery" size="sm" status="info" solid></cds-icon>&nbsp;quản lý nhóm
                 camera
             </span>
         </div>
@@ -23,9 +23,9 @@
                     </ng-container>
                 </clr-dg-column>
                 <clr-dg-column [clrDgField]="'camGroupName'" class="width--tengrp">
-                    <ng-container *clrDgHideableColumn="{hidden: true}">
-                        Tên nhóm
-                    </ng-container>
+                    <!-- <ng-container *clrDgHideableColumn="{hidden: true}"> -->
+                    Tên nhóm
+                    <!-- </ng-container> -->
                 </clr-dg-column>
                 <clr-dg-column [clrDgField]="'camGroupDescription'" class="width--mota">
                     Mô tả
@@ -50,9 +50,11 @@
                             <cds-icon shape="trash" status="danger"></cds-icon>&nbsp;Xóa
                         </button>
                     </clr-dg-action-overflow>
-                    <clr-dg-cell> {{ item.camGroupName }} </clr-dg-cell>
-                    <!-- <clr-dg-cell> {{ item.camGroupName }} </clr-dg-cell> -->
-                    <clr-dg-cell> {{ item.camGroupDescription }} </clr-dg-cell>
+                    <clr-dg-cell class="width--magrp"> {{ item.camGroupId }} </clr-dg-cell>
+
+                    <clr-dg-cell class="width--tengrp"> {{ item.camGroupName }} </clr-dg-cell>
+
+                    <clr-dg-cell class="width--mota"> {{ item.camGroupDescription }} </clr-dg-cell>
                     <clr-dg-cell class="width--ngaytao"> {{ item.createdOn }} </clr-dg-cell>
                     <!-- <clr-dg-cell class="width--ngaytao">
                         <button type="button" class="btn btn-sm btn-icon" (click)="onGanCamera(item)">

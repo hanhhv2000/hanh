@@ -1,11 +1,13 @@
 import { Injectable } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
+import * as dayjs from 'dayjs';
 import { ToastrService } from 'ngx-toastr';
 import { BehaviorSubject, filter, map, Subject, Subscription } from 'rxjs';
 import { change_icon, dTimeVideo, fileCamList, resize_scr, ShareData, share_layoutConfigCam, spiner_sig, userInformation, video } from '../pages/share-data';
 import { AppConfigService } from '../services/app-config.service';
-
+// dayjs.extend(utc);
+// dayjs.extend(timezone);
 interface MessageInfor {
   type: string;
   dataload: any;
@@ -196,6 +198,15 @@ export class ShareDataService {
       }
       win.close(true);
     })
+  }
+  formatDate(date) {
+    const d = dayjs(date);
+
+    if (d.isValid()) {
+      return d.format('DD/MM/YYYY');
+    } else {
+      return '';
+    }
   }
 
 }

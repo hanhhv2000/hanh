@@ -1,45 +1,42 @@
-.width--tendv {
-    /* background-color: #37474e;
-    border-radius: .2rem;
-    padding: .8rem; */
-    width: 8rem;
+.width--tennd {
+    font-size: 11px !important;
+    width: 12rem;
 }
 
-.width--madv {
-    /* background-color: #37474e;
-    border-radius: .2rem;
-    padding: .8rem; */
-    width: 2rem;
+.width--mand {
+    font-size: 11px !important;
+    width: 5rem;
 }
 
-.width--dvcha {
-    /* background-color: #37474e;
-    border-radius: .2rem;
-    padding: .8rem; */
-    width: 10rem;
+.width--mail {
+    font-size: 11px !important;
+    width: 12rem;
 }
 
-.width--mavt {
-    /* background-color: #37474e;
-    border-radius: .2rem;
-    padding: .8rem; */
-    width: 10rem;
+.width--ngaysinh {
+    font-size: 11px !important;
+    width: 4rem;
 }
 
-.width--tenvt {
-    /* background-color: #37474e;
-    border-radius: .2rem;
-    padding: .8rem; */
-    width: 15rem;
+.width--sdt {
+    font-size: 11px !important;
+    width: 4rem;
+}
+
+.width--status {
+    font-size: 11px !important;
+    width: 4rem;
+    padding-bottom: 0px;
+    padding-top: 5px;
+}
+
+.width--donvi {
+    font-size: 11px !important;
+    width: 4rem;
 }
 
 :host::ng-deep .clr-checkbox-wrapper>label {
-    /* background-color: #37474e;
-    border-radius: .2rem;
-    padding: .8rem; */
-    margin-left: 2rem !important;
-
-    /* width: 15rem; */
+    margin-left: 1.5rem !important;
 }
 
 :host::ng-deep span.chu {

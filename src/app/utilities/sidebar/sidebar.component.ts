@@ -191,7 +191,7 @@ export class SidebarComponent implements OnInit {
     new_data.Id = fileName;
     new_data.Name = ten;
     this.shared.layoutConfigCam = new_data;
-    console.log(new_data);
+    //  console.log(new_data);
     // console.log(new_data.dashboard, new_data.playerConfig);
     // console.log(this.shared.layoutConfigCam);
     // this.ser.currentDetail.next(new_data);

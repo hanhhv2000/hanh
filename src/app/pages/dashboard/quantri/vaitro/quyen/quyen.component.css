@@ -1,0 +1,36 @@
+.width--tendv {
+    font-size: 11px !important;
+    width: 30% !important;
+    min-width: 30%;
+
+}
+
+.width--madv {
+    font-size: 11px !important;
+    width: 15% !important;
+    min-width: 15%;
+}
+
+
+.width--api {
+    width: 30% !important;
+    min-width: 30%;
+
+    /*  margin-left: 30px; */
+    font-size: 11px !important;
+}
+
+.width--kieu {
+    width: 10% !important;
+    min-width: 10%;
+    font-size: 11px !important;
+    text-align: center !important;
+}
+
+.width--date {
+    width: 12% !important;
+    min-width: 12%;
+    font-size: 11px !important;
+    text-align: center !important;
+    /* margin-left: 30px; */
+}

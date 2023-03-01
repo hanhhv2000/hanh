@@ -2,7 +2,7 @@
     <div class="content-area">
         <div>
             <span class="chu">
-                <clr-icon shape="video-gallery" size="sm" status="info" class="is-solid"></clr-icon>&nbsp;quản lý nhóm
+                <clr-icon shape="video-gallery" size="sm" class="is-solid is-info"></clr-icon>&nbsp;quản lý nhóm
                 camera
             </span>
         </div>
@@ -17,7 +17,7 @@
                         </button>
                     </div>
                 </clr-dg-action-bar>
-                <clr-dg-column [clrDgField]="'cameraId'" class="width--magrp">
+                <clr-dg-column [clrDgField]="'cameraId'" class="width--id">
                     <ng-container>
                         Mã camera
                     </ng-container>
@@ -26,13 +26,13 @@
                 <clr-dg-column [clrDgField]="'camGroupDescription'" class="width--mota">
                     Tên camera
                 </clr-dg-column>
-                <clr-dg-column [clrDgField]="'organizationIds'" class="width--mota">
+                <clr-dg-column [clrDgField]="'organizationIds'" class="width--donvi">
                     Mã đơn vị
                 </clr-dg-column>
-                <clr-dg-column [clrDgField]="'groupCamName'" class="width--mota">
+                <clr-dg-column [clrDgField]="'groupCamName'" class="width--tennhom">
                     Nhóm Camera
                 </clr-dg-column>
-                <clr-dg-column [clrDgField]="'serverId'" class="width--mota">
+                <clr-dg-column [clrDgField]="'serverId'" class="width--server">
                     Mã server
                 </clr-dg-column>
 
@@ -55,13 +55,13 @@
                             <clr-icon shape="trash" class="is-error"></clr-icon>&nbsp;Xóa
                         </button>
                     </clr-dg-action-overflow>
-                    <clr-dg-cell> {{ item.cameraId }} </clr-dg-cell>
+                    <clr-dg-cell class="width--id"> {{ item.cameraId }} </clr-dg-cell>
                     <!-- <clr-dg-cell> {{ item.camGroupName }} </clr-dg-cell> -->
-                    <clr-dg-cell> {{ item.cameraDescription }} </clr-dg-cell>
-                    <clr-dg-cell> {{ item.organizationIds }} </clr-dg-cell>
-                    <clr-dg-cell> {{ item.groupCamName }} </clr-dg-cell>
-                    <clr-dg-cell> {{ item.serverId }} </clr-dg-cell>
-                    <clr-dg-cell> {{ item.createdOn }} </clr-dg-cell>
+                    <clr-dg-cell class="width--mota"> {{ item.cameraDescription }} </clr-dg-cell>
+                    <clr-dg-cell class="width--donvi"> {{ item.organizationIds }} </clr-dg-cell>
+                    <clr-dg-cell class="width--tennhom"> {{ item.groupCamName }} </clr-dg-cell>
+                    <clr-dg-cell class="width--server"> {{ item.serverId }} </clr-dg-cell>
+                    <clr-dg-cell class="width--ngaytao"> {{ item.createdOn }} </clr-dg-cell>
                     <!-- <clr-dg-cell class="width--ngaytao">
                         <button type="button" class="btn btn-sm btn-icon" (click)="onGanCamera(item)">
                             <cds-icon shape="ellipsis-horizontal" solid></cds-icon>&nbsp;

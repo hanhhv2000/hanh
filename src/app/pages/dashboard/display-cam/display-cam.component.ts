@@ -258,9 +258,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     this.GridResize();
     this.UpdateFavoriteLayout();
     this.DeleteFavoriteLayout();
-    // this.refreshFullScreen();
-    // console.log('abc');
-
+    this.ser.transferData('playersStatus', '');
     if (this.interval) {
       this.stopTimer();
     }
@@ -379,9 +377,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         this.onClearPreset();
         //setTimeout(() => {
         this.GridData(this.sharedData);
-        // }, 30);
-        //  this.refreshBtnResize(this.sharedData.Id);
-        //   console.log(this.sharedData);
       }
 
     });
@@ -692,14 +687,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
             tapToDismiss: true
           })
         }
-
-        /*
-        Login xong --> lưu lại object user từ api.
-        Khi update user --> cop userInfo ra biến tạm, điều chỉnh lại theo field của api update user. Sau đó stringtify chỉ porperty Userdata của userinfo.
-        Gọi api update user bằng biến tạm, ko dùng userinfo gốc.
-        */
-
-
       } else {
         //  console.log(prev_userData);
         infor = { "data": this.data };
@@ -724,27 +711,17 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
           tapToDismiss: true
         });
         this.get_userData();
-        // setTimeout(() => {
-        //   this.trans_sig_pin(true);
-        // }, 1000);
       }
       else {
         this.toast.info('Không tạo được layout !', 'Thông báo', {
           tapToDismiss: true
         });
       }
-
-
-      //this.refreshSerrList();
     } catch (err) {
-      // console.log('Lỗi hệ thống')
-      //  this.toastrService.danger(err['error'], 'Thông báo', { duration: this.duration + 2000 })
       this.toast.error('Lỗi :' + err, 'Lỗi', {
         tapToDismiss: true
       });
     }
-
-
   }
   private async get_userData() {
 
@@ -784,15 +761,10 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     // console.log(this.data);
   }
   checkValues(values: number) {
-    //const result = false;
-    // console.log(values);
     if (this.playerConfig.length > values)
       return true;
     else
       return false;
-
-    // return result;
-
   }
   ngOnDestroy() {
     try {
@@ -872,7 +844,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       });
     } else {
       var item = JSON.parse(ev.dataTransfer.getData("item"));
-      // console.log(item);
+      console.log(item);
       let resultCheck = this.checkLiveLink(item);
       if (resultCheck === 'not') {
         this.toast.info('Camera chưa kích hoạt!');
@@ -1165,7 +1137,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       }
     }, 500);
   }
-
   stopVideoPlayer() {
     if (this.chkItemArrEmpty(this.playerConfig)) {
       this.listOfPlayers.forEach(player => {

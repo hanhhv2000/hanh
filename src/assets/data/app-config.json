@@ -6,5 +6,6 @@
   "appTitle": "iVMS",
   "customerName": "VNPT IT2",
   "primaryColor": "#FF6347",
-  "isProd": true
+  "isProd": true,
+  "isApp": true
 }

@@ -1,0 +1,64 @@
+:host::ng-deep span.chu {
+    /* font: 16px bolder Georgia, serif; */
+    font-size: 13px;
+    text-transform: uppercase;
+    /*margin-top: 5px;*/
+    word-spacing: 3px;
+    letter-spacing: 1px;
+    color: white;
+    /* color: darkcyan; */
+    text-shadow: 1px 1px 2px #aeaeb1;
+    margin-top: 0px;
+    /*text-shadow: 0px 0px 1px #003cb3;*/
+}
+
+clr-datagrid {
+    font-size: 0.5rem;
+    color: aliceblue;
+    overflow: hidden;
+}
+
+.width--sessionId {
+    width: 25% !important;
+    min-width: 25%;
+    /* text-align: center !important; */
+    /* margin-left: 30px; */
+    font-size: 11px !important;
+}
+
+.width--maUser {
+    width: 15% !important;
+    min-width: 15%;
+    /* text-align: center !important; */
+    /* margin-left: 30px; */
+    font-size: 11px !important;
+}
+
+.width--moTa {
+    width: 20% !important;
+    min-width: 20%;
+    /* text-align: center !important;
+    margin-left: 30px; */
+    font-size: 11px !important;
+}
+
+.width--dc {
+    width: 15% !important;
+    min-width: 15%;
+    font-size: 11px !important;
+    /* text-align: center !important;
+    margin-left: 30px; */
+}
+
+.width--ngayTao,
+.width--ngayKT {
+    width: 12% !important;
+    min-width: 12%;
+    font-size: 11px !important;
+    text-align: center !important;
+    /* margin-left: 30px; */
+}
+
+:host::ng-deep clr-datagrid>clr-dg-action-bar {
+    margin-top: 12px !important;
+}

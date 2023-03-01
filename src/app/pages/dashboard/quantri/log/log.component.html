@@ -1,0 +1,86 @@
+<div class="content-container">
+    <div class="content-area">
+        <div>
+            <span class="chu">
+                <cds-icon shape="application" size="sm" status="info" solid></cds-icon>&nbsp;Nhật ký hệ thống
+            </span>
+        </div>
+        <div class="limit-height">
+            <clr-datagrid [clrDgSelected]="selected" (clrDgSelectedChange)="selectionChanged($event)">
+
+                <clr-dg-column [clrDgField]="'sessionId'" class="width--sessionId">Session
+                </clr-dg-column>
+                <clr-dg-column [clrDgField]="'userId'" class="width--maUser">User
+                </clr-dg-column>
+                <clr-dg-column [clrDgField]="'ip'" class="width--dc">Địa chỉ IP
+                </clr-dg-column>
+                <clr-dg-column [clrDgField]="'description'" class="width--moTa">Thao tác
+                </clr-dg-column>
+                <clr-dg-column [clrDgField]="'createdOn'" class="width--ngayTao">Ngày tạo
+                </clr-dg-column>
+                <clr-dg-column [clrDgField]="'endedOn'" class="width--ngayKT">Ngày kết thúc
+                </clr-dg-column>
+                <clr-dg-placeholder>Không tìm thấy dữ liệu camera !</clr-dg-placeholder>
+                <clr-dg-row *clrDgItems="let item of dataLog" [clrDgItem]="item">
+                    <clr-dg-action-overflow>
+                        <button class="action-item" (click)="onEdit(item)" style="font-size:12px;color:azure">
+                            <cds-icon shape="note" status="info"></cds-icon>&nbsp;Chi tiết
+                        </button>
+                        <button class="action-item" (click)="onDelete(item)" style="font-size:12px;color:azure">
+                            <cds-icon shape="trash" status="danger"></cds-icon>&nbsp;Xóa
+                        </button>
+                    </clr-dg-action-overflow>
+                    <clr-dg-cell class="width--sessionId">{{item.sessionId}}</clr-dg-cell>
+                    <clr-dg-cell class="width--maUser">{{item.userId}}</clr-dg-cell>
+                    <clr-dg-cell class="width--dc">{{item.ip}}</clr-dg-cell>
+                    <clr-dg-cell class="width--moTa">{{item.description}}</clr-dg-cell>
+                    <clr-dg-cell class="width--ngayTao">{{item.createdOn}}</clr-dg-cell>
+                    <clr-dg-cell class="width--ngayKT">{{item.endedOn}}</clr-dg-cell>
+                </clr-dg-row>
+                <clr-dg-footer>
+                    <clr-dg-pagination #pagination [clrDgPageSize]="10">
+                        <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Số hàng / trang
+                        </clr-dg-page-size>
+                        {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
+                        of {{pagination.totalItems}} hàng
+                    </clr-dg-pagination>
+                </clr-dg-footer>
+            </clr-datagrid>
+        </div>
+        <!-- </div> -->
+        <!-- <div class="clr-col-6">
+                  <div class="limit-height">
+                    <clr-datagrid>
+                        <clr-dg-column [clrDgField]="'cameraId'" class="width--madv">
+                            <ng-container *clrDgHideableColumn="{hidden: false}">Mã camera
+                            </ng-container>
+                        </clr-dg-column>
+                        <clr-dg-column [clrDgField]="'cameraDescription'" class="width--tendv">Tên camera
+                        </clr-dg-column>
+                        <clr-dg-placeholder>Không có dữ liệu !</clr-dg-placeholder>
+                        <clr-dg-row *clrDgItems="let cam of selectedCam" [clrDgItem]="cam">
+                            <clr-dg-cell class="width--madv">{{cam.cameraId}}</clr-dg-cell>
+                            <clr-dg-cell class="width--tendv">{{cam.cameraDescription}}</clr-dg-cell>
+                        </clr-dg-row>
+                        <clr-dg-footer>
+                            <clr-dg-pagination #pag [clrDgPageSize]="10">
+                                <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Items / trang
+                                </clr-dg-page-size>
+                                {{pag.firstItem + 1}} - {{pag.lastItem + 1}}
+                                of {{pag.totalItems}} Items
+                            </clr-dg-pagination>
+                        </clr-dg-footer>
+                    </clr-datagrid>
+                </div> -->
+    </div>
+</div>
+<!-- <div class="modal-footer">
+        <button type="button" class="btn btn-info btn-sm" clrDialogClose>
+            <cds-icon shape="times-circle"></cds-icon>&nbsp;Đóng
+        </button>
+        <button type="button" class="btn btn-info btn-sm" (click)="setLog()" [clrDialogClose]="result">
+            
+            <cds-icon shape="success-standard" status="warning" solid></cds-icon>&nbsp;Đồng ý
+        </button>
+    </div>
+</clr-modal> -->

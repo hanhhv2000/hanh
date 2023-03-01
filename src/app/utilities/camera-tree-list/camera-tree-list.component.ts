@@ -11,6 +11,7 @@ import { AuthService } from 'src/app/services/auth.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { NavigationExtras, Router } from '@angular/router';
+import { AppConfigService } from 'src/app/services/app-config.service';
 
 enum ColorClass {
   on = 'on',
@@ -80,11 +81,12 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     private toastr: ToastrService,
     private api: ApiService,
     private ser: ShareDataService,
-    private cameraStatus: CamStatusManagerService,
-    // private _clrDialogService: ClrDialogService,
+    // private cameraStatus: CamStatusManagerService,
+    private globalApp: AppConfigService,
     private auth: AuthService,
     private fb: FormBuilder,
     private router: Router
+
   ) {
     this.cameraForm = this.fb.group({
       restreamHLS: ['', []],
@@ -114,11 +116,15 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   // ];
 
   async ngOnInit() {
+    // let t :any =[];
     this.getMeta();
     const result = await this.api.getAllCameras(false);
-
     if (result.code === 1) {
-      const cameras = result.data;
+      let cameras: any = []; //= result.data;
+      if (!this.globalApp.isApp)
+        cameras = this.checkIsPlayer(result.data);
+      else
+        cameras = result.data;
       const organizationIds = [...new Set(cameras.map((c: any) => c.organizationIds).flat())];
 
       organizationIds.forEach((orgId: string) => {
@@ -129,20 +135,31 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
           expanded: false,
         });
       });
-      // console.log(this.cameraGroups);
+      console.log(cameras);
     }
     this.subscription = this.ser.subscribe('playersStatus', d => {
       this.cameraOnboard = d;
     })
+    // console.log(this.cameraOnboard);
+  }
+  checkIsPlayer(item: any) {
+    let arrTam: any = [];
+    if (item.length > 0) {
+      for (let i = 0; i < item.length; ++i) {
+        let tam = item[i].output.hls.config.codec;
+        if (tam == 'H264') {
+          arrTam.push(item[i]);
+        }
+      }
 
-
-
+    }
+    return arrTam;
   }
   ngAfterViewInit() {
     this.subscription = this.ser.subscribe('statusT', d => {
       this.isOn = d;
     })
-    console.log(this.isOn);
+    // console.log(this.isOn);
   }
   onChange(tenCamera: any) {
     let tam = [];
@@ -291,7 +308,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     this.modal = true;
     // this.selectedCam();
   }
-
 
   nodeExpandedChange(event: any, orgId: string) {
     this.cameraGroups.find((g: any) => g.orgId === orgId).expanded = event;
@@ -491,16 +507,17 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   ondblClick(camera: any) {
     // console.log(this.isOn);
     // isOn :boolean =false;
-    if (this.isOn === false) {
-      let navigationExtras: NavigationExtras = {
-        queryParams: {
-          "data": JSON.stringify(camera)
-        }
-      };
-      this.router.navigate(['/dashboard/cut-pictures'], navigationExtras);
-    }
-    else
-      this.ser.transferData('sendCamDoubleClick', JSON.stringify(camera));
+    // if (this.isOn === false) {
+    //   let navigationExtras: NavigationExtras = {
+    //     queryParams: {
+    //       "data": JSON.stringify(camera)
+    //     }
+    //   };
+    //   this.router.navigate(['/dashboard/cut-pictures'], navigationExtras);
+    // }
+    // else
+    this.ser.transferData('sendCamDoubleClick', JSON.stringify(camera));
+
   }
 
   private isElementHasClass(element: any, className: string) {

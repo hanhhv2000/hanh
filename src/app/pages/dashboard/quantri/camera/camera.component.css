@@ -44,3 +44,34 @@ clr-dg-cell.width--output {
     margin-top: 0px;
     /*text-shadow: 0px 0px 1px #003cb3;*/
 }
+
+.width--id {
+    font-size: 11px !important;
+    width: 8rem;
+}
+
+.width--donvi {
+    font-size: 11px !important;
+    width: 8rem;
+}
+
+.width--tennhom {
+    font-size: 11px !important;
+    width: 8rem;
+}
+
+.width--server {
+    font-size: 11px !important;
+    width: 8rem;
+}
+
+.width--mota {
+    font-size: 11px !important;
+    width: 15rem;
+}
+
+.width--ngaytao {
+    font-size: 11px !important;
+    width: 5rem;
+    text-align: center !important;
+}

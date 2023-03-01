@@ -14,6 +14,8 @@ import { NhomCameraComponent } from './quantri/nhom-camera/nhom-camera.component
 import { ServerComponent } from './quantri/server/server.component';
 import { PresetPopupComponent } from '../preset-popup/preset-popup.component';
 import { CutPicturesComponent } from './cut-pictures/cut-pictures.component';
+import { LogComponent } from './quantri/log/log.component';
+import { TestComponent } from './quantri/test/test.component';
 
 const routes: Routes = [
   {
@@ -74,6 +76,18 @@ const routes: Routes = [
         path: 'quantri/server',
         data: { link: '/dashboard/quantri/server' },
         component: ServerComponent,
+      },
+      {
+        canActivate: [RouteGuardService],
+        path: 'quantri/log',
+        data: { link: '/dashboard/quantri/log' },
+        component: LogComponent,
+      },
+      {
+        canActivate: [RouteGuardService],
+        path: 'quantri/test',
+        data: { link: '/dashboard/quantri/test' },
+        component: TestComponent,
       },
       {
         canActivate: [RouteGuardService],

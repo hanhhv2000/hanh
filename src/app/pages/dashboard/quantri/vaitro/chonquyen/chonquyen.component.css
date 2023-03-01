@@ -1,14 +1,11 @@
 .width--tendv {
-    /* background-color: #37474e;
-    border-radius: .2rem;
-    padding: .8rem; */
+    font-size: 11px !important;
     width: 10rem;
+
 }
 
 .width--madv {
-    /* background-color: #37474e;
-    border-radius: .2rem;
-    padding: .8rem; */
+    font-size: 11px !important;
     width: 8rem;
 }
 
