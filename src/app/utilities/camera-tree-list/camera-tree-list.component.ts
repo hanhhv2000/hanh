@@ -135,7 +135,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
           expanded: false,
         });
       });
-      console.log(cameras);
+      //  console.log(cameras);
     }
     this.subscription = this.ser.subscribe('playersStatus', d => {
       this.cameraOnboard = d;

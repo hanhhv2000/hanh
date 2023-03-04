@@ -1,9 +1,7 @@
 <gridster #grdCam [options]="options" (drop)="drop($event,this)" (dragover)="allow_Drop($event)">
     <gridster-item [item]="item" *ngFor="let item of dashboard;let idx=index;" (mouseover)="ListOutHover(item.id)"
         (dragover)="allowDrop($event,idx)">
-        <!-- <gridster-item class="button-holder"> -->
-        <!-- <ng-container *ngIf="isMode(option);  then videojs else video ">
-        </ng-container> -->
+
         <ng-container *ngIf="isMode(option[idx],idx)">
             <app-ivmsplayer-videojs *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
                 (fullScreen)="onfullScreen($event)" (dichVu)="onEventDichVu($event,idx);" [mode]="dichvu"
@@ -23,80 +21,10 @@
                 <img src="../../../../assets/imgs/nocam.gif" alt="Girl in a jacket" width="100%" height="100%">
             </div>
         </ng-template>
-        <!-- <div class="signpost-item" *ngIf="playerConfig[idx] !== ''" title="Chọn kiểu"
-            style="background:transparent; color: white ; position: absolute; top: 1.2rem; right: 0; z-index: 1000;cursor: pointer;">
-           
-            <clr-signpost>
-                <button class="btn btn-link btn-icon" aria-label="Icon Button Trigger" clrSignpostTrigger>
-                    <clr-icon shape="cog" class="is-solid" style="color: white ;font-size: 16px;"
-                        aria-placeholder="Chọn kiểu">
-                    </clr-icon>
-                </button>
-                <clr-signpost-content [clrPosition]="'left-middle'" *clrIfOpen>
-                    <clr-radio-container>
-                        <label>Chọn kiểu:</label>
-                        <clr-radio-wrapper *ngIf="isHls(idx)">
-                            <input type="radio" clrRadio name="option" required value="hls"
-                                [(ngModel)]="statusModel[idx]" (change)="changeMode($event,idx)" />
-                            <label>HLS</label>
-                        </clr-radio-wrapper>
-                        <clr-radio-wrapper *ngIf="isRtsp(idx)">
-                            <input type="radio" clrRadio name="option" required value="rtsp"
-                                [(ngModel)]="statusModel[idx]" (change)="changeMode($event,idx)" />
-                            <label>RTSP</label>
-                        </clr-radio-wrapper>
-                        <clr-radio-wrapper *ngIf="isMjpeg(idx)">
-                            <input type="radio" clrRadio name="option" required value="mjpeg"
-                                [(ngModel)]="statusModel[idx]" (change)="changeMode($event,idx)" />
-                            <label>MJPEG</label>
-                        </clr-radio-wrapper>
-                    </clr-radio-container>
-                </clr-signpost-content>
-            </clr-signpost>
-        </div> -->
+
         <clr-icon shape="window-close" *ngIf="playerConfig[idx] !== ''" (click)="rmClick(idx)" size="22" title="Đóng"
             style="background:transparent; --color: white ; position: absolute; top: 5px; right: 5px; z-index: 1000;cursor: pointer;">
         </clr-icon>
-        <!-- <div class="flex-item-right" *ngIf="playerConfig[idx] !== ''"
-            style="background:transparent; color: white ; position: absolute; top: 2.8rem; right: 0; z-index: 1000;cursor: pointer;">
-            <clr-button-group [clrMenuPosition]="'bottom-right'" class="btn-icon">
-                <clr-button class="btn" [clrInMenu]="true" (click)="changeStream($event,idx);">
-                    <cds-icon shape="note" status="info"></cds-icon>&nbsp; Sửa
-                </clr-button>
-                <clr-button class="btn" [clrInMenu]="true" (click)="changeStream($event,idx);">
-                    <cds-icon shape="trash" status="danger"></cds-icon>&nbsp; Xóa
-                </clr-button>
-            </clr-button-group>
-
-        </div> -->
-
-        <!-- <div class="signpost-item" *ngIf="playerConfig[idx] !== '' && luong[idx] == true" title="Chọn luồng"
-            style="background:transparent; color: white ; position: absolute; top: 2.5rem; right: 0; z-index: 1000;cursor: pointer; ">
-               <clr-signpost>
-                <button class="btn btn-link btn-icon" aria-label="Icon Button Trigger" clrSignpostTrigger>
-                    <clr-icon shape="vmw-app" class="is-solid" style="color: white ;font-size: 16px;  ">
-                    </clr-icon>
-                </button>
-                <clr-signpost-content [clrPosition]="'left-middle'" *clrIfOpen>
-                    <clr-radio-container>
-                        <label>Chọn luồng:</label>
-                        <clr-radio-wrapper *ngIf="isChinh(idx)">
-                            <input type="radio" clrRadio name="opt" required value="chinh"
-                                [(ngModel)]="statusLuong[idx]" (change)="changeStream($event,idx);" />
-                            <label>Chính</label>
-                        </clr-radio-wrapper>
-                        <clr-radio-wrapper *ngIf="isPhu(idx)">
-                            <input type="radio" clrRadio name="opt" required value="phu" [(ngModel)]="statusLuong[idx]"
-                                (change)="changeStream($event,idx);" />
-                            <label>Phụ</label>
-                        </clr-radio-wrapper>
-                      
-                    </clr-radio-container>
-                </clr-signpost-content>
-            </clr-signpost>
-        </div> -->
-
-
     </gridster-item>
 </gridster>
 

@@ -43,7 +43,7 @@ export class LogchitietComponent implements OnInit {
     var newData: any = [];
     try {
       const res = await this.api.getLoggedBySesion(id);
-      // console.log(res)
+      console.log(res);
       if (res.code == 1) {
         //this.ser.showSuccess('Cập nhật thành công!');
         let tam = res.data;
@@ -53,12 +53,12 @@ export class LogchitietComponent implements OnInit {
           idx: i + 1,
           logId: d.logId,
           userId: d.userId,
-          otp: JSON.parse(d.data).otp,
+          otp: this.ser.isJsonString(d.data) ? JSON.parse(d.data).otp : '',
           token: d.token,
           action: d.action,
           ip: JSON.parse(d.comment).IP,
           description: JSON.parse(d.comment).Description,
-          createdOn: d.createdOn// this.ser.formatDate(d.createdOn),
+          createdOn: this.ser.formatDate(d.createdOn),
         }))
         //console.log(this.dataDetailLog);
       }

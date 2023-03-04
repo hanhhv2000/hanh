@@ -169,22 +169,22 @@ export class ShareDataService {
     let parsedUrl = new URL(wd.location.href);
     let baseUrl = parsedUrl.origin;
     let params = 'scrollbars=no,resizable=no,status=no,location=no,toolbar=no,menubar=no,width=600,height=300,left=100,top=100';
-    for (let i = 0; i < 1; ++i) {
-      let id = 'popup_' + i
-      await localStorage.setItem(id, JSON.stringify(data))
-      let item = null;
-      if (this.globalConfig.isProd)
-        item = {
-          id: id,//'popup_' + i,
-          popup_window: open(baseUrl + '/dist-ng/index.html', id, params)
-        }
-      else
-        item = {
-          id: id,//'popup_' + i,
-          popup_window: open(baseUrl + '/preset-popup' + '?id=' + id, id, params)
-        }
-      this.popups.push(item);
-    }
+
+    let id = 'popup_' + this.popups.length
+    await localStorage.setItem(id, JSON.stringify(data))
+    let item = null;
+    if (this.globalConfig.isProd)
+      item = {
+        id: id,//'popup_' + i,
+        popup_window: open(baseUrl + '/dist-ng/index.html', id, params)
+      }
+    else
+      item = {
+        id: id,//'popup_' + i,
+        popup_window: open(baseUrl + '/preset-popup' + '?id=' + id, id, params)
+      }
+    this.popups.push(item);
+
   }
   CloseApp(data) {
     let self = this;
@@ -201,12 +201,19 @@ export class ShareDataService {
   }
   formatDate(date) {
     const d = dayjs(date);
-
     if (d.isValid()) {
-      return d.format('DD/MM/YYYY');
+      return d.format('DD/MM/YYYY - HH:mm:ss');
     } else {
       return '';
     }
+  }
+  isJsonString(str) {
+    try {
+      JSON.parse(str);
+    } catch (e) {
+      return false;
+    }
+    return true;
   }
 
 }

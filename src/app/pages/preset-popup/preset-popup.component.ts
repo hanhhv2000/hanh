@@ -64,20 +64,20 @@ export class PresetPopupComponent implements OnInit {
     , private api: ApiService, private toast: ShareDataService) { }
 
   ngOnInit(): void {
-    let self = this;
-    var win = window.nw.Window.get(); win.on('close', function () {
-      if (window.location.href.includes('preset-popup')) {
-        localStorage.removeItem(self.popup_id);
-        self.share.popups = self.share.popups.filter(e => e.id == self.popup_id);
-      }
-      win.close(true);
-    })
+    if (this.globalConfig.isApp) {
+      let self = this;
+      var win = window.nw.Window.get(); win.on('close', function () {
+        if (window.location.href.includes('preset-popup')) {
+          localStorage.removeItem(self.popup_id);
+          self.share.popups = self.share.popups.filter(e => e.id == self.popup_id);
+        }
+        win.close(true);
+      })
+    }
     if (this.globalConfig.isProd)
       this.setUpDataProd();
     else
       this.setUpDataDev();
-
-
   }
 
   async setUpDataDev() {
@@ -90,7 +90,7 @@ export class PresetPopupComponent implements OnInit {
       let tam = JSON.parse(this.popup_data);
       //setTimeout(() => {
       this.GridData(tam);
-      //console.log(tam);
+      console.log(tam);
     } catch (error) {
       console.log(error)
     }
@@ -121,9 +121,6 @@ export class PresetPopupComponent implements OnInit {
 
   }
   GridData(datashare: share_layoutConfigCam) {
-    //   console.log(datashare);
-    //   this.addCCID(datashare.playerConfig);
-    // console.log(this.ccid.listOfCurrentCCID);
     this.playerConfig = [];
     return new Promise((resolve, reject) => {
       try {
@@ -145,9 +142,7 @@ export class PresetPopupComponent implements OnInit {
         this.statusLuong = Array(this.dashboard.length).fill('');
         // }
         this.changedOptions();
-        // if (this.chkItemArrEmpty(datashare.playerConfig)) {
-        // setTimeout(() => {
-        //     console.log(datashare.playerConfig);
+
         for (let j = 0; j < datashare.playerConfig.length; j++) {
           this.getCameraById(datashare.playerConfig[j].videoID).then(data => {
             this.luong[j] = data.subChannel ? true : false;
@@ -176,7 +171,7 @@ export class PresetPopupComponent implements OnInit {
         reject(false);
         // resolve(true);
       }
-      //   console.log(this.playerConfig, datashare.playerConfig);
+
     })
   }
   checkMode(mode, d: any) {
@@ -479,6 +474,5 @@ export class PresetPopupComponent implements OnInit {
         break;
     }
   }
-
 
 }

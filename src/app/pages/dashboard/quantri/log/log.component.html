@@ -12,10 +12,10 @@
                 </clr-dg-column>
                 <clr-dg-column [clrDgField]="'userId'" class="width--maUser">User
                 </clr-dg-column>
-                <clr-dg-column [clrDgField]="'ip'" class="width--dc">Địa chỉ IP
+                <!-- <clr-dg-column [clrDgField]="'ip'" class="width--dc">Địa chỉ IP
                 </clr-dg-column>
                 <clr-dg-column [clrDgField]="'description'" class="width--moTa">Thao tác
-                </clr-dg-column>
+                </clr-dg-column> -->
                 <clr-dg-column [clrDgField]="'createdOn'" class="width--ngayTao">Ngày tạo
                 </clr-dg-column>
                 <clr-dg-column [clrDgField]="'endedOn'" class="width--ngayKT">Ngày kết thúc
@@ -32,8 +32,8 @@
                     </clr-dg-action-overflow>
                     <clr-dg-cell class="width--sessionId">{{item.sessionId}}</clr-dg-cell>
                     <clr-dg-cell class="width--maUser">{{item.userId}}</clr-dg-cell>
-                    <clr-dg-cell class="width--dc">{{item.ip}}</clr-dg-cell>
-                    <clr-dg-cell class="width--moTa">{{item.description}}</clr-dg-cell>
+                    <!-- <clr-dg-cell class="width--dc">{{item.ip}}</clr-dg-cell>
+                    <clr-dg-cell class="width--moTa">{{item.description}}</clr-dg-cell> -->
                     <clr-dg-cell class="width--ngayTao">{{item.createdOn}}</clr-dg-cell>
                     <clr-dg-cell class="width--ngayKT">{{item.endedOn}}</clr-dg-cell>
                 </clr-dg-row>

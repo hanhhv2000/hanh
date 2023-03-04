@@ -231,7 +231,7 @@ export class CutPicturesComponent implements OnInit {
       let tam2 = tam.getElementsByTagName('div')[0];
       if (tam2.offsetHeight < tam.offsetHeight)
         tam2.setAttribute('style', 'height:' + tam.offsetHeight);
-      // console.log(tam2.offsetHeight);
+      console.log(tam2.offsetHeight);
       tam1 = this.box.getElementsByClassName(cameraId + '-player-zoom-btns');
       //   tam2 = this.box.getElementsByClassName(cameraId + '-player-codec-txt');
       //  console.log(cameraId, index);
@@ -334,7 +334,10 @@ export class CutPicturesComponent implements OnInit {
     this.gridSelect();
     // console.log(this.dataCamera);
     this.box = this.grdCam.first.nativeElement;
-    this.mainLayout();
+    setTimeout(() => {
+      this.mainLayout();
+    }, 200);
+
   }
   mainLayout() {
     this.maxList = [];
@@ -354,7 +357,7 @@ export class CutPicturesComponent implements OnInit {
 
   gridSelect() {
     this.subscription = this.ser.subscribe('Layout', msg => {
-      console.log(msg);
+      //  console.log(msg);
       this.onClearPreset();
       this.GridDefault(msg);
       this.mainLayout();

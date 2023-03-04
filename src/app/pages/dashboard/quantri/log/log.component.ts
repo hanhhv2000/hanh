@@ -41,8 +41,8 @@ export class LogComponent implements OnInit {
           status: d.status,
           ip: d.comment ? JSON.parse(d.comment)[0] : '',
           description: d.comment ? JSON.parse(d.comment)[1] : '',
-          createdOn: d.createdOn,//this.ser.formatDate(d.createdOn),
-          endedOn: d.endedOn, // this.ser.formatDate(d.endedOn),
+          createdOn: this.ser.formatDate(d.createdOn),
+          endedOn: this.ser.formatDate(d.endedOn),
         }))
         // this.refreshCam();
       }

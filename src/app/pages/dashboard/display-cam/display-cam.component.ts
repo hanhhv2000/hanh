@@ -300,7 +300,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     // Handle the dialog result
     dialogRef.afterClosed().subscribe(result => {
       this.dialogResult = result;
-      console.log(this.dialogResult);
+      //   console.log(this.dialogResult);
       // if (this.dialogResult) {
       //   this.openDialogSequence();
       // }
@@ -1040,7 +1040,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
           codec: codec,
           restream: luongCamera,
         };
-        console.log(this.playerConfig);
+        // console.log(this.playerConfig);
         this.ser.transferData('playersStatus', this.dataPlayer);
         //  so--;
       } else

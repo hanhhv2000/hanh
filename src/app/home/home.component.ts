@@ -10,7 +10,8 @@ import { AuthService } from '../services/auth.service';
   styleUrls: ['./home.component.css']
 })
 export class HomeComponent implements OnInit {
-  constructor(private authen: AuthService, private router: Router, private generalService: GeneralService, private globalConfig: AppConfigService) { }
+  constructor(private authen: AuthService, private router: Router,
+    private generalService: GeneralService, private globalConfig: AppConfigService) { }
 
   ngOnInit(): void {
     console.log('Home');
@@ -23,7 +24,7 @@ export class HomeComponent implements OnInit {
         }
       }
       if (checkIfThisIsPopup)
-        this.router.navigate(['/preset-popup'])
+        this.router.navigate(['/preset-popup']);
       else {
         if (this.authen.userInfo == null)
           this.router.navigate(['/login'])
