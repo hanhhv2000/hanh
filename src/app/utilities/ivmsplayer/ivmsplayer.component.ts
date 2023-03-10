@@ -391,25 +391,27 @@ export class IvmsplayerComponent implements OnInit {
   ngOnInit(): void {
     //this.arrSub = [];
     this.setDefaultInput();
-    this.kieuDichVu = this.kieu;
-    // console.log('start: ' + this.mode, this.modeLuong);
-    switch (this.mode) {
-      case '1': this.statusModel = 1; break;
-      case '2': this.statusModel = 2; break;
-      case '3': this.statusModel = 3; break;
-      default: this.statusModel = 0; break;
-    }
-    switch (this.modeLuong) {
-      case '0':
-        this.statusLuong = 0;
-        break;
-      // case '2': this.statusModel = 2; break;
-      default: this.statusLuong = 1;
-        this.kieu.rtsp = false;
-        this.kieu.mjpeg = false;
-        this.kieu.ws = false;
-        this.statusModel = 0;
-        break;
+    if (this.kieu !== undefined) {
+      this.kieuDichVu = this.kieu;
+      // console.log('start: ' + this.mode, this.modeLuong);
+      switch (this.mode) {
+        case '1': this.statusModel = 1; break;
+        case '2': this.statusModel = 2; break;
+        case '3': this.statusModel = 3; break;
+        default: this.statusModel = 0; break;
+      }
+      switch (this.modeLuong) {
+        case '0':
+          this.statusLuong = 0;
+          break;
+        // case '2': this.statusModel = 2; break;
+        default: this.statusLuong = 1;
+          this.kieu.rtsp = false;
+          this.kieu.mjpeg = false;
+          this.kieu.ws = false;
+          this.statusModel = 0;
+          break;
+      }
     }
     // console.log(this.kieu);
   }
@@ -1021,11 +1023,13 @@ export class IvmsplayerComponent implements OnInit {
         this.togglePlay();
       }, randomNumber * 1000);
     }
-    //   console.log('arr :' + this.arrSub);
-    this.lenArrSub = this.arrSub.length - 1;
-    if (this.lenArrSub > 0) {
-      for (let i = 0; i < this.lenArrSub; ++i) {
-        this.currentRecList[i] = null;
+    // console.log('arr :' + this.arrSub);
+    if (this.arrSub !== undefined) {
+      this.lenArrSub = this.arrSub.length - 1;
+      if (this.lenArrSub > 0) {
+        for (let i = 0; i < this.lenArrSub; ++i) {
+          this.currentRecList[i] = null;
+        }
       }
     }
     // console.log(this.currentRecList);

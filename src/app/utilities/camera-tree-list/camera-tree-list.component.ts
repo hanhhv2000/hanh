@@ -119,6 +119,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     // let t :any =[];
     this.getMeta();
     const result = await this.api.getAllCameras(false);
+    console.log(result)
     if (result.code === 1) {
       let cameras: any = []; //= result.data;
       if (!this.globalApp.isApp)

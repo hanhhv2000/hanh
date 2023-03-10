@@ -181,9 +181,8 @@ export class CutPicturesComponent implements OnInit {
         this.modeHLS[j] = this.checkMode('hls', dataCamera);
       else
         this.modeHLS[j] = resultCheck;
-      //   // console.log(this.modeHLS);
+      //  console.log(this.modeHLS);
       this.addItemAll(dataCamera, this.option[j], j);
-
     }
   }
   isMode(m: any, index) {
@@ -219,7 +218,6 @@ export class CutPicturesComponent implements OnInit {
       // this.toast.info('Camera chưa kích hoạt!');
       return 'not';
     }
-
   }
   refreshBtnSub(cameraId, index): void {
     //  let t = cameraId + '-player-container';

@@ -117,15 +117,23 @@ export class PlaybackComponent implements OnInit {
 
   }
   ngOnInit() {
+    //console.log(this.listOfPlayers, this.listOfPlayersJS)
+    //this.stopVideo();
+    // this.ReceiveData();
+    // this.GridDefault();
+    // this.GridResize();
+    // this.EventBtnGroup();
+    // this.receiveCamDoubleClick();
+    // this.ser.transferData('playersStatus', '');
+  }
+  ngAfterViewInit() {
+    // this.refresh_size();
     this.ReceiveData();
     this.GridDefault();
     this.GridResize();
     this.EventBtnGroup();
     this.receiveCamDoubleClick();
     this.ser.transferData('playersStatus', '');
-  }
-  ngAfterViewInit() {
-    // this.refresh_size();
   }
   refreshBtn() {
     if (this.elementBtn.children[0].shape === 'pause') {
@@ -383,7 +391,7 @@ export class PlaybackComponent implements OnInit {
             this.playerConfig[index] = {
               url: this.linkVideoCam, //this.arrLiveStreams[this.idx], //          //api/cameras/status?orgId=superorg
               videoID: item.cameraId,      //api/cameras/all?orgId=superorg
-              videoName: item.cameraDescription,    //api/cameras/all?orgId=superorg
+              videoName: item.cameraId,    //api/cameras/all?orgId=superorg
               isPlayback: true,  //false
               autoPlay: true,    //false
               autoRestart: true, //false
@@ -392,7 +400,6 @@ export class PlaybackComponent implements OnInit {
               codec: item.output.file.config.codec,// == undefined ? 'H264' : item.output.file.config.codec,
               start_time: this.FileCamList.start_time,
               end_time: this.FileCamList.end_time
-
             };
             this.pl[index] = { 'videoID': item.cameraId, 'index': index, 'url_download': this.FileCamList.url_download, codec: item.output.hls.config.codec == undefined ? 'H264' : item.output.hls.config.codec };
           } else
@@ -451,12 +458,9 @@ export class PlaybackComponent implements OnInit {
           let tam = { 'videoID': cam.videoID, 'index': index };
           this.strAlarm.push(tam);
         }
-        //   console.log(this.strAlarm)
-        // return false;
+
       }
     }
-    //   return true
-    //  console.log(this.FileCamList)
   }
   allowDrop(ev, idx) {
     ev.preventDefault();
@@ -705,7 +709,6 @@ export class PlaybackComponent implements OnInit {
             if (oldDatePick !== this.currentDatePick || oldTimePick !== this.currentTimePick)
               this.processNewData();
           }
-
         })
       }
       else {
@@ -753,7 +756,6 @@ export class PlaybackComponent implements OnInit {
     return doneInitializing;
   }
   onShowAlarm() {
-
     if (this.strAlarm.length > 0) {
       //  console.log(this.pl, this.strAlarm)
       if (this.countTheObjects(this.pl) === this.strAlarm.length) {
@@ -803,14 +805,10 @@ export class PlaybackComponent implements OnInit {
           })
 
         })
-      //  console.log(this.timeLineBlock);
       if (this.timeLineBlock)
         this.timeLineBlock = !this.timeLineBlock;
-      // console.log(this.playerConfig);
-      //   console.log(this.pl);
-      //  console.log(listOfPlayerToKill);
+
     } else {
-      // console.log(this.playerConfig, this.chkItemArrEmpty(this.playerConfig));
       if (this.chkItemArrEmpty(this.pl))
         this.playerConfig = Array.from(this.pl);
     }
@@ -997,5 +995,21 @@ export class PlaybackComponent implements OnInit {
         }
       })
     });
+  }
+  stopVideo() {
+    if (this.listOfPlayersJS.length > 0) {
+      this.listOfPlayersJS.forEach(player => {
+        // this.playerConfig.forEach((d, idx) => {
+        player.killPlayer();
+        // })
+      })
+    }
+    if (this.listOfPlayers.length > 0) {
+      this.listOfPlayers.forEach(player => {
+        // this.playerConfig.forEach((d, idx) => {
+        player.killPlayer();
+        // })
+      })
+    }
   }
 }

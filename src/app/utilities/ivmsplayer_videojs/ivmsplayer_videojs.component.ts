@@ -1,6 +1,6 @@
 /// <reference types="@types/dom-mediacapture-record" />
 
-import { Component, ElementRef, Input, OnInit, NgZone, Output, EventEmitter } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, NgZone, Output, EventEmitter, SimpleChanges } from '@angular/core';
 import * as moment from 'moment';
 import fixWebmDuration from "fix-webm-duration";
 declare var videojs: any;
@@ -146,25 +146,24 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   }
   ngOnInit(): void {
     this.setDefaultInput();
-    this.kieuDichVu = this.kieu;
-    switch (this.mode) {
-      case '1': this.statusModel = 1; break;
-      case '2': this.statusModel = 2; break;
-      case '3': this.statusModel = 3; break;
-      default: this.statusModel = 0;
+    // console.log(this.kieu)
+    if (this.kieu !== undefined) {
+      this.kieuDichVu = this.kieu;
+      console.log('mode:', this.mode);
+      console.log('modeLuong:', this.modeLuong);
+      switch (this.mode) {
+        case '1': this.statusModel = 1; break;
+        case '2': this.statusModel = 2; break;
+        case '3': this.statusModel = 3; break;
+        case '0': this.statusModel = 0; break;
+      }
+      switch (this.modeLuong) {
+        case '0': this.statusLuong = 0; break;
+        case '1': this.statusLuong = 1; break;
+      }
     }
-    switch (this.modeLuong) {
-      case '0': this.statusLuong = 0; break;
-      // case '2': this.statusModel = 2; break;
-      default:
-        this.statusLuong = 1;
-        this.kieu.rtsp = false;
-        this.kieu.mjpeg = false;
-        this.kieu.ws = false;
-        this.statusModel = 0;
-        break;
-    }
-    //  console.log(this.kieu, this.mode)
+    if (this.config.restream !== undefined)
+      this.config.restream = this.config.restream == 'chinh' ? 'chính' : 'phụ';
   }
   setDefaultInput() {
     if (this.config.autoPlay == null)
@@ -815,8 +814,9 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         this.togglePlay();
       }, randomNumber * 1000);
     }
+    //  console.log(this.arrSub)
     // this.lenArrSub = this.arrSub.length - 1;
-    if (this.arrSub.length - 1 > 0) {
+    if (this.arrSub.length > 0) {
       for (let i = 0; i < this.arrSub.length - 1; ++i) {
         this.currentRecList[i] = null;
       }
@@ -1261,7 +1261,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     this.downloadVideo.emit(`${this.config.videoID}`);
   }
   changeMode() {
-    //console.log(this.statusModel);
+    //console.log(e);
     let tam: any;
     switch (this.statusModel) {
       case 1:
@@ -1273,7 +1273,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       case 3:
         tam = 'ws';
         break;
-      default:
+      case 0:
         tam = 'hls'
     }
     this.dichVu.emit(tam);
@@ -1283,14 +1283,16 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     switch (this.statusLuong) {
       case 0:
         tam = 'chinh';
-        this.kieu.mjpeg = this.kieuDichVu.mjpeg;
-        this.kieu.rtsp = this.kieuDichVu.rtsp;
+        // this.kieu.mjpeg = this.kieuDichVu.mjpeg;
+        // this.kieu.rtsp = this.kieuDichVu.rtsp;
+        // this.kieu.ws = this.kieuDichVu.ws;
         break;
-      default:
+      case 1:
         tam = 'phu';
-        this.kieu.rtsp = false;
-        this.kieu.mjpeg = false;
-        this.statusModel = 0;
+        // this.kieu.rtsp = false;
+        // this.kieu.mjpeg = false;
+        // this.kieu.ws = false;
+        // this.statusModel = 0;
         break;
     }
     //  console.log(this.kieu);
@@ -1534,5 +1536,22 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     }
     // console.log(arr)
     return false;
+  }
+  ngOnChanges(changes: SimpleChanges) {
+    for (let property in changes) {
+      if (property === 'kieuLuong') {
+        console.log('Previous:', changes[property].previousValue);
+        console.log('Current:', changes[property].currentValue);
+        console.log('FirstChange:', changes[property].firstChange);
+        // this.checked = changes[property].currentValue == 'mở' ? true : false;
+        // let tam = changes[property].currentValue;
+        // console.log('Previous:', tam);
+        // if (this.setRole.length > 0)
+        //   setTimeout(() => {
+        //     this.setcheckedTable(this.setRole);
+        //   }, 200);
+
+      }
+    }
   }
 }

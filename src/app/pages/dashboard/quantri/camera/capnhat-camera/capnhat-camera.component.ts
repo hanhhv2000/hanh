@@ -483,40 +483,40 @@ export class CapnhatCameraComponent implements OnInit {
     // console.log(this.signUpForm.controls.Nhom.value);
     console.log('body:', body);
     let res: any;
-    // if (!this.ser.checkIfAllControlsAreValid(this.signUpForm)) {
-    //   this.ser.showInfo("Vui lòng kiểm tra dữ liệu đã nhập !");
-    //   this.modal = true;
-    //   this.frm.markAsTouched();
-    //   if (this.signUpForm.invalid) return;
-    // } else {
-    //   try {
-    //     if (this.content.data.length === 0) {
-    //       res = await this.api.createCamera(body);
-    //       if (res.code == 1) {
-    //         this.ser.showSuccess('Tạo mới camera thành công!');
-    //         this.modal = false;
-    //         // this.ser.transferData('InsertCamera', 'true');
-    //       }
-    //       else {
-    //         this.ser.showWarn('Tạo mới camera không thành công!');
-    //         this.modal = true;
-    //       }
-    //     }
-    //     else {
-    //       res = await this.api.updateCamera(body);
-    //       if (res.code == 1) {
-    //         this.ser.showSuccess('Cập nhật camera thành công!');
-    //         this.modal = false;
-    //       }
-    //       else {
-    //         this.ser.showWarn('Cập nhật camera không thành công!');
-    //         this.modal = true;
-    //       }
-    //     }
-    //   } catch (er) {
-    //     console.log(er);
-    //   }
-    // }
+    if (!this.ser.checkIfAllControlsAreValid(this.signUpForm)) {
+      this.ser.showInfo("Vui lòng kiểm tra dữ liệu đã nhập !");
+      this.modal = true;
+      this.frm.markAsTouched();
+      if (this.signUpForm.invalid) return;
+    } else {
+      try {
+        if (this.content.data.length === 0) {
+          res = await this.api.createCamera(body);
+          if (res.code == 1) {
+            this.ser.showSuccess('Tạo mới camera thành công!');
+            this.modal = false;
+            // this.ser.transferData('InsertCamera', 'true');
+          }
+          else {
+            this.ser.showWarn('Tạo mới camera không thành công!');
+            this.modal = true;
+          }
+        }
+        else {
+          res = await this.api.updateCamera(body);
+          if (res.code == 1) {
+            this.ser.showSuccess('Cập nhật camera thành công!');
+            this.modal = false;
+          }
+          else {
+            this.ser.showWarn('Cập nhật camera không thành công!');
+            this.modal = true;
+          }
+        }
+      } catch (er) {
+        console.log(er);
+      }
+    }
 
   }
   getColorClass() {
