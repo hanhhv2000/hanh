@@ -27,23 +27,19 @@
           <clr-radio-container style="font-size: 11px;">
             <!-- <label style="color: #ff9900;"><u>Chọn dịch vụ</u></label> -->
             <clr-radio-wrapper *ngIf="kieu.hls">
-              <input type="radio" clrRadio name="option" [value]="0" [(ngModel)]="statusModel"
-                (change)="changeMode()" />
+              <input type="radio" clrRadio name="option" value="0" [(ngModel)]="statusModel" (change)="changeMode();" />
               <label>HLS</label>
             </clr-radio-wrapper>
             <clr-radio-wrapper *ngIf="kieu.rtsp">
-              <input type="radio" clrRadio name="option" [value]="1" [(ngModel)]="statusModel"
-                (change)="changeMode();" />
+              <input type="radio" clrRadio name="option" value="1" [(ngModel)]="statusModel" (change)="changeMode();" />
               <label>RTSP</label>
             </clr-radio-wrapper>
             <clr-radio-wrapper *ngIf="kieu.mjpeg">
-              <input type="radio" clrRadio name="option" [value]="2" [(ngModel)]="statusModel"
-                (change)="changeMode();" />
+              <input type="radio" clrRadio name="option" value="2" [(ngModel)]="statusModel" (change)="changeMode();" />
               <label>MJPEG</label>
             </clr-radio-wrapper>
             <clr-radio-wrapper *ngIf="kieu.ws">
-              <input type="radio" clrRadio name="option" [value]="3" [(ngModel)]="statusModel"
-                (change)="changeMode();" />
+              <input type="radio" clrRadio name="option" value="3" [(ngModel)]="statusModel" (change)="changeMode();" />
               <label>WEBSOCKET</label>
             </clr-radio-wrapper>
           </clr-radio-container>

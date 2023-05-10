@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { ClrDialogService, CLR_DIALOG_DATA } from 'clr-dialog';
+import { ClrDialogService, CLR_DIALOG_DATA, ClrDialogRef } from 'clr-dialog';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 import { ChoncameraComponent } from '../choncamera/choncamera.component';
@@ -32,24 +32,15 @@ export class CapnhatNhomComponent implements OnInit {
   selectedCam: any = [];
 
 
-  constructor(@Inject(CLR_DIALOG_DATA) public data, private ser: ShareDataService, private api: ApiService, private _clrDialogService: ClrDialogService) {
+  constructor(@Inject(CLR_DIALOG_DATA) public data, private ser: ShareDataService, private api: ApiService
+    , private _clrDialogService: ClrDialogService,
+    private dialogs: ClrDialogRef<CapnhatNhomComponent>) {
     this.content = data.content;
   }
   ngOnInit(): void {
     this.GetInfo();
   }
-  // async refresh_Org() {
-  //   const res = await this.api.getAllOrganizations();
-  //   // console.log(res);
-  //   let tam = res.data;
-  //   for (let i = 0; i < tam.length; i++) {
-  //     this.don_vi.push({ Value: tam[i].orgId, Text: tam[i].orgDescription });
-  //   }
-  //   // tam.forEach(el => {
-  //   //   this.don_vi.push({ Value: el.orgId, Text: el.orgDescription });
-  //   // });
 
-  // }
   GetInfo() {
     if (this.content.data.length === 0) {
       this.title = this.content.title;
@@ -92,27 +83,23 @@ export class CapnhatNhomComponent implements OnInit {
     try {
       if (this.onchkData() === '') {
         res = await this.api.createCameraGroup(this.selected.tenNhom, this.selected.Mota);
-        // console.log(res)
+        console.log(res)
         if (res.code === 1) {
           if (this.title == 'Thêm mới nhóm camera') {
-
-            this.TheResult.push('true');
+            //   this.TheResult.push('true');
             this.ser.showSuccess('Thêm mới thành công!');
+            this.dialogs.close({ data: true });
             // }
-
-
           } else {
-
-            this.TheResult.push('true');
+            //   this.TheResult.push('true');
             this.ser.showSuccess('Cập nhật thành công!');
-
-
+            this.dialogs.close({ data: true });
           }
         } else
           this.ser.showWarn('Không cập nhật được tới database!');
       }
       else {
-        this.TheResult.push('false');
+        //this.TheResult.push('false');
         this.ser.showInfo(this.onchkData());
       }
     }

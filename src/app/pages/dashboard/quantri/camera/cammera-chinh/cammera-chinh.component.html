@@ -1,1 +1,51 @@
-<p>cammera-chinh works!</p>
+<clr-modal [clrModalOpen]="modal" [clrModalSize]="'lg'">
+    <div class="modal-title">
+        <clr-icon shape="world" status="info">
+        </clr-icon>&nbsp;<span class="chu"> Bản đồ vị trí camera
+        </span>
+    </div>
+    <div class="modal-body">
+        <div class="card">
+            <div class="card-block">
+                <!-- <div class="row"> -->
+                <div id="map"></div>
+                <!-- </div> -->
+                <!-- <form clrForm > -->
+                <div class="clr-form-control clr-form-control-disabled"
+                    style=" width:100%; position: absolute; bottom: 10px; left: 10px; z-index: 1000;cursor: pointer;">
+                    <div class="clr-control-container clr-control-inline">
+                        <!-- <clr-control-container class="clr-col-lg-2 clr-col-9"> -->
+                        <clr-input-container>
+                            <input type="text" id="lat" clrInput placeholder="lat" [(ngModel)]="lat_Map"
+                                style="background: rgb(231, 243, 205);font-size: 10px;  color: brown; margin-right: 10px;" />
+                        </clr-input-container>
+                        <!-- </clr-control-container> -->
+                        <!-- <clr-control-container class="clr-col-lg-2 clr-col-9"> -->
+                        <clr-input-container>
+                            <input type="text" id="lng" clrInput placeholder="long" [(ngModel)]="lng_Map"
+                                style="background:rgb(231, 243, 205);font-size: 10px;  color: brown; " />
+                        </clr-input-container> &nbsp;&nbsp;&nbsp;
+                        <!-- </clr-control-container> -->
+                        <!-- <clr-control-container>
+                            <div class="clr-col-lg-2 clr-col-9" style="margin-right: 5px;">
+                            <button type="button" class="btn btn-primary btn-sm" (click)="onClickOK()">
+                                <clr-icon shape="check"></clr-icon>&nbsp;OK
+                            </button>
+                        </clr-control-container> -->
+                        <!-- </div> -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-info btn-sm" clrDialogClose>
+            <clr-icon shape="times-circle"></clr-icon>&nbsp;Đóng
+        </button>
+        <button type="button" class="btn btn-info btn-sm" (click)="setData()">
+            <!-- <cds-icon shape="play" solid status="warning" solid></cds-icon>&nbsp;Chạy tuần tự -->
+            <clr-icon shape="shape" class="is-warning"></clr-icon>&nbsp;OK
+        </button>
+    </div>
+</clr-modal>

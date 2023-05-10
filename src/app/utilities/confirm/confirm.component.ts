@@ -84,6 +84,7 @@ export class ConfirmComponent implements OnInit {
       favlist.dashboard = [];
       favlist.playerConfig = [];
     }
+    console.log('log UpdateFavoriteLayout')
     this.load.transferData('UpdateFavoriteLayout', favlist);
     this.list = null;
   }

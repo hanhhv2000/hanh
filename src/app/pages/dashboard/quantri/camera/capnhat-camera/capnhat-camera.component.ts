@@ -1,10 +1,11 @@
 import { Component, Inject, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
 import { ClrForm } from '@clr/angular';
-import { ClrDialogService, CLR_DIALOG_DATA } from 'clr-dialog';
+import { ClrDialogService, CLR_DIALOG_DATA, ClrDialogRef } from 'clr-dialog';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 import { AuthService } from 'src/app/services/auth.service';
+import { CammeraChinhComponent } from '../cammera-chinh/cammera-chinh.component';
 
 function IPValidator(ip: string): ValidatorFn {
   return (control: FormControl) => {
@@ -89,8 +90,10 @@ export class CapnhatCameraComponent implements OnInit {
   resOutRtsp: any = [];
   modal: boolean = true;
   bands: any = [];
-
-  constructor(private auth: AuthService, private fb: FormBuilder, @Inject(CLR_DIALOG_DATA) public data, private ser: ShareDataService, private api: ApiService, private _clrDialogService: ClrDialogService) {
+  OptionsType: any = [{ id: 0, value: 'mp4' }];
+  constructor(private auth: AuthService, private fb: FormBuilder, @Inject(CLR_DIALOG_DATA) public data
+    , private ser: ShareDataService, private api: ApiService, private _clrDialogService: ClrDialogService,
+    public dialogRef: ClrDialogRef<CapnhatCameraComponent>) {
     this.content = data.content;
     //  console.log(this.content)
     this.signUpForm = this.fb.group({
@@ -119,7 +122,7 @@ export class CapnhatCameraComponent implements OnInit {
       donVi: ['', [
         // Validators.required,
         // Validators.minLength(4),
-        Validators.maxLength(45),
+        Validators.maxLength(60),
         // passwordMatchValidator('password')
       ]],
       kinhdo: ['', [
@@ -133,7 +136,7 @@ export class CapnhatCameraComponent implements OnInit {
       diachi: ['', [
         // Validators.required,
         // Validators.minLength(4),
-        Validators.maxLength(45),
+        Validators.maxLength(80),
         // passwordMatchValidator('password')
       ]],
       nhan: ['', []],
@@ -282,7 +285,6 @@ export class CapnhatCameraComponent implements OnInit {
   selectGroupCam(e) { }
 
   selectServer(e) {
-
   }
   selectedCamera(d: any) {
     this.clearControls();
@@ -354,9 +356,10 @@ export class CapnhatCameraComponent implements OnInit {
       this.signUpForm.controls.interval.setValue(d.output.file.config.interval);
       // let rate = this.rateOutFile.filter(r => d.id == d.output.file.config.rate);
       this.signUpForm.controls.rateOutFile.setValue(d.output.file.config.rate);
-      let size = this.sizeOutFile.filter(s => s.id == d.output.file.config.size);
+      //let size = this.sizeOutFile.filter(s => s.id == d.output.file.config.size);
       this.signUpForm.controls.sizeOutFile.setValue(d.output.file.config.size);
-      this.signUpForm.controls.typeOutFile.setValue(d.output.file.config.fileType);
+      this.signUpForm.controls.typeOutFile.setValue(d.output.file.config.fileType == 'mp4' ? 0 : '');
+      // this.formGroup.controls.type.setValue(this.selectedCam.output.file.config.fileType == 'mp4' ? 0 : '');
     }
     if (d.output.mjpeg.enable == 1) {
       this.mjpegDisable = true;
@@ -494,7 +497,8 @@ export class CapnhatCameraComponent implements OnInit {
           res = await this.api.createCamera(body);
           if (res.code == 1) {
             this.ser.showSuccess('Tạo mới camera thành công!');
-            this.modal = false;
+            // this.modal = false;
+            this.dialogRef.close({ data: true })
             // this.ser.transferData('InsertCamera', 'true');
           }
           else {
@@ -506,7 +510,8 @@ export class CapnhatCameraComponent implements OnInit {
           res = await this.api.updateCamera(body);
           if (res.code == 1) {
             this.ser.showSuccess('Cập nhật camera thành công!');
-            this.modal = false;
+            // this.modal = false;
+            this.dialogRef.close({ data: true })
           }
           else {
             this.ser.showWarn('Cập nhật camera không thành công!');
@@ -669,5 +674,87 @@ export class CapnhatCameraComponent implements OnInit {
   }
   onchangeCodecHLS(e) {
     //console.log(e);
+  }
+  onAdd() {
+    // if (this.chkVaitroQuyen('org_create')) {
+    let tua = this.title == 'Thêm mới camera' ? 'Thêm mới' : 'Cập nhật';
+    const tamData: any = this.title == 'Thêm mới camera' ? [] : this.content.data;
+    let tam = {
+      title: tua,
+      data: tamData,
+      // prCode: this.pCode,
+      btn_title: 'Lưu',
+      shape: 'inbox',
+      shapeTitle: 'world'
+    }
+    this.openDialog(CammeraChinhComponent, tam);
+    // }
+    // else
+    //   this.ser.showWarn('Chưa có quyền tạo mới!');
+  }
+  openDialog(t: any, s: any) {
+    const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
+    dialogRef.afterClosed().subscribe(result => {
+      const tam = result.data;
+      // setTimeout(() => {
+      console.log(tam);
+      // }, 500);
+      let res = tam.address.residential == null ? '' : tam.address.residential + ', ';
+      let duong = tam.address.road == null ? '' : this.convertDuong(tam.address.road) + ', ';
+      let phuong = tam.address.suburb == null ? '' : this.convertPhuong(tam.address.suburb) + ', ';
+      let quan = tam.address.city_district == null ? '' : this.convertQuan(tam.address.city_district) + ', ';
+      let tp = tam.address.city == null ? '' : this.convertCity(tam.address.city);
+
+      this.signUpForm.controls.vido.setValue(parseFloat(tam.lat).toFixed(6));
+      this.signUpForm.controls.kinhdo.setValue(parseFloat(tam.lon).toFixed(6));
+      this.signUpForm.controls.diachi.setValue(res + duong + phuong + quan + tp);
+    });
+  }
+  convertPhuong(p: string) {
+    let position = p.search("Ward");
+    if (position == 0)
+      p = p.replace("Ward", "Phường")
+    else {
+      if (p.includes('Ward') || p.includes('ward')) {
+        return 'Phường ' + p.substring(0, p.length - 4);
+      }
+    }
+    return p;
+
+  }
+  convertQuan(q: string) {
+    let position = q.search("District");
+    if (position == 0) {
+      if (q.includes('District') || q.includes('district')) {
+        return q.replace('District', 'Quận');
+      }
+    }
+    else {
+      return 'Quận ' + q.substring(0, q.length - 8);
+    }
+    return q;
+
+  }
+  convertDuong(d: string) {
+    if (d.includes('Street')) {
+      return 'Đường ' + d.substring(0, d.length - 6);
+    } else if (d.includes('Road'))
+      return 'Đường ' + d.substring(0, d.length - 4);
+    else
+      return d;
+
+  }
+  convertCity(q: string) {
+    let position = q.search("City");
+    if (position == 0) {
+      if (q.includes('City') || q.includes('City')) {
+        return q.replace('City', 'Tp');
+      }
+    }
+    else {
+      return 'Tp ' + q.substring(0, q.length - 4);
+    }
+    return q;
+
   }
 }

@@ -118,14 +118,16 @@ export class QuyenComponent implements OnInit {
   openDialog(t: any, s: any) {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(result => {
-      this.dialogResult = result;
+      this.dialogResult = result.data;
       // console.log(result);
       if (t == XacnhanComponent) {
-        if (result)
+        if (this.dialogResult)
           this.deletePer(s);
       }
-      if (this.dialogResult) {
-        this.refresh_Per();
+
+      if (t == CapnhatQuyenComponent) {
+        if (this.dialogResult)
+          this.refresh_Per();
       }
     });
   }

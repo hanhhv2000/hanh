@@ -43,7 +43,7 @@ export class ChildsequenceComponent implements OnInit {
     const dialogRef = this._clrDialogService.open(XacnhanComponent, { data: { content: s } });
     // Handle the dialog result
     dialogRef.afterClosed().subscribe(result => {
-      this.dialogResult = result;
+      this.dialogResult = result.data;
       // console.log(this.dialogResult);
       if (this.dialogResult) {
         this.ondeleteSequence(this.seqId);

@@ -34,5 +34,9 @@ export class XacnhanComponent implements OnInit {
     this.msgChanged.emit(true);
     this.list = null;
   }
+  setData() {
+    this.dialogRef.close({ data: true });
+    this.list = null;
+  }
 
 }

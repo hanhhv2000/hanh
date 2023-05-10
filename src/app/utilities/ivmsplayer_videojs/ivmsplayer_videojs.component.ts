@@ -40,6 +40,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   statusLuong: any = [];
   kieuDichVu: any = [];
   lenArrSub: number;
+  option: number;
   //LIBRAY SETUP
   private canvas
   private html5Video
@@ -148,22 +149,36 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     this.setDefaultInput();
     // console.log(this.kieu)
     if (this.kieu !== undefined) {
-      this.kieuDichVu = this.kieu;
+      //  this.kieuDichVu = this.kieu;
       console.log('mode:', this.mode);
       console.log('modeLuong:', this.modeLuong);
       switch (this.mode) {
-        case '1': this.statusModel = 1; break;
-        case '2': this.statusModel = 2; break;
-        case '3': this.statusModel = 3; break;
-        case '0': this.statusModel = 0; break;
+        case '1': this.statusModel = '1'; break;
+        case '2': this.statusModel = '2'; break;
+        case '3': this.statusModel = '3'; break;
+        case '0': this.statusModel = '0'; break;
+        default: this.statusModel = '0'; break;
       }
       switch (this.modeLuong) {
-        case '0': this.statusLuong = 0; break;
-        case '1': this.statusLuong = 1; break;
+        // case '0': this.statusLuong = 0; break;
+        // case '1': this.statusLuong = 1; break;
+        // default: this.statusLuong = 1; break;
+        case '0':
+          this.statusLuong = 0;
+          break;
+        // case '2': this.statusModel = 2; break;
+        default: this.statusLuong = 1;
+          this.kieu.rtsp = false;
+          this.kieu.mjpeg = false;
+          this.kieu.ws = false;
+          this.statusModel = '0';
+          break;
       }
     }
+
     if (this.config.restream !== undefined)
       this.config.restream = this.config.restream == 'chinh' ? 'chính' : 'phụ';
+    console.log('dichvu:', this.statusModel);
   }
   setDefaultInput() {
     if (this.config.autoPlay == null)
@@ -1260,43 +1275,56 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   onDownloadVideo() {
     this.downloadVideo.emit(`${this.config.videoID}`);
   }
+
   changeMode() {
-    //console.log(e);
     let tam: any;
+    // console.log('statusModel:', this.option, e.target.value);
+    // let status = this.onMode(this.mode);
+    // console.log('statusModel:', status);
     switch (this.statusModel) {
-      case 1:
+      case '1':
         tam = 'rtsp';
         break;
-      case 2:
+      case '2':
         tam = 'mjpeg';
         break;
-      case 3:
+      case '3':
         tam = 'ws';
         break;
-      case 0:
+      default:
         tam = 'hls'
     }
+    // console.log('tam:', tam);
     this.dichVu.emit(tam);
   }
   changeStream() {
+    // let tam: any;
+    // switch (this.statusLuong) {
+    //   case 0:
+    //     tam = 'chinh';
+    //     break;
+    //   case 1:
+    //     tam = 'phu';
+    //     break;
+    // }
     let tam: any;
+    // console.log(this.statusLuong);
     switch (this.statusLuong) {
       case 0:
         tam = 'chinh';
-        // this.kieu.mjpeg = this.kieuDichVu.mjpeg;
-        // this.kieu.rtsp = this.kieuDichVu.rtsp;
-        // this.kieu.ws = this.kieuDichVu.ws;
+        this.kieu.mjpeg = this.kieuDichVu.mjpeg;
+        this.kieu.rtsp = this.kieuDichVu.rtsp;
         break;
       case 1:
         tam = 'phu';
-        // this.kieu.rtsp = false;
-        // this.kieu.mjpeg = false;
-        // this.kieu.ws = false;
-        // this.statusModel = 0;
+        this.kieu.rtsp = false;
+        this.kieu.mjpeg = false;
+        this.statusModel = 0;
         break;
     }
-    //  console.log(this.kieu);
+    //   console.log(tam);
     this.stream.emit(tam);
+    // this.stream.emit(tam);
   }
   videoFrameUpdate() {
     let tam = document.getElementById(this.config.videoID + '_html5_api');
@@ -1539,7 +1567,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   }
   ngOnChanges(changes: SimpleChanges) {
     for (let property in changes) {
-      if (property === 'kieuLuong') {
+      if (property === 'mode') {
         console.log('Previous:', changes[property].previousValue);
         console.log('Current:', changes[property].currentValue);
         console.log('FirstChange:', changes[property].firstChange);
@@ -1553,5 +1581,15 @@ export class IvmsplayerVideoJSComponent implements OnInit {
 
       }
     }
+  }
+  onMode(mode) {
+    switch (mode) {
+      case '1': return 1;
+      case '2': return 2;
+      case '3': return 3;
+      case '0': return 0;
+      // default: this.statusModel = 0; break;
+    }
+    // return this.statusModel;
   }
 }

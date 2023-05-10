@@ -1,4 +1,4 @@
-<clr-modal [clrModalOpen]="modal" [clrModalSize]="'lg'">
+<clr-modal [clrModalOpen]="modal" [clrModalSize]="'xl'">
     <div class="modal-title">
         <span class="chu">
             <cds-icon shape="{{shapeTitle}}" status="info">
@@ -6,68 +6,103 @@
         </span>
     </div>
     <div class="modal-body">
-        <form clrForm [formGroup]="donviForm" clrLayout="vertical">
-            <div class="clr-row" style="height: 65px;">
-                <clr-input-container class="clr-col-12 clr-col-md-3">
-                    <label *ngIf="true">Mã đơn vị</label>
-                    <input clrInput type="text" formControlName="maDonVi" name="maDonVi" required />
-                    <!-- <clr-control-helper>Nhập mã server từ 3 đến 12 ký tự</clr-control-helper> -->
-                    <clr-control-error *clrIfError="'required'">Mã không để trống!</clr-control-error>
-                    <clr-control-error *clrIfError="'minlength'">Tối thiểu 3 ký tự</clr-control-error>
-                    <clr-control-error *clrIfError="'maxlength'">Tối đa 12 ký tự!</clr-control-error>
-                </clr-input-container>
-                <clr-input-container class="clr-col-12 clr-col-md-6">
-                    <label *ngIf="true"> Tên đơn vị</label>
-                    <input clrInput type="text" formControlName="tenDonVi" name="tenDonVi" required />
-                    <!-- <clr-control-helper>Nhập tên server</clr-control-helper> -->
-                    <clr-control-error *clrIfError="'required'">Tên không để trống!</clr-control-error>
-                    <clr-control-error *clrIfError="'maxlength'">Tối đa 45 ký tự </clr-control-error>
-                </clr-input-container>
-                <clr-input-container class="clr-col-12 clr-col-md-3">
-                    <label for="donviCha">Đơn vị cha</label>
-                    <select clrInput (change)="selectOption($event.target.value)" formControlName="donviCha"
-                        name="donviCha">
-                        <option *ngFor="let item of parentCode" [value]="item.Text"> {{item.Text}}
-                        </option>
-                    </select>
-                    <clr-control-error *clrIfError="'required'">Mã không để trống!</clr-control-error>
-                </clr-input-container>
+        <div class="clr-row">
+            <div class="clr-col-lg-6 clr-col-12">
+                <form clrForm [formGroup]="donviForm" clrLayout="vertical">
+                    <div class="clr-row">
+                        <clr-input-container class="clr-col-12 clr-col-md-4">
+                            <label *ngIf="true">Mã đơn vị</label>
+                            <input clrInput type="text" formControlName="maDonVi" name="maDonVi" required />
+                            <!-- <clr-control-helper>Nhập mã server từ 3 đến 12 ký tự</clr-control-helper> -->
+                            <clr-control-error *clrIfError="'required'">Mã không để trống!</clr-control-error>
+                            <clr-control-error *clrIfError="'minlength'">Tối thiểu 3 ký tự</clr-control-error>
+                            <clr-control-error *clrIfError="'maxlength'">Tối đa 12 ký tự!</clr-control-error>
+                        </clr-input-container>
+                        <clr-input-container class="clr-col-12 clr-col-md-8">
+                            <label *ngIf="true"> Tên đơn vị</label>
+                            <input clrInput type="text" formControlName="tenDonVi" name="tenDonVi" required />
+                            <!-- <clr-control-helper>Nhập tên server</clr-control-helper> -->
+                            <clr-control-error *clrIfError="'required'">Tên không để trống!</clr-control-error>
+                            <clr-control-error *clrIfError="'maxlength'">Tối đa 45 ký tự </clr-control-error>
+                        </clr-input-container>
+
+                    </div>
+                    <div class="clr-row">
+                        <clr-input-container class="clr-col-12 clr-col-md-12">
+                            <label *ngIf="true">Địa chỉ</label>
+                            <input clrInput type="text" formControlName="diachi" name="diachi" />
+                            <clr-control-error *clrIfError="'maxlength'">Tối đa 80 ký tự
+                            </clr-control-error>
+                        </clr-input-container>
+
+                    </div>
+                    <div class="clr-row">
+                        <clr-input-container class="clr-col-12 clr-col-md-4">
+                            <label *ngIf="true">Kinh độ</label>
+                            <input clrInput type="number" formControlName="kinhdo" name="kinhdo" step="0.1" />
+                            <clr-control-error *clrIfError="'min'">Tối thiểu là 102 </clr-control-error>
+                            <clr-control-error *clrIfError="'max'">Tối đa là 110 </clr-control-error>
+                        </clr-input-container>
+                        <clr-input-container class="clr-col-12 clr-col-md-4">
+                            <label *ngIf="true">Vĩ độ</label>
+                            <input clrInput type="number" formControlName="vido" name="vido" step="0.1" />
+                            <clr-control-error *clrIfError="'min'">Tối thiểu là 8 </clr-control-error>
+                            <clr-control-error *clrIfError="'max'">Tối đa là 24 </clr-control-error>
+                        </clr-input-container>
+                        <clr-input-container class="clr-col-12 clr-col-md-4">
+                            <label for="donviCha">Đơn vị cha</label>
+                            <select clrInput (change)="selectOption($event.target.value)" formControlName="donviCha"
+                                name="donviCha">
+                                <option *ngFor="let item of parentCode" [value]="item.Text"> {{item.Text}}
+                                </option>
+                            </select>
+                            <clr-control-error *clrIfError="'required'">Mã không để trống!</clr-control-error>
+                        </clr-input-container>
+
+                    </div>
+                    <div class="clr-row">
+                        <clr-toggle-container class="clr-col-12 clr-col-md-3">
+                            <label *ngIf="true">Trạng thái</label>
+                            <clr-toggle-wrapper>
+                                <input type="checkbox" clrToggle name="tinhtrang" formControlName="tinhtrang"
+                                    (change)="onChange();" [checked]='toggleTwo' />
+                                <label>{{status}}</label>
+                            </clr-toggle-wrapper>
+                        </clr-toggle-container>
+                    </div>
+                </form>
             </div>
-            <div class="clr-row" style="height: 65px;">
-                <clr-input-container class="clr-col-12 clr-col-md-6">
-                    <label *ngIf="true">Địa chỉ</label>
-                    <input clrInput type="text" formControlName="diachi" name="diachi" />
-                    <clr-control-error *clrIfError="'maxlength'">Tối đa 45 ký tự
-                    </clr-control-error>
-                </clr-input-container>
-                <clr-input-container class="clr-col-12 clr-col-md-3">
-                    <label *ngIf="true">Kinh độ</label>
-                    <input clrInput type="number" formControlName="kinhdo" name="kinhdo" step="0.1" />
-                    <clr-control-error *clrIfError="'min'">Tối thiểu là 102 </clr-control-error>
-                    <clr-control-error *clrIfError="'max'">Tối đa là 110 </clr-control-error>
-                </clr-input-container>
-                <clr-input-container class="clr-col-12 clr-col-md-3">
-                    <label *ngIf="true">Vĩ độ</label>
-                    <input clrInput type="number" formControlName="vido" name="vido" step="0.1" />
-                    <clr-control-error *clrIfError="'min'">Tối thiểu là 8 </clr-control-error>
-                    <clr-control-error *clrIfError="'max'">Tối đa là 24 </clr-control-error>
-                </clr-input-container>
+            <div class="clr-col-lg-6 clr-col-12">
+                <div class="card">
+                    <div class="card-block">
+                        <!-- <div class="row"> -->
+                        <div id="map"></div>
+                        <!-- </div> -->
+                        <!-- <form clrForm > -->
+                        <div class="clr-form-control clr-form-control-disabled"
+                            style=" width:100%; position: absolute; bottom: 10px; left: 10px; z-index: 1000;cursor: pointer;">
+                            <div class="clr-control-container clr-control-inline">
+                                <clr-input-container class="clr-col-lg-2 clr-col-12"
+                                    style="margin-top: 0.1rem !important;">
+                                    <input type="text" id="lat" clrInput placeholder="lat" [(ngModel)]="lat_Map"
+                                        style="background:yellowgreen;font-size: 10px" />
+                                </clr-input-container>
+                                <clr-input-container class="clr-col-lg-2 clr-col-12"
+                                    style="margin-top: 0.1rem !important;">
+                                    <input type="text" id="lng" clrInput placeholder="long" [(ngModel)]="lng_Map"
+                                        style="background:yellowgreen; font-size: 10px;" />
+                                </clr-input-container>
+                                <button type="button" class="btn btn-primary btn-sm" (click)="onClickOK()">
+                                    <clr-icon shape="check"></clr-icon>&nbsp;OK
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
             </div>
-
-            <div class="clr-row" style="height: 65px;">
-
-                <clr-toggle-container class="clr-col-12 clr-col-md-3">
-                    <label *ngIf="true">Trạng thái</label>
-                    <clr-toggle-wrapper>
-                        <input type="checkbox" clrToggle name="tinhtrang" formControlName="tinhtrang"
-                            (change)="onChange();" [checked]='toggleTwo' />
-                        <label>{{status}}</label>
-                    </clr-toggle-wrapper>
-                </clr-toggle-container>
-
-
-            </div>
-        </form>
+        </div>
 
 
     </div>

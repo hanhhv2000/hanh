@@ -1,0 +1,50 @@
+<div class="clr-row">
+    <div class="clr-col-lg-12 clr-col-12">
+        <clr-radio-container clrInline>
+            <label> <span class="chu"> Bản đồ vị trí </span></label>
+            <clr-radio-wrapper>
+                <input type="radio" clrRadio name="opts" required value="option1" [(ngModel)]="opts"
+                    (change)="changeMode();" />
+                <label>Đơn vị</label>
+            </clr-radio-wrapper>
+            <clr-radio-wrapper>
+                <input type="radio" clrRadio name="opts" required value="option2" [(ngModel)]="opts"
+                    (change)="changeMode();" />
+                <label>Camera</label>
+            </clr-radio-wrapper>
+        </clr-radio-container>
+    </div>
+</div>
+<div class="clr-row">
+    <div class="clr-col-lg-4 clr-col-12">
+        <div class="card">
+            <div class="card-block">
+                <clr-tree *ngIf="selectedOption">
+                    <clr-tree-node *clrRecursiveFor="let file of dataOrg; getChildren: getChildren"
+                        [(clrSelected)]="file.selected" (clrSelectedChange)="changeSelected(file, $event)"
+                        [clrExpanded]="true" (deselect)="conDeSelect(file,$event);">
+                        {{file.name}}
+                    </clr-tree-node>
+                </clr-tree>
+                <clr-tree *ngIf="!selectedOption">
+                    <clr-tree-node *clrRecursiveFor="let file of camParent; getChildren: getChildren"
+                        [(clrSelected)]="file.selected" (clrSelectedChange)="change_Selected(file, $event)"
+                        [clrExpanded]="true">
+                        {{file.name}}
+                    </clr-tree-node>
+                </clr-tree>
+            </div>
+        </div>
+        <!-- </a> -->
+    </div>
+    <div class="clr-col-lg-8 clr-col-12">
+        <div class="card">
+            <!-- <a href="..." class="card clickable"> -->
+            <div class="card-block">
+                <div #grdCam id="map"></div>
+            </div>
+        </div>
+        <!-- </a> -->
+    </div>
+
+</div>

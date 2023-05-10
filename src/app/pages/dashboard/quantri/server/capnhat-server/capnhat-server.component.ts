@@ -1,7 +1,7 @@
 import { Component, Inject, OnInit, ViewChild } from '@angular/core';
 import { AbstractControl, FormBuilder, FormControl, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { ClrForm } from '@clr/angular';
-import { ClrDialogService, CLR_DIALOG_DATA } from 'clr-dialog';
+import { ClrDialogService, CLR_DIALOG_DATA, ClrDialogRef } from 'clr-dialog';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 
@@ -80,7 +80,10 @@ export class CapnhatServerComponent implements OnInit {
   mjpegList: any = [];
   wsList: any = [];
   domainPort: any = [];
-  constructor(private fb: FormBuilder, @Inject(CLR_DIALOG_DATA) public data, private ser: ShareDataService, private api: ApiService, private _clrDialogService: ClrDialogService) {
+  constructor(private fb: FormBuilder, @Inject(CLR_DIALOG_DATA) public data,
+    private ser: ShareDataService, private api: ApiService,
+    // private _clrDialogService: ClrDialogService,
+    public dialogRef: ClrDialogRef<CapnhatServerComponent>) {
     this.content = data.content;
     this.signUpForm = this.fb.group({
       ma: ['', [
@@ -233,7 +236,6 @@ export class CapnhatServerComponent implements OnInit {
       }
     }
   }
-
   selectedFormGroup() {
 
   }
@@ -267,8 +269,9 @@ export class CapnhatServerComponent implements OnInit {
           // console.log(res)
           if (res.code === 1) {
             this.ser.showSuccess('Thêm mới thành công!');
-            this.modal = false;
-            this.ser.transferData('InsertServer', 'true');
+            // this.modal = false;
+            // this.ser.transferData('InsertServer', 'true');
+            this.dialogRef.close({ data: true });
           } else {
             this.ser.showWarn('Không cập nhật được tới database!');
             this.TheResult.push('false');
@@ -281,8 +284,9 @@ export class CapnhatServerComponent implements OnInit {
           if (res.code === 1) {
             this.TheResult.push('true');
             this.ser.showSuccess('Cập nhật thành công!');
-            this.modal = false;
-            this.ser.transferData('InsertServer', 'true');
+            this.dialogRef.close({ data: true });
+            // this.modal = false;
+            // this.ser.transferData('InsertServer', 'true');
           } else {
             this.ser.showWarn('Không cập nhật được tới database!');
             this.TheResult.push('false');
@@ -310,12 +314,6 @@ export class CapnhatServerComponent implements OnInit {
     let s: string = '';
     if (this.selectedGroup.ma === '') {
       s = 'Chưa nhập mã máy chủ';
-      // else if (!this.chkEmail(this.selected.email)) {
-      //   if (s === '')
-      //     s = 'Email chưa chuẩn!';
-      //   else
-      //     s = s + ', Email chưa chuẩn!'
-
     }
 
     return s;
@@ -336,10 +334,7 @@ export class CapnhatServerComponent implements OnInit {
   }
   public compPort(): ValidatorFn {
     return (group: FormGroup): ValidationErrors => {
-      // const ma = group.controls['ma'];
-      // const ten = group.controls['Ten'];
-      // const mota = group.controls['Mota'];
-      // const ip = group.controls['IP'];
+
       const port = group.controls['port'];
       const hls = group.controls['portHls'];
       const video = group.controls['portVideo'];

@@ -413,6 +413,9 @@ export class IvmsplayerComponent implements OnInit {
           break;
       }
     }
+    if (this.config.restream !== undefined)
+      this.config.restream = this.config.restream == 'chinh' ? 'chính' : 'phụ';
+    console.log('dichvu:', this.statusModel);
     // console.log(this.kieu);
   }
   setDefaultInput() {

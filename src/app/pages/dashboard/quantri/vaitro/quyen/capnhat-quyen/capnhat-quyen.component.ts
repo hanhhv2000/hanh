@@ -1,6 +1,6 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { CLR_DIALOG_DATA } from 'clr-dialog';
+import { CLR_DIALOG_DATA, ClrDialogRef } from 'clr-dialog';
 import { ToastrService } from 'ngx-toastr';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
@@ -27,7 +27,9 @@ export class CapnhatQuyenComponent implements OnInit {
   TheResult: string = 'true';
   selectedOption: string;
   quyenForm: FormGroup;
-  constructor(private fb: FormBuilder, @Inject(CLR_DIALOG_DATA) public data, private ser: ShareDataService, private api: ApiService) {
+  constructor(private fb: FormBuilder, @Inject(CLR_DIALOG_DATA) public data,
+    private ser: ShareDataService, private api: ApiService,
+    private _clrDialogService: ClrDialogRef<CapnhatQuyenComponent>) {
     this.content = data.content;
     this.quyenForm = this.fb.group({
       maQuyen: ['', [
@@ -65,12 +67,6 @@ export class CapnhatQuyenComponent implements OnInit {
       this.quyenForm.controls.api.setValue('');
       this.quyenForm.controls.modelControl.setValue('');
 
-      // this.selected = {
-      //   maQuyen: '',
-      //   tenQuyen: '',
-      //   kieu: 'api',
-      //   API: '',
-      // }
     } else {
       this.title = this.content.title;
       this.shapeTitle = this.content.shapeTitle;
@@ -83,16 +79,9 @@ export class CapnhatQuyenComponent implements OnInit {
       this.quyenForm.controls.tenQuyen.setValue(this.content.data.permissionDescription);
       this.quyenForm.controls.api.setValue(this.content.data.api);
       this.quyenForm.controls.modelControl.setValue(this.content.data.assetType);
-      // this.selected = {
-      //   maQuyen: this.content.data.permissionId,
-      //   tenQuyen: this.content.data.permissionDescription,
-      //   api: this.content.data.api == null ? null : this.content.data.api,
-      //   kieu: this.content.data.assetType == null ? null : this.content.data.assetType,
-      //   // vido: this.content.data.lat == null ? null : this.content.data.lat,
-      // }
+
     }
 
-    // console.log(this.content)
   }
   async setData() {
 
@@ -111,8 +100,9 @@ export class CapnhatQuyenComponent implements OnInit {
           res = await this.api.createPermission(maQuyen, tenQuyen, api, kieu);
           if (res.code === 1) {
             this.ser.showSuccess('Thêm mới thành công!');
-            this.modal = false;
-            this.ser.transferData('InsertQuyen', true);
+            // this.modal = false;
+            // this.ser.transferData('InsertQuyen', true);
+            this._clrDialogService.close({ data: true });
           }
           else {
             this.ser.showWarn('Thêm mới không thành công ' + res.msg);
@@ -123,8 +113,9 @@ export class CapnhatQuyenComponent implements OnInit {
           res = await this.api.updatePermission(maQuyen, tenQuyen, api, kieu);
           if (res.code === 1) {
             this.ser.showSuccess('Cập nhật thành công!');
-            this.modal = false;
-            this.ser.transferData('InsertQuyen', true);
+            // this.modal = false;
+            this._clrDialogService.close({ data: true })
+            // this.ser.transferData('InsertQuyen', true);
 
           }
           else {

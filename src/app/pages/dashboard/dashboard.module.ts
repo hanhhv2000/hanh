@@ -54,6 +54,8 @@ import { CutPicturesComponent } from './cut-pictures/cut-pictures.component';
 import { LogComponent } from './quantri/log/log.component';
 import { LogchitietComponent } from './quantri/log/logchitiet/logchitiet.component';
 import { TestComponent } from './quantri/test/test.component';
+import { MapComponent } from './dialogs/map/map.component';
+import { BandoComponent } from './bando/bando.component';
 //import { PresetPopupComponent } from '../preset-popup/preset-popup.component';
 //registerLocaleData(localeFr);
 registerLocaleData(localVi);
@@ -97,6 +99,8 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     LogComponent,
     LogchitietComponent,
     TestComponent,
+    MapComponent,
+    BandoComponent,
     // PresetPopupComponent
   ],
   imports: [

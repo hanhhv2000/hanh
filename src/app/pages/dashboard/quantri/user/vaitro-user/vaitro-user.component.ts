@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { ClrDialogService, CLR_DIALOG_DATA } from 'clr-dialog';
+import { ClrDialogService, CLR_DIALOG_DATA, ClrDialogRef } from 'clr-dialog';
 // import { ToastrService } from 'ngx-toastr';
 import { ApiService } from 'src/app/services/api.service';
 import { ChonVaitroComponent } from '../chon-vaitro/chon-vaitro.component';
@@ -52,7 +52,8 @@ export class VaitroUserComponent implements OnInit {
   toggleTwo: boolean = false;
 
   constructor(private fb: FormBuilder, @Inject(CLR_DIALOG_DATA) public data, private api: ApiService,
-    private _clrDialogService: ClrDialogService, private ser: ShareDataService) {
+    private _clrDialogService: ClrDialogService, private ser: ShareDataService,
+    public dialogRef: ClrDialogRef<VaitroUserComponent>) {
     this.content = data.content;
     this.userForm = this.fb.group({
       maUser: ['', [
@@ -175,14 +176,16 @@ export class VaitroUserComponent implements OnInit {
           if (this.title == 'Thêm mới người dùng') {
             // if (this.chkPermission() == true) {
             this.ser.showSuccess('Thêm mới thành công!');
-            this.modal = false;
-            this.ser.transferData('InsertUser', true);
+            // this.modal = false;
+            // this.ser.transferData('InsertUser', true);
+            this.dialogRef.close({ data: true });
           } else {
             // if (this.chkPermission() == true) {
             // this.TheResult.push('true');
             this.ser.showSuccess('Cập nhật thành công!');
-            this.modal = false;
-            this.ser.transferData('InsertUser', true);
+            // this.modal = false;
+            // this.ser.transferData('InsertUser', true);
+            this.dialogRef.close({ data: true });
           }
         } else {
           this.ser.showWarn('Không cập nhật được tới database! ' + res.msg);

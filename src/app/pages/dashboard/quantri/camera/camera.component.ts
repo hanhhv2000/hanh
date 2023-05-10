@@ -251,9 +251,9 @@ export class CameraComponent implements OnInit {
       this.dialogResult = Result;
       console.log(Result)
       if (t === CapnhatCameraComponent) {
-        //  if (this.dialogResult) {
-        this.GetAllCameras();
-
+        if (this.dialogResult.data) {
+          this.GetAllCameras();
+        }
       } else if (t == XacnhanComponent) {
         if (Result)
           this.deleteCam(s);

@@ -64,15 +64,16 @@ export class UserComponent implements OnInit {
   async refreshUsers() {
     if (this.chkVaitroQuyen('user_select_multiple')) {
       const res = await this.api.getAllUsers(false);
-      //  console.log(res.data)
+      console.log(res.data)
       if (res.code == 1) {
         // this.data = res.data;
         let unq: any = [] = res.data;
         for (let i = 0; i < unq.length; i++) {
-          if (unq[i].status === 'mở')
+          if (unq[i].status === 'mở' || unq[i].status === true)
             unq[i].status = true;
           else
             unq[i].status = false;
+          //   console.log(unq[i])
           await this.refreshGetUserName(unq[i].username);
           let r = this.userToName.rolePermissions.map(p => p.roleId);
           let t = [...new Set(r)];
@@ -99,7 +100,7 @@ export class UserComponent implements OnInit {
   async refreshGetUserName(username: string) {
     try {
       const res = await this.api.getUserByUsername(username);
-      //   console.log(res)
+      console.log(res)
       if (res.code == 1) {
         this.userToName = res.data;
       }
@@ -232,14 +233,14 @@ export class UserComponent implements OnInit {
   openDialog(t: any, s: any) {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(TheResult => {
-      this.dialogResult = TheResult;
+      this.dialogResult = TheResult.data;
       //  console.log(TheResult)
       if (t == VaitroUserComponent) {
-        //  if (this.dialogResult) {
-        this.refresh_Role();
-        //   }
+        if (this.dialogResult) {
+          this.refresh_Role();
+        }
       } else if (t == XacnhanComponent) {
-        if (TheResult)
+        if (this.dialogResult)
           this.deleteUser(s);
       }
     });

@@ -12,6 +12,7 @@ const DEFAULT_REQUEST_TIMEOUT = 20000; // 20 seconds
 })
 export class ApiService {
   private axiosCaller: any;
+  mapUrl = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&';
 
   private authUrls = {
     login: '/auth/login',
@@ -501,6 +502,12 @@ export class ApiService {
 
     return result.data;
   }
+  public async getOrganizationsId(organizationId: string) {
+    const url = this.generateUrlWithParams(this.organizationUrls.commonById, organizationId);
+    const result = await this.get(url);
+
+    return result.data;
+  }
 
   public async updateOrganization(
     organizationId: string,
@@ -956,6 +963,11 @@ export class ApiService {
 
   public async getLoggedBySesion(sessionId: string) {
     const url = this.generateUrlWithParams(this.loggedUrls.getById, sessionId);
+    const result = await this.get(url);
+    return result.data;
+  }
+
+  public async getViTri(url: string) {
     const result = await this.get(url);
     return result.data;
   }

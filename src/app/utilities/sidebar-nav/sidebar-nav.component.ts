@@ -34,6 +34,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
   cam: boolean = true;
   preset_: boolean = true;
   hethong: boolean = false;
+  bando: boolean = true;
 
   constructor(
     private hostElement: ElementRef,
@@ -51,6 +52,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
         this.layout_ = true;
         this.cam = true;
         this.hethong = false;
+        //  this.bando = false;
         setTimeout(() => {
           this.refresh_navbar();
         }, 100);
@@ -66,6 +68,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
         this.layout_ = true;
         this.cam = true;
         this.hethong = false;
+        //this.bando = true;
         setTimeout(() => {
           this.refresh_navbar();
         }, 100);

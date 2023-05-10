@@ -123,6 +123,7 @@ export class NhomCameraComponent implements OnInit {
       if (res.code === 1) {
 
         this.ser.showSuccess('Xóa thành công nhóm : ' + CamGroupId);
+        this.GetAllGroupCameras();
       }
     }
     catch (e) {
@@ -135,20 +136,20 @@ export class NhomCameraComponent implements OnInit {
   openDialog(t: any, s: any) {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(Result => {
-      this.dialogResult = Result;
+      this.dialogResult = Result.data;
       // console.log(Result)
       if (t == CapnhatNhomComponent) {
         //  if (this.dialogResult) {
         this.GetAllGroupCameras();
         //   }
       } else if (t == ChoncameraComponent) {
-        if (Result.length > 0)
+        if (this.dialogResult)
           this.AssignCamera(s.camGroupId, Result);
         //  console.log(Result, s.camGroupId)
       } else if (t == XacnhanComponent) {
-        if (Result)
+        if (this.dialogResult)
           this.deleteCamGroup(s);
-        this.GetAllGroupCameras();
+
       }
     });
   }

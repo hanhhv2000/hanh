@@ -204,21 +204,19 @@ export class VaitroQuyenComponent implements OnInit {
         tapToDismiss: true
       });
     }
-
-
   }
   openDialog(t: any, s: any) {
     // console.log(t, s);
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(TheResult => {
-      this.dialogResult = TheResult;
-      //  console.log(TheResult)
+      this.dialogResult = TheResult.data;
+      console.log(TheResult)
       if (t == CapnhatVaitroComponent) {
-        //  if (this.dialogResult) {
-        this.refresh_Role();
-        //   }
+        if (this.dialogResult) {
+          this.refresh_Role();
+        }
       } else if (t == XacnhanComponent) {
-        if (TheResult)
+        if (this.dialogResult)
           this.deleteRole(s);
       }
     });

@@ -39,6 +39,7 @@ export class SidebarCamComponent implements OnInit {
       this.refreshFavorite();
     this.subscription = this.ser.subscribe('UpdateFavoriteLayoutComplete', data => {
       //this.th = data;
+      console.log(data)
       if (data) {
         setTimeout(() => {
           this.refreshFavorite();
@@ -51,7 +52,7 @@ export class SidebarCamComponent implements OnInit {
     const dialogRef = this._clrDialogService.open(XacnhanComponent, { data: { content: s } });
     // Handle the dialog result
     dialogRef.afterClosed().subscribe(result => {
-      this.dialogResult = result;
+      this.dialogResult = result.data;
       //  console.log(this.dialogResult);
       if (this.dialogResult) {
         this.del_record(this.tenLayout);

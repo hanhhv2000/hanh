@@ -1,6 +1,6 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { ClrDialogService, CLR_DIALOG_DATA } from 'clr-dialog';
+import { ClrDialogService, CLR_DIALOG_DATA, ClrDialogRef } from 'clr-dialog';
 import { ToastrService } from 'ngx-toastr';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
@@ -33,7 +33,9 @@ export class CapnhatVaitroComponent implements OnInit {
   quyenSelected: boolean = false;
   modal: boolean = true;
 
-  constructor(private fb: FormBuilder, @Inject(CLR_DIALOG_DATA) public data, private ser: ShareDataService, private api: ApiService, private _clrDialogService: ClrDialogService) {
+  constructor(private fb: FormBuilder, @Inject(CLR_DIALOG_DATA) public data,
+    private ser: ShareDataService, private api: ApiService,
+    private _clrDialogService: ClrDialogRef<CapnhatVaitroComponent>) {
     this.content = data.content;
     this.vaitroForm = this.fb.group({
       maVaitro: ['', [
@@ -108,13 +110,15 @@ export class CapnhatVaitroComponent implements OnInit {
           if (this.title == 'Thêm mới vai trò') {
             // this.TheResult.push('true');
             this.ser.showSuccess('Thêm mới thành công!');
-            this.modal = false;
-            this.ser.transferData('InsertVaitro', true);
+            // this.modal = false;
+            //  this.ser.transferData('InsertVaitro', true);
+            this._clrDialogService.close({ data: true });
           } else {
             // this.TheResult.push('true');
             this.ser.showSuccess('Cập nhật thành công!');
-            this.modal = false;
-            this.ser.transferData('InsertVaitro', true);
+            //this.modal = false;
+            // this.ser.transferData('InsertVaitro', true);
+            this._clrDialogService.close({ data: true });
           }
         } else {
           this.ser.showWarn('Không cập nhật được tới database!');

@@ -16,6 +16,7 @@ import { PresetPopupComponent } from '../preset-popup/preset-popup.component';
 import { CutPicturesComponent } from './cut-pictures/cut-pictures.component';
 import { LogComponent } from './quantri/log/log.component';
 import { TestComponent } from './quantri/test/test.component';
+import { BandoComponent } from './bando/bando.component';
 
 const routes: Routes = [
   {
@@ -94,6 +95,12 @@ const routes: Routes = [
         path: 'cut-pictures',
         data: { link: '/dashboard/cut-pictures' },
         component: CutPicturesComponent,
+      },
+      {
+        canActivate: [RouteGuardService],
+        path: 'bando',
+        data: { link: '/dashboard/bando' },
+        component: BandoComponent,
       },
     ]
   }

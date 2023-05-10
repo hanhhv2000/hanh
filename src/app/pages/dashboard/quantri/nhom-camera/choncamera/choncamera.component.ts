@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { CLR_DIALOG_DATA } from 'clr-dialog';
+import { CLR_DIALOG_DATA, ClrDialogRef, ClrDialogService } from 'clr-dialog';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 
@@ -17,7 +17,9 @@ export class ChoncameraComponent implements OnInit {
   result: any = [];
   allCameras: any = [];
 
-  constructor(@Inject(CLR_DIALOG_DATA) public data, private api: ApiService, private ser: ShareDataService) {
+  constructor(@Inject(CLR_DIALOG_DATA) public data, private api: ApiService,
+    private ser: ShareDataService,
+    private dialogs: ClrDialogRef<ChoncameraComponent>) {
     this.content = data.content;
     // console.log(this.content)
   }

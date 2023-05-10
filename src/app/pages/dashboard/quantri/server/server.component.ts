@@ -28,7 +28,7 @@ export class ServerComponent implements OnInit {
     this.userRole = this.auth.userRoles;
     this.GetAllServers();
     this.GetOrg();
-    this.receiveChangeServer();
+    // this.receiveChangeServer();
   }
   async GetOrg() {
     const res = await this.api.getAllOrganizations();
@@ -45,14 +45,14 @@ export class ServerComponent implements OnInit {
     }
 
   }
-  receiveChangeServer() {
-    this.subscription = this.ser.subscribe('InsertServer', d => {
-      //  console.log(d)
-      if (d) {
-        this.GetAllServers();
-      }
-    })
-  }
+  // receiveChangeServer() {
+  //   this.subscription = this.ser.subscribe('InsertServer', d => {
+  //     //  console.log(d)
+  //     if (d) {
+  //       this.GetAllServers();
+  //     }
+  //   })
+  // }
   getOrgCurrent(id: any) {
     if (this.data.length > 0) {
       for (let i = 0; i < this.data.length; i++) {
@@ -68,9 +68,8 @@ export class ServerComponent implements OnInit {
     const res = await this.api.getAllServers();
     if (res.code == 1) {
       this.data = res.data;
-      //let tam: any = res.data;
-      //  console.log(this.data);
-    }
+    } else
+      this.ser.showInfo('Chưa có thông tin server trong database');
 
   }
   rowChange(e: any, id) {
@@ -180,14 +179,14 @@ export class ServerComponent implements OnInit {
   openDialog(t: any, s: any) {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(TheResult => {
-      this.dialogResult = TheResult;
+      this.dialogResult = TheResult.data;
       //  console.log(TheResult);
       if (t == CapnhatServerComponent) {
-        if (this.dialogResult == 'true') {
+        if (this.dialogResult) {
           this.GetAllServers();
         }
       } else if (t == XacnhanComponent) {
-        if (TheResult)
+        if (this.dialogResult)
           this.deleteServer(s);
       }
     });

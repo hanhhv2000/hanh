@@ -39,7 +39,7 @@ export class DonviComponent implements OnInit {
     this.ser.transferData("Admin", true);
     this.userRole = this.auth.userRoles;
     this.refresh_Org();
-    this.receiveChangeDonvi();
+    // this.receiveChangeDonvi();
   }
   onMessageChange(e: any) {
 
@@ -77,6 +77,7 @@ export class DonviComponent implements OnInit {
       const res = await this.api.deleteOrganization(orgId);
       if (res.code === 1) {
         this.ser.showSuccess('Xóa thành công đơn vị: ' + orgId);
+        this.refresh_Org();
       }
     }
     catch (e) {
@@ -143,13 +144,15 @@ export class DonviComponent implements OnInit {
   openDialog(t: any, s: any) {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(result => {
-      this.dialogResult = result;
-      // console.log(result);
+      this.dialogResult = result.data;
+      //console.log(result);
       if (t == XacnhanComponent) {
-        this.deleteOrg(s);
+        if (this.dialogResult)
+          this.deleteOrg(s);
       }
-      if (this.dialogResult) {
-        this.refresh_Org();
+      if (t == CapnhatDonviComponent) {
+        if (this.dialogResult)
+          this.refresh_Org();
       }
     });
   }

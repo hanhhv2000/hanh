@@ -1,5 +1,4 @@
 <div class="tree-wrapper" [ngStyle]="{'height.px': height}">
-
   <ul cds-list *ngIf="username.length > 0">
     <li *ngFor="let file of username ;let idx=index;" (mouseover)="ListOnHover(idx,file.Id)"
       (mouseout)="ListOutHover(idx,file.Id)" (dblclick)="LayoutToCam(file.Id, file.Name,$event); activeNode=file.Id"

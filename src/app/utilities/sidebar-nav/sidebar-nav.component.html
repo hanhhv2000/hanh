@@ -15,7 +15,6 @@
       <app-sidebar-cam [height]="sidebarGroupContentHeight"></app-sidebar-cam>
     </clr-vertical-nav-group-children>
   </clr-vertical-nav-group>
-
   <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)" *ngIf="cam">
     <clr-icon shape="video-camera" class="is-solid is-success" clrVerticalNavIcon></clr-icon>
     Danh Sách Camera
@@ -79,4 +78,11 @@
       </clr-tree>
     </clr-vertical-nav-group-children>
   </clr-vertical-nav-group>
+  <!-- <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)" *ngIf="bando"> -->
+
+  <!-- <a class="nav-link nav-text" routerLink="/dashboard/bando" routerLinkActive="active" *ngIf="bando">
+    <clr-icon shape="world" class="has-badge is-solid is-info"></clr-icon>&nbsp;&nbsp;Bản đồ
+  </a> -->
+  <!-- </clr-vertical-nav-group> -->
+
 </clr-vertical-nav>
