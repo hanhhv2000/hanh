@@ -81,10 +81,10 @@
     </div>
 
 
-    <canvas [attr.id]="config.videoID + '_canvasOverlay2'" style="position: absolute; width: 100%;
+    <canvas *ngIf="config.cutPicture" [attr.id]="config.videoID + '_canvasOverlay2'" style="position: absolute; width: 100%;
 height:100%; z-index:90">
     </canvas>
-    <canvas [attr.id]="config.videoID + '_canvasOverlay1'" style="position: absolute; width: 100%;
+    <canvas *ngIf="config.cutPicture" [attr.id]="config.videoID + '_canvasOverlay1'" style="position: absolute; width: 100%;
 height:100%; z-index:90" (mousedown)="canvasOnMouseDown($event)" (mouseup)="canvasOnMouseUp($event)"
       (mousemove)="canvasOnMouseMove($event)" (mouseout)="canvasOnMouseOut($event)">
     </canvas>

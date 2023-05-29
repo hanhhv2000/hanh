@@ -422,7 +422,7 @@ export class IvmsplayerComponent implements OnInit {
     if (this.config.autoPlay == null)
       this.config.autoPlay = false;
     if (this.config.autoRestart == null)
-      this.config.autoRestart = false
+      this.config.autoRestart = true
     if (this.config.isPTZ == null)
       this.config.isPTZ = false;
     if (this.config.isPlayback == null)
@@ -951,29 +951,31 @@ export class IvmsplayerComponent implements OnInit {
 
 
     //For Drawing Rec
-    this.canvasOverlay1 = document.getElementById(this.config.videoID + '_canvasOverlay1') as HTMLCanvasElement;
-    this.canvasOverlay2 = document.getElementById(this.config.videoID + '_canvasOverlay2') as HTMLCanvasElement;
-    this.canvasOverlay1.width = this.canvas.width;
-    this.canvasOverlay1.height = this.canvas.height;
-    this.canvasOverlay2.width = this.canvas.width;
-    this.canvasOverlay2.height = this.canvas.height;
-
-    this.canvasCTX1 = this.canvasOverlay1.getContext("2d");
-    this.canvasCTX2 = this.canvasOverlay2.getContext("2d");
-    this.canvasCTX1.strokeStyle = "rgb(255, 153, 0)";
-    this.canvasCTX1.setLineDash([6]);
-    this.canvasCTX1.lineWidth = 1;
-    this.canvasCTX2.strokeStyle = "rgb(255, 153, 0)";
-    this.canvasCTX2.fillStyle = "#3ef456";
-    this.canvasCTX2.font = "9px sans-serif";
-    this.canvasCTX2.textAlign = 'left';
-    this.canvasCTX2.setLineDash([6]);
-    this.canvasCTX2.lineWidth = 1;
-    this.prevStartX = 0;
-    this.prevStartY = 0;
-    this.prevWidth = 0;
-    this.prevHeight = 0;
-
+    if(this.config.cutPicture)
+    {
+      this.canvasOverlay1 = document.getElementById(this.config.videoID + '_canvasOverlay1') as HTMLCanvasElement;
+      this.canvasOverlay2 = document.getElementById(this.config.videoID + '_canvasOverlay2') as HTMLCanvasElement;
+      this.canvasOverlay1.width = this.canvas.width;
+      this.canvasOverlay1.height = this.canvas.height;
+      this.canvasOverlay2.width = this.canvas.width;
+      this.canvasOverlay2.height = this.canvas.height;
+  
+      this.canvasCTX1 = this.canvasOverlay1.getContext("2d");
+      this.canvasCTX2 = this.canvasOverlay2.getContext("2d");
+      this.canvasCTX1.strokeStyle = "rgb(255, 153, 0)";
+      this.canvasCTX1.setLineDash([6]);
+      this.canvasCTX1.lineWidth = 1;
+      this.canvasCTX2.strokeStyle = "rgb(255, 153, 0)";
+      this.canvasCTX2.fillStyle = "#3ef456";
+      this.canvasCTX2.font = "9px sans-serif";
+      this.canvasCTX2.textAlign = 'left';
+      this.canvasCTX2.setLineDash([6]);
+      this.canvasCTX2.lineWidth = 1;
+      this.prevStartX = 0;
+      this.prevStartY = 0;
+      this.prevWidth = 0;
+      this.prevHeight = 0;  
+    }
 
     //ELEMENT SELECTORS
     this.progressSlider = document.querySelector(`.${this.config.videoID}-progress`);
@@ -1449,46 +1451,7 @@ export class IvmsplayerComponent implements OnInit {
       this.recordBtn.classList.remove(`${this.config.videoID}-record-btn-blink`)
     }
   }
-  private snapshotTaking() {
-    if (this.webChimeraPlayer.playing) {
 
-      this.snapshotBtn.classList.add(`${this.config.videoID}-snapshot-btn-shake`);
-
-      console.log('Taking SnapShot ------------------------------');
-      this.webChimeraPlayer.pixelFormat = this.webChimeraPlayer.RV32;
-      //Clone currentFrame 1st
-      let frame = new Uint8Array(this.currentFrame);
-      //Put current Frame onto a hidden canvas
-      let snapshotCanvas = document.createElement("canvas") as HTMLCanvasElement
-      let ctx = snapshotCanvas.getContext("2d");
-      var width = this.currentFrame.width;
-      var height = this.currentFrame.height;
-      let imgData = ctx.createImageData(width, height);
-      var buf = imgData.data;
-      for (var i = 0; i < height; ++i) {
-        for (var j = 0; j < width; ++j) {
-          var o = (j + (width * i)) * 4;
-          buf[o + 0] = frame[o + 2];
-          buf[o + 1] = frame[o + 1];
-          buf[o + 2] = frame[o + 0];
-          buf[o + 3] = frame[o + 3];
-        }
-      };
-      ctx.putImageData(imgData, 0, 0);
-      let a = document.createElement("a") as HTMLAnchorElement;
-      let imgURL = snapshotCanvas.toDataURL('image/png', 1.0);
-      console.log(imgURL)
-      a.href = imgURL;
-      a.download = new Date().toLocaleTimeString();
-      a.click();
-      a.remove();
-      this.webChimeraPlayer.pixelFormat = this.webChimeraPlayer.I420;
-
-      setTimeout(() => {
-        this.snapshotBtn.classList.remove(`${this.config.videoID}-snapshot-btn-shake`);
-      }, 500);
-    }
-  }
   snapshotTakingFromRecord() {
     if (this.webChimeraPlayer.playing) {
       this.snapshotBtn.classList.add(`${this.config.videoID}-snapshot-btn-shake`);
@@ -1520,14 +1483,15 @@ export class IvmsplayerComponent implements OnInit {
 
             // Draw the current frame of video onto canvas.
             ctx.drawImage(video, 0, 0);
-
-            let a = document.createElement("a") as HTMLAnchorElement;
-            a.setAttribute('style', 'display: none;');
-            a.href = canvas.toDataURL('image/png', 1.0);
-            a.download = new Date().toLocaleTimeString();
-            a.click();
-            window.URL.revokeObjectURL(videoURL);
-            a.remove();
+            canvas.toBlob((blob) => {
+              let a = document.createElement("a") as HTMLAnchorElement;
+              a.setAttribute('style', 'display: none;');
+              a.href = URL.createObjectURL(blob);
+              a.download = new Date().toLocaleTimeString();
+              a.click();
+              window.URL.revokeObjectURL(videoURL);
+              a.remove();
+            });
           });
         }, false);
 

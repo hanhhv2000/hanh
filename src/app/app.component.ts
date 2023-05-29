@@ -10,6 +10,9 @@ import { ShareDataService } from './pages/share-data.service';
 import { Subscription } from 'rxjs';
 import { HeaderComponent } from './utilities/header/header.component';
 import { CamStatusManagerService } from './services/cam-status-manager.service';
+// app.component.ts
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+
 declare var onOffFullScreen: Function;
 @Component({
   selector: 'app-root',
@@ -22,6 +25,7 @@ export class AppComponent implements OnInit {
   private subscription: Subscription;
 
   constructor(
+    private breakpointObserver: BreakpointObserver,
     private router: Router,
     private titleService: Title,
     private api: ApiService,
@@ -34,6 +38,17 @@ export class AppComponent implements OnInit {
   async ngOnInit() {
     console.log('App init');
     // this.changeBtn();
+
+    // this.breakpointObserver.observe([
+    //   Breakpoints.XSmall,
+    //   Breakpoints.Small,
+    //   Breakpoints.Medium,
+    //   Breakpoints.Large,
+    //   Breakpoints.XLarge
+    // ]).subscribe(result => {
+    //   console.log(result)
+    // });
+
     this.titleService.setTitle(this.appConfig.appTitle);
     window.nw?.Window?.get().maximize();
 

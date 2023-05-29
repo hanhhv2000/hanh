@@ -111,7 +111,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   private isPlayerInitialized = null
   private playtimeNumber = 0;
   private playtimeCounter = null;
-  private defaultRefreshPlayerTime = 3600000;
+  private defaultRefreshPlayerTime = 10000;
   listOfSVG: string[];
 
 
@@ -183,8 +183,8 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   setDefaultInput() {
     if (this.config.autoPlay == null)
       this.config.autoPlay = false;
-    if (this.config.autoRestart == null)
-      this.config.autoRestart = false
+    // if (this.config.autoRestart == null)
+      this.config.autoRestart = true
     if (this.config.isPTZ == null)
       this.config.isPTZ = false;
     if (this.config.isPlayback == null)
@@ -754,11 +754,10 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       self.canvasAfterReady = this;
     });
     this.html5Video = document.getElementById(`${this.config.videoID}`)
-    // console.log(this.html5Video)
+    this.canvas_display = document.getElementById(`${this.config.videoID}-canvas-wraper-display`);
 
     //For Drawing Rec
     try {
-      this.canvas_display = document.getElementById(`${this.config.videoID}-canvas-wraper-display`);
       this.canvasDisplaylayCTX = this.canvas_display.getContext("2d");
       this.canvas_overlay1 = document.getElementById(`${this.config.videoID}-canvas-wraper-overlay1`) as HTMLCanvasElement
       this.canvas_overlay1.width = this.canvas_display.clientWidth;
@@ -985,12 +984,13 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       clearInterval(this.currentTimeUpdateInterval)
   }
   videoIsPlaying() {
-    this.initCanvasDisplay();
-    // this.resetZoom();
-    // setTimeout(() => {
-    //   this.resetZoom();
-    // }, 500);
-    //console.log('Video is Playing')
+ 
+  }
+  videoStarted()
+  {
+    if(this.config.cutPicture)
+    this.initCanvasDisplay();  
+    
     let self = this;
     if (this.currentTimeUpdateInterval != null)
       clearInterval(this.currentTimeUpdateInterval);
@@ -1016,7 +1016,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         self.isPlayerInitialized = true
       }
 
-      // self.currentFrame = frame
       self.frameRecevingTime = moment().valueOf();
       if (self.config.isPlayback) {
         if (!self.initSetup) {
@@ -1037,7 +1036,10 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         self.playtimeNumber = 0;
       }
       self.playtimeCounter = setInterval(function () {
+        console.log('here')
+
         self.playtimeNumber += 1000;
+        console.log(self.playtimeNumber)
         if (self.playtimeNumber == self.defaultRefreshPlayerTime)
           self.refreshPlayer();
       }, 1000);
@@ -1051,13 +1053,13 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       if (self.frameCheckTimeout != null)
         clearTimeout(self.frameCheckTimeout)
 
-      setTimeout(() => {
-        if (!self.config.isPlayback && self.config.autoRestart)
-          self.checkInterval();
-      }, 10000);
+      // setTimeout(() => {
+       
+      //   if (!self.config.isPlayback && self.config.autoRestart)
+      //     self.checkInterval();
+      // }, 10000);
 
     }, 1000);
-
   }
   videoDoneLoadingMeta() {
     console.log('Meta')
@@ -1089,7 +1091,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       console.log('Kill player chủ động');
       try {
         this.pauseVideo();
-        // this.renderContext.gl.getExtension('WEBGL_lose_context').loseContext();
+        this.canvas.dispose();
         resolve(true)
       } catch (error) {
         console.log(error);
@@ -1113,6 +1115,8 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         this.canvas.pause()
       }
       this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
+
+      if(this.config.cutPicture)
       clearTimeout(this.timeoutForReDrawing);
     }
 
@@ -1125,7 +1129,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   }
   ngOnDestroy() {
     console.log('Player is about to be removed');
-    videojs(this.html5Video).dispose();
+    this.canvas.dispose();
   }
   restartPlayer() {
     this.statusTxt = this.statusConfig.restarting.text
@@ -1213,16 +1217,19 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     canvas.width = videosrc.videoWidth;
     canvas.height = videosrc.videoHeight;
     let context = canvas.getContext('2d');
-    context.drawImage(videosrc, 0, 0, videosrc.videoWidth, videosrc.videoHeight);
-    let a = document.createElement("a") as HTMLAnchorElement;
-    a.setAttribute('style', 'display: none;');
-    a.href = canvas.toDataURL('image/png', 1.0);
-    a.download = new Date().toLocaleTimeString();
-    a.click();
-    a.remove();
-    setTimeout(() => {
-      this.canvasAfterReady.play()
-    }, 2000);
+    context.drawImage(videosrc, 0, 0, canvas.width, canvas.height);
+
+    canvas.toBlob((blob) => {
+      let a = document.createElement("a") as HTMLAnchorElement;
+      a.setAttribute('style', 'display: none;');
+      a.href = URL.createObjectURL(blob);
+      a.download = new Date().toLocaleTimeString();
+      a.click();
+      a.remove();
+      setTimeout(() => { 
+        this.canvasAfterReady.play()
+      }, 2000);
+    });
   }
 
   changeImgSource(event, newSrc) {
