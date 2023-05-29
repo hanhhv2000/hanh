@@ -183,7 +183,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   setDefaultInput() {
     if (this.config.autoPlay == null)
       this.config.autoPlay = false;
-    // if (this.config.autoRestart == null)
+    if (this.config.autoRestart == null)
       this.config.autoRestart = true
     if (this.config.isPTZ == null)
       this.config.isPTZ = false;
