@@ -139,7 +139,7 @@ export class IvmsplayerComponent implements OnInit {
   private isPlayerInitialized = null
   private playtimeNumber = 0;
   private playtimeCounter = null;
-  private defaultRefreshPlayerTime = 3600000;
+  private defaultRefreshPlayerTime = 3600;
   // luong = false;
 
   constructor(public appConfig: AppConfigService, private el: ElementRef,

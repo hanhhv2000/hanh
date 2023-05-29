@@ -77,7 +77,7 @@
       <img src="../../../assets/imgs/nocam.gif" (error)="changeImgSource($event, 'assets/imgs/nocam.gif')" />
     </div>
     <video [hidden]="config.cutPicture" (loadedmetadata)="videoDoneLoadingMeta()" (ended)="videoEnded()"
-      (pause)="videoPaused()" (playing)="videoIsPlaying()" (play)="videoStarted()" [id]="config.videoID" class="video-js"
+      (pause)="videoPaused()" (playing)="videoIsPlaying()" (play)="videoStarted()" (error)="videoError()" [id]="config.videoID" class="video-js"
       data-setup='{"controls": false, "autoplay": false, "preload": "metadata", "fluid": true}'>
       <source [src]="config.url" />
       <p class="vjs-no-js">

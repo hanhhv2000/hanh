@@ -111,7 +111,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   private isPlayerInitialized = null
   private playtimeNumber = 0;
   private playtimeCounter = null;
-  private defaultRefreshPlayerTime = 10000;
+  private defaultRefreshPlayerTime = 3600;
   listOfSVG: string[];
 
 
@@ -972,6 +972,11 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       self.currentTime = 0;
       self.fpsCounter = 0;
     }
+    else if(!this.playerStopIntentionally)
+    {
+      //Video ended event without being a playback
+      this.restartPlayer();
+    }
   }
   videoPaused() {
     let self = this;
@@ -984,17 +989,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       clearInterval(this.currentTimeUpdateInterval)
   }
   videoIsPlaying() {
- 
-  }
-  videoStarted()
-  {
-    if(this.config.cutPicture)
-    this.initCanvasDisplay();  
-    
-    let self = this;
-    if (this.currentTimeUpdateInterval != null)
-      clearInterval(this.currentTimeUpdateInterval);
-
+    let self=this;
     this.currentTimeUpdateInterval = setInterval(function () {
       try {
         if (self.config.isPlayback) {
@@ -1009,11 +1004,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         }
       } catch (error) {
 
-      }
-
-      if (self.isPlayerInitialized == null) {
-        self.playerPlaceholder.style.visibility = "hidden";
-        self.isPlayerInitialized = true
       }
 
       self.frameRecevingTime = moment().valueOf();
@@ -1031,39 +1021,53 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         self.updateProgress();
       }
 
-      if (self.playtimeCounter != null && !self.config.isPlayback) {
-        clearInterval(self.playtimeCounter);
-        self.playtimeNumber = 0;
-      }
-      self.playtimeCounter = setInterval(function () {
-        console.log('here')
-
-        self.playtimeNumber += 1000;
-        console.log(self.playtimeNumber)
-        if (self.playtimeNumber == self.defaultRefreshPlayerTime)
-          self.refreshPlayer();
-      }, 1000);
-
-      self.zone.run(() => {
-        self.statusTxt = self.statusConfig.running.text
-        self.changeStatusIconColor('running')
-      });
-      self.currentFrame = null;
-      self.previousFrame = null;
-      if (self.frameCheckTimeout != null)
-        clearTimeout(self.frameCheckTimeout)
-
-      // setTimeout(() => {
-       
-      //   if (!self.config.isPlayback && self.config.autoRestart)
-      //     self.checkInterval();
-      // }, 10000);
-
     }, 1000);
+  }
+  videoStarted()
+  {
+    if(this.config.cutPicture)
+    this.initCanvasDisplay();
+    
+    let self = this;
+    if (this.currentTimeUpdateInterval != null)
+      clearInterval(this.currentTimeUpdateInterval);
+
+    if (self.isPlayerInitialized == null) {
+        self.playerPlaceholder.style.visibility = "hidden";
+        self.isPlayerInitialized = true
+    }
+
+    if (self.playtimeCounter != null && !self.config.isPlayback) {
+      clearInterval(self.playtimeCounter);
+      self.playtimeNumber = 0;
+    }
+
+    self.playtimeCounter = setInterval(function () {
+      // console.log('here')
+      self.playtimeNumber += 1000;
+      if (self.playtimeNumber == self.defaultRefreshPlayerTime)
+        self.refreshPlayer();
+    }, 1000);
+
+    if (self.frameCheckTimeout != null)
+    clearTimeout(self.frameCheckTimeout)
+
+    
+    self.zone.run(() => {
+      self.statusTxt = self.statusConfig.running.text
+      self.changeStatusIconColor('running')
+    });
+
   }
   videoDoneLoadingMeta() {
     console.log('Meta')
     console.log(this.canvasAfterReady.duration())
+  }
+  videoError()
+  {
+    setTimeout(() => {
+      this.restartPlayer();
+    }, 1500);
   }
   playVideo() {
     if (this.canvas.paused()) {
