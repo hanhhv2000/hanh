@@ -5,7 +5,7 @@ import { ICameraInfo } from '../interfaces/camera-info';
 import { AppConfigService } from './app-config.service';
 import { AuthService } from './auth.service';
 
-const DEFAULT_REQUEST_TIMEOUT = 20000; // 20 seconds
+const DEFAULT_REQUEST_TIMEOUT = 40000; // 20 seconds
 
 @Injectable({
   providedIn: 'root'
@@ -79,6 +79,13 @@ export class ApiService {
     start: '/recording/start',
     stop: '/recording/stop',
     restart: '/recording/restart',
+  };
+  private rtspUrls = {
+    activate: '/rtsp/activate',
+    deactivate: '/rtsp/deactivate',
+    start: '/rtsp/start',
+    stop: '/rtsp/stop',
+    restart: '/rtsp/restart',
   };
 
   private roleUrls = {
@@ -708,6 +715,57 @@ export class ApiService {
     return result.data;
   }
 
+  // ---------------------------------------- RTSP APIS ----------------------------------------
+
+
+  public async activateRtsp(cameraId: string, recordType: string) {
+    const data = {
+      cameraId,
+      recordType
+
+    };
+    const result = await this.post(this.rtspUrls.activate, data);
+
+    return result.data;
+  }
+
+  public async deactivateRtsp(cameraId: string) {
+    const data = {
+      cameraId,
+    };
+    const result = await this.post(this.rtspUrls.deactivate, data);
+
+    return result.data;
+  }
+
+  public async startRtsp(cameraId: string, interval?: number, output?: string) {
+    const data = {
+      cameraId,
+      interval,
+      output,
+    };
+    const result = await this.post(this.rtspUrls.start, data);
+
+    return result.data;
+  }
+
+  public async stopRtsp(cameraId: string) {
+    const data = {
+      cameraId,
+    };
+    const result = await this.post(this.rtspUrls.stop, data);
+
+    return result.data;
+  }
+
+  public async restartRtsp(cameraId: string) {
+    const data = {
+      cameraId,
+    };
+    const result = await this.post(this.rtspUrls.restart, data);
+
+    return result.data;
+  }
 
   //------------------------------------------ UNITS APIS------------------------------------------
   public async getAllOrg() {

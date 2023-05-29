@@ -236,7 +236,7 @@ export class BandoComponent implements OnInit {
     let arrTam: any = [];
     if (item.length > 0) {
       for (let i = 0; i < item.length; ++i) {
-        let tam = item[i].output.hls.config.codec;
+        let tam = item[i].output.hls.enable == 0 ? '' : item[i].output.hls.config.codec;
         if (tam == 'H264') {
           arrTam.push(item[i]);
         }

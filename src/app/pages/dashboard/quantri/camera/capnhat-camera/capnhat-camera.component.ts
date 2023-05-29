@@ -697,7 +697,7 @@ export class CapnhatCameraComponent implements OnInit {
     dialogRef.afterClosed().subscribe(result => {
       const tam = result.data;
       // setTimeout(() => {
-      console.log(tam);
+      //  console.log(tam);
       // }, 500);
       let res = tam.address.residential == null ? '' : tam.address.residential + ', ';
       let duong = tam.address.road == null ? '' : this.convertDuong(tam.address.road) + ', ';

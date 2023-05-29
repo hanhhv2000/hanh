@@ -481,10 +481,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         tapToDismiss: true
       });
     } else {
-      // this.sharedData.dashboard = [];
-      // this.sharedData.rows = 0;
-      // this.sharedData.cols = 0;
-      // this.sharedData.playerConfig = [];
       this.options.maxCols = 2;
       this.options.maxRows = 2;
       this.dashboard = [
@@ -505,17 +501,8 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.ser.transferData('Live', true);
       this.changedOptions();
       this.ser.transferData('statusT', false);
-      // let dashboard = [
-      //   { cols: 1, rows: 1, y: 0, x: 0 },
-      //   { cols: 1, rows: 1, y: 0, x: 1 },
-      //   { cols: 1, rows: 1, y: 1, x: 0 },
-      //   { cols: 1, rows: 1, y: 1, x: 1 }
-      // ];
-      // this.sharedData.dashboard = this.dashboard;
-      // this.sharedData.cols = this.options.maxCols;
-      // this.sharedData.rows = this.options.maxRows;
-      // console.log(this.dashboard)
-      console.log('sharedData', this.sharedData)
+
+      // console.log('sharedData', this.sharedData)
     }
   }
   GridData(datashare: share_layoutConfigCam) {
@@ -540,9 +527,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         this.statusLuong = Array(this.dashboard.length).fill('');
         // }
         this.changedOptions();
-        // if (this.chkItemArrEmpty(datashare.playerConfig)) {
-        // setTimeout(() => {
-        //     console.log(datashare.playerConfig);
         for (let j = 0; j < datashare.playerConfig.length; j++) {
           this.getCameraById(datashare.playerConfig[j].videoID).then(data => {
             this.luong[j] = data.subChannel ? true : false;
@@ -787,6 +771,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   runPlayerMode(s: string, idx, data) {
     this.rmClick(idx);
+    // console.log('data', data)
     setTimeout(() => {
       this.addCameraId(data, idx, s);
     }, 200);
@@ -826,12 +811,13 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.modeluong = item.subChannel ? '1' : '0';
       this.dichvu = '0'; //dịch vụ HLS
       this.addCameraId(item, target.idx, 'hls');
-      console.log(item);
+      //  console.log(item);
       // }
     }
   }
 
   addCameraId(item, index, d) {
+    console.log(item)
     this.luong[index] = item.subChannel ? true : false;
     this.statusLuong[index] = this.luong[index] == true ? 'phu' : 'chinh';
     this.option[index] = d;
@@ -861,6 +847,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         return 'ws';
   }
   addItemAll(item, d, index) {
+    // console.log(item);
     this.dataPlayer[index] = item;
     this.checkModel(item, index);
     setTimeout(() => {
@@ -917,7 +904,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   addItem(item, index, model) {
     let optionsCam = this.chonLuong(item, index, model);
-    //  console.log(optionsCam);
+    // console.log(this.dataPlayer);
     if (optionsCam.infor == '') {
       if (this.isNewItem(item) === true) {
         if (this.playerConfig[index] === '') {
@@ -935,6 +922,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     }
   }
   inputConfigCamera(item, optionsCam, index) {
+    //  console.log('item', item)
     return {
       url: optionsCam.url_link,
       videoID: item.cameraId,      //api/cameras/all?orgId=superorg
@@ -1090,7 +1078,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.option[index] = '';
       this.statusModel[index] = '';
       this.luong[index] = '';
-      this.sharedData.playerConfig = this.playerConfig;
+      //  this.sharedData.playerConfig = this.playerConfig;
       // this.dichvu = '0';
       this.ser.transferData('playersStatus', this.dataPlayer);
     }
@@ -1204,6 +1192,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     this.addItem(item, index, d);
   }
   onEventDichVu(e, id) {
+    console.log(e)
     switch (e) {
       case 'rtsp':
         // this.dichvu = '1';
@@ -1212,6 +1201,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       case 'mjpeg':
         // setTimeout(() => {
         //  this.dichvu = '2';
+        //console.log(this.dataPlayer)
         this.runPlayerMode('mjpeg', id, this.dataPlayer[id]);
         // }, 400);
         break;

@@ -106,20 +106,20 @@
               <cds-icon shape="shield-x" solid></cds-icon> Hủy
             </button>
           </div>
-          <!-- 
+
           <div class="service-block" [ngClass]="getServiceBlockColorClass('rtsp')">
             <label><u>Rtsp</u></label>
             <span class="service-status">{{(selectedCamera.output.rtsp?.enable === 1 &&
               selectedCamera.output.rtsp?.status === 1) ? 'Đã kích hoạt' : 'Chưa kích hoạt'}}</span>
             <button type="button" class="btn btn-sm" (click)="activateService('rtsp')"
-              *ngIf="selectedCamera.output.rtsp?.enable === 0 || selectedCamera.output.rtsp?.status === 2">
+              *ngIf="selectedCamera.output.rtsp?.enable === 0 || selectedCamera.output.rtsp?.status === 3">
               <cds-icon shape="shield-check" solid></cds-icon> Kích hoạt
             </button>
             <button type="button" class="btn btn-sm" (click)="deactivateService('rtsp')"
-              *ngIf="selectedCamera.output.rtsp?.enable && selectedCamera.output.rtsp?.status !== 2">
+              *ngIf="selectedCamera.output.rtsp?.enable && selectedCamera.output.rtsp?.status !== 3">
               <cds-icon shape="shield-x" solid></cds-icon> Hủy
             </button>
-          </div> -->
+          </div>
 
           <div class="service-block" [ngClass]="getServiceBlockColorClass('ws')">
             <label><u>WebSocket</u></label>
@@ -228,15 +228,15 @@
           </select>
         </clr-input-container>
       </div>
-      <!-- <div class="clr-row" style="height: 65px;" *ngIf="rtspdisable">
+      <div class="clr-row" style="height: 65px;" *ngIf="rtspdisable">
         <clr-input-container class="clr-col-12 clr-col-md-12">
           <label for="RestreamTypeRtsp">RestreamType</label>
           <select clrInput name="RestreamTypeRtsp" formControlName="RestreamTypeRtsp">
-            <option *ngFor="let item of RtspRestreamTypes; let i = index" [value]="item.id">
-              {{item.value}}
+            <option *ngFor="let item of RtspRestreamTypes; let i = index" [value]="item.restream">
+              {{item.restream}}
           </select>
         </clr-input-container>
-      </div> -->
+      </div>
       <div class="clr-row" style="height: 65px;" *ngIf="webDisable">
         <clr-input-container class="clr-col-12 clr-col-md-12">
           <label for="codecOutWeb">Codec</label>

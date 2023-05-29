@@ -119,7 +119,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     // let t :any =[];
     this.getMeta();
     const result = await this.api.getAllCameras(false);
-    console.log(result)
+    //   console.log(result)
     if (result.code === 1) {
       let cameras: any = []; //= result.data;
       if (!this.globalApp.isApp)
@@ -144,10 +144,12 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     // console.log(this.cameraOnboard);
   }
   checkIsPlayer(item: any) {
+    console.log(item);
     let arrTam: any = [];
     if (item.length > 0) {
       for (let i = 0; i < item.length; ++i) {
-        let tam = item[i].output.hls.config.codec;
+        // console.log(item[i].output.hls.config.codec);
+        let tam = item[i].output.hls.enable == 0 ? '' : item[i].output.hls.config.codec;
         if (tam == 'H264') {
           arrTam.push(item[i]);
         }
@@ -221,7 +223,8 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       this.rateOutFile = this.RecordingFPSs[0];
       this.sizeOutFile = this.RecordingResolutions[0];
       this.sizeOutMjpeg = this.MjpegResolutions[0];
-
+      this.RtspRestreamTypes = this.RtspRestreamTypes[0];
+      console.log(this.RtspRestreamTypes);
     }
     catch (err) {
       console.log(err);
@@ -338,13 +341,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     switch (serviceName) {
       case 'hls':
         this.onActive(this.selectedCamera, 'hls');
-        // try {
-        //   await this.api.activateHls(this.selectedCamera.cameraId, this.selectedCamera.output.hls.config.codec, this.selectedCamera.output.hls.config.restreamType);
-        //   await this.refreshCamera(this.selectedCamera.cameraId);
-        //   this.toastr.success('Kích hoạt dịch vụ HLS streaming thành công');
-        // } catch {
-        //   this.toastr.error('Không kích hoạt được dịch vụ HLS streaming', 'Lỗi');
-        // }
         break;
       case 'recording':
         // this.mode = 'file';
@@ -354,6 +350,17 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       case 'mjpeg':
         //   this.mode = 'mjpeg';
         this.onActive(this.selectedCamera, 'mjpeg');
+        // try {
+        //   await this.api.activateMjpeg(this.selectedCamera.cameraId, this.selectedCamera.output.mjpeg.config.size);
+        //   await this.refreshCamera(this.selectedCamera.cameraId);
+        //   this.toastr.success('Kích hoạt dịch vụ mjpeg thành công');
+        // } catch {
+        //   this.toastr.error('Không kích hoạt được dịch vụ mjpeg', 'Lỗi');
+        // }
+        break;
+      case 'rtsp':
+        //   this.mode = 'mjpeg';
+        this.onActive(this.selectedCamera, 'rtsp');
         // try {
         //   await this.api.activateMjpeg(this.selectedCamera.cameraId, this.selectedCamera.output.mjpeg.config.size);
         //   await this.refreshCamera(this.selectedCamera.cameraId);
@@ -451,14 +458,24 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     this.modalHls = false;
   }
   async onActiveRtsp(cam: any) {
-    // try {
-    //   await this.api.ac(this.selectedCamera.cameraId, cam.size);
-    //   await this.refreshCamera(this.selectedCamera.cameraId);
-    //   this.toastr.success('Kích hoạt dịch vụ mjpeg thành công');
-    // } catch {
-    //   this.toastr.error('Không kích hoạt được dịch vụ mjpeg', 'Lỗi');
-    // }
-    // this.modalHls = false;
+    if (cam.restreamType === '') {
+      this.toastr.info('Chưa nhập thông số để kích hoạt!');
+      this.modalHls = true;
+    }
+    else {
+      try {
+        let res = await this.api.activateRtsp(this.selectedCamera.cameraId, cam.restreamType);
+        if (res.code == 1) {
+          await this.refreshCamera(this.selectedCamera.cameraId);
+          this.toastr.success('Kích hoạt dịch vụ rtsp thành công');
+        }
+        else
+          this.toastr.warning('Kích hoạt rtsp không thành công');
+      } catch {
+        this.toastr.error('Không kích hoạt được dịch vụ rtsp', 'Lỗi');
+      }
+      this.modalHls = false;
+    }
   }
   async deactivateService(serviceName: ServiceName) {
     switch (serviceName) {
@@ -570,10 +587,10 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         // this.mjpegDisable = true;
         this.titleActive = 'Kích hoạt mjpeg';
         break;
-      // case 'rtsp':
-      //   // this.rtspDisable = true;
-      //   this.titleActive = 'Kích hoạt rtsp';
-      //   break;
+      case 'rtsp':
+        // this.rtspDisable = true;
+        this.titleActive = 'Kích hoạt rtsp';
+        break;
       default:
         // this.hlsDisable = true;
         this.titleActive = 'Kích hoạt HLS';
@@ -604,7 +621,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         this.hlsDisable = false;
         this.mjpegDisable = false;
         this.webDisable = false
-        // this.rtspdisable = false;
+        this.rtspdisable = false;
         break;
       case 'ws':
         this.webDisable = true;
@@ -612,7 +629,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         this.hlsDisable = false;
         this.fileDisable = false;
         this.mjpegDisable = false;
-        //   this.rtspdisable = false;
+        this.rtspdisable = false;
         break;
       case 'mjpeg':
         this.mjpegDisable = true;
@@ -627,15 +644,15 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         this.webDisable = false;
         this.mjpegDisable = false;
         this.fileDisable = false;
-        //  this.rtspdisable = false;
+        this.rtspdisable = false;
         break;
-      //   case 'rtsp':
-      //     this.hlsDisable = false;
-      //     this.webDisable = false;
-      //     this.mjpegDisable = false;
-      //     this.fileDisable = false;
-      //  //   this.rtspdisable = true;
-      //     break;
+      case 'rtsp':
+        this.hlsDisable = false;
+        this.webDisable = false;
+        this.mjpegDisable = false;
+        this.fileDisable = false;
+        this.rtspdisable = true;
+        break;
     }
   }
   setData() {
@@ -666,10 +683,10 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     else if (this.webDisable) {
       this.onActiveWs(tam);
     }
-    // else if (this.rtspdisable) {
-    //   tam = { restreamType: this.cameraForm.controls.RestreamTypeRtsp.value }
-    //   this.onActiveRtsp(tam);
-    // }
+    else if (this.rtspdisable) {
+      tam = { restreamType: this.cameraForm.controls.RestreamTypeRtsp.value }
+      this.onActiveRtsp(tam);
+    }
     // console.log(tam);
     // this.TheResult.push(tam);
   }

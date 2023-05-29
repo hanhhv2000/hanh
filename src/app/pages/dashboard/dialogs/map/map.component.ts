@@ -61,14 +61,14 @@ export class MapComponent implements OnInit {
 
   ngOnInit(): void {
     const temp = this.content.data;
-    console.log(temp);
+    //console.log(temp);
     this.GridDefault();
 
     // this.option[0] = 'hls';
     this.modeluong = temp.subChannel ? '1' : '0';
     this.dichvu = '0'; //dịch vụ HLS
     this.addCameraId(temp, 0, 'hls');
-    console.log(this.isMode(this.option[0], 0));
+    //console.log(this.isMode(this.option[0], 0));
     this.ten = temp.cameraDescription;
     this.address = temp.address;
     this.services = temp.serviceIds.toString();
