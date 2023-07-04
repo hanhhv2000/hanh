@@ -7,5 +7,6 @@
   "customerName": "VNPT IT2",
   "primaryColor": "#FF6347",
   "isProd": false,
-  "isApp": true
+  "isApp": true,
+  "coreVer": 2
 }

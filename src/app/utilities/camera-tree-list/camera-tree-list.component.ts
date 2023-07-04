@@ -119,7 +119,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     // let t :any =[];
     this.getMeta();
     const result = await this.api.getAllCameras(false);
-    //   console.log(result)
+    //  console.log(result)
     if (result.code === 1) {
       let cameras: any = []; //= result.data;
       if (!this.globalApp.isApp)
@@ -136,7 +136,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
           expanded: false,
         });
       });
-      //  console.log(cameras);
+      // console.log(cameras);
     }
     this.subscription = this.ser.subscribe('playersStatus', d => {
       this.cameraOnboard = d;
@@ -224,7 +224,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       this.sizeOutFile = this.RecordingResolutions[0];
       this.sizeOutMjpeg = this.MjpegResolutions[0];
       this.RtspRestreamTypes = this.RtspRestreamTypes[0];
-      console.log(this.RtspRestreamTypes);
+      // console.log(this.RtspRestreamTypes);
     }
     catch (err) {
       console.log(err);

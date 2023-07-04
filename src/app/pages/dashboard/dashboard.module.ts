@@ -56,6 +56,7 @@ import { LogchitietComponent } from './quantri/log/logchitiet/logchitiet.compone
 import { TestComponent } from './quantri/test/test.component';
 import { MapComponent } from './dialogs/map/map.component';
 import { BandoComponent } from './bando/bando.component';
+import { Camera2Component } from './quantri/camera2/camera2.component';
 //import { PresetPopupComponent } from '../preset-popup/preset-popup.component';
 //registerLocaleData(localeFr);
 registerLocaleData(localVi);
@@ -101,6 +102,7 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     TestComponent,
     MapComponent,
     BandoComponent,
+    Camera2Component,
     // PresetPopupComponent
   ],
   imports: [

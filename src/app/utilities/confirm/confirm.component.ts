@@ -46,11 +46,11 @@ export class ConfirmComponent implements OnInit {
     if (lst.Id !== '') {
       this.ten = lst.Name;
       this.IdLayout = lst.Id;
-      this.title = 'Sửa favorite layout';
+      this.title = 'Sửa preset layout';
       this.shapeTitle = 'wrench';
     }
     else {
-      this.title = 'Thêm favorite layout';
+      this.title = 'Thêm preset layout';
       this.ten = '';
       this.shapeTitle = 'plus-circle'
     }

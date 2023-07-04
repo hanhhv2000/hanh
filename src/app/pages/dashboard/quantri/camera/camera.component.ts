@@ -6,6 +6,8 @@ import { AuthService } from 'src/app/services/auth.service';
 import { XacnhanComponent } from 'src/app/utilities/modal/xacnhan/xacnhan.component';
 import { CapnhatCameraComponent } from './capnhat-camera/capnhat-camera.component';
 import { ChonComponent } from './chon/chon.component';
+import { AppConfigService } from 'src/app/services/app-config.service';
+import { Camera2Component } from '../camera2/camera2.component';
 
 @Component({
   selector: 'app-camera',
@@ -28,7 +30,7 @@ export class CameraComponent implements OnInit {
   cameraList: any = [];
   server: any = [];
   orgList: any = [];
-  constructor(private auth: AuthService, private ser: ShareDataService, private api: ApiService, private _clrDialogService: ClrDialogService) { }
+  constructor(private auth: AuthService, private globalApp: AppConfigService, private ser: ShareDataService, private api: ApiService, private _clrDialogService: ClrDialogService) { }
 
   ngOnInit(): void {
 
@@ -203,6 +205,7 @@ export class CameraComponent implements OnInit {
     // });
   }
   onAdd() {
+    let core = this.globalApp.coreVer;
     if (this.chkVaitroQuyen('cam_create')) {
       let tam = {
         title: 'Thêm mới camera',
@@ -216,7 +219,10 @@ export class CameraComponent implements OnInit {
         org: this.orgList
 
       }
-      this.openDialog(CapnhatCameraComponent, tam);
+      if (core === 1)
+        this.openDialog(CapnhatCameraComponent, tam);
+      else
+        this.openDialog(Camera2Component, tam);
     } else
       this.ser.showWarn('Chưa được cấp quyền cập nhật camera!');
   }

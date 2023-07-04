@@ -78,7 +78,8 @@ export class DonviComponent implements OnInit {
       if (res.code === 1) {
         this.ser.showSuccess('Xóa thành công đơn vị: ' + orgId);
         this.refresh_Org();
-      }
+      } else
+        this.ser.showWarn('Lỗi: ' + res.msg);
     }
     catch (e) {
       this.ser.showError('Lỗi: ' + e);

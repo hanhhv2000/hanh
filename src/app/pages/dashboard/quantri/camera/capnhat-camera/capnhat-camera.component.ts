@@ -291,7 +291,7 @@ export class CapnhatCameraComponent implements OnInit {
     this.signUpForm.controls.Ma.setValue(d.cameraId);
     this.signUpForm.controls.Ten.setValue(d.cameraDescription);
     // let group: any = this.nhomCamera.filter(a => a.camGroupId == d.camGroupId);
-    //console.log(d);
+    console.log(d);
     this.signUpForm.controls.Nhom.setValue(d.camGroupId);
     this.signUpForm.controls.Server.setValue(d.serverId);
     this.signUpForm.controls.donVi.setValue(d.organizationIds);
@@ -444,7 +444,7 @@ export class CapnhatCameraComponent implements OnInit {
             interval: this.signUpForm.controls.interval.value > 0 ? parseInt(this.signUpForm.controls.interval.value) : 300,           // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
             rate: this.signUpForm.controls.rateOutFile.value,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
             size: this.signUpForm.controls.sizeOutFile.value,
-            fileType: this.signUpForm.controls.typeOutFile.value,                // loại file, tạm thời chưa có tác dụng, mặc định = "mp4"
+            fileType: this.signUpForm.controls.typeOutFile.value == 0 ? 'mp4' : '',                // loại file, tạm thời chưa có tác dụng, mặc định = "mp4"
             recordType: this.signUpForm.controls.restreamFILE.value,
           }
         },
@@ -502,7 +502,8 @@ export class CapnhatCameraComponent implements OnInit {
             // this.ser.transferData('InsertCamera', 'true');
           }
           else {
-            this.ser.showWarn('Tạo mới camera không thành công!');
+
+            this.ser.showWarn('Tạo mới camera không thành công! ' + res.msg);
             this.modal = true;
           }
         }
@@ -514,6 +515,7 @@ export class CapnhatCameraComponent implements OnInit {
             this.dialogRef.close({ data: true })
           }
           else {
+            console.log(res)
             this.ser.showWarn('Cập nhật camera không thành công!');
             this.modal = true;
           }
@@ -558,6 +560,7 @@ export class CapnhatCameraComponent implements OnInit {
   checkFILE() {
     if (this.signUpForm.controls.checkFILE.value == true) {
       this.fileDisable = true;
+      this.signUpForm.controls.typeOutFile.setValue(0);
     }
     else {
       this.fileDisable = false;

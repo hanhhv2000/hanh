@@ -100,12 +100,10 @@ export class CapnhatQuyenComponent implements OnInit {
           res = await this.api.createPermission(maQuyen, tenQuyen, api, kieu);
           if (res.code === 1) {
             this.ser.showSuccess('Thêm mới thành công!');
-            // this.modal = false;
-            // this.ser.transferData('InsertQuyen', true);
             this._clrDialogService.close({ data: true });
           }
           else {
-            this.ser.showWarn('Thêm mới không thành công ' + res.msg);
+            this.ser.showWarn('Thêm mới không thành công; ' + res.msg);
             this.modal = true;
           }
 
@@ -119,7 +117,7 @@ export class CapnhatQuyenComponent implements OnInit {
 
           }
           else {
-            this.ser.showWarn('Cập nhật không thành công ' + res.msg);
+            this.ser.showWarn('Cập nhật không thành công; ' + res.msg);
             this.modal = true;
           }
         }
