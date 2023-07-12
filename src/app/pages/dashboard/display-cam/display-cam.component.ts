@@ -109,7 +109,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     private dialog: DialogService,
     private ccid: CamStatusManagerService,
     private _clrDialogService: ClrDialogService,
-    private router: Router
+    // private router: Router
   ) {
 
     this.config = {
@@ -362,9 +362,9 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   ReceiveData() {
     this.subscription = this.ser.subscribe('Layout', msg => {
-      console.log(msg);
-      this.ccid.listOfCurrentCCID = [];
-      this.ccid.queueOfRestartingCCID = [];
+      //  console.log(msg);
+      // this.ccid.listOfCurrentCCID = [];
+      // this.ccid.queueOfRestartingCCID = [];
       this.sharedData = msg
       if (this.interval) {
         this.toast.info('Đang chạy tuần tự, để thực hiện việc này vui lòng tắt chạy tuần tự !', 'Thông báo', {
@@ -501,8 +501,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.ser.transferData('Live', true);
       this.changedOptions();
       this.ser.transferData('statusT', false);
-
-      // console.log('sharedData', this.sharedData)
     }
   }
   GridData(datashare: share_layoutConfigCam) {
@@ -555,7 +553,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         reject(false);
         // resolve(true);
       }
-      //   console.log(this.playerConfig, datashare.playerConfig);
     })
   }
   async getCameraById(Id: string) {

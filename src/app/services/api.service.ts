@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import axios from 'axios';
 import { sha256 } from 'js-sha256';
-import { ICameraInfo } from '../interfaces/camera-info';
+import { CameraInfo2, ICameraInfo } from '../interfaces/camera-info';
 import { AppConfigService } from './app-config.service';
 import { AuthService } from './auth.service';
 
@@ -33,6 +33,13 @@ export class ApiService {
     commonById: '/camera-group/{1}',
     getAll: '/camera-groups',
     assignCamerasToGroup: '/camera-group/{1}/cameras',
+  };
+  private cameraCore2Urls = {
+    common: '/v2/cameras',
+    commonById: '/v2/cameras/{1}',
+    // commonByOrg: '/v2/cameras?orgId={1}',
+    getAllWithoutServicesStatus: '/v2/cameras/all',
+    getStatus: '/v2/cameras/status',
   };
 
   private favoriteUrls = {
@@ -309,6 +316,26 @@ export class ApiService {
     const url = this.generateUrlWithParams(this.cameraGroupUrls.commonById, groupId);
     const result = await this.delete(url);
 
+    return result.data;
+  }
+  // ---------------------------------------- CAMERA CORE2 ----------------------------------------
+
+  public async create_Camera(cameraInfo: CameraInfo2) {
+    const result = await this.post(this.cameraCore2Urls.common, cameraInfo);
+    return result.data;
+  }
+
+  public async getAll_Cameras() {
+    const orgId = this.auth.userInfo.orgId;
+    // tree: asTree ? 1 : undefined,
+    //};
+    const result = await this.get(this.cameraCore2Urls.common + '?orgId=' + orgId);
+
+    return result.data;
+  }
+  public async getCameraBy_Id(cameraId: string) {
+    const url = this.generateUrlWithParams(this.cameraUrls.commonById, cameraId);
+    const result = await this.get(url);
     return result.data;
   }
 

@@ -43,7 +43,7 @@ export class SidebarCamComponent implements OnInit {
       if (data) {
         setTimeout(() => {
           this.refreshFavorite();
-        }, 300);
+        }, 400);
 
       }
     })
@@ -67,7 +67,7 @@ export class SidebarCamComponent implements OnInit {
     return new Promise(async resolve => {
       try {
         const res = await this.api.getAllFavorites();
-        // console.log(res)
+        console.log(res)
         if (res.code === 1 && res.data.length > 0) {
           res.data.forEach(d => {
             let tam = new share_layoutConfigCam();
@@ -115,11 +115,7 @@ export class SidebarCamComponent implements OnInit {
       }
     }
     this.username.sort((a, b) => (a.Name > b.Name) ? 1 : ((b.Name > a.Name) ? -1 : 0));
-    // console.log(this.username.sort());
-    // setTimeout(() => {
-    //   this.refreshbutton();
-    // }, 200);
-    // console.log(this.username)
+
   }
   refreshbutton() {
     const btn_group = document.getElementsByTagName("CLR-BUTTON-GROUP");

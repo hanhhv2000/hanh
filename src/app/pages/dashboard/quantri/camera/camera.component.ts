@@ -30,14 +30,23 @@ export class CameraComponent implements OnInit {
   cameraList: any = [];
   server: any = [];
   orgList: any = [];
+  core: number;
   constructor(private auth: AuthService, private globalApp: AppConfigService, private ser: ShareDataService, private api: ApiService, private _clrDialogService: ClrDialogService) { }
 
   ngOnInit(): void {
-
+    this.core = this.globalApp.coreVer;
+    // if (this.core == 1) {
     this.GetGroupCameraName();
-    this.GetAllCameras();
+    this.GetAll_Cameras();
     this.getOrg();
     this.getServer();
+    // }
+    // else {
+    //   this.GetGroupCameraName();
+    //   this.GetAll_Cameras();
+    //   this.getOrg();
+    //   this.getServer();
+    // }
     //  console.log(this.auth.userRoles)
   }
   async GetAllCameras() {
@@ -45,7 +54,7 @@ export class CameraComponent implements OnInit {
     // if()
     try {
       const res = await this.api.getAllCameras(false);
-      // console.log(res.data);
+      console.log(res.data);
       if (res.code == 1) {
         this.cameraList = res.data
         res.data.forEach(d => {
@@ -78,6 +87,51 @@ export class CameraComponent implements OnInit {
             this.cameraName.push(tam);
           });
         });
+        // console.log(this.cameraName);
+      }
+    } catch (e) {
+      this.ser.showError(e);
+
+    }
+  }
+  async GetAll_Cameras() {
+    this.cameraName = [];
+    // if()
+    try {
+      const res = await this.api.getAll_Cameras();
+      console.log(res.data);
+      if (res.code == 1) {
+        this.cameraList = res.data
+        // res.data.forEach(d => {
+        //   let grpName: any
+        //   this.GetGroupCameraName().then(x => {
+        //     grpName = this.groupCamera.find(a => a.camGroupId = d.groupId).camGroupName;
+
+        //     let tam = {
+        //       cameraId: d.cameraId,
+        //       name: d.name,
+        //       brand: d.brand,
+        //       long: d.long,
+        //       lat: d.lat,
+        //       address: d.address,
+        //       cameraDescription: d.cameraDescription,
+        //       camGroupId: d.camGroupId,
+        //       createdOn: d.createdOn,
+        //       organizationIds: d.organizationIds[0],
+        //       serverId: d.serverId,
+        //       serviceIds: d.serviceIds,
+        //       groupId: d.groupId,
+        //       groupCamName: grpName,
+        //       tag: d.tag,
+        //       output: d.output,
+        //       input: d.input,
+        //       enabledPtz: d.enabledPtz,
+        //       ptz: d.ptz,
+        //       subChannel: d.subChannel
+        //     }
+        //     this.cameraName.push(tam);
+        //   });
+        // });
         // console.log(this.cameraName);
       }
     } catch (e) {
@@ -186,6 +240,7 @@ export class CameraComponent implements OnInit {
   }
 
   onEdit(e) {
+    //let core = this.globalApp.coreVer;
     if (this.chkVaitroQuyen('cam_update')) {
       // console.log(e);
       let tam = {
@@ -196,16 +251,21 @@ export class CameraComponent implements OnInit {
         shapeTitle: 'wrench',
         groupCamera: this.groupCamera,
         server: this.server,
-        org: this.orgList
+        org: this.orgList,
+        core: this.core
       }
-      this.openDialog(CapnhatCameraComponent, tam);
+      if (this.core === 1)
+        this.openDialog(CapnhatCameraComponent, tam);
+      else
+        this.openDialog(Camera2Component, tam);
+      // this.openDialog(CapnhatCameraComponent, tam);
     }
     else
       this.ser.showWarn('Chưa được cấp quyền cập nhật nhóm camera!');
     // });
   }
   onAdd() {
-    let core = this.globalApp.coreVer;
+    // let core = this.globalApp.coreVer;
     if (this.chkVaitroQuyen('cam_create')) {
       let tam = {
         title: 'Thêm mới camera',
@@ -216,10 +276,10 @@ export class CameraComponent implements OnInit {
         shapeTitle: 'plus-circle',
         groupCamera: this.groupCamera,
         server: this.server,
-        org: this.orgList
-
+        org: this.orgList,
+        core: this.core
       }
-      if (core === 1)
+      if (this.core === 1)
         this.openDialog(CapnhatCameraComponent, tam);
       else
         this.openDialog(Camera2Component, tam);
@@ -254,9 +314,9 @@ export class CameraComponent implements OnInit {
   openDialog(t: any, s: any) {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(Result => {
-      this.dialogResult = Result;
+      this.dialogResult = Result.data;
       console.log(Result)
-      if (t === CapnhatCameraComponent) {
+      if (t === CapnhatCameraComponent || t === Camera2Component) {
         if (this.dialogResult.data) {
           this.GetAllCameras();
         }

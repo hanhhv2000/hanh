@@ -5,7 +5,9 @@
 input.clr-input {
     max-width: 100%;
     width: 100% !important;
+
 }
+
 
 .clr-form-control {
     align-items: unset;
@@ -24,6 +26,7 @@ input.clr-input {
 .clr-input-wrapper {
     max-width: 100%;
     width: 100%;
+    font-size: 0.55rem !important;
 }
 
 :host::ng-deep div.modal-body-wrapper {
@@ -86,10 +89,10 @@ input.clr-input#search {
     padding: .8rem;
     width: 5rem;
 }
-
-input[type=date] {
-    width: 15rem;
-} */
+*/
+input[type=text] {
+    font-size: 0.55rem !important;
+}
 
 /* select.clr-select {
     border-radius: .2rem;
@@ -173,4 +176,65 @@ legend.chon {
 
 span.label.label-warning {
     margin-right: 0px;
+}
+
+span.symbol {
+    color: red;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+::ng-deep .modal {
+    padding: 0 !important;
+}
+
+/* ::ng-deep .modal-dialog {
+    height: 100% !important;
+    width: 100% !important;
+}
+
+::ng-deep .modal-content-wrapper {
+    height: 100%;
+    width: 100%;
+}
+
+::ng-deep .modal-content {
+    height: 100%;
+    width: 100%;
+} */
+.width--num {
+    font-size: 0.55rem !important;
+    width: 5rem;
+}
+
+.width--rtspin {
+    font-size: 0.55rem !important;
+    width: 40rem;
+}
+
+.width--codecin {
+    font-size: 0.55rem !important;
+    width: 5rem;
+}
+
+.width--ngaysinh {
+    font-size: 11px !important;
+    width: 4rem;
+}
+
+.width--sdt {
+    font-size: 11px !important;
+    width: 4rem;
+}
+
+.width--status {
+    font-size: 11px !important;
+    width: 4rem;
+    padding-bottom: 0px;
+    padding-top: 5px;
+}
+
+.width--donvi {
+    font-size: 11px !important;
+    width: 4rem;
 }

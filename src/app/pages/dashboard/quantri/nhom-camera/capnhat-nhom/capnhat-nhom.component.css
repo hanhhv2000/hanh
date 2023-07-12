@@ -3,6 +3,7 @@ input.clr-input {
     /* border-radius: .2rem;
     padding: .8rem; */
     width: 18rem;
+
 }
 
 :host::ng-deep {
@@ -15,7 +16,12 @@ input.clr-input {
     padding: .8rem;
     width: 18rem;
 } */
-
+.clr-input,
+.clr-input-wrapper {
+    max-width: 100%;
+    width: 100%;
+    font-size: 0.55rem !important;
+}
 
 
 input.clr-input#email,
@@ -59,8 +65,6 @@ input.clr-input#search {
     color: var(--text-color);
     font-weight: lighter;
     font-size: 11px;
-
-
 }
 
 :host::ng-deep span.chu {
@@ -110,4 +114,8 @@ button {
 
 .clr-input-wrapper.status-on button:hover {
     background-color: #999b79 !important;
+}
+
+:host::ng-deep span.datagrid-placeholder-content {
+    font-size: 12px;
 }

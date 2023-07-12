@@ -74,3 +74,80 @@ export interface ICameraInfo {
     };
   };
 }
+export interface CameraInfo2 {
+  cameraId?: string;
+  cameraDescription: string;
+  serverId: string;
+  organizationIds: string[];
+  camGroupId: number;
+  tag: string;
+  ptz: {
+    enable: number;
+    config?: string;
+  };
+  input: [{
+    rtsp: string;
+    codec: string;
+    note: {
+      num: string;
+    }
+
+    output?: [
+      {
+        enable?: number;
+        service?: string;
+        config?: {
+          codec: string;
+          restreamType: string;
+          outputNum: number;
+        };
+        status?: number;
+        link?: string;
+      },
+      {
+        service?: string;
+        config?: {
+          interval?: number;
+          type?: string;
+          codec: string;
+          recordType: string;
+          rate: string;
+          size: string;
+          outputNum: number;
+        };
+        status?: number;
+      },
+      {
+        enable?: number;
+        service?: string;
+        config?: {
+          size: string;
+          outputNum: number;
+        };
+        status?: number;
+        link?: string;
+      },
+      {
+        enable?: number;
+        service?: string;
+        config?: {
+          restreamType?: string;
+          codec: string;
+          outputNum: number;
+        };
+        status?: number;
+        link?: string;
+      },
+      {
+        enable?: number;
+        service?: string;
+        //enable: number;
+        config?: {
+          codec: string;
+          outputNum: number;
+        };
+        status?: number;
+        link?: string;
+      }]
+  }];
+}

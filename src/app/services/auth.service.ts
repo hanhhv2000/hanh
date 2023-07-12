@@ -1,10 +1,8 @@
 import { Injectable } from '@angular/core';
-
 import jwt_decode from 'jwt-decode';
 import * as dayjs from 'dayjs';
-
 import { IUserInfo } from '../interfaces/user-info';
-import { IrolePermissionInfo } from '../interfaces/rolepermission-info';
+//import { IrolePermissionInfo } from '../interfaces/rolepermission-info';
 
 const CACHE_ITEM_NAME = 'userInfo';
 const CACHE_ITEM_ROLEPERMISSION = 'userRoles';

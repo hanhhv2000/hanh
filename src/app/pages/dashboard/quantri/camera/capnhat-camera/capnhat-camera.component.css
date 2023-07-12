@@ -174,3 +174,9 @@ legend.chon {
 span.label.label-warning {
     margin-right: 0px;
 }
+
+input[type=text],
+select,
+input[type=number] {
+    font-size: 0.55rem !important;
+}

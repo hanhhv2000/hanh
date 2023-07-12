@@ -291,7 +291,7 @@ export class CapnhatCameraComponent implements OnInit {
     this.signUpForm.controls.Ma.setValue(d.cameraId);
     this.signUpForm.controls.Ten.setValue(d.cameraDescription);
     // let group: any = this.nhomCamera.filter(a => a.camGroupId == d.camGroupId);
-    console.log(d);
+    // console.log(d);
     this.signUpForm.controls.Nhom.setValue(d.camGroupId);
     this.signUpForm.controls.Server.setValue(d.serverId);
     this.signUpForm.controls.donVi.setValue(d.organizationIds);
