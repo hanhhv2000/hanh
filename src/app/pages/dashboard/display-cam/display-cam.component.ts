@@ -805,7 +805,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.ser.showInfo('Đang chạy tuần tự, để thực hiện việc này vui lòng tắt chạy tuần tự !');
     } else {
       var item = JSON.parse(ev.dataTransfer.getData("item"));
-      this.modeluong = item.subChannel ? '1' : '0';
+      //this.modeluong = item.subChannel ? '1' : '0';
       this.dichvu = '0'; //dịch vụ HLS
       this.addCameraId(item, target.idx, 'hls');
       //  console.log(item);

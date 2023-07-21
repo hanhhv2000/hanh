@@ -75,30 +75,29 @@ export interface ICameraInfo {
   };
 }
 export interface CameraInfo2 {
-  cameraId?: string;
+  cameraID?: string;
   cameraDescription: string;
-  serverId: string;
-  organizationIds: string[];
-  camGroupId: number;
+  serverID: string;
+  OrgID: string[];
+  camGroupID: number;
   tag: string;
-  ptz: {
-    enable: number;
-    config?: string;
-  };
+  // ptz: {
+  //   enable: number;
+  //   config?: string;
+  // };
   input: [{
     rtsp: string;
     codec: string;
     note: {
       num: string;
     }
-
     output?: [
       {
-        enable?: number;
+        // enable?: number;
         service?: string;
         config?: {
           codec: string;
-          restreamType: string;
+          // restreamType: string;
           outputNum: number;
         };
         status?: number;

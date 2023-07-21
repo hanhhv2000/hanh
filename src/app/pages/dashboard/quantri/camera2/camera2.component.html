@@ -400,7 +400,12 @@
                     </button>
                 </div>
             </clr-dg-action-bar> -->
-            <clr-dg-column [clrDgField]="'node.num'" class="width--num">
+            <!-- <clr-dg-column [clrDgField]="'cameraId'" class="width--cameraId">
+                <ng-container>
+                    CameraID
+                </ng-container>
+            </clr-dg-column> -->
+            <clr-dg-column [clrDgField]="'note.num'" class="width--num">
                 <ng-container>
                     Num
                 </ng-container>
@@ -435,10 +440,11 @@
                         <clr-icon shape="trash" class="is-error"></clr-icon>&nbsp;Xóa
                     </button>
                 </clr-dg-action-overflow>
+                <!-- <clr-dg-cell class="width--cameraId"> {{ item.cameraId }} </clr-dg-cell> -->
                 <clr-dg-cell class="width--num"> {{ item.note.num }} </clr-dg-cell>
-                <clr-dg-cell class="width--rtsp"> {{ item.rtsp }} </clr-dg-cell>
+                <clr-dg-cell class="width--rtspin"> {{ item.rtsp }} </clr-dg-cell>
                 <!-- <clr-dg-cell> {{ item.camGroupName }} </clr-dg-cell> -->
-                <clr-dg-cell class="width--codec"> {{item.codec}} </clr-dg-cell>
+                <clr-dg-cell class="width--codecin"> {{item.codec}} </clr-dg-cell>
                 <!-- <clr-dg-cell class="width--donvi"> {{ item.organizationIds }} </clr-dg-cell>
                 <clr-dg-cell class="width--tennhom"> {{ item.groupCamName }} </clr-dg-cell>
                 <clr-dg-cell class="width--server"> {{ item.serverId }} </clr-dg-cell>
@@ -452,7 +458,7 @@
                 <clr-dg-detail-body>
                     <div class="limit-height">
                         <clr-datagrid>
-                            <clr-dg-column [clrDgField]="'outputNum'" class="width--service">STT</clr-dg-column>
+                            <clr-dg-column [clrDgField]="'num'" class="width--service">STT</clr-dg-column>
                             <clr-dg-column [clrDgField]="'service'" class="width--service">Service</clr-dg-column>
                             <!-- <clr-dg-column [clrDgField]="'restreamType'" class="width--stt">RestreamType</clr-dg-column>
                             <clr-dg-column [clrDgField]="'codec'" class="width--camid">CodecHls 

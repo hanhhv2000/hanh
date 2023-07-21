@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Subject } from 'rxjs';
-declare var io: any
+declare var window: any
 @Injectable({
   providedIn: 'root'
 })
@@ -8,7 +8,6 @@ export class CamStatusManagerService {
 
   socketEventWithFilter = new Subject();
   socketEventWithNoFilter = new Subject();
-  socket
   socketStatus = 0;
   listOfCurrentCCID = []
   queueOfRestartingCCID = []
@@ -19,46 +18,55 @@ export class CamStatusManagerService {
 
   startSocket() {
     let self = this;
-    this.socket = io('http://10.70.123.101:8770/camera_status');
-    // this.socket = io('http://10.70.123.61:8770/camera_status');
-    this.socket.on("connect", () => {
-      console.log('Socket Connected with ID: ' + this.socket.id);
-      this.socketStatus = 1;
-      this.queuingOperation();
-    });
-    this.socket.on('response', function (data) {
-      self.socketEventWithNoFilter.next(data);
-      if (self.listOfCurrentCCID.length > 0 && self.listOfCurrentCCID.includes(data.key)) {
-        //check to see if the current list of ccid matchs the data recieved
-        try {
-          let service = data.value[`${data.service.toLowerCase()}`]
-          if (service.enable == 1 && service.status == 1)
-            self.queueOfRestartingCCID.push(data);
-          else {
-            self.socketEventWithFilter.next(data);
-            self.removeFromQueue(data.key);
+
+    window.socket_worker.postMessage({
+      'action': 'startSocket'
+    })
+    window.socket_worker.onmessage = function (event) {
+      console.log(event.data)
+      switch (event.data.action) {
+        case 'response':
+          self.socketEventWithNoFilter.next(event.data.data);
+          if (self.listOfCurrentCCID.length > 0 && self.listOfCurrentCCID.includes(event.data.data.key)) {
+            //check to see if the current list of ccid matchs the data recieved
+            try {
+              let service = event.data.data.value[`${event.data.data.service.toLowerCase()}`]
+              if (service.enable == 1 && service.status == 1)
+                self.queueOfRestartingCCID.push(event.data.data);
+              else {
+                self.socketEventWithFilter.next(event.data.data);
+                self.removeFromQueue(event.data.data.key);
+              }
+            } catch (error) {
+              console.log(error);
+            }
           }
-        } catch (error) {
-          console.log(error);
-        }
+          break;
+        case 'close':
+          console.log('Socket has been closed');
+          self.socketStatus = 0;
+          if (self.queueLoop != null) {
+            clearInterval(self.queueLoop);
+            self.queueLoop = null;
+          }
+          break;
+        case 'error':
+          console.log('Socket has failed to connect');
+          self.socketStatus = 0;
+          if (self.queueLoop != null) {
+            clearInterval(self.queueLoop);
+            self.queueLoop = null;
+          }
+          break;
+        case 'connect':
+          console.log('Socket Connected with ID: ' + event.data.data);
+          self.socketStatus = 1;
+          self.queuingOperation();
+          break;
+        default:
+          break;
       }
-    });
-    this.socket.io.on("close", () => {
-      console.log('Socket has been closed');
-      this.socketStatus = 0;
-      if (this.queueLoop != null) {
-        clearInterval(this.queueLoop);
-        this.queueLoop = null;
-      }
-    });
-    this.socket.io.on("error", () => {
-      console.log('Socket has failed to connect');
-      this.socketStatus = 0;
-      if (this.queueLoop != null) {
-        clearInterval(this.queueLoop);
-        this.queueLoop = null;
-      }
-    });
+    };
   }
 
   removeFromQueue(key) {

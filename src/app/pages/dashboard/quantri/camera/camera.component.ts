@@ -5,9 +5,10 @@ import { ApiService } from 'src/app/services/api.service';
 import { AuthService } from 'src/app/services/auth.service';
 import { XacnhanComponent } from 'src/app/utilities/modal/xacnhan/xacnhan.component';
 import { CapnhatCameraComponent } from './capnhat-camera/capnhat-camera.component';
-import { ChonComponent } from './chon/chon.component';
+//import { ChonComponent } from './chon/chon.component';
 import { AppConfigService } from 'src/app/services/app-config.service';
 import { Camera2Component } from '../camera2/camera2.component';
+//import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-camera',
@@ -31,12 +32,14 @@ export class CameraComponent implements OnInit {
   server: any = [];
   orgList: any = [];
   core: number;
-  constructor(private auth: AuthService, private globalApp: AppConfigService, private ser: ShareDataService, private api: ApiService, private _clrDialogService: ClrDialogService) { }
+  constructor(private auth: AuthService, private globalApp: AppConfigService,
+    private ser: ShareDataService, private api: ApiService,
+    private _clrDialogService: ClrDialogService) { }
 
   ngOnInit(): void {
     this.core = this.globalApp.coreVer;
     // if (this.core == 1) {
-    this.GetGroupCameraName();
+    // this.GetGroupCameraName();
     this.GetAll_Cameras();
     this.getOrg();
     this.getServer();
@@ -96,43 +99,129 @@ export class CameraComponent implements OnInit {
   }
   async GetAll_Cameras() {
     this.cameraName = [];
+
     // if()
     try {
       const res = await this.api.getAll_Cameras();
-      console.log(res.data);
+      //  console.log(res);
       if (res.code == 1) {
-        this.cameraList = res.data
-        // res.data.forEach(d => {
-        //   let grpName: any
-        //   this.GetGroupCameraName().then(x => {
-        //     grpName = this.groupCamera.find(a => a.camGroupId = d.groupId).camGroupName;
+        let tam = res.data.filter(cam => cam.ServerID == 'Corev2')
+        console.log(tam);
+        //  this.cameraList = tam
+        tam.forEach(d => {
+          // console.log('tam', d);
+          let input: any = [];
+          d.profileList.forEach(iput => {
+            let output: any = [];
+            let note = JSON.parse(iput.Note);
+            let key = Object.keys(iput);
+            //  console.log('key: ', key)
+            const found = key.some(el => el === 'output');
+            //  console.log('found: ', found)
+            if (found) {
+              iput.output.forEach((o, index) => {
+                let keyNames = Object.keys(o);
+                switch (keyNames[0]) {
+                  case 'hls':
+                    if (o.hls.enable === 1) {
+                      // o.hls.config['outputNum'] = index + 1;
+                      output.push({
+                        service: 'hls',
+                        config: o.hls.config,
+                        outputNum: o.hls.outputNum,
+                        outputId: o.hls.outputID
+                      });
+                      // output.config.push({ outputNum: index })
+                    }
+                    break;
+                  case 'file':
+                    if (o.file.enable === 1) {
+                      // o.file.config['outputNum'] = index + 1; // add item into Object
+                      output.push({
+                        service: 'file',
+                        config: o.file.config,
+                        outputNum: o.file.outputNum,
+                        outputId: o.file.outputID
+                      });
+                      //output.config.push({ outputNum: index })
+                      // console.log('file: ', output);
+                    }
+                    break;
+                  case 'rtsp':
+                    if (o.rtsp.enable === 1) {
+                      // o.rtsp.config['outputNum'] = index + 1;
+                      output.push({
+                        service: 'rtsp',
+                        config: o.rtsp.config,
+                        outputNum: o.rtsp.outputNum,
+                        outputId: o.rtsp.outputID
+                      });
 
-        //     let tam = {
-        //       cameraId: d.cameraId,
-        //       name: d.name,
-        //       brand: d.brand,
-        //       long: d.long,
-        //       lat: d.lat,
-        //       address: d.address,
-        //       cameraDescription: d.cameraDescription,
-        //       camGroupId: d.camGroupId,
-        //       createdOn: d.createdOn,
-        //       organizationIds: d.organizationIds[0],
-        //       serverId: d.serverId,
-        //       serviceIds: d.serviceIds,
-        //       groupId: d.groupId,
-        //       groupCamName: grpName,
-        //       tag: d.tag,
-        //       output: d.output,
-        //       input: d.input,
-        //       enabledPtz: d.enabledPtz,
-        //       ptz: d.ptz,
-        //       subChannel: d.subChannel
-        //     }
-        //     this.cameraName.push(tam);
-        //   });
-        // });
-        // console.log(this.cameraName);
+                    }
+                    break;
+                  case 'ws':
+                    if (o.ws.enable === 1) {
+                      // o.ws.config['outputNum'] = index + 1;
+                      output.push({
+                        service: 'ws',
+                        config: o.ws.config,
+                        outputNum: o.ws.outputNum,
+                        outputId: o.ws.outputID
+                      });
+                      // output.config.push({ outputNum: index })
+                    }
+                    break;
+                }
+              })
+            } else {
+              output = undefined;
+            }
+            input.push({
+              cameraId: d.CameraID,
+              rtsp: iput.RTSP,
+              codec: iput.SourceCodec,
+              note: note,
+              profileID: iput.ProfileID,
+              output: output
+            });
+            // output.push({ num: note.num, output: iput.output });
+
+          })
+
+          //   console.log('input: ', input)
+          //   input.push({rtsp:d.profileList.RTSP, codec:d.profileList})
+          //   grpName = this.groupCamera.find(a => a.camGroupId = d.groupId).camGroupName;
+          // let  dt = Date.parse(d.CreatedOn);
+          // console.log(dt)
+          //   let latest_date = this.datepipe.transform(d.CreatedOn, 'dd/MM/yyyy');
+          let tam = {
+            cameraId: d.CameraID,
+            name: d.CameraDescription,
+            brand: d.cBrand,
+            long: d.cLong,
+            lat: d.cLat,
+            address: d.Address,
+            cameraDescription: d.CameraDescription,
+            camGroupId: d.CamGroup,
+            createdOn: d.CreatedOn,
+            organizationIds: d.OrganizationID,
+            serverId: d.ServerID,
+            serviceIds: d.Services,
+            groupId: d.CamGroup,
+            groupCamName: d.CamGroup,
+            tag: d.Tag,
+            // output: output,
+            input: input,
+            run_status: d.run_status,
+            status: d.status
+            // enabledPtz: d.enabledPtz,
+            //ptz: d.ptz,
+            //subChannel: d.subChannel
+          }
+          this.cameraName.push(tam);
+        });
+        //  });
+        console.log('cameraName', this.cameraName);
       }
     } catch (e) {
       this.ser.showError(e);
@@ -145,7 +234,7 @@ export class CameraComponent implements OnInit {
       if (res.code == 1) {
         this.groupCamera = res.data
       }
-      // console.log(this.groupCamera)
+      console.log(this.groupCamera)
     }
   }
 

@@ -20,7 +20,8 @@
                     </clr-input-container>
                     <clr-input-container class="clr-col-12 clr-col-md-3">
                         <label for="codecInput">Codec</label>
-                        <select clrInput name="codecInput" formControlName="codecInput">
+                        <select clrInput name="codecInput" formControlName="codecInput"
+                            (change)="onchangeCodecInput($event.target.value)">
                             <option *ngFor="let item of VideoCodecs; let i = index" [value]="item.id">
                                 {{item.value}}
                         </select>
@@ -32,7 +33,7 @@
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border"> <span class="label label-warning">Thông tin đầu ra</span></legend>
                 <div class="clr-row">
-                    <div class="clr-col-2">
+                    <div class="clr-col-3">
                         <span class="label label-info">HLS</span>
                         <clr-checkbox-container>
                             <clr-checkbox-wrapper>
@@ -41,24 +42,24 @@
                                 <label>Chọn</label>
                             </clr-checkbox-wrapper>
                         </clr-checkbox-container>
-                        <clr-input-container *ngIf="hlsDisable">
+                        <!-- <clr-input-container *ngIf="hlsDisable">
                             <label for="restreamHLS">RestreamType</label>
                             <select clrInput name="restreamHLS" formControlName="restreamHLS"
                                 (change)="onclickrestreamHLS($event.target.value)">
                                 <option *ngFor="let item of restreamHLS; let i = index" [value]="item.id">
                                     {{item.value}}
                             </select>
-                        </clr-input-container>
+                        </clr-input-container> -->
                         <clr-input-container *ngIf="hlsDisable">
                             <label for="codecOutHLS">Codec</label>
                             <select clrInput name="codecOutHLS" formControlName="codecOutHLS"
                                 (change)="onchangeCodecHLS($event.target.value)">
-                                <option *ngFor="let item of codecOutHLS; let i = index" [value]="item.id">
+                                <option *ngFor="let item of VideoCodecs; let i = index" [value]="item.id">
                                     {{item.value}}
                             </select>
                         </clr-input-container>
                     </div>
-                    <div class="clr-col-2">
+                    <div class="clr-col-3">
                         <span class="label label-info">FILE</span>
                         <clr-checkbox-container>
                             <clr-checkbox-wrapper>
@@ -67,18 +68,18 @@
                                 <label>Chọn</label>
                             </clr-checkbox-wrapper>
                         </clr-checkbox-container>
-                        <clr-input-container *ngIf="fileDisable">
+                        <!-- <clr-input-container *ngIf="fileDisable">
                             <label for="restreamFILE">RecordType</label>
                             <select clrInput name="restreamFILE" formControlName="restreamFILE"
                                 (change)="onclickrestreamFILE($event)">
                                 <option *ngFor="let item of restreamFILE; let i = index" [value]="item.id">
                                     {{item.value}}
                             </select>
-                        </clr-input-container>
+                        </clr-input-container> -->
                         <clr-input-container *ngIf="fileDisable">
                             <label for="codecOutFILE">Codec</label>
                             <select clrInput name="codecOutFILE" formControlName="codecOutFILE">
-                                <option *ngFor="let item of codecOutFile; let i = index" [value]="item.id">
+                                <option *ngFor="let item of VideoCodecs; let i = index" [value]="item.id">
                                     {{item.value}}
                             </select>
                         </clr-input-container>
@@ -113,7 +114,7 @@
 
                         </clr-input-container>
                     </div>
-                    <div class="clr-col-3">
+                    <!-- <div class="clr-col-3">
                         <span class="label label-info">MJPEG</span>
                         <clr-checkbox-container>
                             <clr-checkbox-wrapper>
@@ -129,7 +130,7 @@
                                     {{item.value}}
                             </select>
                         </clr-input-container>
-                    </div>
+                    </div> -->
                     <div class="clr-col-3">
                         <span class="label label-info">RTSP</span>
                         <clr-checkbox-container>
@@ -147,7 +148,7 @@
                             </select>
                         </clr-input-container>
                     </div>
-                    <div class="clr-col-2">
+                    <div class="clr-col-3">
                         <span class="label label-info">WEBSOCKET</span>
                         <clr-checkbox-container>
                             <clr-checkbox-wrapper>

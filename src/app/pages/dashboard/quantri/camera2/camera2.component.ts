@@ -190,10 +190,11 @@ export class Camera2Component implements OnInit {
   ngOnInit(): void {
     this.GetInfo();
     this.getMeta();
+    this.GetAllGroupCameras();
   }
 
   GetInfo() {
-    this.nhomCamera = this.content.groupCamera;
+    //  this.nhomCamera = this.content.camGroupId;
     this.orgList = this.content.org;
     this.Server = this.content.server;
     this.signUpForm.controls.interval.setValue('300');
@@ -219,6 +220,43 @@ export class Camera2Component implements OnInit {
     }
     //  this.getColorClass();
     //console.log(this.content);
+  }
+  async GetAllGroupCameras() {
+    this.data = [];
+    if (this.chkVaitroQuyen('camgroup_getall')) {
+      const res = await this.api.getAllCameraGroups();
+      if (res.code == 1) {
+        // this.data = res.data;
+        let tam: any = res.data;
+        for (let i = 0; i < tam.length; i++) {
+          let s = tam[i].cameraList;
+          if (s.length > 0) {
+
+            for (let j = 0; j < s.length; j++) {
+              Object.assign(s[j], { idx: j + 1 });
+              // console.log(s)
+            }
+          }
+          let r = {
+            //  cameraList: s,
+            camGroupId: tam[i].camGroupId,
+            camGroupName: tam[i].camGroupName,
+            // camGroupDescription: tam[i].camGroupDescription,
+            // createdOn: tam[i].createdOn
+          }
+          //  Object.assign(unq[i], { roleId: t[0], roleDescription: ar[0] });
+          //})
+          this.nhomCamera.push(r);
+        }
+        //     this.data = this.onCreateArr(unq);
+
+      }
+      //  console.log(this.data)
+    }
+    else {
+      this.ser.showWarn('Chưa được cấp quyền!');
+      this.data = [];
+    }
   }
   async getMeta() {
     try {
@@ -282,6 +320,7 @@ export class Camera2Component implements OnInit {
   }
   selectedCamera(d: any) {
     console.log(d)
+    this.streamCamera = [];
     this.clearControls();
     this.signUpForm.controls.Ma.setValue(d.cameraId);
     this.signUpForm.controls.Ten.setValue(d.cameraDescription);
@@ -296,23 +335,27 @@ export class Camera2Component implements OnInit {
     this.signUpForm.controls.vido.setValue(d.lat);
     this.signUpForm.controls.chungloai.setValue(d.brand);
 
-    if (d.ptz.enable == 1) {
-      let ptz = JSON.parse(d.ptz.config);
-      this.signUpForm.controls.checkPtz.setValue(true);
-      this.signUpForm.controls.addressPtz.setValue(ptz.params.address);
-      this.signUpForm.controls.userPtz.setValue(ptz.params.user);
-      this.signUpForm.controls.passPtz.setValue(ptz.params.pass);
-      this.signUpForm.controls.portPtz.setValue(ptz.params.port);
-      this.ptzDisable = true;
-    } else
-      this.signUpForm.controls.checkPtz.setValue(false);
+    // if (d.ptz.enable == 1) {
+    //   let ptz = JSON.parse(d.ptz.config);
+    //   this.signUpForm.controls.checkPtz.setValue(true);
+    //   this.signUpForm.controls.addressPtz.setValue(ptz.params.address);
+    //   this.signUpForm.controls.userPtz.setValue(ptz.params.user);
+    //   this.signUpForm.controls.passPtz.setValue(ptz.params.pass);
+    //   this.signUpForm.controls.portPtz.setValue(ptz.params.port);
+    //   this.ptzDisable = true;
+    // } else
+    //   this.signUpForm.controls.checkPtz.setValue(false);
 
-    let input: any = [
-      {
-        rtsp: d.input.rtsp,
-        codec: d.input.codec
-      }
-    ]
+    // let input: any = [
+    //   {
+    //     rtsp: d.input.rtsp,
+    //     codec: d.input.codec
+    //   }
+    // ]
+    d.input.forEach(i => {
+      this.streamCamera.push(i);
+    })
+
     //  if(this.coreVer == 2) {
     //   d.output.forEach(l => {
     //     switch (l.service) {
@@ -433,29 +476,29 @@ export class Camera2Component implements OnInit {
     //  console.log('tam ', this.signUpForm.controls.codecOutFILE.value);
     //this.inputArr.
     let body: any = {
-      cameraId: this.signUpForm.controls.Ma.value,
+      cameraID: this.signUpForm.controls.Ma.value,
       cameraDescription: this.signUpForm.controls.Ten.value,
-      camGroupId: parseInt(this.signUpForm.controls.Nhom.value),
-      serverId: this.signUpForm.controls.Server.value,
-      organizationIds: [this.signUpForm.controls.donVi.value],
+      camGroupID: parseInt(this.signUpForm.controls.Nhom.value),
+      serverID: this.signUpForm.controls.Server.value,
+      orgID: [this.signUpForm.controls.donVi.value],
       tag: this.signUpForm.controls.nhan.value,
-      brand: this.signUpForm.controls.chungloai.value,
+      camBrand: this.signUpForm.controls.chungloai.value,
       long: this.signUpForm.controls.kinhdo.value == null ? '' : this.signUpForm.controls.kinhdo.value.toString(),
       lat: this.signUpForm.controls.vido.value == null ? '' : this.signUpForm.controls.vido.value.toString(),
       address: this.signUpForm.controls.diachi.value,
 
-      ptz: this.signUpForm.controls.checkPtz.value == true ? {
-        enable: 1, //'' this.formGroup.controls.checkPtz.value,
-        config: JSON.stringify({
-          method: "connect",
-          params: {
-            address: this.signUpForm.controls.addressPtz.value,
-            port: this.signUpForm.controls.portPtz.value == null ? '' : this.signUpForm.controls.portPtz.value.toString(),
-            user: this.signUpForm.controls.userPtz.value,
-            pass: this.signUpForm.controls.passPtz.value
-          }
-        })
-      } : { enable: 0 },
+      // ptz: this.signUpForm.controls.checkPtz.value == true ? {
+      //   enable: 1, //'' this.formGroup.controls.checkPtz.value,
+      //   config: JSON.stringify({
+      //     method: "connect",
+      //     params: {
+      //       address: this.signUpForm.controls.addressPtz.value,
+      //       port: this.signUpForm.controls.portPtz.value == null ? '' : this.signUpForm.controls.portPtz.value.toString(),
+      //       user: this.signUpForm.controls.userPtz.value,
+      //       pass: this.signUpForm.controls.passPtz.value
+      //     }
+      //   })
+      // } : { enable: 0 },
       input: this.streamCamera
       // ptz: {
       //   enable: this.signUpForm.controls.checkPtz.value == true ? 1 : 0,//'' this.signUpForm.controls.checkPtz.value,
@@ -529,19 +572,14 @@ export class Camera2Component implements OnInit {
     //   body.output.ws = undefined;
     // if (this.signUpForm.controls.luongPhu.value == false)
     //   body.subChannel = undefined;
-    if (this.signUpForm.controls.checkPtz.value == false)
-      body.ptz.enable = 0;
+    // if (this.signUpForm.controls.checkPtz.value == false)
+    //   body.ptz.enable = 0;
     // let url = this.apiService.API_HOST + this.apiService.apiLists.createCamera;
     // console.log(this.signUpForm.controls.Nhom.value);
-    console.log('body:', body);
+    console.log('body insert:', body);
 
     let res: any;
-    // if (!this.ser.checkIfAllControlsAreValid(this.signUpForm)) {
-    //   this.ser.showInfo("Vui lòng kiểm tra dữ liệu đã nhập !");
-    //   this.modal = true;
-    //   this.frm.markAsTouched();
-    //   if (this.signUpForm.invalid) return;
-    // } else {
+
     try {
       if (this.content.data.length === 0) {
         res = await this.api.create_Camera(body);
@@ -801,48 +839,140 @@ export class Camera2Component implements OnInit {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(result => {
       const tam = result.data;
-      //   console.log(tam.input.length + 1);
+      console.log('a', tam.input, this.streamCamera);
       // tam.input[0].node.num = tam.input.length;
-      let num: number = this.streamCamera.length;
+      // let num: number = this.streamCamera.length;
       if (tam !== undefined) {
         switch (t) {
           case Capnhatcamera2Component:
             if (s.title == 'Thêm mới luồng') {
-              //this.streamCamera.push(tam.input[0]);
-              tam.input.forEach(d => {
+              tam.input.forEach((d, index) => {
+                delete d.profileID;
+                d.output.forEach((o, index) => {
+                  delete o.outputNum;
+                  delete o.outputId;
+                  o.config['outputNum'] = index + 1;
+                })
                 this.streamCamera.push(d);
               })
-              // num = num + 1;
-              console.log(this.streamCamera);
+              console.log('str', this.streamCamera);
             }
             else {
-              this.streamCamera.forEach(luong => {
-                // console.log(luong, '-', s)
-                if (luong.input[0].rtsp == s.data.input[0].rtsp) {
-                  luong.input.rtsp = tam.input.rtsp;
-                  luong.input.codec = tam.input.codec;
-                  luong.input.note.num = num;
-
-                  luong.input.output.hls.config.codec = tam.input.output.hls.config.codec;
-                  luong.input.output.hls.config.restreamType = tam.input.output.hls.config.restreamType;
-                  luong.input.output.hls.outputNum = num;
-                  if (tam.input.output.file !== undefined) {
-                    // if(luong.output.file == undefined){
-                    luong.input.output = tam.input.output;
-                    luong.input.output.outputNum = num;
-                    // }else{
-                    // luong.output.file.enable = tam.output.file.enable;
-                    // luong.output.file.config.fileType = tam.output.file.config.fileType;
-                    // luong.output.file.config.interval = tam.output.file.config.interval;
-                    // luong.output.file.config.rate = tam.output.file.config.rate;
-                    // luong.output.file.config.recordType = tam.output.file.config.recordType;
-                    // luong.output.file.config.size = tam.output.file.config.size;
-                    //}
-                  }
-                  num = num + 1;
+              //  let fi = this.streamCamera.filter(i => i.profileID === tam.input[0].profileID);
+              for (let i = 0; i < this.streamCamera.length; i++) {
+                if (this.streamCamera[i].profileID == tam.input[0].profileID) {
+                  this.streamCamera[i] = tam.input[0];
                 }
+              }
+              // this.streamCamera.forEach(st => {
+              //   console.log('pro', st.profileID, tam.input[0].profileID);
+              //   if (st.profileID == tam.input[0].profileID) {
+              //     st = tam.input;
+              console.log('str', this.streamCamera);
+              //   }
+              // })
+              //console.log('str', this.streamCamera);
+              // this.streamCamera.forEach(luong => {
+              //   if (luong.rtsp == s.data.rtsp) {
+              //     luong.rtsp = tam.input[0].rtsp;
+              //     luong.codec = tam.input[0].codec;
+              //     luong.note.num = num;
+              //     //  console.log('luong.output', co[0].config.codec)
+              //     luong.output.forEach(o => {
+              //       //   const found = this.checkSevice(tam,'hls'); 
+              //       // if (this.checkSevice(tam, 'hls')) {
+              //       //   let co = tam.input[0].output.filter(i => i.service === 'hls');
+              //       //   o.config.codec = co[0].config.codec;
+              //       // } else {
+              //       //   let cof = tam.input[0].output.filter(i => i.service === 'hls');
+              //       //   luong.output.push({
+              //       //     service: 'hls',
+              //       //     config: cof.config
+              //       //   })
+              //       // }
+              //       // if (this.checkSevice(tam, 'file')) {
+              //       //   const f = tam.input[0].output.filter(i => i.service === 'file');
+              //       //   o.config.codec = f[0].config.codec;
+              //       //   o.config.interval = f[0].config.interval;
+              //       //   o.config.rate = f[0].config.rate;
+              //       //   o.config.size = f[0].config.size;
+              //       //   o.config.type = f[0].config.type;
+              //       // } else {
+              //       //   const ff = tam.input[0].output.filter(i => i.service === 'file');
+              //       //   luong.output.push({
+              //       //     service: 'file',
+              //       //     config: ff.config
+              //       //   })
+              //       // }
+              //       // if (this.checkSevice(tam, 'rtsp')) {
+              //       //   const rt = tam.input[0].output.filter(i => i.service === 'rtsp');
+              //       //   o.config.restreamType = rt[0].config.restreamType;
+              //       // } else {
+              //       //   const rtf = tam.input[0].output.filter(i => i.service === 'rtsp');
+              //       //   luong.output.push({
+              //       //     service: 'rtsp',
+              //       //     config: rtf.config
+              //       //   })
+              //       // }
+              //       // if (this.checkSevice(tam, 'ws')) {
+              //       //   const ws = tam.input[0].output.filter(i => i.service === 'ws');
+              //       //   o.config.codec = ws[0].config.codec;
+              //       // } else {
+              //       //   const wsf = tam.input[0].output.filter(i => i.service === 'ws');
+              //       //   luong.output.push({
+              //       //     service: 'ws',
+              //       //     config: wsf.config
+              //       //   })
+              //       // }
+              //       // tam.input[0].output.some(el => el.service === 'hls');
+              //       //   console.log('service: ', found)
+              //       switch (o.service) {
+              //         case 'hls':
+              //           let co = tam.input[0].output.filter(i => i.service === 'hls');
+              //           o.config.codec = co[0].config.codec;
+              //           break;
+              //         case 'file':
+              //           const f = tam.input[0].output.filter(i => i.service === 'file');
+              //           o.config.codec = f[0].config.codec;
+              //           o.config.interval = f[0].config.interval;
+              //           o.config.rate = f[0].config.rate;
+              //           o.config.size = f[0].config.size;
+              //           o.config.type = f[0].config.type;
+              //           break;
+              //         case 'rtsp':
+              //           const rt = tam.input[0].output.filter(i => i.service === 'rtsp');
+              //           o.config.restreamType = rt[0].config.restreamType;
+              //           break;
+              //         case 'ws':
+              //           const ws = tam.input[0].output.filter(i => i.service === 'ws');
+              //           o.config.codec = ws[0].config.codec;
+              //           break;
+              //       }
+              //       // if (o.service === 'hls') {
 
-              });
+              // }
+
+              //     })
+              //  luong.output.hls.config.codec = tam.input.output.hls.config.codec;
+              //   luong.input.output.hls.config.restreamType = tam.input.output.hls.config.restreamType;
+              //  luong.output.hls.outputNum = num;
+              // if (tam.output.file !== undefined) {
+              //   // if(luong.output.file == undefined){
+              //   luong.output = tam.input.output;
+              //   luong.output.outputNum = num;
+              //   // }else{
+              //   // luong.output.file.enable = tam.output.file.enable;
+              //   // luong.output.file.config.fileType = tam.output.file.config.fileType;
+              //   // luong.output.file.config.interval = tam.output.file.config.interval;
+              //   // luong.output.file.config.rate = tam.output.file.config.rate;
+              //   // luong.output.file.config.recordType = tam.output.file.config.recordType;
+              //   // luong.output.file.config.size = tam.output.file.config.size;
+              //   //}
+              // }
+              // num = num + 1;
+              // }
+
+              // });
             }
             break;
           case XacnhanComponent:
@@ -867,11 +997,14 @@ export class Camera2Component implements OnInit {
         this.streamCamera.forEach((d, index) => {
           d.note.num = index + 1;
         })
-        console.log(this.streamCamera);
+        //  console.log(this.streamCamera);
       }
 
 
     });
+  }
+  checkSevice(tam: any, str: string) {
+    return tam.input[0].output.some(el => el.service === str);
   }
   convertPhuong(p: string) {
     let position = p.search("Ward");

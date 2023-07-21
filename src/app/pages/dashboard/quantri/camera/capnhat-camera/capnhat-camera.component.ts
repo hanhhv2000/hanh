@@ -314,20 +314,20 @@ export class CapnhatCameraComponent implements OnInit {
     } else
       this.signUpForm.controls.checkPtz.setValue(false);
 
-    if (d.subChannel !== undefined) {
-      this.signUpForm.controls.luongPhu.setValue(true);
-      this.phuDisable = true;
-      this.signUpForm.controls.rtspPhu.setValue(d.subChannel.rtsp);
-      this.signUpForm.controls.codecPhu.setValue(d.subChannel.codec == 'H264' ? 0 : 1);
-      this.signUpForm.controls.serverPhu.setValue(d.serverId);
-      this.signUpForm.controls.RestPhu.setValue(d.subChannel.output.hls.config.restreamType);
-      setTimeout(() => {
-        this.codec_Phu = d.subChannel.output.hls.config.restreamType == '0' ? this.tamCodecOutPhu.filter(d => d.id == '0') : this.tamCodecOutPhu.filter(d => d.id == '1' || d.id == '2');
-      }, 200);
-      this.signUpForm.controls.codec_Phu.setValue(d.subChannel.output.hls.config.restreamType == '0' ? 0 : d.subChannel.output.hls.config.codec == 'H264' ? 1 : 2);
-    }
-    this.signUpForm.controls.rtsp.setValue(d.input.rtsp);
-    this.signUpForm.controls.codecInput.setValue(d.input.codec == 'H264' ? 0 : 1);
+    // if (d.subChannel !== undefined) {
+    //   this.signUpForm.controls.luongPhu.setValue(true);
+    //   this.phuDisable = true;
+    //   this.signUpForm.controls.rtspPhu.setValue(d.subChannel.rtsp);
+    //   this.signUpForm.controls.codecPhu.setValue(d.subChannel.codec == 'H264' ? 0 : 1);
+    //   this.signUpForm.controls.serverPhu.setValue(d.serverId);
+    //   this.signUpForm.controls.RestPhu.setValue(d.subChannel.output.hls.config.restreamType);
+    //   setTimeout(() => {
+    //     this.codec_Phu = d.subChannel.output.hls.config.restreamType == '0' ? this.tamCodecOutPhu.filter(d => d.id == '0') : this.tamCodecOutPhu.filter(d => d.id == '1' || d.id == '2');
+    //   }, 200);
+    //   this.signUpForm.controls.codec_Phu.setValue(d.subChannel.output.hls.config.restreamType == '0' ? 0 : d.subChannel.output.hls.config.codec == 'H264' ? 1 : 2);
+    // }
+    // this.signUpForm.controls.rtsp.setValue(d.input.rtsp);
+    // this.signUpForm.controls.codecInput.setValue(d.input.codec == 'H264' ? 0 : 1);
     //  console.log(d.input.codec);
 
     if (d.output.hls.enable == 1) {

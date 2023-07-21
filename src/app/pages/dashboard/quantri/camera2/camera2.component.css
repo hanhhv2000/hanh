@@ -202,6 +202,11 @@ span.symbol {
     height: 100%;
     width: 100%;
 } */
+.width--cameraId {
+    font-size: 0.55rem !important;
+    width: 8rem;
+}
+
 .width--num {
     font-size: 0.55rem !important;
     width: 5rem;
@@ -209,7 +214,7 @@ span.symbol {
 
 .width--rtspin {
     font-size: 0.55rem !important;
-    width: 40rem;
+    width: 35rem;
 }
 
 .width--codecin {

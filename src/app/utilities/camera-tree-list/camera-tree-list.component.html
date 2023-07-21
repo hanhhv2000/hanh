@@ -7,11 +7,11 @@
       <div>{{group.orgId}}</div>
       <clr-tree-node (dblclick)="ondblClick(camera);" *ngFor="let camera of group.cameras" draggable="true"
         (dragstart)="onDrag($event, camera)">
-        <clr-icon shape="star" class="is-solid" [ngStyle]="{'color': onChange(camera.cameraId)}"></clr-icon>
+        <clr-icon shape="star" class="is-solid" [ngStyle]="{'color': onChange(camera.CameraID)}"></clr-icon>
         <clr-icon shape="video-camera" [ngClass]="getHlsColorClass(camera)"></clr-icon>
-        <div class="camera-name" [title]="camera.cameraId">{{camera.cameraId}}</div>
+        <div class="camera-name" [title]="camera.CameraID">{{camera.CameraID}}</div>
         <div class="status-wrapper">
-          <div class="status-indicator" [ngClass]="getServiceColorClass(camera, 'recording')" title="File recording">
+          <div class="status-indicator" [ngClass]="getServiceColorClass(camera, 'MP4')" title="File recording">
           </div>
           <div class="status-indicator" [ngClass]="getServiceColorClass(camera, 'ws')" title="Web socket streaming">
           </div>

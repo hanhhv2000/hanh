@@ -37,7 +37,6 @@ export class ApiService {
   private cameraCore2Urls = {
     common: '/v2/cameras',
     commonById: '/v2/cameras/{1}',
-    // commonByOrg: '/v2/cameras?orgId={1}',
     getAllWithoutServicesStatus: '/v2/cameras/all',
     getStatus: '/v2/cameras/status',
   };
@@ -132,6 +131,7 @@ export class ApiService {
     changeOrganization: '/auth/user/{1}/organization/{2}',
     assignOrRemoveOneRoleToUser: '/auth/user/{1}/role/{2}',
     assignMultipleRolesToUser: '/auth/user/{1}/roles',
+    getResourceServer: '/users/resource?serverId='
   };
 
   private videoUrls = {
@@ -320,17 +320,14 @@ export class ApiService {
   }
   // ---------------------------------------- CAMERA CORE2 ----------------------------------------
 
-  public async create_Camera(cameraInfo: CameraInfo2) {
+  public async create_Camera(cameraInfo: any) {
     const result = await this.post(this.cameraCore2Urls.common, cameraInfo);
     return result.data;
   }
 
   public async getAll_Cameras() {
     const orgId = this.auth.userInfo.orgId;
-    // tree: asTree ? 1 : undefined,
-    //};
     const result = await this.get(this.cameraCore2Urls.common + '?orgId=' + orgId);
-
     return result.data;
   }
   public async getCameraBy_Id(cameraId: string) {

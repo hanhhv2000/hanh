@@ -58,6 +58,7 @@ import { MapComponent } from './dialogs/map/map.component';
 import { BandoComponent } from './bando/bando.component';
 import { Camera2Component } from './quantri/camera2/camera2.component';
 import { Capnhatcamera2Component } from './quantri/camera2/capnhatcamera2/capnhatcamera2.component';
+// import { RoundProgressModule } from 'angular-svg-round-progressbar';
 //import { PresetPopupComponent } from '../preset-popup/preset-popup.component';
 //registerLocaleData(localeFr);
 registerLocaleData(localVi);
@@ -119,7 +120,8 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     ClarityModule,
     ClrDialogModule,
     ReactiveFormsModule,
-    ClrFormsModule
+    ClrFormsModule,
+    // RoundProgressModule
   ],
   exports: [
     VaitroComponent, CapnhatQuyenComponent, CapnhatQuyenComponent,

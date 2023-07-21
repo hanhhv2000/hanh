@@ -18,7 +18,6 @@
 
   <script defer type="module" src="assets/web-gl-render.js"></script>
   <script defer type="module" src="assets/wcjs-render.js"></script>
-  <script defer src="assets/socket.io.js"></script>
   <script defer src="assets/videojs.js"></script>
   <script defer src="assets/upclose.js"></script>
   <script type="text/javascript" src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"
@@ -111,6 +110,16 @@
 <body cds-text="body">
   <app-root></app-root>
   <!-- <app-root (dataResize)='onOffFullScreen($event);'></app-root> -->
+
+  <script>
+    if (typeof (Worker) !== "undefined") {
+      if (typeof (w) == "undefined") {
+        window.socket_worker = new Worker("assets/socket-manager.worker.js");
+      }
+    } else {
+      console.log("Sorry! No Web Worker support.");
+    }
+  </script>
 </body>
 
 </html>
