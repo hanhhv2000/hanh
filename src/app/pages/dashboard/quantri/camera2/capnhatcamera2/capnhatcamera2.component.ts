@@ -6,6 +6,11 @@ import { ApiService } from 'src/app/services/api.service';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ClrForm } from '@clr/angular';
 import { CammeraChinhComponent } from '../../camera/cammera-chinh/cammera-chinh.component';
+import { HlsComponent } from '../hls/hls.component';
+import { FileComponent } from '../file/file.component';
+import { RtspComponent } from '../rtsp/rtsp.component';
+import { WsComponent } from '../ws/ws.component';
+import { XacnhanComponent } from 'src/app/utilities/modal/xacnhan/xacnhan.component';
 
 @Component({
   selector: 'app-capnhatcamera2',
@@ -53,7 +58,10 @@ export class Capnhatcamera2Component implements OnInit {
   // phuDisable: boolean = false;
   @ViewChild(ClrForm) frm: ClrForm;
   loading: boolean = false;
-  // cameraName: any = [];
+  serviceHLS: any = [];
+  serviceFile: any = [];
+  serviceRtsp: any = [];
+  serviceWs: any = [];
 
   constructor(@Inject(CLR_DIALOG_DATA) public data, private fb: FormBuilder, private _clrDialogService: ClrDialogService,
     public dialogRef: ClrDialogRef<CapnhatCameraComponent>, private api: ApiService, private ser: ShareDataService) {
@@ -171,106 +179,49 @@ export class Capnhatcamera2Component implements OnInit {
     console.log(d);
     this.signUpForm.controls.rtsp.setValue(d.rtsp);
     this.signUpForm.controls.codecInput.setValue(d.codec == 'H264' ? 0 : 1);
+
     //  console.log(d.input.codec);
     if (d.output !== undefined) {
       d.output.forEach(l => {
         switch (l.service) {
           case 'hls':
             this.hlsDisable = true;
-            this.signUpForm.controls.checkHLS.setValue(true);
-            // this.signUpForm.controls.restreamHLS.patchValue(l.config.restreamType);
-            // setTimeout(() => {
-            //   this.codecOutHLS = l.config.restreamType == '0' ? this.tamCodecOutPhu.filter(d => d.id == '0') : this.tamCodecOutPhu.filter(d => d.id == '1' || d.id == '2');
-            // }, 200);
-            //  console.log(l.config.codec)
-            this.signUpForm.controls.codecOutHLS.setValue(l.config.codec === 'H264' ? 0 : 1);
+            //   this.signUpForm.controls.checkHLS.setValue(true);
+            this.serviceHLS.push({ index: this.serviceHLS.length, outputId: l.outputId, outputNum: l.outputNum, codec: l.config.codec });
+
             break;
           case 'file':
             this.fileDisable = true;
             this.signUpForm.controls.checkFILE.setValue(true);
-            // this.signUpForm.controls.restreamFILE.setValue(l.config.recordType)
-            // setTimeout(() => {
-            //   this.codecOutFile = l.config.recordType == '0' ? this.tamCodecOutPhu.filter(c => c.id == '0') : this.tamCodecOutPhu.filter(c => c.id == '1' || c.id == '2');
-            //   //  console.log(d.output.file.config.codec);
-            // }, 200);
-            this.signUpForm.controls.codecOutFILE.setValue(l.config.codec == 'H264' ? 0 : 1);
-            this.signUpForm.controls.interval.setValue(l.config.interval);
-            // let rate = this.rateOutFile.filter(r => d.id == d.output.file.config.rate);
-            this.signUpForm.controls.rateOutFile.setValue(l.config.rate);
-            //let size = this.sizeOutFile.filter(s => s.id == d.output.file.config.size);
-            this.signUpForm.controls.sizeOutFile.setValue(l.config.size);
-            this.signUpForm.controls.typeOutFile.setValue((l.config.type == 'mp4' || l.config.type == 'MP4') ? 0 : '');
+            this.serviceFile.push({
+              index: this.serviceFile.length,
+              outputId: l.outputId, outputNum: l.outputNum,
+              codec: l.config.codec,
+              interval: l.config.interval,
+              rate: l.config.rate,
+              size: l.config.size,
+              type: l.config.type
+            });
+
             break;
-          // case 'mjpeg':
-          //   this.mjpegDisable = true;
-          //   this.signUpForm.controls.checkMJPEG.setValue(true);
-          //   // let mjpeg = this.sizeOutMjpeg.filter(m => m.id == d.output.mjpeg.config.size);
-          //   this.signUpForm.controls.sizeOutMjpeg.setValue(l.config.size);
-          //   break;
+
           case 'rtsp':
             this.rtspDisable = true;
-            this.signUpForm.controls.checkRTSP.setValue(true);
-            this.signUpForm.controls.resOutRtsp.setValue(l.config.restreamType)
+            // this.signUpForm.controls.checkRTSP.setValue(true);
+            // this.signUpForm.controls.resOutRtsp.setValue(l.config.restreamType)
+            this.serviceRtsp.push({ index: this.serviceRtsp.length, outputId: l.outputId, outputNum: l.outputNum, restream: l.config.restream });
+
             break;
           case 'ws':
             this.webDisable = true;
-            this.signUpForm.controls.checkWebSocket.setValue(true);
-            this.signUpForm.controls.codecOutWeb.setValue(l.config.codec == 'H264' ? 0 : 1);
+            // this.signUpForm.controls.checkWebSocket.setValue(true);
+            // this.signUpForm.controls.codecOutWeb.setValue(l.config.codec == 'H264' ? 0 : 1);
+            this.serviceWs.push({ index: this.serviceWs.length, outputId: l.outputId, outputNum: l.outputNum, codec: l.config.codec });
             break;
 
         }
       })
     }
-    // if (d.output.hls.enable == 1) {
-    //   this.hlsDisable = true;
-    //   this.signUpForm.controls.checkHLS.setValue(d.output.hls.enable == 1 ? true : false);
-    //   this.signUpForm.controls.restreamHLS.setValue(d.output.hls.config.restreamType);
-    //   setTimeout(() => {
-    //     this.codecOutHLS = d.output.hls.config.restreamType == '0' ? this.tamCodecOutPhu.filter(d => d.id == '0') : this.tamCodecOutPhu.filter(d => d.id == '1' || d.id == '2');
-    //   }, 200);
-    //   //let codecOutHLS: any = this.codecOutHLS.filter(a => a.value == d.output.hls.config.codec);
-    //   this.signUpForm.controls.codecOutHLS.setValue(d.output.hls.config.restreamType == '0' ? 0 : d.output.hls.config.codec == 'H264' ? 1 : 2);
-    //   // }
-    //   // console.log(codecOutHLS);
-    // } else
-    //   this.signUpForm.controls.checkHLS.setValue(false);
-
-    // if (d.output.file !== undefined) {
-    //   this.fileDisable = true;
-    //   this.signUpForm.controls.checkFILE.setValue(true);
-    //   this.signUpForm.controls.restreamFILE.setValue(d.output.file.config.recordType)
-    //   setTimeout(() => {
-    //     this.codecOutFile = d.output.file.config.recordType == '0' ? this.tamCodecOutPhu.filter(c => c.id == '0') : this.tamCodecOutPhu.filter(c => c.id == '1' || c.id == '2');
-    //     //  console.log(d.output.file.config.codec);
-    //   }, 200);
-    //   this.signUpForm.controls.codecOutFILE.setValue(d.output.file.config.recordType == '0' ? 0 : d.output.file.config.codec == 'H264' ? 1 : 2);
-    //   this.signUpForm.controls.interval.setValue(d.output.file.config.interval);
-    //   // let rate = this.rateOutFile.filter(r => d.id == d.output.file.config.rate);
-    //   this.signUpForm.controls.rateOutFile.setValue(d.output.file.config.rate);
-    //   //let size = this.sizeOutFile.filter(s => s.id == d.output.file.config.size);
-    //   this.signUpForm.controls.sizeOutFile.setValue(d.output.file.config.size);
-    //   this.signUpForm.controls.typeOutFile.setValue(d.output.file.config.fileType == 'mp4' ? 0 : '');
-    // this.formGroup.controls.type.setValue(this.selectedCam.output.file.config.fileType == 'mp4' ? 0 : '');
-    //}
-    // if (d.output.mjpeg.enable == 1) {
-    //   this.mjpegDisable = true;
-    //   this.signUpForm.controls.checkMJPEG.setValue(true);
-    //   // let mjpeg = this.sizeOutMjpeg.filter(m => m.id == d.output.mjpeg.config.size);
-    //   this.signUpForm.controls.sizeOutMjpeg.setValue(d.output.mjpeg.config.size);
-    // }
-    // if (d.output.rtsp.enable == 1) {
-    //   this.rtspDisable = true;
-    //   this.signUpForm.controls.checkRTSP.setValue(true);
-    //   // let rtsp = this.resOutRtsp.filter(m => m.id == d.output.rtsp.config.restreamType);
-    //   this.signUpForm.controls.resOutRtsp.setValue(d.output.rtsp.config.restreamType)
-    //   // this.signUpForm.controls.resOutRtsp.setValue({ id: d.output.rtsp.config.size, value: rtsp[0].value })
-    // }
-    // if (d.output.ws.enable == 1) {
-    //   this.webDisable = true;
-    //   this.signUpForm.controls.checkWebSocket.setValue(true);
-    //   // let ws = this.VideoCodecs.filter(m=> m.id == d.output.ws.config.restreamType);
-    //   this.signUpForm.controls.codecOutWeb.setValue(d.output.ws.config.codec == 'H264' ? 0 : 1);
-    // }
 
   }
   async submit() {
@@ -278,7 +229,6 @@ export class Capnhatcamera2Component implements OnInit {
     let nu = this.content.data.note?.num;
     // console.log('nu', nu)
     let body: any = {
-
       input: [{
         rtsp: this.signUpForm.controls.rtsp.value,
         codec: this.signUpForm.controls.codecInput.value == 0 ? 'H264' : 'H265',
@@ -287,133 +237,35 @@ export class Capnhatcamera2Component implements OnInit {
         },
         profileID: nu == undefined ? undefined : this.content.data.profileID,
         output: []
-
-        //   output: [{
-        //     service: 'hls',
-        //     //  enable: this.signUpForm.controls.checkHLS.value == true ? 1 : 0,
-        //     config: {
-        //       codec: this.signUpForm.controls.codecOutHLS.value == 1 ? 'H264' : 2 ? 'H265' : '',
-        //       restreamType: this.signUpForm.controls.restreamHLS.value,
-        //       outputNum: undefined
-        //     },
-
-        //   },
-        //   {
-        //     service: 'file',
-        //     // enable: this.signUpForm.controls.checkFILE.value == true ? 1 : 0,
-        //     config: {
-        //       codec: this.signUpForm.controls.codecOutFILE.value == 1 ? 'H264' : 2 ? 'H265' : '',    // Postman: Get meta by id "VideoCodecs"
-        //       interval: this.signUpForm.controls.interval.value > 0 ? parseInt(this.signUpForm.controls.interval.value) : 300,           // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
-        //       rate: this.signUpForm.controls.rateOutFile.value,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
-        //       size: this.signUpForm.controls.sizeOutFile.value,
-        //       fileType: this.signUpForm.controls.typeOutFile.value == 0 ? 'mp4' : '',                // loại file, tạm thời chưa có tác dụng, mặc định = "mp4"
-        //       recordType: this.signUpForm.controls.restreamFILE.value,
-        //       outputNum: undefined
-        //     },
-
-        //   },
-        //   {
-        //     service: 'mjpeg',
-        //     enable: this.signUpForm.controls.checkMJPEG.value == true ? 1 : 0,
-        //     config: {
-        //       size: this.signUpForm.controls.sizeOutMjpeg.value,
-        //       outputNum: undefined
-        //       // Gọi api để lấy danh sách đưa lên GUI. Postman: Get meta by id "MjpegResolutions"
-        //     },
-
-        //   },
-        //   {
-        //     service: 'rtsp',
-        //     enable: this.signUpForm.controls.checkRTSP.value == true ? 1 : 0,
-        //     config: {
-        //       restreamType: this.signUpForm.controls.resOutRtsp.value,
-        //       outputNum: undefined
-        //     },
-
-        //   },
-        //   {
-        //     service: 'ws',
-        //     enable: this.signUpForm.controls.checkWebSocket.value == true ? 1 : 0,
-        //     config: {
-        //       codec: this.signUpForm.controls.codecOutWeb.value == 0 ? 'H264' : 'H265',
-        //       outputNum: undefined       // Postman: Get meta by id "VideoCodecs"
-        //     },
-        //   }]
       }]
     }
     // }
     //  let so = body.input[0].output.length;
-    if (this.signUpForm.controls.checkHLS.value == true) {
-      let hl = this.content.data.output?.filter(i => i.service === 'hls');
-      console.log('hl', hl, body);
-      // if (hl !== undefined) {
-      body.input[0].output.push(
-        {
-          service: 'hls',
-          config: {
-            codec: this.signUpForm.controls.codecOutHLS.value == 0 ? 'H264' : 'H265',
-          },
-          outputId: hl == undefined ? undefined : hl[0].outputId,
-          outputNum: hl !== undefined ? hl[0].outputNum : undefined,
-        })
-      //  so = so + 1;
-      //  }
-    }
-    //  body.input[0].output[0] = undefined;
-    if (this.signUpForm.controls.checkFILE.value == true) {
-
-      // if (this.content.data > 0) {
-      let fi = this.content.data.output?.filter(i => i.service === 'file');
-      console.log('fi', fi);
-      body.input[0].output.push(
-        {
-          service: 'file',
-          config: {
-            codec: this.signUpForm.controls.codecOutFILE.value == 0 ? 'H264' : 'H265',    // Postman: Get meta by id "VideoCodecs"
-            interval: this.signUpForm.controls.interval.value > 0 ? parseInt(this.signUpForm.controls.interval.value) : 300,           // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
-            rate: this.signUpForm.controls.rateOutFile.value,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
-            size: this.signUpForm.controls.sizeOutFile.value,
-            type: this.signUpForm.controls.typeOutFile.value == 0 ? 'MP4' : '',                // loại file, tạm thời chưa có tác dụng, mặc định = "mp4"
-          },
-          outputId: fi == undefined ? undefined : fi[0].outputId,
-          outputNum: fi !== undefined ? fi[0].outputNum : undefined,
-        })
-      //  so = so + 1;
-
-    }
-
-    if (this.signUpForm.controls.checkRTSP.value == true) {
-      let rt = this.content.data.output?.filter(i => i.service === 'rtsp');
-      console.log('rt', rt, body);
-      body.input[0].output.push({
-        service: 'rtsp',
-        //  enable: this.signUpForm.controls.checkRTSP.value == true ? 1 : 0,
-        config: {
-          restreamType: this.signUpForm.controls.resOutRtsp.value,
-          //  outputNum: so + 1
-        },
-        outputId: rt.length == 0 ? undefined : rt[0].outputId,
-        outputNum: rt.length > 0 ? rt[0].outputNum : undefined,
+    // if (this.signUpForm.controls.checkHLS.value == true) {
+    //   let hl = this.content.data.output?.filter(i => i.service === 'hls');
+    //   console.log('hl', this.serviceHLS, this.serviceFile);
+    if (this.serviceHLS.length > 0) {
+      // let sHls :any = this.convertFormatToInsert(this.serviceHLS,'hls')
+      this.serviceHLS.forEach(d => {
+        body.input[0].output.push(this.convertFormatToInsert(d, 'hls'));
       })
-      // so = so + 1;
     }
-    //   body.input[0].output.splice(3, 1);
-    if (this.signUpForm.controls.checkWebSocket.value == true) {
-      let w = this.content.data.output?.filter(i => i.service === 'ws');
-      console.log('w', w, body);
-      body.input[0].output.push({
-        service: 'ws',
-        //   enable: this.signUpForm.controls.checkWebSocket.value == true ? 1 : 0,
-        config: {
-          codec: this.signUpForm.controls.codecOutWeb.value == 0 ? 'H264' : 'H265',
-          //  outputNum: so + 1       // Postman: Get meta by id "VideoCodecs"
-        },
-        outputId: w.length == 0 ? undefined : w[0].outputId,
-        outputNum: w.length > 0 ? w[0].outputNum : undefined,
+    if (this.serviceFile.length > 0) {
+      this.serviceFile.forEach(d => {
+        body.input[0].output.push(this.convertFormatToInsert(d, 'file'));
       })
-      // so = so + 1;
     }
-    //   body.input[0].output.splice(4, 1);
+    if (this.serviceRtsp.length > 0) {
+      this.serviceRtsp.forEach(d => {
+        body.input[0].output.push(this.convertFormatToInsert(d, 'rtsp'));
+      })
+    }
+    if (this.serviceWs.length > 0) {
+      this.serviceWs.forEach(d => {
+        body.input[0].output.push(this.convertFormatToInsert(d, 'ws'));
+      })
+    }
+
 
     console.log('body:', body);
 
@@ -551,39 +403,285 @@ export class Capnhatcamera2Component implements OnInit {
   onchangeCodecInput(e) {
     console.log(e);
   }
-  onAdd() {
+  onAdd(comp: any) {
     // if (this.chkVaitroQuyen('org_create')) {
-    let tua = this.title == 'Thêm mới camera' ? 'Thêm mới' : 'Cập nhật';
-    const tamData: any = this.title == 'Thêm mới camera' ? [] : this.content.data;
+
+    let tua = this.title;
+    //  this.convertToComponent(comp);
+    // console.log(co);
+    let tam = {
+      title: 'Thêm mới',
+      data: [],
+      // prCode: this.pCode,
+      btn_title: 'Lưu',
+      shape: 'inbox',
+      shapeTitle: 'plus-circle'
+    }
+    this.openDialog(this.convertToComponent(comp), tam);
+    // }
+    // else
+    //   this.ser.showWarn('Chưa có quyền tạo mới!');
+  }
+  onEdit(item: any, comp: any) {
+    //  let tua = 'Cập nhật';
+    // let co = this.convertToComponent(comp);
+    //const tamData: any = item;
+    let tam = {
+      title: 'Cập nhật',
+      data: item,
+      // prCode: this.pCode,
+      btn_title: 'Lưu',
+      shape: 'inbox',
+      shapeTitle: 'update'
+    }
+    //  setTimeout(() => {
+    this.openDialog(this.convertToComponent(comp), tam);
+    // }, 500);
+
+  }
+  openDialog(t: any, s: any) {
+    const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
+    dialogRef.afterClosed().subscribe(result => {
+      const tam = result.data;
+      switch (t) {
+        case HlsComponent:
+          console.log('kqHls', tam)
+          if (s.title == 'Thêm mới')
+            this.serviceHLS.push({ index: this.serviceHLS.length, outputId: tam.outputId, outputNum: tam.outputNum, codec: tam.config.codec });
+          else {
+            this.serviceHLS.forEach(d => {
+              //    console.log(d, s.data.codec)
+              if (d.index !== undefined) {
+                if (d.index == s.data.index) {
+                  d.codec = tam.config.codec;
+                }
+              } else {
+                if (d.outputId == s.data.outputId && d.outputNum == s.data.outputNum) {
+                  d.codec = tam.config.codec;
+                }
+              }
+            })
+          }
+          break;
+        case FileComponent:
+          console.log('kqFile', tam)
+          if (s.title == 'Thêm mới')
+            this.serviceFile.push({
+              index: this.serviceFile.length,
+              outputId: tam.outputId,
+              outputNum: tam.outputNum,
+              codec: tam.config.codec,
+              interval: tam.config.interval,           // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
+              rate: tam.config.rate,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
+              size: tam.config.size,
+              type: tam.config.type
+            });
+          else {
+            this.serviceFile.forEach(d => {
+              // if()
+              if (d.index == s.data.index) {
+                setTimeout(() => {
+                  d.codec = tam.config.codec;
+                }, 300);
+              }
+            })
+          }
+          break;
+        case RtspComponent:
+          //  console.log('kqRtsp', tam);
+          // tam.forEach(d => {
+          if (s.title == 'Thêm mới')
+            this.serviceRtsp.push({ index: this.serviceRtsp.length, outputId: tam.outputId, outputNum: tam.outputNum, restream: tam.config.restream });
+          else {
+
+            this.serviceRtsp.forEach(d => {
+
+              if (d.index == s.data.index) {
+                d.restream = tam.config.restream;
+
+              }
+            })
+          }
+          break;
+        case WsComponent:
+
+          if (s.title == 'Thêm mới')
+            this.serviceWs.push({ index: this.serviceWs.length, outputId: tam.outputId, outputNum: tam.outputNum, codec: tam.config.codec });
+          else {
+            this.serviceWs.forEach(d => {
+              //   console.log(d, s.data.restream)
+              if (d.index == s.data.index) {
+                d.codec = tam.config.codec;
+              }
+            })
+          }
+          break;
+        case XacnhanComponent:
+          if (tam)
+            switch (s.service) {
+              case 'hls':
+                let indexhls = s.data.index;
+                if (indexhls > -1) { // only splice array when item is found
+                  this.serviceHLS.splice(indexhls, 1); // 2nd parameter means remove one item only
+                }
+
+                break;
+              case 'file':
+                let indexfile = s.data.index;
+                if (indexfile > -1) { // only splice array when item is found
+                  this.serviceHLS.splice(indexfile, 1); // 2nd parameter means remove one item only
+                }
+                break;
+              case 'rtsp':
+                let indexrtsp = s.data.index;
+                if (indexrtsp > -1) { // only splice array when item is found
+                  this.serviceHLS.splice(indexrtsp, 1); // 2nd parameter means remove one item only
+                }
+                break;
+              case 'ws':
+                let indexws = s.data.index;
+                if (indexws > -1) { // only splice array when item is found
+                  this.serviceHLS.splice(indexws, 1); // 2nd parameter means remove one item only
+                }
+                break;
+            }
+          break
+      }
+
+    });
+  }
+  onEditHls(item: any) {
+    let tua = 'Cập nhật HLS';
+    const tamData: any = item;
     let tam = {
       title: tua,
       data: tamData,
       // prCode: this.pCode,
       btn_title: 'Lưu',
       shape: 'inbox',
-      shapeTitle: 'world'
+      shapeTitle: 'update'
     }
-    this.openDialog(CammeraChinhComponent, tam);
-    // }
-    // else
-    //   this.ser.showWarn('Chưa có quyền tạo mới!');
+    this.openDialog(HlsComponent, tam);
   }
-  openDialog(t: any, s: any) {
-    const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
-    dialogRef.afterClosed().subscribe(result => {
-      const tam = result.data;
-      // setTimeout(() => {
-      //  console.log(tam);
-      // }, 500);
-      // let res = tam.address.residential == null ? '' : tam.address.residential + ', ';
-      // let duong = tam.address.road == null ? '' : this.convertDuong(tam.address.road) + ', ';
-      // let phuong = tam.address.suburb == null ? '' : this.convertPhuong(tam.address.suburb) + ', ';
-      // let quan = tam.address.city_district == null ? '' : this.convertQuan(tam.address.city_district) + ', ';
-      // let tp = tam.address.city == null ? '' : this.convertCity(tam.address.city);
+  onAddHls() {
+    let tua = 'Thêm mới HLS';
+    const tamData: any = [];
+    let tam = {
+      title: tua,
+      data: tamData,
+      // prCode: this.pCode,
+      btn_title: 'Lưu',
+      shape: 'inbox',
+      shapeTitle: 'plus-circle'
+    }
+    this.openDialog(HlsComponent, tam);
+  }
+  onEditFile(item: any) {
+    let tua = 'Cập nhật File';
+    const tamData: any = item;
+    let tam = {
+      title: tua,
+      data: tamData,
+      // prCode: this.pCode,
+      btn_title: 'Lưu',
+      shape: 'inbox',
+      shapeTitle: 'update'
+    }
+    this.openDialog(FileComponent, tam);
+  }
+  onAddFile() {
+    let tua = 'Thêm mới File';
+    const tamData: any = [];
+    let tam = {
+      title: tua,
+      data: tamData,
+      // prCode: this.pCode,
+      btn_title: 'Lưu',
+      shape: 'inbox',
+      shapeTitle: 'plus-circle'
+    }
+    this.openDialog(FileComponent, tam);
+  }
+  convertToComponent(com: string) {
+    switch (com) {
+      case 'hls':
+        return HlsComponent;
+      case 'file':
+        return FileComponent;
+      case 'rtsp':
+        return RtspComponent;
+      case 'ws':
+        return WsComponent;
+    }
+  }
+  onDelete(e, comp: any) {
+    // if (this.chkVaitroQuyen('cam_delete')) {
+    let tam = {
+      data: e,
+      service: comp
+    };
+    // let co = this.convertToComponent(comp);
+    this.openDialog(XacnhanComponent, tam);
+  }
+  convertFormatToInsert(arrService: any, strName: string) {
+    let tam: any = [];
+    switch (strName) {
+      case 'hls':
+        // arrService.forEach(s => {
+        tam = {
+          service: strName,
+          config: {
+            codec: arrService.codec,
+            outputNum: arrService.index
+          }
+        }
+        // })
+        return tam
+      // })
+      // break;
 
-      this.signUpForm.controls.vido.setValue(parseFloat(tam.lat).toFixed(6));
-      this.signUpForm.controls.kinhdo.setValue(parseFloat(tam.lon).toFixed(6));
-      // this.signUpForm.controls.diachi.setValue(res + duong + phuong + quan + tp);
-    });
+      case 'file':
+        // arrService.forEach(s => {
+        tam = {
+          service: strName,
+          config: {
+            codec: arrService.codec,
+            interval: arrService.interval,           // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
+            rate: arrService.rate,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
+            size: arrService.size,
+            type: arrService.type,
+            outputNum: arrService.index
+          }
+        }
+        return tam
+      // })
+      // break;  
+      case 'rtsp':
+        // arrService.forEach(s => {
+        tam = {
+          service: strName,
+          config: {
+            restream: arrService.restream,
+            outputNum: arrService.index
+          }
+        }
+        return tam
+      // })
+      //  break;
+      case 'ws':
+        // arrService.forEach(s => {
+        tam = {
+          service: strName,
+          config: {
+            codec: arrService.codec,
+            outputNum: arrService.index
+          }
+        }
+        return tam
+      // })
+      //    break;
+
+    }
+
   }
 }

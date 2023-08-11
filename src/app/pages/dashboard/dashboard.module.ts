@@ -58,6 +58,11 @@ import { MapComponent } from './dialogs/map/map.component';
 import { BandoComponent } from './bando/bando.component';
 import { Camera2Component } from './quantri/camera2/camera2.component';
 import { Capnhatcamera2Component } from './quantri/camera2/capnhatcamera2/capnhatcamera2.component';
+import { HlsComponent } from './quantri/camera2/hls/hls.component';
+import { FileComponent } from './quantri/camera2/file/file.component';
+import { RtspComponent } from './quantri/camera2/rtsp/rtsp.component';
+import { WsComponent } from './quantri/camera2/ws/ws.component';
+import { updateIcon } from '@cds/core/icon/shapes/update';
 // import { RoundProgressModule } from 'angular-svg-round-progressbar';
 //import { PresetPopupComponent } from '../preset-popup/preset-popup.component';
 //registerLocaleData(localeFr);
@@ -65,7 +70,7 @@ registerLocaleData(localVi);
 ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, userIcon, boltIcon, sadFaceIcon, bugIcon, shieldIcon, certificateIcon, folderIcon, starIcon, administratorIcon,
   mapIcon, lineChartIcon, dashboardIcon, fileIcon, rewindIcon, plusCircleIcon, videoCameraIcon, plusIcon, recycleIcon, vmwAppIcon, playIcon, storageIcon, warningStandardIcon, noteIcon, trashIcon,
   cogIcon, gridViewIcon, objectsIcon, wrenchIcon, atomIcon, inboxIcon, timesCircleIcon, pauseIcon,
-  shuffleIcon, stopIcon, stepForwardIcon, angleDoubleIcon, resizeIcon, shrinkIcon, usersIcon, hostIcon)
+  shuffleIcon, stopIcon, stepForwardIcon, angleDoubleIcon, resizeIcon, shrinkIcon, usersIcon, hostIcon, updateIcon)
 
 
 
@@ -106,6 +111,10 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     BandoComponent,
     Camera2Component,
     Capnhatcamera2Component,
+    HlsComponent,
+    FileComponent,
+    RtspComponent,
+    WsComponent,
     // PresetPopupComponent
   ],
   imports: [

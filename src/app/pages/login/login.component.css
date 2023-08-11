@@ -1,12 +1,53 @@
-/* * {
+.clock-container {
+  font-size: 20px;
+  /*line-height:25px;*/
+  color: white;
+  height: 100%;
+  font-weight: 500;
+  /* border-radius: 50%; */
+}
+
+.clock,
+.clock2 {
+  top: 50%;
+  background-color: #3c434c;
+  width: 50%;
+  height: 100%;
+  margin-top: 5px;
+  padding: 0px;
+}
+
+.clock div,
+.clock2 div {
+  display: inline-block;
+  background-color: #b2bdcd;
+  width: 25%;
+  height: 100%;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.clock2 {
+  background-color: #cdd5dc;
+}
+
+.time {
+  width: 100% !important;
+  border-radius: 50% !important;
+  padding-top: 9px;
+  color: #0e161b;
+}
+
+/* /* * {
   box-sizing: border-box;
   color: #ecf0f5;
-}
+} */
 
 button.btn {
-  margin: 0;
+  margin-top: 0.6rem !important;
 }
 
+/*
 .page {
   background-color: #222d32;
   font-family: 'Goldman', sans-serif;

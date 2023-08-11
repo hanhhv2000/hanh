@@ -1,4 +1,4 @@
-<clr-modal [clrModalOpen]="modal" [clrModalSize]="'xl'">
+<clr-modal [clrModalOpen]="modal" [clrModalSize]="'xl'" (clrModalOpenChange)="onChangeX($event)">
     <div class="modal-title">
         <span class="chu">
             <cds-icon shape="{{shapeTitle}}" status="info">

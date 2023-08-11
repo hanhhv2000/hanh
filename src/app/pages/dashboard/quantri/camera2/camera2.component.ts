@@ -487,95 +487,11 @@ export class Camera2Component implements OnInit {
       lat: this.signUpForm.controls.vido.value == null ? '' : this.signUpForm.controls.vido.value.toString(),
       address: this.signUpForm.controls.diachi.value,
 
-      // ptz: this.signUpForm.controls.checkPtz.value == true ? {
-      //   enable: 1, //'' this.formGroup.controls.checkPtz.value,
-      //   config: JSON.stringify({
-      //     method: "connect",
-      //     params: {
-      //       address: this.signUpForm.controls.addressPtz.value,
-      //       port: this.signUpForm.controls.portPtz.value == null ? '' : this.signUpForm.controls.portPtz.value.toString(),
-      //       user: this.signUpForm.controls.userPtz.value,
-      //       pass: this.signUpForm.controls.passPtz.value
-      //     }
-      //   })
-      // } : { enable: 0 },
-      input: this.streamCamera
-      // ptz: {
-      //   enable: this.signUpForm.controls.checkPtz.value == true ? 1 : 0,//'' this.signUpForm.controls.checkPtz.value,
-      //   config: this.signUpForm.controls.configPtz.value
-      // },
-      // subChannel: {  // Nếu không có luồng phụ thì không cần param này khi khai báo cam
-      //   rtsp: this.signUpForm.controls.rtspPhu.value,
-      //   codec: this.signUpForm.controls.codecPhu.value == 0 ? 'H264' : 'H265',             // Postman: Get meta by id "VideoCodecs"
-      //   serverId: this.signUpForm.controls.serverPhu.value,
-      //   output: {
-      //     hls: {
-      //       config: {
-      //         codec: this.signUpForm.controls.codec_Phu.value == 1 ? 'H264' : 2 ? 'H265' : '',   // Postman: Get meta by id "VideoCodecs"
-      //         restreamType: this.signUpForm.controls.RestPhu.value,        // Postman: Get meta by id "VideoOutputTypes". restreamType=0 thì codec='', restreamType=1 thì codec!=''
-      //       },
-      //     },
-      //   },
-      // },
-      // input: {
-      //   rtsp: this.signUpForm.controls.rtsp.value,
-      //   codec: this.signUpForm.controls.codecInput.value == 0 ? 'H264' : 'H265',
-      // },
-      // output: {
-      //   hls: {
-      //     enable: this.signUpForm.controls.checkHLS.value == true ? 1 : 0,
-      //     config: {
-      //       codec: this.signUpForm.controls.codecOutHLS.value == 1 ? 'H264' : 2 ? 'H265' : '',
-      //       restreamType: this.signUpForm.controls.restreamHLS.value,
-      //     }
-      //   },
-      //   file: {
-      //     enable: this.signUpForm.controls.checkFILE.value == true ? 1 : 0,
-      //     config: {
-      //       codec: this.signUpForm.controls.codecOutFILE.value == 1 ? 'H264' : 2 ? 'H265' : '',    // Postman: Get meta by id "VideoCodecs"
-      //       interval: this.signUpForm.controls.interval.value > 0 ? parseInt(this.signUpForm.controls.interval.value) : 300,           // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
-      //       rate: this.signUpForm.controls.rateOutFile.value,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
-      //       size: this.signUpForm.controls.sizeOutFile.value,
-      //       fileType: this.signUpForm.controls.typeOutFile.value == 0 ? 'mp4' : '',                // loại file, tạm thời chưa có tác dụng, mặc định = "mp4"
-      //       recordType: this.signUpForm.controls.restreamFILE.value,
-      //     }
-      //   },
-      //   mjpeg: {
-      //     enable: this.signUpForm.controls.checkMJPEG.value == true ? 1 : 0,
-      //     config: {
-      //       size: this.signUpForm.controls.sizeOutMjpeg.value,                 // Gọi api để lấy danh sách đưa lên GUI. Postman: Get meta by id "MjpegResolutions"
-      //     },
-      //   },
-      //   rtsp: {
-      //     enable: this.signUpForm.controls.checkRTSP.value == true ? 1 : 0,
-      //     config: {
-      //       restreamType: this.signUpForm.controls.resOutRtsp.value
-      //     }
-      //   },
-      //   ws: {
-      //     enable: this.signUpForm.controls.checkWebSocket.value == true ? 1 : 0,
-      //     config: {
-      //       codec: this.signUpForm.controls.codecOutWeb.value == 0 ? 'H264' : 'H265'       // Postman: Get meta by id "VideoCodecs"
-      //     },
-      //   }
-      // }
+
+      profileList: this.streamCamera
+
     }
-    // if (this.signUpForm.controls.checkHLS.value == false)
-    //   body.output.hls = undefined;
-    // if (this.signUpForm.controls.checkFILE.value == false)
-    //   body.output.file = undefined;
-    // if (this.signUpForm.controls.checkMJPEG.value == false)
-    //   body.output.mjpeg = undefined;
-    // if (this.signUpForm.controls.checkRTSP.value == false)
-    //   body.output.rtsp = undefined;
-    // if (this.signUpForm.controls.checkWebSocket.value == false)
-    //   body.output.ws = undefined;
-    // if (this.signUpForm.controls.luongPhu.value == false)
-    //   body.subChannel = undefined;
-    // if (this.signUpForm.controls.checkPtz.value == false)
-    //   body.ptz.enable = 0;
-    // let url = this.apiService.API_HOST + this.apiService.apiLists.createCamera;
-    // console.log(this.signUpForm.controls.Nhom.value);
+
     console.log('body insert:', body);
 
     let res: any;
@@ -597,7 +513,7 @@ export class Camera2Component implements OnInit {
         }
       }
       else {
-        res = await this.api.updateCamera(body);
+        res = await this.api.updateCameraV2(body);
         if (res.code == 1) {
           this.ser.showSuccess('Cập nhật camera thành công!');
           // this.modal = false;
@@ -617,6 +533,78 @@ export class Camera2Component implements OnInit {
   }
   getColorClass() {
 
+  }
+  formatCameraUpdate(c: any) {
+    const tam: any = [];
+    if (c.output.length > 0) {
+      c.output.forEach(d => {
+        switch (d.service) {
+          case 'hls':
+            tam.push({
+              hls: {
+                outputID: d.outputID,
+                outputNum: d.config.outputNum,
+                enable: 1,
+                config: {
+                  codec: d.config.codec
+                },
+              }
+            });
+            break;
+          case 'file':
+            tam.push({
+              file: {
+                outputID: d.outputID,
+                outputNum: d.config.outputNum,
+                enable: 1,
+                config: {
+                  codec: d.config.codec,
+                  interval: d.config.interval,
+                  rate: d.config.rate,
+                  size: d.config.size,
+                  type: d.config.type
+                },
+              }
+            });
+            break;
+          case 'rtsp':
+            tam.push({
+              rtsp: {
+                outputID: d.outputID,
+                outputNum: d.config.outputNum,
+                enable: 1,
+                config: {
+                  restream_type: d.config.restream
+                },
+              }
+            });
+            break;
+          case 'ws':
+            tam.push({
+              ws: {
+                outputID: d.outputID,
+                outputNum: d.config.outputNum,
+                enable: 1,
+                config: {
+                  codec: d.config.codec
+                },
+              }
+            });
+            break;
+        }
+      })
+    }
+    return {
+      Note: JSON.stringify(c.note),
+      SourceCodec: c.code,
+      RTSP: c.rtsp,
+      ProfileID: c.profileID,
+      output: [{
+
+      }
+      ]
+
+    }
   }
   onCapquyen() { }
   checkPtz() {
@@ -839,7 +827,7 @@ export class Camera2Component implements OnInit {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(result => {
       const tam = result.data;
-      console.log('a', tam.input, this.streamCamera);
+      console.log('a', tam);
       // tam.input[0].node.num = tam.input.length;
       // let num: number = this.streamCamera.length;
       if (tam !== undefined) {

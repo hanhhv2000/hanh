@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, QueryList, Renderer2, ViewChildren } from '@angular/core';
 import { ClrDialogService } from 'clr-dialog';
 import { ToastrService } from 'ngx-toastr';
 import { Subscription } from 'rxjs';
@@ -14,15 +14,19 @@ import { CapnhatServerComponent } from './capnhat-server/capnhat-server.componen
   styleUrls: ['./server.component.css']
 })
 export class ServerComponent implements OnInit {
+  @ViewChildren('clrVerticalNav', { read: ElementRef }) verticalNavChildren!: QueryList<ElementRef>;
   data: any = [];
   dataFilter: any = [];
-  loading: boolean = false;
+  loading: boolean = true;
   dialogResult: any
   userRole: any = [];
   orgList: any = [];
   currentOrg: any = [];
   subscription: Subscription;
-  constructor(private auth: AuthService, private ser: ShareDataService, private api: ApiService, private _clrDialogService: ClrDialogService) { }
+  constructor(private auth: AuthService, private ser: ShareDataService,
+    private api: ApiService, private _clrDialogService: ClrDialogService,
+    private elementRef: ElementRef,
+    private renderer: Renderer2) { }
 
   ngOnInit(): void {
     this.userRole = this.auth.userRoles;
@@ -45,14 +49,6 @@ export class ServerComponent implements OnInit {
     }
 
   }
-  // receiveChangeServer() {
-  //   this.subscription = this.ser.subscribe('InsertServer', d => {
-  //     //  console.log(d)
-  //     if (d) {
-  //       this.GetAllServers();
-  //     }
-  //   })
-  // }
   getOrgCurrent(id: any) {
     if (this.data.length > 0) {
       for (let i = 0; i < this.data.length; i++) {
@@ -70,7 +66,7 @@ export class ServerComponent implements OnInit {
       this.data = res.data;
     } else
       this.ser.showInfo('Chưa có thông tin server trong database');
-
+    this.loading = false;
   }
   rowChange(e: any, id) {
     //console.log(e, id)
@@ -80,11 +76,6 @@ export class ServerComponent implements OnInit {
         if (d.serverId == id)
           this.dataFilter.push(d);
       });
-    // this.dataFilter = this.data.filter(function (d) {
-    //   return ;
-    // });
-
-    //console.log(this.dataFilter)
   }
   chkVaitroQuyen(q: string) {
     let str = this.userRole.find(x => x.permissionId === q);
@@ -196,5 +187,35 @@ export class ServerComponent implements OnInit {
     if (this.subscription) {
       this.subscription.unsubscribe();
     }
+  }
+  ngAfterViewInit() {
+    const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
+    const clrVerticalFilter = clrVerticalNav.getElementsByTagName('clr-dg-filter');
+    for (let i = 0; i < clrVerticalFilter.length; i++) {
+      const clrFilter = clrVerticalFilter[i].getElementsByTagName('button')[0];
+      clrFilter.addEventListener('click', this.on_click.bind(this))
+    }
+  }
+  on_click(e: any) {
+    setTimeout(() => {
+      const bodyElement = this.getBodyElement(this.elementRef.nativeElement);
+      const tam = bodyElement.getElementsByClassName('datagrid-filter clr-popover-content ng-star-inserted');
+      if (tam.length > 0) {
+        const Vertical = tam[0].getElementsByTagName('input')[0];
+        Vertical.setAttribute("placeholder", "Lọc");
+        Vertical.setAttribute("aria-label", "Lọc");
+      }
+    }, 30);
+  }
+  getParentNode(node) {
+    return this.renderer.parentNode(node);
+  }
+
+  getBodyElement(element) {
+    let currentElement = element;
+    while (this.getParentNode(currentElement) && this.getParentNode(currentElement).nodeName != 'HTML') {
+      currentElement = this.getParentNode(currentElement)
+    }
+    return currentElement
   }
 }

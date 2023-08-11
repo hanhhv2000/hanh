@@ -188,6 +188,7 @@ span.symbol {
     padding: 0 !important;
 }
 
+
 /* ::ng-deep .modal-dialog {
     height: 100% !important;
     width: 100% !important;
@@ -202,3 +203,21 @@ span.symbol {
     height: 100%;
     width: 100%;
 } */
+clr-dg-placeholder {
+    font-size: 0.4rem !important;
+}
+
+div.datagrid-placeholder .datagrid-empty {
+    font-size: 0.3rem !important;
+}
+
+.width--numhls,
+.width--codec,
+.width--numhls,
+.width--interval,
+.width--rate,
+.width--size,
+.width--type {
+    font-size: 0.45rem !important;
+    /* //width: 5rem; */
+}

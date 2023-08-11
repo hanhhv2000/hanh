@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, QueryList, Renderer2, ViewChild, ViewChildren } from '@angular/core';
 import { ClrDialogService } from 'clr-dialog';
 import { ToastrService } from 'ngx-toastr';
 import { Subscription } from 'rxjs';
@@ -17,6 +17,7 @@ import { CapnhatDonviComponent } from './capnhat-donvi/capnhat-donvi.component';
 export class DonviComponent implements OnInit {
   @ViewChild(CapnhatDonviComponent) modalCapnhatDonvi: CapnhatDonviComponent;
   @ViewChild(XacnhanComponent) modalXacnhan: XacnhanComponent;
+  @ViewChildren('clrVerticalNav', { read: ElementRef }) verticalNavChildren!: QueryList<ElementRef>;
   title = "Thông tin đơn vị";
   thisIsTheResult = true;
   orgName: any = [];
@@ -29,11 +30,14 @@ export class DonviComponent implements OnInit {
   search: string = '';
   subscription: Subscription;
   userRole: any = [];
+  loading: boolean = true;
 
 
   constructor(private ser: ShareDataService, private api: ApiService,
     private auth: AuthService,
-    private _clrDialogService: ClrDialogService) { }
+    private _clrDialogService: ClrDialogService,
+    private elementRef: ElementRef,
+    private renderer: Renderer2) { }
 
   ngOnInit(): void {
     this.ser.transferData("Admin", true);
@@ -54,22 +58,23 @@ export class DonviComponent implements OnInit {
   }
   async refresh_Org() {
     const res = await this.api.getAllOrganizations();
-    // console.log(res.data);
+    //  console.log(res.data);
     this.orgName = res.data;// res['data'];
     this.orgName.forEach(el => {
-      if (el.status == 'hoạt động') {
+      if (el.status == 'Hoạt động') {
         el.status = true;
-        this.prCode.push(el.parentCode);
       }
       else {
         el.status = false;
       }
+      this.prCode.push(el.parentCode);
     });
-    //  console.log(this.prCode);
+
     this.pCode = this.prCode.filter(this.onlyUnique);
     this.pCode.sort();
     this.pCode.reverse();
-    // console.log(this.orgName);
+    console.log(this.pCode);
+    this.loading = false;
   }
   async deleteOrg(orgId: any) {
 
@@ -161,5 +166,35 @@ export class DonviComponent implements OnInit {
     if (this.subscription) {
       this.subscription.unsubscribe();
     }
+  }
+  ngAfterViewInit() {
+    const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
+    const clrVerticalFilter = clrVerticalNav.getElementsByTagName('clr-dg-filter');
+    for (let i = 0; i < clrVerticalFilter.length; i++) {
+      const clrFilter = clrVerticalFilter[i].getElementsByTagName('button')[0];
+      clrFilter.addEventListener('click', this.on_click.bind(this))
+    }
+  }
+  on_click(e: any) {
+    setTimeout(() => {
+      const bodyElement = this.getBodyElement(this.elementRef.nativeElement);
+      const tam = bodyElement.getElementsByClassName('datagrid-filter clr-popover-content ng-star-inserted');
+      if (tam.length > 0) {
+        const Vertical = tam[0].getElementsByTagName('input')[0];
+        Vertical.setAttribute("placeholder", "Lọc");
+        Vertical.setAttribute("aria-label", "Lọc");
+      }
+    }, 30);
+  }
+  getParentNode(node) {
+    return this.renderer.parentNode(node);
+  }
+
+  getBodyElement(element) {
+    let currentElement = element;
+    while (this.getParentNode(currentElement) && this.getParentNode(currentElement).nodeName != 'HTML') {
+      currentElement = this.getParentNode(currentElement)
+    }
+    return currentElement
   }
 }

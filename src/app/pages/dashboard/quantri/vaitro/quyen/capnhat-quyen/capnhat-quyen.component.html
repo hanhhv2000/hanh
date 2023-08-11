@@ -1,4 +1,4 @@
-<clr-modal [clrModalOpen]="modal" [clrModalSize]="'md'">
+<clr-modal [clrModalOpen]="modal" [clrModalSize]="'md'" (clrModalOpenChange)="onChange($event)">
     <div class="modal-title">
         <span class="chu">
             <cds-icon shape="{{shapeTitle}}" status="info">
@@ -44,58 +44,6 @@
                 </clr-input-container>
             </div>
         </form>
-
-        <!-- <form class="clr-form clr-form-compact">
-            <div class="clr-form-control">
-                <label class="clr-control-label">Mã quyền</label>
-                <div class="clr-control-container" [class.clr-error]="search.invalid && search.touched">
-                    <div class="clr-input-wrapper">
-                        <div class="clr-input-group">
-                            <input class="clr-input" type="text" maxlength="30" [disabled]="quyen" required id="search"
-                                #search="ngModel" onKeyPress="if(this.value.length==30) return false;"
-                                [(ngModel)]="selected.maQuyen" name="selected.maQuyen" />
-                        </div>
-                        <clr-icon class="clr-validate-icon" shape="exclamation-circle"></clr-icon>
-                        <div class="clr-subtext" *ngIf="search.invalid && search.touched">Nhập mã quyền</div>
-                    </div>
-
-                </div>
-            </div>
-            <div class="clr-form-control">
-                <label class="clr-control-label">Tên quyền</label>
-                <div class="clr-control-container">
-                    <div class="clr-input-wrapper">
-                        <input class="clr-input" type="text" maxlength="50"
-                            onKeyPress="if(this.value.length==50) return false;" [(ngModel)]="selected.tenQuyen"
-                            name="selected.tenQuyen" />
-                    </div>
-                </div>
-            </div>
-            <div class="clr-form-control">
-                <label class="clr-control-label">API</label>
-                <div class="clr-control-container">
-                    <div class="clr-input-wrapper">
-                        <input class="clr-input" type="text" [(ngModel)]="selected.api" name="selected.api"
-                            placeholder="ví dụ : /organization-camera/assign-cam-to-org.." />
-                    </div>
-                </div>
-            </div>
-            <div class="clr-form-control">
-                <label class="clr-control-label">Kiểu</label>
-                <div class="clr-control-container">
-                    <div class="clr-select-wrapper">
-                        <select id="kieu" class="clr-select" [(ngModel)]="selected.kieu"
-                            (change)="selectOption($event.target.value)">
-                            <option value="api">api</option>
-                            <option value="menu">menu</option>
-                        </select>
-                     
-                    </div>
-
-                </div>
-            </div>
-
-        </form> -->
     </div>
     <div class="modal-footer">
         <button type="button" class="btn btn-info btn-sm" clrDialogClose>

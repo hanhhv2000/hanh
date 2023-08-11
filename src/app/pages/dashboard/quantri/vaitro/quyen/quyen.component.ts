@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, QueryList, Renderer2, ViewChildren } from '@angular/core';
 import { ClrDialogService } from 'clr-dialog';
 import { ToastrService } from 'ngx-toastr';
 import { Subscription } from 'rxjs';
@@ -14,6 +14,7 @@ import { CapnhatQuyenComponent } from './capnhat-quyen/capnhat-quyen.component';
   styleUrls: ['./quyen.component.css']
 })
 export class QuyenComponent implements OnInit {
+  @ViewChildren('clrVerticalNav', { read: ElementRef }) verticalNavChildren!: QueryList<ElementRef>;
   title = "Thông tin đơn vị";
   thisIsTheResult = true;
   perName: any = [];
@@ -25,7 +26,11 @@ export class QuyenComponent implements OnInit {
   pCode: any = [];
   search: string = '';
   subscription: Subscription;
-  constructor(private auth: AuthService, private ser: ShareDataService, private api: ApiService, private _clrDialogService: ClrDialogService) { }
+  loading: boolean = true;
+  constructor(private auth: AuthService, private ser: ShareDataService,
+    private api: ApiService, private _clrDialogService: ClrDialogService,
+    private elementRef: ElementRef,
+    private renderer: Renderer2) { }
 
   ngOnInit(): void {
     this.userRole = this.auth.userRoles;
@@ -38,6 +43,7 @@ export class QuyenComponent implements OnInit {
     this.perName = res.data;
     //CoreAPI
     // this.perName = res.data.filter(i => !i.permissionId.includes('CoreAPI_'));
+    this.loading = false;
   }
   receiveChangeQuyen() {
     this.subscription = this.ser.subscribe('InsertQuyen', d => {
@@ -131,5 +137,34 @@ export class QuyenComponent implements OnInit {
       }
     });
   }
+  ngAfterViewInit() {
+    const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
+    const clrVerticalFilter = clrVerticalNav.getElementsByTagName('clr-dg-filter');
+    for (let i = 0; i < clrVerticalFilter.length; i++) {
+      const clrFilter = clrVerticalFilter[i].getElementsByTagName('button')[0];
+      clrFilter.addEventListener('click', this.on_click.bind(this))
+    }
+  }
+  on_click(e: any) {
+    setTimeout(() => {
+      const bodyElement = this.getBodyElement(this.elementRef.nativeElement);
+      const tam = bodyElement.getElementsByClassName('datagrid-filter clr-popover-content ng-star-inserted');
+      if (tam.length > 0) {
+        const Vertical = tam[0].getElementsByTagName('input')[0];
+        Vertical.setAttribute("placeholder", "Lọc");
+        Vertical.setAttribute("aria-label", "Lọc");
+      }
+    }, 30);
+  }
+  getParentNode(node) {
+    return this.renderer.parentNode(node);
+  }
 
+  getBodyElement(element) {
+    let currentElement = element;
+    while (this.getParentNode(currentElement) && this.getParentNode(currentElement).nodeName != 'HTML') {
+      currentElement = this.getParentNode(currentElement)
+    }
+    return currentElement
+  }
 }

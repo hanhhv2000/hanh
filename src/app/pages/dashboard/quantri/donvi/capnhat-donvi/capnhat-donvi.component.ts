@@ -32,6 +32,8 @@ export class CapnhatDonviComponent implements OnInit {
   lat_Map: any;
   lng_Map: any;
   drawlayer: any;
+  // spin: boolean = false;
+  // fetchingUserInformation: boolean = true;
   osm: any = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 20,
     attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -108,20 +110,20 @@ export class CapnhatDonviComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    //  console.log(this.content)
+    // console.log(this.content)
     if (this.content.data.length === 0) {
       this.title = this.content.title;
       this.shapeTitle = this.content.shapeTitle;
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
-      this.status = 'hoạt động';
+      this.status = 'Không hoạt động';
       // this.donvi = 'false';
-      this.toggleTwo = true;
+      this.toggleTwo = false;
+      // if()
       this.content.prCode.forEach((d, idx) => {
         this.parentCode.push({ Value: idx, Text: d })
       })
       this.selectedCode = this.parentCode[0].Text;
-      // console.log(this.content.prCode, this.parentCode);
       this.donviForm.controls.donviCha.setValue('');
       this.donviForm.controls.maDonVi.setValue('');
       this.donviForm.controls.tenDonVi.setValue('');
@@ -138,14 +140,11 @@ export class CapnhatDonviComponent implements OnInit {
       // this.donvi = 'disabled';
       this.donviForm.get('maDonVi').disable();
       this.toggleTwo = this.content.data.status;
-      this.status = this.toggleTwo == true ? 'hoạt động' : 'không hoạt động';
+      this.status = this.toggleTwo == true ? 'Hoạt động' : 'Không hoạt động';
       this.content.prCode.forEach((d, idx) => {
-        // if(d.parentCode == this.content.data.parentCode)
         this.parentCode.push({ Value: idx, Text: d })
       });
-      // console.log(this.content.prCode, this.parentCode, this.content.data.parentCode)
       this.selectedCode = this.content.data.parentCode;
-
       this.donviForm.controls.donviCha.setValue(this.content.data.parentCode);
       this.donviForm.controls.maDonVi.setValue(this.content.data.orgId);
       this.donviForm.controls.tenDonVi.setValue(this.content.data.orgDescription);
@@ -153,7 +152,6 @@ export class CapnhatDonviComponent implements OnInit {
       this.donviForm.controls.kinhdo.setValue(this.content.data.lng == null ? null : this.content.data.lng);
       this.donviForm.controls.vido.setValue(this.content.data.lat == null ? null : this.content.data.lat);
       this.donviForm.controls.tinhtrang.setValue(this.content.data.status);
-
     }
     this.loadBanDo();
     setTimeout(() => {
@@ -166,7 +164,6 @@ export class CapnhatDonviComponent implements OnInit {
         this.clickHandler(this.content.data);
       }, 500);
     }
-    // console.log(this.selectedCode)
   }
   loadBanDo() {
     setTimeout(() => {
@@ -183,6 +180,8 @@ export class CapnhatDonviComponent implements OnInit {
     //  this.map.on
   }
   loadToolbar(t: any) {
+    const lat = document.getElementById('lat') as HTMLInputElement | null;
+    const lng = document.getElementById('lng') as HTMLInputElement | null;
     this.drawlayer = L.featureGroup({
       position: 'topright',
       collapsed: false,
@@ -195,40 +194,33 @@ export class CapnhatDonviComponent implements OnInit {
           allowIntersection: false
         }
       },
-      // collapsed: false,
       draw: {
         polyline: false,
         polygon: false,
         circle: false,
         rectangle: false,
         circlemarker: false,
-
         marker: {
           icon: new this.MyCustomMarker()
         }
       },
-
     };
     var drawControl = new L.Control.Draw(drawPluginOptions);
     this.map.addControl(drawControl);
     var app = this;
     this.map.on(L.Draw.Event.CREATED, function (e) {
-      const lat = document.getElementById('lat') as HTMLInputElement | null;
-      const lng = document.getElementById('lng') as HTMLInputElement | null;
       var type = e.layerType,
         layer = e.layer;
-      // console.log(layer._latlng, type);
       if (type === 'marker') {
-        // layer.bindPopup('A popup!');
         lat.value = parseFloat(layer._latlng.lat).toFixed(6);
         lng.value = parseFloat(layer._latlng.lng).toFixed(6);
+
         app.drawlayer.addLayer(layer);
+        //  app.onClickOK(lat.value, lng.value);
+        // this.onClickOK();
       }
     });
-
     this.map.on(L.Draw.Event.EDITED, function (e) {
-      const lat = document.getElementById('lat') as HTMLInputElement | null;
-      const lng = document.getElementById('lng') as HTMLInputElement | null;
       var layers = e.layers;
       if (layers) {
         layers.eachLayer(function (layer) {
@@ -244,7 +236,6 @@ export class CapnhatDonviComponent implements OnInit {
     });
     this.map.on(L.Draw.Event.DELETED, function (e) {
       e.layers.eachLayer(layer => {
-        // console.log(layer)
         app.drawlayer.removeLayer(layer);
       });
     })
@@ -258,7 +249,6 @@ export class CapnhatDonviComponent implements OnInit {
   }
   async setData() {
     let parentcode = this.donviForm.controls.donviCha.value;
-
     // console.log(parentcode);
     let res: any;
     let maDonVi = this.donviForm.controls.maDonVi.value;
@@ -273,15 +263,12 @@ export class CapnhatDonviComponent implements OnInit {
       try {
         if (this.title == 'Thêm mới đơn vị') {
           res = await this.api.createOrganization(maDonVi, parentcode, tenDonVi, diachi, vido, kinhdo);
-          // str = 'Thêm mới thành công!';
           if (res.code === 1) {
             this.ser.showSuccess('Thêm mới thành công!');
-            //this.modal = false;
-            // this.ser.transferData('InsertDonvi', true);
             this.dialogRef.close({ data: true });
           }
           else {
-            this.ser.showWarn('Thêm mới không thành công! ');
+            this.ser.showWarn('Thêm mới không thành công!');
             this.modal = true;
           }
         } else {
@@ -289,12 +276,10 @@ export class CapnhatDonviComponent implements OnInit {
           //str = 'Cập nhật thành công!';
           if (res.code === 1) {
             this.ser.showSuccess('Cập nhật thành công!');
-            // this.modal = false;
-            //this.ser.transferData('InsertDonvi', true);
             this.dialogRef.close({ data: true });
           }
           else {
-            this.ser.showWarn('Cập nhật không thành công! ');
+            this.ser.showWarn('Cập nhật không thành công!');
             this.modal = true;
           }
         }
@@ -320,9 +305,9 @@ export class CapnhatDonviComponent implements OnInit {
     // console.log(this.toggleTwo, this.status)
     this.toggleTwo = !this.toggleTwo;
     if (this.toggleTwo)
-      this.status = 'hoạt động';
+      this.status = 'Hoạt động';
     else
-      this.status = 'không hoạt động';
+      this.status = 'Không hoạt động';
   }
   decimalFilter(num: any) {
     const reg = /^-?\d*(\.\d{0,4})?$/;
@@ -503,12 +488,13 @@ export class CapnhatDonviComponent implements OnInit {
     }
   }
   async onClickOK() {
+
     let url = this.api.mapUrl;
     const lat = document.getElementById('lat') as HTMLInputElement | null;
     const lng = document.getElementById('lng') as HTMLInputElement | null;
-    console.log(lat.value, lng.value)
+    //  console.log(lat.value, lng.value)
     if (lat.value !== '' && lng.value !== '') {
-      // console.log(this.lat_Map);
+      //   this.spin = true;
       const res = await this.api.getViTri(url + 'lat=' + lat.value + '&lon=' + lng.value);//.then((res) => {
       let result = res;
       console.log(result);
@@ -518,7 +504,6 @@ export class CapnhatDonviComponent implements OnInit {
         let phuong = result.address.suburb == null ? '' : this.convertPhuong(result.address.suburb) + ', ';
         let quan = result.address.city_district == null ? '' : this.convertQuan(result.address.city_district) + ', ';
         let tp = result.address.city == null ? '' : this.convertCity(result.address.city);
-
         this.donviForm.controls.vido.setValue(parseFloat(result.lat).toFixed(6));
         this.donviForm.controls.kinhdo.setValue(parseFloat(result.lon).toFixed(6));
         this.donviForm.controls.diachi.setValue(res + duong + phuong + quan + tp);
@@ -526,9 +511,13 @@ export class CapnhatDonviComponent implements OnInit {
     }
     else
       this.ser.showInfo("Chưa chọn toạ độ!");
+    // this.spin = false;
   }
   cancel() {
 
+  }
+  onChangeX(e) {
+    this.modal = e;
   }
   convertPhuong(p: string) {
     let position = p.search("Ward");

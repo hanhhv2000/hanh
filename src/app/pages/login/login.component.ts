@@ -1,12 +1,16 @@
+import { Time } from '@angular/common';
 import { AfterViewInit, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-
+import * as moment from 'moment';
 import { ApiService } from 'src/app/services/api.service';
 import { AppConfigService } from 'src/app/services/app-config.service';
 import { AuthService } from 'src/app/services/auth.service';
 import { environment } from 'src/environments/environment';
 
+const CACHE_LOGIN_COUNTER = 'login_Counter';
+const TIMER: number = 300;
+const ERRORTIMELOGIN: number = 6;
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
@@ -21,11 +25,21 @@ export class LoginComponent implements AfterViewInit, OnInit {
   customerName: string;
   username: string;
   password: string;
-  rememberMe = false;
+  rememberMe: boolean = false;
   otp: string;
-  showOtp = false;
-  showResetPass = false;
-  spinnerVisible = false;
+  showOtp: boolean = false;
+  showResetPass: boolean = false;
+  spinnerVisible: boolean = false;
+  loginCounter: number = 0;
+  counter: number;
+  intervalTimer;
+  ontervalTimer;
+  btnLogin: boolean = false;
+  timeLeft: number;
+  time = true;
+  startTimeLogin: any;
+  ErrorShowNote: boolean = false;
+
 
   constructor(
     private router: Router,
@@ -45,8 +59,8 @@ export class LoginComponent implements AfterViewInit, OnInit {
       this.appTitle = this.appConfig.appTitle;
       this.customerName = this.appConfig.customerName;
       this.username = environment.username;
-      this.password = environment.password;
-      this.otp = environment.otp;
+      // this.password = environment.password;
+      // this.otp = environment.otp;
 
       // Log user out of last session b/c of NOT remember me
       if (this.auth.tokenToLogout && this.auth.userToLogout) {
@@ -71,7 +85,8 @@ export class LoginComponent implements AfterViewInit, OnInit {
   }
 
   public async login() {
-    if (this.username.trim() === '') {
+    //   console.log('password:', this.password);
+    if (this.username.trim() === undefined || this.username.trim() === '') {
       this.showWarning('Chưa nhập tên đăng nhập.');
       setTimeout(() => {
         this.usernameInputElement.nativeElement.focus();
@@ -79,7 +94,7 @@ export class LoginComponent implements AfterViewInit, OnInit {
       return;
     }
 
-    if (this.password === '') {
+    if (this.password === undefined || this.password === '') {
       this.showWarning('Chưa nhập mật khẩu.');
       setTimeout(() => {
         this.passwordInputElement.nativeElement.focus();
@@ -91,21 +106,32 @@ export class LoginComponent implements AfterViewInit, OnInit {
 
     try {
       const res = await this.api.login(this.username, this.password);
+      // console.log(res)
       this.hideSpinner();
       if (res.code === 1) {
         this.showSuccess('Mã xác thực OTP đã được gửi đến số điện thoại của bạn.');
         this.showOtp = true;
-
         setTimeout(() => {
           this.otpInputElement.nativeElement.focus();
         }, 0);
+        this.ErrorShowNote = false;
       } else {
-        this.showError('Đăng nhập không thành công.');
+        this.password = '';
+        this.ErrorShowNote = true;
+        this.setLoginCounter();
+        if (this.loginCounter == ERRORTIMELOGIN) {
+          this.btnLogin = true;
+          this.showError('Đăng nhập quá 5 lần không thành công, tạm khóa 5 phút!');
+          this.initCounter();
+          this.ErrorShowNote = false;
+        } else
+          this.showError('Đăng nhập không thành công ! Lần ' + this.loginCounter);
       }
     } catch (err) {
       console.error('Login error:', err);
       this.hideSpinner();
       this.showError('Đăng nhập không thành công.');
+      this.ErrorShowNote = false;
     }
   }
 
@@ -137,7 +163,63 @@ export class LoginComponent implements AfterViewInit, OnInit {
       this.showError('Xác thực OTP không thành công.');
     }
   }
+  setLoginCounter() {
+    this.loginCounter += 1;
+    let Counter = {}
+    const tam = localStorage.getItem(CACHE_LOGIN_COUNTER);
+    const sTime = JSON.parse(tam);
+    if (sTime != null) {
+      Counter = {
+        startTime: this.startTimeLogin.toString(),
+        counter: this.loginCounter.toString()
+      }
+      localStorage.setItem(CACHE_LOGIN_COUNTER, JSON.stringify(Counter));
+    }
+    else {
+      this.startTimeLogin = moment(new Date());
+      Counter = {
+        startTime: this.startTimeLogin.toString(),
+        counter: this.loginCounter.toString()
+      }
+      localStorage.setItem(CACHE_LOGIN_COUNTER, JSON.stringify(Counter));
+      this.initCounterUp();
+    }
 
+    if (this.loginCounter % ERRORTIMELOGIN === 0) {
+      this.counter = 30 * (Math.pow(2, (this.loginCounter / ERRORTIMELOGIN) - 1));
+    }
+  }
+  initCounter() {
+    //this.intervalTimer=false;
+    this.timeLeft = TIMER;
+    this.intervalTimer = setInterval(() => {
+      if (this.timeLeft > 0) {
+        this.time = false;
+        this.timeLeft--;
+      }
+      else {
+        clearInterval(this.intervalTimer);
+        this.time = true;
+        this.btnLogin = false;
+        this.loginCounter = 0;
+        localStorage.clear();
+      }
+    }, 1000);
+  }
+  initCounterUp() {
+    let ti: number = 0;
+    this.ontervalTimer = setInterval(() => {
+      if (ti < TIMER) {
+        ti++;
+      }
+      else {
+        clearInterval(this.ontervalTimer);
+        this.loginCounter = 0;
+        localStorage.clear();
+        this.ErrorShowNote = false;
+      }
+    }, 1000);
+  }
   public async resetPassword() {
     if (this.username.trim() === '') {
       this.showWarning('Chưa nhập tên đăng nhập.');
@@ -181,7 +263,6 @@ export class LoginComponent implements AfterViewInit, OnInit {
 
   public showLoginPane() {
     this.showResetPass = false;
-
     setTimeout(() => {
       this.usernameInputElement.nativeElement.focus();
     }, 0);
@@ -205,5 +286,23 @@ export class LoginComponent implements AfterViewInit, OnInit {
 
   private showWarning(text: string) {
     this.toastr.warning(text, 'Thông báo', { positionClass: 'toast-bottom-left' });
+  }
+  ngOnDestroy() {
+    if (this.intervalTimer) {
+      clearInterval(this.intervalTimer);
+      this.btnLogin = false;
+    }
+  }
+  compareTime(sTime: any) {
+    // let startTime = moment(new Date());
+    let kq: boolean = false;
+    let currentTime = moment(new Date());
+    let timeS = sTime.add(5, 'minutes');
+    // console.log('timeS : ', timeS, currentTime);
+    if (timeS.isAfter(currentTime)) {
+      //  console.log('abc:', true);
+      kq = true;
+    }
+    return kq;
   }
 }

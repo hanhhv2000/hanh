@@ -39,6 +39,7 @@ export class ApiService {
     commonById: '/v2/cameras/{1}',
     getAllWithoutServicesStatus: '/v2/cameras/all',
     getStatus: '/v2/cameras/status',
+    updateCameraV2: '/v2/cameras/{1}',
   };
 
   private favoriteUrls = {
@@ -335,6 +336,13 @@ export class ApiService {
     const result = await this.get(url);
     return result.data;
   }
+  public async updateCameraV2(cameraInfo: any) {
+    const cameraId = cameraInfo.cameraID;
+    const url = this.generateUrlWithParams(this.cameraCore2Urls.updateCameraV2, cameraId);
+    const result = await this.put(url, cameraInfo);
+    return result.data;
+  }
+
 
   // ---------------------------------------- FAVORITE APIS ----------------------------------------
 

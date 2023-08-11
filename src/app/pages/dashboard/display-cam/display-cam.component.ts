@@ -815,7 +815,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
 
   addCameraId(item, index, d) {
     console.log(item)
-    this.luong[index] = item.subChannel ? true : false;
+    this.luong[index] = false;//item.subChannel ? true : false;
     this.statusLuong[index] = this.luong[index] == true ? 'phu' : 'chinh';
     this.option[index] = d;
     this.statusModel[index] = d;

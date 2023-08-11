@@ -158,9 +158,10 @@ export class CapnhatVaitroComponent implements OnInit {
     // console.log(res)
     if (res.code === 1) {
       this.allPermission = res.data;
-
     }
-    //  console.log(this.allPermission)
+  }
+  onChangeX(e) {
+    this.modal = e;
   }
   onChange(e) {
     // console.log(e);

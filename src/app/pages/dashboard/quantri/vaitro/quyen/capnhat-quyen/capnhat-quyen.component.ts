@@ -26,6 +26,7 @@ export class CapnhatQuyenComponent implements OnInit {
   quyen: string;
   TheResult: string = 'true';
   selectedOption: string;
+  closeX: boolean = false;
   quyenForm: FormGroup;
   constructor(private fb: FormBuilder, @Inject(CLR_DIALOG_DATA) public data,
     private ser: ShareDataService, private api: ApiService,
@@ -136,13 +137,14 @@ export class CapnhatQuyenComponent implements OnInit {
 
     return s;
   }
-  onChange() {
-    //console.log(this.toggleTwo, this.status)
-    this.toggleTwo = !this.toggleTwo;
-    if (this.toggleTwo)
-      this.status = 'hoạt động';
-    else
-      this.status = 'không hoạt động';
+  onChange(e) {
+    //console.log(e)
+    this.modal = e;
+    // this.toggleTwo = !this.toggleTwo;
+    // if (this.toggleTwo)
+    //   this.status = 'hoạt động';
+    // else
+    //   this.status = 'không hoạt động';
   }
   decimalFilter(num: any) {
     const reg = /^-?\d*(\.\d{0,4})?$/;

@@ -334,5 +334,8 @@ export class VaitroUserComponent implements OnInit {
     this.chonVaitro = this.selectedVaitro.length > 0 ? true : false;
     //console.log(e);
   }
+  onChangeX(e) {
+    this.modal = e;
+  }
 
 }

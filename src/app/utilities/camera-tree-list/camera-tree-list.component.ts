@@ -120,7 +120,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     // let t :any =[];
     this.getMeta();
     const result = await this.api.getAll_Cameras();
-    let tam = result.data.filter(cam => cam.ServerID == 'Corev2')
+    let tam = result.data.filter(cam => cam.serverId == 'Corev2')
     // console.log(tam)
     if (result.code === 1) {
       let cameras: any = []; //= result.data;
@@ -128,7 +128,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       //   cameras = this.checkIsPlayer(tam);
       // else
       cameras = tam;
-      const organizationIds = [...new Set(cameras.map((c: any) => c.OrganizationID).flat())];
+      const organizationIds = [...new Set(cameras.map((c: any) => c.organizationIds).flat())];
       // tam.forEach(c => {
       //   cameras.push(c.profileList);
       // })
@@ -136,7 +136,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
 
 
       organizationIds.forEach((orgId: string) => {
-        const camerasInOrg = cameras.filter((c: any) => c.OrganizationID.includes(orgId));
+        const camerasInOrg = cameras.filter((c: any) => c.organizationIds.includes(orgId));
         this.cameraGroups.push({
           orgId,
           cameras: camerasInOrg,
@@ -199,6 +199,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   }
 
   onDrag(event: any, camera: any) {
+    //console.log(camera)
     this.convertCameras(camera);
     event.dataTransfer.setData('item', JSON.stringify(camera));
     event.dataTransfer.effectAllowed = 'copyMove';
@@ -244,8 +245,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   }
 
   getHlsColorClass(camera: any) {
-    //  console.log(camera.status)
-
     let sta = camera.status == undefined ? '' : parseInt(camera.status);
     switch (sta) {
       case 1: return HlsColorClass.off;
@@ -255,10 +254,8 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       default: return HlsColorClass.off;
     }
   }
-
   getServiceColorClass(camera: any, type: string) {
     // const service = type === 'MP4' ? camera.profileList.output.file : camera.profileList.output.ws;
-
     switch (camera.profileList.output?.enable) {
       case 1: return ColorClass.on;
       case 2: return ColorClass.off;
@@ -705,9 +702,10 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     // console.log(tam);
     // this.TheResult.push(tam);
   }
-  convertCameras(camera: any) {
+  convertCameras(camera) {
     this.cameraName = [];
-
+    console.log(camera);
+    let d = camera;
     // if()
     try {
       // const res = await this.api.getAll_Cameras();
@@ -716,97 +714,96 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       //   let tam = res.data.filter(cam => cam.ServerID == 'Corev2')
       //   console.log(tam);
       //  this.cameraList = tam
-      camera.forEach(d => {
-        // console.log('tam', d);
-        let input: any = [];
-        d.profileList.forEach(iput => {
-          let output: any = [];
-          let note = JSON.parse(iput.Note);
-          let key = Object.keys(iput);
-          //  console.log('key: ', key)
-          const found = key.some(el => el === 'output');
-          //  console.log('found: ', found)
-          if (found) {
-            iput.output.forEach((o, index) => {
-              let keyNames = Object.keys(o);
-              switch (keyNames[0]) {
-                case 'hls':
-                  if (o.hls.enable === 1) {
-                    o.hls.config['outputNum'] = index + 1;
-                    output.push({ service: 'hls', config: o.hls.config });
-                    // output.config.push({ outputNum: index })
-                  }
-                  break;
-                case 'file':
-                  if (o.file.enable === 1) {
-                    o.file.config['outputNum'] = index + 1; // add item into Object
-                    output.push({ service: 'file', config: o.file.config });
-                    //output.config.push({ outputNum: index })
-                    // console.log('file: ', output);
-                  }
-                  break;
-                case 'rtsp':
-                  if (o.rtsp.enable === 1) {
-                    o.rtsp.config['outputNum'] = index + 1;
-                    output.push({ service: 'rtsp', config: o.rtsp.config });
-                    //output.config.push({ outputNum: index })
-                    //console.log('rtsp: ', output);
-                  }
-                  break;
-                case 'ws':
-                  if (o.ws.enable === 1) {
-                    o.ws.config['outputNum'] = index + 1;
-                    output.push({ service: 'ws', config: o.ws.config });
-                    // output.config.push({ outputNum: index })
-                  }
-                  break;
-              }
-              // }
-              //   console.log('output: ', output);
-            })
-          } else {
-            output = undefined;
-          }
-          input.push({
-            cameraId: iput.ParentCam,
-            rtsp: iput.RTSP,
-            codec: iput.SourceCodec,
-            note: note,
-            output: output
-          });
-          // output.push({ num: note.num, output: iput.output });
-
-        })
-
-
-        let tam = {
-          cameraId: d.CameraID,
-          name: d.CameraDescription,
-          brand: d.cBrand,
-          long: d.cLong,
-          lat: d.cLat,
-          address: d.Address,
-          cameraDescription: d.CameraDescription,
-          camGroupId: d.CamGroup,
-          createdOn: d.CreatedOn,
-          organizationIds: d.OrganizationID,
-          serverId: d.ServerID,
-          serviceIds: d.Services,
-          groupId: d.groupId,
-          groupCamName: d.CamGroup,
-          tag: d.Tag,
-          // output: output,
-          input: input,
-          run_status: d.run_status,
-          status: d.status
-          // enabledPtz: d.enabledPtz,
-          //ptz: d.ptz,
-          //subChannel: d.subChannel
+      // camera.forEach(d => {
+      // console.log('tam', d);
+      let input: any = [];
+      camera.profileList.forEach(iput => {
+        let output: any = [];
+        let note = JSON.parse(iput.Note);
+        let key = Object.keys(iput);
+        //  console.log('key: ', key)
+        const found = key.some(el => el === 'output');
+        //  console.log('found: ', found)
+        if (found) {
+          // iput.output.forEach((o, index) => {
+          //   let keyNames = Object.keys(o);
+          //   switch (keyNames[0]) {
+          //     case 'hls':
+          //       if (o.hls.enable === 1) {
+          //         o.hls.config['outputNum'] = index + 1;
+          //         output.push({ service: 'hls', config: o.hls.config });
+          //         // output.config.push({ outputNum: index })
+          //       }
+          //       break;
+          //     case 'file':
+          //       if (o.file.enable === 1) {
+          //         o.file.config['outputNum'] = index + 1; // add item into Object
+          //         output.push({ service: 'file', config: o.file.config });
+          //         //output.config.push({ outputNum: index })
+          //         // console.log('file: ', output);
+          //       }
+          //       break;
+          //     case 'rtsp':
+          //       if (o.rtsp.enable === 1) {
+          //         o.rtsp.config['outputNum'] = index + 1;
+          //         output.push({ service: 'rtsp', config: o.rtsp.config });
+          //         //output.config.push({ outputNum: index })
+          //         //console.log('rtsp: ', output);
+          //       }
+          //       break;
+          //     case 'ws':
+          //       if (o.ws.enable === 1) {
+          //         o.ws.config['outputNum'] = index + 1;
+          //         output.push({ service: 'ws', config: o.ws.config });
+          //         // output.config.push({ outputNum: index })
+          //       }
+          //       break;
+          //   }
+          //   // }
+          //   //   console.log('output: ', output);
+          // })
+        } else {
+          output = undefined;
         }
-        this.cameraName.push(tam);
-      });
+        input.push({
+          cameraId: d.cameraId,
+          rtsp: iput.RTSP,
+          codec: iput.SourceCodec,
+          note: JSON.parse(iput.Note),
+          profileID: iput.ProfileID,
+          output: iput.output
+        });
+        // output.push({ num: note.num, output: iput.output });
+
+      })
+      this.cameraName = {
+        cameraId: d.cameraId,
+        // name: d.cameraDescription,
+        brand: d.brand,
+        long: d.long,
+        lat: d.lat,
+        address: d.address,
+        cameraDescription: d.cameraDescription,
+        camGroupId: d.camGroupId,
+        createdOn: this.ser.format_Date(d.createdOn),
+        organizationIds: d.organizationIds[0],
+        serverId: d.organizationIds,
+        serviceIds: d.services,
+        groupId: d.camGroupId,
+        groupCamName: d.camGroupId,
+        tag: d.Tag,
+        // output: output,
+        input: input,
+        run_status: d.run_status,
+        status: d.status
+        // enabledPtz: d.enabledPtz,
+        //ptz: d.ptz,
+        //subChannel: d.subChannel
+      }
+      // this.cameraName.push(tam);
+      //});
       //  });
-      console.log(this.cameraName);
+      console.log('cam : ', this.cameraName);
       //  }
     } catch (e) {
       this.ser.showError(e);

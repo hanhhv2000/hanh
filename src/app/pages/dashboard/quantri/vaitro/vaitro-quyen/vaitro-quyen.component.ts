@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, QueryList, Renderer2, ViewChildren } from '@angular/core';
 import { ClrDialogService } from 'clr-dialog';
 import { ToastrService } from 'ngx-toastr';
 import { Subscription } from 'rxjs';
@@ -14,6 +14,7 @@ import { CapnhatVaitroComponent } from '../capnhat-vaitro/capnhat-vaitro.compone
   styleUrls: ['./vaitro-quyen.component.css']
 })
 export class VaitroQuyenComponent implements OnInit {
+  @ViewChildren('clrVerticalNav', { read: ElementRef }) verticalNavChildren!: QueryList<ElementRef>;
   state: any = null;
   name = 'Angular';
   default = true;
@@ -27,9 +28,14 @@ export class VaitroQuyenComponent implements OnInit {
   roles: any = [];
   roleToId: any;
   subscription: Subscription;
+  loading: boolean = true;
 
-  constructor(private auth: AuthService, private ser: ShareDataService, private api: ApiService, private toast: ToastrService, private _clrDialogService: ClrDialogService) { }
-  loading = false;
+  constructor(private auth: AuthService, private ser: ShareDataService,
+    private api: ApiService,
+    private _clrDialogService: ClrDialogService,
+    private elementRef: ElementRef,
+    private renderer: Renderer2) { }
+
 
   ngOnInit(): void {
     this.userRole = this.auth.userRoles;
@@ -46,7 +52,6 @@ export class VaitroQuyenComponent implements OnInit {
   }
   receiverVaitro() {
     this.subscription = this.ser.subscribe('InsertVaitro', d => {
-      //   console.log(d)
       if (d) {
         this.refresh_Role();
       }
@@ -58,30 +63,22 @@ export class VaitroQuyenComponent implements OnInit {
       this.allUserRole = res.data;
       this.data = this.onCreateArr(this.allUserRole);
     }
-    // console.log(this.data)
   }
   async refreshGetRoleId(RoleId: string) {
     try {
       const res = await this.api.getRolesToId(RoleId);
-      //   console.log(res)
       if (res.code == 1) {
         this.roleToId = res.data;
-        //this.data = this.onCreateArr(this.allUserRole);
       }
-      //  console.log(this.roleToId);
     }
     catch (e) {
-      this.toast.error('Lỗi: ' + e, 'Lỗi', {
-        tapToDismiss: true
-      })
+      this.ser.showError('Lỗi: ' + e);
     }
   }
   loadData() {
     this.data = this.onCreateArr(this.userRole);
-
   }
   onCreateArr(myarr: any) {
-    // console.log(myarr)
     let arrTam: any = [];
     let r = myarr.map(p => p.roleId);
     let unq = [...new Set(r)];
@@ -89,42 +86,28 @@ export class VaitroQuyenComponent implements OnInit {
       let arr = myarr.filter((obj) => {
         return obj.roleId === d;
       });
-      //console.log(arr)
       var groups = arr.reduce(function (obj, item, index) {
-        //  console.log(item.permissionId)
         obj[item.roleId] = obj[item.roleId] || [];
-        // obj[item.roleId].push({ idx: index + 1, permissionId: item.permissionId, permissionDescription: item.permissionDescription });
         obj[item.roleId].push({ permissionId: item.permissionId, permissionDescription: item.permissionDescription });
-        //obj[item.roleDescription]
         return obj;
       }, {});
       var myArray = Object.keys(groups).map(function (key) {
         return { roleId: key, permissionId: groups[key] };
       });
-      //  console.log(myArray);
       Object.assign(myArray[0], { roleDescription: arr[0].roleDescription });
-
-      //this.dataRoles = [...arrTam, ...myArray];
       arrTam = arrTam.concat(myArray);
     })
-
-    // console.log(arrTam);
     return arrTam;
-
   }
-
   clearData() {
     this.data = [];
   }
-
   loadNewData() {
     this.loadData();
   }
-
   trackItem(index: number, item: any) {
     return item.id;
   }
-
   getItem() {
     console.log('here');
     return {
@@ -133,7 +116,6 @@ export class VaitroQuyenComponent implements OnInit {
   }
   onDetailOpen(event: any) {
   }
-
   allowDelete() {
     return this.rowsSelected.length;
   }
@@ -188,21 +170,15 @@ export class VaitroQuyenComponent implements OnInit {
       const res = await this.api.deleteRole(roleId);
       //  console.log(res)
       if (res.code === 1) {
-        this.toast.success('Xóa thành công đơn vị: ' + roleId, 'Thông báo', {
-          tapToDismiss: true
-        });
+        this.ser.showSuccess('Xóa thành công đơn vị: ' + roleId);
         this.refresh_Role();
       }
       else {
-        this.toast.warning(res.msg, 'Thông báo', {
-          tapToDismiss: true
-        });
+        this.ser.showWarn('Xóa không thành công : ' + res.msg);
       }
     }
     catch (e) {
-      this.toast.error('Lỗi: ' + e, 'Lỗi', {
-        tapToDismiss: true
-      });
+      this.ser.showError('Lỗi: ' + e);
     }
   }
   openDialog(t: any, s: any) {
@@ -222,7 +198,7 @@ export class VaitroQuyenComponent implements OnInit {
     });
   }
   refresh_Role() {
-    this.loading = true;
+    // this.loading = true;
     if (this.chkVaitroQuyen('get_all_roles_pers')) {
       this.refreshRoles();
     } else
@@ -234,5 +210,35 @@ export class VaitroQuyenComponent implements OnInit {
     if (this.subscription) {
       this.subscription.unsubscribe();
     }
+  }
+  ngAfterViewInit() {
+    const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
+    const clrVerticalFilter = clrVerticalNav.getElementsByTagName('clr-dg-filter');
+    for (let i = 0; i < clrVerticalFilter.length; i++) {
+      const clrFilter = clrVerticalFilter[i].getElementsByTagName('button')[0];
+      clrFilter.addEventListener('click', this.on_click.bind(this))
+    }
+  }
+  on_click(e: any) {
+    setTimeout(() => {
+      const bodyElement = this.getBodyElement(this.elementRef.nativeElement);
+      const tam = bodyElement.getElementsByClassName('datagrid-filter clr-popover-content ng-star-inserted');
+      if (tam.length > 0) {
+        const Vertical = tam[0].getElementsByTagName('input')[0];
+        Vertical.setAttribute("placeholder", "Lọc");
+        Vertical.setAttribute("aria-label", "Lọc");
+      }
+    }, 30);
+  }
+  getParentNode(node) {
+    return this.renderer.parentNode(node);
+  }
+
+  getBodyElement(element) {
+    let currentElement = element;
+    while (this.getParentNode(currentElement) && this.getParentNode(currentElement).nodeName != 'HTML') {
+      currentElement = this.getParentNode(currentElement)
+    }
+    return currentElement
   }
 }

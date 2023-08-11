@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, QueryList, Renderer2, ViewChildren } from '@angular/core';
 import { ClrDialogService } from 'clr-dialog';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
@@ -16,10 +16,11 @@ import { Camera2Component } from '../camera2/camera2.component';
   styleUrls: ['./camera.component.css']
 })
 export class CameraComponent implements OnInit {
+  @ViewChildren('clrVerticalNav', { read: ElementRef }) verticalNavChildren!: QueryList<ElementRef>;
   userRole: any = [];
   data: any = [];
   dialogResult: any;
-  loading: boolean = false;
+  loading: boolean = true;
   cameraName: any = [];
   selected: any = [];
   selectedCam: any = [];
@@ -34,23 +35,15 @@ export class CameraComponent implements OnInit {
   core: number;
   constructor(private auth: AuthService, private globalApp: AppConfigService,
     private ser: ShareDataService, private api: ApiService,
-    private _clrDialogService: ClrDialogService) { }
+    private _clrDialogService: ClrDialogService,
+    private elementRef: ElementRef,
+    private renderer: Renderer2) { }
 
   ngOnInit(): void {
     this.core = this.globalApp.coreVer;
-    // if (this.core == 1) {
-    // this.GetGroupCameraName();
     this.GetAll_Cameras();
     this.getOrg();
     this.getServer();
-    // }
-    // else {
-    //   this.GetGroupCameraName();
-    //   this.GetAll_Cameras();
-    //   this.getOrg();
-    //   this.getServer();
-    // }
-    //  console.log(this.auth.userRoles)
   }
   async GetAllCameras() {
     this.cameraName = [];
@@ -103,9 +96,9 @@ export class CameraComponent implements OnInit {
     // if()
     try {
       const res = await this.api.getAll_Cameras();
-      //  console.log(res);
+      console.log(res);
       if (res.code == 1) {
-        let tam = res.data.filter(cam => cam.ServerID == 'Corev2')
+        let tam = res.data.filter(cam => cam.serverId == 'Corev2')
         console.log(tam);
         //  this.cameraList = tam
         tam.forEach(d => {
@@ -119,96 +112,91 @@ export class CameraComponent implements OnInit {
             const found = key.some(el => el === 'output');
             //  console.log('found: ', found)
             if (found) {
-              iput.output.forEach((o, index) => {
-                let keyNames = Object.keys(o);
-                switch (keyNames[0]) {
-                  case 'hls':
-                    if (o.hls.enable === 1) {
-                      // o.hls.config['outputNum'] = index + 1;
-                      output.push({
-                        service: 'hls',
-                        config: o.hls.config,
-                        outputNum: o.hls.outputNum,
-                        outputId: o.hls.outputID
-                      });
-                      // output.config.push({ outputNum: index })
-                    }
-                    break;
-                  case 'file':
-                    if (o.file.enable === 1) {
-                      // o.file.config['outputNum'] = index + 1; // add item into Object
-                      output.push({
-                        service: 'file',
-                        config: o.file.config,
-                        outputNum: o.file.outputNum,
-                        outputId: o.file.outputID
-                      });
-                      //output.config.push({ outputNum: index })
-                      // console.log('file: ', output);
-                    }
-                    break;
-                  case 'rtsp':
-                    if (o.rtsp.enable === 1) {
-                      // o.rtsp.config['outputNum'] = index + 1;
-                      output.push({
-                        service: 'rtsp',
-                        config: o.rtsp.config,
-                        outputNum: o.rtsp.outputNum,
-                        outputId: o.rtsp.outputID
-                      });
+              //  if(iput.Services !==null){
+              // iput.output.forEach((o, index) => {
+              //   // let keyNames = Object.keys(o);
+              //   switch (o.ServiceID) {
+              //     case 'hls':
+              //       // if (o.hls.enable === 1) {
+              //       // o.hls.config['outputNum'] = index + 1;
+              //       output.push({
+              //         service: 'hls',
+              //         config: JSON.parse(o.CameraConfig),
+              //         // outputNum: o.hls.outputNum,
+              //         outputId: o.OutputID
+              //       });
+              //       // output.config.push({ outputNum: index })
+              //       // }
+              //       break;
+              //     case 'file':
+              //       // if (o.file.enable === 1) {
+              //       // o.file.config['outputNum'] = index + 1; // add item into Object
+              //       output.push({
+              //         service: 'file',
+              //         config: JSON.parse(o.CameraConfig),
+              //         // outputNum: o.file.outputNum,
+              //         outputId: o.OutputID
+              //       });
+              //       //output.config.push({ outputNum: index })
+              //       // console.log('file: ', output);
+              //       // }
+              //       break;
+              //     case 'rtsp':
+              //       //  if (o.rtsp.enable === 1) {
+              //       // o.rtsp.config['outputNum'] = index + 1;
+              //       output.push({
+              //         service: 'rtsp',
+              //         config: JSON.parse(o.CameraConfig),
+              //         // outputNum: o.rtsp.outputNum,
+              //         outputId: o.OutputID
+              //       });
 
-                    }
-                    break;
-                  case 'ws':
-                    if (o.ws.enable === 1) {
-                      // o.ws.config['outputNum'] = index + 1;
-                      output.push({
-                        service: 'ws',
-                        config: o.ws.config,
-                        outputNum: o.ws.outputNum,
-                        outputId: o.ws.outputID
-                      });
-                      // output.config.push({ outputNum: index })
-                    }
-                    break;
-                }
-              })
+              //       //  }
+              //       break;
+              //     case 'ws':
+              //       // if (o.ws.enable === 1) {
+              //       // o.ws.config['outputNum'] = index + 1;
+              //       output.push({
+              //         service: 'ws',
+              //         config: JSON.parse(o.CameraConfig),
+              //         //  outputNum: o.ws.outputNum,
+              //         outputId: o.OutputID
+              //       });
+              //       // output.config.push({ outputNum: index })
+              //       //   }
+              //       break;
+              //   }
+              // })
+              // }
             } else {
               output = undefined;
             }
             input.push({
-              cameraId: d.CameraID,
+              cameraId: d.cameraId,
               rtsp: iput.RTSP,
               codec: iput.SourceCodec,
-              note: note,
+              note: JSON.parse(iput.Note),
               profileID: iput.ProfileID,
               output: output
             });
             // output.push({ num: note.num, output: iput.output });
 
           })
-
-          //   console.log('input: ', input)
-          //   input.push({rtsp:d.profileList.RTSP, codec:d.profileList})
-          //   grpName = this.groupCamera.find(a => a.camGroupId = d.groupId).camGroupName;
-          // let  dt = Date.parse(d.CreatedOn);
-          // console.log(dt)
-          //   let latest_date = this.datepipe.transform(d.CreatedOn, 'dd/MM/yyyy');
           let tam = {
-            cameraId: d.CameraID,
-            name: d.CameraDescription,
-            brand: d.cBrand,
-            long: d.cLong,
-            lat: d.cLat,
-            address: d.Address,
-            cameraDescription: d.CameraDescription,
-            camGroupId: d.CamGroup,
-            createdOn: d.CreatedOn,
-            organizationIds: d.OrganizationID,
-            serverId: d.ServerID,
-            serviceIds: d.Services,
-            groupId: d.CamGroup,
-            groupCamName: d.CamGroup,
+            cameraId: d.cameraId,
+            // name: d.cameraDescription,
+            brand: d.brand,
+            long: d.long,
+            lat: d.lat,
+            address: d.address,
+            cameraDescription: d.cameraDescription,
+            camGroupId: d.camGroupId,
+            createdOn: this.ser.format_Date(d.createdOn),
+            organizationIds: d.organizationIds[0],
+            serverId: d.organizationIds,
+            serviceIds: d.services,
+            groupId: d.camGroupId,
+            groupCamName: d.camGroupId,
             tag: d.Tag,
             // output: output,
             input: input,
@@ -225,8 +213,9 @@ export class CameraComponent implements OnInit {
       }
     } catch (e) {
       this.ser.showError(e);
-
+      this.loading = false;
     }
+    this.loading = false;
   }
   async GetGroupCameraName() {
     if (this.chkVaitroQuyen('camgroup_getall')) {
@@ -343,10 +332,8 @@ export class CameraComponent implements OnInit {
         org: this.orgList,
         core: this.core
       }
-      if (this.core === 1)
-        this.openDialog(CapnhatCameraComponent, tam);
-      else
-        this.openDialog(Camera2Component, tam);
+
+      this.openDialog(Camera2Component, tam);
       // this.openDialog(CapnhatCameraComponent, tam);
     }
     else
@@ -368,10 +355,8 @@ export class CameraComponent implements OnInit {
         org: this.orgList,
         core: this.core
       }
-      if (this.core === 1)
-        this.openDialog(CapnhatCameraComponent, tam);
-      else
-        this.openDialog(Camera2Component, tam);
+
+      this.openDialog(Camera2Component, tam);
     } else
       this.ser.showWarn('Chưa được cấp quyền cập nhật camera!');
   }
@@ -405,10 +390,11 @@ export class CameraComponent implements OnInit {
     dialogRef.afterClosed().subscribe(Result => {
       this.dialogResult = Result.data;
       console.log(Result)
-      if (t === CapnhatCameraComponent || t === Camera2Component) {
-        if (this.dialogResult.data) {
-          this.GetAllCameras();
-        }
+      if (t === Camera2Component) {
+        // if (this.dialogResult.data) {
+        // this.GetAllCameras();
+        console.log(this.dialogResult)
+        // }
       } else if (t == XacnhanComponent) {
         if (Result)
           this.deleteCam(s);
@@ -442,5 +428,41 @@ export class CameraComponent implements OnInit {
 
       }
     }
+  }
+
+  ngAfterViewInit() {
+    // let tam: any;
+    const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
+    const clrVerticalFilter = clrVerticalNav.getElementsByTagName('clr-dg-filter');
+    for (let i = 0; i < clrVerticalFilter.length; i++) {
+      const clrFilter = clrVerticalFilter[i].getElementsByTagName('button')[0];
+      clrFilter.addEventListener('click', this.on_click.bind(this))
+    }
+
+
+  }
+  on_click(e: any) {
+    setTimeout(() => {
+      const bodyElement = this.getBodyElement(this.elementRef.nativeElement);
+      const tam = bodyElement.getElementsByClassName('datagrid-filter clr-popover-content ng-star-inserted');
+      if (tam.length > 0) {
+        const Vertical = tam[0].getElementsByTagName('input')[0];
+        Vertical.setAttribute("placeholder", "Lọc");
+        Vertical.setAttribute("aria-label", "Lọc");
+      }
+    }, 30);
+  }
+  getParentNode(node) {
+    //make sure you inject Render2 inside constructor.
+    return this.renderer.parentNode(node);
+  }
+
+  getBodyElement(element) {
+    let currentElement = element;
+    // below can be optimised to have single `getParentNode` method call.
+    while (this.getParentNode(currentElement) && this.getParentNode(currentElement).nodeName != 'HTML') {
+      currentElement = this.getParentNode(currentElement)
+    }
+    return currentElement
   }
 }

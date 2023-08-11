@@ -8,7 +8,7 @@
     <div class="modal-body">
         <form clrForm [formGroup]="signUpForm" clrLayout="vertical">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border"><span class="label label-warning">Thông tin đầu vào</span> (<span
+                <legend class="scheduler-border"><span class="label label-warning">Thông tin luồng vào</span> (<span
                         class="symbol"><clr-icon shape="star" size="6" class="is-solid"></clr-icon></span>)</legend>
                 <div class="clr-row">
                     <clr-input-container class="clr-col-12 clr-col-md-9">
@@ -29,141 +29,225 @@
                     </clr-input-container>
                 </div>
             </fieldset>
-
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border"> <span class="label label-warning">Thông tin đầu ra</span></legend>
+                <legend class="scheduler-border"> <span class="label label-warning">Thông tin luồng ra</span></legend>
                 <div class="clr-row">
-                    <div class="clr-col-3">
-                        <span class="label label-info">HLS</span>
-                        <clr-checkbox-container>
-                            <clr-checkbox-wrapper>
-                                <input type="checkbox" clrCheckbox formControlName="checkHLS"
-                                    (ngModelChange)="checkHLS()" />
-                                <label>Chọn</label>
-                            </clr-checkbox-wrapper>
-                        </clr-checkbox-container>
-                        <!-- <clr-input-container *ngIf="hlsDisable">
-                            <label for="restreamHLS">RestreamType</label>
-                            <select clrInput name="restreamHLS" formControlName="restreamHLS"
-                                (change)="onclickrestreamHLS($event.target.value)">
-                                <option *ngFor="let item of restreamHLS; let i = index" [value]="item.id">
-                                    {{item.value}}
-                            </select>
-                        </clr-input-container> -->
-                        <clr-input-container *ngIf="hlsDisable">
-                            <label for="codecOutHLS">Codec</label>
-                            <select clrInput name="codecOutHLS" formControlName="codecOutHLS"
-                                (change)="onchangeCodecHLS($event.target.value)">
-                                <option *ngFor="let item of VideoCodecs; let i = index" [value]="item.id">
-                                    {{item.value}}
-                            </select>
-                        </clr-input-container>
+
+                    <div class="clr-col-md-12">
+                        <clr-datagrid [clrDgLoading]="loading">
+                            <clr-dg-action-bar style="margin-top: 10px;">
+                                <span class="label label-info" (click)="onAdd('hls');" style="cursor: pointer"><clr-icon
+                                        shape="plus-circle" class="white is-solid"></clr-icon>&nbsp;Thêm HLS</span>
+                            </clr-dg-action-bar>
+                            <clr-dg-column [clrDgField]="'outputId'" class="width--numhls">
+                                <ng-container>
+                                    outputId
+                                </ng-container>
+                            </clr-dg-column>
+                            <clr-dg-column [clrDgField]="'codec'" class="width--codec">
+                                Codec HLS
+                            </clr-dg-column>
+                            <clr-dg-placeholder>Không tìm thấy dữ liệu !</clr-dg-placeholder>
+                            <clr-dg-row *clrDgItems="let item of serviceHLS" [clrDgItem]="item">
+                                <clr-dg-action-overflow>
+                                    <button class="action-item" (click)="onEdit(item,'hls')"
+                                        style="font-size:12px;color:azure">
+                                        <clr-icon shape="note" class="is-highlight"></clr-icon>&nbsp;Sửa
+                                    </button>
+                                    <button class="action-item" (click)="onDelete(item,'hls')"
+                                        style="font-size:12px;color:azure">
+                                        <clr-icon shape="trash" class="is-error"></clr-icon>&nbsp;Xóa
+                                    </button>
+                                </clr-dg-action-overflow>
+
+                                <clr-dg-cell class="width--numhls"> {{ item.outputId }} </clr-dg-cell>
+                                <!-- <clr-dg-cell class="width--rtspin"> {{ item.rtsp }} </clr-dg-cell> -->
+
+                                <clr-dg-cell class="width--codec"> {{item.codec}} </clr-dg-cell>
+                            </clr-dg-row>
+
+                            <clr-dg-footer>
+                                <clr-dg-pagination #pagination [clrDgPageSize]="5">
+                                    <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Số dòng /
+                                        trang</clr-dg-page-size>
+                                    {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
+                                    của {{pagination.totalItems}} dòng
+                                </clr-dg-pagination>
+                            </clr-dg-footer>
+                        </clr-datagrid>
+
                     </div>
-                    <div class="clr-col-3">
-                        <span class="label label-info">FILE</span>
-                        <clr-checkbox-container>
-                            <clr-checkbox-wrapper>
-                                <input type="checkbox" clrCheckbox formControlName="checkFILE"
-                                    (ngModelChange)="checkFILE()" />
-                                <label>Chọn</label>
-                            </clr-checkbox-wrapper>
-                        </clr-checkbox-container>
-                        <!-- <clr-input-container *ngIf="fileDisable">
-                            <label for="restreamFILE">RecordType</label>
-                            <select clrInput name="restreamFILE" formControlName="restreamFILE"
-                                (change)="onclickrestreamFILE($event)">
-                                <option *ngFor="let item of restreamFILE; let i = index" [value]="item.id">
-                                    {{item.value}}
-                            </select>
-                        </clr-input-container> -->
-                        <clr-input-container *ngIf="fileDisable">
-                            <label for="codecOutFILE">Codec</label>
-                            <select clrInput name="codecOutFILE" formControlName="codecOutFILE">
-                                <option *ngFor="let item of VideoCodecs; let i = index" [value]="item.id">
-                                    {{item.value}}
-                            </select>
-                        </clr-input-container>
+                </div>
+                <div class="clr-row">
 
-                        <clr-input-container *ngIf="fileDisable">
-                            <label>Interval</label>
-                            <input clrInput formControlName="interval" name="interval" type="number" />
+                    <div class="clr-col-md-12">
+                        <clr-datagrid [clrDgLoading]="loading">
+                            <clr-dg-action-bar style="margin-top: 10px;">
+                                <span class="label label-info" (click)="onAdd('file');"
+                                    style="cursor: pointer"><clr-icon shape="plus-circle"
+                                        class="white is-solid"></clr-icon>&nbsp;Thêm File</span>
 
-                            <clr-control-error *clrIfError="'maxlength'">Password Confirmation must match password
-                            </clr-control-error>
-                        </clr-input-container>
-                        <clr-input-container *ngIf="fileDisable">
-                            <label for="rateOutFile">Rate</label>
-                            <select clrInput name="rateOutFile" formControlName="rateOutFile">
-                                <option *ngFor="let item of rateOutFile; let i = index" [value]="item.id">
-                                    {{item.value}}
-                            </select>
-                        </clr-input-container>
-                        <clr-input-container *ngIf="fileDisable">
-                            <label for="sizeOutFile">Size</label>
-                            <select clrInput name="sizeOutFile" formControlName="sizeOutFile">
-                                <option *ngFor="let item of sizeOutFile; let i = index" [value]="item.id">
-                                    {{item.value}}
-                            </select>
-                        </clr-input-container>
-                        <clr-input-container *ngIf="fileDisable">
-                            <label for="typeOutFile">Type</label>
-                            <select clrInput name="typeOutFile" formControlName="typeOutFile">
-                                <option *ngFor="let item of OptionsType; let i = index" [value]="item.id">
-                                    {{item.value}}
-                            </select>
+                            </clr-dg-action-bar>
+                            <clr-dg-column [clrDgField]="'outputId'" class="width--numhls">
+                                <ng-container>
+                                    OutputId
+                                </ng-container>
+                            </clr-dg-column>
+                            <clr-dg-column [clrDgField]="'codec'" class="width--codec">
+                                Codec
+                            </clr-dg-column>
+                            <clr-dg-column [clrDgField]="'interval'" class="width--interval">
+                                Interval
+                            </clr-dg-column>
+                            <clr-dg-column [clrDgField]="'rate'" class="width--rate">
+                                Rate
+                            </clr-dg-column>
+                            <clr-dg-column [clrDgField]="'size'" class="width--size">
+                                Size
+                            </clr-dg-column>
+                            <clr-dg-column [clrDgField]="'type'" class="width--type">
+                                Type
+                            </clr-dg-column>
+                            <clr-dg-placeholder style="font-size: 11px;">Không tìm thấy dữ liệu !</clr-dg-placeholder>
+                            <clr-dg-row *clrDgItems="let item of serviceFile" [clrDgItem]="item">
+                                <clr-dg-action-overflow>
+                                    <button class="action-item" (click)="onEdit(item,'file')"
+                                        style="font-size:12px;color:azure">
+                                        <clr-icon shape="note" class="is-highlight"></clr-icon>&nbsp;Sửa
+                                    </button>
+                                    <button class="action-item" (click)="onDelete(item,'file')"
+                                        style="font-size:12px;color:azure">
+                                        <clr-icon shape="trash" class="is-error"></clr-icon>&nbsp;Xóa
+                                    </button>
+                                </clr-dg-action-overflow>
 
-                        </clr-input-container>
+                                <clr-dg-cell class="width--numhls"> {{ item.outputId }} </clr-dg-cell>
+                                <clr-dg-cell class="width--codec"> {{item.codec}} </clr-dg-cell>
+                                <clr-dg-cell class="width--interval"> {{ item.interval }} </clr-dg-cell>
+                                <clr-dg-cell class="width--rate"> {{ item.rate }} </clr-dg-cell>
+                                <clr-dg-cell class="width--size"> {{ item.size }} </clr-dg-cell>
+                                <clr-dg-cell class="width--type"> {{ item.type }} </clr-dg-cell>
+                            </clr-dg-row>
+
+                            <clr-dg-footer>
+                                <clr-dg-pagination #pagination [clrDgPageSize]="5">
+                                    <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Số dòng /
+                                        trang</clr-dg-page-size>
+                                    {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
+                                    của {{pagination.totalItems}} dòng
+                                </clr-dg-pagination>
+                            </clr-dg-footer>
+                        </clr-datagrid>
+
                     </div>
-                    <!-- <div class="clr-col-3">
-                        <span class="label label-info">MJPEG</span>
-                        <clr-checkbox-container>
-                            <clr-checkbox-wrapper>
-                                <input type="checkbox" clrCheckbox formControlName="checkMJPEG"
-                                    (ngModelChange)="checkMJPEG()" />
-                                <label>Chọn</label>
-                            </clr-checkbox-wrapper>
-                        </clr-checkbox-container>
-                        <clr-input-container *ngIf="mjpegDisable">
-                            <label for="sizeOutMjpeg">Size</label>
-                            <select clrInput name="sizeOutMjpeg" formControlName="sizeOutMjpeg">
-                                <option *ngFor="let item of sizeOutMjpeg; let i = index" [value]="item.id">
-                                    {{item.value}}
-                            </select>
-                        </clr-input-container>
-                    </div> -->
-                    <div class="clr-col-3">
-                        <span class="label label-info">RTSP</span>
-                        <clr-checkbox-container>
-                            <clr-checkbox-wrapper>
-                                <input type="checkbox" clrCheckbox formControlName="checkRTSP"
-                                    (ngModelChange)="checkRTSP()" />
-                                <label>Chọn</label>
-                            </clr-checkbox-wrapper>
-                        </clr-checkbox-container>
-                        <clr-input-container *ngIf="rtspDisable">
+                </div>
+                <div class="clr-row">
+
+                    <div class="clr-col-md-12">
+                        <clr-datagrid [clrDgLoading]="loading">
+                            <clr-dg-action-bar style="margin-top: 10px;">
+                                <span class="label label-info" (click)="onAdd('rtsp');"
+                                    style="cursor: pointer"><clr-icon shape="plus-circle"
+                                        class="white is-solid"></clr-icon>&nbsp;Thêm Rtsp</span>
+                            </clr-dg-action-bar>
+                            <clr-dg-column [clrDgField]="'outputId'" class="width--numhls">
+                                <ng-container>
+                                    outputId
+                                </ng-container>
+                            </clr-dg-column>
+                            <clr-dg-column [clrDgField]="'restream'" class="width--restream">
+                                Rtsp Stream
+                            </clr-dg-column>
+                            <clr-dg-placeholder style="font-size: 11px;">Không tìm thấy dữ liệu !</clr-dg-placeholder>
+                            <clr-dg-row *clrDgItems="let item of serviceRtsp" [clrDgItem]="item">
+                                <clr-dg-action-overflow>
+                                    <button class="action-item" (click)="onEdit(item,'rtsp')"
+                                        style="font-size:12px;color:azure">
+                                        <clr-icon shape="note" class="is-highlight"></clr-icon>&nbsp;Sửa
+                                    </button>
+                                    <button class="action-item" (click)="onDelete(item,'rtsp')"
+                                        style="font-size:12px;color:azure">
+                                        <clr-icon shape="trash" class="is-error"></clr-icon>&nbsp;Xóa
+                                    </button>
+                                </clr-dg-action-overflow>
+
+                                <clr-dg-cell class="width--num"> {{ item.outputId }} </clr-dg-cell>
+                                <clr-dg-cell class="width--rtspin"> {{ item.restream }} </clr-dg-cell>
+
+                                <!-- <clr-dg-cell class="width--codecin"> {{item.codec}} </clr-dg-cell> -->
+                            </clr-dg-row>
+
+                            <clr-dg-footer>
+                                <clr-dg-pagination #pagination [clrDgPageSize]="5">
+                                    <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Số dòng /
+                                        trang</clr-dg-page-size>
+                                    {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
+                                    của {{pagination.totalItems}} dòng
+                                </clr-dg-pagination>
+                            </clr-dg-footer>
+                        </clr-datagrid>
+                        <!-- <clr-input-container *ngIf="!rtspDisable">
                             <label for="resOutRtsp">RestreamType</label>
                             <select clrInput name="resOutRtsp" formControlName="resOutRtsp">
                                 <option *ngFor="let item of resOutRtsp; let i = index" [value]="item.restream">
                                     {{item.restream}}
                             </select>
-                        </clr-input-container>
+                        </clr-input-container> -->
                     </div>
-                    <div class="clr-col-3">
-                        <span class="label label-info">WEBSOCKET</span>
-                        <clr-checkbox-container>
-                            <clr-checkbox-wrapper>
-                                <input type="checkbox" clrCheckbox formControlName="checkWebSocket"
-                                    (ngModelChange)="checkWebSocket()" />
-                                <label>Chọn</label>
-                            </clr-checkbox-wrapper>
-                        </clr-checkbox-container>
-                        <clr-input-container *ngIf="webDisable">
+                </div>
+                <div class="clr-row">
+
+                    <div class="clr-col-md-12">
+                        <clr-datagrid [clrDgLoading]="loading">
+                            <clr-dg-action-bar style="margin-top: 10px;">
+                                <span class="label label-info" (click)="onAdd('ws');" style="cursor: pointer"><clr-icon
+                                        shape="plus-circle" class="white is-solid"></clr-icon>&nbsp;Thêm WS</span>
+                            </clr-dg-action-bar>
+                            <clr-dg-column [clrDgField]="'outputId'" class="width--numhls">
+                                <ng-container>
+                                    outputId
+                                </ng-container>
+                            </clr-dg-column>
+
+                            <clr-dg-column [clrDgField]="'codec'" class="width--codecHLS">
+                                Codec WS
+                            </clr-dg-column>
+
+                            <clr-dg-placeholder style="font-size: 11px;">Không tìm thấy dữ liệu !</clr-dg-placeholder>
+                            <clr-dg-row *clrDgItems="let item of serviceWs" [clrDgItem]="item">
+                                <clr-dg-action-overflow>
+                                    <button class="action-item" (click)="onEdit(item,'ws')"
+                                        style="font-size:12px;color:azure">
+                                        <clr-icon shape="note" class="is-highlight"></clr-icon>&nbsp;Sửa
+                                    </button>
+                                    <button class="action-item" (click)="onDelete(item,'ws')"
+                                        style="font-size:12px;color:azure">
+                                        <clr-icon shape="trash" class="is-error"></clr-icon>&nbsp;Xóa
+                                    </button>
+                                </clr-dg-action-overflow>
+
+                                <clr-dg-cell class="width--num"> {{ item.outputId }} </clr-dg-cell>
+                                <!-- <clr-dg-cell class="width--rtspin"> {{ item.rtsp }} </clr-dg-cell> -->
+
+                                <clr-dg-cell class="width--codec"> {{item.codec}} </clr-dg-cell>
+                            </clr-dg-row>
+
+                            <clr-dg-footer>
+                                <clr-dg-pagination #pagination [clrDgPageSize]="5">
+                                    <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Số dòng /
+                                        trang</clr-dg-page-size>
+                                    {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
+                                    của {{pagination.totalItems}} dòng
+                                </clr-dg-pagination>
+                            </clr-dg-footer>
+                        </clr-datagrid>
+                        <!-- <clr-input-container *ngIf="!webDisable">
                             <label for="codecOutWeb">Codec</label>
                             <select clrInput name="codecOutWeb" formControlName="codecOutWeb">
                                 <option *ngFor="let item of VideoCodecs; let i = index" [value]="item.id">
                                     {{item.value}}
                             </select>
-                        </clr-input-container>
+                        </clr-input-container> -->
                     </div>
                 </div>
             </fieldset>

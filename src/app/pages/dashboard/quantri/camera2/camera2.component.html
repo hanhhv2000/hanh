@@ -392,19 +392,7 @@
         <label class="label label-info" (click)="onAdd()" style="cursor: pointer">Chọn luồng Stream</label>
         <!-- <div class="limit-height"> -->
         <clr-datagrid [clrDgLoading]="loading">
-            <!-- <clr-dg-action-bar>
-                <div class="btn-group btn-outline-primary btn-sm">
-                    <button id="edit" class="btn btn-info btn-sm" (click)="onAdd()" style="outline:none;">
-                        <clr-icon shape="plus-circle" class="is-highlight"></clr-icon>
-                        Thêm
-                    </button>
-                </div>
-            </clr-dg-action-bar> -->
-            <!-- <clr-dg-column [clrDgField]="'cameraId'" class="width--cameraId">
-                <ng-container>
-                    CameraID
-                </ng-container>
-            </clr-dg-column> -->
+
             <clr-dg-column [clrDgField]="'note.num'" class="width--num">
                 <ng-container>
                     Num
@@ -418,18 +406,7 @@
             <clr-dg-column [clrDgField]="'codec'" class="width--codecin">
                 Codec input
             </clr-dg-column>
-            <!-- <clr-dg-column [clrDgField]="'organizationIds'" class="width--donvi">
-                Mã đơn vị
-            </clr-dg-column>
-            <clr-dg-column [clrDgField]="'groupCamName'" class="width--tennhom">
-                Nhóm Camera
-            </clr-dg-column>
-            <clr-dg-column [clrDgField]="'serverId'" class="width--server">
-                Mã server
-            </clr-dg-column>
-            <clr-dg-column [clrDgField]="'createdOn'" class="width--ngaytao">
-                Ngày tạo
-            </clr-dg-column> -->
+
             <clr-dg-placeholder style="font-size: 12px;">Không tìm thấy dữ liệu !</clr-dg-placeholder>
             <clr-dg-row *clrDgItems="let item of streamCamera" [clrDgItem]="item">
                 <clr-dg-action-overflow>
@@ -440,16 +417,11 @@
                         <clr-icon shape="trash" class="is-error"></clr-icon>&nbsp;Xóa
                     </button>
                 </clr-dg-action-overflow>
-                <!-- <clr-dg-cell class="width--cameraId"> {{ item.cameraId }} </clr-dg-cell> -->
+
                 <clr-dg-cell class="width--num"> {{ item.note.num }} </clr-dg-cell>
                 <clr-dg-cell class="width--rtspin"> {{ item.rtsp }} </clr-dg-cell>
-                <!-- <clr-dg-cell> {{ item.camGroupName }} </clr-dg-cell> -->
-                <clr-dg-cell class="width--codecin"> {{item.codec}} </clr-dg-cell>
-                <!-- <clr-dg-cell class="width--donvi"> {{ item.organizationIds }} </clr-dg-cell>
-                <clr-dg-cell class="width--tennhom"> {{ item.groupCamName }} </clr-dg-cell>
-                <clr-dg-cell class="width--server"> {{ item.serverId }} </clr-dg-cell>
-                <clr-dg-cell class="width--ngaytao"> {{ item.createdOn }} </clr-dg-cell> -->
 
+                <clr-dg-cell class="width--codecin"> {{item.codec}} </clr-dg-cell>
             </clr-dg-row>
 
             <clr-dg-detail *clrIfDetail="let detail">
@@ -460,40 +432,19 @@
                         <clr-datagrid>
                             <clr-dg-column [clrDgField]="'num'" class="width--service">STT</clr-dg-column>
                             <clr-dg-column [clrDgField]="'service'" class="width--service">Service</clr-dg-column>
-                            <!-- <clr-dg-column [clrDgField]="'restreamType'" class="width--stt">RestreamType</clr-dg-column>
-                            <clr-dg-column [clrDgField]="'codec'" class="width--camid">CodecHls 
-                            </clr-dg-column>
-                            <clr-dg-column [clrDgField]="'recordType'"
-                                class="width--recordType">recordType</clr-dg-column>
-                            <clr-dg-column [clrDgField]="'codec'" class="width--camid">CodecRecord
-                            </clr-dg-column>-->
-                            <!-- <clr-dg-column [clrDgField]="'type'" class="width--tencam">TYPE
-                            </clr-dg-column>
-                            <clr-dg-column [clrDgField]="'cameraDescription'" class="width--tencam">MJPEG
-                            </clr-dg-column>
-                            <clr-dg-column [clrDgField]="'rtsp'" class="width--tencam">RTSP
-                            </clr-dg-column>
-                            <clr-dg-column [clrDgField]="'ws'" class="width--tencam">WS
-                            </clr-dg-column>
-                            <clr-dg-column [clrDgField]="'ptz'" class="width--tencam">PTZ
-                            </clr-dg-column> -->
+
                             <clr-dg-placeholder>Không tìm thấy dữ liệu vai trò !</clr-dg-placeholder>
                             <clr-dg-row *clrDgItems="let i of detail.output" [clrDgItem]="i">
                                 <clr-dg-cell class="width--outputNum">{{i.config.outputNum}}</clr-dg-cell>
                                 <clr-dg-cell class="width--service">{{i.service}}</clr-dg-cell>
-                                <!-- <clr-dg-cell class="width--camid">{{i.config.restreamType}}</clr-dg-cell>
-                                <clr-dg-cell class="width--camid">{{i.config.codec}}</clr-dg-cell>
-                                <clr-dg-cell class="width--camid">{{i.config.recordType}}</clr-dg-cell>
-                                <clr-dg-cell class="width--camid">{{i.config.codec}}</clr-dg-cell> -->
-                                <!-- <clr-dg-cell class="width--camid">{{i.type}}</clr-dg-cell> -->
 
                             </clr-dg-row>
                             <clr-dg-footer>
                                 <clr-dg-pagination #pagination [clrDgPageSize]="10">
-                                    <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Layout / trang
+                                    <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Số dòng / trang
                                     </clr-dg-page-size>
                                     {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
-                                    of {{pagination.totalItems}} Layouts
+                                    của {{pagination.totalItems}} dòng
                                 </clr-dg-pagination>
                             </clr-dg-footer>
                         </clr-datagrid>
@@ -502,14 +453,12 @@
             </clr-dg-detail>
             <clr-dg-footer>
                 <clr-dg-pagination #pagination [clrDgPageSize]="10">
-                    <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Layout / trang</clr-dg-page-size>
+                    <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Số dòng / trang</clr-dg-page-size>
                     {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
-                    of {{pagination.totalItems}} Layouts
+                    của {{pagination.totalItems}} dòng
                 </clr-dg-pagination>
             </clr-dg-footer>
         </clr-datagrid>
-        <!-- </div> -->
-        <!-- </div> -->
     </div>
     <div class="modal-footer">
         <button type="button" class="btn btn-info btn-sm" clrDialogClose>

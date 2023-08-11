@@ -207,6 +207,14 @@ export class ShareDataService {
       return '';
     }
   }
+  format_Date(date) {
+    const d = dayjs(date);
+    if (d.isValid()) {
+      return d.format('DD/MM/YYYY');
+    } else {
+      return '';
+    }
+  }
   isJsonString(str) {
     try {
       JSON.parse(str);
