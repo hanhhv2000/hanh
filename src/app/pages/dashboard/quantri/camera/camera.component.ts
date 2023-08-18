@@ -105,79 +105,79 @@ export class CameraComponent implements OnInit {
           // console.log('tam', d);
           let input: any = [];
           d.profileList.forEach(iput => {
-            let output: any = [];
+            // let output: any = [];
             let note = JSON.parse(iput.Note);
             let key = Object.keys(iput);
             //  console.log('key: ', key)
             const found = key.some(el => el === 'output');
             //  console.log('found: ', found)
-            if (found) {
-              //  if(iput.Services !==null){
-              // iput.output.forEach((o, index) => {
-              //   // let keyNames = Object.keys(o);
-              //   switch (o.ServiceID) {
-              //     case 'hls':
-              //       // if (o.hls.enable === 1) {
-              //       // o.hls.config['outputNum'] = index + 1;
-              //       output.push({
-              //         service: 'hls',
-              //         config: JSON.parse(o.CameraConfig),
-              //         // outputNum: o.hls.outputNum,
-              //         outputId: o.OutputID
-              //       });
-              //       // output.config.push({ outputNum: index })
-              //       // }
-              //       break;
-              //     case 'file':
-              //       // if (o.file.enable === 1) {
-              //       // o.file.config['outputNum'] = index + 1; // add item into Object
-              //       output.push({
-              //         service: 'file',
-              //         config: JSON.parse(o.CameraConfig),
-              //         // outputNum: o.file.outputNum,
-              //         outputId: o.OutputID
-              //       });
-              //       //output.config.push({ outputNum: index })
-              //       // console.log('file: ', output);
-              //       // }
-              //       break;
-              //     case 'rtsp':
-              //       //  if (o.rtsp.enable === 1) {
-              //       // o.rtsp.config['outputNum'] = index + 1;
-              //       output.push({
-              //         service: 'rtsp',
-              //         config: JSON.parse(o.CameraConfig),
-              //         // outputNum: o.rtsp.outputNum,
-              //         outputId: o.OutputID
-              //       });
+            //   if (found) {
+            //  if(iput.Services !==null){
+            // iput.output.forEach((o, index) => {
+            //   // let keyNames = Object.keys(o);
+            //   switch (o.ServiceID) {
+            //     case 'hls':
+            //       // if (o.hls.enable === 1) {
+            //       // o.hls.config['outputNum'] = index + 1;
+            //       output.push({
+            //         service: 'hls',
+            //         config: JSON.parse(o.CameraConfig),
+            //         // outputNum: o.hls.outputNum,
+            //         outputId: o.OutputID
+            //       });
+            //       // output.config.push({ outputNum: index })
+            //       // }
+            //       break;
+            //     case 'file':
+            //       // if (o.file.enable === 1) {
+            //       // o.file.config['outputNum'] = index + 1; // add item into Object
+            //       output.push({
+            //         service: 'file',
+            //         config: JSON.parse(o.CameraConfig),
+            //         // outputNum: o.file.outputNum,
+            //         outputId: o.OutputID
+            //       });
+            //       //output.config.push({ outputNum: index })
+            //       // console.log('file: ', output);
+            //       // }
+            //       break;
+            //     case 'rtsp':
+            //       //  if (o.rtsp.enable === 1) {
+            //       // o.rtsp.config['outputNum'] = index + 1;
+            //       output.push({
+            //         service: 'rtsp',
+            //         config: JSON.parse(o.CameraConfig),
+            //         // outputNum: o.rtsp.outputNum,
+            //         outputId: o.OutputID
+            //       });
 
-              //       //  }
-              //       break;
-              //     case 'ws':
-              //       // if (o.ws.enable === 1) {
-              //       // o.ws.config['outputNum'] = index + 1;
-              //       output.push({
-              //         service: 'ws',
-              //         config: JSON.parse(o.CameraConfig),
-              //         //  outputNum: o.ws.outputNum,
-              //         outputId: o.OutputID
-              //       });
-              //       // output.config.push({ outputNum: index })
-              //       //   }
-              //       break;
-              //   }
-              // })
-              // }
-            } else {
-              output = undefined;
-            }
+            //       //  }
+            //       break;
+            //     case 'ws':
+            //       // if (o.ws.enable === 1) {
+            //       // o.ws.config['outputNum'] = index + 1;
+            //       output.push({
+            //         service: 'ws',
+            //         config: JSON.parse(o.CameraConfig),
+            //         //  outputNum: o.ws.outputNum,
+            //         outputId: o.OutputID
+            //       });
+            //       // output.config.push({ outputNum: index })
+            //       //   }
+            //       break;
+            //   }
+            // })
+            // }
+            // } else {
+            //   output = undefined;
+            // }
             input.push({
               cameraId: d.cameraId,
               rtsp: iput.RTSP,
               codec: iput.SourceCodec,
               note: JSON.parse(iput.Note),
               profileID: iput.ProfileID,
-              output: output
+              output: iput.output
             });
             // output.push({ num: note.num, output: iput.output });
 

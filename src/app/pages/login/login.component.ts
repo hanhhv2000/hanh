@@ -136,8 +136,9 @@ export class LoginComponent implements AfterViewInit, OnInit {
   }
 
   public async verifyOtp() {
-    if (this.otp.trim() === '') {
-      this.showWarning('Chưa nhập OTP.');
+    console.log(this.otp);
+    if (this.otp === '' || this.otp == undefined) {
+      this.showWarning('Chưa nhập mã OTP!');
       setTimeout(() => {
         this.otpInputElement.nativeElement.focus();
       }, 0);

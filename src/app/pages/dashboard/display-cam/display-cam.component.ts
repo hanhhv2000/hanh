@@ -787,12 +787,12 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       return false;
   }
   checkMode(mode, d: any) {
-    //  console.log(mode, d)
+    //let data =
     let tam = '';
     switch (mode) {
       case 'hls':
-        if (d.output.hls.enable === 1) {
-          tam = d.output.hls.config.codec;
+        if (d.profileList[0].output[0].hls.enable === 1) {
+          tam = d.profileList[0].output[0].hls.config.codec;
         }
         break;
     }
@@ -815,16 +815,16 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
 
   addCameraId(item, index, d) {
     console.log(item)
-    this.luong[index] = false;//item.subChannel ? true : false;
-    this.statusLuong[index] = this.luong[index] == true ? 'phu' : 'chinh';
+    // this.luong[index] = false;//item.subChannel ? true : false;
+    // this.statusLuong[index] = this.luong[index] == true ? 'phu' : 'chinh';
     this.option[index] = d;
-    this.statusModel[index] = d;
+    // this.statusModel[index] = d;
     if (d == 'hls')
       this.modeHLS[index] = this.checkMode('hls', item);
     else
       this.modeHLS[index] = d;
     this.addItemAll(item, this.option[index], index);
-    this.ccid.listOfCurrentCCID.push(item.cameraId);
+    //this.ccid.listOfCurrentCCID.push(item.cameraId);
     setTimeout(() => {
       this.refreshBtnResize(item.cameraId);
     }, 300);
@@ -846,7 +846,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   addItemAll(item, d, index) {
     // console.log(item);
     this.dataPlayer[index] = item;
-    this.checkModel(item, index);
+    //  this.checkModel(item, index);
     setTimeout(() => {
       this.addItem(item, index, d);
     }, 300);
@@ -902,21 +902,21 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   addItem(item, index, model) {
     let optionsCam = this.chonLuong(item, index, model);
     // console.log(this.dataPlayer);
-    if (optionsCam.infor == '') {
-      if (this.isNewItem(item) === true) {
-        if (this.playerConfig[index] === '') {
-          this.playerConfig[index] = this.inputConfigCamera(item, optionsCam, index);
-          // this.sharedData.playerConfig = this.playerConfig;
-          this.ser.transferData('playersStatus', this.dataPlayer);
-        } else
-          this.ser.showInfo("Layout đã có camera !");
-      } else {
-        this.ser.showInfo("Camera đã được thêm vào dashboard");
-      }
+    //if (optionsCam.infor == '') {
+    if (this.isNewItem(item) === true) {
+      if (this.playerConfig[index] === '') {
+        this.playerConfig[index] = this.inputConfigCamera(item, optionsCam, index);
+        // this.sharedData.playerConfig = this.playerConfig;
+        this.ser.transferData('playersStatus', this.dataPlayer);
+      } else
+        this.ser.showInfo("Layout đã có camera !");
     } else {
-      this.playerConfig[index] = this.inputConfigCamera(item, optionsCam, index);
-      this.ser.showInfo(optionsCam.infor);
+      this.ser.showInfo("Camera đã được thêm vào dashboard");
     }
+    // } else {
+    //   this.playerConfig[index] = this.inputConfigCamera(item, optionsCam, index);
+    //   this.ser.showInfo(optionsCam.infor);
+    // }
   }
   inputConfigCamera(item, optionsCam, index) {
     //  console.log('item', item)
@@ -943,32 +943,32 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     switch (model) {
       case 'hls':
         this.dichvu = '0';
-        if (this.modeluong == '1') {
-          luongCamera = 'phu';
-          if (this.modeHLS[index] == 'H264') {
-            if (item.subChannel.output.hls.status == 1) {
-              url_link = item.subChannel.output.hls.link;
-              codec = item.subChannel.output.hls.config.codec;
-            } else {
-              infor = " Luồng phụ chưa tốt, chọn luồng khác!"; //this.ser.showInfo("Luồng phụ camera: " + item.cameraId + " chưa tốt, chọn luồng khác!");
-            }
-          } else {
-            if (item.output.hls.status == 1) {
-              url_link = item.output.hls.link;
-              codec = item.output.hls.config.codec;
-            }
-          }
+        // if (this.modeluong == '1') {
+        //   luongCamera = 'phu';
+        //   if (this.modeHLS[index] == 'H264') {
+        //     // if (item.subChannel.output.hls.status == 1) {
+        //     url_link = item.subChannel.output.hls.link;
+        //     codec = item.subChannel.output.hls.config.codec;
+        //     // } else {
+        //     //   infor = " Luồng phụ chưa tốt, chọn luồng khác!"; //this.ser.showInfo("Luồng phụ camera: " + item.cameraId + " chưa tốt, chọn luồng khác!");
+        //     // }
+        //   } else {
+        //     if (item.output.hls.status == 1) {
+        //       url_link = item.output.hls.link;
+        //       codec = item.output.hls.config.codec;
+        //     }
+        //   }
+        // }
+        // else {
+        //  luongCamera = 'chinh';
+        if (item.output.hls.status == 1) {
+          url_link = item.output.hls.link;
+          codec = item.output.hls.config.codec;
         }
         else {
-          luongCamera = 'chinh';
-          if (item.output.hls.status == 1) {
-            url_link = item.output.hls.link;
-            codec = item.output.hls.config.codec;
-          }
-          else {
-            infor = " Luồng hls chưa tốt, chọn dịch vụ khác!";
-          }
+          infor = " Luồng hls chưa tốt, chọn dịch vụ khác!";
         }
+        //  }
         break;
       case 'rtsp':
         luongCamera = 'chinh';

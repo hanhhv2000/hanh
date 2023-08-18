@@ -120,7 +120,7 @@ export class HlsComponent implements OnInit {
       config: {
         codec: this.signUpForm.controls.codecOutHLS.value == '1' ? 'H265' : 'H264',
       },
-      outputId: this.content.data.outputId,
+      outputID: this.content.data.outputID,
       outputNum: this.content.data.outputNum,
       index: this.content.data.index,
     }

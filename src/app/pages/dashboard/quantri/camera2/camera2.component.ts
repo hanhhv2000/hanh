@@ -88,6 +88,7 @@ export class Camera2Component implements OnInit {
   streamCamera: any = [];
   inputStream: boolean = false;
   outputStream: boolean = false;
+  streamUpdate: any = [];
 
   inputArr: any = [];
   coreVer: number;
@@ -335,141 +336,11 @@ export class Camera2Component implements OnInit {
     this.signUpForm.controls.vido.setValue(d.lat);
     this.signUpForm.controls.chungloai.setValue(d.brand);
 
-    // if (d.ptz.enable == 1) {
-    //   let ptz = JSON.parse(d.ptz.config);
-    //   this.signUpForm.controls.checkPtz.setValue(true);
-    //   this.signUpForm.controls.addressPtz.setValue(ptz.params.address);
-    //   this.signUpForm.controls.userPtz.setValue(ptz.params.user);
-    //   this.signUpForm.controls.passPtz.setValue(ptz.params.pass);
-    //   this.signUpForm.controls.portPtz.setValue(ptz.params.port);
-    //   this.ptzDisable = true;
-    // } else
-    //   this.signUpForm.controls.checkPtz.setValue(false);
-
-    // let input: any = [
-    //   {
-    //     rtsp: d.input.rtsp,
-    //     codec: d.input.codec
-    //   }
-    // ]
     d.input.forEach(i => {
       this.streamCamera.push(i);
     })
 
-    //  if(this.coreVer == 2) {
-    //   d.output.forEach(l => {
-    //     switch (l.service) {
-    //       case 'hls':
-    //         this.hlsDisable = true;
-    //         this.signUpForm.controls.checkHLS.setValue(true);
-    //         this.signUpForm.controls.restreamHLS.setValue(l.config.restreamType);
-    //         setTimeout(() => {
-    //           this.codecOutHLS = l.config.restreamType == '0' ? this.tamCodecOutPhu.filter(d => d.id == '0') : this.tamCodecOutPhu.filter(d => d.id == '1' || d.id == '2');
-    //         }, 200);
-    //         this.signUpForm.controls.codecOutHLS.setValue(l.config.restreamType == '0' ? 0 : l.config.codec == 'H264' ? 1 : 2);
-    //         break;
-    //       case 'file':
-    //         this.fileDisable = true;
-    //         this.signUpForm.controls.checkFILE.setValue(true);
-    //         this.signUpForm.controls.restreamFILE.setValue(l.config.recordType)
-    //         setTimeout(() => {
-    //           this.codecOutFile = l.config.recordType == '0' ? this.tamCodecOutPhu.filter(c => c.id == '0') : this.tamCodecOutPhu.filter(c => c.id == '1' || c.id == '2');
-    //           //  console.log(d.output.file.config.codec);
-    //         }, 200);
-    //         this.signUpForm.controls.codecOutFILE.setValue(l.config.recordType == '0' ? 0 : l.config.codec == 'H264' ? 1 : 2);
-    //         this.signUpForm.controls.interval.setValue(l.config.interval);
-    //         // let rate = this.rateOutFile.filter(r => d.id == d.output.file.config.rate);
-    //         this.signUpForm.controls.rateOutFile.setValue(l.config.rate);
-    //         //let size = this.sizeOutFile.filter(s => s.id == d.output.file.config.size);
-    //         this.signUpForm.controls.sizeOutFile.setValue(l.config.size);
-    //         this.signUpForm.controls.typeOutFile.setValue(l.config.fileType == 'mp4' ? 0 : '');
-    //         break;
-    //       case 'mjpeg':
-    //         this.mjpegDisable = true;
-    //         this.signUpForm.controls.checkMJPEG.setValue(true);
-    //         // let mjpeg = this.sizeOutMjpeg.filter(m => m.id == d.output.mjpeg.config.size);
-    //         this.signUpForm.controls.sizeOutMjpeg.setValue(l.config.size);
-    //         break;
-    //       case 'rtsp':
-    //         this.rtspDisable = true;
-    //         this.signUpForm.controls.checkRTSP.setValue(true);
-    //         this.signUpForm.controls.resOutRtsp.setValue(l.config.restreamType)
-    //         break;
-    //       case 'ws':
-    //         this.webDisable = true;
-    //         this.signUpForm.controls.checkWebSocket.setValue(true);
-    //         this.signUpForm.controls.codecOutWeb.setValue(l.config.codec == 'H264' ? 0 : 1);
-    //         break;
-    //     }
-    //   })
-    // }else{
 
-    // if (d.subChannel !== undefined) {
-    //   this.signUpForm.controls.luongPhu.setValue(true);
-    //   this.phuDisable = true;
-    //   this.signUpForm.controls.rtspPhu.setValue(d.subChannel.rtsp);
-    //   this.signUpForm.controls.codecPhu.setValue(d.subChannel.codec == 'H264' ? 0 : 1);
-    //   this.signUpForm.controls.serverPhu.setValue(d.serverId);
-    //   this.signUpForm.controls.RestPhu.setValue(d.subChannel.output.hls.config.restreamType);
-    //   setTimeout(() => {
-    //     this.codec_Phu = d.subChannel.output.hls.config.restreamType == '0' ? this.tamCodecOutPhu.filter(d => d.id == '0') : this.tamCodecOutPhu.filter(d => d.id == '1' || d.id == '2');
-    //   }, 200);
-    //   this.signUpForm.controls.codec_Phu.setValue(d.subChannel.output.hls.config.restreamType == '0' ? 0 : d.subChannel.output.hls.config.codec == 'H264' ? 1 : 2);
-    // }
-    // this.signUpForm.controls.rtsp.setValue(d.input.rtsp);
-    // this.signUpForm.controls.codecInput.setValue(d.input.codec == 'H264' ? 0 : 1);
-    // //  console.log(d.input.codec);
-
-    // if (d.output.hls.enable == 1) {
-    //   this.hlsDisable = true;
-    //   this.signUpForm.controls.checkHLS.setValue(d.output.hls.enable == 1 ? true : false);
-    //   this.signUpForm.controls.restreamHLS.setValue(d.output.hls.config.restreamType);
-    //   setTimeout(() => {
-    //     this.codecOutHLS = d.output.hls.config.restreamType == '0' ? this.tamCodecOutPhu.filter(d => d.id == '0') : this.tamCodecOutPhu.filter(d => d.id == '1' || d.id == '2');
-    //   }, 200);
-    //   //let codecOutHLS: any = this.codecOutHLS.filter(a => a.value == d.output.hls.config.codec);
-    //   this.signUpForm.controls.codecOutHLS.setValue(d.output.hls.config.restreamType == '0' ? 0 : d.output.hls.config.codec == 'H264' ? 1 : 2);
-    //   // }
-    //   // console.log(codecOutHLS);
-    // } else
-    //   this.signUpForm.controls.checkHLS.setValue(false);
-
-    // if (d.output.file.enable == 1) {
-    //   this.fileDisable = true;
-    //   this.signUpForm.controls.checkFILE.setValue(true);
-    //   this.signUpForm.controls.restreamFILE.setValue(d.output.file.config.recordType)
-    //   setTimeout(() => {
-    //     this.codecOutFile = d.output.file.config.recordType == '0' ? this.tamCodecOutPhu.filter(c => c.id == '0') : this.tamCodecOutPhu.filter(c => c.id == '1' || c.id == '2');
-    //     //  console.log(d.output.file.config.codec);
-    //   }, 200);
-    //   this.signUpForm.controls.codecOutFILE.setValue(d.output.file.config.recordType == '0' ? 0 : d.output.file.config.codec == 'H264' ? 1 : 2);
-    //   this.signUpForm.controls.interval.setValue(d.output.file.config.interval);
-    //   // let rate = this.rateOutFile.filter(r => d.id == d.output.file.config.rate);
-    //   this.signUpForm.controls.rateOutFile.setValue(d.output.file.config.rate);
-    //   //let size = this.sizeOutFile.filter(s => s.id == d.output.file.config.size);
-    //   this.signUpForm.controls.sizeOutFile.setValue(d.output.file.config.size);
-    //   this.signUpForm.controls.typeOutFile.setValue(d.output.file.config.fileType == 'mp4' ? 0 : '');
-    //   // this.formGroup.controls.type.setValue(this.selectedCam.output.file.config.fileType == 'mp4' ? 0 : '');
-    // }
-    // if (d.output.mjpeg.enable == 1) {
-    //   this.mjpegDisable = true;
-    //   this.signUpForm.controls.checkMJPEG.setValue(true);
-    //   // let mjpeg = this.sizeOutMjpeg.filter(m => m.id == d.output.mjpeg.config.size);
-    //   this.signUpForm.controls.sizeOutMjpeg.setValue(d.output.mjpeg.config.size);
-    // }
-    // if (d.output.rtsp.enable == 1) {
-    //   this.rtspDisable = true;
-    //   this.signUpForm.controls.checkRTSP.setValue(true);
-    //   // let rtsp = this.resOutRtsp.filter(m => m.id == d.output.rtsp.config.restreamType);
-    //   this.signUpForm.controls.resOutRtsp.setValue(d.output.rtsp.config.restreamType)
-    //   // this.signUpForm.controls.resOutRtsp.setValue({ id: d.output.rtsp.config.size, value: rtsp[0].value })
-    // }
-    // if (d.output.ws.enable == 1) {
-    //   this.webDisable = true;
-    //   this.signUpForm.controls.checkWebSocket.setValue(true);
-    //   // let ws = this.VideoCodecs.filter(m=> m.id == d.output.ws.config.restreamType);
-    //   this.signUpForm.controls.codecOutWeb.setValue(d.output.ws.config.codec == 'H264' ? 0 : 1);
-    // }
 
   }
   async submit() {
@@ -486,10 +357,7 @@ export class Camera2Component implements OnInit {
       long: this.signUpForm.controls.kinhdo.value == null ? '' : this.signUpForm.controls.kinhdo.value.toString(),
       lat: this.signUpForm.controls.vido.value == null ? '' : this.signUpForm.controls.vido.value.toString(),
       address: this.signUpForm.controls.diachi.value,
-
-
-      profileList: this.streamCamera
-
+      //input: []
     }
 
     console.log('body insert:', body);
@@ -498,6 +366,7 @@ export class Camera2Component implements OnInit {
 
     try {
       if (this.content.data.length === 0) {
+        body.input = this.streamCamera;
         res = await this.api.create_Camera(body);
         console.log(res)
         if (res.code == 1) {
@@ -507,23 +376,23 @@ export class Camera2Component implements OnInit {
           // this.ser.transferData('InsertCamera', 'true');
         }
         else {
-
           this.ser.showWarn('Tạo mới camera không thành công! ' + res.msg);
           this.modal = true;
         }
       }
       else {
-        res = await this.api.updateCameraV2(body);
-        if (res.code == 1) {
-          this.ser.showSuccess('Cập nhật camera thành công!');
-          // this.modal = false;
-          this.dialogRef.close({ data: true })
-        }
-        else {
-          console.log(res)
-          this.ser.showWarn('Cập nhật camera không thành công!');
-          this.modal = true;
-        }
+        body.profileList = this.streamUpdate;
+        // res = await this.api.updateCameraV2(body);
+        // if (res.code == 1) {
+        //   this.ser.showSuccess('Cập nhật camera thành công!');
+        //   // this.modal = false;
+        //   this.dialogRef.close({ data: true })
+        // }
+        // else {
+        //   console.log(res)
+        //   this.ser.showWarn('Cập nhật camera không thành công!');
+        //   this.modal = true;
+        // }
       }
     } catch (er) {
       console.log(er);
@@ -812,7 +681,7 @@ export class Camera2Component implements OnInit {
       this.openDialog(Capnhatcamera2Component, tam);
     }
     else
-      this.ser.showWarn('Chưa được cấp quyền cập nhật nhóm camera!');
+      this.ser.showWarn('Chưa được cấp quyền cập nhật camera!');
     // });
   }
   onDelete(e) {
@@ -827,6 +696,7 @@ export class Camera2Component implements OnInit {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(result => {
       const tam = result.data;
+      this.streamUpdate = [];
       console.log('a', tam);
       // tam.input[0].node.num = tam.input.length;
       // let num: number = this.streamCamera.length;
@@ -834,22 +704,31 @@ export class Camera2Component implements OnInit {
         switch (t) {
           case Capnhatcamera2Component:
             if (s.title == 'Thêm mới luồng') {
-              tam.input.forEach((d, index) => {
-                delete d.profileID;
+              tam.input.forEach((d, idx) => {
                 d.output.forEach((o, index) => {
-                  delete o.outputNum;
-                  delete o.outputId;
+                  delete o.config.outputNum;
+                  delete o.outputID;
                   o.config['outputNum'] = index + 1;
                 })
+                delete d.profileID;
                 this.streamCamera.push(d);
               })
               console.log('str', this.streamCamera);
             }
             else {
               //  let fi = this.streamCamera.filter(i => i.profileID === tam.input[0].profileID);
+              this.streamUpdate = this.streamCamera;
               for (let i = 0; i < this.streamCamera.length; i++) {
                 if (this.streamCamera[i].profileID == tam.input[0].profileID) {
                   this.streamCamera[i] = tam.input[0];
+                  const temp = {
+                    Note: JSON.stringify(tam.input[0].note),
+                    SourceCodec: tam.input[0].codec,
+                    ProfileID: tam.input[0].profileID,
+                    RTSP: tam.input[0].rtsp,
+                    output: tam.input[0].output
+                  }
+                  this.streamUpdate[i] = temp;
                 }
               }
               // this.streamCamera.forEach(st => {
@@ -857,110 +736,7 @@ export class Camera2Component implements OnInit {
               //   if (st.profileID == tam.input[0].profileID) {
               //     st = tam.input;
               console.log('str', this.streamCamera);
-              //   }
-              // })
-              //console.log('str', this.streamCamera);
-              // this.streamCamera.forEach(luong => {
-              //   if (luong.rtsp == s.data.rtsp) {
-              //     luong.rtsp = tam.input[0].rtsp;
-              //     luong.codec = tam.input[0].codec;
-              //     luong.note.num = num;
-              //     //  console.log('luong.output', co[0].config.codec)
-              //     luong.output.forEach(o => {
-              //       //   const found = this.checkSevice(tam,'hls'); 
-              //       // if (this.checkSevice(tam, 'hls')) {
-              //       //   let co = tam.input[0].output.filter(i => i.service === 'hls');
-              //       //   o.config.codec = co[0].config.codec;
-              //       // } else {
-              //       //   let cof = tam.input[0].output.filter(i => i.service === 'hls');
-              //       //   luong.output.push({
-              //       //     service: 'hls',
-              //       //     config: cof.config
-              //       //   })
-              //       // }
-              //       // if (this.checkSevice(tam, 'file')) {
-              //       //   const f = tam.input[0].output.filter(i => i.service === 'file');
-              //       //   o.config.codec = f[0].config.codec;
-              //       //   o.config.interval = f[0].config.interval;
-              //       //   o.config.rate = f[0].config.rate;
-              //       //   o.config.size = f[0].config.size;
-              //       //   o.config.type = f[0].config.type;
-              //       // } else {
-              //       //   const ff = tam.input[0].output.filter(i => i.service === 'file');
-              //       //   luong.output.push({
-              //       //     service: 'file',
-              //       //     config: ff.config
-              //       //   })
-              //       // }
-              //       // if (this.checkSevice(tam, 'rtsp')) {
-              //       //   const rt = tam.input[0].output.filter(i => i.service === 'rtsp');
-              //       //   o.config.restreamType = rt[0].config.restreamType;
-              //       // } else {
-              //       //   const rtf = tam.input[0].output.filter(i => i.service === 'rtsp');
-              //       //   luong.output.push({
-              //       //     service: 'rtsp',
-              //       //     config: rtf.config
-              //       //   })
-              //       // }
-              //       // if (this.checkSevice(tam, 'ws')) {
-              //       //   const ws = tam.input[0].output.filter(i => i.service === 'ws');
-              //       //   o.config.codec = ws[0].config.codec;
-              //       // } else {
-              //       //   const wsf = tam.input[0].output.filter(i => i.service === 'ws');
-              //       //   luong.output.push({
-              //       //     service: 'ws',
-              //       //     config: wsf.config
-              //       //   })
-              //       // }
-              //       // tam.input[0].output.some(el => el.service === 'hls');
-              //       //   console.log('service: ', found)
-              //       switch (o.service) {
-              //         case 'hls':
-              //           let co = tam.input[0].output.filter(i => i.service === 'hls');
-              //           o.config.codec = co[0].config.codec;
-              //           break;
-              //         case 'file':
-              //           const f = tam.input[0].output.filter(i => i.service === 'file');
-              //           o.config.codec = f[0].config.codec;
-              //           o.config.interval = f[0].config.interval;
-              //           o.config.rate = f[0].config.rate;
-              //           o.config.size = f[0].config.size;
-              //           o.config.type = f[0].config.type;
-              //           break;
-              //         case 'rtsp':
-              //           const rt = tam.input[0].output.filter(i => i.service === 'rtsp');
-              //           o.config.restreamType = rt[0].config.restreamType;
-              //           break;
-              //         case 'ws':
-              //           const ws = tam.input[0].output.filter(i => i.service === 'ws');
-              //           o.config.codec = ws[0].config.codec;
-              //           break;
-              //       }
-              //       // if (o.service === 'hls') {
 
-              // }
-
-              //     })
-              //  luong.output.hls.config.codec = tam.input.output.hls.config.codec;
-              //   luong.input.output.hls.config.restreamType = tam.input.output.hls.config.restreamType;
-              //  luong.output.hls.outputNum = num;
-              // if (tam.output.file !== undefined) {
-              //   // if(luong.output.file == undefined){
-              //   luong.output = tam.input.output;
-              //   luong.output.outputNum = num;
-              //   // }else{
-              //   // luong.output.file.enable = tam.output.file.enable;
-              //   // luong.output.file.config.fileType = tam.output.file.config.fileType;
-              //   // luong.output.file.config.interval = tam.output.file.config.interval;
-              //   // luong.output.file.config.rate = tam.output.file.config.rate;
-              //   // luong.output.file.config.recordType = tam.output.file.config.recordType;
-              //   // luong.output.file.config.size = tam.output.file.config.size;
-              //   //}
-              // }
-              // num = num + 1;
-              // }
-
-              // });
             }
             break;
           case XacnhanComponent:
@@ -968,9 +744,9 @@ export class Camera2Component implements OnInit {
               this.streamCamera = this.streamCamera.filter(luong => luong.input.rtsp != s.input.rtsp);
             break;
           case CammeraChinhComponent:
-            setTimeout(() => {
+            // setTimeout(() => {
 
-            }, 500);
+            // }, 500);
             let res = tam.address.residential == null ? '' : tam.address.residential + ', ';
             let duong = tam.address.road == null ? '' : this.convertDuong(tam.address.road) + ', ';
             let phuong = tam.address.suburb == null ? '' : this.convertPhuong(tam.address.suburb) + ', ';

@@ -1,7 +1,7 @@
 <gridster #grdCam [options]="options" (drop)="drop($event,this)" (dragover)="allow_Drop($event)">
     <gridster-item [item]="item" *ngFor="let item of dashboard;let idx=index;" (mouseover)="ListOutHover(item.id)"
         (dragover)="allowDrop($event,idx)">
-        <ng-container *ngIf="isMode(option[idx],idx)">
+        <!-- <ng-container *ngIf="isMode(option[idx],idx)">
             <app-ivmsplayer-videojs *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
                 (fullScreen)="onfullScreen($event)" (dichVu)="onEventDichVu($event,idx);" [mode]="dichvu"
                 [kieu]="model[idx]" (stream)="onEventLuong($event,idx)" [modeLuong]="modeluong"
@@ -13,6 +13,16 @@
                 (fullScreen)="onfullScreen($event)" (dichVu)="onEventDichVu($event,idx);" [mode]="dichvu"
                 [kieu]="model[idx]" (stream)="onEventLuong($event,idx)" [modeLuong]="modeluong"
                 [kieuLuong]="luong[idx]">
+            </app-ivmsplayer>
+        </ng-container> -->
+        <ng-container *ngIf="isMode(option[idx],idx)">
+            <app-ivmsplayer-videojs *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
+                (fullScreen)="onfullScreen($event)">
+            </app-ivmsplayer-videojs>
+        </ng-container>
+        <ng-container *ngIf="!isMode(option[idx],idx)">
+            <app-ivmsplayer *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
+                (fullScreen)="onfullScreen($event)">
             </app-ivmsplayer>
         </ng-container>
         <ng-template #elseBlock>
