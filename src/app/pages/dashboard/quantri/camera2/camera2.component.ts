@@ -10,6 +10,9 @@ import { AuthService } from 'src/app/services/auth.service';
 import { Capnhatcamera2Component } from './capnhatcamera2/capnhatcamera2.component';
 import { XacnhanComponent } from 'src/app/utilities/modal/xacnhan/xacnhan.component';
 
+
+const dichvu = ['hls', 'file', 'rtsp', 'ws'];
+
 function IPValidator(ip: string): ValidatorFn {
   return (control: FormControl) => {
     if (!control || !control.parent) {
@@ -321,7 +324,7 @@ export class Camera2Component implements OnInit {
   }
   selectedCamera(d: any) {
     console.log(d)
-    this.streamCamera = [];
+    // this.streamCamera = [];
     this.clearControls();
     this.signUpForm.controls.Ma.setValue(d.cameraId);
     this.signUpForm.controls.Ten.setValue(d.cameraDescription);
@@ -360,18 +363,84 @@ export class Camera2Component implements OnInit {
       //input: []
     }
 
-    console.log('body insert:', body);
+
 
     let res: any;
-
+    this.streamUpdate = [];
     try {
       if (this.content.data.length === 0) {
-        body.input = this.streamCamera;
+
+        this.streamCamera.forEach((d, idx) => {
+          let tam = {};
+          d.output.forEach((o, index) => {
+            const key = Object.keys(o);
+
+            if (o.hls?.enable == 1) {
+              tam = {
+                service: 'hls',
+                config: {
+                  codec: o.hls.config.codec,
+                  outputNum: index + 1
+                }
+              }
+            }
+            if (o.file?.enable == 1) {
+              tam = {
+                service: 'file',
+
+                config: {
+                  codec: o.file.config.codec,
+                  interval: o.file.config.interval,           // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
+                  rate: o.file.config.rate,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
+                  size: o.file.config.size,
+                  type: o.file.config.type,
+                  outputNum: index + 1
+                },
+                //link: arrService.link
+              }
+            }
+            //}
+            //}
+            if (o.rtsp?.enable == 1) {
+              tam = {
+                service: 'rtsp',
+                config: {
+                  restream: o.rtsp.config.restream,
+                  outputNum: index + 1
+                }
+              }
+            }
+            if (o.ws?.enable == 1) {
+              tam = {
+                service: 'ws',
+                config: {
+                  codec: o.ws.config.codec,
+                  outputNum: index + 1
+                }
+              }
+            }
+            // }
+            // delete o.config.outputNum;
+            // delete o.outputID;
+            // o.config['outputNum'] = index + 1;
+          })
+          // delete d.profileID;
+          // d.note.num = idx + 1;
+          this.streamUpdate.push({
+            codec: d.codec,
+            note: d.note,
+            rtsp: d.rtsp,
+            output: tam
+          });
+        })
+        body.input = this.streamUpdate;
+        //this.streamCamera
+        //console.log('body in')
         res = await this.api.create_Camera(body);
         console.log(res)
         if (res.code == 1) {
           this.ser.showSuccess('Tạo mới camera thành công!');
-          // this.modal = false;
+          this.modal = false;
           this.dialogRef.close({ data: true })
           // this.ser.transferData('InsertCamera', 'true');
         }
@@ -381,24 +450,77 @@ export class Camera2Component implements OnInit {
         }
       }
       else {
+
+        this.streamCamera.forEach(d => {
+          let arrTam = [];
+          d.output.forEach((l, idx) => {
+            const key = Object.keys(l);
+            arrTam.push(key[0]);
+            if (l.hls?.enable == 1)
+              l.hls.outputNum = idx + 1;
+            if (l.file?.enable == 1)
+              l.file.outputNum = idx + 1;
+            if (l.rtsp?.enable == 1)
+              l.rtsp.outputNum = idx + 1;
+            if (l.ws?.enable == 1)
+              l.ws.outputNum = idx + 1;
+          })
+          const difference = dichvu.filter(x => !arrTam.includes(x));
+          if (difference.length > 0) {
+            difference.forEach(e => {
+              switch (e) {
+                case 'hls':
+                  d.output.push({ hls: { 'enable': 0 } });
+                  break;
+                case 'file':
+                  d.output.push({ file: { 'enable': 0 } });
+                  break;
+                case 'rtsp':
+                  d.output.push({ rtsp: { 'enable': 0 } });
+                  break;
+                case 'ws':
+                  d.output.push({ ws: { 'enable': 0 } });
+                  break;
+              }
+            })
+          }
+          const temp = {
+            Note: JSON.stringify(d.note),
+            SourceCodec: d.codec,
+            ProfileID: d.profileID,
+            RTSP: d.rtsp,
+            output: d.output
+          }
+          this.streamUpdate.push(temp);
+        })
+
         body.profileList = this.streamUpdate;
-        // res = await this.api.updateCameraV2(body);
-        // if (res.code == 1) {
-        //   this.ser.showSuccess('Cập nhật camera thành công!');
-        //   // this.modal = false;
-        //   this.dialogRef.close({ data: true })
-        // }
-        // else {
-        //   console.log(res)
-        //   this.ser.showWarn('Cập nhật camera không thành công!');
-        //   this.modal = true;
-        // }
+        res = await this.api.updateCameraV2(body);
+        if (res.code == 1) {
+          this.ser.showSuccess('Cập nhật camera thành công!');
+          this.modal = false;
+          this.dialogRef.close({ data: true })
+        }
+        else {
+          console.log('res ', res)
+          this.ser.showWarn('Cập nhật camera không thành công!');
+          this.modal = true;
+        }
       }
+      console.log('body insert:', body);
     } catch (er) {
       console.log(er);
     }
-    // }
-
+  }
+  getFormatUpdate(arr, obj) {
+    let tam = [];
+    for (var i = 0; i < arr.length; i++) {
+      for (let j = 0; j < obj.length; j++) {
+        if (arr[i] == obj[j])
+          tam.push(arr[i]);
+      }
+    }
+    return tam;
   }
   getColorClass() {
 
@@ -633,8 +755,8 @@ export class Camera2Component implements OnInit {
   }
   onAdd() {
     if (this.chkVaitroQuyen('cam_create')) {
-      let tua = this.title == 'Thêm mới camera' ? 'Thêm mới luồng' : 'Cập nhật';
-      const tamData: any = this.title == 'Thêm mới camera' ? [] : this.content.data;
+      let tua = 'Thêm mới luồng';
+      const tamData: any = [];
       let tam = {
         title: tua,
         data: tamData,
@@ -690,14 +812,14 @@ export class Camera2Component implements OnInit {
       this.openDialog(XacnhanComponent, e);
     }
     else
-      this.ser.showWarn('Không cấp quyền xóa camera: ' + e.input.rtsp);
+      this.ser.showWarn('Không cấp quyền xóa camera: ');
   };
   openDialog(t: any, s: any) {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(result => {
       const tam = result.data;
-      this.streamUpdate = [];
-      console.log('a', tam);
+      // this.streamUpdate = [];
+      //  console.log('a', tam, this.streamCamera, s.title);
       // tam.input[0].node.num = tam.input.length;
       // let num: number = this.streamCamera.length;
       if (tam !== undefined) {
@@ -705,43 +827,53 @@ export class Camera2Component implements OnInit {
           case Capnhatcamera2Component:
             if (s.title == 'Thêm mới luồng') {
               tam.input.forEach((d, idx) => {
-                d.output.forEach((o, index) => {
-                  delete o.config.outputNum;
-                  delete o.outputID;
-                  o.config['outputNum'] = index + 1;
-                })
-                delete d.profileID;
+                // d.output.forEach((o, index) => {
+                //   delete o.config.outputNum;
+                //   delete o.outputID;
+                //   o.config['outputNum'] = index + 1;
+                // })
+                // delete d.profileID;
+                // d.note.num = idx + 1;
                 this.streamCamera.push(d);
               })
-              console.log('str', this.streamCamera);
+              //   console.log('str', this.streamCamera, s.title);
             }
             else {
               //  let fi = this.streamCamera.filter(i => i.profileID === tam.input[0].profileID);
-              this.streamUpdate = this.streamCamera;
+              //  this.streamUpdate = this.streamCamera;
               for (let i = 0; i < this.streamCamera.length; i++) {
                 if (this.streamCamera[i].profileID == tam.input[0].profileID) {
                   this.streamCamera[i] = tam.input[0];
-                  const temp = {
-                    Note: JSON.stringify(tam.input[0].note),
-                    SourceCodec: tam.input[0].codec,
-                    ProfileID: tam.input[0].profileID,
-                    RTSP: tam.input[0].rtsp,
-                    output: tam.input[0].output
-                  }
-                  this.streamUpdate[i] = temp;
+                  // const temp = {
+                  //   Note: JSON.stringify(tam.input[0].note),
+                  //   SourceCodec: tam.input[0].codec,
+                  //   ProfileID: tam.input[0].profileID,
+                  //   RTSP: tam.input[0].rtsp,
+                  //   output: tam.input[0].output
+                  // }
+
+                  //   this.streamUpdate[i] = temp;
                 }
               }
               // this.streamCamera.forEach(st => {
               //   console.log('pro', st.profileID, tam.input[0].profileID);
               //   if (st.profileID == tam.input[0].profileID) {
               //     st = tam.input;
-              console.log('str', this.streamCamera);
+              // console.log('str', this.streamCamera);
 
             }
             break;
           case XacnhanComponent:
-            if (tam)
-              this.streamCamera = this.streamCamera.filter(luong => luong.input.rtsp != s.input.rtsp);
+            if (tam) {
+              console.log(s.note.num)
+              // let indexfile = s.note.num;
+              // if (indexfile > -1) { // only splice array when item is found
+              //   this.streamCamera.splice(indexfile, 1); // 2nd parameter means remove one item only
+              // }
+              const idx = this.streamCamera.findIndex(luong => luong.note.num === s.note.num);
+              if (idx > -1)
+                this.streamCamera.splice(idx, 1);
+            }
             break;
           case CammeraChinhComponent:
             // setTimeout(() => {

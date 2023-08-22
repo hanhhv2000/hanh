@@ -173,10 +173,8 @@ export class Capnhatcamera2Component implements OnInit {
 
   }
   selectedCamera(d: any) {
-
     this.clearControls();
-    // let co = d.codec == 'H264' ? 0 : 1;
-    console.log(d);
+    console.log('d_hls', d);
     this.signUpForm.controls.rtsp.setValue(d.rtsp);
     this.signUpForm.controls.codecInput.setValue(d.codec == 'H264' ? 0 : 1);
 
@@ -192,10 +190,12 @@ export class Capnhatcamera2Component implements OnInit {
               this.hlsDisable = true;
               this.serviceHLS.push({
                 index: this.serviceHLS.length,
+                profileID: l.hls.profileID,
                 enable: 1,
                 outputID: l.hls.outputID,
                 outputNum: l.hls.outputNum,
-                codec: l.hls.config.codec
+                codec: l.hls.config.codec,
+                link: l.hls.link
               });
             }
             // else {
@@ -208,6 +208,7 @@ export class Capnhatcamera2Component implements OnInit {
               this.signUpForm.controls.checkFILE.setValue(true);
               this.serviceFile.push({
                 index: this.serviceFile.length,
+                profileID: l.file.profileID,
                 enable: 1,
                 outputID: l.file.outputID,
                 outputNum: l.file.outputNum,
@@ -215,7 +216,8 @@ export class Capnhatcamera2Component implements OnInit {
                 interval: l.file.config.interval,
                 rate: l.file.config.rate,
                 size: l.file.config.size,
-                type: l.file.config.type
+                type: l.file.config.type,
+                link: l.file.link
               });
             }
             // else {
@@ -229,10 +231,12 @@ export class Capnhatcamera2Component implements OnInit {
               // this.signUpForm.controls.resOutRtsp.setValue(l.config.restreamType)
               this.serviceRtsp.push({
                 index: this.serviceRtsp.length,
+                profileID: l.rtsp.profileID,
                 enable: 1,
                 outputID: l.rtsp.outputID,
                 outputNum: l.rtsp.outputNum,
-                restream_type: l.rtsp.config.restream_type
+                restream_type: l.rtsp.config.restream_type,
+                link: l.rtsp.link
               });
             }// else {
             //   this.serviceRtsp.push({ index: this.serviceRtsp.length, enable: 0 });
@@ -241,7 +245,15 @@ export class Capnhatcamera2Component implements OnInit {
           case 'ws':
             if (l.ws.enable == 1) {
               this.webDisable = true;
-              this.serviceWs.push({ index: this.serviceWs.length, enable: 1, outputID: l.ws.outputID, outputNum: l.ws.outputNum, codec: l.ws.config.codec });
+              this.serviceWs.push({
+                index: this.serviceWs.length,
+                profileID: l.rtsp.profileID,
+                enable: 1,
+                outputID: l.ws.outputID,
+                outputNum: l.ws.outputNum,
+                codec: l.ws.config.codec,
+                link: l.ws.link
+              });
             } //else {
             //   this.serviceWs.push({ index: this.serviceWs.length, enable: 0 });
             // }
@@ -253,7 +265,7 @@ export class Capnhatcamera2Component implements OnInit {
 
   }
   async submit() {
-    console.log('tamHLS ', this.serviceHLS);
+    console.log('tamHLS ', this.content.data.profileID);
     let body: any = {}
     let nu = this.content.data.note?.num;
     // if (this.content.data.profileID == undefined) {
@@ -265,7 +277,7 @@ export class Capnhatcamera2Component implements OnInit {
         note: {
           num: nu == undefined ? undefined : nu
         },
-        profileID: nu == undefined ? undefined : this.content.data.profileID,
+        profileID: this.content.data.profileID,
         output: []
       }]
     }
@@ -295,27 +307,30 @@ export class Capnhatcamera2Component implements OnInit {
       this.serviceHLS.forEach(d => {
         body.input[0].output.push(this.convertFormatToInsert(d, 'hls', this.content.data.profileID));
       })
-    } else
-      body.input[0].output.push({ hls: { enable: 0 } });
+    }
+    // else
+    //   body.input[0].output.push({ hls: { enable: 0 } });
     if (this.serviceFile.length > 0) {
       this.serviceFile.forEach(d => {
         body.input[0].output.push(this.convertFormatToInsert(d, 'file', this.content.data.profileID));
       })
-    } else
-      body.input[0].output.push({ file: { enable: 0 } });
+    }
+    // else
+    //   body.input[0].output.push({ file: { enable: 0 } });
     if (this.serviceRtsp.length > 0) {
       this.serviceRtsp.forEach(d => {
         body.input[0].output.push(this.convertFormatToInsert(d, 'rtsp', this.content.data.profileID));
       })
-    } else
-      body.input[0].output.push({ rtsp: { enable: 0 } });
+    }
+    // else
+    //   body.input[0].output.push({ rtsp: { enable: 0 } });
     if (this.serviceWs.length > 0) {
       this.serviceWs.forEach(d => {
         body.input[0].output.push(this.convertFormatToInsert(d, 'ws', this.content.data.profileID));
       })
     }
-    else
-      body.input[0].output.push({ ws: { enable: 0 } });
+    // else
+    //   body.input[0].output.push({ ws: { enable: 0 } });
     // }
 
     console.log('body:', body);
@@ -451,7 +466,6 @@ export class Capnhatcamera2Component implements OnInit {
     console.log(e);
   }
   onAdd(comp: any) {
-
     let tam = {
       title: 'Thêm mới',
       data: [],
@@ -486,18 +500,20 @@ export class Capnhatcamera2Component implements OnInit {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(result => {
       const tam = result.data;
+      console.log('kqHls', tam);
       switch (t) {
         case HlsComponent:
-          console.log('kqHls', tam, this.serviceHLS)
           if (s.title == 'Thêm mới')
-            this.serviceHLS.push({ index: this.serviceHLS.length, enable: 1, outputID: tam.outputID, outputNum: tam.outputNum, codec: tam.config.codec });
+            this.serviceHLS.push({
+              index: this.serviceHLS.length, enable: 1,
+              outputID: tam.outputID,
+              outputNum: this.serviceHLS.length,
+              codec: tam.config.codec,
+              link: tam.link
+            });
           else {
             this.serviceHLS.forEach(d => {
-              // if (d.index !== undefined) {
-              //   if (d.index == s.data.index) {
-              //     d.codec = tam.config.codec;
-              //   }
-              // } else {
+
               if (d.outputID == s.data.outputID && d.outputNum == s.data.outputNum) {
                 console.log(d);
                 d.codec = tam.config.codec;
@@ -511,13 +527,15 @@ export class Capnhatcamera2Component implements OnInit {
           if (s.title == 'Thêm mới')
             this.serviceFile.push({
               index: this.serviceFile.length,
+              enable: 1,
               outputID: tam.outputID,
               outputNum: tam.outputNum,
               codec: tam.config.codec,
               interval: tam.config.interval,           // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
               rate: tam.config.rate,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
               size: tam.config.size,
-              type: tam.config.type
+              type: tam.config.type,
+              //  link: tam.link
             });
           else {
             this.serviceFile.forEach(d => {
@@ -525,6 +543,10 @@ export class Capnhatcamera2Component implements OnInit {
               if (d.index == s.data.index) {
                 setTimeout(() => {
                   d.codec = tam.config.codec;
+                  d.interval = tam.config.interval;          // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
+                  d.rate = tam.config.rate;             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
+                  d.size = tam.config.size;
+                  d.type = tam.config.type;
                 }, 300);
               }
             })
@@ -545,9 +567,13 @@ export class Capnhatcamera2Component implements OnInit {
           }
           break;
         case WsComponent:
-
           if (s.title == 'Thêm mới')
-            this.serviceWs.push({ index: this.serviceWs.length, outputID: tam.outputID, outputNum: tam.outputNum, codec: tam.config.codec });
+            this.serviceWs.push({
+              index: this.serviceWs.length,
+              outputID: tam.outputID,
+              outputNum: tam.outputNum,
+              codec: tam.config.codec
+            });
           else {
             this.serviceWs.forEach(d => {
               //   console.log(d, s.data.restream)
@@ -570,19 +596,19 @@ export class Capnhatcamera2Component implements OnInit {
               case 'file':
                 let indexfile = s.data.index;
                 if (indexfile > -1) { // only splice array when item is found
-                  this.serviceHLS.splice(indexfile, 1); // 2nd parameter means remove one item only
+                  this.serviceFile.splice(indexfile, 1); // 2nd parameter means remove one item only
                 }
                 break;
               case 'rtsp':
                 let indexrtsp = s.data.index;
                 if (indexrtsp > -1) { // only splice array when item is found
-                  this.serviceHLS.splice(indexrtsp, 1); // 2nd parameter means remove one item only
+                  this.serviceRtsp.splice(indexrtsp, 1); // 2nd parameter means remove one item only
                 }
                 break;
               case 'ws':
                 let indexws = s.data.index;
                 if (indexws > -1) { // only splice array when item is found
-                  this.serviceHLS.splice(indexws, 1); // 2nd parameter means remove one item only
+                  this.serviceWs.splice(indexws, 1); // 2nd parameter means remove one item only
                 }
                 break;
             }
@@ -665,110 +691,115 @@ export class Capnhatcamera2Component implements OnInit {
     this.openDialog(XacnhanComponent, tam);
   }
   convertFormatToInsert(arrService: any, strName: string, loai: string) {
-    console.log('d ', arrService, strName)
+    console.log('d ', arrService, strName, loai)
     let tam: any = [];
     switch (strName) {
       case 'hls':
-        if (loai != undefined) {
-          tam = {
-            hls:
-            {
-              enable: arrService.enable,
-              outputID: arrService.outputID,
-              outputNum: arrService.outputNum,
-              config: {
-                codec: arrService.codec,
-              }
-            }
-          }
-        } else {
-          tam = {
-            service: strName,
+        // if (loai != undefined) {
+        tam = {
+          hls:
+          {
+            enable: arrService.enable,
+            outputID: arrService.outputID,
+            outputNum: arrService.outputNum,
             config: {
               codec: arrService.codec,
-              outputNum: arrService.index
-            }
+            },
+            link: arrService.link
           }
         }
+        // } else {
+        //   tam = {
+        //     service: strName,
+        //     config: {
+        //       codec: arrService.codec,
+        //       outputNum: arrService.index
+        //     }
+        //   }
+        // }
         return tam
       case 'file':
-        if (loai != undefined) {
-          tam = {
-            file: {
-              enable: this.serviceFile.enable,
-              outputID: this.serviceFile.outputID,
-              outputNum: this.serviceFile.outputNum,
-              config: {
-                codec: this.serviceFile.config.codec,
-                interval: this.serviceFile.config.interval,           // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
-                rate: this.serviceFile.config.rate,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
-                size: this.serviceFile.config.size,
-                type: this.serviceFile.config.type,
-                // outputNum: this.serviceFile.config.index
-              }
-            }
-          }
-        }
-        else {
-          tam = {
-            service: strName,
+        // if (loai != undefined) {
+        tam = {
+          file: {
+            enable: arrService.enable,
+            outputID: arrService.outputID,
+            outputNum: arrService.outputNum,
             config: {
               codec: arrService.codec,
               interval: arrService.interval,           // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
               rate: arrService.rate,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
               size: arrService.size,
               type: arrService.type,
-              outputNum: arrService.index
-            }
+              // outputNum: this.serviceFile.config.index
+            },
+            // link: arrService.link
           }
         }
+        // }
+        // else {
+        //   tam = {
+        //     service: strName,
+        //     config: {
+        //       codec: arrService.codec,
+        //       interval: arrService.interval,           // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
+        //       rate: arrService.rate,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
+        //       size: arrService.size,
+        //       type: arrService.type,
+        //       outputNum: arrService.index
+        //     },
+        //     //link: arrService.link
+        //   }
+        // }
         return tam
       case 'rtsp':
-        if (loai != undefined) {
-          tam = {
-            rtsp: {
-              enable: this.serviceRtsp.enable,
-              outputID: this.serviceRtsp.outputID,
-              outputNum: this.serviceRtsp.outputNum,
-              config: {
-                //  restream: arrService.restream,
-                restream_type: this.serviceRtsp.config.restream_type
-                //  outputNum: arrService.index
-              }
-            }
-          }
-        } else {
-          tam = {
-            service: strName,
+        // if (loai != undefined) {
+        tam = {
+          rtsp: {
+            enable: this.serviceRtsp.enable,
+            outputID: this.serviceRtsp.outputID,
+            outputNum: this.serviceRtsp.outputNum,
             config: {
-              restream: arrService.restream,
-              outputNum: arrService.index
-            }
+              //  restream: arrService.restream,
+              restream_type: this.serviceRtsp.config.restream_type
+              //  outputNum: arrService.index
+            },
+            link: arrService.link
           }
         }
+        // } else {
+        //   tam = {
+        //     service: strName,
+        //     config: {
+        //       restream: arrService.restream,
+        //       outputNum: arrService.index
+        //     }
+        //   }
+        // }
         return tam
       case 'ws':
-        if (loai != undefined) {
-          tam = {
-            ws: {
-              enable: this.serviceWs.enable,
-              outputID: this.serviceWs.outputID,
-              outputNum: this.serviceWs.outputNum,
-              config: {
-                codec: this.serviceWs.config.codec,
-                //outputNum: arrService.index
-              }
-            }
-          }
-        } else {
-          tam = {
-            service: strName,
+        // if (loai != undefined) {
+        tam = {
+          ws: {
+            enable: this.serviceWs.enable,
+            outputID: this.serviceWs.outputID,
+            outputNum: this.serviceWs.outputNum,
             config: {
-              codec: arrService.codec,
-              outputNum: arrService.index
-            }
+              codec: this.serviceWs.config.codec,
+              //outputNum: arrService.index
+            },
+            link: arrService.link
           }
         }
+        // // } else {
+        //   tam = {
+        //     service: strName,
+        //     config: {
+        //       codec: arrService.codec,
+        //       outputNum: arrService.index
+        //     }
+        //   }
+        // }
         return tam
     }
 

@@ -123,6 +123,7 @@ export class HlsComponent implements OnInit {
       outputID: this.content.data.outputID,
       outputNum: this.content.data.outputNum,
       index: this.content.data.index,
+      link: this.content.data.link
     }
     this.dialogRef.close({ data: tam });
     this.modal = false;

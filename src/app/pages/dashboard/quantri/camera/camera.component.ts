@@ -96,10 +96,10 @@ export class CameraComponent implements OnInit {
     // if()
     try {
       const res = await this.api.getAll_Cameras();
-      console.log(res);
+      //  console.log(res);
       if (res.code == 1) {
         let tam = res.data.filter(cam => cam.serverId == 'Corev2')
-        console.log(tam);
+        //   console.log(tam);
         //  this.cameraList = tam
         tam.forEach(d => {
           // console.log('tam', d);
@@ -110,67 +110,7 @@ export class CameraComponent implements OnInit {
             let key = Object.keys(iput);
             //  console.log('key: ', key)
             const found = key.some(el => el === 'output');
-            //  console.log('found: ', found)
-            //   if (found) {
-            //  if(iput.Services !==null){
-            // iput.output.forEach((o, index) => {
-            //   // let keyNames = Object.keys(o);
-            //   switch (o.ServiceID) {
-            //     case 'hls':
-            //       // if (o.hls.enable === 1) {
-            //       // o.hls.config['outputNum'] = index + 1;
-            //       output.push({
-            //         service: 'hls',
-            //         config: JSON.parse(o.CameraConfig),
-            //         // outputNum: o.hls.outputNum,
-            //         outputId: o.OutputID
-            //       });
-            //       // output.config.push({ outputNum: index })
-            //       // }
-            //       break;
-            //     case 'file':
-            //       // if (o.file.enable === 1) {
-            //       // o.file.config['outputNum'] = index + 1; // add item into Object
-            //       output.push({
-            //         service: 'file',
-            //         config: JSON.parse(o.CameraConfig),
-            //         // outputNum: o.file.outputNum,
-            //         outputId: o.OutputID
-            //       });
-            //       //output.config.push({ outputNum: index })
-            //       // console.log('file: ', output);
-            //       // }
-            //       break;
-            //     case 'rtsp':
-            //       //  if (o.rtsp.enable === 1) {
-            //       // o.rtsp.config['outputNum'] = index + 1;
-            //       output.push({
-            //         service: 'rtsp',
-            //         config: JSON.parse(o.CameraConfig),
-            //         // outputNum: o.rtsp.outputNum,
-            //         outputId: o.OutputID
-            //       });
 
-            //       //  }
-            //       break;
-            //     case 'ws':
-            //       // if (o.ws.enable === 1) {
-            //       // o.ws.config['outputNum'] = index + 1;
-            //       output.push({
-            //         service: 'ws',
-            //         config: JSON.parse(o.CameraConfig),
-            //         //  outputNum: o.ws.outputNum,
-            //         outputId: o.OutputID
-            //       });
-            //       // output.config.push({ outputNum: index })
-            //       //   }
-            //       break;
-            //   }
-            // })
-            // }
-            // } else {
-            //   output = undefined;
-            // }
             input.push({
               cameraId: d.cameraId,
               rtsp: iput.RTSP,
@@ -192,11 +132,11 @@ export class CameraComponent implements OnInit {
             cameraDescription: d.cameraDescription,
             camGroupId: d.camGroupId,
             createdOn: this.ser.format_Date(d.createdOn),
-            organizationIds: d.organizationIds[0],
-            serverId: d.organizationIds,
-            serviceIds: d.services,
+            organizationIds: d.organizationIds,
+            serverId: d.serverId,
+            services: d.services,
             groupId: d.camGroupId,
-            groupCamName: d.camGroupId,
+            groupCamName: d.groupCamName,
             tag: d.Tag,
             // output: output,
             input: input,
@@ -391,10 +331,10 @@ export class CameraComponent implements OnInit {
       this.dialogResult = Result.data;
       console.log(Result)
       if (t === Camera2Component) {
-        // if (this.dialogResult.data) {
-        // this.GetAllCameras();
-        console.log(this.dialogResult)
-        // }
+        if (this.dialogResult) {
+          this.GetAll_Cameras();
+          // console.log(this.dialogResult)
+        }
       } else if (t == XacnhanComponent) {
         if (Result)
           this.deleteCam(s);

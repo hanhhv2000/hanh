@@ -389,7 +389,7 @@
         </form>
 
 
-        <label class="label label-info" (click)="onAdd()" style="cursor: pointer">Chọn luồng Stream</label>
+        <label class="label label-info" (click)="onAdd()" style="cursor: pointer">Thêm luồng</label>
         <!-- <div class="limit-height"> -->
         <clr-datagrid [clrDgLoading]="loading">
 
@@ -433,7 +433,7 @@
                             <clr-dg-column [clrDgField]="'num'" class="width--service">STT</clr-dg-column>
                             <clr-dg-column [clrDgField]="'service'" class="width--service">Service</clr-dg-column>
 
-                            <clr-dg-placeholder>Không tìm thấy dữ liệu vai trò !</clr-dg-placeholder>
+                            <clr-dg-placeholder>Không thấy dữ liệu!</clr-dg-placeholder>
                             <clr-dg-row *clrDgItems="let i of detail.output" [clrDgItem]="i">
                                 <clr-dg-cell class="width--outputNum">{{i.config.outputNum}}</clr-dg-cell>
                                 <clr-dg-cell class="width--service">{{i.service}}</clr-dg-cell>

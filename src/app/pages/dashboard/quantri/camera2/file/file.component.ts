@@ -151,8 +151,10 @@ export class FileComponent implements OnInit {
         type: this.signUpForm.controls.typeOutFile.value == 0 ? 'MP4' : '',                // loại file, tạm thời chưa có tác dụng, mặc định = "mp4"
       },
       outputId: this.content.data.outputId,
-      outputNum: this.content.data.outputNum
+      outputNum: this.content.data.outputNum,
+      // link: this.content.data.link
     }
+    //console.log('tam', tam)
     this.dialogRef.close({ data: tam });
     this.modal = false;
   }
