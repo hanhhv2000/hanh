@@ -33,10 +33,6 @@ import { PresetPopupComponent } from './pages/preset-popup/preset-popup.componen
 import { GridsterModule } from 'angular-gridster2';
 import { HomeComponent } from './home/home.component';
 
-// import { CameraActiveComponent } from './utilities/modal/camera-active/camera-active.component';
-//import { CamidshowComponent } from './pages/camidshow/camidshow.component';
-// import { PlaybackComponent } from './pages/playback/playback.component';
-// import { SidebarplaybackComponent } from './pages/utilities/playback/sidebarplayback/sidebarplayback.component';
 
 // add the icons to the @cds/core ClarityIcons API
 ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon
@@ -48,11 +44,8 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     LoginComponent,
     AutofocusDirective,
     PresetPopupComponent,
-    HomeComponent
-    // CameraActiveComponent,
-    // CamidshowComponent,
-    // PlaybackComponent,
-    // SidebarplaybackComponent,
+    HomeComponent,
+
   ],
   imports: [
     BrowserModule,

@@ -46,6 +46,8 @@ import { PlaybackTimelineComponent } from './playback-timeline/playback-timeline
 import { GridsterModule } from 'angular-gridster2';
 import { CameraActiveComponent } from './modal/camera-active/camera-active.component';
 import { SubviewComponent } from './subview/subview.component';
+import { LuongComponent } from './modal/luong/luong.component';
+// import { LuongComponent } from '../utilities/modal/luong/luong.component';
 // import { ClrIconModule } from '@clr/angular';
 
 // import { BrowserModule } from '@angular/platform-browser';
@@ -63,7 +65,7 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     ConfirmComponent, SidebarNavComponent, ConfirmModalComponent, LayoutComponent, PresetComponent,
     CameraTreeListComponent, ChildpresetComponent, SequenceComponent, ChildsequenceComponent, ListpresetComponent,
     ChildlistpresetComponent, XacnhanComponent, SequenceAppComponent, SequenceAppChildComponent, IvmsplayerVideoJSComponent,
-    SidebarplaybackComponent, PlaybackTimelineComponent, CameraActiveComponent, SubviewComponent],
+    SidebarplaybackComponent, PlaybackTimelineComponent, CameraActiveComponent, SubviewComponent, LuongComponent],
   imports: [
     CommonModule, FlexLayoutModule, RouterModule, ClarityModule, ModalModule, FormsModule, ClrDialogModule
     , NgxVideoTimelineModule, ReactiveFormsModule, GridsterModule
@@ -79,4 +81,4 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   // entryComponents: [SequenceComponent]
 })
-export class UtilitiesModule { }
+export class UtilitiesModule { }  

@@ -5,7 +5,7 @@ import { CapnhatCameraComponent } from '../../camera/capnhat-camera/capnhat-came
 import { ApiService } from 'src/app/services/api.service';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ClrForm } from '@clr/angular';
-import { CammeraChinhComponent } from '../../camera/cammera-chinh/cammera-chinh.component';
+//import { CammeraChinhComponent } from '../../camera/cammera-chinh/cammera-chinh.component';
 import { HlsComponent } from '../hls/hls.component';
 import { FileComponent } from '../file/file.component';
 import { RtspComponent } from '../rtsp/rtsp.component';
@@ -281,28 +281,7 @@ export class Capnhatcamera2Component implements OnInit {
         output: []
       }]
     }
-    // }
-    // else {
-    //   body = {
-    //     input: [{
-    //       RTSP: this.signUpForm.controls.rtsp.value,
-    //       SourceCodec: this.signUpForm.controls.codecInput.value == 0 ? 'H264' : 'H265',
-    //       Note: {
-    //         num: nu == undefined ? undefined : nu
-    //       },
-    //       ProfileID: nu == undefined ? undefined : this.content.data.profileID,
-    //       output: []
-    //     }]
-    //   }
-    // }
-    // console.log('body', body)
 
-    // if (this.content.data.profileID) {
-    //   body.input[0].output.push(this.serviceHLS);
-    //   body.input[0].output.push(this.serviceFile);
-    //   body.input[0].output.push(this.serviceRtsp);
-    //   body.input[0].output.push(this.serviceWs);
-    // } else {
     if (this.serviceHLS.length > 0) {
       this.serviceHLS.forEach(d => {
         body.input[0].output.push(this.convertFormatToInsert(d, 'hls', this.content.data.profileID));

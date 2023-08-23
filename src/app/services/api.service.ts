@@ -40,6 +40,7 @@ export class ApiService {
     getAllWithoutServicesStatus: '/v2/cameras/all',
     getStatus: '/v2/cameras/status',
     updateCameraV2: '/v2/cameras/{1}',
+
   };
 
   private favoriteUrls = {
@@ -340,6 +341,14 @@ export class ApiService {
     const cameraId = cameraInfo.cameraID;
     const url = this.generateUrlWithParams(this.cameraCore2Urls.updateCameraV2, cameraId);
     const result = await this.put(url, cameraInfo);
+    return result.data;
+  }
+  public async deleteCameras(cameraId: string, force: boolean) {
+    // const orgId = this.auth.userInfo.orgId;
+    const url = this.generateUrlWithParams(this.cameraCore2Urls.updateCameraV2, cameraId);
+    const query = force ? { force } : null;
+    // const result = await this.get(this.cameraCore2Urls.updateCameraV2 + '?orgId=' + orgId);
+    const result = await this.delete(url, query);
     return result.data;
   }
 

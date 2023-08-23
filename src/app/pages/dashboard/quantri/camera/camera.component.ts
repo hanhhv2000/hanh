@@ -92,7 +92,7 @@ export class CameraComponent implements OnInit {
   }
   async GetAll_Cameras() {
     this.cameraName = [];
-
+    //  let s =[];
     // if()
     try {
       const res = await this.api.getAll_Cameras();
@@ -100,31 +100,36 @@ export class CameraComponent implements OnInit {
       if (res.code == 1) {
         let tam = res.data.filter(cam => cam.serverId == 'Corev2')
         //   console.log(tam);
-        //  this.cameraList = tam
         tam.forEach(d => {
           // console.log('tam', d);
           let input: any = [];
           d.profileList.forEach(iput => {
-            // let output: any = [];
-            let note = JSON.parse(iput.Note);
-            let key = Object.keys(iput);
-            //  console.log('key: ', key)
-            const found = key.some(el => el === 'output');
-
+            // console.log('tam', iput);
+            iput.output.forEach(i => {
+              // console.log('t', i)
+              if (i.hls?.enable == 1)
+                d.services.push('hls');
+              if (i.file?.enable == 1)
+                d.services.push('file');
+              if (i.rtsp?.enable == 1)
+                d.services.push('rtsp');
+              if (i.ws?.enable == 1)
+                d.services.push('ws');
+            })
             input.push({
               cameraId: d.cameraId,
               rtsp: iput.RTSP,
               codec: iput.SourceCodec,
               note: JSON.parse(iput.Note),
+              // }, 10),
               profileID: iput.ProfileID,
               output: iput.output
             });
-            // output.push({ num: note.num, output: iput.output });
 
           })
+
           let tam = {
             cameraId: d.cameraId,
-            // name: d.cameraDescription,
             brand: d.brand,
             long: d.long,
             lat: d.lat,
@@ -142,13 +147,9 @@ export class CameraComponent implements OnInit {
             input: input,
             run_status: d.run_status,
             status: d.status
-            // enabledPtz: d.enabledPtz,
-            //ptz: d.ptz,
-            //subChannel: d.subChannel
           }
           this.cameraName.push(tam);
         });
-        //  });
         console.log('cameraName', this.cameraName);
       }
     } catch (e) {
@@ -310,10 +311,10 @@ export class CameraComponent implements OnInit {
   };
   async deleteCam(cameraId: any) {
     try {
-      const res = await this.api.deleteCamera(cameraId, true);
+      const res = await this.api.deleteCameras(cameraId, true);
       if (res.code === 1) {
         this.ser.showSuccess('Xóa thành công camera : ' + cameraId);
-        this.GetAllCameras();
+        this.GetAll_Cameras();
       }
       else {
         this.ser.showWarn('Xóa không thành công camera : ' + cameraId);

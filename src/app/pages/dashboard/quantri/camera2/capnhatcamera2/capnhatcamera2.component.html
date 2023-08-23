@@ -186,13 +186,7 @@
                                 </clr-dg-pagination>
                             </clr-dg-footer>
                         </clr-datagrid>
-                        <!-- <clr-input-container *ngIf="!rtspDisable">
-                            <label for="resOutRtsp">RestreamType</label>
-                            <select clrInput name="resOutRtsp" formControlName="resOutRtsp">
-                                <option *ngFor="let item of resOutRtsp; let i = index" [value]="item.restream">
-                                    {{item.restream}}
-                            </select>
-                        </clr-input-container> -->
+
                     </div>
                 </div>
                 <div class="clr-row">
@@ -212,7 +206,6 @@
                             <clr-dg-column [clrDgField]="'codec'" class="width--codecHLS">
                                 Codec WS
                             </clr-dg-column>
-
                             <clr-dg-placeholder style="font-size: 11px;">Không tìm thấy dữ liệu !</clr-dg-placeholder>
                             <clr-dg-row *clrDgItems="let item of serviceWs" [clrDgItem]="item">
                                 <clr-dg-action-overflow>

@@ -12,6 +12,8 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { NavigationExtras, Router } from '@angular/router';
 import { AppConfigService } from 'src/app/services/app-config.service';
+import { ClrDialogService } from 'clr-dialog';
+import { LuongComponent } from '../modal/luong/luong.component';
 
 enum ColorClass {
   on = 'on',
@@ -113,8 +115,8 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     private globalApp: AppConfigService,
     private auth: AuthService,
     private fb: FormBuilder,
-    private router: Router
-
+    private router: Router,
+    private _clrDialogService: ClrDialogService,
   ) {
     this.cameraForm = this.fb.group({
       restreamHLS: ['', []],
@@ -147,29 +149,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     // let t :any =[];
     this.getMeta();
     this.getAllCamera();
-    // const result = await this.api.getAll_Cameras();
-    // let tam = result.data.filter(cam => cam.serverId == 'Corev2')
-    // //  console.log(result)
-    // if (result.code === 1) {
-    //   let cameras: any = []; //= result.data;
-    //   cameras = tam;
-    //   const organizationIds = [...new Set(cameras.map((c: any) => c.organizationIds).flat())];
-    //   // tam.forEach(c => {
-    //   //   cameras.push(c.profileList);
-    //   // })
-    //   //  console.log(organizationIds)
 
-
-    //   organizationIds.forEach((orgId: string) => {
-    //     const camerasInOrg = cameras.filter((c: any) => c.organizationIds.includes(orgId));
-    //     this.cameraGroups.push({
-    //       orgId,
-    //       cameras: camerasInOrg,
-    //       expanded: false,
-    //     });
-    //   });
-    //   console.log(this.cameraGroups);
-    // }
     this.subscription = this.ser.subscribe('playersStatus', d => {
       this.cameraOnboard = d;
     })
@@ -370,8 +350,18 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   showCameraModal(camera: any) {
     console.log(camera);
     this.selectedCamera = camera;
-    this.cameraModalVisible = true;
-    this.modal = true;
+    // this.cameraModalVisible = true;
+    // this.modal = true;
+    let tam = {
+      title: 'Chọn',
+      data: camera,
+      // prCode: this.pCode,
+      btn_title: 'Lưu',
+      shape: 'inbox',
+      shapeTitle: 'plus-circle'
+    }
+
+    this.openDialog(LuongComponent, tam);
     // this.selectedCam();
   }
 
@@ -755,7 +745,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   convertCameras(camera) {
     this.cameraName = [];
     console.log(camera);
-    let d = camera;
+    //  let d = camera;
     // if()
     try {
       camera.forEach(d => {
@@ -764,7 +754,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         let input: any = [];
         d.profileList.forEach(iput => {
           let output: any = [];
-          let note = JSON.parse(iput.Note);
+          // let note = JSON.parse(iput.Note);
           let key = Object.keys(iput);
           //  console.log('key: ', key)
           const found = key.some(el => el === 'output');
@@ -821,5 +811,9 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       this.ser.showError(e);
 
     }
+  }
+  openDialog(t: any, s: any) {
+    const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
+    dialogRef.afterClosed().subscribe(result => { })
   }
 }

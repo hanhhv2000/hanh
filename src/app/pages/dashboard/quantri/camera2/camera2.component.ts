@@ -328,8 +328,6 @@ export class Camera2Component implements OnInit {
     this.clearControls();
     this.signUpForm.controls.Ma.setValue(d.cameraId);
     this.signUpForm.controls.Ten.setValue(d.cameraDescription);
-    // let group: any = this.nhomCamera.filter(a => a.camGroupId == d.camGroupId);
-    // console.log(d);
     this.signUpForm.controls.Nhom.setValue(d.camGroupId);
     this.signUpForm.controls.Server.setValue(d.serverId);
     this.signUpForm.controls.donVi.setValue(d.organizationIds);
@@ -355,8 +353,8 @@ export class Camera2Component implements OnInit {
       camGroupID: parseInt(this.signUpForm.controls.Nhom.value),
       serverID: this.signUpForm.controls.Server.value,
       orgID: [this.signUpForm.controls.donVi.value],
-      tag: this.signUpForm.controls.nhan.value,
-      camBrand: this.signUpForm.controls.chungloai.value,
+      tag: this.signUpForm.controls.nhan.value == undefined ? '' : this.signUpForm.controls.nhan.value,
+      // camBrand: this.signUpForm.controls.chungloai.value,
       long: this.signUpForm.controls.kinhdo.value == null ? '' : this.signUpForm.controls.kinhdo.value.toString(),
       lat: this.signUpForm.controls.vido.value == null ? '' : this.signUpForm.controls.vido.value.toString(),
       address: this.signUpForm.controls.diachi.value,
@@ -369,23 +367,22 @@ export class Camera2Component implements OnInit {
     this.streamUpdate = [];
     try {
       if (this.content.data.length === 0) {
-
+        body.camBrand = this.signUpForm.controls.chungloai.value;
         this.streamCamera.forEach((d, idx) => {
-          let tam = {};
+          let tam = [];
           d.output.forEach((o, index) => {
-            const key = Object.keys(o);
 
             if (o.hls?.enable == 1) {
-              tam = {
+              tam.push({
                 service: 'hls',
                 config: {
                   codec: o.hls.config.codec,
                   outputNum: index + 1
                 }
-              }
+              })
             }
             if (o.file?.enable == 1) {
-              tam = {
+              tam.push({
                 service: 'file',
 
                 config: {
@@ -397,32 +394,29 @@ export class Camera2Component implements OnInit {
                   outputNum: index + 1
                 },
                 //link: arrService.link
-              }
+              })
             }
             //}
             //}
             if (o.rtsp?.enable == 1) {
-              tam = {
+              tam.push({
                 service: 'rtsp',
                 config: {
                   restream: o.rtsp.config.restream,
                   outputNum: index + 1
                 }
-              }
+              })
             }
             if (o.ws?.enable == 1) {
-              tam = {
+              tam.push({
                 service: 'ws',
                 config: {
                   codec: o.ws.config.codec,
                   outputNum: index + 1
                 }
-              }
+              })
             }
-            // }
-            // delete o.config.outputNum;
-            // delete o.outputID;
-            // o.config['outputNum'] = index + 1;
+
           })
           // delete d.profileID;
           // d.note.num = idx + 1;
@@ -450,8 +444,8 @@ export class Camera2Component implements OnInit {
         }
       }
       else {
-
-        this.streamCamera.forEach(d => {
+        body.brand = this.signUpForm.controls.chungloai.value
+        this.streamCamera.forEach((d, index) => {
           let arrTam = [];
           d.output.forEach((l, idx) => {
             const key = Object.keys(l);
@@ -485,7 +479,7 @@ export class Camera2Component implements OnInit {
             })
           }
           const temp = {
-            Note: JSON.stringify(d.note),
+            Note: d.note == undefined ? JSON.stringify(index + 1) : JSON.stringify(d.note),
             SourceCodec: d.codec,
             ProfileID: d.profileID,
             RTSP: d.rtsp,
@@ -827,13 +821,7 @@ export class Camera2Component implements OnInit {
           case Capnhatcamera2Component:
             if (s.title == 'Thêm mới luồng') {
               tam.input.forEach((d, idx) => {
-                // d.output.forEach((o, index) => {
-                //   delete o.config.outputNum;
-                //   delete o.outputID;
-                //   o.config['outputNum'] = index + 1;
-                // })
-                // delete d.profileID;
-                // d.note.num = idx + 1;
+
                 this.streamCamera.push(d);
               })
               //   console.log('str', this.streamCamera, s.title);
@@ -844,32 +832,15 @@ export class Camera2Component implements OnInit {
               for (let i = 0; i < this.streamCamera.length; i++) {
                 if (this.streamCamera[i].profileID == tam.input[0].profileID) {
                   this.streamCamera[i] = tam.input[0];
-                  // const temp = {
-                  //   Note: JSON.stringify(tam.input[0].note),
-                  //   SourceCodec: tam.input[0].codec,
-                  //   ProfileID: tam.input[0].profileID,
-                  //   RTSP: tam.input[0].rtsp,
-                  //   output: tam.input[0].output
-                  // }
 
-                  //   this.streamUpdate[i] = temp;
                 }
               }
-              // this.streamCamera.forEach(st => {
-              //   console.log('pro', st.profileID, tam.input[0].profileID);
-              //   if (st.profileID == tam.input[0].profileID) {
-              //     st = tam.input;
-              // console.log('str', this.streamCamera);
 
             }
             break;
           case XacnhanComponent:
             if (tam) {
               console.log(s.note.num)
-              // let indexfile = s.note.num;
-              // if (indexfile > -1) { // only splice array when item is found
-              //   this.streamCamera.splice(indexfile, 1); // 2nd parameter means remove one item only
-              // }
               const idx = this.streamCamera.findIndex(luong => luong.note.num === s.note.num);
               if (idx > -1)
                 this.streamCamera.splice(idx, 1);

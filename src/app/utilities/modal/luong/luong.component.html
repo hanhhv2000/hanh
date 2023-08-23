@@ -1,0 +1,82 @@
+<clr-modal [clrModalOpen]="modal" [clrModalSize]="'xl'">
+    <div class="modal-title">
+        <span class="chu">
+            <cds-icon shape="{{shapeTitle}}" status="info">
+            </cds-icon>&nbsp;Chọn luồng
+        </span>
+    </div>
+    <div class="modal-body">
+
+        <clr-datagrid [clrDgLoading]="loading">
+            <clr-dg-column [clrDgField]="'note.num'" class="width--num">
+                <ng-container>
+                    Num
+                </ng-container>
+            </clr-dg-column>
+            <clr-dg-column [clrDgField]="'rtsp'" class="width--rtspin">
+                <ng-container>
+                    Rtsp input
+                </ng-container>
+            </clr-dg-column>
+            <clr-dg-column [clrDgField]="'codec'" class="width--codecin">
+                Codec input
+            </clr-dg-column>
+            <clr-dg-placeholder style="font-size: 12px;">Không tìm thấy dữ liệu !</clr-dg-placeholder>
+            <clr-dg-row *clrDgItems="let item of streamCamera" [clrDgItem]="item">
+                <clr-dg-action-overflow>
+                    <button class="action-item" (click)="onEdit(item)" style="font-size:12px;color:azure">
+                        <clr-icon shape="note" class="is-highlight"></clr-icon>&nbsp;Sửa
+                    </button>
+                    <button class="action-item" (click)="onDelete(item)" style="font-size:12px;color:azure">
+                        <clr-icon shape="trash" class="is-error"></clr-icon>&nbsp;Xóa
+                    </button>
+                </clr-dg-action-overflow>
+                <clr-dg-cell class="width--num"> {{ item.note.num }} </clr-dg-cell>
+                <clr-dg-cell class="width--rtspin"> {{ item.rtsp }} </clr-dg-cell>
+                <clr-dg-cell class="width--codecin"> {{item.codec}} </clr-dg-cell>
+            </clr-dg-row>
+            <clr-dg-detail *clrIfDetail="let detail">
+                <clr-dg-detail-header style="font-size:12px ;">OUTPUT :&nbsp;{{ detail.note.num }}
+                </clr-dg-detail-header>
+                <clr-dg-detail-body>
+                    <div class="limit-height">
+                        <clr-datagrid>
+                            <clr-dg-column [clrDgField]="'outputNum'" class="width--service">STT</clr-dg-column>
+                            <clr-dg-column [clrDgField]="'services'" class="width--service">Service</clr-dg-column>
+                            <clr-dg-placeholder>Không thấy dữ liệu!</clr-dg-placeholder>
+                            <clr-dg-row *clrDgItems="let i of detail.output" [clrDgItem]="i">
+                                <clr-dg-cell class="width--outputNum">{{i.outputNum}}</clr-dg-cell>
+                                <clr-dg-cell class="width--service">{{i.services}}</clr-dg-cell>
+                            </clr-dg-row>
+                            <clr-dg-footer>
+                                <clr-dg-pagination #pagination [clrDgPageSize]="10">
+                                    <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Số dòng / trang
+                                    </clr-dg-page-size>
+                                    {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
+                                    của {{pagination.totalItems}} dòng
+                                </clr-dg-pagination>
+                            </clr-dg-footer>
+                        </clr-datagrid>
+                    </div>
+                </clr-dg-detail-body>
+            </clr-dg-detail>
+            <clr-dg-footer>
+                <clr-dg-pagination #pagination [clrDgPageSize]="10">
+                    <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Số dòng / trang</clr-dg-page-size>
+                    {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
+                    của {{pagination.totalItems}} dòng
+                </clr-dg-pagination>
+            </clr-dg-footer>
+        </clr-datagrid>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-info btn-sm" clrDialogClose>
+            <clr-icon shape="times-circle"></clr-icon>&nbsp;Đóng
+        </button>
+        <button type="button" class="btn btn-info btn-sm" (click)="submit()">
+            <!-- [disabled]="!signUpForm.dirty || signUpForm.invalid" [clrDialogClose]="TheResult"> -->
+
+            <clr-icon [attr.shape]="shape" class="is-warning"></clr-icon>&nbsp;Chọn
+        </button>
+    </div>
+</clr-modal>
