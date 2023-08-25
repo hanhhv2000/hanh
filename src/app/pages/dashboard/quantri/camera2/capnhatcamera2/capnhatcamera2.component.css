@@ -203,12 +203,12 @@ span.symbol {
     height: 100%;
     width: 100%;
 } */
-clr-dg-placeholder {
-    font-size: 0.4rem !important;
+span.datagrid-placeholder-content {
+    font-size: 0.5em !important;
 }
 
-div.datagrid-placeholder .datagrid-empty {
-    font-size: 0.3rem !important;
+div.datagrid-placeholder.datagrid-empty span.datagrid-placeholder-content {
+    font-size: 0.5em !important;
 }
 
 .width--numhls,
@@ -218,6 +218,6 @@ div.datagrid-placeholder .datagrid-empty {
 .width--rate,
 .width--size,
 .width--type {
-    font-size: 0.45rem !important;
+    font-size: 0.55rem !important;
     /* //width: 5rem; */
 }

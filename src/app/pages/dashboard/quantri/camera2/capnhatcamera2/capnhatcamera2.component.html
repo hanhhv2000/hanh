@@ -25,7 +25,8 @@
                             <option *ngFor="let item of VideoCodecs; let i = index" [value]="item.id">
                                 {{item.value}}
                         </select>
-                        <clr-control-error *clrIfError="'maxlength'"></clr-control-error>
+                        <clr-control-error *clrIfError="'required'">Codec không để trống!</clr-control-error>
+                        <!-- <clr-control-error *clrIfError="'maxlength'"></clr-control-error> -->
                     </clr-input-container>
                 </div>
             </fieldset>
@@ -155,7 +156,7 @@
                                     outputId
                                 </ng-container>
                             </clr-dg-column>
-                            <clr-dg-column [clrDgField]="'restream'" class="width--restream">
+                            <clr-dg-column [clrDgField]="'restream_type'" class="width--restream">
                                 Rtsp Stream
                             </clr-dg-column>
                             <clr-dg-placeholder style="font-size: 11px;">Không tìm thấy dữ liệu !</clr-dg-placeholder>
@@ -172,7 +173,7 @@
                                 </clr-dg-action-overflow>
 
                                 <clr-dg-cell class="width--num"> {{ item.outputID }} </clr-dg-cell>
-                                <clr-dg-cell class="width--rtspin"> {{ item.restream }} </clr-dg-cell>
+                                <clr-dg-cell class="width--rtspin"> {{ item.restream_type }} </clr-dg-cell>
 
                                 <!-- <clr-dg-cell class="width--codecin"> {{item.codec}} </clr-dg-cell> -->
                             </clr-dg-row>

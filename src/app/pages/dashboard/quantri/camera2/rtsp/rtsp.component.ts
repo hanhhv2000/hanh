@@ -3,7 +3,48 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { CLR_DIALOG_DATA, ClrDialogRef, ClrDialogService } from 'clr-dialog';
 import { ApiService } from 'src/app/services/api.service';
 import { HlsComponent } from '../hls/hls.component';
-
+const rtspConfig = [
+  {
+    type: "0",
+    name: "original image"
+  },
+  {
+    type: "1",
+    name: "106x60"
+  },
+  {
+    type: "2",
+    name: "213x120"
+  },
+  {
+    type: "3",
+    name: "426x240"
+  },
+  {
+    type: "4",
+    name: "640x360"
+  },
+  {
+    type: "5",
+    name: "854x480"
+  },
+  {
+    type: "6",
+    name: "1280x720"
+  },
+  {
+    type: "7",
+    name: "1920x1080"
+  },
+  {
+    type: "8",
+    name: "2560x1440"
+  },
+  {
+    type: "9",
+    name: "3840x2160"
+  }
+]
 @Component({
   selector: 'app-rtsp',
   templateUrl: './rtsp.component.html',
@@ -60,7 +101,7 @@ export class RtspComponent implements OnInit {
       this.shape = this.content.shape;
       // setTimeout(() => {
       this.getMeta();
-      this.signUpForm.controls.resOutRtsp.setValue(this.content.data.restream)
+      this.signUpForm.controls.resOutRtsp.setValue(this.content.data.restream_type)
       //   }, 200);
       // setTimeout(() => {
       //   this.selectedCamera(this.content.data);
@@ -120,7 +161,7 @@ export class RtspComponent implements OnInit {
   submit() {
     let tam = {
       config: {
-        restream: this.signUpForm.controls.resOutRtsp.value,
+        restream_type: this.signUpForm.controls.resOutRtsp.value,
       },
       outputId: this.content.data.outputId,
       outputNum: this.content.data.outputNum,

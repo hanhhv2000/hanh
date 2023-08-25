@@ -104,18 +104,7 @@ export class CameraComponent implements OnInit {
           // console.log('tam', d);
           let input: any = [];
           d.profileList.forEach(iput => {
-            // console.log('tam', iput);
-            iput.output.forEach(i => {
-              // console.log('t', i)
-              if (i.hls?.enable == 1)
-                d.services.push('hls');
-              if (i.file?.enable == 1)
-                d.services.push('file');
-              if (i.rtsp?.enable == 1)
-                d.services.push('rtsp');
-              if (i.ws?.enable == 1)
-                d.services.push('ws');
-            })
+
             input.push({
               cameraId: d.cameraId,
               rtsp: iput.RTSP,
@@ -136,7 +125,7 @@ export class CameraComponent implements OnInit {
             address: d.address,
             cameraDescription: d.cameraDescription,
             camGroupId: d.camGroupId,
-            createdOn: this.ser.format_Date(d.createdOn),
+            createdOn: d.createdOn,
             organizationIds: d.organizationIds,
             serverId: d.serverId,
             services: d.services,

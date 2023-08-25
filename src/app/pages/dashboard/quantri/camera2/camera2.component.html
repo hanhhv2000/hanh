@@ -352,12 +352,12 @@
                 <clr-dg-detail-body>
                     <div class="limit-height">
                         <clr-datagrid>
-                            <clr-dg-column [clrDgField]="'outputNum'" class="width--service">STT</clr-dg-column>
-                            <clr-dg-column [clrDgField]="'services'" class="width--service">Service</clr-dg-column>
+                            <clr-dg-column [clrDgField]="'numOut'" class="width--service">STT</clr-dg-column>
+                            <clr-dg-column [clrDgField]="'dichvu'" class="width--service">dịch vụ</clr-dg-column>
                             <clr-dg-placeholder>Không thấy dữ liệu!</clr-dg-placeholder>
-                            <clr-dg-row *clrDgItems="let i of detail.output" [clrDgItem]="i">
-                                <clr-dg-cell class="width--outputNum">{{i.outputNum}}</clr-dg-cell>
-                                <clr-dg-cell class="width--service">{{i.services}}</clr-dg-cell>
+                            <clr-dg-row *clrDgItems="let i of detail.service" [clrDgItem]="i">
+                                <clr-dg-cell class="width--outputNum">{{i.numOut}}</clr-dg-cell>
+                                <clr-dg-cell class="width--service">{{i.dichvu}}</clr-dg-cell>
                             </clr-dg-row>
                             <clr-dg-footer>
                                 <clr-dg-pagination #pagination [clrDgPageSize]="10">

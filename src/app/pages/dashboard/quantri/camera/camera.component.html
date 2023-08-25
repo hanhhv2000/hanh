@@ -22,13 +22,13 @@
                     </ng-container>
                 </clr-dg-column>
 
-                <clr-dg-column [clrDgField]="'camGroupDescription'" class="width--mota">
+                <clr-dg-column [clrDgField]="'cameraDescription'" class="width--mota">
                     Tên camera
                 </clr-dg-column>
                 <clr-dg-column [clrDgField]="'organizationIds'" class="width--donvi">
                     Mã đơn vị
                 </clr-dg-column>
-                <clr-dg-column [clrDgField]="'groupCamName'" class="width--tennhom">
+                <clr-dg-column [clrDgField]="'camGroupId'" class="width--tennhom">
                     Nhóm Camera
                 </clr-dg-column>
                 <clr-dg-column [clrDgField]="'serverId'" class="width--server">
@@ -58,7 +58,7 @@
                     <!-- <clr-dg-cell> {{ item.camGroupName }} </clr-dg-cell> -->
                     <clr-dg-cell class="width--mota"> {{ item.cameraDescription }} </clr-dg-cell>
                     <clr-dg-cell class="width--donvi"> {{ item.organizationIds }} </clr-dg-cell>
-                    <clr-dg-cell class="width--tennhom"> {{ item.groupCamName }} </clr-dg-cell>
+                    <clr-dg-cell class="width--tennhom"> {{ item.camGroupId }} </clr-dg-cell>
                     <clr-dg-cell class="width--server"> {{ item.serverId }} </clr-dg-cell>
                     <clr-dg-cell class="width--ngaytao"> {{ item.createdOn }} </clr-dg-cell>
                     <!-- <clr-dg-cell class="width--ngaytao">

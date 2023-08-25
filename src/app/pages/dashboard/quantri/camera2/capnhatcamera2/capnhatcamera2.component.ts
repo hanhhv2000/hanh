@@ -71,7 +71,7 @@ export class Capnhatcamera2Component implements OnInit {
         Validators.required,
         Validators.maxLength(260),
       ]],
-      codecInput: ['', []],
+      codecInput: ['', [Validators.required]],
       checkHLS: ['', []],
       restreamHLS: ['', []],
       codecOutHLS: ['', []],
@@ -254,7 +254,8 @@ export class Capnhatcamera2Component implements OnInit {
                 codec: l.ws.config.codec,
                 link: l.ws.link
               });
-            } //else {
+            }
+            //else {
             //   this.serviceWs.push({ index: this.serviceWs.length, enable: 0 });
             // }
             break;
@@ -331,7 +332,6 @@ export class Capnhatcamera2Component implements OnInit {
   }
   onCapquyen() { }
 
-
   checkHLS() {
     if (this.signUpForm.controls.checkHLS.value == true) {
       this.hlsDisable = true;
@@ -398,7 +398,6 @@ export class Capnhatcamera2Component implements OnInit {
   clearWeb() {
     this.signUpForm.controls.codecOutWeb.setValue("")
   }
-
   clearrtsp() {
     this.signUpForm.controls.resOutRtsp.setValue("")
   }
@@ -492,7 +491,6 @@ export class Capnhatcamera2Component implements OnInit {
             });
           else {
             this.serviceHLS.forEach(d => {
-
               if (d.outputID == s.data.outputID && d.outputNum == s.data.outputNum) {
                 console.log(d);
                 d.codec = tam.config.codec;
@@ -535,11 +533,16 @@ export class Capnhatcamera2Component implements OnInit {
           //  console.log('kqRtsp', tam);
           // tam.forEach(d => {
           if (s.title == 'Thêm mới')
-            this.serviceRtsp.push({ index: this.serviceRtsp.length, outputID: tam.outputID, outputNum: tam.outputNum, restream: tam.config.restream });
+            this.serviceRtsp.push({
+              enable: 1,
+              index: this.serviceRtsp.length,
+              outputID: tam.outputID, outputNum: tam.outputNum,
+              restream_type: tam.config.restream_type
+            });
           else {
             this.serviceRtsp.forEach(d => {
               if (d.index == s.data.index) {
-                d.restream = tam.config.restream;
+                d.restream_type = tam.config.restream_type;
 
               }
             })
@@ -548,6 +551,7 @@ export class Capnhatcamera2Component implements OnInit {
         case WsComponent:
           if (s.title == 'Thêm mới')
             this.serviceWs.push({
+              enable: 1,
               index: this.serviceWs.length,
               outputID: tam.outputID,
               outputNum: tam.outputNum,
@@ -735,12 +739,12 @@ export class Capnhatcamera2Component implements OnInit {
         // if (loai != undefined) {
         tam = {
           rtsp: {
-            enable: this.serviceRtsp.enable,
-            outputID: this.serviceRtsp.outputID,
-            outputNum: this.serviceRtsp.outputNum,
+            enable: arrService.enable,
+            outputID: arrService.outputID,
+            outputNum: arrService.outputNum,
             config: {
               //  restream: arrService.restream,
-              restream_type: this.serviceRtsp.config.restream_type
+              restream_type: arrService.restream_type
               //  outputNum: arrService.index
             },
             link: arrService.link
@@ -760,11 +764,11 @@ export class Capnhatcamera2Component implements OnInit {
         // if (loai != undefined) {
         tam = {
           ws: {
-            enable: this.serviceWs.enable,
-            outputID: this.serviceWs.outputID,
-            outputNum: this.serviceWs.outputNum,
+            enable: arrService.enable,
+            outputID: arrService.outputID,
+            outputNum: arrService.outputNum,
             config: {
-              codec: this.serviceWs.config.codec,
+              codec: arrService.codec,
               //outputNum: arrService.index
             },
             link: arrService.link
