@@ -7,13 +7,30 @@
     </div>
     <div class="modal-body">
         <form clrForm [formGroup]="signUpForm" clrLayout="vertical">
-
             <div class="clr-row">
                 <clr-input-container>
-                    <label for="resOutRtsp">&nbsp;RestreamType</label>
+                    <label for="codecOutRtsp">&nbsp;Codec</label>
+                    <select clrInput name="codecOutRtsp" formControlName="codecOutRtsp">
+                        <option *ngFor="let item of VideoCodecs; let i = index" [value]="item.id">
+                            {{item.value}}
+                    </select>
+                </clr-input-container>
+            </div>
+            <!-- <div class="clr-row">
+                <clr-input-container>
+                    <label for="resOutRtsp">&nbsp;Restream</label>
                     <select clrInput name="resOutRtsp" formControlName="resOutRtsp">
                         <option *ngFor="let item of resOutRtsp; let i = index" [value]="item.restream">
                             {{item.restream}}
+                    </select>
+                </clr-input-container>
+            </div> -->
+            <div class="clr-row">
+                <clr-input-container>
+                    <label for="resOutRtsp">&nbsp;Size</label>
+                    <select clrInput name="resOutRtsp" formControlName="resOutRtsp">
+                        <option *ngFor="let item of resOutRtsp; let i = index" [value]="item.type">
+                            {{item.name}}
                     </select>
                 </clr-input-container>
             </div>

@@ -73,12 +73,14 @@ export class RtspComponent implements OnInit {
     this.content = data.content;
     this.signUpForm = this.fb.group({
       resOutRtsp: ['', []],
+      codecOutRtsp: ['', []],
     });
   }
 
   ngOnInit(): void {
     this.getMeta();
     this.GetInfo();
+    this.resOutRtsp = rtspConfig;
   }
   GetInfo() {
     console.log(this.content);
@@ -101,7 +103,8 @@ export class RtspComponent implements OnInit {
       this.shape = this.content.shape;
       // setTimeout(() => {
       this.getMeta();
-      this.signUpForm.controls.resOutRtsp.setValue(this.content.data.restream_type)
+      this.signUpForm.controls.resOutRtsp.setValue(this.content.data.size);
+      this.signUpForm.controls.codecOutRtsp.setValue(this.content.data.codec == 'H264' ? 0 : 1);
       //   }, 200);
       // setTimeout(() => {
       //   this.selectedCamera(this.content.data);
@@ -150,8 +153,8 @@ export class RtspComponent implements OnInit {
       // this.rateOutFile = this.RecordingFPSs[0];
       // this.sizeOutFile = this.RecordingResolutions[0];
       // this.sizeOutMjpeg = this.MjpegResolutions[0];
-      this.resOutRtsp = this.RtspRestreamTypes[0];
-      //  console.log(this.VideoCodecs);
+      ///  this.resOutRtsp = this.RtspRestreamTypes[0];
+      //  console.log(this.RecordingResolutions[0]);
     }
     catch (err) {
       console.log(err);
@@ -161,7 +164,8 @@ export class RtspComponent implements OnInit {
   submit() {
     let tam = {
       config: {
-        restream_type: this.signUpForm.controls.resOutRtsp.value,
+        size: this.signUpForm.controls.resOutRtsp.value,
+        codec: this.signUpForm.controls.codecOutRtsp.value == '1' ? 'H265' : 'H264',
       },
       outputId: this.content.data.outputId,
       outputNum: this.content.data.outputNum,

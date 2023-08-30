@@ -212,7 +212,6 @@ export class Camera2Component implements OnInit {
       this.options = 'http://';
       this.clearControls();
     } else {
-
       this.title = this.content.title;
       this.shapeTitle = this.content.shapeTitle;
       this.btn_title = this.content.btn_title;
@@ -336,14 +335,11 @@ export class Camera2Component implements OnInit {
     this.signUpForm.controls.kinhdo.setValue(d.long);
     this.signUpForm.controls.vido.setValue(d.lat);
     this.signUpForm.controls.chungloai.setValue(d.brand);
-
     d.input.forEach(i => {
       this.streamCamera.push(i);
     })
     this.streamCamera = this.showOutputNum(this.streamCamera);
-
-
-
+    console.log('stream:', this.streamCamera);
   }
   async submit() {
     //  console.log('tam ', this.signUpForm.controls.codecOutFILE.value);
@@ -361,9 +357,6 @@ export class Camera2Component implements OnInit {
       address: this.signUpForm.controls.diachi.value,
       //input: []
     }
-
-
-
     let res: any;
     this.streamUpdate = [];
     try {
@@ -402,7 +395,8 @@ export class Camera2Component implements OnInit {
               tam.push({
                 service: 'rtsp',
                 config: {
-                  restream_type: o.rtsp.config.restream_type,
+                  size: o.rtsp.config.size,
+                  codec: o.rtsp.config.size,
                   outputNum: index + 1
                 }
               })
@@ -411,7 +405,8 @@ export class Camera2Component implements OnInit {
               tam.push({
                 service: 'ws',
                 config: {
-                  codec: o.ws.config.codec,
+                  codec: 'H264',
+                  size: o.ws.config.size,
                   outputNum: index + 1
                 }
               })
@@ -559,7 +554,8 @@ export class Camera2Component implements OnInit {
                 outputNum: d.config.outputNum,
                 enable: 1,
                 config: {
-                  restream_type: d.config.restream_type
+                  size: d.config.size,
+                  codec: d.config.codec
                 },
               }
             });
@@ -571,7 +567,8 @@ export class Camera2Component implements OnInit {
                 outputNum: d.config.outputNum,
                 enable: 1,
                 config: {
-                  codec: d.config.codec
+                  codec: 'H264',
+                  size: d.config.codec
                 },
               }
             });
@@ -736,9 +733,6 @@ export class Camera2Component implements OnInit {
   }
   onclickrestreamFILE(e) {
     this.codecOutFile = e.target.value == 0 ? this.tamCodecOutPhu.filter(d => d.id == '0') : this.tamCodecOutPhu.filter(d => d.id == '1' || d.id == '2');
-  }
-  onchangeCodecHLS(e) {
-    //console.log(e);
   }
   chkVaitroQuyen(q: string) {
     let str = this.auth.userRoles.find(x => x.permissionId === q);

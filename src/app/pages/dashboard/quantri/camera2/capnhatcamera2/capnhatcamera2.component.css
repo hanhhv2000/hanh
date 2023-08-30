@@ -217,7 +217,10 @@ div.datagrid-placeholder.datagrid-empty span.datagrid-placeholder-content {
 .width--interval,
 .width--rate,
 .width--size,
-.width--type {
+.width--type,
+.width--codecws,
+.width--numws,
+.width--sizews {
     font-size: 0.55rem !important;
     /* //width: 5rem; */
 }

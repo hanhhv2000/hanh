@@ -11,7 +11,48 @@ import { FileComponent } from '../file/file.component';
 import { RtspComponent } from '../rtsp/rtsp.component';
 import { WsComponent } from '../ws/ws.component';
 import { XacnhanComponent } from 'src/app/utilities/modal/xacnhan/xacnhan.component';
-
+const rtspConfig = [
+  {
+    type: "0",
+    name: "original image"
+  },
+  {
+    type: "1",
+    name: "106x60"
+  },
+  {
+    type: "2",
+    name: "213x120"
+  },
+  {
+    type: "3",
+    name: "426x240"
+  },
+  {
+    type: "4",
+    name: "640x360"
+  },
+  {
+    type: "5",
+    name: "854x480"
+  },
+  {
+    type: "6",
+    name: "1280x720"
+  },
+  {
+    type: "7",
+    name: "1920x1080"
+  },
+  {
+    type: "8",
+    name: "2560x1440"
+  },
+  {
+    type: "9",
+    name: "3840x2160"
+  }
+]
 @Component({
   selector: 'app-capnhatcamera2',
   templateUrl: './capnhatcamera2.component.html',
@@ -62,6 +103,14 @@ export class Capnhatcamera2Component implements OnInit {
   serviceFile: any = [];
   serviceRtsp: any = [];
   serviceWs: any = [];
+  toggleHLS: boolean = false;
+  toggleFile: boolean = false;
+  toggleRtsp: boolean = false;
+  toggleWs: boolean = false;
+  statusHLS: string = 'Disable';
+  statusFile: string = 'Disable';
+  statusRtsp: string = 'Disable';
+  status_WS: string = 'Disable';
 
   constructor(@Inject(CLR_DIALOG_DATA) public data, private fb: FormBuilder, private _clrDialogService: ClrDialogService,
     public dialogRef: ClrDialogRef<CapnhatCameraComponent>, private api: ApiService, private ser: ShareDataService) {
@@ -88,6 +137,7 @@ export class Capnhatcamera2Component implements OnInit {
       resOutRtsp: ['', []],
       checkWebSocket: ['', []],
       codecOutWeb: ['', []],
+      statusWS: ['', []]
     });
   }
 
@@ -122,6 +172,60 @@ export class Capnhatcamera2Component implements OnInit {
       }, 300);
     }
     //  this.getColorClass();
+
+  }
+  onChange(service: string) {
+    // console.log(this.toggleTwo, this.status)
+    switch (service) {
+      case 'hls':
+        this.toggleHLS = !this.toggleHLS;
+        this.statusHLS = this.toggleHLS == true ? 'Enable' : 'Disable';
+        // if (this.toggleHLS) {
+        //   this.statusHLS = 'Enable';
+        // //  this.hlsDisable = true;
+        // }
+        // else {
+        //   this.statusHLS = 'Disable';
+        //  // this.hlsDisable = false;
+        // }
+        break;
+      case 'File':
+        this.toggleFile = !this.toggleFile;
+        this.statusFile = this.toggleFile == true ? 'Enable' : 'Disable';
+        // if (this.toggleFile) {
+        //   this.statusFile = 'Enable';
+        // //  this.fileDisable = true;
+        // }
+        // else {
+        //   this.statusFile = 'Disable';
+        //   //this.fileDisable = false;
+        // }
+        break;
+      case 'Rtsp':
+        this.toggleRtsp = !this.toggleRtsp;
+        this.statusRtsp = this.toggleRtsp == true ? 'Enable' : 'Disable';
+        // if (this.toggleRtsp) {
+        //   this.statusRtsp = 'Enable';
+        //   //this.rtspDisable = true;
+        // }
+        // else {
+        //   this.statusRtsp = 'Disable';
+        // //  this.rtspDisable = false;
+        // }
+        break;
+      case 'Ws':
+        this.toggleWs = !this.toggleWs;
+        this.status_WS = this.toggleWs == true ? 'Enable' : 'Disable';
+        // if (this.toggleWs) {
+        //   this.status_WS = 'Enable';
+        //   // this.webDisable = true;
+        // }
+        // else {
+        //   this.status_WS = 'Disable';
+        //   // this.webDisable = false;
+        // }
+        break;
+    }
 
   }
   async getMeta() {
@@ -165,7 +269,7 @@ export class Capnhatcamera2Component implements OnInit {
       this.sizeOutFile = this.RecordingResolutions[0];
       this.sizeOutMjpeg = this.MjpegResolutions[0];
       this.resOutRtsp = this.RtspRestreamTypes[0];
-      //  console.log(this.VideoCodecs);
+      console.log('size ', this.sizeOutFile);
     }
     catch (err) {
       console.log(err);
@@ -174,24 +278,23 @@ export class Capnhatcamera2Component implements OnInit {
   }
   selectedCamera(d: any) {
     this.clearControls();
-    console.log('d_hls', d);
+    // console.log('d_hls', d);
     this.signUpForm.controls.rtsp.setValue(d.rtsp);
     this.signUpForm.controls.codecInput.setValue(d.codec == 'H264' ? 0 : 1);
-
     //  console.log(d.input.codec);
     if (d.output !== undefined) {
       d.output.forEach((l, idx) => {
         const key = Object.keys(l);
-        //  console.log('key:', key[0]);
-        //  const found = key.some(el => el === 'output');
         switch (key[0]) {
           case 'hls':
             if (l.hls.enable == 1) {
               this.hlsDisable = true;
+              this.toggleHLS = true;
+              this.statusHLS = 'Enalbe';
               this.serviceHLS.push({
                 index: this.serviceHLS.length,
                 profileID: l.hls.profileID,
-                enable: 1,
+                enable: l.hls.enable,
                 outputID: l.hls.outputID,
                 outputNum: l.hls.outputNum,
                 codec: l.hls.config.codec,
@@ -205,6 +308,8 @@ export class Capnhatcamera2Component implements OnInit {
           case 'file':
             if (l.file.enable == 1) {
               this.fileDisable = true;
+              this.toggleFile = true;
+              this.statusFile = 'Enalbe';
               this.signUpForm.controls.checkFILE.setValue(true);
               this.serviceFile.push({
                 index: this.serviceFile.length,
@@ -227,15 +332,18 @@ export class Capnhatcamera2Component implements OnInit {
           case 'rtsp':
             if (l.rtsp.enable == 1) {
               this.rtspDisable = true;
+              this.toggleRtsp = true;
+              this.statusRtsp = 'Enalbe';
               // this.signUpForm.controls.checkRTSP.setValue(true);
               // this.signUpForm.controls.resOutRtsp.setValue(l.config.restreamType)
               this.serviceRtsp.push({
                 index: this.serviceRtsp.length,
                 profileID: l.rtsp.profileID,
-                enable: 1,
+                enable: l.rtsp.enable,
                 outputID: l.rtsp.outputID,
                 outputNum: l.rtsp.outputNum,
-                restream_type: l.rtsp.config.restream_type,
+                size: l.rtsp.config.size, //rtspConfig.find(o => o.name === this.splitString(l.rtsp.config.restream_type, 2)).type,
+                codec: l.rtsp.config.codec,//this.splitString(l.rtsp.config.restream_type, 1),
                 link: l.rtsp.link
               });
             }// else {
@@ -245,13 +353,16 @@ export class Capnhatcamera2Component implements OnInit {
           case 'ws':
             if (l.ws.enable == 1) {
               this.webDisable = true;
+              this.toggleWs = true;
+              this.status_WS = 'Enalbe';
               this.serviceWs.push({
                 index: this.serviceWs.length,
-                profileID: l.rtsp.profileID,
-                enable: 1,
+                profileID: l.ws.profileID,
+                enable: l.ws.enable,
                 outputID: l.ws.outputID,
                 outputNum: l.ws.outputNum,
                 codec: l.ws.config.codec,
+                size: l.ws.config.size, //rtspConfig.find(o => o.name === this.splitString(l.ws.config.restream_type, 2)).type,
                 link: l.ws.link
               });
             }
@@ -262,6 +373,7 @@ export class Capnhatcamera2Component implements OnInit {
 
         }
       })
+      console.log('d', this.serviceWs);
     }
 
   }
@@ -427,22 +539,7 @@ export class Capnhatcamera2Component implements OnInit {
     this.signUpForm.controls.userPtz.setValue("");
     this.signUpForm.controls.passPtz.setValue("");
   }
-  onClickRestPhu(e) {
-    // console.log(e.target.value);
-    this.codec_Phu = e.target.value == 0 ? this.tamCodecOutPhu.filter(d => d.id == '0') : this.tamCodecOutPhu.filter(d => d.id == '1' || d.id == '2');
-  }
-  onclickrestreamHLS(e) {
-    this.codecOutHLS = e == 0 ? this.tamCodecOutPhu.filter(d => d.id == '0') : this.tamCodecOutPhu.filter(d => d.id == '1' || d.id == '2');
-  }
-  onclickrestreamFILE(e) {
-    this.codecOutFile = e.target.value == 0 ? this.tamCodecOutPhu.filter(d => d.id == '0') : this.tamCodecOutPhu.filter(d => d.id == '1' || d.id == '2');
-  }
-  onchangeCodecHLS(e) {
-    //console.log(e);
-  }
-  onchangeCodecInput(e) {
-    console.log(e);
-  }
+
   onAdd(comp: any) {
     let tam = {
       title: 'Thêm mới',
@@ -450,7 +547,8 @@ export class Capnhatcamera2Component implements OnInit {
       // prCode: this.pCode,
       btn_title: 'Lưu',
       shape: 'inbox',
-      shapeTitle: 'plus-circle'
+      shapeTitle: 'plus-circle',
+      stream: this.signUpForm.controls.rtsp.value.substring(0, 4)
     }
     this.openDialog(this.convertToComponent(comp), tam);
     // }
@@ -458,16 +556,15 @@ export class Capnhatcamera2Component implements OnInit {
     //   this.ser.showWarn('Chưa có quyền tạo mới!');
   }
   onEdit(item: any, comp: any) {
-    //  let tua = 'Cập nhật';
-    // let co = this.convertToComponent(comp);
-    //const tamData: any = item;
+
     let tam = {
       title: 'Cập nhật',
       data: item,
       // prCode: this.pCode,
       btn_title: 'Lưu',
       shape: 'inbox',
-      shapeTitle: 'update'
+      shapeTitle: 'update',
+      stream: this.signUpForm.controls.rtsp.value.substring(0, 4)
     }
     //  setTimeout(() => {
     this.openDialog(this.convertToComponent(comp), tam);
@@ -537,13 +634,14 @@ export class Capnhatcamera2Component implements OnInit {
               enable: 1,
               index: this.serviceRtsp.length,
               outputID: tam.outputID, outputNum: tam.outputNum,
-              restream_type: tam.config.restream_type
+              size: tam.config.size,
+              codec: tam.config.codec
             });
           else {
             this.serviceRtsp.forEach(d => {
               if (d.index == s.data.index) {
-                d.restream_type = tam.config.restream_type;
-
+                d.size = tam.config.size;
+                d.codec = tam.config.codec
               }
             })
           }
@@ -555,13 +653,15 @@ export class Capnhatcamera2Component implements OnInit {
               index: this.serviceWs.length,
               outputID: tam.outputID,
               outputNum: tam.outputNum,
-              codec: tam.config.codec
+              codec: tam.config.codec,
+              size: tam.config.size
             });
           else {
             this.serviceWs.forEach(d => {
               //   console.log(d, s.data.restream)
               if (d.index == s.data.index) {
                 d.codec = tam.config.codec;
+                d.size = tam.config.size;
               }
             })
           }
@@ -600,58 +700,8 @@ export class Capnhatcamera2Component implements OnInit {
 
     });
   }
-  onEditHls(item: any) {
-    let tua = 'Cập nhật HLS';
-    const tamData: any = item;
-    let tam = {
-      title: tua,
-      data: tamData,
-      // prCode: this.pCode,
-      btn_title: 'Lưu',
-      shape: 'inbox',
-      shapeTitle: 'update'
-    }
-    this.openDialog(HlsComponent, tam);
-  }
-  onAddHls() {
-    let tua = 'Thêm mới HLS';
-    const tamData: any = [];
-    let tam = {
-      title: tua,
-      data: tamData,
-      // prCode: this.pCode,
-      btn_title: 'Lưu',
-      shape: 'inbox',
-      shapeTitle: 'plus-circle'
-    }
-    this.openDialog(HlsComponent, tam);
-  }
-  onEditFile(item: any) {
-    let tua = 'Cập nhật File';
-    const tamData: any = item;
-    let tam = {
-      title: tua,
-      data: tamData,
-      // prCode: this.pCode,
-      btn_title: 'Lưu',
-      shape: 'inbox',
-      shapeTitle: 'update'
-    }
-    this.openDialog(FileComponent, tam);
-  }
-  onAddFile() {
-    let tua = 'Thêm mới File';
-    const tamData: any = [];
-    let tam = {
-      title: tua,
-      data: tamData,
-      // prCode: this.pCode,
-      btn_title: 'Lưu',
-      shape: 'inbox',
-      shapeTitle: 'plus-circle'
-    }
-    this.openDialog(FileComponent, tam);
-  }
+
+
   convertToComponent(com: string) {
     switch (com) {
       case 'hls':
@@ -670,7 +720,7 @@ export class Capnhatcamera2Component implements OnInit {
       data: e,
       service: comp
     };
-    // let co = this.convertToComponent(comp);
+    console.log(tam)
     this.openDialog(XacnhanComponent, tam);
   }
   convertFormatToInsert(arrService: any, strName: string, loai: string) {
@@ -744,7 +794,8 @@ export class Capnhatcamera2Component implements OnInit {
             outputNum: arrService.outputNum,
             config: {
               //  restream: arrService.restream,
-              restream_type: arrService.restream_type
+              size: arrService.size,
+              codec: arrService.codec
               //  outputNum: arrService.index
             },
             link: arrService.link
@@ -769,7 +820,7 @@ export class Capnhatcamera2Component implements OnInit {
             outputNum: arrService.outputNum,
             config: {
               codec: arrService.codec,
-              //outputNum: arrService.index
+              size: arrService.size,
             },
             link: arrService.link
           }
@@ -786,5 +837,9 @@ export class Capnhatcamera2Component implements OnInit {
         return tam
     }
 
+  }
+  splitString(str: string, n: number) {
+    //let tam = [3];
+    return str.split("_")[n];
   }
 }

@@ -11,16 +11,16 @@ import { Subscription } from 'rxjs';
 export class XacnhanComponent implements OnInit {
   @Output() msgChanged = new EventEmitter<any>();
   list = null;
-  username: any = [];
-  item: any = [];
-  name: any;
+  // username: any = [];
+  //item: any = [];
+  //name: any;
   modalContent: string;
-  subscription: Subscription;
+  // subscription: Subscription;
   content: string;
   constructor(@Inject(CLR_DIALOG_DATA) public data, public dialogRef: ClrDialogRef<XacnhanComponent>) {
     this.content = data.content;
     // console.log(this.content);
-    this.modalContent = 'Chắc chắn xóa ' + this.content + ' này ?'
+    this.modalContent = 'Xác nhận xóa ?'
   }
 
   ngOnInit(): void {
@@ -28,7 +28,7 @@ export class XacnhanComponent implements OnInit {
   }
   open(ev: any) {
     this.list = 'tttttttttttttttttttt';
-    this.modalContent = 'Chắc chắn xóa ' + ev + ' này ?'
+    this.modalContent = 'Chắc chắn xóa ?'
   }
   onDelete() {
     this.msgChanged.emit(true);
