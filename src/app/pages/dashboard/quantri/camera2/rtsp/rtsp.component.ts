@@ -3,48 +3,48 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { CLR_DIALOG_DATA, ClrDialogRef, ClrDialogService } from 'clr-dialog';
 import { ApiService } from 'src/app/services/api.service';
 import { HlsComponent } from '../hls/hls.component';
-const rtspConfig = [
-  {
-    type: "0",
-    name: "original image"
-  },
-  {
-    type: "1",
-    name: "106x60"
-  },
-  {
-    type: "2",
-    name: "213x120"
-  },
-  {
-    type: "3",
-    name: "426x240"
-  },
-  {
-    type: "4",
-    name: "640x360"
-  },
-  {
-    type: "5",
-    name: "854x480"
-  },
-  {
-    type: "6",
-    name: "1280x720"
-  },
-  {
-    type: "7",
-    name: "1920x1080"
-  },
-  {
-    type: "8",
-    name: "2560x1440"
-  },
-  {
-    type: "9",
-    name: "3840x2160"
-  }
-]
+// const rtspConfig = [
+//   {
+//     type: "0",
+//     name: "original image"
+//   },
+//   {
+//     type: "1",
+//     name: "106x60"
+//   },
+//   {
+//     type: "2",
+//     name: "213x120"
+//   },
+//   {
+//     type: "3",
+//     name: "426x240"
+//   },
+//   {
+//     type: "4",
+//     name: "640x360"
+//   },
+//   {
+//     type: "5",
+//     name: "854x480"
+//   },
+//   {
+//     type: "6",
+//     name: "1280x720"
+//   },
+//   {
+//     type: "7",
+//     name: "1920x1080"
+//   },
+//   {
+//     type: "8",
+//     name: "2560x1440"
+//   },
+//   {
+//     type: "9",
+//     name: "3840x2160"
+//   }
+// ]
 @Component({
   selector: 'app-rtsp',
   templateUrl: './rtsp.component.html',
@@ -80,7 +80,7 @@ export class RtspComponent implements OnInit {
   ngOnInit(): void {
     this.getMeta();
     this.GetInfo();
-    this.resOutRtsp = rtspConfig;
+    //this.resOutRtsp = rtspConfig;
   }
   GetInfo() {
     console.log(this.content);
@@ -151,10 +151,10 @@ export class RtspComponent implements OnInit {
       // this.codecOutWeb = this.VideoOutputTypes[0];
 
       // this.rateOutFile = this.RecordingFPSs[0];
-      // this.sizeOutFile = this.RecordingResolutions[0];
+      this.resOutRtsp = this.RecordingResolutions[0];
       // this.sizeOutMjpeg = this.MjpegResolutions[0];
       ///  this.resOutRtsp = this.RtspRestreamTypes[0];
-      //  console.log(this.RecordingResolutions[0]);
+      console.log(this.RecordingResolutions[0]);
     }
     catch (err) {
       console.log(err);

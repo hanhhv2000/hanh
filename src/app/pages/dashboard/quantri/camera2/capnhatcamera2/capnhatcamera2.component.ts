@@ -180,10 +180,10 @@ export class Capnhatcamera2Component implements OnInit {
       case 'hls':
         this.toggleHLS = !this.toggleHLS;
         this.statusHLS = this.toggleHLS == true ? 'Enable' : 'Disable';
-        // if (this.toggleHLS) {
-        //   this.statusHLS = 'Enable';
-        // //  this.hlsDisable = true;
-        // }
+        if (!this.toggleHLS) {
+          this.serviceHLS = [];
+          //  this.hlsDisable = true;
+        }
         // else {
         //   this.statusHLS = 'Disable';
         //  // this.hlsDisable = false;
@@ -192,10 +192,10 @@ export class Capnhatcamera2Component implements OnInit {
       case 'File':
         this.toggleFile = !this.toggleFile;
         this.statusFile = this.toggleFile == true ? 'Enable' : 'Disable';
-        // if (this.toggleFile) {
-        //   this.statusFile = 'Enable';
-        // //  this.fileDisable = true;
-        // }
+        if (!this.toggleFile) {
+          this.serviceFile = [];
+          //  this.fileDisable = true;
+        }
         // else {
         //   this.statusFile = 'Disable';
         //   //this.fileDisable = false;
@@ -204,10 +204,10 @@ export class Capnhatcamera2Component implements OnInit {
       case 'Rtsp':
         this.toggleRtsp = !this.toggleRtsp;
         this.statusRtsp = this.toggleRtsp == true ? 'Enable' : 'Disable';
-        // if (this.toggleRtsp) {
-        //   this.statusRtsp = 'Enable';
-        //   //this.rtspDisable = true;
-        // }
+        if (!this.toggleRtsp) {
+          this.serviceRtsp = [];
+          //this.rtspDisable = true;
+        }
         // else {
         //   this.statusRtsp = 'Disable';
         // //  this.rtspDisable = false;
@@ -216,10 +216,10 @@ export class Capnhatcamera2Component implements OnInit {
       case 'Ws':
         this.toggleWs = !this.toggleWs;
         this.status_WS = this.toggleWs == true ? 'Enable' : 'Disable';
-        // if (this.toggleWs) {
-        //   this.status_WS = 'Enable';
-        //   // this.webDisable = true;
-        // }
+        if (!this.toggleWs) {
+          this.serviceWs = [];
+          // this.webDisable = true;
+        }
         // else {
         //   this.status_WS = 'Disable';
         //   // this.webDisable = false;
@@ -606,8 +606,8 @@ export class Capnhatcamera2Component implements OnInit {
               outputNum: tam.outputNum,
               codec: tam.config.codec,
               interval: tam.config.interval,           // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
-              rate: tam.config.rate,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
-              size: tam.config.size,
+              rate: this.rateOutFile.find(y => y.id == tam.config.rate).value,// tam.config.rate,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
+              size: this.sizeOutFile.find(x => x.id == tam.config.size).value,// tam.config.size,
               type: tam.config.type,
               //  link: tam.link
             });
@@ -720,7 +720,7 @@ export class Capnhatcamera2Component implements OnInit {
       data: e,
       service: comp
     };
-    console.log(tam)
+    //  console.log(tam)
     this.openDialog(XacnhanComponent, tam);
   }
   convertFormatToInsert(arrService: any, strName: string, loai: string) {
@@ -761,8 +761,8 @@ export class Capnhatcamera2Component implements OnInit {
             config: {
               codec: arrService.codec,
               interval: arrService.interval,           // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
-              rate: arrService.rate,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
-              size: arrService.size,
+              rate: this.sizeOutFile.find(x => x.value == arrService.rate).id,//arrService.rate,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
+              size: this.sizeOutFile.find(y => y.value == arrService.size).id,// arrService.size,
               type: arrService.type,
               // outputNum: this.serviceFile.config.index
             },
