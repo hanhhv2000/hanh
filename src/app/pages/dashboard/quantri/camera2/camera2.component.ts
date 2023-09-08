@@ -11,7 +11,7 @@ import { Capnhatcamera2Component } from './capnhatcamera2/capnhatcamera2.compone
 import { XacnhanComponent } from 'src/app/utilities/modal/xacnhan/xacnhan.component';
 
 
-const dichvu = ['hls', 'file', 'rtsp', 'ws'];
+const dichvu = ['hls', 'file', 'rtsp', 'ws', 'rtmp'];
 
 function IPValidator(ip: string): ValidatorFn {
   return (control: FormControl) => {
@@ -370,6 +370,7 @@ export class Camera2Component implements OnInit {
                 service: 'hls',
                 config: {
                   codec: o.hls.config.codec,
+                  // outputNum: 1
                   outputNum: index + 1
                 }
               })
@@ -384,6 +385,7 @@ export class Camera2Component implements OnInit {
                   rate: o.file.config.rate,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
                   size: o.file.config.size,
                   type: o.file.config.type,
+                  // outputNum: 1
                   outputNum: index + 1
                 },
                 //link: arrService.link
@@ -405,8 +407,18 @@ export class Camera2Component implements OnInit {
               tam.push({
                 service: 'ws',
                 config: {
-                  codec: 'H264',
+                  codec: o.ws.config.codec,
                   size: o.ws.config.size,
+                  outputNum: index + 1
+                }
+              })
+            }
+            if (o.rtmp?.enable == 1) {
+              tam.push({
+                service: 'rtmp',
+                config: {
+                  codec: o.rtmp.config.codec,
+                  size: o.rtmp.config.size,
                   outputNum: index + 1
                 }
               })
@@ -446,13 +458,13 @@ export class Camera2Component implements OnInit {
             const key = Object.keys(l);
             arrTam.push(key[0]);
             if (l.hls?.enable == 1)
-              l.hls.outputNum = idx + 1;
+              l.hls.outputNum = 1;
             if (l.file?.enable == 1)
-              l.file.outputNum = idx + 1;
+              l.file.outputNum = 1;
             if (l.rtsp?.enable == 1)
-              l.rtsp.outputNum = idx + 1;
+              l.rtsp.outputNum = 1;
             if (l.ws?.enable == 1)
-              l.ws.outputNum = idx + 1;
+              l.ws.outputNum = 1;
           })
           const difference = dichvu.filter(x => !arrTam.includes(x));
           if (difference.length > 0) {
@@ -469,6 +481,9 @@ export class Camera2Component implements OnInit {
                   break;
                 case 'ws':
                   d.output.push({ ws: { 'enable': 0 } });
+                  break;
+                case 'rtmp':
+                  d.output.push({ rtmp: { 'enable': 0 } });
                   break;
               }
             })

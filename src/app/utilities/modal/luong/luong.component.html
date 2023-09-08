@@ -2,12 +2,12 @@
     <div class="modal-title">
         <span class="chu">
             <cds-icon shape="{{shapeTitle}}" status="info">
-            </cds-icon>&nbsp;Chọn luồng
+            </cds-icon>&nbsp;Chọn luồng vào
         </span>
     </div>
     <div class="modal-body">
-
-        <clr-datagrid [clrDgLoading]="loading">
+        <clr-datagrid [clrDgLoading]="loading" [clrDgSingleSelected]="singleSelectedIN"
+            (clrDgSingleSelectedChange)="selectionChangedIN($event)">
             <clr-dg-column [clrDgField]="'note.num'" class="width--num">
                 <ng-container>
                     Num
@@ -23,30 +23,44 @@
             </clr-dg-column>
             <clr-dg-placeholder style="font-size: 12px;">Không tìm thấy dữ liệu !</clr-dg-placeholder>
             <clr-dg-row *clrDgItems="let item of streamCamera" [clrDgItem]="item">
-                <clr-dg-action-overflow>
+                <!-- <clr-dg-action-overflow>
                     <button class="action-item" (click)="onEdit(item)" style="font-size:12px;color:azure">
                         <clr-icon shape="note" class="is-highlight"></clr-icon>&nbsp;Sửa
                     </button>
                     <button class="action-item" (click)="onDelete(item)" style="font-size:12px;color:azure">
                         <clr-icon shape="trash" class="is-error"></clr-icon>&nbsp;Xóa
                     </button>
-                </clr-dg-action-overflow>
+                </clr-dg-action-overflow> -->
                 <clr-dg-cell class="width--num"> {{ item.note.num }} </clr-dg-cell>
                 <clr-dg-cell class="width--rtspin"> {{ item.rtsp }} </clr-dg-cell>
                 <clr-dg-cell class="width--codecin"> {{item.codec}} </clr-dg-cell>
             </clr-dg-row>
             <clr-dg-detail *clrIfDetail="let detail">
-                <clr-dg-detail-header style="font-size:12px ;">OUTPUT :&nbsp;{{ detail.note.num }}
+                <clr-dg-detail-header style="font-size:12px ;"> <span class="chu">Chọn luồng ra </span>:&nbsp;{{
+                    detail.note.num }}
                 </clr-dg-detail-header>
                 <clr-dg-detail-body>
                     <div class="limit-height">
-                        <clr-datagrid>
-                            <clr-dg-column [clrDgField]="'outputNum'" class="width--service">STT</clr-dg-column>
-                            <clr-dg-column [clrDgField]="'services'" class="width--service">Service</clr-dg-column>
+                        <clr-datagrid [clrDgSingleSelected]="singleSelected"
+                            (clrDgSingleSelectedChange)="selectionChanged($event)">
+                            <clr-dg-column [clrDgField]="'outputID'" class="width--service">outputID</clr-dg-column>
+                            <clr-dg-column [clrDgField]="'services'" class="width--service">Dịch vụ</clr-dg-column>
+                            <clr-dg-column [clrDgField]="'codec'" class="width--service">Codec</clr-dg-column>
+                            <clr-dg-column [clrDgField]="'size'" class="width--service">Size</clr-dg-column>
+                            <clr-dg-column [clrDgField]="'link'" class="width--service">Link</clr-dg-column>
                             <clr-dg-placeholder>Không thấy dữ liệu!</clr-dg-placeholder>
-                            <clr-dg-row *clrDgItems="let i of detail.output" [clrDgItem]="i">
-                                <clr-dg-cell class="width--outputNum">{{i.outputNum}}</clr-dg-cell>
-                                <clr-dg-cell class="width--service">{{i.services}}</clr-dg-cell>
+                            <clr-dg-row [clrDgItem]="i" [clrDgSelectable]="!i.locked"
+                                *clrDgItems="let i of detail.service">
+                                <clr-dg-cell class="width--outputNum">{{i.outputID}}
+                                </clr-dg-cell>
+                                <clr-dg-cell class="width--service">{{i.dichvu}}
+                                </clr-dg-cell>
+                                <clr-dg-cell class="width--service">{{i.codec}}
+                                </clr-dg-cell>
+                                <clr-dg-cell class="width--service">{{i.size}}
+                                </clr-dg-cell>
+                                <clr-dg-cell class="width--service">{{i.link}}
+                                </clr-dg-cell>
                             </clr-dg-row>
                             <clr-dg-footer>
                                 <clr-dg-pagination #pagination [clrDgPageSize]="10">

@@ -40,8 +40,8 @@ export class SequenceAppComponent implements OnInit {
   async refreshFavorite() {
     this.preset = [];
     const res = await this.api.getAllFavorites();
-
-    if (res['data'] !== undefined) {
+    // console.log(res);
+    if (res.code === 1) {
       for (let i = 0; i < res['data'].length; i++) {
         let tam = new share_layoutConfigCam();
         tam.Id = res['data'][i].favoriteId;
@@ -54,7 +54,7 @@ export class SequenceAppComponent implements OnInit {
       }
 
     }
-    // console.log(this.preset);
+
 
   }
   getdata() {

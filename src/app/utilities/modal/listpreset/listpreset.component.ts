@@ -58,7 +58,7 @@ export class ListpresetComponent implements OnInit {
   shapeTitle: string;
   open(prt: Preset) {
 
-    this.lst = 'tttttttttttttttttttt';
+    this.lst = true;
     this.title = prt.title;
     this.btn_title = prt.btn_title;
     this.shape = prt.shape;

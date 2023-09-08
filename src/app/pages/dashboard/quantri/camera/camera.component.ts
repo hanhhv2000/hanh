@@ -33,6 +33,7 @@ export class CameraComponent implements OnInit {
   server: any = [];
   orgList: any = [];
   core: number;
+  titleAction: string;
   constructor(private auth: AuthService, private globalApp: AppConfigService,
     private ser: ShareDataService, private api: ApiService,
     private _clrDialogService: ClrDialogService,
@@ -44,6 +45,7 @@ export class CameraComponent implements OnInit {
     this.GetAll_Cameras();
     this.getOrg();
     this.getServer();
+    this.titleAction = 'Thao tác';
   }
   async GetAllCameras() {
     this.cameraName = [];

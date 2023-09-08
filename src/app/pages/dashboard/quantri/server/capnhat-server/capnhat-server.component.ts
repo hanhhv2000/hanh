@@ -266,21 +266,21 @@ export class CapnhatServerComponent implements OnInit {
         if (this.title == 'Thêm mới server') {
           res = await this.api.createServers(serverId, serverName, serverDescription, ipAddress, domain
             , port, hlsPublicPort, videoPublicPort, mjpegPublicPort, wsStreamPublicPort, wsPtzPublicPort, orgIds);
-          // console.log(res)
+          console.log(res)
           if (res.code === 1) {
             this.ser.showSuccess('Thêm mới thành công!');
             // this.modal = false;
             // this.ser.transferData('InsertServer', 'true');
             this.dialogRef.close({ data: true });
           } else {
-            this.ser.showWarn('Không cập nhật được tới database!');
-            this.TheResult.push('false');
+            this.ser.showWarn('Không thêm được tới database!');
+            // this.TheResult.push('false');
             this.modal = true;
           }
         } else {
           res = await this.api.updateServers(serverId, serverName, serverDescription, ipAddress, domain
             , port, hlsPublicPort, videoPublicPort, mjpegPublicPort, wsStreamPublicPort, wsPtzPublicPort, orgIds);
-          // console.log(res)
+          console.log(res)
           if (res.code === 1) {
             this.TheResult.push('true');
             this.ser.showSuccess('Cập nhật thành công!');

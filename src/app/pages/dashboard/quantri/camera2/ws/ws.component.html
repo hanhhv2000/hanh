@@ -20,8 +20,8 @@
                 <clr-input-container>
                     <label for="sizeOutWs">&nbsp;Size</label>
                     <select clrInput name="sizeOutWs" formControlName="sizeOutWs">
-                        <option *ngFor="let item of wsConfig; let i = index" [value]="item.type">
-                            {{item.name}}
+                        <option *ngFor="let item of sizeOutFile; let i = index" [value]="item.id">
+                            {{item.value}}
                     </select>
                 </clr-input-container>
             </div>

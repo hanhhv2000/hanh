@@ -176,7 +176,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
           expanded: false,
         });
       });
-      console.log(this.cameraGroups);
+      // console.log(this.cameraGroups);
     }
   }
   checkIsPlayer(item: any) {
@@ -814,6 +814,8 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   }
   openDialog(t: any, s: any) {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
-    dialogRef.afterClosed().subscribe(result => { })
+    dialogRef.afterClosed().subscribe(result => {
+
+    })
   }
 }

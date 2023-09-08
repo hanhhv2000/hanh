@@ -47,6 +47,7 @@ import { GridsterModule } from 'angular-gridster2';
 import { CameraActiveComponent } from './modal/camera-active/camera-active.component';
 import { SubviewComponent } from './subview/subview.component';
 import { LuongComponent } from './modal/luong/luong.component';
+import { ChitietComponent } from './modal/luong/chitiet/chitiet.component';
 // import { LuongComponent } from '../utilities/modal/luong/luong.component';
 // import { ClrIconModule } from '@clr/angular';
 
@@ -65,7 +66,7 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     ConfirmComponent, SidebarNavComponent, ConfirmModalComponent, LayoutComponent, PresetComponent,
     CameraTreeListComponent, ChildpresetComponent, SequenceComponent, ChildsequenceComponent, ListpresetComponent,
     ChildlistpresetComponent, XacnhanComponent, SequenceAppComponent, SequenceAppChildComponent, IvmsplayerVideoJSComponent,
-    SidebarplaybackComponent, PlaybackTimelineComponent, CameraActiveComponent, SubviewComponent, LuongComponent],
+    SidebarplaybackComponent, PlaybackTimelineComponent, CameraActiveComponent, SubviewComponent, LuongComponent, ChitietComponent],
   imports: [
     CommonModule, FlexLayoutModule, RouterModule, ClarityModule, ModalModule, FormsModule, ClrDialogModule
     , NgxVideoTimelineModule, ReactiveFormsModule, GridsterModule

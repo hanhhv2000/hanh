@@ -63,6 +63,7 @@ import { FileComponent } from './quantri/camera2/file/file.component';
 import { RtspComponent } from './quantri/camera2/rtsp/rtsp.component';
 import { WsComponent } from './quantri/camera2/ws/ws.component';
 import { updateIcon } from '@cds/core/icon/shapes/update';
+import { RtmpComponent } from './quantri/camera2/rtmp/rtmp.component';
 // import { RoundProgressModule } from 'angular-svg-round-progressbar';
 //import { PresetPopupComponent } from '../preset-popup/preset-popup.component';
 //registerLocaleData(localeFr);
@@ -115,6 +116,7 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     FileComponent,
     RtspComponent,
     WsComponent,
+    RtmpComponent,
     // PresetPopupComponent
   ],
   imports: [

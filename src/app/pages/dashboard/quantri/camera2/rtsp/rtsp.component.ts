@@ -102,8 +102,11 @@ export class RtspComponent implements OnInit {
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
       // setTimeout(() => {
-      this.getMeta();
-      this.signUpForm.controls.resOutRtsp.setValue(this.content.data.size);
+      // this.getMeta();
+      setTimeout(() => {
+        this.signUpForm.controls.resOutRtsp.setValue(this.resOutRtsp.find(y => y.value == this.content.data.size).id);
+      }, 200);
+
       this.signUpForm.controls.codecOutRtsp.setValue(this.content.data.codec == 'H264' ? 0 : 1);
       //   }, 200);
       // setTimeout(() => {
@@ -154,7 +157,7 @@ export class RtspComponent implements OnInit {
       this.resOutRtsp = this.RecordingResolutions[0];
       // this.sizeOutMjpeg = this.MjpegResolutions[0];
       ///  this.resOutRtsp = this.RtspRestreamTypes[0];
-      console.log(this.RecordingResolutions[0]);
+      // console.log(this.RecordingResolutions[0]);
     }
     catch (err) {
       console.log(err);

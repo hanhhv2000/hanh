@@ -24,7 +24,8 @@ export class SequenceAppChildComponent implements OnInit {
   }
   async refresh_sequence() {
     const res = await this.api.getAllSequences();
-    this.sequencename = res['data'];
+    // console.log(res)
+    this.sequencename = res.data;
 
   }
   selectionChanged(value: any) {

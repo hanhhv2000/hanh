@@ -64,8 +64,9 @@ export class WsComponent implements OnInit {
   shape: string;
   title: string;
   shapeTitle: string;
-  wsConfig: any = [];
+  // wsConfig: any = [];
   rtmp: boolean = true;
+  sizeOutFile: any = [];
   // resOutRtsp: any = [];
   constructor(@Inject(CLR_DIALOG_DATA) public data, private fb: FormBuilder,
     private _clrDialogService: ClrDialogService,
@@ -81,10 +82,10 @@ export class WsComponent implements OnInit {
   ngOnInit(): void {
     this.getMeta();
     this.GetInfo();
-    this.wsConfig = wsConfig;
+    // this.wsConfig = wsConfig;
   }
   GetInfo() {
-    console.log(this.content);
+    //console.log(this.content);
 
     // this.signUpForm.controls.interval.setValue('300');
     // this.signUpForm.controls.typeOutFile.setValue('mp4');
@@ -105,7 +106,7 @@ export class WsComponent implements OnInit {
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
       // setTimeout(() => {
-      this.getMeta();
+      // this.getMeta();
       if (this.content.stream == 'rtmp') {
 
         this.signUpForm.controls.codecOutWeb.setValue(0);
@@ -116,9 +117,9 @@ export class WsComponent implements OnInit {
       }
       this.signUpForm.controls.sizeOutWs.setValue(this.content.data.size);
       //   }, 200);
-      // setTimeout(() => {
-      // this.selectedCamera(this.content.data);
-      // }, 300);
+      setTimeout(() => {
+        this.signUpForm.controls.sizeOutWs.setValue(this.sizeOutFile.find(y => y.value == this.content.data.size).id);// this.content.data.size);
+      }, 200);
     }
     //  this.getColorClass();
 
@@ -161,7 +162,7 @@ export class WsComponent implements OnInit {
       // this.codecOutWeb = this.VideoOutputTypes[0];
 
       // this.rateOutFile = this.RecordingFPSs[0];
-      // this.sizeOutFile = this.RecordingResolutions[0];
+      this.sizeOutFile = this.RecordingResolutions[0];
       // this.sizeOutMjpeg = this.MjpegResolutions[0];
       // this.resOutRtsp = this.RtspRestreamTypes[0];
       //  console.log(this.VideoCodecs);

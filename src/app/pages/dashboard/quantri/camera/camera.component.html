@@ -46,7 +46,7 @@
             Tên người dùng
         </clr-dg-column> -->
                 <clr-dg-row *clrDgItems="let item of cameraName" [clrDgItem]="item">
-                    <clr-dg-action-overflow>
+                    <clr-dg-action-overflow [clrDgActionOverflowButtonLabel]="titleAction">
                         <button class="action-item" (click)="onEdit(item)" style="font-size:12px;color:azure">
                             <clr-icon shape="note" class="is-highlight"></clr-icon>&nbsp;Sửa
                         </button>

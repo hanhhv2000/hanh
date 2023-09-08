@@ -45,7 +45,6 @@
                             </clr-toggle-wrapper>
                         </clr-toggle-container>
                     </div>
-
                     <div class="clr-col-md-11" *ngIf="toggleHLS">
                         <clr-datagrid [clrDgLoading]="loading">
                             <clr-dg-action-bar style="margin-top: 10px;">
@@ -94,7 +93,7 @@
                 <div class="clr-row">
                     <div class="clr-col-md-1">
                         <clr-toggle-container>
-                            <label *ngIf="true">FILE</label>
+                            <label>FILE</label>
                             <clr-toggle-wrapper>
                                 <input type="checkbox" clrToggle name="statusFile" (change)="onChange('File');"
                                     [checked]='toggleFile' />
@@ -144,7 +143,6 @@
                                         <clr-icon shape="trash" class="is-error"></clr-icon>&nbsp;Xóa
                                     </button>
                                 </clr-dg-action-overflow>
-
                                 <clr-dg-cell class="width--numhls"> {{ item.outputID }} </clr-dg-cell>
                                 <clr-dg-cell class="width--codec"> {{item.codec}} </clr-dg-cell>
                                 <clr-dg-cell class="width--interval"> {{ item.interval }} </clr-dg-cell>
@@ -168,7 +166,7 @@
                 <div class="clr-row">
                     <div class="clr-col-md-1">
                         <clr-toggle-container>
-                            <label *ngIf="true">RTSP</label>
+                            <label>RTSP</label>
                             <clr-toggle-wrapper>
                                 <input type="checkbox" clrToggle name="statusRtsp" (change)="onChange('Rtsp');"
                                     [checked]='toggleRtsp' />
@@ -183,15 +181,15 @@
                                     style="cursor: pointer"><clr-icon shape="plus-circle"
                                         class="white is-solid"></clr-icon>&nbsp;Thêm Rtsp</span>
                             </clr-dg-action-bar>
-                            <clr-dg-column [clrDgField]="'outputID'" class="width--numws">
+                            <clr-dg-column [clrDgField]="'outputID'" class="width--outputrtsp">
                                 <ng-container>
-                                    outputId
+                                    OutputId
                                 </ng-container>
                             </clr-dg-column>
-                            <clr-dg-column [clrDgField]="'size'" class="width--sizews">
-                                Rtsp Stream
+                            <clr-dg-column [clrDgField]="'size'" class="width--sizertsp">
+                                Rtsp
                             </clr-dg-column>
-                            <clr-dg-column [clrDgField]="'codec'" class="width--codecws">
+                            <clr-dg-column [clrDgField]="'codec'" class="width--codecrtsp">
                                 Codec
                             </clr-dg-column>
                             <clr-dg-placeholder style="font-size: 11px;">Không tìm thấy dữ liệu
@@ -207,14 +205,10 @@
                                         <clr-icon shape="trash" class="is-error"></clr-icon>&nbsp;Xóa
                                     </button>
                                 </clr-dg-action-overflow>
-
-                                <clr-dg-cell class="width--numws"> {{ item.outputID }} </clr-dg-cell>
-                                <clr-dg-cell class="width--sizews"> {{ item.size }} </clr-dg-cell>
-                                <clr-dg-cell class="width--codecws"> {{ item.codec }} </clr-dg-cell>
-
-                                <!-- <clr-dg-cell class="width--codecin"> {{item.codec}} </clr-dg-cell> -->
+                                <clr-dg-cell class="width--outputrtsp"> {{ item.outputID }} </clr-dg-cell>
+                                <clr-dg-cell class="width--sizertsp"> {{ item.size }} </clr-dg-cell>
+                                <clr-dg-cell class="width--codecrtsp"> {{ item.codec }} </clr-dg-cell>
                             </clr-dg-row>
-
                             <clr-dg-footer>
                                 <clr-dg-pagination #pagination [clrDgPageSize]="5">
                                     <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Số dòng /
@@ -224,16 +218,15 @@
                                 </clr-dg-pagination>
                             </clr-dg-footer>
                         </clr-datagrid>
-
                     </div>
                 </div>
                 <div class="clr-row">
                     <div class="clr-col-md-1">
                         <clr-toggle-container>
-                            <label *ngIf="true">WS</label>
+                            <label>WS</label>
                             <clr-toggle-wrapper>
-                                <input type="checkbox" clrToggle name="status_WS" formControlName="status_WS"
-                                    (change)="onChange('Ws');" [checked]='toggleWs' />
+                                <input type="checkbox" clrToggle name="status_WS" (change)="onChange('Ws');"
+                                    [checked]='toggleWs' />
                                 <label>{{status_WS}}</label>
                             </clr-toggle-wrapper>
                         </clr-toggle-container>
@@ -244,17 +237,16 @@
                                 <span class="label label-info" (click)="onAdd('ws');" style="cursor: pointer"><clr-icon
                                         shape="plus-circle" class="white is-solid"></clr-icon>&nbsp;Thêm WS</span>
                             </clr-dg-action-bar>
-                            <clr-dg-column [clrDgField]="'outputID'" class="width--numhls">
+                            <clr-dg-column [clrDgField]="'outputID'" class="width--outputws">
                                 <ng-container>
-                                    outputId
+                                    OutputId
                                 </ng-container>
                             </clr-dg-column>
-                            <clr-dg-column [clrDgField]="'size'" class="width--restream">
+                            <clr-dg-column [clrDgField]="'size'" class="width--sizews">
                                 Size
                             </clr-dg-column>
-                            <clr-dg-column [clrDgField]="'codec'" class="width--codecHLS">
-                                Codec WS
-                            </clr-dg-column>
+                            <clr-dg-column [clrDgField]="'codec'" class="width--codecws">
+                                Codec </clr-dg-column>
                             <clr-dg-placeholder style="font-size: 11px;">Không tìm thấy dữ liệu
                                 !</clr-dg-placeholder>
                             <clr-dg-row *clrDgItems="let item of serviceWs" [clrDgItem]="item">
@@ -268,10 +260,66 @@
                                         <clr-icon shape="trash" class="is-error"></clr-icon>&nbsp;Xóa
                                     </button>
                                 </clr-dg-action-overflow>
+                                <clr-dg-cell class="width--outputws"> {{ item.outputID }} </clr-dg-cell>
+                                <clr-dg-cell class="width--sizews"> {{ item.size }} </clr-dg-cell>
+                                <clr-dg-cell class="width--codecws"> {{item.codec}} </clr-dg-cell>
+                            </clr-dg-row>
 
+                            <clr-dg-footer>
+                                <clr-dg-pagination #pagination [clrDgPageSize]="5">
+                                    <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Số dòng /
+                                        trang</clr-dg-page-size>
+                                    {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
+                                    của {{pagination.totalItems}} dòng
+                                </clr-dg-pagination>
+                            </clr-dg-footer>
+                        </clr-datagrid>
+                    </div>
+                </div>
+                <div class="clr-row">
+                    <div class="clr-col-md-1">
+                        <clr-toggle-container>
+                            <label *ngIf="true">RTMP</label>
+                            <clr-toggle-wrapper>
+                                <input type="checkbox" clrToggle name="statusRtmp" (change)="onChange('Rtmp');"
+                                    [checked]='toggleRtmp' />
+                                <label>{{statusRtmp}}</label>
+                            </clr-toggle-wrapper>
+                        </clr-toggle-container>
+                    </div>
+                    <div class="clr-col-md-11" *ngIf="toggleRtmp">
+                        <clr-datagrid [clrDgLoading]="loading">
+                            <clr-dg-action-bar style="margin-top: 10px;">
+                                <span class="label label-info" (click)="onAdd('rtmp');"
+                                    style="cursor: pointer"><clr-icon shape="plus-circle"
+                                        class="white is-solid"></clr-icon>&nbsp;Thêm RTMP</span>
+                            </clr-dg-action-bar>
+                            <clr-dg-column [clrDgField]="'outputID'" class="width--numhls">
+                                <ng-container>
+                                    outputId
+                                </ng-container>
+                            </clr-dg-column>
+                            <clr-dg-column [clrDgField]="'size'" class="width--restream">
+                                Size
+                            </clr-dg-column>
+                            <clr-dg-column [clrDgField]="'codec'" class="width--codecHLS">
+                                Codec
+                            </clr-dg-column>
+                            <clr-dg-placeholder style="font-size: 11px;">Không tìm thấy dữ liệu
+                                !</clr-dg-placeholder>
+                            <clr-dg-row *clrDgItems="let item of serviceRtmp" [clrDgItem]="item">
+                                <clr-dg-action-overflow>
+                                    <button class="action-item" (click)="onEdit(item,'rtmp')"
+                                        style="font-size:12px;color:azure">
+                                        <clr-icon shape="note" class="is-highlight"></clr-icon>&nbsp;Sửa
+                                    </button>
+                                    <button class="action-item" (click)="onDelete(item,'rtmp')"
+                                        style="font-size:12px;color:azure">
+                                        <clr-icon shape="trash" class="is-error"></clr-icon>&nbsp;Xóa
+                                    </button>
+                                </clr-dg-action-overflow>
                                 <clr-dg-cell class="width--num"> {{ item.outputID }} </clr-dg-cell>
                                 <clr-dg-cell class="width--rtspin"> {{ item.size }} </clr-dg-cell>
-
                                 <clr-dg-cell class="width--codec"> {{item.codec}} </clr-dg-cell>
                             </clr-dg-row>
 
@@ -284,7 +332,6 @@
                                 </clr-dg-pagination>
                             </clr-dg-footer>
                         </clr-datagrid>
-
                     </div>
                 </div>
             </fieldset>

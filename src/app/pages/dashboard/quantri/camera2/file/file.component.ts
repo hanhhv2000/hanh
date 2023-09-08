@@ -76,7 +76,18 @@ export class FileComponent implements OnInit {
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
       // setTimeout(() => {
-      this.getMeta();
+      //  this.getMeta();
+      //  let r: number;
+      //  let s: number;
+      setTimeout(() => {
+        // r = this.rateOutFile.find(y => y.value == fi.rate).id
+        this.signUpForm.controls.rateOutFile.setValue(this.rateOutFile.find(y => y.value == fi.rate).id);
+        // s = this.sizeOutFile.find(y => y.value == fi.size).id
+        this.signUpForm.controls.sizeOutFile.setValue(this.sizeOutFile.find(y => y.value == fi.size).id);
+        // console.log('rate', r, s);
+      }, 200);
+
+
       // this.signUpForm.controls.codecOutHLS.setValue(this.content.data.codec === 'H264' ? 0 : 1)
       //   }, 200);
       // setTimeout(() => {
@@ -85,9 +96,9 @@ export class FileComponent implements OnInit {
       this.signUpForm.controls.codecOutFILE.setValue(fi.codec == 'H264' ? 0 : 1);
       this.signUpForm.controls.interval.setValue(fi.interval);
       // let rate = this.rateOutFile.filter(r => d.id == d.output.file.config.rate);
-      this.signUpForm.controls.rateOutFile.setValue(fi.rate);
+
       //let size = this.sizeOutFile.filter(s => s.id == d.output.file.config.size);
-      this.signUpForm.controls.sizeOutFile.setValue(fi.size);
+
       this.signUpForm.controls.typeOutFile.setValue((fi.type == 'mp4' || fi.type == 'MP4') ? 0 : '');
     }
     //  this.getColorClass();
@@ -134,7 +145,7 @@ export class FileComponent implements OnInit {
       this.sizeOutFile = this.RecordingResolutions[0];
       //  this.sizeOutMjpeg = this.MjpegResolutions[0];
       // this.resOutRtsp = this.RtspRestreamTypes[0];
-      //  console.log(this.VideoCodecs);
+      //console.log('rate', this.rateOutFile);
     }
     catch (err) {
       console.log(err);
