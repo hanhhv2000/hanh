@@ -339,7 +339,7 @@ export class Camera2Component implements OnInit {
       this.streamCamera.push(i);
     })
     this.streamCamera = this.showOutputNum(this.streamCamera);
-    console.log('stream:', this.streamCamera);
+    // console.log('stream:', this.streamCamera);
   }
   async submit() {
     //  console.log('tam ', this.signUpForm.controls.codecOutFILE.value);
@@ -370,7 +370,6 @@ export class Camera2Component implements OnInit {
                 service: 'hls',
                 config: {
                   codec: o.hls.config.codec,
-                  // outputNum: 1
                   outputNum: index + 1
                 }
               })
@@ -378,7 +377,6 @@ export class Camera2Component implements OnInit {
             if (o.file?.enable == 1) {
               tam.push({
                 service: 'file',
-
                 config: {
                   codec: o.file.config.codec,
                   interval: o.file.config.interval,           // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
@@ -466,28 +464,28 @@ export class Camera2Component implements OnInit {
             if (l.ws?.enable == 1)
               l.ws.outputNum = 1;
           })
-          const difference = dichvu.filter(x => !arrTam.includes(x));
-          if (difference.length > 0) {
-            difference.forEach(e => {
-              switch (e) {
-                case 'hls':
-                  d.output.push({ hls: { 'enable': 0 } });
-                  break;
-                case 'file':
-                  d.output.push({ file: { 'enable': 0 } });
-                  break;
-                case 'rtsp':
-                  d.output.push({ rtsp: { 'enable': 0 } });
-                  break;
-                case 'ws':
-                  d.output.push({ ws: { 'enable': 0 } });
-                  break;
-                case 'rtmp':
-                  d.output.push({ rtmp: { 'enable': 0 } });
-                  break;
-              }
-            })
-          }
+          // const difference = dichvu.filter(x => !arrTam.includes(x));
+          // if (difference.length > 0) {
+          //   difference.forEach(e => {
+          //     switch (e) {
+          //       case 'hls':
+          //         d.output.push({ hls: { 'enable': 0 } });
+          //         break;
+          //       case 'file':
+          //         d.output.push({ file: { 'enable': 0 } });
+          //         break;
+          //       case 'rtsp':
+          //         d.output.push({ rtsp: { 'enable': 0 } });
+          //         break;
+          //       case 'ws':
+          //         d.output.push({ ws: { 'enable': 0 } });
+          //         break;
+          //       case 'rtmp':
+          //         d.output.push({ rtmp: { 'enable': 0 } });
+          //         break;
+          //     }
+          //   })
+          // }
           const temp = {
             Note: d.note == undefined ? JSON.stringify(index + 1) : JSON.stringify(d.note),
             SourceCodec: d.codec,

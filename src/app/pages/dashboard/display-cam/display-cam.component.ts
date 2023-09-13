@@ -22,6 +22,7 @@ import { Router } from '@angular/router';
 import { AppConfigService } from 'src/app/services/app-config.service';
 
 //import {Ivms}
+const linkHLS = 'http://10.70.123.100:87';
 
 declare global {
   interface Window {
@@ -781,9 +782,12 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         return true;
       else
         return false;
-    } else if (m === 'mjpeg')
-      return false;
-    else if (m === 'rtsp')
+    }
+    // else if (m === 'mjpeg')
+    //   return false;
+    // else if (m === 'rtsp')
+    //   return false;
+    else
       return false;
   }
   checkMode(mode, d: any) {
@@ -807,24 +811,24 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       var item = JSON.parse(ev.dataTransfer.getData("item"));
       //this.modeluong = item.subChannel ? '1' : '0';
       this.dichvu = '0'; //dịch vụ HLS
-      this.addCameraId(item, target.idx, 'hls');
-      //  console.log(item);
+      const tam: any = item.input[0].output[0];
+      const key = Object.keys(tam);
+      //console.log(key)
+
+      this.addCameraId(item, target.idx, key[0]);
+      console.log('getfile', item);
       // }
     }
   }
 
   addCameraId(item, index, d) {
-
-    // this.luong[index] = false;//item.subChannel ? true : false;
-    // this.statusLuong[index] = this.luong[index] == true ? 'phu' : 'chinh';
     this.option[index] = d;
-    // this.statusModel[index] = d;
     if (d == 'hls')
       this.modeHLS[index] = this.checkMode('hls', item);
     else
       this.modeHLS[index] = d;
     // console.log('item', this.modeHLS)
-    this.addItemAll(item, this.option[index], index);
+    this.addItemAll(item, d, index);
     //this.ccid.listOfCurrentCCID.push(item.cameraId);
     // setTimeout(() => {
     //   this.refreshBtnResize(item.cameraId);
@@ -847,7 +851,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   addItemAll(item, d, index) {
     // console.log(item);
     this.dataPlayer[index] = item;
-    //  this.checkModel(item, index);
     setTimeout(() => {
       this.addItem(item, index, d);
     }, 300);
@@ -905,7 +908,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     console.log('optionsCam', optionsCam);
     if (optionsCam.infor == '') {
       //if (optionsCam.infor == '') {
-      if (this.isNewItem(item) === true) {
+      if (this.isNewItem(item)) {
         if (this.playerConfig[index] === '') {
           this.playerConfig[index] = this.inputConfigCamera(item, optionsCam, index);
           // this.sharedData.playerConfig = this.playerConfig;
@@ -944,14 +947,15 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     let codec: string = '';
     let luongCamera: string = '';
     let infor: string = '';
+    let str: any = item.input[0].output[0];
 
     switch (model) {
       case 'hls':
         this.dichvu = '0';
-
-        if (item.input[0].output[0].hls.enable == 1 && item.run_status == '5') {
-          url_link = item.input[0].output[0].hls.link;
-          codec = item.input[0].output[0].hls.config.codec;
+        luongCamera = item.input[0].rtsp;
+        if (str.hls.enable == 1 && item.run_status == '2') {
+          url_link = linkHLS + str.hls.link;
+          codec = str.hls.config.codec;
         }
         else {
           infor = " Luồng hls không tốt !";

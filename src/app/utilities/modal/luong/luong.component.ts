@@ -1,7 +1,8 @@
 import { Component, OnInit, Inject } from '@angular/core';
-import { CLR_DIALOG_DATA, ClrDialogService } from 'clr-dialog';
+import { CLR_DIALOG_DATA, ClrDialogRef, ClrDialogService } from 'clr-dialog';
 import { ChitietComponent } from './chitiet/chitiet.component';
 import { ApiService } from 'src/app/services/api.service';
+import { CameraTreeListComponent } from '../../camera-tree-list/camera-tree-list.component';
 
 @Component({
   selector: 'app-luong',
@@ -23,22 +24,20 @@ export class LuongComponent implements OnInit {
   singleSelected: any = [];
   singleSelectedIN: any = []
   RecordingResolutions: any = [];
-  constructor(@Inject(CLR_DIALOG_DATA) public data, private _clrDialogService: ClrDialogService, private api: ApiService) {
+  constructor(@Inject(CLR_DIALOG_DATA) public data,
+    public dialogRef: ClrDialogRef<LuongComponent>,
+    private _clrDialogService: ClrDialogService,
+    private api: ApiService) {
     this.content = data.content;
   }
 
   ngOnInit(): void {
-
     this.shapeTitle = this.content.shapeTitle;
     this.shape = this.content.shape;
-    // setTimeout(() => {
     this.getMeta();
-    //   }, 200);
-
     setTimeout(() => {
       this.selectedCamera(this.content.data);
-    }, 100);
-
+    }, 200);
   }
   async getMeta() {
     try {
@@ -109,185 +108,73 @@ export class LuongComponent implements OnInit {
     dialogRef.afterClosed().subscribe(result => {
       const tam = result.data;
       console.log('kqHls', tam);
-      // switch (t) {
-      //   case HlsComponent:
-      //     if (s.title == 'Thêm mới')
-      //       this.serviceHLS.push({
-      //         index: this.serviceHLS.length, enable: 1,
-      //         outputID: tam.outputID,
-      //         outputNum: this.serviceHLS.length,
-      //         codec: tam.config.codec,
-      //         link: tam.link
-      //       });
-      //     else {
-      //       this.serviceHLS.forEach(d => {
-      //         if (d.outputID == s.data.outputID && d.outputNum == s.data.outputNum) {
-      //           console.log(d);
-      //           d.codec = tam.config.codec;
-      //         }
-      //         // }
-      //       })
-      //     }
-      //     break;
-      //   case FileComponent:
-      //     // console.log('kqFile', tam)
-      //     if (s.title == 'Thêm mới')
-      //       this.serviceFile.push({
-      //         index: this.serviceFile.length,
-      //         enable: 1,
-      //         outputID: tam.outputID,
-      //         outputNum: tam.outputNum,
-      //         codec: tam.config.codec,
-      //         interval: tam.config.interval,           // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
-      //         rate: this.rateOutFile.find(y => y.id == tam.config.rate).value,// tam.config.rate,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
-      //         size: this.sizeOutFile.find(x => x.id == tam.config.size).value,// tam.config.size,
-      //         type: tam.config.type,
-      //         //  link: tam.link
-      //       });
-      //     else {
-      //       this.serviceFile.forEach(d => {
-      //         // if()
-      //         if (d.index == s.data.index) {
-      //           setTimeout(() => {
-      //             d.codec = tam.config.codec;
-      //             d.interval = tam.config.interval;          // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
-      //             d.rate = this.rateOutFile.find(y => y.id == tam.config.rate).value,// tam.config.rate,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
-      //               d.size = this.sizeOutFile.find(x => x.id == tam.config.size).value,// tam.config.size,
-      //               d.type = tam.config.type;
-      //           }, 300);
-      //         }
-      //       })
-      //     }
-      //     break;
-      //   case RtspComponent:
-      //     //  console.log('kqRtsp', tam);
-      //     // tam.forEach(d => {
-      //     if (s.title == 'Thêm mới')
-      //       this.serviceRtsp.push({
-      //         enable: 1,
-      //         index: this.serviceRtsp.length,
-      //         outputID: tam.outputID,
-      //         outputNum: tam.outputNum,
-      //         size: this.sizeOutFile.find(x => x.id == tam.config.size).value,//tam.config.size,
-      //         codec: tam.config.codec
-      //       });
-      //     else {
-      //       this.serviceRtsp.forEach(d => {
-      //         if (d.index == s.data.index) {
-      //           d.size = this.sizeOutFile.find(x => x.id == tam.config.size).value,//tam.config.size;
-      //             d.codec = tam.config.codec
-      //         }
-      //       })
-      //     }
-      //     break;
-      //   case WsComponent:
-      //     if (s.title == 'Thêm mới')
-      //       this.serviceWs.push({
-      //         enable: 1,
-      //         index: this.serviceWs.length,
-      //         outputID: tam.outputID,
-      //         outputNum: tam.outputNum,
-      //         codec: tam.config.codec,
-      //         size: this.sizeOutFile.find(x => x.id == tam.config.size).value,//tam.config.size
-      //       });
-      //     else {
-      //       this.serviceWs.forEach(d => {
-      //         //   console.log(d, s.data.restream)
-      //         if (d.index == s.data.index) {
-      //           d.codec = tam.config.codec;
-      //           d.size = this.sizeOutFile.find(x => x.id == tam.config.size).value//tam.config.size;
-      //         }
-      //       })
-      //     }
-      //     break;
-      //   case RtmpComponent:
-      //     if (s.title == 'Thêm mới')
-      //       this.serviceRtmp.push({
-      //         enable: 1,
-      //         index: this.serviceWs.length,
-      //         outputID: tam.outputID,
-      //         outputNum: tam.outputNum,
-      //         codec: tam.config.codec,
-      //         size: this.sizeOutFile.find(x => x.id == tam.config.size).value,//tam.config.size
-      //       });
-      //     else {
-      //       this.serviceRtmp.forEach(d => {
-      //         //   console.log(d, s.data.restream)
-      //         if (d.index == s.data.index) {
-      //           d.codec = tam.config.codec;
-      //           d.size = this.sizeOutFile.find(x => x.id == tam.config.size).value//tam.config.size;
-      //         }
-      //       })
-      //     }
-      //     break;
-      //   case XacnhanComponent:
-      //     if (tam)
-      //       switch (s.service) {
-      //         case 'hls':
-      //           let indexhls = s.data.index;
-      //           if (indexhls > -1) { // only splice array when item is found
-      //             this.serviceHLS.splice(indexhls, 1); // 2nd parameter means remove one item only
-      //           }
-      //           break;
-      //         case 'file':
-      //           let indexfile = s.data.index;
-      //           if (indexfile > -1) { // only splice array when item is found
-      //             this.serviceFile.splice(indexfile, 1); // 2nd parameter means remove one item only
-      //           }
-      //           break;
-      //         case 'rtsp':
-      //           let indexrtsp = s.data.index;
-      //           if (indexrtsp > -1) { // only splice array when item is found
-      //             this.serviceRtsp.splice(indexrtsp, 1); // 2nd parameter means remove one item only
-      //           }
-      //           break;
-      //         case 'ws':
-      //           let indexws = s.data.index;
-      //           if (indexws > -1) { // only splice array when item is found
-      //             this.serviceWs.splice(indexws, 1); // 2nd parameter means remove one item only
-      //           }
-      //           break;
-      //         case 'ws':
-      //           let indexrtmp = s.data.index;
-      //           if (indexrtmp > -1) { // only splice array when item is found
-      //             this.serviceRtmp.splice(indexrtmp, 1); // 2nd parameter means remove one item only
-      //           }
-      //           break;
-      //       }
-      //     break
-      // }
+
 
     });
   }
   submit() {
-
+    if (this.streamCamera.length > 0) {
+      this.modal = false;
+      this.dialogRef.close({ data: this.streamCamera })
+    }
   }
   selectedCamera(d: any) {
-    // this.clearControls();
-
     d.input.forEach(i => {
       this.streamCamera.push(i);
     })
-    this.streamCamera = this.showOutputNum(this.streamCamera);
-    this.singleSelectedIN = this.streamCamera[0];
-    // this.streamCamera.forEach(d=>{
-    this.singleSelected = this.streamCamera[0].service[0];
+    this.streamCamera.forEach((x, i) => {
+      x.service.forEach((y, idx) => {
+        if (y.selected) {
+          this.singleSelectedIN = this.streamCamera[i];
+          this.singleSelected = this.streamCamera[i].service[idx];
+          return;
+        }
+      })
+    })
+    // this.streamCamera = this.showOutputNum(this.streamCamera);
+    // this.singleSelectedIN = this.streamCamera[0];
+    // this.singleSelected = this.streamCamera[0].service[0];
     this.loading = false;
   }
   selectionChanged(e: any) {
-
-
-
+    this.streamCamera.forEach((t, idx) => {
+      const tam = t.service.findIndex(d => d.outputID === e.outputID);
+      if (tam > -1) {
+        console.log(tam);
+        this.convertSelectService(idx, tam);
+      }
+    })
+    // console.log(this.streamCamera);
   }
   selectionChangedIN(e: any) {
-    const tam = this.streamCamera.findIndex(d => d.profileID === e.profileID);
-    // setTimeout(() => {
-    this.singleSelected = this.streamCamera[tam].service[0];
-    // }, 100);
+    // const tam = this.streamCamera.findIndex(d => d.profileID === e.profileID);
+    // this.singleSelected = this.streamCamera[tam].service[0];
+    // this.convertSelectService(tam, 0);
+    this.streamCamera.forEach(d => {
+      if (d.profileID === e.profileID) {
+        this.singleSelected = d.service[0];
+        d.service[0].selected = true;
+      }
+      else {
+        d.service.forEach(m => {
+          m.selected = false;
+        })
+      }
+    })
+    //  console.log(this.streamCamera);
 
-    console.log(tam);
-    //console.log(e);
-    // this.singleSelected = this.streamCamera[0].service[0];
+  }
+  convertSelectService(index, idx) {
+    // this.streamCamera[index].forEach(t => {
+    this.streamCamera[index].service.forEach((u, i) => {
+      if (i === idx) {
+        u.selected = true;
+      }
+      else
+        u.selected = false;
+    })
+    // const tam = t.service.findIndex(d => d.outputID === e.outputID);
+    // })
   }
   showOutputNum(luongCam: any) {
     // let luongCam: any = streamCamera

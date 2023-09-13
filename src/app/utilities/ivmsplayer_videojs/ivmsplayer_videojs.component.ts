@@ -176,9 +176,9 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       }
     }
 
-    if (this.config.restream !== undefined)
-      this.config.restream = this.config.restream == 'chinh' ? 'chính' : 'phụ';
-    console.log('dichvu:', this.statusModel);
+    // if (this.config.restream !== undefined)
+    //   this.config.restream = this.config.restream == 'chinh' ? 'chính' : 'phụ';
+    // console.log('dichvu:', this.statusModel);
   }
   setDefaultInput() {
     if (this.config.autoPlay == null)
@@ -972,8 +972,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       self.currentTime = 0;
       self.fpsCounter = 0;
     }
-    else if(!this.playerStopIntentionally)
-    {
+    else if (!this.playerStopIntentionally) {
       //Video ended event without being a playback
       this.restartPlayer();
     }
@@ -989,7 +988,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       clearInterval(this.currentTimeUpdateInterval)
   }
   videoIsPlaying() {
-    let self=this;
+    let self = this;
     this.currentTimeUpdateInterval = setInterval(function () {
       try {
         if (self.config.isPlayback) {
@@ -1023,18 +1022,17 @@ export class IvmsplayerVideoJSComponent implements OnInit {
 
     }, 1000);
   }
-  videoStarted()
-  {
-    if(this.config.cutPicture)
-    this.initCanvasDisplay();
-    
+  videoStarted() {
+    if (this.config.cutPicture)
+      this.initCanvasDisplay();
+
     let self = this;
     if (this.currentTimeUpdateInterval != null)
       clearInterval(this.currentTimeUpdateInterval);
 
     if (self.isPlayerInitialized == null) {
-        self.playerPlaceholder.style.visibility = "hidden";
-        self.isPlayerInitialized = true
+      self.playerPlaceholder.style.visibility = "hidden";
+      self.isPlayerInitialized = true
     }
 
     if (self.playtimeCounter != null && !self.config.isPlayback) {
@@ -1050,9 +1048,9 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     }, 1000);
 
     if (self.frameCheckTimeout != null)
-    clearTimeout(self.frameCheckTimeout)
+      clearTimeout(self.frameCheckTimeout)
 
-    
+
     self.zone.run(() => {
       self.statusTxt = self.statusConfig.running.text
       self.changeStatusIconColor('running')
@@ -1063,8 +1061,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     console.log('Meta')
     console.log(this.canvasAfterReady.duration())
   }
-  videoError()
-  {
+  videoError() {
     setTimeout(() => {
       this.restartPlayer();
     }, 1500);
@@ -1120,8 +1117,8 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       }
       this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
 
-      if(this.config.cutPicture)
-      clearTimeout(this.timeoutForReDrawing);
+      if (this.config.cutPicture)
+        clearTimeout(this.timeoutForReDrawing);
     }
 
   };
@@ -1230,7 +1227,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       a.download = new Date().toLocaleTimeString();
       a.click();
       a.remove();
-      setTimeout(() => { 
+      setTimeout(() => {
         this.canvasAfterReady.play()
       }, 2000);
     });

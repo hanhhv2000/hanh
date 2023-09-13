@@ -60,7 +60,8 @@
                                 Codec HLS
                             </clr-dg-column>
                             <clr-dg-placeholder>Không tìm thấy dữ liệu !</clr-dg-placeholder>
-                            <clr-dg-row *clrDgItems="let item of serviceHLS" [clrDgItem]="item">
+                            <clr-dg-row *clrDgItems="let item of serviceHLS" [clrDgItem]="item"
+                                [clrDgSelectable]="disabled" [class.highlight]="item.enable">
                                 <clr-dg-action-overflow>
                                     <button class="action-item" (click)="onEdit(item,'hls')"
                                         style="font-size:12px;color:azure">
@@ -71,13 +72,11 @@
                                         <clr-icon shape="trash" class="is-error"></clr-icon>&nbsp;Xóa
                                     </button>
                                 </clr-dg-action-overflow>
-
                                 <clr-dg-cell class="width--numhls"> {{ item.outputID }} </clr-dg-cell>
                                 <!-- <clr-dg-cell class="width--rtspin"> {{ item.rtsp }} </clr-dg-cell> -->
 
                                 <clr-dg-cell class="width--codec"> {{item.codec}} </clr-dg-cell>
                             </clr-dg-row>
-
                             <clr-dg-footer>
                                 <clr-dg-pagination #pagination [clrDgPageSize]="5">
                                     <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Số dòng /
