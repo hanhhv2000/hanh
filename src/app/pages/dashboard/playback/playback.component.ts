@@ -134,6 +134,7 @@ export class PlaybackComponent implements OnInit {
     this.EventBtnGroup();
     this.receiveCamDoubleClick();
     this.ser.transferData('playersStatus', '');
+    this.ser.transferData('Live', false);
   }
   refreshBtn() {
     if (this.elementBtn.children[0].shape === 'pause') {
@@ -374,7 +375,8 @@ export class PlaybackComponent implements OnInit {
   drop(ev, target) {
     ev.preventDefault();
     var item = JSON.parse(ev.dataTransfer.getData("item"));
-    // console.log(item);
+    console.log('drop', item);
+
     this.checkAndAddPlayer(item, target.idx);
 
   }

@@ -141,6 +141,11 @@ export class ApiService {
     getPlaybackLink: '/videos/link',
     search: '/videos/search',
   };
+  private videoUrlsCore2 = {
+    common: '/v2/videos',
+    getPlaybackLink: '/v2/videos/link',
+    search: '/v2/videos/search',
+  };
 
   private webSocketStreamUrls = {
     activate: '/ws-streaming/activate',
@@ -998,7 +1003,7 @@ export class ApiService {
       ccid: cameraId,
       id: videoId,
     };
-    const result = await this.get(this.videoUrls.getPlaybackLink, query);
+    const result = await this.get(this.videoUrlsCore2.getPlaybackLink, query);
 
     return result.data;
   }
@@ -1011,7 +1016,7 @@ export class ApiService {
       startTime,
       endTime,
     };
-    const result = await this.get(this.videoUrls.search, query);
+    const result = await this.get(this.videoUrlsCore2.search, query);
 
     return result.data;
   }

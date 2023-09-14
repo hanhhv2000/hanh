@@ -245,7 +245,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
 
   }
   ngAfterViewInit() {
-    //  console.log(`Current route: ${this.router.url}`);
+    // console.log('Current route:,');
     this.ReceiveData();
     this.ReceivePreset();
     this.GridDefault();
@@ -257,6 +257,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.stopTimer();
     }
     this.box = this.grdCam.first.nativeElement;
+
     // this.sharedData.dashboard.push(this.dashboard);
     // this.sharedData.cols = this.options.maxCols;
     // this.sharedData.rows = this.options.maxRows;
@@ -500,6 +501,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.opt = Array(this.dashboard.length).fill('');
       this.statusLuong = Array(this.dashboard.length).fill('');
       this.ser.transferData('Live', true);
+      this.ser.transferData('loadDisplaycam', true);
       this.changedOptions();
       this.ser.transferData('statusT', false);
     }
@@ -816,7 +818,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       //console.log(key)
 
       this.addCameraId(item, target.idx, key[0]);
-      console.log('getfile', item);
+      //  console.log('getfile', item);
       // }
     }
   }

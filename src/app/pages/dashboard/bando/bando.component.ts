@@ -108,7 +108,7 @@ export class BandoComponent implements OnInit {
     this.opts = 'option1';
     this.selectedOption = true;
 
-
+    // this.ser.transferData('Live', true);
 
     // console.log(this.getChildren)
     // this.GetAllCameras();
@@ -465,7 +465,6 @@ export class BandoComponent implements OnInit {
     else
       return false;
   }
-
   conDeSelect(file: any, e) {
     try {
 

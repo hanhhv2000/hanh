@@ -18,8 +18,8 @@
   <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)" *ngIf="cam">
     <clr-icon shape="video-camera" class="is-solid is-success" clrVerticalNavIcon></clr-icon>
     Danh Sách Camera
-    <clr-vertical-nav-group-children *clrIfExpanded="true">
-      <app-camera-tree-list [height]="sidebarGroupContentHeight"></app-camera-tree-list>
+    <clr-vertical-nav-group-children *clrIfExpanded="camExpand">
+      <app-camera-tree-list [height]="sidebarGroupContentHeight" [live]="loadLive"></app-camera-tree-list>
     </clr-vertical-nav-group-children>
   </clr-vertical-nav-group>
   <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)" *ngIf="hethong">

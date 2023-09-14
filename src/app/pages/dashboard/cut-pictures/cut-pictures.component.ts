@@ -330,6 +330,7 @@ export class CutPicturesComponent implements OnInit {
     this.receiveCamera();
     this.receiveRecVideo();
     this.gridSelect();
+    // this.ser.transferData('Live', true);
     // console.log(this.dataCamera);
     this.box = this.grdCam.first.nativeElement;
     setTimeout(() => {
