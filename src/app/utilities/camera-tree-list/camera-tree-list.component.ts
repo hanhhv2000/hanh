@@ -227,9 +227,9 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
 
   }
   onDrag(event: any, camera: any) {
-    // this.convertCameras(camera);
+    //const test = this.cameraName.filter(d => d.cameraId == camera.cameraId)
     const tam = this.getCameraShow(camera);
-    console.log('input ', tam)
+    //  console.log('input ', tam);
     event.dataTransfer.setData('item', JSON.stringify(tam));
     event.dataTransfer.effectAllowed = 'copyMove';
   }
@@ -359,7 +359,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     }
   }
   showCameraModal(camera: any) {
-    console.log(camera);
+    console.log('cct', camera);
     this.selectedCamera = camera;
     let tam = {
       title: 'Chọn',
@@ -749,8 +749,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       camera.forEach(d => {
         let input: any = [];
         d.profileList.forEach(iput => {
-          // let key = Object.keys(iput);
-          // const found = key.some(el => el === 'output');
           input.push({
             cameraId: d.cameraId,
             rtsp: iput.RTSP,
@@ -761,8 +759,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
           });
         })
         input = this.addService(input);
-        // input.output[0].service[0].selected = true;
-        //     console.log(input)
+
         let tam = {
           cameraId: d.cameraId,
           brand: d.brand,
@@ -785,9 +782,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         this.cameraName.push(tam);
         console.log('cam : ', this.cameraName);
       });
-      // this.cameraName.forEach(e => {
-      //   e.input[0].service[0].selected = true;
-      // })
+      // this.cameraName.forEach(n=>)
 
     } catch (e) {
       this.ser.showError(e);
@@ -799,15 +794,20 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     dialogRef.afterClosed().subscribe(result => {
       console.log('kết quả ', result.data);
       if (result.data) {
-        // console.log('kết quả group ', this.cameraGroups);
+        console.log('kết quả group ', this.cameraGroups);
         this.cameraGroups[0].cameras.forEach(l => {
-          result.data.forEach(m => {
-            if (l.input.profileID === m.profileID)
-              l.input = m;
+          // result.data.forEach(m => {
+
+          l.input.forEach(m => {
+            if (m.profileID === result.data[0].profileID) {
+              m.service = result.data[0].service;
+            }
           })
+          // })
         })
+        // this.getAllCamera();
       }
-      console.log('kết quả group  sau', this.cameraGroups);
+      console.log('kết quả group sau', this.cameraGroups);
     })
   }
   addService(luongCam: any) {
@@ -817,10 +817,10 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       d['service'] = service;
       d.output.forEach((o, idx) => {
         if (o.hls?.enable == 1) {
-          d.service.push({ outputID: o.hls.outputID, dichvu: 'hls', codec: o.hls.config.codec, size: '', link: o.hls.link, locked: false, selected: false })
+          d.service.push({ outputID: o.hls.outputID, dichvu: 'hls', codec: o.hls.config.codec, size: '', link: o.hls.link, locked: false, selected: true })
         }
         if (o.file?.enable == 1)
-          d.service.push({ outputID: o.file.outputID, dichvu: 'file', codec: '', size: o.file.config.size, link: '', locked: true, selected: false });
+          d.service.push({ outputID: o.file.outputID, dichvu: 'file', codec: '', size: o.file.config.size, link: '', locked: false, selected: false });
         if (o.rtsp?.enable == 1)
           d.service.push({ outputID: o.rtsp.outputID, dichvu: 'rtsp', codec: o.rtsp.config.codec, size: o.rtsp.config.size, link: o.rtsp.link, locked: false, selected: false });
         if (o.ws?.enable == 1)
@@ -834,18 +834,20 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   }
   getCameraShow(item: any) {
     // const luongCam: any = item;
+    //  let tam: boolean = false;
     let profileIDToKeep = null;
+    //  console.log(item.input);
     item.input.forEach(t => {
+      // console.log(t)
       t.service = t.service.filter(d => {
         if (d.selected === true) {
-          // d.link = d.dichvu == 'hls'? d.link : d.link
+          // tam = true;
           return true
         }
         else
           return false
-
       });
-      //   console.log(t.service)
+      //  console.log(ser)
       if (t.service.length > 0) {
         let check = false;
         t.output = t.output.filter(d => {
@@ -870,12 +872,12 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
 
         });
       }
-      // if (t.service.length == 1 && t.ouput.length == 1)
-      //   return
+      else
+        t.service[0].selected = true;
     })
     item.input = item.input.filter(m => m.profileID === profileIDToKeep)
-
+    // if (!tam)
+    //   item.input.service[0].selected = true;
     return item;
-    // console.log('abc');
   }
 }

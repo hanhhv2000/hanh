@@ -355,12 +355,14 @@ export class Capnhatcamera2Component implements OnInit {
       this.serviceHLS.forEach(d => {
         body.input[0].output.push(this.convertFormatToInsert(d, 'hls', this.content.data));
       })
-      let h = this.serviceHLS.filter(v => v.outputID !== undefined);
-      console.log('h', h);
-      res = this.getItemDelete(h, 'hls')
-      if (Object.keys(res).length !== 0) {
-        console.log("No properties");
-        body.input[0].output.push(this.convertFormatToInsert(res, 'hls', this.content.data));
+      if (this.content.data.length > 0) {
+        let h = this.serviceHLS.filter(v => v.outputID !== undefined);
+        console.log('h', h);
+        res = this.getItemDelete(h, 'hls')
+        if (Object.keys(res).length !== 0) {
+          console.log("No properties");
+          body.input[0].output.push(this.convertFormatToInsert(res, 'hls', this.content.data));
+        }
       }
     }
 
@@ -370,13 +372,15 @@ export class Capnhatcamera2Component implements OnInit {
       this.serviceFile.forEach(d => {
         body.input[0].output.push(this.convertFormatToInsert(d, 'file', this.content.data));
       })
-      let k = this.serviceFile.filter(v => v.outputID !== undefined);
-      console.log('h', k);
-      // let resfile = this.getItemDelete(k, 'file')
-      // if (Object.keys(resfile).length !== 0) {
-      //   console.log("No properties");
-      //   body.input[0].output.push(this.convertFormatToInsert(resfile, 'file', this.content.data));
-      // }
+      if (this.content.data.length > 0) {
+        let k = this.serviceFile.filter(v => v.outputID !== undefined);
+        console.log('h', k);
+        let resfile = this.getItemDelete(k, 'file')
+        if (Object.keys(resfile).length !== 0) {
+          console.log("No properties");
+          body.input[0].output.push(this.convertFormatToInsert(resfile, 'file', this.content.data));
+        }
+      }
     }
     // else
     //   body.input[0].output.push({ file: { enable: 0 } });
@@ -811,6 +815,7 @@ export class Capnhatcamera2Component implements OnInit {
   getItemDelete(h: any, dichvu: string) {
     // let res = [];
     let tam = {};
+    // if (this.content.data.length > 0) {
     for (let i = 0; i < this.content.data.output.length; ++i) {
       const key = Object.keys(this.content.data.output[i]);
 
@@ -904,6 +909,7 @@ export class Capnhatcamera2Component implements OnInit {
         //  res.push(tam);
       }
     }
+    // }
     return tam;
   }
 }

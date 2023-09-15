@@ -1000,8 +1000,8 @@ export class ApiService {
 
   public async getPlaybackLink(cameraId: string, videoId: string) {
     const query = {
-      ccid: cameraId,
       id: videoId,
+      ccid: cameraId,
     };
     const result = await this.get(this.videoUrlsCore2.getPlaybackLink, query);
 
@@ -1016,7 +1016,7 @@ export class ApiService {
       startTime,
       endTime,
     };
-    const result = await this.get(this.videoUrlsCore2.search, query);
+    const result = await this.get(this.videoUrls.search, query);
 
     return result.data;
   }
@@ -1089,7 +1089,7 @@ export class ApiService {
     if (query) {
       url += this.generateQueryString(query);
     }
-
+    // console.log('url', url)
     return await this.axiosCaller.get(url, this.getBearerHeader());
   }
 

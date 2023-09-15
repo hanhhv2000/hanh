@@ -148,33 +148,33 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   ngOnInit(): void {
     this.setDefaultInput();
     // console.log(this.kieu)
-    if (this.kieu !== undefined) {
-      //  this.kieuDichVu = this.kieu;
-      console.log('mode:', this.mode);
-      console.log('modeLuong:', this.modeLuong);
-      switch (this.mode) {
-        case '1': this.statusModel = '1'; break;
-        case '2': this.statusModel = '2'; break;
-        case '3': this.statusModel = '3'; break;
-        case '0': this.statusModel = '0'; break;
-        default: this.statusModel = '0'; break;
-      }
-      switch (this.modeLuong) {
-        // case '0': this.statusLuong = 0; break;
-        // case '1': this.statusLuong = 1; break;
-        // default: this.statusLuong = 1; break;
-        case '0':
-          this.statusLuong = 0;
-          break;
-        // case '2': this.statusModel = 2; break;
-        default: this.statusLuong = 1;
-          this.kieu.rtsp = false;
-          this.kieu.mjpeg = false;
-          this.kieu.ws = false;
-          this.statusModel = '0';
-          break;
-      }
-    }
+    // if (this.kieu !== undefined) {
+    //   //  this.kieuDichVu = this.kieu;
+    //   console.log('mode:', this.mode);
+    //   console.log('modeLuong:', this.modeLuong);
+    //   switch (this.mode) {
+    //     case '1': this.statusModel = '1'; break;
+    //     case '2': this.statusModel = '2'; break;
+    //     case '3': this.statusModel = '3'; break;
+    //     case '0': this.statusModel = '0'; break;
+    //     default: this.statusModel = '0'; break;
+    //   }
+    //   switch (this.modeLuong) {
+    //     // case '0': this.statusLuong = 0; break;
+    //     // case '1': this.statusLuong = 1; break;
+    //     // default: this.statusLuong = 1; break;
+    //     case '0':
+    //       this.statusLuong = 0;
+    //       break;
+    //     // case '2': this.statusModel = 2; break;
+    //     default: this.statusLuong = 1;
+    //       this.kieu.rtsp = false;
+    //       this.kieu.mjpeg = false;
+    //       this.kieu.ws = false;
+    //       this.statusModel = '0';
+    //       break;
+    //   }
+    // }
 
     // if (this.config.restream !== undefined)
     //   this.config.restream = this.config.restream == 'chinh' ? 'chính' : 'phụ';
