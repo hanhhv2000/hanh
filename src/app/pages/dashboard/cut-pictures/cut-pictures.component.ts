@@ -7,6 +7,7 @@ import { ActivatedRoute } from '@angular/router';
 import { IvmsplayerVideoJSComponent } from 'src/app/utilities/ivmsplayer_videojs/ivmsplayer_videojs.component';
 import { IvmsplayerComponent } from 'src/app/utilities/ivmsplayer/ivmsplayer.component';
 import { SubviewComponent } from 'src/app/utilities/subview/subview.component';
+import { AppConfigService } from 'src/app/services/app-config.service';
 //import { share_layoutConfigCam } from '../../share-data';
 
 @Component({
@@ -73,7 +74,7 @@ export class CutPicturesComponent implements OnInit {
   };
 
   checkIfPlayerDisplayed = false;
-  constructor(private ser: ShareDataService, private api: ApiService, private route: ActivatedRoute) { }
+  constructor(private ser: ShareDataService, private api: ApiService, private route: ActivatedRoute, private appConfig: AppConfigService,) { }
 
   ngOnInit(): void {
     this.refreshLayout();
@@ -97,11 +98,12 @@ export class CutPicturesComponent implements OnInit {
   receiveCamera() {
     this.subscription = this.ser.subscribe('sendCamDoubleClick', msg => {
       this.dataCamera = JSON.parse(msg);
+      const t = this.selectedService(this.dataCamera)
       if (this.dataCamera !== '') {
         this.checkIfPlayerDisplayed = false;
         this.rmClick(this.indexArr);
         setTimeout(() => {
-          this.addCameraId(this.playerConfig, this.dataCamera);
+          this.addCameraId(this.playerConfig, this.dataCamera, t.e);
         }, 200);
       }
     });
@@ -148,7 +150,7 @@ export class CutPicturesComponent implements OnInit {
     this.statusLuong = Array(this.dashboard.length).fill('');
     // }
     this.changedOptions();
-    this.ser.transferData('Playback', true);
+    this.ser.transferData('Live', true);
     // console.log(this.playerConfig);
     // this.addCameraId(this.playerConfig, this.dataCamera);
     setTimeout(() => {
@@ -165,24 +167,24 @@ export class CutPicturesComponent implements OnInit {
     }
     // this.changedOptions();
   }
-  addCameraId(playerConfig, dataCamera) {
+  addCameraId(playerConfig, dataCamera, dv) {
     //console.log(playerConfig)
     if (playerConfig.length > 0) {
       let j = this.indexArr;
       // this.indexArr = j;
-      this.luong[j] = dataCamera.subChannel ? true : false;
-      this.statusLuong[j] = this.luong[j] == true ? 'phu' : 'chinh';
+      // this.luong[j] = dataCamera.subChannel ? true : false;
+      // this.statusLuong[j] = this.luong[j] == true ? 'phu' : 'chinh';
       //   //   console.log('value', data);
       this.dataPlayer[j] = this.dataCamera;
-      let resultCheck = this.checkLiveLink(dataCamera);
+      let resultCheck = dv.dichvu;// this.checkLiveLink(dataCamera);
       this.option[j] = resultCheck;
       this.statusModel[j] = resultCheck;
       if (resultCheck == 'hls')
-        this.modeHLS[j] = this.checkMode('hls', dataCamera);
+        this.modeHLS[j] = this.checkMode('hls', dataCamera, dv);
       else
         this.modeHLS[j] = resultCheck;
       //  console.log(this.modeHLS);
-      this.addItemAll(dataCamera, this.option[j], j);
+      this.addItemAll(dataCamera, this.option[j], j, dv);
     }
   }
   isMode(m: any, index) {
@@ -192,9 +194,7 @@ export class CutPicturesComponent implements OnInit {
         return true;
       else
         return false;
-    } else if (m === 'mjpeg')
-      return false;
-    else if (m === 'rtsp')
+    } else
       return false;
   }
   changedOptions() {
@@ -311,19 +311,34 @@ export class CutPicturesComponent implements OnInit {
   drop(ev, target) {
     ev.preventDefault();
     var item = JSON.parse(ev.dataTransfer.getData("item"));
-    //  console.log(item);
-    let resultCheck = this.checkLiveLink(item);
-    if (resultCheck === 'not') {
-      this.ser.showInfo('Camera chưa kích hoạt!');
-      return;
+    const s = this.selectedService(item);
+    //console.log(item.run_status);
+    // let resultCheck = this.checkLiveLink(item);
+    if (item.run_status == 2) {
+      this.addCameraId(this.playerConfig, item, s.e);
     } else {
-      this.addCameraId(this.playerConfig, item);
-
+      this.ser.showInfo('Camera chưa kích hoạt!');
       // setTimeout(() => {
       //   this.refreshBtnResize(item.cameraId);
       // }, 400);
     }
     // }
+  }
+  selectedService(s: any) {
+    let a: number;
+    let b: number;
+    let c: string;
+    let e: any;
+    s.input.forEach((d, idx) => {
+      a = d.service.findIndex(s => s.selected === true && s.locked == false);
+
+      if (a > -1) {
+        b = idx;
+        c = d.service[idx].dichvu;
+        e = d.service.filter(s => s.selected === true && s.locked == false);
+      }
+    })
+    return { a: a, b: b, c: c, e: e[0] };
   }
   ngAfterViewInit() {
     this.ser.transferData('playersStatus', '');
@@ -371,19 +386,19 @@ export class CutPicturesComponent implements OnInit {
     // console.log(this.ccid.listOfCurrentCCID, this.ccid.queueOfRestartingCCID);
   }
 
-  addItemAll(item, d, index) {
-    // console.log(index, item);
+  addItemAll(item, d, index, dv: any) {
+    console.log(dv);
     this.option[index] = d;
     this.statusModel[index] = d;
     if (d === 'hls')
-      this.modeHLS[index] = this.checkMode('hls', item);
+      this.modeHLS[index] = this.checkMode('hls', item, dv);
     else
       this.modeHLS[index] = d;
 
     // console.log(this.option, this.statusModel, this.modeHLS);
     this.dataPlayer[index] = item;
-    this.checkModel(item, index);
-    this.addItem(item, index, d);
+    // this.checkModel(item, index);
+    this.addItem(item, index, d, dv);
   }
   checkModel(item: any, index: number) {
     let tam: any = [];
@@ -397,25 +412,19 @@ export class CutPicturesComponent implements OnInit {
     this.model[index] = { hls: hls, rtsp: rtsp, mjpeg: mjpeg, ws: ws };
 
   }
-  checkMode(mode, d: any) {
-    //  console.log(mode, d)
+  checkMode(mode, d: any, e: any) {
+    console.log(e)
     let tam = '';
     switch (mode) {
       case 'hls':
-        if (d.output.hls.enable === 1 && d.output.hls.status === 1) {
-          tam = d.output.hls.config.codec;
-        }
+        // if (&& d.output.hls.status === 1) {
+        tam = e.codec;
+        // }
         break;
-      // case 'mjpeg':
-      //   if (d.output.mjpeg.enable === 1 && d.output.mjpeg.status === 1 && d.output.mjpeg.link !== '') {
-      //     tam = d.output.mjpeg.link
-      //   }
-      //   break;
     }
     return tam;
-
   }
-  addItem(item, index, model) {
+  addItem(item, index, model, s: any) {
     //  console.log('luong:' + this.luong[index], model);
     let url_link: string = '';
     let codec: string = '';
@@ -423,78 +432,77 @@ export class CutPicturesComponent implements OnInit {
     //  if(this.luong[index]== false){
     switch (model) {
       case 'hls':
-        if (this.modeluong === '1') {
-          if (this.luong[index]) {
-            luongCamera = 'phu';
-            if (item.subChannel.output.hls.status == 1) {
-              url_link = item.subChannel.output.hls.link;
-              codec = item.subChannel.output.hls.config.codec;
-            } else {
-              this.ser.showInfo("Luồng phụ camera: " + item.cameraId + " chưa tốt, chọn luồng khác!");
-              // return;
-            }
-          } else {
-            luongCamera = 'chinh';
-            this.dichvu = '0';
-            this.modeluong = '0';
-            if (item.output.hls.status == 1) {
-              url_link = item.output.hls.link;
-              codec = item.output.hls.config.codec;
-            }
-          }
-        }
-        else {
-          luongCamera = 'chinh';
-          this.dichvu = '0';
-          this.modeluong = '0';
-          if (item.output.hls.status == 1) {
-            url_link = item.output.hls.link;
-            codec = item.output.hls.config.codec;
-          }
-          else {
-            this.ser.showInfo("Luồng chính : " + item.cameraId + "  chưa tốt, chọn luồng hoặc dịch vụ khác!");
-            // return;
-          }
+        // if (this.modeluong === '1') {
+        // if (this.luong[index]) {
+        //   luongCamera = 'phu';
+        //   if (item.subChannel.output.hls.status == 1) {
+        //     url_link = item.subChannel.output.hls.link;
+        //     codec = item.subChannel.output.hls.config.codec;
+        //   } else {
+        //     this.ser.showInfo("Luồng phụ camera: " + item.cameraId + " chưa tốt, chọn luồng khác!");
+        //     // return;
+        //   }
+        // } else {
+        // luongCamera = 'chinh';
+        // this.dichvu = '0';
+        // this.modeluong = '0';
+        // if (t.hls.status == 1) {
+        url_link = this.appConfig.link + s.link;
+        codec = s.codec;
+        // }
+        // }
+        // }
+        // else {
+        //   luongCamera = 'chinh';
+        //   this.dichvu = '0';
+        //   this.modeluong = '0';
+        //   if (item.output.hls.status == 1) {
+        //     url_link = item.output.hls.link;
+        //     codec = item.output.hls.config.codec;
+        //   }
+        //   else {
+        //     this.ser.showInfo("Luồng chính : " + item.cameraId + "  chưa tốt, chọn luồng hoặc dịch vụ khác!");
+        //     // return;
+        //   }
 
-        }
+        // }
         break;
       case 'rtsp':
-        luongCamera = 'chinh';
-        this.modeluong = '0';
-        this.dichvu = '1';
-        if (item.output.rtsp.status == 1) {
-          url_link = item.output.rtsp.link;
-          codec = item.output.rtsp.config.codec;
-        }
-        else {
-          this.ser.showInfo("Rtsp camera: " + item.cameraId + " chưa tốt, chọn dịch vụ khác!");
-          // return;
-        }
+        // luongCamera = 'chinh';
+        // this.modeluong = '0';
+        // this.dichvu = '1';
+        // if (item.output.rtsp.status == 1) {
+        url_link = s.link;
+        codec = s.codec;
+        // }
+        // else {
+        //   this.ser.showInfo("Rtsp camera: " + item.cameraId + " chưa tốt, chọn dịch vụ khác!");
+        //   // return;
+        // }
         break;
-      case 'mjpeg':
-        luongCamera = 'chinh';
-        this.modeluong = '0';
-        this.dichvu = '2';
-        if (item.output.mjpeg.status == 1) {
-          url_link = item.output.mjpeg.link;
-          codec = '';
-        }
-        else
-          this.ser.showInfo("Mjpeg camera: " + item.cameraId + " chưa tốt, chọn dịch vụ khác!");
+      case 'rtmp':
+        // luongCamera = 'chinh';
+        // this.modeluong = '0';
+        // this.dichvu = '2';
+        // if (item.output.mjpeg.status == 1) {
+        url_link = s.link;
+        codec = '';
+        // }
+        // else
+        //   this.ser.showInfo("Mjpeg camera: " + item.cameraId + " chưa tốt, chọn dịch vụ khác!");
         break;
       case 'ws':
         luongCamera = 'chinh';
         this.modeluong = '0';
         this.dichvu = '3';
-        if (item.output.ws.status == 1) {
-          url_link = item.output.ws.link;
-          codec = '';
-        }
-        else
-          this.ser.showInfo("Ws camera: " + item.cameraId + " chưa tốt, chọn dịch vụ khác!");
+        // if (item.output.ws.status == 1) {
+        url_link = s.link;
+        codec = '';
+        // }
+        // else
+        //   this.ser.showInfo("Ws camera: " + item.cameraId + " chưa tốt, chọn dịch vụ khác!");
         break;
     }
-
     // if (this.isNewItem(item) === true) {
     if (this.playerConfig[index] === '') {
       this.playerConfig[index] = {
@@ -537,38 +545,38 @@ export class CutPicturesComponent implements OnInit {
       // console.log(this.dashboard, this.playerConfig)
     }, 400);
   }
-  onEventDichVu(e, id) {
-    //   console.log(this.dichvu, this.model);
-    switch (e) {
-      case 'rtsp':
-        this.runPlayerMode('rtsp', id, this.dataPlayer[id]);
-        this.dichvu = '1';
-        break;
-      case 'mjpeg':
-        this.runPlayerMode('mjpeg', id, this.dataPlayer[id]);
-        this.dichvu = '2';
-        break;
-      case 'ws':
-        this.runPlayerMode('ws', id, this.dataPlayer[id]);
-        this.dichvu = '3';
-        break;
-      case 'hls':
-        this.runPlayerMode('hls', id, this.dataPlayer[id]);
-        this.dichvu = '0';
-        break;
-    }
-  }
-  runPlayerMode(s: string, idx, data) {
-    // let tam: any = this.dataPlayer;
-    //console.log(this.dataPlayer);
-    this.rmClick(idx);
-    // console.log('tam: ' + tam);
-    setTimeout(() => {
-      this.addItemAll(data, s, idx);
-    }, 200);
+  // onEventDichVu(e, id) {
+  //   //   console.log(this.dichvu, this.model);
+  //   switch (e) {
+  //     case 'rtsp':
+  //       this.runPlayerMode('rtsp', id, this.dataPlayer[id]);
+  //       this.dichvu = '1';
+  //       break;
+  //     case 'mjpeg':
+  //       this.runPlayerMode('mjpeg', id, this.dataPlayer[id]);
+  //       this.dichvu = '2';
+  //       break;
+  //     case 'ws':
+  //       this.runPlayerMode('ws', id, this.dataPlayer[id]);
+  //       this.dichvu = '3';
+  //       break;
+  //     case 'hls':
+  //       this.runPlayerMode('hls', id, this.dataPlayer[id]);
+  //       this.dichvu = '0';
+  //       break;
+  //   }
+  // }
+  // runPlayerMode(s: string, idx, data) {
+  //   // let tam: any = this.dataPlayer;
+  //   //console.log(this.dataPlayer);
+  //   this.rmClick(idx);
+  //   // console.log('tam: ' + tam);
+  //   setTimeout(() => {
+  //     this.addItemAll(data, s, idx);
+  //   }, 200);
 
 
-  }
+  // }
   rmClick(index) {
     // console.log(this.playerConfig);
     if (index > -1) {
@@ -588,37 +596,37 @@ export class CutPicturesComponent implements OnInit {
     switch (e) {
       case 'chinh':
         this.modeluong = '0';
-        this.runPlayerLuong('hls', id, this.dataPlayer[id]);
+        // this.runPlayerLuong('hls', id, this.dataPlayer[id]);
         break;
       case 'phu':
         this.modeluong = '1';
-        this.runPlayerLuong('hls', id, this.dataPlayer[id]);
+        // this.runPlayerLuong('hls', id, this.dataPlayer[id]);
         break;
     }
   }
-  runPlayerLuong(s: string, idx, data) {
+  // runPlayerLuong(s: string, idx, data) {
 
-    this.checkIfPlayerDisplayed = false;
-    this.rmClick(idx);
-    this.indexArr = idx;
+  //   this.checkIfPlayerDisplayed = false;
+  //   this.rmClick(idx);
+  //   this.indexArr = idx;
 
-    setTimeout(() => {
-      this.addItemAllLuong(data, s, idx);
-    }, 200);
-  }
-  addItemAllLuong(item, d, index) {
-    this.option[index] = d;
-    this.statusModel[index] = d;
-    if (d == 'hls')
-      this.modeHLS[index] = this.checkMode('hls', item);
-    else
-      this.modeHLS[index] = d;
+  //   setTimeout(() => {
+  //     this.addItemAllLuong(data, s, idx);
+  //   }, 200);
+  // }
+  // addItemAllLuong(item, d, index) {
+  //   this.option[index] = d;
+  //   this.statusModel[index] = d;
+  //   if (d == 'hls')
+  //     this.modeHLS[index] = this.checkMode('hls', item);
+  //   else
+  //     this.modeHLS[index] = d;
 
-    // console.log(this.modeHLS[index])
-    this.dataPlayer[index] = item;
-    this.checkModel(item, index);
-    this.addItem(item, index, d);
-  }
+  //   // console.log(this.modeHLS[index])
+  //   this.dataPlayer[index] = item;
+  //   this.checkModel(item, index);
+  //   this.addItem(item, index, d);
+  // }
   onCutVideo(e) {
     //  console.log(e);
     if (this.playerConfig[this.indexArr].codec == 'H264')

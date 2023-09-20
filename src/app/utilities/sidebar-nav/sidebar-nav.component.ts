@@ -41,7 +41,12 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
   constructor(
     private hostElement: ElementRef,
     private ser: ShareDataService,
-  ) { }
+  ) {
+    this.subscription = this.ser.subscribe('Live', d => {
+      this.loadLive = d;
+      console.log('livesidebar', d, this.loadLive);
+    });
+  }
 
   ngOnInit() {
     console.log('Dashboard init');
@@ -54,44 +59,36 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     //   this.camExpand = false;
     this.subscription = this.ser.subscribe('Playback', d => {
       console.log('playback', d)
-      this.ser.transferData('Live', !d);
+      //  this.ser.transferData('Live', !d);
       if (d) {
         setTimeout(() => {
-          //  this.camExpand = false;
-
           this.preset_ = false;
           this.layout_ = true;
           this.cam = false;
           this.hethong = false;
-          this.loadLive = false;
+          //  this.loadLive = false;
           this.cam = true;
         }, 10);
         setTimeout(() => {
           this.refresh_navbar();
-
         }, 100);
       }
-
     });
   }
   live() {
 
     this.subscription = this.ser.subscribe('Live', d => {
       if (d) {
-        //  setTimeout(() => {
-        // this.camExpand = false;
-        //  }, 0);
         this.preset_ = true;
         this.layout_ = true;
         this.cam = true;
         this.hethong = false;
-
         //this.bando = true;
         setTimeout(() => {
           this.refresh_navbar();
         }, 100);
-        this.camExpand = true;
-        this.loadLive = true;
+        //  this.camExpand = true;
+        // this.loadLive = true;
       }
     })
 
@@ -122,7 +119,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     this.layout_ = true;
     this.cam = true;
     this.hethong = false;
-    this.loadLive = true;
+    // this.loadLive = true;
 
   }
   Bando() {
@@ -134,7 +131,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     this.layout_ = true;
     this.cam = true;
     this.hethong = false;
-    this.loadLive = true;
+    //this.loadLive = true;
   }
 
   ngAfterViewInit() {

@@ -102,7 +102,7 @@ export class BandoComponent implements OnInit {
     this.getAllOrg();
     setTimeout(() => {
       this.GetAllCameras();
-    }, 300);
+    }, 100);
 
     this.getChildren = (folder) => folder.files;
     this.opts = 'option1';
@@ -367,7 +367,6 @@ export class BandoComponent implements OnInit {
   }
   change_Selected(file, e): void {
     this.selected = [];
-
     if (e === 1) {
       this.selected.push(file.name);
       if (this.selected.length > 0)
@@ -396,17 +395,16 @@ export class BandoComponent implements OnInit {
     let temp;
     // if()
     try {
-      const res = await this.api.getAllCameras(false);
+      const res = await this.api.getAll_Cameras();
       //  console.log(res.data);
       if (res.code == 1) {
         this.cameraList = res.data
-
         if (!this.globalApp.isApp)
           temp = this.checkIsPlayer(res.data);
         else {
           temp = this.cameraList;
         }
-        console.log(temp);
+        console.log('temp', temp);
         // const camtest: any = [];
         if (temp.length > 0) {
           const organizationIds = [...new Set(temp.map((c: any) => c.organizationIds).flat())];
@@ -429,8 +427,7 @@ export class BandoComponent implements OnInit {
           });
           // })
         }
-
-        //  console.log(this.camParent);
+        console.log('cam', this.camParent);
       }
     } catch (e) {
       this.ser.showError(e);

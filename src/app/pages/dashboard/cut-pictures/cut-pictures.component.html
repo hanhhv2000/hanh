@@ -19,16 +19,12 @@
         <ng-container *ngIf="idx==indexArr">
             <ng-container *ngIf="isMode(option[idx],idx)">
                 <app-ivmsplayer-videojs *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
-                    (fullScreen)="onfullScreen($event)" (dichVu)="onEventDichVu($event,idx);" [mode]="dichvu"
-                    [kieu]="model[idx]" (stream)="onEventLuong($event,idx)" [modeLuong]="modeluong"
-                    [kieuLuong]="luong[idx]" [arrSub]="arrSub">
+                    (fullScreen)="onfullScreen($event)" [arrSub]="arrSub">
                 </app-ivmsplayer-videojs>
             </ng-container>
             <ng-container *ngIf="!isMode(option[idx],idx)">
                 <app-ivmsplayer *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
-                    (fullScreen)="onfullScreen($event)" (dichVu)="onEventDichVu($event,idx);" [mode]="dichvu"
-                    [kieu]="model[idx]" (stream)="onEventLuong($event,idx)" [modeLuong]="modeluong"
-                    [kieuLuong]="luong[idx]" [arrSub]="arrSub">
+                    (fullScreen)="onfullScreen($event)" [arrSub]="arrSub">
                 </app-ivmsplayer>
             </ng-container>
 
