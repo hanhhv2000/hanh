@@ -14,7 +14,7 @@
       <div (click)="resetZoom()" title="Về kích thước lúc đầu"><span>⟳</span></div>
     </div>
 
-    <div [class]="config.videoID + '-player-right-dichvu'" title="Chọn dịch vụ" *ngIf="!config.isPlayback">
+    <!-- <div [class]="config.videoID + '-player-right-dichvu'" title="Chọn dịch vụ" *ngIf="!config.isPlayback">
       <clr-signpost>
         <button class="btn btn-link btn-icon" aria-label="Icon Button Trigger" clrSignpostTrigger>
           <clr-icon shape="cog" class="is-solid" style="color: white ;font-size: 16px;" aria-placeholder="Chọn dịch vụ">
@@ -24,7 +24,7 @@
           <h6>Chọn dịch vụ</h6>
           <hr style="text-align:left;margin-left:0; margin-top: 0px; margin-bottom: 0px;">
           <clr-radio-container style="font-size: 11px;">
-            <!-- <label style="color: #ff9900;margin-top: 0"><u>Chọn dịch vụ</u></label> -->
+          
             <clr-radio-wrapper *ngIf="kieu.hls">
               <input type="radio" clrRadio name="option" [value]="0" [(ngModel)]="statusModel"
                 (change)="changeMode()" />
@@ -60,7 +60,7 @@
           <h6>Chọn luồng</h6>
           <hr style="text-align:left;margin-left:0; margin-top: 0px; margin-bottom: 0px;">
           <clr-radio-container>
-            <!-- <label style="color: #ff9900;margin-top: 0"><u>Chọn luồng:</u></label> -->
+           
             <clr-radio-wrapper>
               <input type="radio" clrRadio name="opt" [value]="0" [(ngModel)]="statusLuong"
                 (change)="changeStream();" />
@@ -74,7 +74,7 @@
           </clr-radio-container>
         </clr-signpost-content>
       </clr-signpost>
-    </div>
+    </div> -->
 
     <div [class]="config.videoID + '-player-placeholder'">
       <img src="../../../assets/imgs/nocam.gif" (error)="changeImgSource($event, 'assets/imgs/nocam.gif')" />

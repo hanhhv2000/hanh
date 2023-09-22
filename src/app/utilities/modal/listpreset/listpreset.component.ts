@@ -96,13 +96,12 @@ export class ListpresetComponent implements OnInit {
   }
   async savedataSequence() {
     let str = '';
-    if (this.ten === undefined || this.ten === null || this.item.length === 0 || this.time === null) {
-      this.toast.info('Chưa nhập thời gian hoặc chưa chọn Layout!', 'Thông báo', {
-        tapToDismiss: true
-      });
+    if (this.ten === undefined || this.ten === '' || this.item.length === 0 || this.time === null) {
+      this.cvTen.showInfo('Chưa nhập tên, thời gian hoặc chưa chọn Preset!');
       this.lst = 'a';
     }
     else {
+      console.log('ten', this.ten);
       if (this.prt['data'].length === 0)
         str = this.cvTen.convertViToEn(this.ten, false);
       else
@@ -110,17 +109,14 @@ export class ListpresetComponent implements OnInit {
       // console.log(this.prt );
       try {
         const res = await this.api.createUpdateSequence(str, this.ten, '', '', parseInt(this.time), this.item);
-        //console.log(res);
+        //  console.log('update', res);
         if (res.code === 1) {
-          this.toast.success(this.title + ' thành công !', 'Thông báo', {
-            tapToDismiss: true
-          });
+          this.cvTen.showSuccess(this.title + ' thành công !');
           this.msg.emit(true);
         }
         else
-          this.toast.info(this.title + ' không thành công!', 'Thông báo', {
-            tapToDismiss: true
-          });
+
+          this.cvTen.showWarn(this.title + ' không thành công!');
       }
       catch (err) {
         this.toast.error('Lỗi :' + err, 'Lỗi', {

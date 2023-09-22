@@ -318,7 +318,7 @@
         </form>
         <label class="label label-info" (click)="onAdd()" style="cursor: pointer">Thêm luồng</label>
         <!-- <div class="limit-height"> -->
-        <clr-datagrid [clrDgLoading]="loading">
+        <clr-datagrid #clrVerticalNav [clrDgLoading]="loading">
             <clr-dg-column [clrDgField]="'note.num'" class="width--num">
                 <ng-container>
                     Num

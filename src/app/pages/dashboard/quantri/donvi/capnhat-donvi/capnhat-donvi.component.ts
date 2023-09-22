@@ -32,8 +32,6 @@ export class CapnhatDonviComponent implements OnInit {
   lat_Map: any;
   lng_Map: any;
   drawlayer: any;
-  // spin: boolean = false;
-  // fetchingUserInformation: boolean = true;
   osm: any = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 20,
     attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -302,7 +300,7 @@ export class CapnhatDonviComponent implements OnInit {
     return s;
   }
   onChange() {
-    // console.log(this.toggleTwo, this.status)
+
     this.toggleTwo = !this.toggleTwo;
     if (this.toggleTwo)
       this.status = 'Hoạt động';
@@ -327,7 +325,7 @@ export class CapnhatDonviComponent implements OnInit {
     }
     else
       this.err = '';
-    //  console.log(input)
+
   }
   decimalFilterVido(num: any) {
     const reg = /^-?\d*(\.\d{0,4})?$/;
@@ -337,7 +335,6 @@ export class CapnhatDonviComponent implements OnInit {
     }
   }
   onchkNumVido(num: any) {
-    // console.log(num.target.value)
     let input = num.target.value;
     if (input > 12) {
       this.errVido = 'Số lớn hơn 12'
@@ -349,12 +346,10 @@ export class CapnhatDonviComponent implements OnInit {
       this.errVido = '';
   }
   selectOption(e) {
-    // console.log(e)
     this.selectedCode = e;
 
   }
   loadMarkerOrg(data: any) {
-    console.log('marker :', data);
     var to = new this.MyCustomMarker();
     const lat = document.getElementById('lat') as HTMLInputElement | null;
     const lng = document.getElementById('lng') as HTMLInputElement | null;
@@ -365,12 +360,9 @@ export class CapnhatDonviComponent implements OnInit {
       '<ul style="padding-left: 10px;font-size:10px;"><li style="font-size:10px;">Tên: ' + data.orgDescription +
       '</li><li style="font-size:10px;">Địa chỉ: ' + data.address + '</li><li style="font-size:10px;">Đơn vị cha : ' + data.parentCode + '</li><li style="font-size:10px;"> Tình trạng: ' + data.status + '</li></ul>';
     var marker = new L.marker([data.lat == '' || data.lat == null ? '' : parseFloat(data.lat), kinhdo == '' || kinhdo == null ? '' : parseFloat(kinhdo)])
-      // .bindPopup(template)
       .addTo(this.map);
     marker.setIcon(to);
-    // this.layerOrgs.push(marker);
     this.drawlayer.addLayer(marker);
-    //  console.log('marker :', this.layerOrg);
   }
   changeTooltip() {
     L.drawLocal = {
@@ -492,12 +484,9 @@ export class CapnhatDonviComponent implements OnInit {
     let url = this.api.mapUrl;
     const lat = document.getElementById('lat') as HTMLInputElement | null;
     const lng = document.getElementById('lng') as HTMLInputElement | null;
-    //  console.log(lat.value, lng.value)
     if (lat.value !== '' && lng.value !== '') {
-      //   this.spin = true;
       const res = await this.api.getViTri(url + 'lat=' + lat.value + '&lon=' + lng.value);//.then((res) => {
       let result = res;
-      console.log(result);
       if (result) {
         let res = result.address.residential == null ? '' : result.address.residential + ', ';
         let duong = result.address.road == null ? '' : this.convertDuong(result.address.road) + ', ';
@@ -511,7 +500,6 @@ export class CapnhatDonviComponent implements OnInit {
     }
     else
       this.ser.showInfo("Chưa chọn toạ độ!");
-    // this.spin = false;
   }
   cancel() {
 

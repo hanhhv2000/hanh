@@ -196,8 +196,9 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
           expanded: false,
         });
       });
-      console.log('data', this.cameraGroups);
+
       this.getCamToState(this.cameraGroups, true);
+      console.log('data', this.cameraGroups);
     }
 
   }
@@ -906,9 +907,10 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   }
   getCamToState(luong: any, state: boolean) {
     console.log('status:', state)
-    let count: number = 0;
+
     luong.forEach(c => {
       c.cameras.forEach(item => {
+        let count: number = 0;
         item.input.forEach(t => {
           t.service.forEach((f) => {
             f.selected = false;

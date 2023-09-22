@@ -1,4 +1,4 @@
-import { Component, OnInit, Inject, ViewChild } from '@angular/core';
+import { Component, OnInit, Inject, ViewChild, ViewChildren, ElementRef, QueryList, Renderer2 } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
 import { CLR_DIALOG_DATA, ClrDialogRef, ClrDialogService } from 'clr-dialog';
 import { CammeraChinhComponent } from '../camera/cammera-chinh/cammera-chinh.component';
@@ -36,6 +36,7 @@ function IPValidator(ip: string): ValidatorFn {
   styleUrls: ['./camera2.component.css']
 })
 export class Camera2Component implements OnInit {
+  @ViewChildren('clrVerticalNav', { read: ElementRef }) verticalNavChildren!: QueryList<ElementRef>;
   modal: boolean = true;
   content: any;
   title = '';
@@ -98,7 +99,10 @@ export class Camera2Component implements OnInit {
   // outputArr: any = [];
 
   constructor(private auth: AuthService, @Inject(CLR_DIALOG_DATA) public data, private fb: FormBuilder, private _clrDialogService: ClrDialogService,
-    public dialogRef: ClrDialogRef<CapnhatCameraComponent>, private api: ApiService, private ser: ShareDataService) {
+    public dialogRef: ClrDialogRef<CapnhatCameraComponent>,
+    private api: ApiService, private ser: ShareDataService,
+    private elementRef: ElementRef,
+    private renderer: Renderer2) {
     this.content = data.content;
     this.signUpForm = this.fb.group({
       Ma: ['', [
@@ -946,5 +950,40 @@ export class Camera2Component implements OnInit {
 
     })
     return luongCam;
+  }
+  ngAfterViewInit() {
+    // let tam: any;
+    const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
+    const clrVerticalFilter = clrVerticalNav.getElementsByTagName('clr-dg-filter');
+    for (let i = 0; i < clrVerticalFilter.length; i++) {
+      const clrFilter = clrVerticalFilter[i].getElementsByTagName('button')[0];
+      clrFilter.addEventListener('click', this.on_click.bind(this))
+    }
+
+
+  }
+  on_click(e: any) {
+    setTimeout(() => {
+      const bodyElement = this.getBodyElement(this.elementRef.nativeElement);
+      const tam = bodyElement.getElementsByClassName('datagrid-filter clr-popover-content ng-star-inserted');
+      if (tam.length > 0) {
+        const Vertical = tam[0].getElementsByTagName('input')[0];
+        Vertical.setAttribute("placeholder", "Lọc");
+        Vertical.setAttribute("aria-label", "Lọc");
+      }
+    }, 30);
+  }
+  getParentNode(node) {
+    //make sure you inject Render2 inside constructor.
+    return this.renderer.parentNode(node);
+  }
+
+  getBodyElement(element) {
+    let currentElement = element;
+    // below can be optimised to have single `getParentNode` method call.
+    while (this.getParentNode(currentElement) && this.getParentNode(currentElement).nodeName != 'HTML') {
+      currentElement = this.getParentNode(currentElement)
+    }
+    return currentElement
   }
 }

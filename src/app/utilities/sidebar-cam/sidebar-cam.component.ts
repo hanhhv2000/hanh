@@ -81,7 +81,7 @@ export class SidebarCamComponent implements OnInit {
             //  console.log(d.playerConfig);
             this.username.push(tam);
           })
-          //   console.log(this.username)
+          console.log('username', this.username)
           this.username.sort((a, b) => (a.Name > b.Name) ? 1 : ((b.Name > a.Name) ? -1 : 0));
 
           resolve(true);
@@ -125,10 +125,7 @@ export class SidebarCamComponent implements OnInit {
       let b = btn_group[i].firstElementChild.getElementsByTagName("BUTTON")[0];
       b.setAttribute('style', 'min-width:1.8rem;padding: 0px;border: none;outline: none;');
       b.addEventListener('click', this.onClickButton.bind(this));
-
     }
-
-
   }
   onClickButton(btn) {
     setTimeout(() => {
@@ -163,6 +160,7 @@ export class SidebarCamComponent implements OnInit {
         break;
       }
     }
+    //console.log(new_data);
     this.ser.transferData('Layout', new_data);
     this.ser.transferData('playersStatus', '');
 

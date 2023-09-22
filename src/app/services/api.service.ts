@@ -338,7 +338,7 @@ export class ApiService {
     return result.data;
   }
   public async getCameraBy_Id(cameraId: string) {
-    const url = this.generateUrlWithParams(this.cameraUrls.commonById, cameraId);
+    const url = this.generateUrlWithParams(this.cameraCore2Urls.commonById, cameraId);
     const result = await this.get(url);
     return result.data;
   }
@@ -379,13 +379,11 @@ export class ApiService {
       status,
     };
     const result = await this.post(this.favoriteUrls.common, data);
-
     return result.data;
   }
 
   public async getAllFavorites() {
     const result = await this.get(this.favoriteUrls.getAll);
-
     return result.data;
   }
 
