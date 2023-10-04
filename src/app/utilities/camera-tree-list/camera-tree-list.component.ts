@@ -135,6 +135,10 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       // checkWebSocket: ['', []],
       codecOutWeb: ['', []],
     });
+    // this.getAllCamera();
+    // this.ser.subscribe('Live', d=>{
+    //   this.live = d;
+    // })
   }
   // const routes: RouterConfig = [
   //   {path: '', redirectTo: '/heroes', pathMatch: 'full'},
@@ -144,13 +148,13 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   async ngOnInit() {
     // let t :any =[];
 
-    this.getMeta();
-    this.getAllCamera();
+   this.getMeta();
+   this.getAllCamera();
 
     this.subscription = this.ser.subscribe('playersStatus', d => {
       this.cameraOnboard = d;
     })
-
+    console.log('live', this.live);
   }
   async getAllCamera() {
     const result = await this.api.getAll_Cameras();
@@ -172,7 +176,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
           expanded: false,
         });
       });
-      // console.log(this.cameraGroups);
+      console.log(this.cameraGroups);
     }
   }
   checkIsPlayer(item: any) {
@@ -197,11 +201,11 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     this.subscription = this.ser.subscribe('statusT', d => {
       this.isOn = d;
     })
-    this.subscription = this.ser.subscribe('Live', msg => {
-      this.live = msg;
-    })
+    // this.subscription = this.ser.subscribe('Live', msg => {
+    //   this.live = msg;
+    // })
 
-    console.log('live', this.live);
+   
     // console.log(this.isOn);
   }
   onChange(tenCamera: any) {
@@ -236,6 +240,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   async getMeta() {
     try {
       const res = await this.api.getAllMeta();
+      console.log('meta',res)
       this.meta = res.data;
       let tam = []
       this.meta.forEach(d => {
@@ -373,12 +378,13 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     // this.selectedCam();
   }
   nodeExpandedChange(event: any, orgId: string) {
+    // console.log('live', event);
     this.cameraGroups.find((g: any) => g.orgId === orgId).expanded = event;
   }
   onNodeClick(event: any, orgId: string) {
+ //   console.log('live', this.cameraGroups);
     const clickedElement = event.target;
     const clickedGroup = this.cameraGroups.find((g: any) => g.orgId === orgId);
-
     if (this.isElementHasClass(clickedElement, 'clr-treenode-content')
       && this.isElementHasClass(clickedElement.previousElementSibling, 'clr-treenode-caret')) {
       clickedGroup.expanded = !clickedGroup.expanded;

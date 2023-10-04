@@ -41,7 +41,18 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
   constructor(
     private hostElement: ElementRef,
     private ser: ShareDataService,
-  ) { }
+  ) {
+    this.subscription = this.ser.subscribe('Live', d => {
+      console.log('d',d)
+     // this.loadLive = d;
+    //  this.ser.transferData('Live', d);
+      // if(!d)
+      //   this.playback();
+      // else
+      //   this.live();
+
+    })
+   }
 
   ngOnInit() {
     console.log('Dashboard init');
@@ -53,10 +64,10 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
   playback() {
     //   this.camExpand = false;
     this.subscription = this.ser.subscribe('Playback', d => {
-      console.log('playback', d)
-      this.ser.transferData('Live', !d);
+      // console.log('playback', d)
+      // this.ser.transferData('Live', !d);
       if (d) {
-        setTimeout(() => {
+        // setTimeout(() => {
           //  this.camExpand = false;
 
           this.preset_ = false;
@@ -65,7 +76,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
           this.hethong = false;
           this.loadLive = false;
           this.cam = true;
-        }, 10);
+        // }, 10);
         setTimeout(() => {
           this.refresh_navbar();
 

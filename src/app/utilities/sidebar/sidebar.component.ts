@@ -54,10 +54,10 @@ export class SidebarComponent implements OnInit {
   style: string = '';
   async ngOnInit() {
 
-    await this.refreshLayout();
-    await this.refreshConfig();
+    this.refreshLayout();
+    this.refreshConfig();
     // await this.refreshCamUrl();
-    await this.refreshCam();
+    this.refreshCam();
 
     this.subscription = this.ser.currentDetail.subscribe(message => this.ShareData = message);
   }
@@ -71,7 +71,7 @@ export class SidebarComponent implements OnInit {
         this.trans_sig_pin(true);
       }
 
-      //    console.log(this.dashboardList);
+         console.log(res);
     }
     catch (err) {
       this.toast.error('Lỗi load data: ' + err, 'Lỗi', {
@@ -99,7 +99,7 @@ export class SidebarComponent implements OnInit {
         url: '', videoID: '', videoName: '', isPlayback: false, autoPlay: false, autoRestart: false, service: 'hls',      //hls
         isPTZ: false
       }
-      if (api1[i].cameraDescription === 'P1_BV ND1') continue;
+    //  if (api1[i].cameraDescription === 'P1_BV ND1') continue;
 
       if (api1[i].output.hls.link !== "") {
         this.Cam_Config.url = api1[i].output.hls.link;
@@ -191,15 +191,8 @@ export class SidebarComponent implements OnInit {
     new_data.Id = fileName;
     new_data.Name = ten;
     this.shared.layoutConfigCam = new_data;
-    //  console.log(new_data);
-    // console.log(new_data.dashboard, new_data.playerConfig);
-    // console.log(this.shared.layoutConfigCam);
-    // this.ser.currentDetail.next(new_data);
     this.ser.transferData('Layout', new_data);
     this.ser.transferData('playersStatus', '');
-
-    // this.ser.changeDetail(new_data);
-
   }
   private trans_sig_pin(sig: boolean) {
     let new_sig = new spiner_sig();

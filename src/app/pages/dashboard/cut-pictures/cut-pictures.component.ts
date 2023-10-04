@@ -148,6 +148,7 @@ export class CutPicturesComponent implements OnInit {
     this.statusLuong = Array(this.dashboard.length).fill('');
     // }
     this.changedOptions();
+    this.ser.transferData('Live', true);
     this.ser.transferData('Playback', true);
     // console.log(this.playerConfig);
     // this.addCameraId(this.playerConfig, this.dataCamera);

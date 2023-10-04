@@ -170,6 +170,7 @@ export class ApiService {
       },
       timeout: DEFAULT_REQUEST_TIMEOUT,
     });
+    //console.log('aa',this.axiosCaller)
   }
 
   // ---------------------------------------- AUTH APIS ----------------------------------------
@@ -469,7 +470,7 @@ export class ApiService {
 
   public async getAllMeta() {
     const result = await this.get(this.metaUrls.common);
-
+    console.log('result',result)
     return result.data;
   }
 

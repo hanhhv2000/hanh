@@ -513,42 +513,42 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         this.options.maxCols = datashare.cols;
         this.options.maxRows = datashare.rows;
         this.dashboard = Array.from(datashare.dashboard);
-        // console.log(this.dashboard)
+      //  console.log(datashare)
         for (let i = 0; i < this.dashboard.length; i++) {
           if (!('id' in this.dashboard[i]))
             this.dashboard[i].id = i;
         }
         this.playerConfig = Array(datashare.dashboard.length).fill('');
-        this.model = Array(this.dashboard.length).fill('');
-        this.dataPlayer = Array(this.dashboard.length).fill('');
-        this.option = Array(this.dashboard.length).fill('');
+        // this.model = Array(this.dashboard.length).fill('');
+        // this.dataPlayer = Array(this.dashboard.length).fill('');
+        // this.option = Array(this.dashboard.length).fill('');
         this.modeHLS = Array(this.dashboard.length).fill('');
-        this.luong = Array(this.dashboard.length).fill('');
-        this.opt = Array(this.dashboard.length).fill('');
-        this.statusLuong = Array(this.dashboard.length).fill('');
+        // this.luong = Array(this.dashboard.length).fill('');
+        // this.opt = Array(this.dashboard.length).fill('');
+        // this.statusLuong = Array(this.dashboard.length).fill('');
         // }
         this.changedOptions();
         for (let j = 0; j < datashare.playerConfig.length; j++) {
           this.getCameraById(datashare.playerConfig[j].videoID).then(data => {
-            this.luong[j] = data.subChannel ? true : false;
-            this.statusLuong[j] = this.luong[j] == true ? 'phu' : 'chinh';
-            //   console.log('value', data);
-            this.dataPlayer[j] = data;
-            let resultCheck = this.checkLiveLink(data);
-            this.option[j] = resultCheck;
-            this.statusModel[j] = resultCheck;
-            if (resultCheck == 'hls')
-              this.modeHLS[j] = this.checkMode('hls', data);
-            else
-              this.modeHLS[j] = resultCheck;
+            // this.luong[j] = data.subChannel ? true : false;
+            // this.statusLuong[j] = this.luong[j] == true ? 'phu' : 'chinh';
+              console.log('value', data);
+            // this.dataPlayer[j] = data;
+            // let resultCheck = datashare.playerConfig[j].service.toLowerCase();
+            // // this.option[j] = resultCheck;
+            // // this.statusModel[j] = resultCheck;
+            // if (resultCheck == 'hls')
+            //   this.modeHLS[j] = this.checkMode('hls', data);
+            // else
+            //   this.modeHLS[j] = resultCheck;
             // console.log(this.modeHLS);
-            this.addItemAll(data, this.option[j], j);
-            this.ccid.listOfCurrentCCID.push(data.cameraId);
+            // this.addItemAll(data, this.option[j], j);
+           // this.ccid.listOfCurrentCCID.push(data.cameraId);
           })
-          this.ccid.listOfCurrentCCID.push(datashare.playerConfig[j].videoID);
-          setTimeout(() => {
-            this.refreshBtnResize(datashare.playerConfig[j].videoID);
-          }, 500);
+         // this.ccid.listOfCurrentCCID.push(datashare.playerConfig[j].videoID);
+          // setTimeout(() => {
+          //   this.refreshBtnResize(datashare.playerConfig[j].videoID);
+          // }, 500);
         }
         resolve(true);
       } catch (error) {
@@ -561,9 +561,9 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   async getCameraById(Id: string) {
     try {
       const res = await this.api.getCameraById(Id)
-      //    console.log(res);
+         console.log(res);
       if (res.code === 1) {
-        return this.cameraArr = res.data;
+        return res.data;
       }
 
     }
@@ -794,12 +794,13 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   checkMode(mode, d: any) {
     //let data =
+    console.log(d)
     let tam = '';
     switch (mode) {
       case 'hls':
-        if (d.input[0].output[0].hls.enable === 1) {
-          tam = d.input[0].output[0].hls.config.codec;
-        }
+        // if (d.input[0].output[0].hls.enable === 1) {
+          tam = d.codec;
+        // }
         break;
     }
     return tam;

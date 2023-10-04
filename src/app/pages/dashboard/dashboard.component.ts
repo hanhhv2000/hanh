@@ -5,7 +5,7 @@ import { Subscription } from 'rxjs';
 import { GeneralService } from 'src/app/services/general.service';
 import { spiner_sig } from '../share-data';
 import { ShareDataService } from '../share-data.service';
-import { CamStatusManagerService } from 'src/app/services/cam-status-manager.service';
+//import { CamStatusManagerService } from 'src/app/services/cam-status-manager.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -17,7 +17,7 @@ export class DashboardComponent implements AfterViewInit, OnInit {
   subscription: Subscription;
   sideBarOpen = false;
   downloadingFile: boolean = true;
-  khoa: any = [];
+ // khoa: any = [];
   sig: spiner_sig;
 
   constructor(private ser: ShareDataService, private router: Router) {
