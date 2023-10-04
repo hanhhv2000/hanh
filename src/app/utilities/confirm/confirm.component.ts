@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import "@cds/core/alert/register";
 import "@cds/core/button/register";
 import "@cds/core/modal/register";
@@ -14,10 +14,11 @@ import { ShareDataService } from 'src/app/pages/share-data.service';
   templateUrl: './confirm.component.html',
   styleUrls: ['./confirm.component.css']
 })
-export class ConfirmComponent implements OnInit {
-
+export class ConfirmComponent implements AfterViewInit, OnInit {
+  @ViewChild('tenInput') tenInputElement: ElementRef;
   constructor(private load: ShareDataService) { }
   // @Input('openModal') openModal: boolean;
+
   @Output() onOK: EventEmitter<boolean> = new EventEmitter();
   title: string = '';
   chuoi: string = 'Bạn có chắc chắn xóa ?';
@@ -41,7 +42,10 @@ export class ConfirmComponent implements OnInit {
   openModal = false;
   //btnText = 'OK!';
   open(lst: any) {
-    // console.log('layout:' + lst);
+    // setTimeout(() => {
+    //   console.log('layout:' + JSON.stringify(lst));
+    // }, 200);
+
     this.list = 'u';
     if (lst.Id !== '') {
       this.ten = lst.Name;
@@ -55,6 +59,9 @@ export class ConfirmComponent implements OnInit {
       this.shapeTitle = 'plus-circle'
     }
     this.favoriteList = lst;
+
+
+    // console.log('favoriteList:' + this.favoriteList);
   }
   ok() {
     // this.d[0]='true';
@@ -72,6 +79,7 @@ export class ConfirmComponent implements OnInit {
     //this.close.emit(null);
   }
   onUpdateCreate() {
+    //  console.log('bb', this.favoriteList)
     let favlist: share_layoutConfigCam = new share_layoutConfigCam();
     if (this.favoriteList !== null || this.favoriteList !== undefined) {
       favlist.Id = this.favoriteList.Id;
@@ -90,5 +98,11 @@ export class ConfirmComponent implements OnInit {
   }
 
   ngOnDestroy() {
+  }
+  ngAfterViewInit(): void {
+    // console.debug(`Current route: ${this.router.url}`);
+    // setTimeout(() => {
+    console.log('bbbbb', this.tenInputElement.nativeElement);
+    // }, 0);
   }
 }

@@ -4,6 +4,8 @@ import { sha256 } from 'js-sha256';
 import { CameraInfo2, ICameraInfo } from '../interfaces/camera-info';
 import { AppConfigService } from './app-config.service';
 import { AuthService } from './auth.service';
+import { Router } from '@angular/router';
+import { ShareDataService } from '../pages/share-data.service';
 
 const DEFAULT_REQUEST_TIMEOUT = 40000; // 20 seconds
 
@@ -161,7 +163,9 @@ export class ApiService {
 
   constructor(
     private appConfig: AppConfigService,
-    private auth: AuthService
+    private auth: AuthService,
+    private ser: ShareDataService,
+    private router: Router
   ) {
     this.axiosCaller = axios.create({
       baseURL: this.appConfig.apiEndPoint,
@@ -190,9 +194,7 @@ export class ApiService {
       username,
       otp,
     };
-
     const result = await this.post(this.authUrls.verifyOtp, data, '');
-
     return result.data;
   }
 
@@ -1087,8 +1089,16 @@ export class ApiService {
     if (query) {
       url += this.generateQueryString(query);
     }
-    // console.log('url', url)
-    return await this.axiosCaller.get(url, this.getBearerHeader());
+    try {
+      return await this.axiosCaller.get(url, this.getBearerHeader());
+    } catch (error) {
+      const loi = JSON.parse(JSON.stringify(error)).status
+      if (loi === 403) {
+        this.auth.clearCache();
+        this.ser.showInfo('Hết thời hạn trong chương trình, đề nghị đăng nhập lại!');
+        this.router.navigate(['login']);
+      }
+    }
   }
 
   /**

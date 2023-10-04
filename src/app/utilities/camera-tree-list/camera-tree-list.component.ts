@@ -116,7 +116,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     private api: ApiService,
     private ser: ShareDataService,
     // private cameraStatus: CamStatusManagerService,
-    // private globalApp: AppConfigService,
+    private globalApp: AppConfigService,
     private auth: AuthService,
     private fb: FormBuilder,
     // private router: Router,
@@ -160,10 +160,10 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       this.live = d;
       setTimeout(() => {
         this.getCamToState(this.cameraGroups, this.live)
-      }, 500);
+      }, 200);
 
       // }
-      console.log('live on init', this.cameraGroups)
+      // console.log('live on init', this.cameraGroups)
     })
   }
   ngDoCheck() {
@@ -180,7 +180,13 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     const result = await this.api.getAll_Cameras();
     //  console.log('result', this.live);
     if (result.code === 1) {
-      let tam = result.data.filter(cam => cam.serverId == 'Corev2')
+      let tam = result.data.filter(cam => cam.serverId == 'Corev2');
+      //  console.log('tam', tam);
+      // if (!this.globalApp.isApp) {
+      //   tam = this.filterCamera(tam);
+      // }
+
+      //  console.log('tam', tam);
       let cameras: any = []; //= result.data;
       //  setTimeout(() => {
       this.convertCameras(tam);
@@ -196,8 +202,10 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
           expanded: false,
         });
       });
-
+      // setTimeout(() => {
       this.getCamToState(this.cameraGroups, true);
+      // }, 200);
+
       console.log('data', this.cameraGroups);
     }
 
@@ -256,7 +264,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   onDrag(event: any, camera: any) {
     //const test = this.cameraName.filter(d => d.cameraId == camera.cameraId)
     // const tam = this.getCameraShow(camera);
-    //  console.log('input ', tam);
+    // console.log('input ', camera);
     event.dataTransfer.setData('item', JSON.stringify(camera));
     event.dataTransfer.effectAllowed = 'copyMove';
   }
@@ -385,7 +393,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     }
   }
   showCameraModal(camera: any) {
-    console.log('cct', camera);
+    //  console.log('cct', camera);
     this.selectedCamera = camera;
     let tam = {
       title: 'Chọn',
@@ -822,8 +830,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       if (result.data) {
         console.log('kết quả group ', this.cameraGroups);
         this.cameraGroups[0].cameras.forEach(l => {
-          // result.data.forEach(m => {
-
           l.input.forEach(m => {
             if (m.profileID === result.data[0].profileID) {
               m.service = result.data[0].service;
@@ -831,9 +837,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
           })
           // })
         })
-        // this.getAllCamera();
       }
-      console.log('kết quả group sau', this.cameraGroups);
     })
   }
   addService(luongCam: any) {
@@ -859,8 +863,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     return luongCam;
   }
   getCameraShow(item: any) {
-    // const luongCam: any = item;
-    //  let tam: boolean = false;
     let profileIDToKeep = null;
     //  console.log(item.input);
     item.input.forEach(t => {
@@ -906,8 +908,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     return item;
   }
   getCamToState(luong: any, state: boolean) {
-    console.log('status:', state)
-
+    // console.log('status:', state)
     luong.forEach(c => {
       c.cameras.forEach(item => {
         let count: number = 0;
@@ -948,5 +949,21 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       })
     })
     return luong;
+  }
+  filterCamera(cam: any) {
+    cam.forEach(d => {
+      d.profileList.forEach(e => {
+        const newOutput = [];
+        e.output.forEach(f => {
+          if (f.hls?.config.codec == 'H264')
+            newOutput.push({ 'hls': f.hls });
+          if (f.file?.config.codec == 'H264')
+            newOutput.push({ 'file': f.file });
+        })
+        e.output = newOutput;
+      })
+    })
+    console.log('xyz', cam)
+    return cam;
   }
 }

@@ -93,6 +93,7 @@ export class Camera2Component implements OnInit {
   inputStream: boolean = false;
   outputStream: boolean = false;
   streamUpdate: any = [];
+  streamCom: any = [];
 
   inputArr: any = [];
   coreVer: number;
@@ -387,10 +388,8 @@ export class Camera2Component implements OnInit {
                   rate: o.file.config.rate,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
                   size: o.file.config.size,
                   type: o.file.config.type,
-                  // outputNum: 1
                   outputNum: index + 1
                 },
-                //link: arrService.link
               })
             }
             //}
@@ -400,7 +399,7 @@ export class Camera2Component implements OnInit {
                 service: 'rtsp',
                 config: {
                   size: o.rtsp.config.size,
-                  codec: o.rtsp.config.size,
+                  codec: o.rtsp.config.codec,
                   outputNum: index + 1
                 }
               })
@@ -427,8 +426,6 @@ export class Camera2Component implements OnInit {
             }
 
           })
-          // delete d.profileID;
-          // d.note.num = idx + 1;
           this.streamUpdate.push({
             codec: d.codec,
             note: d.note,
@@ -437,8 +434,6 @@ export class Camera2Component implements OnInit {
           });
         })
         body.input = this.streamUpdate;
-        //this.streamCamera
-        //console.log('body in')
         res = await this.api.create_Camera(body);
         console.log(res)
         if (res.code == 1) {
@@ -453,43 +448,54 @@ export class Camera2Component implements OnInit {
         }
       }
       else {
+        // this.streamCom = [];
+
+        // if (this.streamCamera.length > 0) {
+        //   this.streamCamera.forEach(d => {
+        //     this.streamCom.push(d);
+        //   })
+        // }
+        // const streamDel = this.findStreamInData(this.streamCamera, this.content.data);
+        // console.log('streamDel', streamDel);
+        // if (streamDel.length > 0) {
+        //   streamDel.forEach(e => {
+        //     const aT = this.getItemDelete(e);
+        //     this.streamCom.push(e);
+        //   })
+        // }
+        // console.log('CHUNG', this.streamCom);
         body.brand = this.signUpForm.controls.chungloai.value
         this.streamCamera.forEach((d, index) => {
           let arrTam = [];
           d.output.forEach((l, idx) => {
             const key = Object.keys(l);
             arrTam.push(key[0]);
-            if (l.hls?.enable == 1)
-              l.hls.outputNum = 1;
-            if (l.file?.enable == 1)
-              l.file.outputNum = 1;
-            if (l.rtsp?.enable == 1)
-              l.rtsp.outputNum = 1;
-            if (l.ws?.enable == 1)
-              l.ws.outputNum = 1;
+            switch (key[0]) {
+              case 'hls':
+                l.hls.outputNum = 1;
+                break;
+              case 'file':
+                l.file.outputNum = 1;
+                break;
+              case 'rtsp':
+                l.rtsp.outputNum = 1;
+                break;
+              case 'rtmp':
+                l.rtmp.outputNum = 1;
+                break;
+              case 'ws':
+                l.ws.outputNum = 1;
+                break;
+            }
+            // if (l.hls?.enable == 1)
+            //   l.hls.outputNum = 1;
+            // if (l.file?.enable == 1)
+            //   l.file.outputNum = 1;
+            // if (l.rtsp?.enable == 1)
+            //   l.rtsp.outputNum = 1;
+            // if (l.ws?.enable == 1)
+            //   l.ws.outputNum = 1;
           })
-          // const difference = dichvu.filter(x => !arrTam.includes(x));
-          // if (difference.length > 0) {
-          //   difference.forEach(e => {
-          //     switch (e) {
-          //       case 'hls':
-          //         d.output.push({ hls: { 'enable': 0 } });
-          //         break;
-          //       case 'file':
-          //         d.output.push({ file: { 'enable': 0 } });
-          //         break;
-          //       case 'rtsp':
-          //         d.output.push({ rtsp: { 'enable': 0 } });
-          //         break;
-          //       case 'ws':
-          //         d.output.push({ ws: { 'enable': 0 } });
-          //         break;
-          //       case 'rtmp':
-          //         d.output.push({ rtmp: { 'enable': 0 } });
-          //         break;
-          //     }
-          //   })
-          // }
           const temp = {
             Note: d.note == undefined ? JSON.stringify(index + 1) : JSON.stringify(d.note),
             SourceCodec: d.codec,
@@ -499,7 +505,6 @@ export class Camera2Component implements OnInit {
           }
           this.streamUpdate.push(temp);
         })
-
         body.profileList = this.streamUpdate;
         res = await this.api.updateCameraV2(body);
         if (res.code == 1) {
@@ -841,10 +846,20 @@ export class Camera2Component implements OnInit {
             break;
           case XacnhanComponent:
             if (tam) {
-              console.log(s.note.num)
+              console.log(s, this.content.data);
               const idx = this.streamCamera.findIndex(luong => luong.note.num === s.note.num);
               if (idx > -1)
                 this.streamCamera.splice(idx, 1);
+              // if (this.content.data.length > 0) {
+              // let k = s.filter(v => v.outputID !== undefined);
+              // console.log('h', k);
+              // let resfile = this.getItemDelete(this.content.data.input[idx], 'file');
+              // console.log('resfile', resfile);
+              // if (Object.keys(resfile).length !== 0) {
+              // console.log("No properties");
+              // body.input[0].output.push(this.convertFormatToInsert(resfile, 'file', this.content.data));
+              // }
+              // }
             }
             break;
           case CammeraChinhComponent:
@@ -946,6 +961,8 @@ export class Camera2Component implements OnInit {
           d.service.push({ numOut: idx + 1, dichvu: 'rtsp' });
         if (o.ws?.enable == 1)
           d.service.push({ numOut: idx + 1, dichvu: 'ws' });
+        if (o.rtmp?.enable == 1)
+          d.service.push({ numOut: idx + 1, dichvu: 'rtmp' });
       })
 
     })
@@ -959,8 +976,6 @@ export class Camera2Component implements OnInit {
       const clrFilter = clrVerticalFilter[i].getElementsByTagName('button')[0];
       clrFilter.addEventListener('click', this.on_click.bind(this))
     }
-
-
   }
   on_click(e: any) {
     setTimeout(() => {
@@ -985,5 +1000,122 @@ export class Camera2Component implements OnInit {
       currentElement = this.getParentNode(currentElement)
     }
     return currentElement
+  }
+  getItemDelete(h: any) {
+    // let tam = {};
+    // let b:any = h.output;
+    // console.log('content', this.content.data);
+    for (let i = 0; i < h.output.length; ++i) {
+      const key = Object.keys(h.output[i]);
+      console.log('houtput', h.output[i], key);
+      // let output = this.content.data.output[i][`${key[0]}`];
+      let check = false;
+      switch (key[0]) {
+        case 'hls':
+          h.output[i].hls.enable = 0;
+          // h.output[i].hls.outputNum = 1;
+          break;
+        case 'file':
+          h.output[i].file.enable = 0;
+          // h.output[i].file.outputNum = 1;
+          break;
+        case 'rtsp':
+          h.output[i].rtsp.enable = 0;
+          // h.output[i].rtsp.outputNum = 1;
+          break;
+        case 'rtmp':
+          h.output[i].rtmp.enable = 0;
+          // h.output[i].rtmp.outputNum = 1;
+          break;
+        case 'ws':
+          h.output[i].ws.enable = 0;
+          // h.output[i].ws.outputNum = 1;
+          break;
+      }
+      // if(h.output[i]=='hls')
+      // {
+      //   h.output[i].hls.enable =0;
+      // }
+      // for (let x = 0; x < h.length; ++x) {
+      //   if (h[x].outputID != output.outputID) {
+      //     check = true; break;
+      //   }
+      // }
+      //   if (check) {
+      //     switch (dichvu) {
+      //       case 'hls':
+      //         tam = {
+      //           codec: output.config.codec,
+      //           enable: 0,
+      //           link: output.link,
+      //           outputID: output.outputID,
+      //           outputNum: output.outputNum,
+      //           profileID: this.content.data.profileID
+      //         }
+      //         break;
+      //       case 'file':
+      //         tam = {
+      //           file: {
+      //             enable: 0,
+      //             outputID: output.outputID,
+      //             outputNum: output.outputNum,
+      //             codec: output.config.codec,
+      //             interval: output.config.interval,           // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
+      //             rate: output.config.rate,//output.rate,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
+      //             size: output.config.size,// output.size,
+      //             type: output.config.type,
+      //             profileID: this.content.data.profileID
+      //           }
+      //         }
+      //         break;
+      //       case 'rtsp':
+      //         tam = {
+      //           rtsp: {
+      //             enable: 0,
+      //             outputID: output.outputID,
+      //             outputNum: output.outputNum,
+      //             size: output.config.size,//output.size,
+      //             codec: output.config.codec,
+      //             link: output.link,
+      //             profileID: this.content.data.profileID
+      //           }
+      //         }
+      //         break;
+      //       case 'ws':
+      //         tam = {
+      //           ws: {
+      //             enable: 0,
+      //             outputID: output.outputID,
+      //             outputNum: output.outputNum,
+      //             codec: output.config.codec,
+      //             size: output.config.size,//output.size,
+      //             link: output.link,
+      //             profileID: this.content.data.profileID
+      //           }
+      //         }
+      //         break;
+      //       case 'rtmp':
+      //         tam = {
+      //           rtmp: {
+      //             enable: 0,
+      //             outputID: output.outputID,
+      //             outputNum: output.outputNum,
+      //             codec: output.config.codec,
+      //             size: output.config.size,//output.size,
+      //             link: output.link,
+      //             profileID: this.content.data.profileID
+      //           }
+      //         }
+      //         break;
+      //     }
+      //   }
+      // }
+    }
+    return h;
+  }
+  findStreamInData(arr: any, data: any) {
+    const tam: any = data.input.filter(d => d.profileID !== arr.profileID)
+    console.log('filter', tam);
+    return tam;
   }
 }

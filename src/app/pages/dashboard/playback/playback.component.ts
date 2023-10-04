@@ -357,8 +357,11 @@ export class PlaybackComponent implements OnInit {
     ev.preventDefault();
     let item = JSON.parse(ev.dataTransfer.getData("item"));
     const t = this.selectedService(item);
-    item = item.input[t.b];
-    this.checkAndAddPlayer(item, target.idx, t.e);
+    if (t.e !== undefined) {
+      item = item.input[t.b];
+      this.checkAndAddPlayer(item, target.idx, t.e);
+    } else
+      this.ser.showWarn('Camera chưa ghi file!');
 
   }
   selectedService(s: any) {
@@ -370,11 +373,15 @@ export class PlaybackComponent implements OnInit {
       a = d.service.findIndex(s => s.selected === true && s.locked == false);
       if (a > -1) {
         b = idx;
-        c = d.service[idx].dichvu;
+        //  c = d.service[idx].dichvu;
         e = d.service.filter(s => s.selected === true && s.locked == false);
       }
     })
-    return { a: a, b: b, c: c, e: e[0] };
+    // if (e == undefined) {
+
+    //   return { a: a, b: b, c: c, e: e  };
+    // } else
+    return { a: a, b: b, c: c, e: e == undefined ? e : e[0] };
   }
   async addItem(item, index, dv) {
     let Id = item.cameraId;

@@ -118,11 +118,13 @@ export class CapnhatDonviComponent implements OnInit {
       // this.donvi = 'false';
       this.toggleTwo = false;
       // if()
+
       this.content.prCode.forEach((d, idx) => {
         this.parentCode.push({ Value: idx, Text: d })
       })
-      this.selectedCode = this.parentCode[0].Text;
-      this.donviForm.controls.donviCha.setValue('');
+      // console.log(this.parentCode[0].Text)
+      // this.selectedCode = this.parentCode[0].Text;
+      this.donviForm.controls.donviCha.setValue(this.parentCode[0].Text);
       this.donviForm.controls.maDonVi.setValue('');
       this.donviForm.controls.tenDonVi.setValue('');
       this.donviForm.controls.diachi.setValue('');
@@ -142,7 +144,7 @@ export class CapnhatDonviComponent implements OnInit {
       this.content.prCode.forEach((d, idx) => {
         this.parentCode.push({ Value: idx, Text: d })
       });
-      this.selectedCode = this.content.data.parentCode;
+      // this.selectedCode = this.content.data.parentCode;
       this.donviForm.controls.donviCha.setValue(this.content.data.parentCode);
       this.donviForm.controls.maDonVi.setValue(this.content.data.orgId);
       this.donviForm.controls.tenDonVi.setValue(this.content.data.orgDescription);
@@ -346,8 +348,8 @@ export class CapnhatDonviComponent implements OnInit {
       this.errVido = '';
   }
   selectOption(e) {
+    // console.log(e)
     this.selectedCode = e;
-
   }
   loadMarkerOrg(data: any) {
     var to = new this.MyCustomMarker();

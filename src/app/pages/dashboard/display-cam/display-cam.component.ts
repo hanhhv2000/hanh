@@ -292,15 +292,13 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
           this.saveFavorite(data);
         }
         else {
-          this.toast.info('Tên layout không được để trống !', 'Thông báo', {
-            tapToDismiss: true
-          })
+          this.ser.showInfo('Tên layout không được để trống !')
         }
       }
     });
   }
   async saveFavorite(favoritelist: any) {
-    console.log('data ', this.playerConfig);
+    console.log('dataSave ', this.playerConfig);
     let id = '';
     let str = '';
     if (favoritelist.Id === '') {
@@ -315,16 +313,11 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       const res = await this.api.createUpdateFavorite(id, favoritelist.Name, JSON.stringify(this.dashboard), JSON.stringify(this.playerConfig), this.options.maxCols, this.options.maxRows, 1);
       console.log(res);
       if (res.code === 1) {
-        this.toast.success(str + 'thành công!', 'Thông báo', {
-          tapToDismiss: true
-        });
-        //  this.trans_sig_pin(true);
+        this.ser.showSuccess(str + 'thành công!');
         this.ser.transferData('UpdateFavoriteLayoutComplete', true);
       }
       else
-        this.toast.info(str + 'không thành công!', 'Thông báo', {
-          tapToDismiss: true
-        });
+        this.ser.showWarn(str + 'không thành công!');
     }
     catch (err) {
       this.toast.error('Lỗi :' + err, 'Thông báo', {
@@ -776,9 +769,14 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.ser.showInfo('Đang chạy tuần tự, để thực hiện việc này vui lòng tắt chạy tuần tự !');
     } else {
       var item = JSON.parse(ev.dataTransfer.getData("item"));
+
       const t = this.selectedService(item);
-      this.dichvu = '0'; //dịch vụ HLS
-      this.addCameraId(item, target.idx, t);
+      console.log(t)
+      if (t.e !== undefined)
+        // this.dichvu = '0'; //dịch vụ HLS
+        this.addCameraId(item, target.idx, t);
+      else
+        this.ser.showWarn('Chưa chọn thông tin output!')
 
     }
   }
@@ -788,14 +786,16 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     let c: string;
     let e: any;
     s.input.forEach((d, idx) => {
-      a = d.service.findIndex(s => s.selected === true && s.locked == false);
+      a = d.service.findIndex(e => e.selected === true && e.locked == false);
+      // console.log('a', a)
       if (a > -1) {
         b = idx;
-        c = d.service[idx].dichvu;
-        e = d.service.filter(s => s.selected === true && s.locked == false);
+        // c = d.service[idx].dichvu;
+        e = d.service.filter(f => f.selected === true && f.locked == false);
       }
     })
-    return { a: a, b: b, c: c, e: e[0] };
+
+    return { a: a, b: b, c: c, e: e == undefined ? e : e[0] };
   }
   addCameraId(item, index, d) {
     this.option[index] = d.e.dichvu;
@@ -898,7 +898,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       videoName: item.cameraId,    //api/cameras/all?orgId=superorg
       isPlayback: false,  //false
       autoPlay: true,    //false
-      autoRestart: false, //false
+      autoRestart: true, //false
       service: s.dichvu.toUpperCase(),      //hls
       isPTZ: false,
       codec: optionsCam.codec,
@@ -935,19 +935,16 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       case 'rtmp':
         if (item.run_status === '2') {
           url_link = s.link;
-          codec = '';
+          codec = s.codec;
         }
         else
           infor = " Luồng rtmp chưa tốt, chọn dịch vụ khác!";
-
-        // }, 500);
-
         break;
       case 'ws':
 
         if (item.run_status === '2') {
           url_link = s.link;
-          codec = '';
+          codec = s.codec;
         }
         else
           infor = " Luồng ws chưa tốt, chọn dịch vụ khác!";

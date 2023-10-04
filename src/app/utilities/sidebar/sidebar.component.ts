@@ -54,10 +54,9 @@ export class SidebarComponent implements OnInit {
   style: string = '';
   async ngOnInit() {
 
-    await this.refreshLayout();
-    await this.refreshConfig();
-    // await this.refreshCamUrl();
-    await this.refreshCam();
+    this.refreshLayout();
+    this.refreshConfig();
+    this.refreshCam();
 
     this.subscription = this.ser.currentDetail.subscribe(message => this.ShareData = message);
   }
@@ -65,31 +64,23 @@ export class SidebarComponent implements OnInit {
     try {
       const res = await this.api.getAllMeta();
       if (res.code == 1 && res.data.length > 0) {
-        // this.responseData = res.data;
         this.camList = JSON.parse(res.data[1].metaValue);
         this.dashboardList = JSON.parse(res.data[0].metaValue);
         this.trans_sig_pin(true);
       }
-
-      //    console.log(this.dashboardList);
     }
     catch (err) {
       this.toast.error('Lỗi load data: ' + err, 'Lỗi', {
         tapToDismiss: true
       })
     }
-    //return this.responseData;
   }
   public async refreshConfig() {
     this.configList = await this.api.getAllCameras(false);
-    //  console.log(this.configList);
-    //return res.data;
   }
-  // public async refreshCamUrl() {
-  //   this.CamUrlList = await this.api.getStatusOfAllCameras();
-  // }
-  refreshCam() {
-    this.transferData = this.getcam_config(this.configList.data);
+
+  async refreshCam() {
+    this.transferData = await this.getcam_config(this.configList.data);
 
   }
   public getcam_config(api1: any): any {
@@ -108,7 +99,6 @@ export class SidebarComponent implements OnInit {
         this.Cam_Config.isPTZ = api1[i].ptz.enable == 0 ? false : true;
         this.camConfig.push(this.Cam_Config);
       }
-      // console.log(this.Cam_Config)
     }
     if (this.camConfig.length > 0) {
       this.trans_sig_pin(true);
@@ -156,23 +146,19 @@ export class SidebarComponent implements OnInit {
   get_opt_grid(file: string): any {
     if (this.dashboardList.length > 0) {
       for (let i = 0; i < this.dashboardList.length; i++) {
-        // console.log(this.dashboardList[i]);
         if (this.dashboardList[i].Style === file) {
           return this.dashboardList[i].Detail;
-          // break;
         }
       }
 
     }
   }
   openFile(ten: string, fileName: string, ele) {
-    //  this.ser.transferData('statusT', false);
     let new_data = new share_layoutConfigCam();
     let tam_playCof: any = [];
     let t: number = 0;
 
-    this.objLayout = this.get_opt_grid(fileName); //this.create_opt_camera(fileName);
-    //  console.log(this.objLayout);
+    this.objLayout = this.get_opt_grid(fileName);
     if (this.objLayout['dashboard'].length <= this.transferData.length) {
       t = this.objLayout['dashboard'].length;
     }
@@ -182,7 +168,6 @@ export class SidebarComponent implements OnInit {
     for (let i = 0; i < t; i++) {
       tam_playCof.push(this.transferData[i]);
     }
-    // new_data.playerConfig = [];// tam_playCof;
 
     new_data.cols = this.objLayout['maxCols'];
     new_data.rows = this.objLayout['maxRows'];
@@ -191,10 +176,6 @@ export class SidebarComponent implements OnInit {
     new_data.Id = fileName;
     new_data.Name = ten;
     this.shared.layoutConfigCam = new_data;
-    //  console.log(new_data);
-    // console.log(new_data.dashboard, new_data.playerConfig);
-    // console.log(this.shared.layoutConfigCam);
-    // this.ser.currentDetail.next(new_data);
     this.ser.transferData('Layout', new_data);
     this.ser.transferData('playersStatus', '');
 
@@ -207,7 +188,6 @@ export class SidebarComponent implements OnInit {
     this.ser.changeSig(new_sig);
 
   }
-
   ngOnDestroy() {
     if (this.subscription)
       this.subscription.unsubscribe();
@@ -239,116 +219,43 @@ export class SidebarComponent implements OnInit {
             tapToDismiss: true
           })
         }
-
-        /*
-        Login xong --> lưu lại object user từ api.
-        Khi update user --> cop userInfo ra biến tạm, điều chỉnh lại theo field của api update user. Sau đó stringtify chỉ porperty Userdata của userinfo.
-        Gọi api update user bằng biến tạm, ko dùng userinfo gốc.
-        */
-
-
       } else {
-        //  console.log(prev_userData);
         infor = { "data": this.data };
         this.save_layout(infor);
       }
     } else {
-      this.toast.info('Chưa chọn Camera Layout ! ', 'Thông báo', {
-        // timeOut: 3000,
-        tapToDismiss: true
-      })
+      this.ser.showInfo('Chưa chọn Camera Layout ! ')
     }
-
   }
   async save_layout(newUserData: any) {
     try {
       const { userId, name, phoneNumber, email, orgId, roleIds, birthday, status, } = this.auth.userInfo;
-
       const res = await this.api.createOrUpdateUser(userId, name, phoneNumber, email, orgId, roleIds, birthday, JSON.stringify(newUserData), status);
-      //  console.log(res.code, res.msg);
       if (res.code === 1) {
         this.auth.replaceUserDataInCache(newUserData);
         this.toast.success('Tạo Layout mới thành công!', 'Thông báo', {
           tapToDismiss: true
         });
         this.get_userData();
-        // setTimeout(() => {
-        //   this.trans_sig_pin(true);
-        // }, 1000);
       }
       else {
-        this.toast.info('Không tạo được layout !', 'Thông báo', {
-          tapToDismiss: true
-        });
+        this.ser.showInfo('Không tạo được layout ! ')
       }
-
-
-      //this.refreshSerrList();
     } catch (err) {
-      // console.log('Lỗi hệ thống')
-      //  this.toastrService.danger(err['error'], 'Thông báo', { duration: this.duration + 2000 })
-      this.toast.error('Lỗi :' + err, 'Lỗi', {
-        tapToDismiss: true
-      });
+      this.ser.showError('Lỗi :' + err);
     }
-
-    // console.log(chuoi)
-    // this.api.httpCall(this.camUrl + this.api.apiLists.tao_Layout, {}, chuoi, 'post').then(res => {
-    //   //console.log(res.data);
-    //   if (res !== null) {
-    //     this.toast.success('Tạo Layout mới thành công!', 'Thông báo', {
-    //       tapToDismiss: true
-    //     });
-    //   }
-    //   this.get_userData();
-    //   //this.refreshSerrList();
-    // }).catch(err => {
-    //   // console.log('Lỗi hệ thống')
-    //   //  this.toastrService.danger(err['error'], 'Thông báo', { duration: this.duration + 2000 })
-    //   this.toast.error('Lỗi :' + err, 'Lỗi', {
-    //     tapToDismiss: true
-    //   });
-    // });
   }
   scrollTo(className: string): void {
-
     const elementList = document.querySelectorAll('span' + className);
     const elementList_ = document.querySelectorAll("cds-icon");
     const element = elementList[0] as HTMLElement;
-    //console.log(elementList);
-    // console.log(elementList_);
-    // element.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-  // get_element(e) {
-  //   console.log(e)
-  // }
   treeNodeOnHover(e, id) {
-    // let tag = e.fromElement;
-    let t = e.target.className;// tag.classList.value;
-    // console.log(t);
-    let s = t.indexOf('ng-tns');
-    let str = t.substring(s);
-
-    let d = document.getElementsByTagName('SPAN')[0];
-    // console.log(d);
     let c = document.getElementById(id);
-    //  console.log(c);
-    // if (c.length > 0)
-    // c[0].setAttribute('style', 'visibility:visible');
     c.style.visibility = 'visible';
-
   }
   treeNodeOutHover(e, id) {
-    // let tag = e.fromElement;
-    let t = e.target.className;// tag.classList.value;
-    let s = t.indexOf('ng-tns');
-    let str = t.substring(s);
-
-    // let c = document.getElementsByClassName(str + ' ' + id);
     let c = document.getElementById(id);
     c.style.visibility = 'hidden';
-    //  console.log(c);
-    // if (c.length > 0)
-    //   c[0].setAttribute('style', 'visibility:hidden');
   }
 }

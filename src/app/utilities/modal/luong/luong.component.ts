@@ -107,7 +107,6 @@ export class LuongComponent implements OnInit {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(result => {
       const tam = result.data;
-      console.log('kqHls', tam);
     });
   }
   submit() {
@@ -117,10 +116,11 @@ export class LuongComponent implements OnInit {
     }
   }
   selectedCamera(d: any, status: boolean) {
-    console.log('select', d)
+    // console.log('select', d)
     d.input.forEach(i => {
       this.streamCamera.push(i);
     })
+    console.log('select', this.streamCamera)
     let chk: boolean = false;
     this.streamCamera.forEach((x, i) => {
       x.service.forEach((y, idx) => {
@@ -128,7 +128,6 @@ export class LuongComponent implements OnInit {
           chk = true;
           this.singleSelectedIN = this.streamCamera[i];
           this.singleSelected = this.streamCamera[i].service[idx];
-          console.log('y', y)
           return;
         }
       })
@@ -138,31 +137,24 @@ export class LuongComponent implements OnInit {
   }
   selectionChanged(e: any) {
     console.log('test', e)
-    this.streamCamera.forEach((t, idx) => {
-      const tam = t.service.findIndex(d => d.outputID === e.outputID);
-      if (tam > -1) {
-        //   console.log(tam);
-        this.convertSelectService(idx, tam);
-      }
-    })
-    // console.log(this.streamCamera);
+    if (e !== undefined) {
+      this.streamCamera.forEach((t, idx) => {
+        const tam = t.service.findIndex(d => d.outputID === e.outputID);
+        if (tam > -1) {
+          this.convertSelectService(idx, tam);
+        }
+      })
+    }
   }
   selectionChangedIN(e: any) {
     console.log('tam', e)
-    let test: boolean = true;
+    // let test: boolean = true;
     if (e !== undefined) {
       this.streamCamera.forEach((d, idx) => {
-        if (d.profileID === e.profileID) {
-          // this.singleSelected = d.service[idx];
-          // d.service[idx].selected = true;
-          console.log(d, e);
-          const filteredItems = d.service.filter(x => e.service.some(y => y.selected == x.selected && y.locked == x.locked));
-          const t = this.sosanh2Mang(d.service, e.service);
-          if (!t) {
-            this.singleSelected = d.service[idx];
-            d.service[idx].selected = true;
-            // console.log(t)
-          }
+        if (d.profileID !== e.profileID) {
+          this.singleSelected = e.service[0];
+          e.service[0].selected = true;
+
         }
         else {
           d.service.forEach(m => {

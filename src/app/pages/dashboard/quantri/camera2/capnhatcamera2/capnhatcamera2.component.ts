@@ -839,51 +839,41 @@ export class Capnhatcamera2Component implements OnInit {
             }
             break;
           case 'file':
-            // if (loai != undefined) {
             tam = {
               file: {
                 enable: 0,
                 outputID: output.outputID,
                 outputNum: output.outputNum,
-                // config: {
                 codec: output.config.codec,
                 interval: output.config.interval,           // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
                 rate: output.config.rate,//output.rate,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
                 size: output.config.size,// output.size,
                 type: output.config.type,
                 profileID: this.content.data.profileID
-                // },
               }
             }
             break;
-          //return tam
           case 'rtsp':
-            // if (loai != undefined) {
             tam = {
               rtsp: {
                 enable: 0,
                 outputID: output.outputID,
                 outputNum: output.outputNum,
-
                 size: output.config.size,//output.size,
                 codec: output.config.codec,
-                // },
                 link: output.link,
                 profileID: this.content.data.profileID
               }
             }
             break;
-          //  return tam
           case 'ws':
             tam = {
               ws: {
                 enable: 0,
                 outputID: output.outputID,
                 outputNum: output.outputNum,
-                // config: {
                 codec: output.config.codec,
                 size: output.config.size,//output.size,
-                // },
                 link: output.link,
                 profileID: this.content.data.profileID
               }
@@ -895,18 +885,14 @@ export class Capnhatcamera2Component implements OnInit {
                 enable: 0,
                 outputID: output.outputID,
                 outputNum: output.outputNum,
-                // config: {
                 codec: output.config.codec,
                 size: output.config.size,//output.size,
-                // },
                 link: output.link,
                 profileID: this.content.data.profileID
               }
             }
             break;
         }
-        // output.enable =0;
-        //  res.push(tam);
       }
     }
     // }
