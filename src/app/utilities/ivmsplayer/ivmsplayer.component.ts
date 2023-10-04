@@ -33,15 +33,15 @@ export class IvmsplayerComponent implements OnInit {
     restream: string,
     cutPicture: boolean
   };
-  @Input() mode: string;
-  @Input() modeLuong: any;
-  @Input() kieu: any;
-  @Input() kieuLuong: any;
-  statusModel: any = [];
-  statusLuong: any = [];
-  kieuDichVu: any = [];
-  lenArrSub: number;
-  a_sub: any = [];
+  // @Input() mode: string;
+  // @Input() modeLuong: any;
+  // @Input() kieu: any;
+  // @Input() kieuLuong: any;
+  // statusModel: any = [];
+  // statusLuong: any = [];
+  // kieuDichVu: any = [];
+  // lenArrSub: number;
+  // a_sub: any = [];
   //Extra Canvas Att for Drawing
   private canvasOverlay1
   private canvasOverlay2
@@ -391,31 +391,31 @@ export class IvmsplayerComponent implements OnInit {
   ngOnInit(): void {
     //this.arrSub = [];
     this.setDefaultInput();
-    if (this.kieu !== undefined) {
-      this.kieuDichVu = this.kieu;
-      // console.log('start: ' + this.mode, this.modeLuong);
-      switch (this.mode) {
-        case '1': this.statusModel = 1; break;
-        case '2': this.statusModel = 2; break;
-        case '3': this.statusModel = 3; break;
-        default: this.statusModel = 0; break;
-      }
-      switch (this.modeLuong) {
-        case '0':
-          this.statusLuong = 0;
-          break;
-        // case '2': this.statusModel = 2; break;
-        default: this.statusLuong = 1;
-          this.kieu.rtsp = false;
-          this.kieu.mjpeg = false;
-          this.kieu.ws = false;
-          this.statusModel = 0;
-          break;
-      }
-    }
-    if (this.config.restream !== undefined)
-      this.config.restream = this.config.restream == 'chinh' ? 'chính' : 'phụ';
-    console.log('dichvu:', this.statusModel);
+    // if (this.kieu !== undefined) {
+    //   this.kieuDichVu = this.kieu;
+    //   // console.log('start: ' + this.mode, this.modeLuong);
+    //   switch (this.mode) {
+    //     case '1': this.statusModel = 1; break;
+    //     case '2': this.statusModel = 2; break;
+    //     case '3': this.statusModel = 3; break;
+    //     default: this.statusModel = 0; break;
+    //   }
+    //   switch (this.modeLuong) {
+    //     case '0':
+    //       this.statusLuong = 0;
+    //       break;
+    //     // case '2': this.statusModel = 2; break;
+    //     default: this.statusLuong = 1;
+    //       this.kieu.rtsp = false;
+    //       this.kieu.mjpeg = false;
+    //       this.kieu.ws = false;
+    //       this.statusModel = 0;
+    //       break;
+    //   }
+    // }
+    // if (this.config.restream !== undefined)
+    //   this.config.restream = this.config.restream == 'chinh' ? 'chính' : 'phụ';
+    // console.log('dichvu:', this.statusModel);
     // console.log(this.kieu);
   }
   setDefaultInput() {
@@ -951,15 +951,14 @@ export class IvmsplayerComponent implements OnInit {
 
 
     //For Drawing Rec
-    if(this.config.cutPicture)
-    {
+    if (this.config.cutPicture) {
       this.canvasOverlay1 = document.getElementById(this.config.videoID + '_canvasOverlay1') as HTMLCanvasElement;
       this.canvasOverlay2 = document.getElementById(this.config.videoID + '_canvasOverlay2') as HTMLCanvasElement;
       this.canvasOverlay1.width = this.canvas.width;
       this.canvasOverlay1.height = this.canvas.height;
       this.canvasOverlay2.width = this.canvas.width;
       this.canvasOverlay2.height = this.canvas.height;
-  
+
       this.canvasCTX1 = this.canvasOverlay1.getContext("2d");
       this.canvasCTX2 = this.canvasOverlay2.getContext("2d");
       this.canvasCTX1.strokeStyle = "rgb(255, 153, 0)";
@@ -974,7 +973,7 @@ export class IvmsplayerComponent implements OnInit {
       this.prevStartX = 0;
       this.prevStartY = 0;
       this.prevWidth = 0;
-      this.prevHeight = 0;  
+      this.prevHeight = 0;
     }
 
     //ELEMENT SELECTORS
@@ -1029,14 +1028,14 @@ export class IvmsplayerComponent implements OnInit {
       }, randomNumber * 1000);
     }
     // console.log('arr :' + this.arrSub);
-    if (this.arrSub !== undefined) {
-      this.lenArrSub = this.arrSub.length - 1;
-      if (this.lenArrSub > 0) {
-        for (let i = 0; i < this.lenArrSub; ++i) {
-          this.currentRecList[i] = null;
-        }
-      }
-    }
+    // if (this.arrSub !== undefined) {
+    //   this.lenArrSub = this.arrSub.length - 1;
+    //   if (this.lenArrSub > 0) {
+    //     for (let i = 0; i < this.lenArrSub; ++i) {
+    //       this.currentRecList[i] = null;
+    //     }
+    //   }
+    // }
     // console.log(this.currentRecList);
   }
 
@@ -1559,44 +1558,44 @@ export class IvmsplayerComponent implements OnInit {
   //   this.luong = !this.luong;
   //   console.log(this.luong);
   // }
-  changeMode() {
-    // console.log(this.statusModel);
-    let tam: any;
-    switch (this.statusModel) {
-      case 1:
-        tam = 'rtsp';
-        break;
-      case 2:
-        tam = 'mjpeg';
-        break;
-      case 3:
-        tam = 'ws';
-        break;
-      default:
-        tam = 'hls'
-    }
-    this.dichVu.emit(tam);
+  // changeMode() {
+  //   // console.log(this.statusModel);
+  //   let tam: any;
+  //   switch (this.statusModel) {
+  //     case 1:
+  //       tam = 'rtsp';
+  //       break;
+  //     case 2:
+  //       tam = 'mjpeg';
+  //       break;
+  //     case 3:
+  //       tam = 'ws';
+  //       break;
+  //     default:
+  //       tam = 'hls'
+  //   }
+  //   this.dichVu.emit(tam);
 
-  }
-  changeStream() {
-    let tam: any;
-    // console.log(this.statusLuong);
-    switch (this.statusLuong) {
-      case 0:
-        tam = 'chinh';
-        this.kieu.mjpeg = this.kieuDichVu.mjpeg;
-        this.kieu.rtsp = this.kieuDichVu.rtsp;
-        break;
-      case 1:
-        tam = 'phu';
-        this.kieu.rtsp = false;
-        this.kieu.mjpeg = false;
-        this.statusModel = 0;
-        break;
-    }
-    //   console.log(tam);
-    this.stream.emit(tam);
-  }
+  // }
+  // changeStream() {
+  //   let tam: any;
+  //   // console.log(this.statusLuong);
+  //   switch (this.statusLuong) {
+  //     case 0:
+  //       tam = 'chinh';
+  //       this.kieu.mjpeg = this.kieuDichVu.mjpeg;
+  //       this.kieu.rtsp = this.kieuDichVu.rtsp;
+  //       break;
+  //     case 1:
+  //       tam = 'phu';
+  //       this.kieu.rtsp = false;
+  //       this.kieu.mjpeg = false;
+  //       this.statusModel = 0;
+  //       break;
+  //   }
+  //   //   console.log(tam);
+  //   this.stream.emit(tam);
+  // }
 
   // ngOnChanges(changes: SimpleChanges) {
   //   for (let property in changes) {
@@ -1614,19 +1613,19 @@ export class IvmsplayerComponent implements OnInit {
   //     }
   //   }
   // }
-  changeLuong(luong) {
-    switch (luong) {
-      case '0':
-        this.statusLuong = 0;
-        break;
-      // case '2': this.statusModel = 2; break;
-      default: this.statusLuong = 1;
-        this.kieu.rtsp = false;
-        this.kieu.mjpeg = false;
-        this.statusModel = 0;
-        break;
-    }
-  }
+  // changeLuong(luong) {
+  //   switch (luong) {
+  //     case '0':
+  //       this.statusLuong = 0;
+  //       break;
+  //     // case '2': this.statusModel = 2; break;
+  //     default: this.statusLuong = 1;
+  //       this.kieu.rtsp = false;
+  //       this.kieu.mjpeg = false;
+  //       this.statusModel = 0;
+  //       break;
+  //   }
+  // }
   chkItemOfArrNull(arr): boolean {
     for (let i = 0; i < arr.length; i++) {
       if (arr[i] === null)

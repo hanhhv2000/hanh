@@ -318,7 +318,7 @@
         </form>
         <label class="label label-info" (click)="onAdd()" style="cursor: pointer">Thêm luồng</label>
         <!-- <div class="limit-height"> -->
-        <clr-datagrid [clrDgLoading]="loading">
+        <clr-datagrid #clrVerticalNav [clrDgLoading]="loading">
             <clr-dg-column [clrDgField]="'note.num'" class="width--num">
                 <ng-container>
                     Num
@@ -338,9 +338,9 @@
                     <button class="action-item" (click)="onEdit(item)" style="font-size:12px;color:azure">
                         <clr-icon shape="note" class="is-highlight"></clr-icon>&nbsp;Sửa
                     </button>
-                    <button class="action-item" (click)="onDelete(item)" style="font-size:12px;color:azure">
+                    <!-- <button class="action-item" (click)="onDelete(item)" style="font-size:12px;color:azure">
                         <clr-icon shape="trash" class="is-error"></clr-icon>&nbsp;Xóa
-                    </button>
+                    </button> -->
                 </clr-dg-action-overflow>
                 <clr-dg-cell class="width--num"> {{ item.note.num }} </clr-dg-cell>
                 <clr-dg-cell class="width--rtspin"> {{ item.rtsp }} </clr-dg-cell>

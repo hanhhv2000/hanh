@@ -14,6 +14,7 @@ export class AppConfigService {
   isProd: boolean;
   isApp: boolean;
   coreVer: number;
+  link: string;
   load() {
     return new Promise((resolve, reject) => {
       const req = new XMLHttpRequest();
@@ -30,6 +31,7 @@ export class AppConfigService {
         this.isProd = config.isProd;
         this.isApp = config.isApp;
         this.coreVer = config.coreVer;
+        this.link = config.linkHLS;
         resolve(this);
       };
       req.send();

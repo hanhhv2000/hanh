@@ -15,6 +15,7 @@ export class LuongComponent implements OnInit {
   modal: boolean = true;
   shape: string;
   shapeTitle: string;
+  status: boolean;
   content: any = [];
   serviceHLS: any = [];
   serviceFile: any = [];
@@ -36,7 +37,7 @@ export class LuongComponent implements OnInit {
     this.shape = this.content.shape;
     this.getMeta();
     setTimeout(() => {
-      this.selectedCamera(this.content.data);
+      this.selectedCamera(this.content.data, this.content.status);
     }, 200);
   }
   async getMeta() {
@@ -101,15 +102,11 @@ export class LuongComponent implements OnInit {
     //  setTimeout(() => {
     this.openDialog(ChitietComponent, tam);
     // }, 500);
-
   }
   openDialog(t: any, s: any) {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(result => {
       const tam = result.data;
-      console.log('kqHls', tam);
-
-
     });
   }
   submit() {
@@ -118,11 +115,12 @@ export class LuongComponent implements OnInit {
       this.dialogRef.close({ data: this.streamCamera })
     }
   }
-  selectedCamera(d: any) {
-    console.log('select', d)
+  selectedCamera(d: any, status: boolean) {
+    // console.log('select', d)
     d.input.forEach(i => {
       this.streamCamera.push(i);
     })
+    console.log('select', this.streamCamera)
     let chk: boolean = false;
     this.streamCamera.forEach((x, i) => {
       x.service.forEach((y, idx) => {
@@ -133,40 +131,38 @@ export class LuongComponent implements OnInit {
           return;
         }
       })
-      if (!chk)
-        this.streamCamera[0].service[0].selected = true;
-      this.singleSelectedIN = this.streamCamera[0];
-      this.singleSelected = this.streamCamera[0].service[0];
     })
-    // console.log('selected', this.singleSelectedIN, this.singleSelected)
-    // this.streamCamera = this.showOutputNum(this.streamCamera);
-    // this.singleSelectedIN = this.streamCamera[0];
-    // this.singleSelected = this.streamCamera[0].service[0];
+
     this.loading = false;
   }
   selectionChanged(e: any) {
-    this.streamCamera.forEach((t, idx) => {
-      const tam = t.service.findIndex(d => d.outputID === e.outputID);
-      if (tam > -1) {
-        //   console.log(tam);
-        this.convertSelectService(idx, tam);
-      }
-    })
-    // console.log(this.streamCamera);
+    console.log('test', e)
+    if (e !== undefined) {
+      this.streamCamera.forEach((t, idx) => {
+        const tam = t.service.findIndex(d => d.outputID === e.outputID);
+        if (tam > -1) {
+          this.convertSelectService(idx, tam);
+        }
+      })
+    }
   }
   selectionChangedIN(e: any) {
-    console.log(e)
-    this.streamCamera.forEach((d, idx) => {
-      if (d.profileID === e.profileID) {
-        this.singleSelected = d.service[idx];
-        d.service[idx].selected = true;
-      }
-      else {
-        d.service.forEach(m => {
-          m.selected = false;
-        })
-      }
-    })
+    console.log('tam', e)
+    // let test: boolean = true;
+    if (e !== undefined) {
+      this.streamCamera.forEach((d, idx) => {
+        if (d.profileID !== e.profileID) {
+          this.singleSelected = e.service[0];
+          e.service[0].selected = true;
+
+        }
+        else {
+          d.service.forEach(m => {
+            m.selected = false;
+          })
+        }
+      })
+    }
     console.log('stream', this.streamCamera);
 
   }
@@ -205,6 +201,8 @@ export class LuongComponent implements OnInit {
     })
     return luongCam;
   }
-
+  sosanh2Mang(a, b): boolean {
+    return JSON.stringify(a) === JSON.stringify(b);
+  }
 
 }

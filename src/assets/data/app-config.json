@@ -8,5 +8,6 @@
   "primaryColor": "#FF6347",
   "isProd": false,
   "isApp": true,
-  "coreVer": 2
+  "coreVer": 2,
+  "linkHLS": "http://10.70.123.100:87"
 }

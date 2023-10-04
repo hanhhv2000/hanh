@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <title>iVMS</title>
-  <base href="http://10.70.123.100:8087">
+  <base href=".">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="stylesheet" href="assets/styles/roboto.css">
@@ -17,7 +17,6 @@
 
   <script defer="" type="module" src="assets/web-gl-render.js"></script>
   <script defer="" type="module" src="assets/wcjs-render.js"></script>
-  <script defer="" src="assets/socket.io.js"></script>
   <script defer="" src="assets/videojs.js"></script>
   <script defer="" src="assets/upclose.js"></script>
   <script type="text/javascript" src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js" integrity="sha256-WBkoXOwTeyKclOHuWtc+i2uENFpDZ9YPdf5Hf+D7ewM=" crossorigin=""></script>
@@ -109,6 +108,16 @@
 <body cds-text="body">
   <app-root></app-root>
   <!-- <app-root (dataResize)='onOffFullScreen($event);'></app-root> -->
-<script src="runtime.9067d937908db4aa76ae.js" defer></script><script src="polyfills.0061612c94acedd51a67.js" defer></script><script src="scripts.1e45ebcfd166952b08cc.js" defer></script><script src="main.2fbcf48bf803608e5d94.js" defer></script></body>
+
+  <script>
+    if (typeof (Worker) !== "undefined") {
+      if (typeof (w) == "undefined") {
+        window.socket_worker = new Worker("assets/socket-manager.worker.js");
+      }
+    } else {
+      console.log("Sorry! No Web Worker support.");
+    }
+  </script>
+<script src="runtime.a6c9485b156ad899fa3d.js" defer></script><script src="polyfills.0061612c94acedd51a67.js" defer></script><script src="scripts.1e45ebcfd166952b08cc.js" defer></script><script src="main.3751ff5bcecfc116b5c4.js" defer></script></body>
 
 </html>

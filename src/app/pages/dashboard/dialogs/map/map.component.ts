@@ -1,7 +1,9 @@
 import { Component, OnInit, Inject, ViewChildren, ElementRef, QueryList } from '@angular/core';
+import { GlobalStateService } from '@cds/core/internal';
 import { GridType, GridsterConfig, GridsterItem } from 'angular-gridster2';
 import { CLR_DIALOG_DATA, ClrDialogRef } from 'clr-dialog';
 import { ShareDataService } from 'src/app/pages/share-data.service';
+import { AppConfigService } from 'src/app/services/app-config.service';
 
 
 @Component({
@@ -55,23 +57,21 @@ export class MapComponent implements OnInit {
     maxRows: this.row,
     // compactType: 'none'
   };
-  constructor(@Inject(CLR_DIALOG_DATA) public data, public dialogRef: ClrDialogRef<MapComponent>, private ser: ShareDataService) {
+  constructor(@Inject(CLR_DIALOG_DATA) public data, public dialogRef: ClrDialogRef<MapComponent>,
+    private ser: ShareDataService,
+    private linkHLS: AppConfigService) {
     this.content = data.content;
   }
 
   ngOnInit(): void {
     const temp = this.content.data;
-    //console.log(temp);
+    console.log('temp', temp);
     this.GridDefault();
-
-    // this.option[0] = 'hls';
-    this.modeluong = temp.subChannel ? '1' : '0';
-    this.dichvu = '0'; //dịch vụ HLS
-    this.addCameraId(temp, 0, 'hls');
-    //console.log(this.isMode(this.option[0], 0));
+    const tam = this.selectedService(temp);
+    this.addCameraId(temp, 0, tam);
     this.ten = temp.cameraDescription;
     this.address = temp.address;
-    this.services = temp.serviceIds.toString();
+    this.services = temp.serviceId;
     this.brand = temp.brand;
     this.title = 'Camera ' + temp.cameraId;
   }
@@ -106,137 +106,80 @@ export class MapComponent implements OnInit {
   ngAfterViewInit() {
     this.box = this.grdCam.first.nativeElement;
   }
-  addItemAll(item, d, index) {
+  addItemAll(item, d, index, s: any) {
     this.dataPlayer[index] = item;
-    this.checkModel(item, index);
+    // this.checkModel(item, index);
     setTimeout(() => {
-      this.addItem(item, index, d);
+      this.addItem(item, index, d, s);
     }, 300);
 
   }
   isMode(m: any, index) {
-    // console.log(m)
     if (m === 'hls') {
       if (this.modeHLS[index] === 'H264')
         return true;
       else
         return false;
-    } else if (m === 'mjpeg')
-      return false;
-    else if (m === 'rtsp')
+    } else
       return false;
   }
   addCameraId(item, index, d) {
-    this.luong[index] = item.subChannel ? true : false;
-    this.statusLuong[index] = this.luong[index] == true ? 'phu' : 'chinh';
-    this.option[index] = d;
-    this.statusModel[index] = d;
-    if (d == 'hls')
-      this.modeHLS[index] = this.checkMode('hls', item);
+    this.option[index] = d.e.dichvu;
+    if (d.e.dichvu == 'hls')
+      this.modeHLS[index] = this.checkMode(d, item);
     else
-      this.modeHLS[index] = d;
-    console.log('mode', this.modeHLS[index]);
-    this.addItemAll(item, this.option[index], index);
-    // this.ccid.listOfCurrentCCID.push(item.cameraId);
+      this.modeHLS[index] = d.e.dichvu;
+    this.addItemAll(item, this.option[index], index, d);
     setTimeout(() => {
       this.refreshBtnResize(item.cameraId);
     }, 300);
     // }
   }
-  chonLuong(item, index, model) {
+  selectedService(s: any) {
+    let a: number;
+    let b: number;
+    let c: string;
+    let e: any;
+    s.input.forEach((d, idx) => {
+      a = d.service.findIndex(s => s.selected === true && s.locked == false);
+
+      if (a > -1) {
+        b = idx;
+        c = d.service[idx].dichvu;
+        e = d.service.filter(s => s.selected === true && s.locked == false);
+      }
+    })
+    return { a: a, b: b, c: c, e: e[0] };
+  }
+  chonLuong(item, index, model, s: any) {
     let url_link: string = '';
     let codec: string = '';
     let luongCamera: string = '';
     let infor: string = '';
+    if (item.run_status == '2') {
 
-    switch (model) {
-      case 'hls':
-        this.dichvu = '0';
-        if (this.modeluong == '1') {
-          luongCamera = 'phu';
-          if (this.modeHLS[index] == 'H264') {
-            if (item.subChannel.output.hls.status == 1) {
-              url_link = item.subChannel.output.hls.link;
-              codec = item.subChannel.output.hls.config.codec;
-            } else {
-              infor = " Luồng phụ chưa tốt, chọn luồng khác!"; //this.ser.showInfo("Luồng phụ camera: " + item.cameraId + " chưa tốt, chọn luồng khác!");
-            }
-          } else {
-            if (item.output.hls.status == 1) {
-              url_link = item.output.hls.link;
-              codec = item.output.hls.config.codec;
-            }
-          }
-        }
-        else {
-          luongCamera = 'chinh';
-          if (item.output.hls.status == 1) {
-            url_link = item.output.hls.link;
-            codec = item.output.hls.config.codec;
-          }
-          else {
-            infor = " Luồng hls chưa tốt, chọn dịch vụ khác!";
-          }
-        }
-        break;
-      case 'rtsp':
-        luongCamera = 'chinh';
-        this.dichvu = '1';
-        if (item.output.rtsp.status === 1) {
-          url_link = item.output.rtsp.link;
-          codec = item.output.rtsp.config.codec;
-        }
-        else {
-          infor = " Luồng rtsp chưa tốt, chọn dịch vụ khác!";
-        }
-        break;
-      case 'mjpeg':
-        ///  console.log('aaaaaa', this.dichvu);
-
-        if (this.modeluong === '1') {
-          luongCamera = 'phu';
-          if (item.subChannel.output.mjpeg.status === 1) {
-            url_link = item.subChannel.output.mjpeg.link;
-            codec = '';
-          }
-          else
-            infor = " Luồng mjpeg chưa tốt, chọn dịch vụ khác!";
-        } else {
-          luongCamera = 'chinh';
-          if (item.output.mjpeg.status === 1) {
-            url_link = item.output.mjpeg.link;
-            codec = '';
-          }
-          else
-            infor = " Luồng mjpeg chưa tốt, chọn dịch vụ khác!";
-        }
-        // setTimeout(() => {
-        this.dichvu = '2';
-        // }, 500);
-
-        break;
-      case 'ws':
-        this.dichvu = '3';
-        // console.log('aaaaaa', this.dichvu)
-        if (this.modeluong === '1') {
-          luongCamera = 'phu';
-          if (item.subChannel.output.ws.status == 1) {
-            url_link = item.subChannel.output.ws.link;
-            codec = '';
-          }
-          else
-            infor = " Luồng ws chưa tốt, chọn dịch vụ khác!";
-        } else {
-          luongCamera = 'chinh';
-          if (item.output.ws.status == 1) {
-            url_link = item.output.ws.link;
-            codec = '';
-          }
-          else
-            infor = " Luồng ws chưa tốt, chọn dịch vụ khác!";
-        }
-        break;
+      switch (model) {
+        case 'hls':
+          url_link = this.linkHLS.link + s.e.link;
+          codec = s.e.codec;
+          break;
+        case 'rtsp':
+          url_link = s.e.link;
+          codec = s.e.codec;
+          break;
+        case 'rtmp':
+          url_link = s.e.link;
+          codec = s.e.codec;;
+          break;
+        case 'ws':
+          url_link = s.e.link;
+          codec = s.e.codec;
+          break;
+      }
     }
+    else
+      infor = " Luồng chưa tốt, chọn luồng khác!";
+
     return {
       url_link,
       codec,
@@ -254,7 +197,6 @@ export class MapComponent implements OnInit {
     return isNew;
   }
   onEventLuong(e, id) {
-    //console.log(e, id);
     switch (e) {
       case 'chinh':
         this.modeluong = '0';
@@ -266,9 +208,8 @@ export class MapComponent implements OnInit {
         break;
     }
   }
-  addItem(item, index, model) {
-    let optionsCam = this.chonLuong(item, index, model);
-    console.log(item);
+  addItem(item, index, model, s: any) {
+    let optionsCam = this.chonLuong(item, index, model, s);
     if (optionsCam.infor == '') {
       if (this.isNewItem(item) === true) {
         if (this.playerConfig[index] === '') {
@@ -306,27 +247,12 @@ export class MapComponent implements OnInit {
       this.addCameraId(data, idx, s);
     }, 200);
   }
-  addItemAllLuong(item, d, index) {
-    this.option[index] = d;
-    this.statusModel[index] = d;
-    if (d == 'hls')
-      this.modeHLS[index] = this.checkMode('hls', item);
-    else
-      this.modeHLS[index] = d;
 
-    // console.log(this.modeHLS[index])
-    this.dataPlayer[index] = item;
-    this.checkModel(item, index);
-    this.addItem(item, index, d);
-  }
   checkMode(mode, d: any) {
-    //  console.log(mode, d)
     let tam = '';
-    switch (mode) {
+    switch (mode.e.dichvu) {
       case 'hls':
-        if (d.output.hls.enable === 1) {
-          tam = d.output.hls.config.codec;
-        }
+        tam = mode.e.codec;
         break;
     }
     return tam;
@@ -351,8 +277,6 @@ export class MapComponent implements OnInit {
       tam = this.box.getElementsByClassName(t)[0];
       tam1 = this.box.getElementsByClassName(cameraId + '-player-zoom-btns');
       tam2 = this.box.getElementsByClassName(cameraId + '-player-codec-txt');
-      // console.log(tam.offsetHeight);
-      // console.log(tam1, tam.offsetHeight);
       if (tam.offsetHeight <= 105) {
         tam1[0].setAttribute('style', 'height:60%; width:20px; top:30%');
         tam2[0].setAttribute('style', 'top: 20%; font-size: 0.8em;');
@@ -379,11 +303,7 @@ export class MapComponent implements OnInit {
     }, 500);
   }
   rmClick(index) {
-    // console.log(this.playerConfig);
     if (index > -1) {
-      let tam = this.playerConfig[index];
-      // this.ccid.listOfCurrentCCID.splice(this.ccid.listOfCurrentCCID.indexOf(tam), 1);
-      // this.ccid.queueOfRestartingCCID[index] = '';
       this.playerConfig[index] = '';
       this.dataPlayer[index] = '';
       this.model[index] = '';
@@ -393,10 +313,9 @@ export class MapComponent implements OnInit {
       // this.dichvu = '0';
       this.ser.transferData('playersStatus', this.dataPlayer);
     }
-    //   console.log(this.dataPlayer);
   }
   ngOnDestroy() {
-    console.log('map clear')
+    console.log('map clear');
   }
   onChange(e) {
     console.log('map clear', e)

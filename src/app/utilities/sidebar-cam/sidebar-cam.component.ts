@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Input, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { ConfirmComponent } from '../confirm/confirm.component';
 import { share_layoutConfigCam, spiner_sig, userInformation } from 'src/app/pages/share-data';
 import { ShareDataService } from 'src/app/pages/share-data.service';
@@ -35,65 +35,60 @@ export class SidebarCamComponent implements OnInit {
     private auth: AuthService,
     private _clrDialogService: ClrDialogService) { }
   ngOnInit(): void {
-    if (this.username.length === 0)
-      this.refreshFavorite();
-    this.subscription = this.ser.subscribe('UpdateFavoriteLayoutComplete', data => {
-      //this.th = data;
-      console.log(data)
-      if (data) {
-        setTimeout(() => {
-          this.refreshFavorite();
-        }, 400);
+    // if (this.username.length === 0)
+    this.refreshFavorite();
 
-      }
-    })
   }
   openDialog(s: string) {
     const dialogRef = this._clrDialogService.open(XacnhanComponent, { data: { content: s } });
-    // Handle the dialog result
     dialogRef.afterClosed().subscribe(result => {
       this.dialogResult = result.data;
-      //  console.log(this.dialogResult);
       if (this.dialogResult) {
         this.del_record(this.tenLayout);
       }
     });
   }
   ngAfterViewInit() {
-
+    this.subscription = this.ser.subscribe('UpdateFavoriteLayoutComplete', data => {
+      console.log('dataray', data)
+      if (data) {
+        setTimeout(() => {
+          this.refreshFavorite();
+        }, 200);
+      }
+      console.log('username', this.username)
+    })
   }
   async refreshFavorite() {
     this.username = [];
-    return new Promise(async resolve => {
-      try {
-        const res = await this.api.getAllFavorites();
-        console.log(res)
-        if (res.code === 1 && res.data.length > 0) {
-          res.data.forEach(d => {
-            let tam = new share_layoutConfigCam();
-            tam.Id = d.favoriteId;
-            tam.Name = d.favoriteName;
-            tam.cols = d.maxCols;
-            tam.rows = d.maxRows;
-            tam.dashboard = this.checkisJson(d.dashboard) === false ? '' : JSON.parse(d.dashboard);
-            // tam.playerConfig = JSON.parse(d.playerConfig);
-            tam.playerConfig = this.checkisJson(d.playerConfig) === false ? '' : JSON.parse(d.playerConfig);
-            //  console.log(d.playerConfig);
-            this.username.push(tam);
-          })
-          //   console.log(this.username)
-          this.username.sort((a, b) => (a.Name > b.Name) ? 1 : ((b.Name > a.Name) ? -1 : 0));
+    // return new Promise(async resolve => {
+    try {
+      const res = await this.api.getAllFavorites();
+      //   console.log(res)
+      if (res.code === 1 && res.data.length > 0) {
+        res.data.forEach(d => {
+          let tam = new share_layoutConfigCam();
+          tam.Id = d.favoriteId;
+          tam.Name = d.favoriteName;
+          tam.cols = d.maxCols;
+          tam.rows = d.maxRows;
+          tam.dashboard = this.checkisJson(d.dashboard) === false ? '' : JSON.parse(d.dashboard);
+          tam.playerConfig = this.checkisJson(d.playerConfig) === false ? '' : JSON.parse(d.playerConfig);
+          this.username.push(tam);
+        })
+        // this.username.sort((a, b) => (a.Name.toUpperCase() > b.Name.toUpperCase()) ? 1 : ((b.Name.toUpperCase() > a.Name.toUpperCase()) ? -1 : 0));
 
-          resolve(true);
-        }
-      } catch (err) {
-        this.toast.error('Lỗi load data: ' + err, 'Lỗi', {
-          tapToDismiss: true
-        });
-        resolve(true);
+        // resolve(true);
       }
+    } catch (err) {
+      this.ser.showError('Lỗi load data')
+      // this.toast.error('Lỗi load data: ' + err, 'Lỗi', {
+      //   tapToDismiss: true
+      // });
+      // resolve(true);
+    }
 
-    });
+    // });
 
   }
   checkisJson(str): boolean {
@@ -125,10 +120,7 @@ export class SidebarCamComponent implements OnInit {
       let b = btn_group[i].firstElementChild.getElementsByTagName("BUTTON")[0];
       b.setAttribute('style', 'min-width:1.8rem;padding: 0px;border: none;outline: none;');
       b.addEventListener('click', this.onClickButton.bind(this));
-
     }
-
-
   }
   onClickButton(btn) {
     setTimeout(() => {
@@ -159,10 +151,10 @@ export class SidebarCamComponent implements OnInit {
         new_data.rows = layoutItem[i].rows;
         new_data.Id = id;
         new_data.Name = ten;
-        //console.log(new_data);
         break;
       }
     }
+    //console.log(new_data);
     this.ser.transferData('Layout', new_data);
     this.ser.transferData('playersStatus', '');
 
@@ -176,14 +168,10 @@ export class SidebarCamComponent implements OnInit {
     let c = document.getElementById('ng_' + Id);
     c.style.visibility = 'visible';
     const btn_group = document.getElementsByTagName("CLR-BUTTON-GROUP");
-    //  for (var i = 0; i < btn_group.length; i++) {
-    //  let a = btn_group[e].getElementsByTagName("CDS-ICON")[0];
-    //a.setAttribute('style', 'color : white');
     let b = btn_group[e].firstElementChild.getElementsByTagName("BUTTON")[0];
     b.setAttribute('style', 'min-width:1.8rem;padding: 0px;border: none;outline: none;');
     b.addEventListener('click', this.onClickButton.bind(this));
-    //console.log(b);
-    //  this.refreshbutton(e);
+
   }
   ListOutHover(e, Id) {
     // this.refreshbutton(e);
@@ -198,7 +186,6 @@ export class SidebarCamComponent implements OnInit {
     this.modalUpdate.open(ev);
   }
   deletelayout(s: string) {
-    // this.modal.openModal();
     this.openDialog('favorite layout : ' + s);
     this.tenLayout = s;
   }
@@ -224,33 +211,25 @@ export class SidebarCamComponent implements OnInit {
     // console.log(Id)
   }
   receiveChildData(e) {
-    // console.log(e);
-    //  console.log(this.tenLayout);
     if (e) {
       this.del_record(this.tenLayout);
     }
-
   }
   async del_record(LayoutName: string) {
     // let tam: boolean = false;
     try {
       const res = await this.api.deleteFavorite(LayoutName);
       if (res.code === 1) {
-        this.toast.success('Xóa thành công!', 'Thông báo', {
-          tapToDismiss: true
-        });
+        this.ser.showSuccess('Xóa thành công!');
         this.ser.transferData('DeleteFavoriteSuccess', true);
         this.username = [];
         setTimeout(() => {
           this.refreshFavorite();
-        }, 300);
+        }, 200);
 
       }
       else
-        this.toast.info('Xóa không thành công!', 'Thông báo', {
-          tapToDismiss: true
-        });
-
+        this.ser.showWarn('Xóa không thành công!');
     }
     catch (err) {
 
@@ -326,11 +305,7 @@ export class SidebarCamComponent implements OnInit {
       this.subscription.unsubscribe();
     }
   }
-  // onDrag(ev, id) {
-  //   ev.dataTransfer.setData("id", JSON.stringify(id));
-  //  
-  // console.log(ev, id, this.username);
-  // }
+
   Popup(data: any) {
     this.ser.loadExtraWindows(window, data);
   }

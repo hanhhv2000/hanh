@@ -32,14 +32,14 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     restream: string,
     cutPicture: boolean
   };
-  @Input() mode: string;
-  @Input() modeLuong: any;
-  @Input() kieu: any;
-  @Input() kieuLuong: boolean;
-  statusModel: any = [];
-  statusLuong: any = [];
-  kieuDichVu: any = [];
-  lenArrSub: number;
+  // @Input() mode: string;
+  // @Input() modeLuong: any;
+  // @Input() kieu: any;
+  // @Input() kieuLuong: boolean;
+  // statusModel: any = [];
+  // statusLuong: any = [];
+  // kieuDichVu: any = [];
+  // lenArrSub: number;
   option: number;
   //LIBRAY SETUP
   private canvas
@@ -1284,56 +1284,56 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     this.downloadVideo.emit(`${this.config.videoID}`);
   }
 
-  changeMode() {
-    let tam: any;
-    // console.log('statusModel:', this.option, e.target.value);
-    // let status = this.onMode(this.mode);
-    // console.log('statusModel:', status);
-    switch (this.statusModel) {
-      case '1':
-        tam = 'rtsp';
-        break;
-      case '2':
-        tam = 'mjpeg';
-        break;
-      case '3':
-        tam = 'ws';
-        break;
-      default:
-        tam = 'hls'
-    }
-    // console.log('tam:', tam);
-    this.dichVu.emit(tam);
-  }
-  changeStream() {
-    // let tam: any;
-    // switch (this.statusLuong) {
-    //   case 0:
-    //     tam = 'chinh';
-    //     break;
-    //   case 1:
-    //     tam = 'phu';
-    //     break;
-    // }
-    let tam: any;
-    // console.log(this.statusLuong);
-    switch (this.statusLuong) {
-      case 0:
-        tam = 'chinh';
-        this.kieu.mjpeg = this.kieuDichVu.mjpeg;
-        this.kieu.rtsp = this.kieuDichVu.rtsp;
-        break;
-      case 1:
-        tam = 'phu';
-        this.kieu.rtsp = false;
-        this.kieu.mjpeg = false;
-        this.statusModel = 0;
-        break;
-    }
-    //   console.log(tam);
-    this.stream.emit(tam);
-    // this.stream.emit(tam);
-  }
+  // changeMode() {
+  //   let tam: any;
+  //   // console.log('statusModel:', this.option, e.target.value);
+  //   // let status = this.onMode(this.mode);
+  //   // console.log('statusModel:', status);
+  //   switch (this.statusModel) {
+  //     case '1':
+  //       tam = 'rtsp';
+  //       break;
+  //     case '2':
+  //       tam = 'mjpeg';
+  //       break;
+  //     case '3':
+  //       tam = 'ws';
+  //       break;
+  //     default:
+  //       tam = 'hls'
+  //   }
+  //   // console.log('tam:', tam);
+  //   this.dichVu.emit(tam);
+  // }
+  // changeStream() {
+  // let tam: any;
+  // switch (this.statusLuong) {
+  //   case 0:
+  //     tam = 'chinh';
+  //     break;
+  //   case 1:
+  //     tam = 'phu';
+  //     break;
+  // }
+  //   let tam: any;
+  //   // console.log(this.statusLuong);
+  //   switch (this.statusLuong) {
+  //     case 0:
+  //       tam = 'chinh';
+  //       this.kieu.mjpeg = this.kieuDichVu.mjpeg;
+  //       this.kieu.rtsp = this.kieuDichVu.rtsp;
+  //       break;
+  //     case 1:
+  //       tam = 'phu';
+  //       this.kieu.rtsp = false;
+  //       this.kieu.mjpeg = false;
+  //       this.statusModel = 0;
+  //       break;
+  //   }
+  //   //   console.log(tam);
+  //   this.stream.emit(tam);
+  //   // this.stream.emit(tam);
+  // }
   videoFrameUpdate() {
     let tam = document.getElementById(this.config.videoID + '_html5_api');
     // console.log('Frame Updated:' + tam)
