@@ -465,7 +465,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   GridData(datashare: share_layoutConfigCam) {
     this.playerConfig = [];
-    console.log('data', datashare);
+    //  console.log('data', datashare);
     let tam;
     return new Promise((resolve, reject) => {
       try {
@@ -562,6 +562,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     // console.log(this.ccid.listOfCurrentCCID, this.ccid.queueOfRestartingCCID);
   }
   onShowPreset(datashare: share_layoutConfigCam) {
+
     this.playerConfig = [];
     let tam;
     this.options.maxCols = datashare.cols;
