@@ -1,4 +1,4 @@
-import { Component, OnInit, Inject } from '@angular/core';
+import { Component, OnInit, Inject, ElementRef, QueryList, ViewChildren, Renderer2 } from '@angular/core';
 import { CLR_DIALOG_DATA, ClrDialogRef, ClrDialogService } from 'clr-dialog';
 import { ChitietComponent } from './chitiet/chitiet.component';
 import { ApiService } from 'src/app/services/api.service';
@@ -10,6 +10,7 @@ import { CameraTreeListComponent } from '../../camera-tree-list/camera-tree-list
   styleUrls: ['./luong.component.css']
 })
 export class LuongComponent implements OnInit {
+  @ViewChildren('clrVerticalNav', { read: ElementRef }) verticalNavChildren!: QueryList<ElementRef>;
   loading: boolean = true;
   streamCamera: any = [];
   modal: boolean = true;
@@ -27,7 +28,8 @@ export class LuongComponent implements OnInit {
   RecordingResolutions: any = [];
   constructor(@Inject(CLR_DIALOG_DATA) public data,
     public dialogRef: ClrDialogRef<LuongComponent>,
-    private _clrDialogService: ClrDialogService,
+    private _clrDialogService: ClrDialogService, private elementRef: ElementRef,
+    private renderer: Renderer2,
     private api: ApiService) {
     this.content = data.content;
   }
@@ -163,7 +165,7 @@ export class LuongComponent implements OnInit {
         }
       })
     }
-    console.log('stream', this.streamCamera);
+    // console.log('stream', this.streamCamera);
 
   }
   convertSelectService(index, idx) {
@@ -203,6 +205,36 @@ export class LuongComponent implements OnInit {
   }
   sosanh2Mang(a, b): boolean {
     return JSON.stringify(a) === JSON.stringify(b);
+  }
+  ngAfterViewInit() {
+    const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
+    const clrVerticalFilter = clrVerticalNav.getElementsByTagName('clr-dg-filter');
+    for (let i = 0; i < clrVerticalFilter.length; i++) {
+      const clrFilter = clrVerticalFilter[i].getElementsByTagName('button')[0];
+      clrFilter.addEventListener('click', this.on_click.bind(this))
+    }
+  }
+  on_click(e: any) {
+    setTimeout(() => {
+      const bodyElement = this.getBodyElement(this.elementRef.nativeElement);
+      const tam = bodyElement.getElementsByClassName('datagrid-filter clr-popover-content ng-star-inserted');
+      if (tam.length > 0) {
+        const Vertical = tam[0].getElementsByTagName('input')[0];
+        Vertical.setAttribute("placeholder", "Lọc");
+        Vertical.setAttribute("aria-label", "Lọc");
+      }
+    }, 30);
+  }
+  getParentNode(node) {
+    return this.renderer.parentNode(node);
+  }
+
+  getBodyElement(element) {
+    let currentElement = element;
+    while (this.getParentNode(currentElement) && this.getParentNode(currentElement).nodeName != 'HTML') {
+      currentElement = this.getParentNode(currentElement)
+    }
+    return currentElement
   }
 
 }

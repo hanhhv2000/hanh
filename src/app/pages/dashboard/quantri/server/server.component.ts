@@ -15,6 +15,8 @@ import { CapnhatServerComponent } from './capnhat-server/capnhat-server.componen
 })
 export class ServerComponent implements OnInit {
   @ViewChildren('clrVerticalNav', { read: ElementRef }) verticalNavChildren!: QueryList<ElementRef>;
+  @ViewChildren('clrVerticalNav1', { read: ElementRef }) verticalNavChildren1!: QueryList<ElementRef>;
+  @ViewChildren('clrVerticalNav2', { read: ElementRef }) verticalNavChildren2!: QueryList<ElementRef>;
   data: any = [];
   dataFilter: any = [];
   loading: boolean = true;
@@ -69,7 +71,10 @@ export class ServerComponent implements OnInit {
     this.loading = false;
   }
   rowChange(e: any, id) {
-    //console.log(e, id)
+    console.log(e, id)
+    if (e) {
+      this.filterClrNav();
+    }
     this.dataFilter = [];
     if (e)
       this.data.forEach(d => {
@@ -188,17 +193,60 @@ export class ServerComponent implements OnInit {
       this.subscription.unsubscribe();
     }
   }
+  filterClrNav() {
+    const clrVerticalNav1 = this.verticalNavChildren1.first.nativeElement;
+    //  console.log(clrVerticalNav1)
+    const clrVerticalFilter1 = clrVerticalNav1.getElementsByTagName('clr-dg-filter');
+    for (let i = 0; i < clrVerticalFilter1.length; i++) {
+      const clrFilter1 = clrVerticalFilter1[i].getElementsByTagName('button')[0];
+      clrFilter1.addEventListener('click', this.on_click.bind(this))
+    }
+    // const clrVerticalNav2 = this.verticalNavChildren2.first.nativeElement;
+    // const clrVerticalFilter2 = clrVerticalNav2.getElementsByTagName('clr-dg-filter');
+    // for (let i = 0; i < clrVerticalFilter2.length; i++) {
+    //   const clrFilter2 = clrVerticalFilter2[i].getElementsByTagName('button')[0];
+    //   clrFilter2.addEventListener('click', this.on_click.bind(this))
+    // }
+  }
   ngAfterViewInit() {
     const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
     const clrVerticalFilter = clrVerticalNav.getElementsByTagName('clr-dg-filter');
+    // const clrtam = clrVerticalNav.getElementsByClassName('datagrid-expandable-caret');
+    // console.log(clrtam.firstElementChild)
+
+    // for (let i = 0; i < clrtam.length; i++) {
+    //   const clrtam1 = clrtam[i].getElementsByTagName('button');
+    //   console.log(clrtam1)
+    //   // clrtam1.addEventListener('click', this.onClick.bind(this))
+    // }
+    // clrtam.addEventListener('click', this.onClick.bind(this))
+
     for (let i = 0; i < clrVerticalFilter.length; i++) {
       const clrFilter = clrVerticalFilter[i].getElementsByTagName('button')[0];
       clrFilter.addEventListener('click', this.on_click.bind(this))
     }
+    // const clrVerticalNav1 = this.verticalNavChildren1;
+    //console.log(clrVerticalNav1)
+    // const clrVerticalFilter1 = clrVerticalNav1.getElementsByTagName('clr-dg-filter');
+    // for (let i = 0; i < clrVerticalFilter1.length; i++) {
+    //   const clrFilter1 = clrVerticalFilter1[i].getElementsByTagName('button')[0];
+    //   clrFilter1.addEventListener('click', this.on_click.bind(this))
+    // }
+
+    // const clrVerticalNav2 = this.verticalNavChildren2.first.nativeElement;
+    // const clrVerticalFilter2 = clrVerticalNav2.getElementsByTagName('clr-dg-filter');
+    // for (let i = 0; i < clrVerticalFilter2.length; i++) {
+    //   const clrFilter2 = clrVerticalFilter2[i].getElementsByTagName('button')[0];
+    //   clrFilter2.addEventListener('click', this.on_click.bind(this))
+    // }
+  }
+  onClick(e) {
+    console.log('e', e);
   }
   on_click(e: any) {
     setTimeout(() => {
       const bodyElement = this.getBodyElement(this.elementRef.nativeElement);
+      // console.log(bodyElement);
       const tam = bodyElement.getElementsByClassName('datagrid-filter clr-popover-content ng-star-inserted');
       if (tam.length > 0) {
         const Vertical = tam[0].getElementsByTagName('input')[0];

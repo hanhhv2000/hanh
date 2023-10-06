@@ -126,11 +126,14 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     // setTimeout(() => {
     //   this.cam = false;
     // }, 300);
-
-    this.preset_ = true;
-    this.layout_ = true;
-    this.cam = true;
-    this.hethong = false;
+    this.subscription = this.ser.subscribe('Bando', d => {
+      if (d) {
+        this.preset_ = true;
+        this.layout_ = true;
+        this.cam = false;
+        this.hethong = false;
+      }
+    })
     //this.loadLive = true;
   }
 

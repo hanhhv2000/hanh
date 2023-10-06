@@ -14,13 +14,13 @@
                         <option *ngFor="let item of VideoCodecs; let i = index" [value]="item.id">
                             {{item.value}}
                     </select>
+                    <clr-control-error *clrIfError="'required'">&nbsp;Chưa chọn HLS!</clr-control-error>
                 </clr-input-container>
 
                 <clr-input-container>
                     <label>&nbsp;Interval</label>
                     <input clrInput formControlName="interval" name="interval" type="number" />
-
-                    <clr-control-error *clrIfError="'maxlength'">Password Confirmation must match password
+                    <clr-control-error *clrIfError="'maxlength'">&nbsp;chọn số quá lớn
                     </clr-control-error>
                 </clr-input-container>
                 <clr-input-container>
@@ -29,6 +29,7 @@
                         <option *ngFor="let item of rateOutFile; let i = index" [value]="item.id">
                             {{item.value}}
                     </select>
+                    <clr-control-error *clrIfError="'required'">&nbsp;Chưa chọn khung hình!</clr-control-error>
                 </clr-input-container>
                 <clr-input-container>
                     <label for="sizeOutFile">&nbsp;Size</label>
@@ -36,6 +37,7 @@
                         <option *ngFor="let item of sizeOutFile; let i = index" [value]="item.id">
                             {{item.value}}
                     </select>
+                    <clr-control-error *clrIfError="'required'">&nbsp;Chưa chọn độ phân dải!</clr-control-error>
                 </clr-input-container>
                 <clr-input-container>
                     <label for="typeOutFile">&nbsp;Type</label>
@@ -43,7 +45,7 @@
                         <option *ngFor="let item of OptionsType; let i = index" [value]="item.id">
                             {{item.value}}
                     </select>
-
+                    <clr-control-error *clrIfError="'required'">&nbsp;Chưa chọn dạng file!</clr-control-error>
                 </clr-input-container>
             </div>
         </form>

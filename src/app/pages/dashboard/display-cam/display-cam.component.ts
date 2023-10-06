@@ -183,13 +183,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   public modalHitSequenceApp(): void {
     this.openDialogSequence();
   }
-  // arrLiveStreams: any = [
-  //   'rtsp://admin:Shtcam@123@14.161.44.44:554/cam/realmonitor?channel=1&subtype=0',
-  //   'rtsp://admin:Shtcam@123@14.161.44.44:554/cam/realmonitor?channel=3&subtype=0',
-  //   'rtsp://admin:Shtcam@123@14.161.44.44:554/cam/realmonitor?channel=4&subtype=0',
-  //   'rtsp://admin:Shtcam@123@14.161.44.44:554/cam/realmonitor?channel=6&subtype=0',
-  //   'rtsp://admin:Shtcam@123@14.161.44.44:554/cam/realmonitor?channel=7&subtype=0'
-  // ]
+
 
   ngOnInit() {
     window.display_cam_global_this = this;
@@ -772,7 +766,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       var item = JSON.parse(ev.dataTransfer.getData("item"));
 
       const t = this.selectedService(item);
-      console.log(t)
+      // console.log(t)
       if (t.e !== undefined)
         // this.dichvu = '0'; //dịch vụ HLS
         this.addCameraId(item, target.idx, t);
@@ -788,10 +782,8 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     let e: any;
     s.input.forEach((d, idx) => {
       a = d.service.findIndex(e => e.selected === true && e.locked == false);
-      // console.log('a', a)
       if (a > -1) {
         b = idx;
-        // c = d.service[idx].dichvu;
         e = d.service.filter(f => f.selected === true && f.locked == false);
       }
     })
@@ -804,8 +796,24 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.modeHLS[index] = this.checkMode('hls', d.e);
     else
       this.modeHLS[index] = d.e.dichvu;
-    this.addItem(item, index, d.e.dichvu, d.e);
-
+    if (this.locdataH264(d) == 2) {
+      this.ser.showInfo('Chuẩn luồng video này không play được trên Web!');
+    }
+    else
+      this.addItem(item, index, d.e.dichvu, d.e);
+  }
+  locdataH264(d) {
+    let tam: number = 0;
+    if (!this.globalConfig.isApp) {
+      if (d.e.dichvu == 'hls')
+        tam = d.e.codec == 'H264' ? 0 : 1;
+      else
+        tam = 2;
+    }
+    else {
+      tam = 1;
+    }
+    return tam
   }
 
   checkLuong(item: any) {
@@ -876,6 +884,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     // return this.dataPlayer[idx].ouput[service].enable;
   }
   addItem(item, index, model, s: any) {
+
     let optionsCam = this.chonLuong(item, index, model, s);
     if (optionsCam.infor == '') {
       if (this.isNewItem(item)) {

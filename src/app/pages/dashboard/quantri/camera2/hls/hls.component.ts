@@ -1,6 +1,8 @@
-import { Component, OnInit, Inject } from '@angular/core';
+import { Component, OnInit, Inject, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { ClrForm } from '@clr/angular';
 import { CLR_DIALOG_DATA, ClrDialogRef, ClrDialogService } from 'clr-dialog';
+import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 
 @Component({
@@ -9,13 +11,9 @@ import { ApiService } from 'src/app/services/api.service';
   styleUrls: ['./hls.component.css']
 })
 export class HlsComponent implements OnInit {
+  @ViewChild(ClrForm, { static: false }) clrForm: ClrForm;
   modal: boolean = true;
   content: any;
-  VideoOutputTypes: any = [];
-  RecordingFPSs: any = [];
-  RecordingResolutions: any = [];
-  MjpegResolutions: any = [];
-  RtspRestreamTypes: any = [];
   signUpForm: FormGroup;
   meta: any = [];
   VideoCodecs: any = [];
@@ -24,12 +22,12 @@ export class HlsComponent implements OnInit {
   title: string;
   shapeTitle: string;
   constructor(@Inject(CLR_DIALOG_DATA) public data, private fb: FormBuilder,
-    private _clrDialogService: ClrDialogService,
+    private ser: ShareDataService,
     private api: ApiService,
     public dialogRef: ClrDialogRef<HlsComponent>) {
     this.content = data.content;
     this.signUpForm = this.fb.group({
-      codecOutHLS: ['', []],
+      codecOutHLS: ['', [Validators.required]],
     });
   }
 
@@ -40,16 +38,12 @@ export class HlsComponent implements OnInit {
   GetInfo() {
     console.log(this.content);
     this.clearControls();
-    // this.signUpForm.controls.interval.setValue('300');
-    // this.signUpForm.controls.typeOutFile.setValue('mp4');
+
     if (this.content.data.length === 0) {
       this.title = this.content.title;
       this.shapeTitle = this.content.shapeTitle;
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
-      // this.quyen = '';
-      // this.options = 'http://';
-
     } else {
       this.title = this.content.title;
       this.shapeTitle = this.content.shapeTitle;
@@ -60,12 +54,7 @@ export class HlsComponent implements OnInit {
       setTimeout(() => {
         this.signUpForm.controls.codecOutHLS.setValue(this.content.data.codec == 'H264' ? 0 : 1)
       }, 200);
-      // setTimeout(() => {
-      //   this.selectedCamera(this.content.data);
-      // }, 300);
     }
-    //  this.getColorClass();
-
   }
   async getMeta() {
     try {
@@ -77,16 +66,16 @@ export class HlsComponent implements OnInit {
       this.meta.forEach(d => {
         if (d.metaId === 'VideoCodecs')
           tam.push(JSON.parse(d.metaValue))
-        else if (d.metaId === 'VideoOutputTypes')
-          this.VideoOutputTypes.push(JSON.parse(d.metaValue))
-        else if (d.metaId === 'RecordingFPSs')
-          this.RecordingFPSs.push(JSON.parse(d.metaValue))
-        else if (d.metaId === 'RecordingResolutions')
-          this.RecordingResolutions.push(JSON.parse(d.metaValue));
-        else if (d.metaId === 'MjpegResolutions')
-          this.MjpegResolutions.push(JSON.parse(d.metaValue));
-        else if (d.metaId === 'RtspRestreamTypes')
-          this.RtspRestreamTypes.push(JSON.parse(d.metaValue));
+        // else if (d.metaId === 'VideoOutputTypes')
+        //   this.VideoOutputTypes.push(JSON.parse(d.metaValue))
+        // else if (d.metaId === 'RecordingFPSs')
+        //   this.RecordingFPSs.push(JSON.parse(d.metaValue))
+        // else if (d.metaId === 'RecordingResolutions')
+        //   this.RecordingResolutions.push(JSON.parse(d.metaValue));
+        // else if (d.metaId === 'MjpegResolutions')
+        //   this.MjpegResolutions.push(JSON.parse(d.metaValue));
+        // else if (d.metaId === 'RtspRestreamTypes')
+        //   this.RtspRestreamTypes.push(JSON.parse(d.metaValue));
         else if (d.metaId === 'VideoBrands') {
           s = JSON.parse(d.metaValue);
         }
@@ -125,8 +114,18 @@ export class HlsComponent implements OnInit {
       index: this.content.data.index,
       link: this.content.data.link
     }
-    this.dialogRef.close({ data: tam });
-    this.modal = false;
+    const controls = this.signUpForm.controls;
+    this.clrForm.markAsTouched();
+    if (this.signUpForm.invalid) {
+      Object.keys(controls).forEach((controlName) =>
+        controls[controlName].markAsTouched()
+      );
+      this.ser.showInfo("Kiểm tra dữ liệu nhập!");
+      return false;
+    } else {
+      this.dialogRef.close({ data: tam });
+      this.modal = false;
+    }
   }
   clearControls() {
 

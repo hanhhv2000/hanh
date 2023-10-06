@@ -59,7 +59,7 @@
                         </clr-dg-detail-header> -->
                         <clr-dg-detail-body>
                             <!-- <div class="limit-height"> -->
-                            <clr-datagrid>
+                            <clr-datagrid #clrVerticalNav1>
                                 <clr-dg-column [clrDgField]="'serverId'" class="width--donvi">
                                     Mã server
                                 </clr-dg-column>
@@ -93,46 +93,39 @@
                                     <clr-dg-cell class="width--madv">{{i.wsPtzPublicPort}}</clr-dg-cell>
                                     <!--   <clr-dg-cell class="width--dvcha">{{i.roleDescription}}</clr-dg-cell> -->
                                 </clr-dg-row>
-                                <clr-dg-detail *clrIfDetail="let detail">
+                                <!-- <clr-dg-detail *clrIfDetail="let detail">
                                     <clr-dg-detail-header style="font-size:12px ;">Mã máy chủ :&nbsp; {{
                                         detail.serverId }} &nbsp;
                                     </clr-dg-detail-header>
                                     <clr-dg-detail-body>
                                         <div class="limit-height">
-                                            <clr-datagrid>
-                                                <!-- <clr-dg-column [clrDgField]="'idx'" class="width--stt">STT</clr-dg-column> -->
-                                                <clr-dg-column [clrDgField]="'orgId'" class="width--camid">Mã đơn vị
+                                            <clr-datagrid #clrVerticalNav2>
+                                               <clr-dg-column [clrDgField]="'orgId'" class="width--camid">Mã đơn vị
                                                 </clr-dg-column>
-                                                <!-- <clr-dg-column [clrDgField]="'cameraDescription'"
-                                                        class="width--tencam">Tên camera
-                                                    </clr-dg-column> -->
                                                 <clr-dg-placeholder>Không tìm thấy dữ liệu !</clr-dg-placeholder>
                                                 <clr-dg-row *clrDgItems="let i of detail.organizationList"
                                                     [clrDgItem]="i">
-                                                    <!-- <clr-dg-cell class="width--stt">{{i.idx}}</clr-dg-cell> -->
-                                                    <clr-dg-cell class="width--camid">{{i.orgId}}</clr-dg-cell>
-                                                    <!-- <clr-dg-cell class="width--tencam">{{i.cameraDescription}}
-                                                        </clr-dg-cell> -->
+                                                     <clr-dg-cell class="width--camid">{{i.orgId}}</clr-dg-cell>
                                                 </clr-dg-row>
                                                 <clr-dg-footer>
                                                     <clr-dg-pagination #pagination [clrDgPageSize]="10">
-                                                        <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Layout /
+                                                        <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">dòng /
                                                             trang
                                                         </clr-dg-page-size>
                                                         {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
-                                                        of {{pagination.totalItems}} Layouts
+                                                        của {{pagination.totalItems}} dòng
                                                     </clr-dg-pagination>
                                                 </clr-dg-footer>
                                             </clr-datagrid>
                                         </div>
                                     </clr-dg-detail-body>
-                                </clr-dg-detail>
+                                </clr-dg-detail> -->
                                 <clr-dg-footer>
                                     <clr-dg-pagination #pagination [clrDgPageSize]="10">
-                                        <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Layout / trang
+                                        <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">dòng / trang
                                         </clr-dg-page-size>
                                         {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
-                                        of {{pagination.totalItems}} Layouts
+                                        của {{pagination.totalItems}} dòng
                                     </clr-dg-pagination>
                                 </clr-dg-footer>
                             </clr-datagrid>
@@ -140,41 +133,12 @@
                         </clr-dg-detail-body>
                     </clr-dg-row-detail>
                 </clr-dg-row>
-                <!--<ng-template *ngIf="true" [(clrIfDetail)]="state" let-a (clrIfDetailChange)="onDetailOpen($event)">-->
-                <!-- <clr-dg-detail *clrIfDetail="let detail">
-                    <clr-dg-detail-header>Mã người dùng :&nbsp; {{ detail.username }} &nbsp;
-                    </clr-dg-detail-header>
-                    <clr-dg-detail-body>
-                        <div class="limit-height">
-                            <clr-datagrid>
-                                <clr-dg-column [clrDgField]="'idx'" class="width--madv">STT</clr-dg-column>
-                                <clr-dg-column [clrDgField]="'roleId'" class="width--tendv">Mã vai trò
-                                </clr-dg-column>
-                                <clr-dg-column [clrDgField]="'roleDescription'" class="width--dvcha">Tên vai trò
-                                </clr-dg-column>
-                                <clr-dg-placeholder>Không tìm thấy dữ liệu vai trò !</clr-dg-placeholder>
-                                <clr-dg-row *clrDgItems="let i of detail.roleId" [clrDgItem]="i">
-                                    <clr-dg-cell class="width--madv">{{i.idx}}</clr-dg-cell>
-                                    <clr-dg-cell class="width--tendv">{{i.roleId}}</clr-dg-cell>
-                                    <clr-dg-cell class="width--dvcha">{{i.roleDescription}}</clr-dg-cell>
-                                </clr-dg-row>
-                                <clr-dg-footer>
-                                    <clr-dg-pagination #pagination [clrDgPageSize]="10">
-                                        <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Layout / trang
-                                        </clr-dg-page-size>
-                                        {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
-                                        of {{pagination.totalItems}} Layouts
-                                    </clr-dg-pagination>
-                                </clr-dg-footer>
-                            </clr-datagrid>
-                        </div>
-                    </clr-dg-detail-body>
-                </clr-dg-detail> -->
+
                 <clr-dg-footer>
                     <clr-dg-pagination #pagination [clrDgPageSize]="10">
-                        <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Layout / trang</clr-dg-page-size>
+                        <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">dòng / trang</clr-dg-page-size>
                         {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
-                        of {{pagination.totalItems}} Layouts
+                        của {{pagination.totalItems}} dòng
                     </clr-dg-pagination>
                 </clr-dg-footer>
 

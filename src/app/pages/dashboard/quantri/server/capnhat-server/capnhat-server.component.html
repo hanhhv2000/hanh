@@ -118,8 +118,8 @@
             <div class="clr-col-6">
                 <label class="label label-info">Chọn đơn vị</label>
                 <div class="limit-height">
-                    <clr-datagrid [(clrDgSelected)]="selected" (clrDgSelectedChange)="selectionChanged($event)"
-                        class="datagrid-compact">
+                    <clr-datagrid #clrVerticalNav [(clrDgSelected)]="selected"
+                        (clrDgSelectedChange)="selectionChanged($event)" class="datagrid-compact">
                         <clr-dg-column [clrDgField]="'orgId'">Mã đơn vị</clr-dg-column>
                         <clr-dg-column [clrDgField]="'orgDescription'">Tên đơn vị</clr-dg-column>
                         <clr-dg-column [clrDgField]="'parentCode'">Đơn vị cha</clr-dg-column>
@@ -142,7 +142,7 @@
             <div class="clr-col-6">
                 <label class="label label-info">Đơn vị được chọn</label>
                 <div class="limit-height">
-                    <clr-datagrid class="datagrid-compact">
+                    <clr-datagrid #clrVerticalNav1 class="datagrid-compact">
                         <clr-dg-column [clrDgField]="'orgId'">Mã đơn vị</clr-dg-column>
                         <clr-dg-column [clrDgField]="'orgDescription'">Tên đơn vị</clr-dg-column>
                         <clr-dg-column [clrDgField]="'parentCode'">Đơn vị cha</clr-dg-column>

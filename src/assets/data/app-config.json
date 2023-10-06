@@ -7,7 +7,7 @@
   "customerName": "VNPT IT2",
   "primaryColor": "#FF6347",
   "isProd": false,
-  "isApp": true,
+  "isApp": false,
   "coreVer": 2,
   "linkHLS": "http://10.70.123.100:87"
 }

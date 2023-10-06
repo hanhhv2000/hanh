@@ -6,7 +6,7 @@
         </span>
     </div>
     <div class="modal-body">
-        <clr-datagrid [clrDgLoading]="loading" [clrDgSingleSelected]="singleSelectedIN"
+        <clr-datagrid #clrVerticalNav [clrDgLoading]="loading" [clrDgSingleSelected]="singleSelectedIN"
             (clrDgSingleSelectedChange)="selectionChangedIN($event)">
             <clr-dg-column [clrDgField]="'note.num'" class="width--num">
                 <ng-container>

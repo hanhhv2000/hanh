@@ -181,12 +181,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     //  console.log('result', this.live);
     if (result.code === 1) {
       let tam = result.data.filter(cam => cam.serverId == 'Corev2');
-      //  console.log('tam', tam);
-      // if (!this.globalApp.isApp) {
-      //   tam = this.filterCamera(tam);
-      // }
-
-      //  console.log('tam', tam);
       let cameras: any = []; //= result.data;
       //  setTimeout(() => {
       this.convertCameras(tam);
@@ -202,11 +196,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
           expanded: false,
         });
       });
-      // setTimeout(() => {
       this.getCamToState(this.cameraGroups, true);
-      // }, 200);
-
-      console.log('data', this.cameraGroups);
     }
 
   }

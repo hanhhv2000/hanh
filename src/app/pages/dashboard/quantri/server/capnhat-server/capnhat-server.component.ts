@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, Inject, OnInit, QueryList, Renderer2, ViewChild, ViewChildren } from '@angular/core';
 import { AbstractControl, FormBuilder, FormControl, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { ClrForm } from '@clr/angular';
 import { ClrDialogService, CLR_DIALOG_DATA, ClrDialogRef } from 'clr-dialog';
@@ -54,6 +54,8 @@ function customdomainValidator(domain: string): ValidatorFn {
 })
 export class CapnhatServerComponent implements OnInit {
   @ViewChild(ClrForm) frm: ClrForm;
+  @ViewChildren('clrVerticalNav', { read: ElementRef }) verticalNavChildren!: QueryList<ElementRef>;
+  @ViewChildren('clrVerticalNav1', { read: ElementRef }) verticalNavChildren1!: QueryList<ElementRef>;
   content: any;
   title = '';
   shapeTitle: string
@@ -81,7 +83,8 @@ export class CapnhatServerComponent implements OnInit {
   wsList: any = [];
   domainPort: any = [];
   constructor(private fb: FormBuilder, @Inject(CLR_DIALOG_DATA) public data,
-    private ser: ShareDataService, private api: ApiService,
+    private ser: ShareDataService, private api: ApiService, private elementRef: ElementRef,
+    private renderer: Renderer2,
     // private _clrDialogService: ClrDialogService,
     public dialogRef: ClrDialogRef<CapnhatServerComponent>) {
     this.content = data.content;
@@ -370,6 +373,42 @@ export class CapnhatServerComponent implements OnInit {
         group.setErrors(null);
       // console.log(hls);
     }
+  }
+  ngAfterViewInit() {
+    const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
+    const clrVerticalFilter = clrVerticalNav.getElementsByTagName('clr-dg-filter');
+    for (let i = 0; i < clrVerticalFilter.length; i++) {
+      const clrFilter = clrVerticalFilter[i].getElementsByTagName('button')[0];
+      clrFilter.addEventListener('click', this.on_click.bind(this))
+    }
+    const clrVerticalNav1 = this.verticalNavChildren1.first.nativeElement;
+    const clrVerticalFilter1 = clrVerticalNav1.getElementsByTagName('clr-dg-filter');
+    for (let i = 0; i < clrVerticalFilter1.length; i++) {
+      const clrFilter1 = clrVerticalFilter1[i].getElementsByTagName('button')[0];
+      clrFilter1.addEventListener('click', this.on_click.bind(this))
+    }
+  }
+  on_click(e: any) {
+    setTimeout(() => {
+      const bodyElement = this.getBodyElement(this.elementRef.nativeElement);
+      const tam = bodyElement.getElementsByClassName('datagrid-filter clr-popover-content ng-star-inserted');
+      if (tam.length > 0) {
+        const Vertical = tam[0].getElementsByTagName('input')[0];
+        Vertical.setAttribute("placeholder", "Lọc");
+        Vertical.setAttribute("aria-label", "Lọc");
+      }
+    }, 30);
+  }
+  getParentNode(node) {
+    return this.renderer.parentNode(node);
+  }
+
+  getBodyElement(element) {
+    let currentElement = element;
+    while (this.getParentNode(currentElement) && this.getParentNode(currentElement).nodeName != 'HTML') {
+      currentElement = this.getParentNode(currentElement)
+    }
+    return currentElement
   }
 
 }

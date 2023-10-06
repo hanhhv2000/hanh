@@ -2,7 +2,7 @@
     <div class="clr-col-6">
         <label class="label label-info">Chọn quyền</label>
         <div class="limit-height">
-            <clr-datagrid [clrDgSelected]="selected" (clrDgSelectedChange)="selectionChanged($event)">
+            <clr-datagrid #clrVerticalNav [clrDgSelected]="selected" (clrDgSelectedChange)="selectionChanged($event)">
                 <clr-dg-column [clrDgField]="'permissionId'" class="width--madv">Mã quyền
                 </clr-dg-column>
                 <clr-dg-column [clrDgField]="'permissionDescription'" class="width--tendv">Tên quyền
@@ -14,10 +14,10 @@
                 </clr-dg-row>
                 <clr-dg-footer>
                     <clr-dg-pagination #pagination [clrDgPageSize]="5">
-                        <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Items / trang
+                        <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">dòng / trang
                         </clr-dg-page-size>
                         {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
-                        of {{pagination.totalItems}} Items
+                        của {{pagination.totalItems}} dòng
                     </clr-dg-pagination>
                 </clr-dg-footer>
             </clr-datagrid>
@@ -26,7 +26,7 @@
     <div class="clr-col-6">
         <label class="label label-info">Quyền được chọn</label>
         <div class="limit-height">
-            <clr-datagrid>
+            <clr-datagrid #clrVerticalNav1>
                 <clr-dg-column [clrDgField]="'permissionId'" class="width--madv">
                     Mã quyền
 
@@ -41,10 +41,10 @@
                 </clr-dg-row>
                 <clr-dg-footer>
                     <clr-dg-pagination #pag [clrDgPageSize]="5">
-                        <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Items / trang
+                        <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">dòng / trang
                         </clr-dg-page-size>
                         {{pag.firstItem + 1}} - {{pag.lastItem + 1}}
-                        of {{pag.totalItems}} Items
+                        của {{pag.totalItems}} dòng
                     </clr-dg-pagination>
                 </clr-dg-footer>
             </clr-datagrid>

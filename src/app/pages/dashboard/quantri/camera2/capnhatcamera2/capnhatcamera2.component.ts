@@ -1,4 +1,4 @@
-import { Component, OnInit, Inject, ViewChild } from '@angular/core';
+import { Component, OnInit, Inject, ViewChild, ViewChildren, ElementRef, QueryList, Renderer2 } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CLR_DIALOG_DATA, ClrDialogRef, ClrDialogService } from 'clr-dialog';
 import { CapnhatCameraComponent } from '../../camera/capnhat-camera/capnhat-camera.component';
@@ -19,6 +19,12 @@ import { RtmpComponent } from '../rtmp/rtmp.component';
   styleUrls: ['./capnhatcamera2.component.css']
 })
 export class Capnhatcamera2Component implements OnInit {
+  @ViewChildren('clrVerticalNav', { read: ElementRef }) verticalNavChildren!: QueryList<ElementRef>;
+  @ViewChildren('clrVerticalNav1', { read: ElementRef }) verticalNavChildren1!: QueryList<ElementRef>;
+  @ViewChildren('clrVerticalNav2', { read: ElementRef }) verticalNavChildren2!: QueryList<ElementRef>;
+  @ViewChildren('clrVerticalNav3', { read: ElementRef }) verticalNavChildren3!: QueryList<ElementRef>;
+  @ViewChildren('clrVerticalNav4', { read: ElementRef }) verticalNavChildren4!: QueryList<ElementRef>;
+  @ViewChild(ClrForm, { static: false }) clrForm: ClrForm;
   modal: boolean = true;
   content: any;
   title: string = '';
@@ -31,15 +37,15 @@ export class Capnhatcamera2Component implements OnInit {
   VideoOutputTypes: any = [];
   RecordingFPSs: any = [];
   RecordingResolutions: any = [];
-  MjpegResolutions: any = [];
+  // MjpegResolutions: any = [];
   RtspRestreamTypes: any = [];
-  tamCodecOutPhu: any = [{ id: 0, value: 'None' }];
-  OptionsCodec: any = []
+  // tamCodecOutPhu: any = [{ id: 0, value: 'None' }];
+  // OptionsCodec: any = []
   VideoCodecs: any = [];
-  codec_Phu: any = [];
-  codecOutFile: any = [];
-  sizeOutMjpeg: any = [];
-  resOutRtsp: any = [];
+  // codec_Phu: any = [];
+  // codecOutFile: any = [];
+  // sizeOutMjpeg: any = [];
+  // resOutRtsp: any = [];
   bands: any = [];
   OptionsType: any = [{ id: 0, value: 'mp4' }];
   restreamHLS: any = [];
@@ -57,7 +63,7 @@ export class Capnhatcamera2Component implements OnInit {
   rtspDisable: boolean = false;
   mjpegDisable: boolean = false;
   // phuDisable: boolean = false;
-  @ViewChild(ClrForm) frm: ClrForm;
+  //@ViewChild(ClrForm) frm: ClrForm;
   loading: boolean = false;
   serviceHLS: any = [];
   service_HLS: any = [];
@@ -80,7 +86,8 @@ export class Capnhatcamera2Component implements OnInit {
 
 
   constructor(@Inject(CLR_DIALOG_DATA) public data, private fb: FormBuilder, private _clrDialogService: ClrDialogService,
-    public dialogRef: ClrDialogRef<CapnhatCameraComponent>, private api: ApiService, private ser: ShareDataService) {
+    public dialogRef: ClrDialogRef<CapnhatCameraComponent>, private api: ApiService,
+    private ser: ShareDataService, private elementRef: ElementRef, private renderer: Renderer2) {
     this.content = data.content;
     this.signUpForm = this.fb.group({
       rtsp: ['', [
@@ -88,24 +95,7 @@ export class Capnhatcamera2Component implements OnInit {
         Validators.maxLength(260),
       ]],
       codecInput: ['', [Validators.required]],
-      // rtsp: ['', []],
-      // restreamHLS: ['', []],
-      // codecOutHLS: ['', []],
-      // checkFILE: ['', []],
-      // restreamFILE: ['', []],
-      // codecOutFILE: ['', []],
-      // interval: ['', [Validators.maxLength(5),]],
-      // rateOutFile: ['', []],
-      // sizeOutFile: ['', []],
-      // typeOutFile: ['', []],
-      // checkMJPEG: ['', []],
-      // sizeOutMjpeg: ['', []],
-      // checkRTSP: ['', []],
-      // resOutRtsp: ['', []],
-      // checkWebSocket: ['', []],
-      // codecOutWeb: ['', []],
-      // status_WS: ['', []],
-      // statusRtmp:['', []],
+
     });
   }
 
@@ -142,38 +132,57 @@ export class Capnhatcamera2Component implements OnInit {
         this.statusHLS = this.toggleHLS == true ? 'Enable' : 'Disable';
         if (!this.toggleHLS) {
           this.serviceHLS = [];
-        }
+        } else
+          setTimeout(() => {
+            this.changeNameFilter('hls');
+          }, 300);
+
         break;
       case 'File':
         this.toggleFile = !this.toggleFile;
         this.statusFile = this.toggleFile == true ? 'Enable' : 'Disable';
         if (!this.toggleFile) {
           this.serviceFile = [];
-        }
+        } else
+          setTimeout(() => {
+            this.changeNameFilter('file');
+          }, 300);
+
         break;
       case 'Rtsp':
         this.toggleRtsp = !this.toggleRtsp;
         this.statusRtsp = this.toggleRtsp == true ? 'Enable' : 'Disable';
         if (!this.toggleRtsp) {
           this.serviceRtsp = [];
-        }
+        } else
+          setTimeout(() => {
+            this.changeNameFilter('rtsp');
+          }, 300);
+
         break;
       case 'Ws':
         this.toggleWs = !this.toggleWs;
         this.status_WS = this.toggleWs == true ? 'Enable' : 'Disable';
         if (!this.toggleWs) {
           this.serviceWs = [];
-        }
+        } else
+          setTimeout(() => {
+            this.changeNameFilter('ws');
+          }, 300);
+
         break;
       case 'Rtmp':
         this.toggleRtmp = !this.toggleRtmp;
         this.statusRtmp = this.toggleRtmp == true ? 'Enable' : 'Disable';
         if (!this.toggleRtmp) {
           this.serviceRtmp = [];
-        }
+        } else
+          setTimeout(() => {
+            this.changeNameFilter('rtmp');
+          }, 300);
+
         break;
     }
-
   }
   async getMeta() {
     try {
@@ -191,8 +200,8 @@ export class Capnhatcamera2Component implements OnInit {
           this.RecordingFPSs.push(JSON.parse(d.metaValue))
         else if (d.metaId === 'RecordingResolutions')
           this.RecordingResolutions.push(JSON.parse(d.metaValue));
-        else if (d.metaId === 'MjpegResolutions')
-          this.MjpegResolutions.push(JSON.parse(d.metaValue));
+        // else if (d.metaId === 'MjpegResolutions')
+        //   this.MjpegResolutions.push(JSON.parse(d.metaValue));
         else if (d.metaId === 'RtspRestreamTypes')
           this.RtspRestreamTypes.push(JSON.parse(d.metaValue));
         else if (d.metaId === 'VideoBrands') {
@@ -211,11 +220,10 @@ export class Capnhatcamera2Component implements OnInit {
       this.restreamFILE = this.VideoOutputTypes[0];
       //  this.RestPhu = this.VideoOutputTypes[0];
       // this.codecOutWeb = this.VideoOutputTypes[0];
-
       this.rateOutFile = this.RecordingFPSs[0];
       this.sizeOutFile = this.RecordingResolutions[0];
       //   this.sizeOutMjpeg = this.MjpegResolutions[0];
-      this.resOutRtsp = this.RtspRestreamTypes[0];
+      // this.resOutRtsp = this.RtspRestreamTypes[0];
       //console.log('size ', this.sizeOutFile);
     }
     catch (err) {
@@ -334,11 +342,8 @@ export class Capnhatcamera2Component implements OnInit {
   }
   async submit() {
     let res = {};
-    // console.log('tamHLS ', this.content.data.profileID);
     let body: any = {}
     let nu = this.content.data.note?.num;
-    // if (this.content.data.profileID == undefined) {
-    // console.log('nu', nu)
     body = {
       input: [{
         rtsp: this.signUpForm.controls.rtsp.value,
@@ -357,7 +362,7 @@ export class Capnhatcamera2Component implements OnInit {
       })
       if (this.content.data.length > 0) {
         let h = this.serviceHLS.filter(v => v.outputID !== undefined);
-        console.log('h', h);
+        // console.log('h', h);
         res = this.getItemDelete(h, 'hls')
         if (Object.keys(res).length !== 0) {
           console.log("No properties");
@@ -365,9 +370,6 @@ export class Capnhatcamera2Component implements OnInit {
         }
       }
     }
-
-    // else
-    //   body.input[0].output.push({ hls: { enable: 0 } });
     if (this.serviceFile.length > 0) {
       this.serviceFile.forEach(d => {
         body.input[0].output.push(this.convertFormatToInsert(d, 'file', this.content.data));
@@ -382,15 +384,12 @@ export class Capnhatcamera2Component implements OnInit {
         }
       }
     }
-    // else
-    //   body.input[0].output.push({ file: { enable: 0 } });
     if (this.serviceRtsp.length > 0) {
       this.serviceRtsp.forEach(d => {
         body.input[0].output.push(this.convertFormatToInsert(d, 'rtsp', this.content.data));
       })
     }
-    // else
-    //   body.input[0].output.push({ rtsp: { enable: 0 } });
+
     if (this.serviceWs.length > 0) {
       this.serviceWs.forEach(d => {
         body.input[0].output.push(this.convertFormatToInsert(d, 'ws', this.content.data));
@@ -401,19 +400,24 @@ export class Capnhatcamera2Component implements OnInit {
         body.input[0].output.push(this.convertFormatToInsert(d, 'rtmp', this.content.data));
       })
     }
-    // else
-    //   body.input[0].output.push({ ws: { enable: 0 } });
-    // }
-
-    console.log('body:', body);
-
-    //  let res: any;
-    if (!this.ser.checkIfAllControlsAreValid(this.signUpForm)) {
-      this.ser.showInfo("Vui lòng kiểm tra dữ liệu đã nhập !");
-      this.modal = true;
-      this.frm.markAsTouched();
-      if (this.signUpForm.invalid) return;
+    //  console.log('body:', body);
+    const tamOutput = body.input[0].output.length > 0 ? true : false;
+    //  console.log('tamOutput', tamOutput)
+    const controls = this.signUpForm.controls;
+    this.clrForm.markAsTouched();
+    if (this.signUpForm.invalid || !tamOutput) {
+      Object.keys(controls).forEach((controlName) =>
+        controls[controlName].markAsTouched()
+      );
+      this.ser.showInfo("Kiểm tra dữ liệu nhập, thông tin đầu vào, ra!");
+      return false;
+      // if (!this.ser.checkIfAllControlsAreValid(this.signUpForm)) {
+      //   this.ser.showInfo("Vui lòng kiểm tra dữ liệu đã nhập !");
+      //   this.modal = true;
+      //   this.frm.markAsTouched();
+      //   if (this.signUpForm.invalid) return;
     } else {
+
       this.dialogRef.close({ data: body });
       this.modal = false;
     }
@@ -473,12 +477,9 @@ export class Capnhatcamera2Component implements OnInit {
   //   }
   // }
   clearControls() {
-
-
     this.clearrtsp();
     // this.signUpForm.controls.checkWebSocket.setValue(false);
     this.clearWeb();
-
   }
   clearWeb() {
     // this.signUpForm.controls.codecOutWeb.setValue("")
@@ -897,5 +898,115 @@ export class Capnhatcamera2Component implements OnInit {
     }
     // }
     return tam;
+  }
+  ngAfterViewInit() {
+    if (this.toggleHLS) {
+      const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
+      const clrVerticalFilter = clrVerticalNav.getElementsByTagName('clr-dg-filter');
+      for (let i = 0; i < clrVerticalFilter.length; i++) {
+        const clrFilter = clrVerticalFilter[i].getElementsByTagName('button')[0];
+        clrFilter.addEventListener('click', this.on_click.bind(this))
+      }
+    }
+    if (this.toggleFile) {
+      const clrVerticalNav1 = this.verticalNavChildren1.first.nativeElement;
+      const clrVerticalFilter1 = clrVerticalNav1.getElementsByTagName('clr-dg-filter');
+      for (let i = 0; i < clrVerticalFilter1.length; i++) {
+        const clrFilter1 = clrVerticalFilter1[i].getElementsByTagName('button')[0];
+        clrFilter1.addEventListener('click', this.on_click.bind(this))
+      }
+    }
+    if (this.toggleRtsp) {
+      const clrVerticalNav2 = this.verticalNavChildren2.first.nativeElement;
+      const clrVerticalFilter2 = clrVerticalNav2.getElementsByTagName('clr-dg-filter');
+      for (let i = 0; i < clrVerticalFilter2.length; i++) {
+        const clrFilter2 = clrVerticalFilter2[i].getElementsByTagName('button')[0];
+        clrFilter2.addEventListener('click', this.on_click.bind(this))
+      }
+    }
+    if (this.toggleWs) {
+      const clrVerticalNav3 = this.verticalNavChildren3.first.nativeElement;
+      const clrVerticalFilter3 = clrVerticalNav3.getElementsByTagName('clr-dg-filter');
+      for (let i = 0; i < clrVerticalFilter3.length; i++) {
+        const clrFilter3 = clrVerticalFilter3[i].getElementsByTagName('button')[0];
+        clrFilter3.addEventListener('click', this.on_click.bind(this))
+      }
+    }
+    if (this.toggleRtmp) {
+      const clrVerticalNav4 = this.verticalNavChildren4.first.nativeElement;
+      const clrVerticalFilter4 = clrVerticalNav4.getElementsByTagName('clr-dg-filter');
+      for (let i = 0; i < clrVerticalFilter4.length; i++) {
+        const clrFilter4 = clrVerticalFilter4[i].getElementsByTagName('button')[0];
+        clrFilter4.addEventListener('click', this.on_click.bind(this))
+      }
+    }
+  }
+  on_click(e: any) {
+    setTimeout(() => {
+      const bodyElement = this.getBodyElement(this.elementRef.nativeElement);
+      const tam = bodyElement.getElementsByClassName('datagrid-filter clr-popover-content ng-star-inserted');
+      if (tam.length > 0) {
+        const Vertical = tam[0].getElementsByTagName('input')[0];
+        Vertical.setAttribute("placeholder", "Lọc");
+        Vertical.setAttribute("aria-label", "Lọc");
+      }
+    }, 30);
+  }
+  getParentNode(node) {
+    return this.renderer.parentNode(node);
+  }
+
+  getBodyElement(element) {
+    let currentElement = element;
+    while (this.getParentNode(currentElement) && this.getParentNode(currentElement).nodeName != 'HTML') {
+      currentElement = this.getParentNode(currentElement)
+    }
+    return currentElement
+  }
+  changeNameFilter(dichvu: string) {
+    console.log('aaaaaa', dichvu)
+    switch (dichvu) {
+      case 'hls':
+        const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
+        const clrVerticalFilter = clrVerticalNav.getElementsByTagName('clr-dg-filter');
+        for (let i = 0; i < clrVerticalFilter.length; i++) {
+          const clrFilter = clrVerticalFilter[i].getElementsByTagName('button')[0];
+          clrFilter.addEventListener('click', this.on_click.bind(this))
+        }
+        break;
+      case 'file':
+        const clrVerticalNav1 = this.verticalNavChildren1.first.nativeElement;
+        const clrVerticalFilter1 = clrVerticalNav1.getElementsByTagName('clr-dg-filter');
+        for (let i = 0; i < clrVerticalFilter1.length; i++) {
+          const clrFilter1 = clrVerticalFilter1[i].getElementsByTagName('button')[0];
+          clrFilter1.addEventListener('click', this.on_click.bind(this))
+        }
+        break;
+      case 'rtsp':
+        const clrVerticalNav2 = this.verticalNavChildren2.first.nativeElement;
+        const clrVerticalFilter2 = clrVerticalNav2.getElementsByTagName('clr-dg-filter');
+        for (let i = 0; i < clrVerticalFilter2.length; i++) {
+          const clrFilter2 = clrVerticalFilter2[i].getElementsByTagName('button')[0];
+          clrFilter2.addEventListener('click', this.on_click.bind(this))
+        }
+        break;
+      case 'ws':
+        const clrVerticalNav3 = this.verticalNavChildren3.first.nativeElement;
+        const clrVerticalFilter3 = clrVerticalNav3.getElementsByTagName('clr-dg-filter');
+        for (let i = 0; i < clrVerticalFilter3.length; i++) {
+          const clrFilter3 = clrVerticalFilter3[i].getElementsByTagName('button')[0];
+          clrFilter3.addEventListener('click', this.on_click.bind(this))
+        }
+        break;
+      case 'rtmp':
+        const clrVerticalNav4 = this.verticalNavChildren4.first.nativeElement;
+        const clrVerticalFilter4 = clrVerticalNav4.getElementsByTagName('clr-dg-filter');
+        for (let i = 0; i < clrVerticalFilter4.length; i++) {
+          const clrFilter4 = clrVerticalFilter4[i].getElementsByTagName('button')[0];
+          clrFilter4.addEventListener('click', this.on_click.bind(this))
+        }
+        break;
+    }
+
   }
 }

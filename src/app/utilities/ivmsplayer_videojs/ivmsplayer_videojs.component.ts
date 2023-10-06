@@ -930,7 +930,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     this.fullscreen = !this.fullscreen;
     setTimeout(() => {
       this.resetZoom()
-    }, 3500);
+    }, 300);
   }
   private checkInterval() {
     console.log('Chạy Timeout check luồng')
