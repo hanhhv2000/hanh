@@ -1,6 +1,8 @@
-import { Component, OnInit, Inject } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { Component, OnInit, Inject, ViewChild } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { ClrForm } from '@clr/angular';
 import { CLR_DIALOG_DATA, ClrDialogRef, ClrDialogService } from 'clr-dialog';
+import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 const wsConfig = [
   {
@@ -50,6 +52,7 @@ const wsConfig = [
   styleUrls: ['./ws.component.css']
 })
 export class WsComponent implements OnInit {
+  @ViewChild(ClrForm, { static: false }) clrForm: ClrForm;
   modal: boolean = true;
   content: any;
   VideoOutputTypes: any = [];
@@ -69,13 +72,13 @@ export class WsComponent implements OnInit {
   sizeOutFile: any = [];
   // resOutRtsp: any = [];
   constructor(@Inject(CLR_DIALOG_DATA) public data, private fb: FormBuilder,
-    private _clrDialogService: ClrDialogService,
+    private ser: ShareDataService,
     private api: ApiService,
     public dialogRef: ClrDialogRef<WsComponent>) {
     this.content = data.content;
     this.signUpForm = this.fb.group({
-      codecOutWeb: ['', []],
-      sizeOutWs: ['', []],
+      codecOutWeb: ['', [Validators.required]],
+      sizeOutWs: ['', [Validators.required]],
     });
   }
 
@@ -148,24 +151,14 @@ export class WsComponent implements OnInit {
           s = JSON.parse(d.metaValue);
         }
       })
-      // const arr = s.map(object => object);
-      // for (var i = 0; i < arr.length; i++) {
-      //   this.bands.push({ value: arr[i].id, text: arr[i].value });
-      // }
+
       for (let i = 0; i < tam[0].length; i++) {
         this.VideoCodecs.push({ id: i, value: tam[0][i] });
         //  this.tamCodecOutPhu.push({ id: i + 1, value: tam[0][i] });
       }
-      // this.restreamHLS = this.VideoOutputTypes[0];
-      // this.restreamFILE = this.VideoOutputTypes[0];
-      //  this.RestPhu = this.VideoOutputTypes[0];
-      // this.codecOutWeb = this.VideoOutputTypes[0];
 
-      // this.rateOutFile = this.RecordingFPSs[0];
       this.sizeOutFile = this.RecordingResolutions[0];
-      // this.sizeOutMjpeg = this.MjpegResolutions[0];
-      // this.resOutRtsp = this.RtspRestreamTypes[0];
-      //  console.log(this.VideoCodecs);
+
     }
     catch (err) {
       console.log(err);
@@ -182,24 +175,25 @@ export class WsComponent implements OnInit {
       outputNum: this.content.data.outputNum,
       index: this.content.data.index
     }
-    this.dialogRef.close({ data: tam });
-    this.modal = false;
+    const controls = this.signUpForm.controls;
+    this.clrForm.markAsTouched();
+    if (this.signUpForm.invalid) {
+      Object.keys(controls).forEach((controlName) =>
+        controls[controlName].markAsTouched()
+      );
+      this.ser.showInfo("Kiểm tra dữ liệu nhập!");
+      return false;
+    } else {
+      this.dialogRef.close({ data: tam });
+      this.modal = false;
+    }
   }
   clearControls() {
 
     // this.signUpForm.controls.checkHLS.setValue(false);
     this.signUpForm.controls.codecOutWeb.setValue("")
     this.signUpForm.controls.sizeOutWs.setValue("");
-    // this.clearHls();
-    // this.signUpForm.controls.checkFILE.setValue(false);
-    // this.clearFile();
 
-    // // this.signUpForm.controls.checkMJPEG.setValue(false);
-    // // this.clearmjpeg();
-    // this.signUpForm.controls.checkRTSP.setValue(false);
-    // this.clearrtsp();
-    // this.signUpForm.controls.checkWebSocket.setValue(false);
-    // this.clearWeb();
 
   }
   // }

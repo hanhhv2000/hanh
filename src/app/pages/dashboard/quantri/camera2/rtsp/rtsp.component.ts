@@ -1,8 +1,10 @@
-import { Component, OnInit, Inject } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { Component, OnInit, Inject, ViewChild } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CLR_DIALOG_DATA, ClrDialogRef, ClrDialogService } from 'clr-dialog';
 import { ApiService } from 'src/app/services/api.service';
 import { HlsComponent } from '../hls/hls.component';
+import { ShareDataService } from 'src/app/pages/share-data.service';
+import { ClrForm } from '@clr/angular';
 // const rtspConfig = [
 //   {
 //     type: "0",
@@ -51,6 +53,7 @@ import { HlsComponent } from '../hls/hls.component';
   styleUrls: ['./rtsp.component.css']
 })
 export class RtspComponent implements OnInit {
+  @ViewChild(ClrForm, { static: false }) clrForm: ClrForm;
   modal: boolean = true;
   content: any;
   VideoOutputTypes: any = [];
@@ -67,13 +70,13 @@ export class RtspComponent implements OnInit {
   shapeTitle: string;
   resOutRtsp: any = [];
   constructor(@Inject(CLR_DIALOG_DATA) public data, private fb: FormBuilder,
-    private _clrDialogService: ClrDialogService,
+    private ser: ShareDataService,
     private api: ApiService,
     public dialogRef: ClrDialogRef<HlsComponent>) {
     this.content = data.content;
     this.signUpForm = this.fb.group({
-      resOutRtsp: ['', []],
-      codecOutRtsp: ['', []],
+      resOutRtsp: ['', [Validators.required]],
+      codecOutRtsp: ['', [Validators.required]],
     });
   }
 
@@ -108,12 +111,8 @@ export class RtspComponent implements OnInit {
       }, 200);
 
       this.signUpForm.controls.codecOutRtsp.setValue(this.content.data.codec == 'H264' ? 0 : 1);
-      //   }, 200);
-      // setTimeout(() => {
-      //   this.selectedCamera(this.content.data);
-      // }, 300);
+
     }
-    //  this.getColorClass();
 
   }
   async getMeta() {
@@ -174,8 +173,18 @@ export class RtspComponent implements OnInit {
       outputNum: this.content.data.outputNum,
       index: this.content.data.index,
     }
-    this.dialogRef.close({ data: tam });
-    this.modal = false;
+    const controls = this.signUpForm.controls;
+    this.clrForm.markAsTouched();
+    if (this.signUpForm.invalid) {
+      Object.keys(controls).forEach((controlName) =>
+        controls[controlName].markAsTouched()
+      );
+      this.ser.showInfo("Kiểm tra dữ liệu nhập!");
+      return false;
+    } else {
+      this.dialogRef.close({ data: tam });
+      this.modal = false;
+    }
   }
   clearControls() {
 

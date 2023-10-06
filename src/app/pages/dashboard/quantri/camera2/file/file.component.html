@@ -9,7 +9,8 @@
         <form clrForm [formGroup]="signUpForm" clrLayout="vertical">
             <div class="clr-row">
                 <clr-input-container>
-                    <label for="codecOutFILE">&nbsp;Codec</label>
+                    <label for="codecOutFILE">&nbsp;Codec(<span class="symbol"><clr-icon shape="star" size="6"
+                                class="is-solid"></clr-icon></span>)</label>
                     <select clrInput name="codecOutFILE" formControlName="codecOutFILE">
                         <option *ngFor="let item of VideoCodecs; let i = index" [value]="item.id">
                             {{item.value}}
@@ -24,7 +25,8 @@
                     </clr-control-error>
                 </clr-input-container>
                 <clr-input-container>
-                    <label for="rateOutFile">&nbsp;Rate</label>
+                    <label for="rateOutFile">&nbsp;Rate(<span class="symbol"><clr-icon shape="star" size="6"
+                                class="is-solid"></clr-icon></span>)</label>
                     <select clrInput name="rateOutFile" formControlName="rateOutFile">
                         <option *ngFor="let item of rateOutFile; let i = index" [value]="item.id">
                             {{item.value}}
@@ -32,7 +34,8 @@
                     <clr-control-error *clrIfError="'required'">&nbsp;Chưa chọn khung hình!</clr-control-error>
                 </clr-input-container>
                 <clr-input-container>
-                    <label for="sizeOutFile">&nbsp;Size</label>
+                    <label for="sizeOutFile">&nbsp;Size(<span class="symbol"><clr-icon shape="star" size="6"
+                                class="is-solid"></clr-icon></span>)</label>
                     <select clrInput name="sizeOutFile" formControlName="sizeOutFile">
                         <option *ngFor="let item of sizeOutFile; let i = index" [value]="item.id">
                             {{item.value}}
@@ -40,7 +43,8 @@
                     <clr-control-error *clrIfError="'required'">&nbsp;Chưa chọn độ phân dải!</clr-control-error>
                 </clr-input-container>
                 <clr-input-container>
-                    <label for="typeOutFile">&nbsp;Type</label>
+                    <label for="typeOutFile">&nbsp;Type(<span class="symbol"><clr-icon shape="star" size="6"
+                                class="is-solid"></clr-icon></span>)</label>
                     <select clrInput name="typeOutFile" formControlName="typeOutFile">
                         <option *ngFor="let item of OptionsType; let i = index" [value]="item.id">
                             {{item.value}}
