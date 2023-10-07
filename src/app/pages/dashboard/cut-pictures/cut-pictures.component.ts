@@ -74,7 +74,8 @@ export class CutPicturesComponent implements OnInit {
   };
 
   checkIfPlayerDisplayed = false;
-  constructor(private ser: ShareDataService, private api: ApiService, private route: ActivatedRoute, private appConfig: AppConfigService,) { }
+  constructor(private ser: ShareDataService, private api: ApiService,
+    private appConfig: AppConfigService,) { }
 
   ngOnInit(): void {
     this.refreshLayout();
@@ -152,16 +153,21 @@ export class CutPicturesComponent implements OnInit {
     // this.changedOptions();
   }
   addCameraId(playerConfig, dataCamera, dv) {
+    console.log(dv);
     if (playerConfig.length > 0) {
       let j = this.indexArr;
-
       let resultCheck = dv.dichvu;// this.checkLiveLink(dataCamera);
       this.option[j] = resultCheck;
       if (resultCheck == 'hls')
         this.modeHLS[j] = this.checkMode('hls', dataCamera, dv);
       else
         this.modeHLS[j] = resultCheck;
-      this.addItem(dataCamera, this.indexArr, resultCheck, dv);
+      if (this.locdataH264(dv) == 2) {
+        this.ser.showInfo('Chuẩn luồng video này không play được trên Web!');
+      }
+      else
+        // this.addItem(item, index, d.e.dichvu, d.e);
+        this.addItem(dataCamera, this.indexArr, resultCheck, dv);
     }
   }
   isMode(m: any, index) {
@@ -302,6 +308,19 @@ export class CutPicturesComponent implements OnInit {
       }
     })
     return { a: a, b: b, c: c, e: e[0] };
+  }
+  locdataH264(d) {
+    let tam: number = 0;
+    if (!this.appConfig.isApp) {
+      if (d.dichvu == 'hls')
+        tam = d.codec == 'H264' ? 0 : 1;
+      else
+        tam = 2;
+    }
+    else {
+      tam = 1;
+    }
+    return tam
   }
   ngAfterViewInit() {
     this.ser.transferData('playersStatus', '');

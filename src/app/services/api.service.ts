@@ -184,7 +184,7 @@ export class ApiService {
       username,
       password: sha256(password),
     };
-
+console.log('data' ,data)
     const result = await this.post(this.authUrls.login, data, '');
 
     return result.data;
@@ -424,7 +424,7 @@ export class ApiService {
       cameraId,
     };
     const result = await this.post(this.hlsStreamUrls.deactivate, data);
-    console.log(result);
+    // console.log(result);
     return result.data;
   }
 
@@ -470,7 +470,7 @@ export class ApiService {
 
   public async getAllMeta() {
     const result = await this.get(this.metaUrls.common);
-    console.log('result',result)
+    // console.log('result',result)
     return result.data;
   }
 

@@ -32,6 +32,7 @@ export class CapnhatDonviComponent implements OnInit {
   lat_Map: any;
   lng_Map: any;
   drawlayer: any;
+  statusOrg: boolean = true;
   osm: any = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 20,
     attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -71,8 +72,7 @@ export class CapnhatDonviComponent implements OnInit {
     this.donviForm = this.fb.group({
       donviCha: ['', [
         Validators.required,
-        // Validators.minLength(3),
-        // Validators.maxLength(12)
+
       ]],
       maDonVi: ['', [
         Validators.required,
@@ -83,20 +83,12 @@ export class CapnhatDonviComponent implements OnInit {
         Validators.required,
         Validators.maxLength(45),
       ]],
-
       diachi: ['', [
-        // Validators.required,
         Validators.maxLength(80),
-        // Validators.pattern('^((\\+91-?)|0)?[0-9]{10}$'),
-        // passwordMatchValidator('password')
       ]],
       kinhdo: ['', [
-        // Validators.required,
         Validators.min(102),
         Validators.max(110),
-        // Validators.pattern('^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+.[a-zA-Z0-9-.]+$'),
-
-        // passwordMatchValidator('password')
       ]],
       vido: ['', [
         Validators.min(8),
@@ -115,15 +107,12 @@ export class CapnhatDonviComponent implements OnInit {
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
       this.status = 'Không hoạt động';
-      // this.donvi = 'false';
       this.toggleTwo = false;
-      // if()
-
       this.content.prCode.forEach((d, idx) => {
-        this.parentCode.push({ Value: idx, Text: d })
+        this.parentCode.push({ Value: idx, Text: d });
+        this.statusOrg = false;
       })
-      // console.log(this.parentCode[0].Text)
-      // this.selectedCode = this.parentCode[0].Text;
+
       this.donviForm.controls.donviCha.setValue(this.parentCode[0].Text);
       this.donviForm.controls.maDonVi.setValue('');
       this.donviForm.controls.tenDonVi.setValue('');
@@ -249,13 +238,14 @@ export class CapnhatDonviComponent implements OnInit {
   }
   async setData() {
     let parentcode = this.donviForm.controls.donviCha.value;
-    // console.log(parentcode);
+    console.log(this.donviForm.controls.tinhtrang.value);
     let res: any;
     let maDonVi = this.donviForm.controls.maDonVi.value;
     let tenDonVi = this.donviForm.controls.tenDonVi.value;
     let diachi = this.donviForm.controls.diachi.value;
     let kinhdo = this.donviForm.controls.kinhdo.value == null ? null : this.donviForm.controls.kinhdo.value.toString();
     let vido = this.donviForm.controls.vido.value == null ? null : this.donviForm.controls.vido.value.toString();
+    const sta = this.donviForm.controls.tinhtrang.value == true ? 'hoạt động' : 'không hoạt động';
     if (!this.ser.checkIfAllControlsAreValid(this.donviForm)) {
       this.ser.showInfo("Kiểm tra dữ liệu nhập !");
     }
@@ -272,7 +262,7 @@ export class CapnhatDonviComponent implements OnInit {
             this.modal = true;
           }
         } else {
-          res = await this.api.updateOrganization(maDonVi, parentcode, tenDonVi, diachi, vido, kinhdo, this.status);
+          res = await this.api.updateOrganization(maDonVi, parentcode, tenDonVi, diachi, vido, kinhdo, sta);
           //str = 'Cập nhật thành công!';
           if (res.code === 1) {
             this.ser.showSuccess('Cập nhật thành công!');

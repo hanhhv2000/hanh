@@ -9,17 +9,20 @@ import { ApiService } from 'src/app/services/api.service';
   styleUrls: ['./chon-vaitro.component.css']
 })
 export class ChonVaitroComponent implements OnInit {
-  @Input() seletedVaitro: any;
-  @Output() changeChon = new EventEmitter<any>();
   @ViewChildren('clrVerticalNav', { read: ElementRef }) verticalNavChildren!: QueryList<ElementRef>;
   @ViewChildren('clrVerticalNav1', { read: ElementRef }) verticalNavChildren1!: QueryList<ElementRef>;
+  @Input() seletedVaitro: any;
+  @Output() changeChon = new EventEmitter<any>();
+  // @ViewChildren('clrVerticalNav', { read: ElementRef }) verticalNavChildren!: QueryList<ElementRef>;
+  // @ViewChildren('clrVerticalNav1', { read: ElementRef }) verticalNavChildren1!: QueryList<ElementRef>;
   roleName: any = [];
   selected: any = [];
   selectedRole: any = [];
   len: any;
   content: any;
   result: any = [];
-  constructor(@Inject(CLR_DIALOG_DATA) public data, private api: ApiService,private elementRef: ElementRef,  private renderer: Renderer2) {
+  constructor(@Inject(CLR_DIALOG_DATA) public data, private api: ApiService, private elementRef: ElementRef,
+    private renderer: Renderer2) {
     this.content = data.content;
     //console.log(this.content)
   }
@@ -90,7 +93,6 @@ export class ChonVaitroComponent implements OnInit {
       const clrFilter = clrVerticalFilter[i].getElementsByTagName('button')[0];
       clrFilter.addEventListener('click', this.on_click.bind(this))
     }
-
     const clrVerticalNav1 = this.verticalNavChildren1.first.nativeElement;
     const clrVerticalFilter1 = clrVerticalNav1.getElementsByTagName('clr-dg-filter');
     for (let i = 0; i < clrVerticalFilter1.length; i++) {
@@ -120,5 +122,4 @@ export class ChonVaitroComponent implements OnInit {
     }
     return currentElement
   }
-
 }

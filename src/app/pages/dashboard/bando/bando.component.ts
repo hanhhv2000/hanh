@@ -106,6 +106,7 @@ export class BandoComponent implements OnInit {
     this.getChildren = (folder) => folder.files;
     this.opts = 'option1';
     this.selectedOption = true;
+    this.ser.transferData('Bando', true);
   }
   loadBanDo() {
     setTimeout(() => {

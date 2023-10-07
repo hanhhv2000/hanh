@@ -1,6 +1,8 @@
-import { Component, OnInit, Inject } from '@angular/core';
+import { Component, OnInit, Inject, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { ClrForm } from '@clr/angular';
 import { CLR_DIALOG_DATA, ClrDialogRef, ClrDialogService } from 'clr-dialog';
+import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 
 @Component({
@@ -9,13 +11,14 @@ import { ApiService } from 'src/app/services/api.service';
   styleUrls: ['./file.component.css']
 })
 export class FileComponent implements OnInit {
+  @ViewChild(ClrForm, { static: false }) clrForm: ClrForm;
   modal: boolean = true;
   content: any;
-  VideoOutputTypes: any = [];
+  // VideoOutputTypes: any = [];
   RecordingFPSs: any = [];
   RecordingResolutions: any = [];
-  MjpegResolutions: any = [];
-  RtspRestreamTypes: any = [];
+  // MjpegResolutions: any = [];
+  // RtspRestreamTypes: any = [];
   signUpForm: FormGroup;
   meta: any = [];
   VideoCodecs: any = [];
@@ -28,25 +31,23 @@ export class FileComponent implements OnInit {
   resOutRtsp: any = [];
   bands: any = [];
   OptionsType: any = [{ id: 0, value: 'mp4' }];
-  restreamHLS: any = [];
-  restreamFILE: any = [];
+  // restreamHLS: any = [];
+  // restreamFILE: any = [];
   codecOutFILE: any = [];
   rateOutFile: any = [];
   sizeOutFile: any = [];
   constructor(@Inject(CLR_DIALOG_DATA) public data, private fb: FormBuilder,
-    private _clrDialogService: ClrDialogService,
+    // @ViewChild(ClrForm, { static: false }) clrForm: ClrForm,
+    private ser: ShareDataService,
     private api: ApiService,
     public dialogRef: ClrDialogRef<FileComponent>) {
     this.content = data.content;
     this.signUpForm = this.fb.group({
-      // codecOutHLS: ['', []],
-      checkFILE: ['', []],
-      restreamFILE: ['', []],
-      codecOutFILE: ['', []],
+      codecOutFILE: ['', [Validators.required]],
       interval: ['', [Validators.maxLength(5),]],
-      rateOutFile: ['', []],
-      sizeOutFile: ['', []],
-      typeOutFile: ['', []],
+      rateOutFile: ['', [Validators.required]],
+      sizeOutFile: ['', [Validators.required]],
+      typeOutFile: ['', [Validators.required]],
     });
   }
 
@@ -64,9 +65,6 @@ export class FileComponent implements OnInit {
       this.shapeTitle = this.content.shapeTitle;
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
-      // this.quyen = '';
-      // this.options = 'http://';
-      // this.clearControls();
       this.signUpForm.controls.interval.setValue('300');
       this.signUpForm.controls.typeOutFile.setValue(0);
     } else {
@@ -75,34 +73,15 @@ export class FileComponent implements OnInit {
       this.shapeTitle = this.content.shapeTitle;
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
-      // setTimeout(() => {
-      //  this.getMeta();
-      //  let r: number;
-      //  let s: number;
+
       setTimeout(() => {
-        // r = this.rateOutFile.find(y => y.value == fi.rate).id
         this.signUpForm.controls.rateOutFile.setValue(this.rateOutFile.find(y => y.value == fi.rate).id);
-        // s = this.sizeOutFile.find(y => y.value == fi.size).id
         this.signUpForm.controls.sizeOutFile.setValue(this.sizeOutFile.find(y => y.value == fi.size).id);
-        // console.log('rate', r, s);
       }, 200);
-
-
-      // this.signUpForm.controls.codecOutHLS.setValue(this.content.data.codec === 'H264' ? 0 : 1)
-      //   }, 200);
-      // setTimeout(() => {
-      //   this.selectedCamera(this.content.data);
-      // }, 300);
       this.signUpForm.controls.codecOutFILE.setValue(fi.codec == 'H264' ? 0 : 1);
       this.signUpForm.controls.interval.setValue(fi.interval);
-      // let rate = this.rateOutFile.filter(r => d.id == d.output.file.config.rate);
-
-      //let size = this.sizeOutFile.filter(s => s.id == d.output.file.config.size);
-
       this.signUpForm.controls.typeOutFile.setValue((fi.type == 'mp4' || fi.type == 'MP4') ? 0 : '');
     }
-    //  this.getColorClass();
-
   }
   async getMeta() {
     try {
@@ -114,38 +93,16 @@ export class FileComponent implements OnInit {
       this.meta.forEach(d => {
         if (d.metaId === 'VideoCodecs')
           tam.push(JSON.parse(d.metaValue))
-        else if (d.metaId === 'VideoOutputTypes')
-          this.VideoOutputTypes.push(JSON.parse(d.metaValue))
         else if (d.metaId === 'RecordingFPSs')
           this.RecordingFPSs.push(JSON.parse(d.metaValue))
         else if (d.metaId === 'RecordingResolutions')
           this.RecordingResolutions.push(JSON.parse(d.metaValue));
-        else if (d.metaId === 'MjpegResolutions')
-          this.MjpegResolutions.push(JSON.parse(d.metaValue));
-        else if (d.metaId === 'RtspRestreamTypes')
-          this.RtspRestreamTypes.push(JSON.parse(d.metaValue));
-        else if (d.metaId === 'VideoBrands') {
-          s = JSON.parse(d.metaValue);
-        }
       })
-      // const arr = s.map(object => object);
-      // for (var i = 0; i < arr.length; i++) {
-      //   this.bands.push({ value: arr[i].id, text: arr[i].value });
-      // }
       for (let i = 0; i < tam[0].length; i++) {
         this.VideoCodecs.push({ id: i, value: tam[0][i] });
-        //  this.tamCodecOutPhu.push({ id: i + 1, value: tam[0][i] });
       }
-      // this.restreamHLS = this.VideoOutputTypes[0];
-      // this.restreamFILE = this.VideoOutputTypes[0];
-      //  this.RestPhu = this.VideoOutputTypes[0];
-      // this.codecOutWeb = this.VideoOutputTypes[0];
-
       this.rateOutFile = this.RecordingFPSs[0];
       this.sizeOutFile = this.RecordingResolutions[0];
-      //  this.sizeOutMjpeg = this.MjpegResolutions[0];
-      // this.resOutRtsp = this.RtspRestreamTypes[0];
-      //console.log('rate', this.rateOutFile);
     }
     catch (err) {
       console.log(err);
@@ -163,11 +120,20 @@ export class FileComponent implements OnInit {
       },
       outputId: this.content.data.outputId,
       outputNum: this.content.data.outputNum,
-      // link: this.content.data.link
     }
-    //console.log('tam', tam)
-    this.dialogRef.close({ data: tam });
-    this.modal = false;
+    const controls = this.signUpForm.controls;
+    this.clrForm.markAsTouched();
+    if (this.signUpForm.invalid) {
+      Object.keys(controls).forEach((controlName) =>
+        controls[controlName].markAsTouched()
+      );
+      this.ser.showInfo("Kiểm tra dữ liệu nhập!");
+      return false;
+    } else {
+
+      this.dialogRef.close({ data: tam });
+      this.modal = false;
+    }
   }
   clearControls() {
 

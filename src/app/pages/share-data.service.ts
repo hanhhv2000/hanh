@@ -166,6 +166,7 @@ export class ShareDataService {
     return check;
   }
   async loadExtraWindows(wd: Window, data) {
+    console.log('popup', JSON.stringify(data))
     let parsedUrl = new URL(wd.location.href);
     let baseUrl = parsedUrl.origin;
     let params = 'scrollbars=no,resizable=no,status=no,location=no,toolbar=no,menubar=no,width=600,height=300,left=100,top=100';
@@ -184,6 +185,7 @@ export class ShareDataService {
         popup_window: open(baseUrl + '/preset-popup' + '?id=' + id, id, params)
       }
     this.popups.push(item);
+    // console.log(this.popups)
 
   }
   CloseApp(data) {

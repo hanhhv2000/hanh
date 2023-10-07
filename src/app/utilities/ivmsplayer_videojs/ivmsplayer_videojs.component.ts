@@ -770,17 +770,11 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     } catch (error) {
       console.log(error)
     }
-
-
     this.prevStartX = 0;
     this.prevStartY = 0;
     this.prevWidth = 0;
     this.prevHeight = 0;
-
-
-
     //ELEMENT SELECTORS
-
     this.progressSlider = document.querySelector(`.${this.config.videoID}-progress`);
     this.progressFill = document.querySelector(`.${this.config.videoID}-progress-filled`);
     this.textCurrent = document.querySelector(`.${this.config.videoID}-time-current`);
@@ -930,7 +924,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     this.fullscreen = !this.fullscreen;
     setTimeout(() => {
       this.resetZoom()
-    }, 3500);
+    }, 300);
   }
   private checkInterval() {
     console.log('Chạy Timeout check luồng')

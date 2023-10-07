@@ -6,7 +6,7 @@
         </span>
     </div>
     <div class="modal-body">
-        <clr-datagrid [clrDgLoading]="loading" [clrDgSingleSelected]="singleSelectedIN"
+        <clr-datagrid #clrVerticalNav [clrDgLoading]="loading" [clrDgSingleSelected]="singleSelectedIN"
             (clrDgSingleSelectedChange)="selectionChangedIN($event)">
             <clr-dg-column [clrDgField]="'note.num'" class="width--num">
                 <ng-container>
@@ -80,8 +80,6 @@
             <clr-icon shape="times-circle"></clr-icon>&nbsp;Đóng
         </button>
         <button type="button" class="btn btn-info btn-sm" (click)="submit()">
-            <!-- [disabled]="!signUpForm.dirty || signUpForm.invalid" [clrDialogClose]="TheResult"> -->
-
             <clr-icon [attr.shape]="shape" class="is-warning"></clr-icon>&nbsp;Chọn
         </button>
     </div>

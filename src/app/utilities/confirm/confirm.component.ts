@@ -102,7 +102,7 @@ export class ConfirmComponent implements AfterViewInit, OnInit {
   ngAfterViewInit(): void {
     // console.debug(`Current route: ${this.router.url}`);
     // setTimeout(() => {
-   // console.log('bbbbb', this.tenInputElement.nativeElement);
+    // console.log('bbbbb', this.tenInputElement.nativeElement);
     // }, 0);
   }
 }

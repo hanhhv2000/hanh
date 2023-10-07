@@ -17,6 +17,7 @@ import { CutPicturesComponent } from './cut-pictures/cut-pictures.component';
 import { LogComponent } from './quantri/log/log.component';
 import { TestComponent } from './quantri/test/test.component';
 import { BandoComponent } from './bando/bando.component';
+import { PlayvideoComponent } from './playvideo/playvideo.component';
 
 const routes: Routes = [
   {
@@ -101,6 +102,12 @@ const routes: Routes = [
         path: 'bando',
         data: { link: '/dashboard/bando' },
         component: BandoComponent,
+      },
+      {
+        canActivate: [RouteGuardService],
+        path: 'playvideo',
+        data: { link: '/dashboard/playvideo' },
+        component: PlayvideoComponent,
       },
     ]
   }

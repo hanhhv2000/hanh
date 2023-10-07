@@ -88,9 +88,7 @@ export class PresetPopupComponent implements OnInit {
       this.popup_data = await localStorage.getItem(this.popup_id);
       this.onClearPreset();
       let tam = JSON.parse(this.popup_data);
-      //setTimeout(() => {
       this.GridData(tam);
-      console.log(tam);
     } catch (error) {
       console.log(error)
     }
@@ -110,9 +108,7 @@ export class PresetPopupComponent implements OnInit {
         }
         this.onClearPreset();
         let tam = JSON.parse(this.popup_data);
-        //setTimeout(() => {
         this.GridData(tam);
-        console.log(this.popup_data)
         resolve(true)
       } catch (error) {
         reject(false)
@@ -122,6 +118,8 @@ export class PresetPopupComponent implements OnInit {
   }
   GridData(datashare: share_layoutConfigCam) {
     this.playerConfig = [];
+    console.log('datashare', datashare)
+    let tam;
     return new Promise((resolve, reject) => {
       try {
         this.options.maxCols = datashare.cols;
@@ -133,37 +131,44 @@ export class PresetPopupComponent implements OnInit {
             this.dashboard[i].id = i;
         }
         this.playerConfig = Array(datashare.dashboard.length).fill('');
-        this.model = Array(this.dashboard.length).fill('');
-        this.dataPlayer = Array(this.dashboard.length).fill('');
         this.option = Array(this.dashboard.length).fill('');
         this.modeHLS = Array(this.dashboard.length).fill('');
-        this.luong = Array(this.dashboard.length).fill('');
-        this.opt = Array(this.dashboard.length).fill('');
-        this.statusLuong = Array(this.dashboard.length).fill('');
-        // }
         this.changedOptions();
-
         for (let j = 0; j < datashare.playerConfig.length; j++) {
-          this.getCameraById(datashare.playerConfig[j].videoID).then(data => {
-            this.luong[j] = data.subChannel ? true : false;
-            this.statusLuong[j] = this.luong[j] == true ? 'phu' : 'chinh';
-            //   console.log('value', data);
-            this.dataPlayer[j] = data;
-            let resultCheck = this.checkLiveLink(data);
-            this.option[j] = resultCheck;
-            this.statusModel[j] = resultCheck;
-            if (resultCheck == 'hls')
-              this.modeHLS[j] = this.checkMode('hls', data);
-            else
-              this.modeHLS[j] = resultCheck;
-            // console.log(this.modeHLS);
-            this.addItemAll(data, this.option[j], j);
-            //    this.ccid.listOfCurrentCCID.push(data.cameraId);
-          })
-          // this.ccid.listOfCurrentCCID.push(datashare.playerConfig[j].videoID);
-          setTimeout(() => {
-            this.refreshBtnResize(datashare.playerConfig[j].videoID);
-          }, 400);
+          if (datashare.playerConfig[j] !== '') {
+            this.getCameraById(datashare.playerConfig[j].videoID).then(data => {
+              //console.log('datas', data)
+              this.option[j] = datashare.playerConfig[j].isTrueOut.dichvu;
+              let resultCheck = datashare.playerConfig[j].isTrueOut.dichvu;
+              //   console.log('dat', resultCheck)
+              // == 'HLS' ? 'hls' : datashare.playerConfig[j].service//this.checkLiveLink(data);
+              if (resultCheck == 'hls')
+                this.modeHLS[j] = this.checkMode('hls', datashare.playerConfig[j]);
+              else
+                this.modeHLS[j] = resultCheck;
+
+              data.forEach(m => {
+                m.profileList.forEach(n => {
+                  tam = n.output.filter(k => {
+                    const key = Object.keys(k);
+                    //   console.log('key', key)
+                    if (k[`${key[0]}`].outputID == datashare.playerConfig[j].isTrueOut.outputID)
+                      return true;
+                    else
+                      return false;
+                  })
+                })
+              })
+
+              if (tam && data[0].run_status == '2') {
+                this.playerConfig[j] = datashare.playerConfig[j];
+              }
+              // console.log(this.playerConfig[j]);
+            })
+            setTimeout(() => {
+              this.refreshBtnResize(datashare.playerConfig[j].videoID);
+            }, 400);
+          }
         }
         resolve(true);
       } catch (error) {
@@ -178,33 +183,27 @@ export class PresetPopupComponent implements OnInit {
     let tam = '';
     switch (mode) {
       case 'hls':
-        if (d.output.hls.enable === 1 && d.output.hls.status === 1 && d.output.hls.config.codec) {
-          tam = d.output.hls.config.codec
-        }
+        tam = d.codec;
         break;
-      // case 'mjpeg':
-      //   if (d.output.mjpeg.enable === 1 && d.output.mjpeg.status === 1 && d.output.mjpeg.link !== '') {
-      //     tam = d.output.mjpeg.link
-      //   }
-      //   break;
     }
     return tam;
+    //return tam;
 
   }
-  checkLiveLink(item: any) {
-    if (item.output.hls.enable == 1 && item.output.hls.status == 1) {
-      return 'hls';
-    } else if (item.output.mjpeg.enable == 1 && item.output.mjpeg.status == 1)
-      return 'mjpeg';
-    else if (item.output.rtsp.enable == 1 && item.output.rtsp.status == 1)
-      return 'rtsp';
-    else if (item.output.ws.enable == 1 && item.output.ws.status == 1)
-      return 'ws';
-    else {
-      // this.toast.info('Camera chưa kích hoạt!');
-      return 'not';
-    }
-  }
+  // checkLiveLink(item: any) {
+  //   if (item.output.hls.enable == 1 && item.output.hls.status == 1) {
+  //     return 'hls';
+  //   } else if (item.output.mjpeg.enable == 1 && item.output.mjpeg.status == 1)
+  //     return 'mjpeg';
+  //   else if (item.output.rtsp.enable == 1 && item.output.rtsp.status == 1)
+  //     return 'rtsp';
+  //   else if (item.output.ws.enable == 1 && item.output.ws.status == 1)
+  //     return 'ws';
+  //   else {
+  //     // this.toast.info('Camera chưa kích hoạt!');
+  //     return 'not';
+  //   }
+  // }
   addItemAll(item, d, index) {
     this.option[index] = d;
     this.statusModel[index] = d;
@@ -217,8 +216,8 @@ export class PresetPopupComponent implements OnInit {
   }
   async getCameraById(Id: string) {
     try {
-      const res = await this.api.getCameraById(Id)
-      //    console.log(res);
+      const res = await this.api.getCameraBy_Id(Id)
+      console.log('res', res);
       if (res.code === 1) {
         return this.cameraArr = res.data;
       }
@@ -308,7 +307,6 @@ export class PresetPopupComponent implements OnInit {
     rtsp = tam.rtsp.enable == 1 ? true : false; // this.isRtsp(index,item);
     mjpeg = tam.mjpeg.enable == 1 ? true : false;//this.isMjpeg(index,item);
     this.model[index] = { hls: hls, rtsp: rtsp, mjpeg: mjpeg };
-
   }
   isNewItem(newItem): boolean {
     let isNew = true;
@@ -376,9 +374,8 @@ export class PresetPopupComponent implements OnInit {
         return true;
       else
         return false;
-    } else if (m === 'mjpeg')
-      return false;
-    else if (m === 'rtsp')
+    }
+    else
       return false;
   }
   changeStream(e, id) {

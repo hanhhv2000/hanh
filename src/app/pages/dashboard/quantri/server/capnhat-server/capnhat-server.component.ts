@@ -83,7 +83,8 @@ export class CapnhatServerComponent implements OnInit {
   wsList: any = [];
   domainPort: any = [];
   constructor(private fb: FormBuilder, @Inject(CLR_DIALOG_DATA) public data,
-    private ser: ShareDataService, private api: ApiService,private elementRef: ElementRef,  private renderer: Renderer2,
+    private ser: ShareDataService, private api: ApiService, private elementRef: ElementRef,
+    private renderer: Renderer2,
     // private _clrDialogService: ClrDialogService,
     public dialogRef: ClrDialogRef<CapnhatServerComponent>) {
     this.content = data.content;
@@ -380,7 +381,6 @@ export class CapnhatServerComponent implements OnInit {
       const clrFilter = clrVerticalFilter[i].getElementsByTagName('button')[0];
       clrFilter.addEventListener('click', this.on_click.bind(this))
     }
-
     const clrVerticalNav1 = this.verticalNavChildren1.first.nativeElement;
     const clrVerticalFilter1 = clrVerticalNav1.getElementsByTagName('clr-dg-filter');
     for (let i = 0; i < clrVerticalFilter1.length; i++) {

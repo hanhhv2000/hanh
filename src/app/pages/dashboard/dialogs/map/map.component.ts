@@ -107,11 +107,11 @@ export class MapComponent implements OnInit {
     this.box = this.grdCam.first.nativeElement;
   }
   addItemAll(item, d, index, s: any) {
-    this.dataPlayer[index] = item;
+    // this.dataPlayer[index] = item;
     // this.checkModel(item, index);
     setTimeout(() => {
       this.addItem(item, index, d, s);
-    }, 300);
+    }, 100);
 
   }
   isMode(m: any, index) {
@@ -129,10 +129,19 @@ export class MapComponent implements OnInit {
       this.modeHLS[index] = this.checkMode(d, item);
     else
       this.modeHLS[index] = d.e.dichvu;
-    this.addItemAll(item, this.option[index], index, d);
+    if (this.locdataH264(d.e) == 2) {
+      this.ser.showInfo('Chuẩn luồng video này không play được trên Web!');
+    }
+    else
+      // this.addItem(item, index, d.e.dichvu, d.e);
+      setTimeout(() => {
+        this.addItem(item, index, d.e.dichvu, d);
+      }, 100);
+
+    //   this.addItemAll(item, this.option[index], index, d);
     setTimeout(() => {
       this.refreshBtnResize(item.cameraId);
-    }, 300);
+    }, 100);
     // }
   }
   selectedService(s: any) {
@@ -150,6 +159,19 @@ export class MapComponent implements OnInit {
       }
     })
     return { a: a, b: b, c: c, e: e[0] };
+  }
+  locdataH264(d) {
+    let tam: number = 0;
+    if (!this.linkHLS.isApp) {
+      if (d.dichvu == 'hls')
+        tam = d.codec == 'H264' ? 0 : 1;
+      else
+        tam = 2;
+    }
+    else {
+      tam = 1;
+    }
+    return tam
   }
   chonLuong(item, index, model, s: any) {
     let url_link: string = '';

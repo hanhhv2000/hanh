@@ -14,10 +14,10 @@
                 </clr-dg-row>
                 <clr-dg-footer>
                     <clr-dg-pagination #pagination [clrDgPageSize]="5">
-                        <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Items / trang
+                        <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">dòng / trang
                         </clr-dg-page-size>
                         {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
-                        of {{pagination.totalItems}} Items
+                        của {{pagination.totalItems}} dòng
                     </clr-dg-pagination>
                 </clr-dg-footer>
             </clr-datagrid>
@@ -41,10 +41,10 @@
                 </clr-dg-row>
                 <clr-dg-footer>
                     <clr-dg-pagination #pag [clrDgPageSize]="5">
-                        <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Items / trang
+                        <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">dòng / trang
                         </clr-dg-page-size>
                         {{pag.firstItem + 1}} - {{pag.lastItem + 1}}
-                        of {{pag.totalItems}} Items
+                        của {{pag.totalItems}} dòng
                     </clr-dg-pagination>
                 </clr-dg-footer>
             </clr-datagrid>

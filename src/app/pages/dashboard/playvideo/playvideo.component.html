@@ -1,0 +1,20 @@
+<!-- <hello name="{{ name }}"></hello> -->
+<div class="popup">
+  <video  controls id='sxmvideo' width='600' height='300' class="video-js vjs-default-skin" controls>
+  <source [src]="'http://10.70.123.100:87/1/demo3/1696576028/1/129/demo3.m3u8'" type="application/x-mpegURL">
+  Your browser does not support the video tag.
+  </video>
+</div>
+<div>
+    <button class="btn btn-warning" (click)="play()">play/pause</button>
+</div>
+<!-- <ng-container *ngIf="show">
+<div>
+  <div class="popuptext">
+        <div>
+          <span class="close-button" (click) = "closebutton(videoplayer)">&times;</span>
+        </div>
+      </div>
+  </div>
+</ng-container> -->
+

@@ -44,7 +44,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
   ) {
     this.subscription = this.ser.subscribe('Live', d => {
       this.loadLive = d;
-      console.log('livesidebar', d, this.loadLive);
+      // console.log('livesidebar', d, this.loadLive);
     });
   }
 
@@ -58,7 +58,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
   playback() {
     //   this.camExpand = false;
     this.subscription = this.ser.subscribe('Playback', d => {
-      console.log('playback', d)
+      // console.log('playback', d)
       //  this.ser.transferData('Live', !d);
       if (d) {
       //  setTimeout(() => {
@@ -126,11 +126,14 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     // setTimeout(() => {
     //   this.cam = false;
     // }, 300);
-
-    this.preset_ = true;
-    this.layout_ = true;
-    this.cam = true;
-    this.hethong = false;
+    this.subscription = this.ser.subscribe('Bando', d => {
+      if (d) {
+        this.preset_ = true;
+        this.layout_ = true;
+        this.cam = false;
+        this.hethong = false;
+      }
+    })
     //this.loadLive = true;
   }
 

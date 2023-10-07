@@ -9,18 +9,20 @@ import { ApiService } from 'src/app/services/api.service';
   styleUrls: ['./chonquyen.component.css']
 })
 export class ChonquyenComponent implements OnInit {
-  @Output() messageChanged = new EventEmitter<any>();
-  @Input() selectedPermission: any;
   @ViewChildren('clrVerticalNav', { read: ElementRef }) verticalNavChildren!: QueryList<ElementRef>;
   @ViewChildren('clrVerticalNav1', { read: ElementRef }) verticalNavChildren1!: QueryList<ElementRef>;
+  @Output() messageChanged = new EventEmitter<any>();
+  @Input() selectedPermission: any;
+  // @ViewChildren('clrVerticalNav', { read: ElementRef }) verticalNavChildren!: QueryList<ElementRef>;
+  // @ViewChildren('clrVerticalNav1', { read: ElementRef }) verticalNavChildren1!: QueryList<ElementRef>;
   perName: any = [];
   selected: any = [];
   selectedPer: any = [];
   len: any;
   content: any;
   result: any = [];
-  constructor(@Inject(CLR_DIALOG_DATA) public data, private api: ApiService,private elementRef: ElementRef,
-  private renderer: Renderer2) {
+  constructor(@Inject(CLR_DIALOG_DATA) public data, private api: ApiService, private elementRef: ElementRef,
+    private renderer: Renderer2) {
     this.content = data.content;
     //console.log(this.content)
   }
@@ -83,7 +85,6 @@ export class ChonquyenComponent implements OnInit {
       const clrFilter = clrVerticalFilter[i].getElementsByTagName('button')[0];
       clrFilter.addEventListener('click', this.on_click.bind(this))
     }
-
     const clrVerticalNav1 = this.verticalNavChildren1.first.nativeElement;
     const clrVerticalFilter1 = clrVerticalNav1.getElementsByTagName('clr-dg-filter');
     for (let i = 0; i < clrVerticalFilter1.length; i++) {

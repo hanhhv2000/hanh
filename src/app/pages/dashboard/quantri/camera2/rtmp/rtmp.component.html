@@ -14,6 +14,7 @@
                         <option *ngFor="let item of VideoCodecs; let i = index" [value]="item.id">
                             {{item.value}}
                     </select>
+                    <clr-control-error *clrIfError="'required'">&nbsp;Chưa chọn HLS!</clr-control-error>
                 </clr-input-container>
             </div>
             <div class="clr-row">
@@ -23,6 +24,7 @@
                         <option *ngFor="let item of sizeOutFile; let i = index" [value]="item.id">
                             {{item.value}}
                     </select>
+                    <clr-control-error *clrIfError="'required'">&nbsp;Chưa chọn size</clr-control-error>
                 </clr-input-container>
             </div>
         </form>
