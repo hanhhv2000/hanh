@@ -184,7 +184,7 @@ export class ApiService {
       username,
       password: sha256(password),
     };
-console.log('data' ,data)
+//console.log('data' ,data)
     const result = await this.post(this.authUrls.login, data, '');
 
     return result.data;

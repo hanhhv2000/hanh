@@ -263,6 +263,7 @@ export class Camera2Component implements OnInit {
       this.streamCamera.push(i);
     })
     this.streamCamera = this.showOutputNum(this.streamCamera);
+    this.luongInputUpdate = [... this.streamCamera];
   }
   async submit() {
     let body: any = {

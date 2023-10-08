@@ -18,6 +18,7 @@ import { IvmsplayerComponent } from 'src/app/utilities/ivmsplayer/ivmsplayer.com
 import { ClrDialogService } from 'clr-dialog';
 import { IvmsplayerVideoJSComponent } from 'src/app/utilities/ivmsplayer_videojs/ivmsplayer_videojs.component';
 import { AppConfigService } from 'src/app/services/app-config.service';
+import { browserRefresh } from '../../login/login.component';
 declare global {
   interface Window {
     display_cam_global_this: any;
@@ -42,7 +43,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   @ViewChildren(IvmsplayerVideoJSComponent) listOfPlayersJS: QueryList<IvmsplayerVideoJSComponent>;
   @ViewChildren('grdCam', { read: ElementRef }) grdCam!: QueryList<ElementRef>;
   user: User = { firstName: "", lastName: "" };
-
+  public browserRefresh: boolean;
   dashboard: Array<GridsterItem>;
   playerConfig: any = [];
   //default: Array<GridsterItem> = [];
@@ -187,9 +188,12 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
 
   ngOnInit() {
     window.display_cam_global_this = this;
+    this.browserRefresh =browserRefresh;
+    console.log('dis',this.browserRefresh)
     //    this.stopVideo();
     this.ccid.socketEventWithFilter.subscribe(data => {
       console.log('cam trả về : ' + data);
+
       // let t = '';
       // console.log(data['value'].cameraId + '-play-btn');
       // if (data['service'] === 'HLS')
