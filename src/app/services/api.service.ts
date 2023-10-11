@@ -42,7 +42,8 @@ export class ApiService {
     getAllWithoutServicesStatus: '/v2/cameras/all',
     getStatus: '/v2/cameras/status',
     updateCameraV2: '/v2/cameras/{1}',
-
+    getHashKey: '/v2/videos/keys?serverId=Corev2'
+    // getHashKey: '/v2/videos/keys?ccid=' '/v2/videos/keys?serverId=Corev2'
   };
 
   private favoriteUrls = {
@@ -184,7 +185,7 @@ export class ApiService {
       username,
       password: sha256(password),
     };
-//console.log('data' ,data)
+    //console.log('data' ,data)
     const result = await this.post(this.authUrls.login, data, '');
 
     return result.data;
@@ -357,6 +358,11 @@ export class ApiService {
     const query = force ? { force } : null;
     // const result = await this.get(this.cameraCore2Urls.updateCameraV2 + '?orgId=' + orgId);
     const result = await this.delete(url, query);
+    return result.data;
+  }
+  public async getHashKey() {
+    // const orgId = this.auth.userInfo.orgId;
+    const result = await this.get(this.cameraCore2Urls.getHashKey);
     return result.data;
   }
 

@@ -188,10 +188,10 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
 
   ngOnInit() {
     window.display_cam_global_this = this;
-    this.browserRefresh =browserRefresh;
-    console.log('dis',this.browserRefresh)
+    this.browserRefresh = browserRefresh;
+    console.log('dis', this.browserRefresh)
     //    this.stopVideo();
-    this.ccid.socketEventWithFilter.subscribe(data => {
+    this.ccid.socketEventWithNoFilter.subscribe(data => {
       console.log('cam trả về : ' + data);
 
       // let t = '';
@@ -245,7 +245,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     })
   }
   onfullScreen(e: any) {
-      setTimeout(() => {
+    setTimeout(() => {
       this.refreshBtnResize(e.id);
       this.listOfPlayersJS.forEach(player => {
         player.resetZoom();
@@ -282,7 +282,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   UpdateFavoriteLayout() {
     this.subscription = this.ser.subscribe("UpdateFavoriteLayout", msg => {
       if (msg !== null || msg !== undefined) {
-      //  console.log(msg)
+        //  console.log(msg)
         let data = msg;
         if (data.Name !== '') {
           this.saveFavorite(data);
@@ -294,7 +294,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     });
   }
   async saveFavorite(favoritelist: any) {
-  //  console.log('dataSave ', this.playerConfig);
+    //  console.log('dataSave ', this.playerConfig);
     let id = '';
     let str = '';
     if (favoritelist.Id === '') {
@@ -307,7 +307,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     }
     try {
       const res = await this.api.createUpdateFavorite(id, favoritelist.Name, JSON.stringify(this.dashboard), JSON.stringify(this.playerConfig), this.options.maxCols, this.options.maxRows, 1);
-    //  console.log(res);
+      //  console.log(res);
       if (res.code === 1) {
         this.ser.showSuccess(str + 'thành công!');
         this.ser.transferData('UpdateFavoriteLayoutComplete', true);
@@ -325,7 +325,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   ReceiveData() {
     this.subscription = this.ser.subscribe('Layout', msg => {
       this.sharedData = msg;
-   //   console.log('shared', this.sharedData);
+      //   console.log('shared', this.sharedData);
       if (this.interval) {
         this.toast.info('Đang chạy tuần tự, để thực hiện việc này vui lòng tắt chạy tuần tự !', 'Thông báo', {
           tapToDismiss: true
@@ -468,7 +468,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         this.options.maxCols = datashare.cols;
         this.options.maxRows = datashare.rows;
         this.dashboard = Array.from(datashare.dashboard);
-      //  console.log(datashare)
+        //  console.log(datashare)
         for (let i = 0; i < this.dashboard.length; i++) {
           if (!('id' in this.dashboard[i]))
             this.dashboard[i].id = i;
@@ -724,9 +724,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       }
       // this.ccid.socketEventWithFilter.unsubscribe();
     } catch (error) {
-
     }
-
   }
   layoutmodalHit(element) {
     console.log(element);
@@ -816,7 +814,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     }
     return tam
   }
-
   checkLuong(item: any) {
     let d = item.subChannel;
     if (d)

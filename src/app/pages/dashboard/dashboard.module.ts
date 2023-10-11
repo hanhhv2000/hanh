@@ -65,6 +65,8 @@ import { WsComponent } from './quantri/camera2/ws/ws.component';
 import { updateIcon } from '@cds/core/icon/shapes/update';
 import { RtmpComponent } from './quantri/camera2/rtmp/rtmp.component';
 import { PlayvideoComponent } from './playvideo/playvideo.component';
+import { DieukhoanComponent } from './dialogs/dieukhoan/dieukhoan.component';
+
 // import { RoundProgressModule } from 'angular-svg-round-progressbar';
 //import { PresetPopupComponent } from '../preset-popup/preset-popup.component';
 //registerLocaleData(localeFr);
@@ -119,6 +121,7 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     WsComponent,
     RtmpComponent,
     PlayvideoComponent,
+    DieukhoanComponent
     // PresetPopupComponent
   ],
   imports: [
@@ -139,7 +142,7 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
   exports: [
     VaitroComponent, CapnhatQuyenComponent, CapnhatQuyenComponent,
     CapnhatVaitroComponent, LogComponent,
-    CapnhatVaitroComponent, CapnhatServerComponent
+    CapnhatVaitroComponent, CapnhatServerComponent, DieukhoanComponent
   ],
   providers: [
     // { provide: LOCALE_ID, useValue: 'fr' },

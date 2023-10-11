@@ -1,7 +1,8 @@
 import { Time } from '@angular/common';
 import { AfterViewInit, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { NavigationStart, Router } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
+import { CamStatusManagerService } from 'src/app/services/cam-status-manager.service';
+// import { ToastrService } from 'ngx-toastr';
 import * as moment from 'moment';
 import { ApiService } from 'src/app/services/api.service';
 import { AppConfigService } from 'src/app/services/app-config.service';
@@ -9,10 +10,14 @@ import { AuthService } from 'src/app/services/auth.service';
 import { environment } from 'src/environments/environment';
 import { Subscription } from 'rxjs';
 import { ShareDataService } from '../share-data.service';
+import { ClrDialogService } from 'clr-dialog';
+import { DieukhoanComponent } from '../dashboard/dialogs/dieukhoan/dieukhoan.component';
 export let browserRefresh = false;
 const CACHE_LOGIN_COUNTER = 'login_Counter';
 const TIMER: number = 300;
 const ERRORTIMELOGIN: number = 6;
+const CACHE_USER_INFO = 'userInfo';
+const CACHE_USER_ROLE = 'userRoles';
 
 @Component({
   selector: 'app-login',
@@ -43,21 +48,24 @@ export class LoginComponent implements AfterViewInit, OnInit {
   startTimeLogin: any;
   ErrorShowNote: boolean = false;
   subscription: Subscription;
+  title: string;
 
   constructor(
     private router: Router,
     private api: ApiService,
     private appConfig: AppConfigService,
     private auth: AuthService,
+    private cam_status_manager: CamStatusManagerService,
     // private toastr: ToastrService,
-    private ser :ShareDataService
-  ) { 
+    private ser: ShareDataService,
+    private _clrDialogService: ClrDialogService,
+  ) {
     this.subscription = router.events.subscribe((event) => {
       if (event instanceof NavigationStart) {
         browserRefresh = !router.navigated;
-        console.log('br',browserRefresh)
+        console.log('br', browserRefresh)
       }
-  });
+    });
   }
 
   ngOnInit(): void {
@@ -114,7 +122,7 @@ export class LoginComponent implements AfterViewInit, OnInit {
     this.showSpinner();
     try {
       const res = await this.api.login(this.username, this.password);
-      // console.log(res)
+      console.log(res)
       this.hideSpinner();
       if (res.code === 1) {
         this.ser.showSuccess('Mã xác thực OTP đã được gửi đến số điện thoại của bạn.');
@@ -160,6 +168,7 @@ export class LoginComponent implements AfterViewInit, OnInit {
       if (res.code === 1) {
         this.auth.saveUserSessionToCache(res.data, this.rememberMe);
         this.router.navigate(['dashboard/display-cam']);
+        this.cam_status_manager.startSocket(res.data.token);
       } else {
         this.ser.showError('Xác thực OTP không thành công.');
       }
@@ -281,6 +290,9 @@ export class LoginComponent implements AfterViewInit, OnInit {
   private showSpinner() {
     this.spinnerVisible = true;
   }
+  private getItemInfo() {
+    CACHE_USER_INFO
+  }
 
   // private showSuccess(text: string) {
   //   this.toastr.success(text, 'Thông báo', { positionClass: 'toast-bottom-left' });
@@ -311,5 +323,31 @@ export class LoginComponent implements AfterViewInit, OnInit {
       kq = true;
     }
     return kq;
+  }
+
+  openDialog(t: any, s: any) {
+    // this.luongInputUpdate = [];
+    const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
+    dialogRef.afterClosed().subscribe(result => {
+      const tam = result.data;
+    });
+  }
+  onAddBando() {
+    // if (this.chkVaitroQuyen('cam_create')) {
+    let tua = this.title == 'Thêm mới camera' ? 'Thêm mới' : 'Cập nhật';
+    const tamData: any = [];
+    let tam = {
+      title: tua,
+      data: tamData,
+      // prCode: this.pCode,
+      btn_title: 'Lưu',
+      shape: 'inbox',
+      shapeTitle: 'world'
+    }
+    this.openDialog(DieukhoanComponent, tam);
+
+    // }
+    // else
+    //   this.ser.showWarn('Chưa có quyền tạo mới!');
   }
 }

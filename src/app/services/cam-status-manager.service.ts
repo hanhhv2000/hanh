@@ -1,45 +1,66 @@
 import { Injectable } from '@angular/core';
 import { Subject } from 'rxjs';
+import { AppConfigService } from './app-config.service';
 declare var window: any
 @Injectable({
   providedIn: 'root'
 })
 export class CamStatusManagerService {
 
+
+  systemInfo = []
   socketEventWithFilter = new Subject();
   socketEventWithNoFilter = new Subject();
+  socketSystemInfo = new Subject();
   socketStatus = 0;
   listOfCurrentCCID = []
   queueOfRestartingCCID = []
   queueInterval = 5000
   queueLoop = null
-  constructor() {
+  constructor(private appConfigServ: AppConfigService) {
   }
 
-  startSocket() {
+  startSocket(token) {
     let self = this;
 
     window.socket_worker.postMessage({
-      'action': 'startSocket'
+      'action': 'socketURL',
+      'url': this.appConfigServ.cameraStatusWsEndpoint
     })
+    setTimeout(() => {
+      window.socket_worker.postMessage({
+        'action': 'startSocket',
+        'token': token
+      })
+    }, 1000);
+
     window.socket_worker.onmessage = function (event) {
       console.log(event.data)
       switch (event.data.action) {
         case 'response':
-          self.socketEventWithNoFilter.next(event.data.data);
-          if (self.listOfCurrentCCID.length > 0 && self.listOfCurrentCCID.includes(event.data.data.key)) {
-            //check to see if the current list of ccid matchs the data recieved
-            try {
-              let service = event.data.data.value[`${event.data.data.service.toLowerCase()}`]
-              if (service.enable == 1 && service.status == 1)
-                self.queueOfRestartingCCID.push(event.data.data);
-              else {
-                self.socketEventWithFilter.next(event.data.data);
-                self.removeFromQueue(event.data.data.key);
+          if (event.data.service == 'CAMERA_STATUS') {
+            self.socketEventWithNoFilter.next(event.data.value);
+          }
+          else if (event.data.service == 'SYSTEM') {
+            self.socketSystemInfo.next({
+              ip: event.data.key,
+              info: event.data.value.systemInfo
+            });
+
+            let foundServer = null
+            for (let i = 0; i < this.systemInfo.length; ++i) {
+              if (this.systemInfo[i].ip == event.data.key) {
+                foundServer = i; break;
               }
-            } catch (error) {
-              console.log(error);
             }
+            if (foundServer != null)
+              this.systemInfo[foundServer].info = event.data.value.systemInfo
+            else
+              this.systemInfo.push(
+                {
+                  ip: event.data.key,
+                  info: event.data.value.systemInfo
+                })
           }
           break;
         case 'close':
@@ -77,7 +98,6 @@ export class CamStatusManagerService {
       }
     }
   }
-
   queuingOperation() {
     this.queueLoop = setInterval(() => {
       if (this.queueOfRestartingCCID.length > 0) {
@@ -87,3 +107,4 @@ export class CamStatusManagerService {
     }, this.queueInterval);
   }
 }
+

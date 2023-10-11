@@ -90,7 +90,7 @@ export class Camera2Component implements OnInit {
   outputStream: boolean = false;
   streamUpdate: any = [];
   streamCom: any = [];
-  luongInputUpdate:any=[];
+  luongInputUpdate: any = [];
   inputArr: any = [];
   coreVer: number;
   // outputArr: any = [];
@@ -276,8 +276,8 @@ export class Camera2Component implements OnInit {
       long: this.signUpForm.controls.kinhdo.value == null ? '' : this.signUpForm.controls.kinhdo.value.toString(),
       lat: this.signUpForm.controls.vido.value == null ? '' : this.signUpForm.controls.vido.value.toString(),
       address: this.signUpForm.controls.diachi.value,
-      camBrand : this.signUpForm.controls.chungloai.value,
-      
+      // camBrand : this.signUpForm.controls.chungloai.value,
+
       //input: []
     }
     let res: any;
@@ -293,7 +293,7 @@ export class Camera2Component implements OnInit {
     } else {
       try {
         if (this.content.data.length === 0) {
-          
+          body.camBrand = this.signUpForm.controls.chungloai.value;
           if (this.luongInputUpdate.length > 0) {
             this.luongInputUpdate.forEach((d, idx) => {
               let tam = [];
@@ -376,7 +376,7 @@ export class Camera2Component implements OnInit {
           }
         }
         else {
-          // body.brand = this.signUpForm.controls.chungloai.value
+          body.brand = this.signUpForm.controls.chungloai.value
           this.luongInputUpdate.forEach((d, index) => {
             let arrTam = [];
             d.output.forEach((l, idx) => {
@@ -409,7 +409,7 @@ export class Camera2Component implements OnInit {
             }
             this.streamUpdate.push(temp);
           })
-         console.log('body :' , body)
+          console.log('body :', body)
           body.profileList = this.streamUpdate;
           res = await this.api.updateCameraV2(body);
           console.log(res)
@@ -612,7 +612,7 @@ export class Camera2Component implements OnInit {
       this.ser.showWarn('Không cấp quyền xóa camera: ');
   };
   openDialog(t: any, s: any) {
-    this.luongInputUpdate=[];
+    this.luongInputUpdate = [];
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(result => {
       const tam = result.data;
@@ -673,7 +673,7 @@ export class Camera2Component implements OnInit {
           })
 
         })
-      //  console.log(this.streamCamera);
+        //  console.log(this.streamCamera);
       }
     });
   }
@@ -784,7 +784,7 @@ export class Camera2Component implements OnInit {
     return currentElement
   }
   getItemDelete(h: any) {
-   
+
     for (let i = 0; i < h.output.length; ++i) {
       const key = Object.keys(h.output[i]);
       console.log('houtput', h.output[i], key);
@@ -812,7 +812,7 @@ export class Camera2Component implements OnInit {
           // h.output[i].ws.outputNum = 1;
           break;
       }
-     
+
     }
     return h;
   }
@@ -821,47 +821,47 @@ export class Camera2Component implements OnInit {
     console.log('filter', tam);
     return tam;
   }
-  deleteInputStream(str:any, streamCamera:any){
+  deleteInputStream(str: any, streamCamera: any) {
     // body.brand = this.signUpForm.controls.chungloai.value
     console.log(str);
     // let streamUpdate =[];
     streamCamera.forEach((d, index) => {
       let arrTam = [];
-      if(str.profileID === d.profileID){
-        d.output.forEach(e=>{
-          if(e.hls?.enable ==1)
-              e.hls.enable =0;
-              if(e.file?.enable ==1)
-              e.file.enable =0;
-              if(e.rtsp?.enable ==1)
-              e.rtsp.enable =0;
-              if(e.rtmp?.enable ==1)
-              e.rtmp.enable =0;  
+      if (str.profileID === d.profileID) {
+        d.output.forEach(e => {
+          if (e.hls?.enable == 1)
+            e.hls.enable = 0;
+          if (e.file?.enable == 1)
+            e.file.enable = 0;
+          if (e.rtsp?.enable == 1)
+            e.rtsp.enable = 0;
+          if (e.rtmp?.enable == 1)
+            e.rtmp.enable = 0;
         })
       }
-  //     const temp = {
-  //       Note: d.note == undefined ? JSON.stringify(index + 1) : JSON.stringify(d.note),
-  //       SourceCodec: d.codec,
-  //       ProfileID: d.profileID,
-  //       RTSP: d.rtsp,
-  //       output: d.output
-  //     }
-  //     streamUpdate.push(temp);
+      //     const temp = {
+      //       Note: d.note == undefined ? JSON.stringify(index + 1) : JSON.stringify(d.note),
+      //       SourceCodec: d.codec,
+      //       ProfileID: d.profileID,
+      //       RTSP: d.rtsp,
+      //       output: d.output
+      //     }
+      //     streamUpdate.push(temp);
     })
-  //  console.log('body :' , body)
-  //   body.profileList = this.streamUpdate;
-  //   res = await this.api.updateCameraV2(body);
-  //   if (res.code == 1) {
-  //     this.ser.showSuccess('Cập nhật camera thành công!');
-  //     this.modal = false;
-  //     this.dialogRef.close({ data: true })
-  //   }
-  //   else {
-  //     // console.log('res ', res)
-  //     this.ser.showWarn('Cập nhật camera không thành công!' + res.msg);
-  //     this.modal = true;
-  //   }
-  // }
-  return streamCamera;
+    //  console.log('body :' , body)
+    //   body.profileList = this.streamUpdate;
+    //   res = await this.api.updateCameraV2(body);
+    //   if (res.code == 1) {
+    //     this.ser.showSuccess('Cập nhật camera thành công!');
+    //     this.modal = false;
+    //     this.dialogRef.close({ data: true })
+    //   }
+    //   else {
+    //     // console.log('res ', res)
+    //     this.ser.showWarn('Cập nhật camera không thành công!' + res.msg);
+    //     this.modal = true;
+    //   }
+    // }
+    return streamCamera;
   }
 }

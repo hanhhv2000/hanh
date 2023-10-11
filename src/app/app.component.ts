@@ -25,7 +25,7 @@ export class AppComponent implements OnInit {
   private subscription: Subscription;
 
   constructor(
-    private breakpointObserver: BreakpointObserver,
+    //  private breakpointObserver: BreakpointObserver,
     private router: Router,
     private titleService: Title,
     private api: ApiService,
@@ -92,7 +92,7 @@ export class AppComponent implements OnInit {
             userData,
             status,
           }, res.data.rolePermissions);
-
+          this.cam_status_manager.startSocket(this.auth.userInfo.token);
 
         } else { // Fail to get user info, logout for sure
           try {
@@ -112,7 +112,7 @@ export class AppComponent implements OnInit {
         }
       }
     }
-    this.cam_status_manager.startSocket();
+    // this.cam_status_manager.startSocket();
     this.router.initialNavigation();
   }
   // emitChangeValue(d) {

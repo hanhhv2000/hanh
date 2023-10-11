@@ -115,8 +115,9 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     private toastr: ToastrService,
     private api: ApiService,
     private ser: ShareDataService,
-    // private cameraStatus: CamStatusManagerService,
+    private cameraStatus: CamStatusManagerService,
     private globalApp: AppConfigService,
+
     private auth: AuthService,
     private fb: FormBuilder,
     // private router: Router,
@@ -137,9 +138,9 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       // checkWebSocket: ['', []],
       codecOutWeb: ['', []],
     });
-    
+
   }
-  
+
   async ngOnInit() {
     // let t :any =[];
     this.getMeta();
@@ -211,7 +212,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     this.subscription = this.ser.subscribe('statusT', d => {
       this.isOn = d;
     })
-    
+    this.cameraStatus.socketEventWithNoFilter.subscribe(x => console.log('first: ' + x));
   }
   onChange(tenCamera: any) {
     let tam = [];
@@ -383,7 +384,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     this.cameraGroups.find((g: any) => g.orgId === orgId).expanded = event;
   }
   onNodeClick(event: any, orgId: string) {
- //   console.log('live', this.cameraGroups);
+    //   console.log('live', this.cameraGroups);
     const clickedElement = event.target;
     const clickedGroup = this.cameraGroups.find((g: any) => g.orgId === orgId);
     if (this.isElementHasClass(clickedElement, 'clr-treenode-content')
@@ -788,7 +789,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
           status: d.status
         }
         this.cameraName.push(tam);
-        
+
       });
       // this.cameraName.forEach(n=>)
       console.log('cam : ', this.cameraName);

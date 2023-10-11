@@ -404,10 +404,13 @@ export class PlaybackComponent implements OnInit {
               start_time: this.FileCamList.start_time,
               end_time: this.FileCamList.end_time
             };
-            this.pl[index] = { 'videoID': item.cameraId, 'index': index, 'url_download': this.FileCamList.url_download, codec: dv.codec == undefined ? 'H264' : dv.codec };
+            // this.pl[index] = { 'videoID': item.cameraId, 'index': index, 'url_download': this.FileCamList.url_download, codec: dv.codec == undefined ? 'H264' : dv.codec };
           } else
             this.ser.showInfo("Layout đã có camera !");
+
+          this.getHashCode(Id, index, this.FileCamList.url_download, dv.codec);
         }
+
       }
       else {
         if (this.FileCamList === null)
@@ -417,6 +420,23 @@ export class PlaybackComponent implements OnInit {
       this.ser.showInfo("Camera đã được thêm vào dashboard");
     }
     // console.log(this.playerConfig, this.pl)
+  }
+  async getHashCode(cameraId: string, index: number, url: string, codec: string) {
+    try {
+      const res = await this.apivideolist.getHashKey();
+      console.log('file', res)
+      if (res.data) {
+
+        const url_t = url + res.data.data.coreData.extend_link;
+        console.log('res', url_t);
+        this.pl[index] = { 'videoID': cameraId, 'index': index, 'url_download': url_t, codec: codec == undefined ? 'H264' : codec };
+      }
+      else
+        this.linkVideoCam = '';
+
+    } catch (err) {
+      this.ser.showError('Lỗi load data: ' + err);
+    }
   }
   isNewItem(newItem): boolean {
     let isNew = true;
@@ -456,6 +476,7 @@ export class PlaybackComponent implements OnInit {
           this.pl[index] = { 'videoID': cam.videoID, 'index': index, 'url_download': this.FileCamList.url_download, 'codec': cam.codec };
           // return true;
         }
+        this.getHashCode(cam.videoID, index, this.FileCamList.url_download, cam.codec);
       }
       else {
         if (this.FileCamList === null) {
