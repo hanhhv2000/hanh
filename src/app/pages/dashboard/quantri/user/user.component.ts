@@ -168,7 +168,6 @@ export class UserComponent implements OnInit {
   trackItem(index: number, item: any) {
     return item.id;
   }
-
   getItem() {
     console.log('here');
     return {

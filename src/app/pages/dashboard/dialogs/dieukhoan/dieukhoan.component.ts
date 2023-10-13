@@ -11,13 +11,15 @@ export class DieukhoanComponent implements OnInit {
   ten: string;
   title: string;
   content: any;
+  description: string;
   constructor(@Inject(CLR_DIALOG_DATA) public data, public dialogRef: ClrDialogRef<DieukhoanComponent>,) {
     this.content = data.content;
   }
 
   ngOnInit(): void {
-    this.title = 'xem';
-    console.log(this.content.data);
+    this.title = 'Điều khoản khách hàng';
+    console.log('dsf', this.content.data);
+    this.description = "abc";
   }
 
 }

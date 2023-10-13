@@ -11,7 +11,7 @@ import { Subscription } from 'rxjs';
 import { HeaderComponent } from './utilities/header/header.component';
 import { CamStatusManagerService } from './services/cam-status-manager.service';
 // app.component.ts
-import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+//import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 
 declare var onOffFullScreen: Function;
 @Component({
@@ -66,7 +66,7 @@ export class AppComponent implements OnInit {
     if (this.auth.userInfo) {
       try {
         const res = await this.api.getUserByUsername(this.auth.userInfo.userId);
-        //   console.log(res)
+        console.log(res)
         if (res.code === 1) {
           console.log('Get latest user info, updating cache...');
           const {

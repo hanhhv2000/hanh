@@ -1,0 +1,13 @@
+<body>
+    <div class="card" [id]="'card-'+id">
+        <div class="rating">
+            <div class="block" [id]="'block-'+id"
+            *ngFor="let item of items; let i = index" 
+            [ngStyle]="getBlockStyle(i)">
+            </div> 
+            <h2><span class="counter" [id]="'counter-'+id"></span>
+                <sup>%</sup><br>CPU</h2>
+        </div>
+    </div>
+</body>
+

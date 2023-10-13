@@ -18,6 +18,7 @@ const TIMER: number = 300;
 const ERRORTIMELOGIN: number = 6;
 const CACHE_USER_INFO = 'userInfo';
 const CACHE_USER_ROLE = 'userRoles';
+const ACCEPT_ITEMS = 'accept';
 
 @Component({
   selector: 'app-login',
@@ -166,7 +167,9 @@ export class LoginComponent implements AfterViewInit, OnInit {
       //  console.log(res.data);
       this.hideSpinner();
       if (res.code === 1) {
+
         this.auth.saveUserSessionToCache(res.data, this.rememberMe);
+        this.chkUserData();
         this.router.navigate(['dashboard/display-cam']);
         this.cam_status_manager.startSocket(res.data.token);
       } else {
@@ -332,9 +335,9 @@ export class LoginComponent implements AfterViewInit, OnInit {
       const tam = result.data;
     });
   }
-  onAddBando() {
+  onshowDieuKhoan() {
     // if (this.chkVaitroQuyen('cam_create')) {
-    let tua = this.title == 'Thêm mới camera' ? 'Thêm mới' : 'Cập nhật';
+    let tua = this.title == 'Điều khoản khách hàng' ? 'Thêm mới' : 'Cập nhật';
     const tamData: any = [];
     let tam = {
       title: tua,
@@ -346,8 +349,45 @@ export class LoginComponent implements AfterViewInit, OnInit {
     }
     this.openDialog(DieukhoanComponent, tam);
 
-    // }
-    // else
-    //   this.ser.showWarn('Chưa có quyền tạo mới!');
+  }
+  async chkUserData() {
+    if (this.auth.userInfo.userData?.accept == undefined) {
+      console.log('data', this.auth.userInfo.userData);
+      this.onshowDieuKhoan();
+    } else {
+      console.log('data', this.auth.userInfo.userData);
+    }
+  }
+  async InsertUserData() {
+    let res: any;
+    // console.log(this.selectVaitroUser, this.selectedVaitro);
+    let vaitroUser: any = [];
+    let user: string;
+    let ten: string;
+    let sodt: string;
+    let email: string;
+    let donvi: string;
+    let vaitro: string[];
+    let ngaysinh: string;
+    let tinhtrang: string;
+    // console.log(user, ten, sodt, email, donvi, vaitro, ngaysinh, tinhtrang);
+    try {
+
+      res = await this.api.createOrUpdateUser(user, ten, sodt, email, donvi, vaitro, ngaysinh, '', tinhtrang);
+      //  console.log(res)
+      if (res.code === 1) {
+        if (this.title == 'Thêm mới người dùng') {
+          this.ser.showSuccess('Thêm mới thành công!');
+          // this.dialogRef.close({ data: true });
+        } else {
+          this.ser.showSuccess('Cập nhật thành công!');
+          // this.dialogRef.close({ data: true });
+        }
+      }
+    }
+    catch (er) {
+      this.ser.showError('Lỗi: ' + er);
+      // this.modal = true;
+    }
   }
 }

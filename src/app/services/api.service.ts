@@ -48,7 +48,7 @@ export class ApiService {
 
   private favoriteUrls = {
     common: '/favorite',
-    commonById: '/favorite/{1}',
+    commonById: '/favorite?id={1}',
     getAll: '/favorites',
   };
 
@@ -398,6 +398,7 @@ export class ApiService {
 
   public async deleteFavorite(favoriteId: string) {
     const url = this.generateUrlWithParams(this.favoriteUrls.commonById, favoriteId);
+    console.log('url', url)
     const result = await this.delete(url);
 
     return result.data;

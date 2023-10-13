@@ -64,7 +64,7 @@ export class SidebarCamComponent implements OnInit {
     // return new Promise(async resolve => {
     try {
       const res = await this.api.getAllFavorites();
-      //   console.log(res)
+      console.log('favorite', res.data)
       if (res.code === 1 && res.data.length > 0) {
         res.data.forEach(d => {
           let tam = new share_layoutConfigCam();
@@ -186,6 +186,7 @@ export class SidebarCamComponent implements OnInit {
     this.modalUpdate.open(ev);
   }
   deletelayout(s: string) {
+    console.log('s', s)
     this.openDialog('favorite layout : ' + s);
     this.tenLayout = s;
   }

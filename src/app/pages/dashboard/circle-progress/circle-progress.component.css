@@ -1,0 +1,102 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* background-color: radial-gradient(#444, #222); */
+}
+::ng-deep.card {
+    position: relative;
+    width: 0px;
+    height: 200px;
+    margin-left: auto;
+    margin-right: auto;
+    border: none;
+    background: none;
+}
+::ng-deep.card .rating {
+    position: relative;
+    width: 100%;
+    height: 85%;
+}
+::ng-deep.card .rating .block {
+    position: absolute;
+    width: 2px;
+    height: 15px;
+    background: #000;
+    left: 50%;
+    transform-origin: 50% 100px;
+    opacity: 0;
+    animation: animate 0.1s linear forwards ;
+}
+@keyframes animate {
+    to {
+        opacity: 1;
+    }
+}
+::ng-deep.default-block {
+    background: #000;
+}
+
+::ng-deep.yellow-block {
+    background: yellow !important;
+    box-shadow: 0 0 15px yellow, 0 0 30px yellow !important;
+}
+::ng-deep.red-block {
+    background: red !important;
+    box-shadow: 0 0 15px red, 0 0 30px red !important;
+}
+::ng-deep.orange-block {
+    background: orange !important;
+    box-shadow: 0 0 15px orange, 0 0 30px orange !important;
+}
+
+::ng-deep.dark-green-block {
+    background: #8846F3 !important;
+    box-shadow: 0 0 15px #8846F3, 0 0 30px #8846F3 !important;
+}
+::ng-deep.green-block {
+    background: #5288DA !important;
+    box-shadow: 0 0 15px #5288DA, 0 0 30px #5288DA !important;
+}
+::ng-deep.light-green-block {
+    background:  #33ACCB!important;
+    box-shadow: 0 0 15px #33ACCB, 0 0 30px #33ACCB !important;
+}
+
+::ng-deep.dark-blue-block {
+    background: magenta !important;
+    box-shadow: 0 0 15px magenta, 0 0 30px magenta !important;
+}
+::ng-deep.blue-block {
+    background: plum !important;
+    box-shadow: 0 0 15px plum, 0 0 30px plum !important;
+}
+::ng-deep.light-blue-block {
+    background: lavender !important;
+    box-shadow: 0 0 15px lavender, 0 0 30px lavender !important;
+}
+
+::ng-deep.card .rating h2 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    font-size: 1.2em;
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.5em;
+}
+::ng-deep.card .rating h2 span {
+    font-size: 2.5em;
+    font-weight: 700;
+}
+::ng-deep.card .rating h2 sup {
+    font-size: 1.5em;
+    font-weight: 300;
+}

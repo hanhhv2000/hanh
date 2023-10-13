@@ -174,17 +174,10 @@ export class VaitroUserComponent implements OnInit {
         //  console.log(res)
         if (res.code === 1) {
           if (this.title == 'Thêm mới người dùng') {
-            // if (this.chkPermission() == true) {
             this.ser.showSuccess('Thêm mới thành công!');
-            // this.modal = false;
-            // this.ser.transferData('InsertUser', true);
             this.dialogRef.close({ data: true });
           } else {
-            // if (this.chkPermission() == true) {
-            // this.TheResult.push('true');
             this.ser.showSuccess('Cập nhật thành công!');
-            // this.modal = false;
-            // this.ser.transferData('InsertUser', true);
             this.dialogRef.close({ data: true });
           }
         } else {
@@ -192,10 +185,6 @@ export class VaitroUserComponent implements OnInit {
           this.modal = true;
         }
       }
-      // else {
-      //   this.TheResult.push('false');
-      //   this.ser.showInfo(this.onchkData());
-      // }
     }
     catch (er) {
       this.ser.showError('Lỗi: ' + er);
@@ -299,7 +288,6 @@ export class VaitroUserComponent implements OnInit {
 
     });
   }
-
 
   async refresh_roles() {
     const res = await this.api.getAllRoles(false);
