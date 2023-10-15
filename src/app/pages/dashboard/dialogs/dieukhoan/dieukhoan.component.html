@@ -135,28 +135,29 @@
 
                 </p> -->
             </div>
+           
             <div class="card-footer">
+                <!-- <form clrForm [formGroup]="signUpForm" clrLayout="vertical"> -->
                 <clr-checkbox-container>
                     <clr-checkbox-wrapper>
-                        <input type="checkbox" clrCheckbox value="option1" name="options-1" />
+                        <input type="checkbox" clrCheckbox value="chk" name="chk"  [(ngModel)]="selected" (change)="onChangeCheck();" />
                         <label>Tôi đã đọc và đồng ý với các điều khoản trên</label>
                     </clr-checkbox-wrapper>
-                    <!-- <clr-checkbox-wrapper>
-                  <input type="checkbox" clrCheckbox value="option2" name="options-2" />
-                  <label>Option 2</label>
-                </clr-checkbox-wrapper> -->
-                </clr-checkbox-container>
-
+                    <clr-control-error >Chưa chọn đã đọc điều khoản!</clr-control-error>
+                    <!-- <clr-control-error *ngIf="signUpForm.invalid">Chưa chọn đã đọc điều khoản!</clr-control-error> -->
+                </clr-checkbox-container> 
+                <!-- </form> -->
             </div>
+
         </div>
         <!-- </div>
         </div> -->
     </div>
     <div class="modal-footer">
-        <button type="button" class="btn btn-info btn-sm" clrDialogClose>
+        <button type="button" class="btn btn-info btn-sm" (click)="btnNotOK_Click();">
             <clr-icon shape="times-circle"></clr-icon>&nbsp;Không đồng ý
         </button>
-        <button type="button" class="btn btn-info btn-sm" clrDialogClose>
+        <button type="button" class="btn btn-info btn-sm" (click)="submit();">
             <clr-icon shape="times-circle"></clr-icon>&nbsp;Đồng ý
         </button>
     </div>

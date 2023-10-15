@@ -170,7 +170,7 @@ export class LoginComponent implements AfterViewInit, OnInit {
 
         this.auth.saveUserSessionToCache(res.data, this.rememberMe);
         this.chkUserData();
-        this.router.navigate(['dashboard/display-cam']);
+        // this.router.navigate(['dashboard/display-cam']);
         this.cam_status_manager.startSocket(res.data.token);
       } else {
         this.ser.showError('Xác thực OTP không thành công.');
@@ -333,35 +333,48 @@ export class LoginComponent implements AfterViewInit, OnInit {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(result => {
       const tam = result.data;
+      console.log('tam',tam);
+      if(tam){
+        this.updateUserInfo();
+        this.router.navigate(['dashboard/display-cam']);
+        // this.cam_status_manager.startSocket(res.data.token);
+      }
+      else
+      {
+        this.auth.clearCache();
+        this.router.navigate(['login']);
+        this.showOtp = false;
+        this.password = '';
+      }
+
     });
   }
-  onshowDieuKhoan() {
+  onShowDieuKhoan() {
     // if (this.chkVaitroQuyen('cam_create')) {
-    let tua = this.title == 'Điều khoản khách hàng' ? 'Thêm mới' : 'Cập nhật';
+    let tua =  'Điều khoản khách hàng' ;
     const tamData: any = [];
     let tam = {
       title: tua,
       data: tamData,
-      // prCode: this.pCode,
       btn_title: 'Lưu',
       shape: 'inbox',
       shapeTitle: 'world'
     }
     this.openDialog(DieukhoanComponent, tam);
-
   }
   async chkUserData() {
     if (this.auth.userInfo.userData?.accept == undefined) {
       console.log('data', this.auth.userInfo.userData);
-      this.onshowDieuKhoan();
+      this.onShowDieuKhoan();
     } else {
-      console.log('data', this.auth.userInfo.userData);
+      // console.log('data', this.auth.userInfo.userData);
+      this.router.navigate(['dashboard/display-cam']);
     }
   }
-  async InsertUserData() {
+  async updateUserInfo() {
     let res: any;
     // console.log(this.selectVaitroUser, this.selectedVaitro);
-    let vaitroUser: any = [];
+   // let vaitroUser: any = [];
     let user: string;
     let ten: string;
     let sodt: string;

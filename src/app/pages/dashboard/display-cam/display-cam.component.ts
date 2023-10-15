@@ -675,7 +675,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     }
   }
   private async get_userData() {
-
     // const { userId, name, phoneNumber, email, orgId, roleIds, birthday, status, } = this.auth.userInfo;
     try {
       //  const username = this.auth.userInfo.userId;

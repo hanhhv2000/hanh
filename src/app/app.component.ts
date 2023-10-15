@@ -37,18 +37,6 @@ export class AppComponent implements OnInit {
 
   async ngOnInit() {
     console.log('App init');
-    // this.changeBtn();
-
-    // this.breakpointObserver.observe([
-    //   Breakpoints.XSmall,
-    //   Breakpoints.Small,
-    //   Breakpoints.Medium,
-    //   Breakpoints.Large,
-    //   Breakpoints.XLarge
-    // ]).subscribe(result => {
-    //   console.log(result)
-    // });
-
     this.titleService.setTitle(this.appConfig.appTitle);
     window.nw?.Window?.get().maximize();
 
