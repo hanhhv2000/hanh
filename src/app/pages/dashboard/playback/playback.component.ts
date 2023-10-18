@@ -135,7 +135,7 @@ export class PlaybackComponent implements OnInit {
     this.EventBtnGroup();
     this.receiveCamDoubleClick();
     this.ser.transferData('playersStatus', '');
-    this.ser.transferData('Live', false);
+    // this.ser.transferData('playback', true);
   }
   refreshBtn() {
     if (this.elementBtn.children[0].shape === 'pause') {
@@ -352,7 +352,6 @@ export class PlaybackComponent implements OnInit {
       return false;
   }
 
-
   drop(ev, target) {
     ev.preventDefault();
     let item = JSON.parse(ev.dataTransfer.getData("item"));
@@ -377,10 +376,7 @@ export class PlaybackComponent implements OnInit {
         e = d.service.filter(s => s.selected === true && s.locked == false);
       }
     })
-    // if (e == undefined) {
 
-    //   return { a: a, b: b, c: c, e: e  };
-    // } else
     return { a: a, b: b, c: c, e: e == undefined ? e : e[0] };
   }
   async addItem(item, index, dv) {

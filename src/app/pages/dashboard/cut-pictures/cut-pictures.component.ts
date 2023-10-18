@@ -79,6 +79,7 @@ export class CutPicturesComponent implements OnInit {
 
   ngOnInit(): void {
     this.refreshLayout();
+    this.ser.transferData('cutVideo', true);
 
   }
   public async refreshLayout() {

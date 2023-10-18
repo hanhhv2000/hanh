@@ -42,10 +42,10 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     private hostElement: ElementRef,
     private ser: ShareDataService,
   ) {
-    this.subscription = this.ser.subscribe('Live', d => {
-      this.loadLive = d;
-      // console.log('livesidebar', d, this.loadLive);
-    });
+    // this.subscription = this.ser.subscribe('Live', d => {
+    //   this.loadLive = d;
+    //   // console.log('livesidebar', d, this.loadLive);
+    // });
   }
 
   ngOnInit() {
@@ -61,13 +61,13 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
       // console.log('playback', d)
       //  this.ser.transferData('Live', !d);
       if (d) {
-      //  setTimeout(() => {
-          this.preset_ = false;
-          this.layout_ = true;
-          this.cam = false;
-          this.hethong = false;
-          //  this.loadLive = false;
-          this.cam = true;
+        //  setTimeout(() => {
+        this.preset_ = false;
+        this.layout_ = true;
+        this.cam = false;
+        this.hethong = false;
+        this.loadLive = false;
+        this.cam = true;
         // }, 10);
         setTimeout(() => {
           this.refresh_navbar();
@@ -76,7 +76,6 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     });
   }
   live() {
-
     this.subscription = this.ser.subscribe('Live', d => {
       if (d) {
         this.preset_ = true;
@@ -88,7 +87,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
           this.refresh_navbar();
         }, 100);
         //  this.camExpand = true;
-        // this.loadLive = true;
+        this.loadLive = true;
       }
     })
 
@@ -101,7 +100,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
         this.preset_ = false;
         this.layout_ = false;
         this.cam = false;
-        // this.loadLive = false;
+        this.loadLive = true;
         setTimeout(() => {
           this.refresh_navbar();
         }, 100);
@@ -109,23 +108,21 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     })
   }
   cutVideo() {
-    // this.subscription = this.ser.subscribe('Admin', d => {
-    // if (d) {
-    //  console.log(d)
-    // setTimeout(() => {
-    //   this.cam = false;
-    // }, 100);
-    this.preset_ = true;
-    this.layout_ = true;
-    this.cam = true;
-    this.hethong = false;
-    // this.loadLive = true;
-
+    this.subscription = this.ser.subscribe('cutVideo', d => {
+      if (d) {
+        //  console.log(d)
+        // setTimeout(() => {
+        //   this.cam = false;
+        // }, 100);
+        this.preset_ = true;
+        this.layout_ = true;
+        this.cam = true;
+        this.hethong = false;
+        this.loadLive = true;
+      }
+    });
   }
   Bando() {
-    // setTimeout(() => {
-    //   this.cam = false;
-    // }, 300);
     this.subscription = this.ser.subscribe('Bando', d => {
       if (d) {
         this.preset_ = true;
@@ -134,7 +131,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
         this.hethong = false;
       }
     })
-    //this.loadLive = true;
+    this.loadLive = true;
   }
 
   ngAfterViewInit() {

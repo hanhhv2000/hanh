@@ -30,34 +30,35 @@ export class CamStatusManagerService {
         'token': token
       })
     }, 1000);
-
     window.socket_worker.onmessage = function (event) {
       console.log('socket msg', event.data)
       switch (event.data.action) {
         case 'response':
-          if (event.data.service == 'CAMERA_STATUS') {
-            self.socketEventWithNoFilter.next(event.data.value);
-          }
-          else if (event.data.service == 'SYSTEM') {
-            self.socketSystemInfo.next({
-              ip: event.data.key,
-              info: event.data.value.systemInfo
-            });
+          // console.log('--------------------------------', self.socketSystemInfo)
 
-            let foundServer = null
-            for (let i = 0; i < this.systemInfo.length; ++i) {
-              if (this.systemInfo[i].ip == event.data.key) {
-                foundServer = i; break;
-              }
-            }
-            if (foundServer != null)
-              this.systemInfo[foundServer].info = event.data.value.systemInfo
-            else
-              this.systemInfo.push(
-                {
-                  ip: event.data.key,
-                  info: event.data.value.systemInfo
-                })
+          if (event.data.data.service == 'CAMERA_STATUS') {
+            self.socketEventWithNoFilter.next(event.data.data.value);
+          }
+          else if (event.data.data.service == 'SYSTEM') {
+            self.socketSystemInfo.next({
+              ip: event.data.data.key,
+              info: event.data.data.value.systemInfo
+            })
+
+            // let foundServer = null
+            // for (let i = 0; i < this.systemInfo.length; ++i) {
+            //   if (this.systemInfo[i].ip == event.data.key) {
+            //     foundServer = i; break;
+            //   }
+            // }
+            // if (foundServer != null)
+            //   this.systemInfo[foundServer].info = event.data.value.systemInfo
+            // else
+            //   this.systemInfo.push(
+            //     {
+            //       ip: event.data.key,
+            //       info: event.data.value.systemInfo
+            //     })
           }
           break;
         case 'close':

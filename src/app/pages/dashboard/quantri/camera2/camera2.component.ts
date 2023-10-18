@@ -412,7 +412,7 @@ export class Camera2Component implements OnInit {
           console.log('body :', body)
           body.profileList = this.streamUpdate;
           res = await this.api.updateCameraV2(body);
-          console.log(res)
+          //   console.log(res)
           if (res.code == 1) {
             this.ser.showSuccess('Cập nhật camera thành công!');
             this.modal = false;
@@ -637,7 +637,7 @@ export class Camera2Component implements OnInit {
             if (tam) {
               // console.log(this.streamCamera);
               this.luongInputUpdate = [... this.streamCamera];
-              console.log(this.luongInputUpdate)
+              // console.log(this.luongInputUpdate)
               this.luongInputUpdate = this.deleteInputStream(s, this.luongInputUpdate);
               const idx = this.streamCamera.findIndex(luong => luong.note.num === s.note.num);
               if (idx > -1)
@@ -787,7 +787,7 @@ export class Camera2Component implements OnInit {
 
     for (let i = 0; i < h.output.length; ++i) {
       const key = Object.keys(h.output[i]);
-      console.log('houtput', h.output[i], key);
+      // console.log('houtput', h.output[i], key);
       // let output = this.content.data.output[i][`${key[0]}`];
       let check = false;
       switch (key[0]) {
@@ -818,12 +818,12 @@ export class Camera2Component implements OnInit {
   }
   findStreamInData(arr: any, data: any) {
     const tam: any = data.input.filter(d => d.profileID !== arr.profileID)
-    console.log('filter', tam);
+    // console.log('filter', tam);
     return tam;
   }
   deleteInputStream(str: any, streamCamera: any) {
     // body.brand = this.signUpForm.controls.chungloai.value
-    console.log(str);
+    // console.log(str);
     // let streamUpdate =[];
     streamCamera.forEach((d, index) => {
       let arrTam = [];

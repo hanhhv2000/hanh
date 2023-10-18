@@ -214,8 +214,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       // }
       // this.IvmsPlayer.restartPlayer();
     });
-
-
   }
   ngAfterViewInit() {
     // console.log('Current route:,');

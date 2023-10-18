@@ -52,7 +52,7 @@ export class CameraComponent implements OnInit {
     // if()
     try {
       const res = await this.api.getAllCameras(false);
-      console.log(res.data);
+      //  console.log(res.data);
       if (res.code == 1) {
         this.cameraList = res.data
         res.data.forEach(d => {
@@ -141,7 +141,7 @@ export class CameraComponent implements OnInit {
           }
           this.cameraName.push(tam);
         });
-        console.log('cameraName', this.cameraName);
+        // console.log('cameraName', this.cameraName);
       }
     } catch (e) {
       this.ser.showError(e);
@@ -155,7 +155,7 @@ export class CameraComponent implements OnInit {
       if (res.code == 1) {
         this.groupCamera = res.data
       }
-      console.log(this.groupCamera)
+      //  console.log(this.groupCamera)
     }
   }
 
@@ -321,7 +321,7 @@ export class CameraComponent implements OnInit {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(Result => {
       this.dialogResult = Result.data;
-      console.log(Result)
+      //  console.log(Result)
       if (t === Camera2Component) {
         if (this.dialogResult) {
           this.GetAll_Cameras();

@@ -3,6 +3,7 @@
 import { Component, ElementRef, Input, OnInit, NgZone, Output, EventEmitter, SimpleChanges } from '@angular/core';
 import * as moment from 'moment';
 import fixWebmDuration from "fix-webm-duration";
+declare var Hls: any;
 declare var videojs: any;
 declare var Panzoom
 import { AppConfigService } from '../../services/app-config.service';
@@ -136,49 +137,17 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   public currentRecList = []
 
   constructor(public appConfig: AppConfigService, private el: ElementRef, private zone: NgZone
-    , public host: ElementRef<HTMLElement>, private ser: ShareDataService) { }
+    , public host: ElementRef<HTMLElement>, private ser: ShareDataService) {
+  }
 
   refreshPlayer() {
     console.log('Player has run over ' + this.defaultRefreshPlayerTime)
-    this.pauseVideo();
     setTimeout(() => {
       this.togglePlay();
-    }, 5000);
+    }, 3000);
   }
   ngOnInit(): void {
     this.setDefaultInput();
-    // console.log(this.kieu)
-    // if (this.kieu !== undefined) {
-    //   //  this.kieuDichVu = this.kieu;
-    //   console.log('mode:', this.mode);
-    //   console.log('modeLuong:', this.modeLuong);
-    //   switch (this.mode) {
-    //     case '1': this.statusModel = '1'; break;
-    //     case '2': this.statusModel = '2'; break;
-    //     case '3': this.statusModel = '3'; break;
-    //     case '0': this.statusModel = '0'; break;
-    //     default: this.statusModel = '0'; break;
-    //   }
-    //   switch (this.modeLuong) {
-    //     // case '0': this.statusLuong = 0; break;
-    //     // case '1': this.statusLuong = 1; break;
-    //     // default: this.statusLuong = 1; break;
-    //     case '0':
-    //       this.statusLuong = 0;
-    //       break;
-    //     // case '2': this.statusModel = 2; break;
-    //     default: this.statusLuong = 1;
-    //       this.kieu.rtsp = false;
-    //       this.kieu.mjpeg = false;
-    //       this.kieu.ws = false;
-    //       this.statusModel = '0';
-    //       break;
-    //   }
-    // }
-
-    // if (this.config.restream !== undefined)
-    //   this.config.restream = this.config.restream == 'chinh' ? 'chính' : 'phụ';
-    // console.log('dichvu:', this.statusModel);
   }
   setDefaultInput() {
     if (this.config.autoPlay == null)
@@ -193,6 +162,9 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       this.config.codec = 'h264';
     if (this.config.cutPicture == null)
       this.config.cutPicture = false;
+    if (this.config.service.toLowerCase() == 'file')
+      this.config.service = 'hls';
+    console.log(this.config)
   }
 
   styleSetup() {
@@ -743,18 +715,41 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       `${this.config.videoID}-fullscreenBtn-svg`
     ]
     let self = this
+    this.html5Video = document.getElementById(`${this.config.videoID}`)
+    this.canvas_display = document.getElementById(`${this.config.videoID}-canvas-wraper-display`);
     if (!this.config.cutPicture)
-      this.panzoom = Panzoom(document.getElementById(`${this.config.videoID}`), {
+      this.panzoom = Panzoom(this.html5Video, {
         panOnlyWhenZoomed: true,
         contain: "outside"
       })
+    console.log(this.config.service.toLowerCase())
 
-    this.canvas = videojs(`${this.config.videoID}`);
-    this.canvas.ready(function () {
-      self.canvasAfterReady = this;
-    });
-    this.html5Video = document.getElementById(`${this.config.videoID}`)
-    this.canvas_display = document.getElementById(`${this.config.videoID}-canvas-wraper-display`);
+    if (this.config.service.toLowerCase() != 'hls') {
+      console.log('dùng video.js')
+
+      this.canvas = videojs(`${this.config.videoID}`);
+      this.canvas.ready(function () {
+        self.canvasAfterReady = this;
+      });
+    }
+    else {
+      console.log('dùng hls.js')
+      if (Hls.isSupported()) {
+        this.canvas = new Hls();
+        this.canvas.on(Hls.Events.MEDIA_ATTACHED, function () {
+          console.log('video and hls.js are now bound together !');
+        });
+        this.canvas.on(Hls.Events.MANIFEST_PARSED, function (event, data) {
+          console.log(
+            'manifest loaded, found ' + data.levels.length + ' quality level',
+          );
+        });
+        this.canvas.loadSource(this.config.url);
+        // bind them together
+        this.canvas.attachMedia(this.html5Video);
+      }
+    }
+
 
     //For Drawing Rec
     try {
@@ -770,11 +765,17 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     } catch (error) {
       console.log(error)
     }
+
+
     this.prevStartX = 0;
     this.prevStartY = 0;
     this.prevWidth = 0;
     this.prevHeight = 0;
+
+
+
     //ELEMENT SELECTORS
+
     this.progressSlider = document.querySelector(`.${this.config.videoID}-progress`);
     this.progressFill = document.querySelector(`.${this.config.videoID}-progress-filled`);
     this.textCurrent = document.querySelector(`.${this.config.videoID}-time-current`);
@@ -843,6 +844,8 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     this.canvasAfterReady.playbackRate(rate)
   }
   private neatTime(time) {
+    console.log('neatTime', this.config.service)
+
     var minutes = Math.floor(time / 60000);
     var seconds = Number(((time % 60000) / 1000).toFixed(0));
     return (
@@ -853,38 +856,84 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   }
   private updateProgress() {
     try {
-      let currenTime = this.canvasAfterReady.currentTime()
-      this.progressFill.style.width = `${currenTime / this.canvasAfterReady.duration() * 100}%`;
+      console.log('updateProgress', this.config.service)
+      if (this.config.service.toLowerCase() === 'hls') {
+        let currenTime = this.html5Video.currentTime
+        this.progressFill.style.width = `${currenTime / this.html5Video.duration * 100}%`;
+      }
+      else {
+        let currenTime_ = this.canvasAfterReady.currentTime()
+        this.progressFill.style.width = `${currenTime_ / this.canvasAfterReady.duration() * 100}%`;
+      }
     } catch (error) {
-
+      console.log(error)
     }
   }
   seekTime(time) {
+    console.log('seekTime', this.config.service)
+
     //time input is in seconds
-    if (this.canvasAfterReady != null && time <= this.canvasAfterReady.duration()) {
-      let percentage = Math.floor(time * 100 / this.canvasAfterReady.duration());
-      this.progressFill.style.width = `${percentage}%`;
-      this.canvasAfterReady.currentTime(time);
+    if (this.config.service.toLowerCase() === 'hls') {
+      if (this.html5Video != null && time <= this.html5Video.duration) {
+        let percentage = Math.floor(time * 100 / this.html5Video.duration);
+        this.progressFill.style.width = `${percentage}%`;
+        this.html5Video.currentTime = time;
+      }
+    }
+    else {
+      if (this.canvasAfterReady != null && time <= this.canvasAfterReady.duration()) {
+        let percentage = Math.floor(time * 100 / this.canvasAfterReady.duration());
+        this.progressFill.style.width = `${percentage}%`;
+        this.canvasAfterReady.currentTime(time);
+      }
     }
   }
   setProgress(e) {
-    const newTime = e.offsetX / this.progressSlider.offsetWidth;
-    console.log('newTime ', Math.round(newTime * this.canvasAfterReady.duration()))
-    this.progressFill.style.width = `${newTime * 100}%`;
-    this.canvasAfterReady.currentTime(Math.round(newTime * this.canvasAfterReady.duration()));
+    console.log('setProgress', this.config.service)
+
+    if (this.config.service.toLowerCase() === 'hls') {
+      const newTime_ = e.offsetX / this.progressSlider.offsetWidth;
+      console.log('newTime ', Math.round(newTime_ * this.html5Video.duration))
+      this.progressFill.style.width = `${newTime_ * 100}%`;
+      this.canvasAfterReady.currentTime(Math.round(newTime_ * this.html5Video.duration));
+    }
+    else {
+      const newTime = e.offsetX / this.progressSlider.offsetWidth;
+      console.log('newTime ', Math.round(newTime * this.canvasAfterReady.duration()))
+      this.progressFill.style.width = `${newTime * 100}%`;
+      this.canvasAfterReady.currentTime(Math.round(newTime * this.canvasAfterReady.duration()));
+    }
   }
   getPlayerStatus() {
-    if (!this.canvas.paused()) {
-      return false
-    } else {
-      return true
+    if (this.config.service.toLowerCase() === 'hls') {
+      if (!this.html5Video.paused) {
+        return false
+      } else {
+        return true
+      }
+    }
+    else {
+      if (!this.canvas.paused()) {
+        return false
+      } else {
+        return true
+      }
     }
   }
   togglePlay() {
-    if (!this.canvas.paused()) {
-      this.pauseVideo()
-    } else {
-      this.playVideo()
+    if (this.config.service.toLowerCase() == 'hls') {
+      if (!this.html5Video.paused) {
+        this.pauseVideo()
+      } else {
+        this.playVideo()
+      }
+    }
+    else {
+      if (!this.canvas.paused()) {
+        this.pauseVideo()
+      } else {
+        this.playVideo()
+      }
     }
   }
   private launchIntoFullscreen() {
@@ -923,6 +972,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     this.fullscreen ? this.exitFullscreen() : this.launchIntoFullscreen()
     this.fullscreen = !this.fullscreen;
     setTimeout(() => {
+      console.log('reset')
       this.resetZoom()
     }, 300);
   }
@@ -1053,7 +1103,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   }
   videoDoneLoadingMeta() {
     console.log('Meta')
-    console.log(this.canvasAfterReady.duration())
+    // console.log(this.canvasAfterReady.duration())
   }
   videoError() {
     setTimeout(() => {
@@ -1061,24 +1111,44 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     }, 1500);
   }
   playVideo() {
-    if (this.canvas.paused()) {
-      if (this.config.isPlayback) {
-        if (this.currentTime > 0) {
-          this.html5Video.currentTime = this.currentTime;
-          this.canvas.play();
+    if (this.config.service.toLowerCase() === 'hls') {
+      if (this.html5Video.paused) {
+        if (this.config.isPlayback) {
+          if (this.currentTime > 0) {
+            this.html5Video.currentTime = this.currentTime;
+            this.html5Video.play();
+          }
+          else {
+            this.progressFill.style.width = `0%`;
+            this.html5Video.play();
+          }
         }
-        else {
-          this.progressFill.style.width = `0%`;
-          this.canvas.play();
-        }
+        else
+          this.html5Video.play();
+        //    console.log(this.playBtn);
+        if (!this.config.cutPicture)
+          this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
       }
-      else
-        this.canvas.play();
-      //    console.log(this.playBtn);
-      if (!this.config.cutPicture)
-        this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
     }
-
+    else {
+      if (this.canvas.paused()) {
+        if (this.config.isPlayback) {
+          if (this.currentTime > 0) {
+            this.html5Video.currentTime = this.currentTime;
+            this.canvas.play();
+          }
+          else {
+            this.progressFill.style.width = `0%`;
+            this.canvas.play();
+          }
+        }
+        else
+          this.canvas.play();
+        //    console.log(this.playBtn);
+        if (!this.config.cutPicture)
+          this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
+      }
+    }
 
   }
   killPlayer() {
@@ -1086,7 +1156,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       console.log('Kill player chủ động');
       try {
         this.pauseVideo();
-        this.canvas.dispose();
+        // this.canvas.dispose();
         resolve(true)
       } catch (error) {
         console.log(error);
@@ -1097,22 +1167,45 @@ export class IvmsplayerVideoJSComponent implements OnInit {
 
   }
   pauseVideo() {
-    if (!this.canvas.paused()) {
-      this.statusTxt = this.statusConfig.stop.text
-      this.changeStatusIconColor('stop')
+    if (this.config.service.toLowerCase() === 'hls') {
+      console.log('pause hls')
+      if (!this.html5Video.paused) {
+        this.statusTxt = this.statusConfig.stop.text
+        this.changeStatusIconColor('stop')
 
-      if (this.frameCheckTimeout != null)
-        clearTimeout(this.frameCheckTimeout);
+        if (this.frameCheckTimeout != null)
+          clearTimeout(this.frameCheckTimeout);
 
-      if (!this.canvas.paused()) {
-        console.log('Stop hit!')
-        this.playerStopIntentionally = true;
-        this.canvas.pause()
+        if (!this.html5Video.paused) {
+          console.log('Stop hit!')
+          this.playerStopIntentionally = true;
+          this.html5Video.pause()
+        }
+        this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
+
+        if (this.config.cutPicture)
+          clearTimeout(this.timeoutForReDrawing);
       }
-      this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
+    }
+    else {
+      console.log('pause videojs')
+      if (!this.canvas.paused()) {
+        this.statusTxt = this.statusConfig.stop.text
+        this.changeStatusIconColor('stop')
 
-      if (this.config.cutPicture)
-        clearTimeout(this.timeoutForReDrawing);
+        if (this.frameCheckTimeout != null)
+          clearTimeout(this.frameCheckTimeout);
+
+        if (!this.canvas.paused()) {
+          console.log('Stop hit!')
+          this.playerStopIntentionally = true;
+          this.canvas.pause()
+        }
+        this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
+
+        if (this.config.cutPicture)
+          clearTimeout(this.timeoutForReDrawing);
+      }
     }
 
   };
@@ -1156,7 +1249,8 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     }, 3000);
   }
   recordPlayback() {
-    if (!this.isRecording && !this.canvas.paused()) {
+    if ((this.config.service.toLowerCase() == 'hls' && !this.isRecording && !this.html5Video.paused)
+      || (!this.isRecording && !this.canvas.paused())) {
       this.isRecording = true;
       let startTime
 
@@ -1381,7 +1475,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   }
   canvasOnMouseDown(e) {
     if (this.config.cutPicture) {
-      if (!this.canvas.paused() && this.chkItemOfArrNull(this.currentRecList)) {
+      if (!this.html5Video.paused && this.chkItemOfArrNull(this.currentRecList)) {
         // console.log('mousedown')
         e.preventDefault();
         e.stopPropagation();
@@ -1399,7 +1493,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   }
   canvasOnMouseUp(e) {
     if (this.config.cutPicture) {
-      if (!this.canvas.paused()) {
+      if (!this.html5Video.paused) {
         // console.log('mouseup')
         e.preventDefault();
         e.stopPropagation();
@@ -1440,7 +1534,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   }
   canvasOnMouseMove(e) {
     if (this.config.cutPicture) {
-      if (!this.canvas.paused()) {
+      if (!this.html5Video.paused) {
         // console.log('mousemove')
 
         e.preventDefault();
@@ -1477,7 +1571,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   }
   canvasOnMouseOut(e) {
     if (this.config.cutPicture) {
-      if (!this.canvas.paused()) {
+      if (!this.html5Video.paused) {
         // console.log('mouseout')
 
         e.preventDefault();

@@ -122,7 +122,7 @@ export class Capnhatcamera2Component implements OnInit {
       }, 100);
     }
     //  this.getColorClass();
-    console.log('data :', this.content.data)
+    // console.log('data :', this.content.data)
   }
   onChange(service: string) {
     // console.log(this.toggleTwo, this.status)
@@ -234,7 +234,7 @@ export class Capnhatcamera2Component implements OnInit {
   selectedCamera(d: any) {
     this.clearControls();
     this.service_HLS = [];
-    console.log('d_hls', d);
+    // console.log('d_hls', d);
     this.signUpForm.controls.rtsp.setValue(d.rtsp);
     this.signUpForm.controls.codecInput.setValue(d.codec == 'H264' ? 0 : 1);
     //  console.log(d.input.codec);
@@ -336,7 +336,7 @@ export class Capnhatcamera2Component implements OnInit {
             break;
         }
       })
-      console.log('d', this.serviceHLS);
+      // console.log('d', this.serviceHLS);
     }
 
   }
@@ -365,7 +365,7 @@ export class Capnhatcamera2Component implements OnInit {
         // console.log('h', h);
         res = this.getItemDelete(h, 'hls')
         if (Object.keys(res).length !== 0) {
-          console.log("No properties");
+          // console.log("No properties");
           body.input[0].output.push(this.convertFormatToInsert(res, 'hls', this.content.data));
         }
       }
@@ -376,10 +376,10 @@ export class Capnhatcamera2Component implements OnInit {
       })
       if (this.content.data.length > 0) {
         let k = this.serviceFile.filter(v => v.outputID !== undefined);
-        console.log('h', k);
+        // console.log('h', k);
         let resfile = this.getItemDelete(k, 'file')
         if (Object.keys(resfile).length !== 0) {
-          console.log("No properties");
+          // console.log("No properties");
           body.input[0].output.push(this.convertFormatToInsert(resfile, 'file', this.content.data));
         }
       }
@@ -548,7 +548,7 @@ export class Capnhatcamera2Component implements OnInit {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(result => {
       const tam = result.data;
-      console.log('kqHls', s.data);
+      // console.log('kqHls', s.data);
       switch (t) {
         case HlsComponent:
           if (s.title == 'Thêm mới')
@@ -563,7 +563,7 @@ export class Capnhatcamera2Component implements OnInit {
           else {
             this.serviceHLS.forEach(d => {
               if (d.outputID == s.data.outputID && d.outputNum == s.data.outputNum) {
-                console.log(d);
+                // console.log(d);
                 d.codec = tam.config.codec;
               }
               // }
@@ -726,7 +726,7 @@ export class Capnhatcamera2Component implements OnInit {
     this.openDialog(XacnhanComponent, tam);
   }
   convertFormatToInsert(arrService: any, strName: string, data: any) {
-    console.log('d ', arrService, data)
+    // console.log('d ', arrService, data)
     //   let tams = 
     let tam: any = [];
     switch (strName) {
@@ -964,7 +964,7 @@ export class Capnhatcamera2Component implements OnInit {
     return currentElement
   }
   changeNameFilter(dichvu: string) {
-    console.log('aaaaaa', dichvu)
+    // console.log('aaaaaa', dichvu)
     switch (dichvu) {
       case 'hls':
         const clrVerticalNav = this.verticalNavChildren.first.nativeElement;

@@ -18,6 +18,7 @@ import { LogComponent } from './quantri/log/log.component';
 import { TestComponent } from './quantri/test/test.component';
 import { BandoComponent } from './bando/bando.component';
 import { PlayvideoComponent } from './playvideo/playvideo.component';
+import { CircleProgressComponent } from './circle-progress/circle-progress.component';
 
 const routes: Routes = [
   {
@@ -108,6 +109,12 @@ const routes: Routes = [
         path: 'playvideo',
         data: { link: '/dashboard/playvideo' },
         component: PlayvideoComponent,
+      },
+      {
+        canActivate: [RouteGuardService],
+        path: 'bieudo',
+        data: { link: '/dashboard/bieudo' },
+        component: CircleProgressComponent,
       },
     ]
   }

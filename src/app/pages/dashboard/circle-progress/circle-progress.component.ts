@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { CamStatusManagerService } from 'src/app/services/cam-status-manager.service';
 
 @Component({
   selector: 'app-circle-progress',
@@ -8,22 +9,26 @@ import { Component, Input, OnInit } from '@angular/core';
 export class CircleProgressComponent implements OnInit {
   items = new Array(100).fill(0);
   circleColor: any[];
-  numberOfColoredBlocks = 0; 
-  @Input() id:number;
+  numberOfColoredBlocks = 0;
+  @Input() id: number;
   circleIDChange: string;
-  constructor() {}
+  constructor(private systemInfo: CamStatusManagerService) { }
 
   ngOnInit(): void {
+    console.log('dfsgdfg')
+    this.systemInfo.socketSystemInfo.subscribe(d => {
+      console.log('sys', d);
+    });
+    // this.onUpdatePercentage
   }
 
-  ngAfterViewInit(){
-  }  
+  ngAfterViewInit() {
+  }
 
   ngOnChanges(): void {
   }
 
-  onUpdatePercentage(IDChange: string, color: any[], num:number)
-  {
+  onUpdatePercentage(IDChange: string, color: any[], num: number) {
     this.resetBlock();
     setTimeout(() => {
       this.items = new Array(100).fill(0);
@@ -34,10 +39,10 @@ export class CircleProgressComponent implements OnInit {
 
     setTimeout(() => {
       this.changeBlockColor(this.circleColor);
-      this.animateCounter(); 
+      this.animateCounter();
     }, 50);
   }
-  
+
   animateCounter() {
     const counter = document.getElementById(`counter-${this.circleIDChange}`)
     counter.innerText = "0"
@@ -59,25 +64,25 @@ export class CircleProgressComponent implements OnInit {
     this.changeColor(null);
   }
 
-  changeBlockColor(circleColor : any[]){
+  changeBlockColor(circleColor: any[]) {
     const blocks = document.querySelectorAll(`[id='block-${this.circleIDChange}']`) as NodeListOf<HTMLElement>;
 
-    for (var i=0; i<34; i++) {
-      if(i >= this.numberOfColoredBlocks) {
+    for (var i = 0; i < 34; i++) {
+      if (i >= this.numberOfColoredBlocks) {
         break;
       }
       blocks[i].style.background = `${circleColor[0]}`;
       blocks[i].style.boxShadow = `0 0 15px ${circleColor[0]}, 0 0 30px ${circleColor[0]} !important`;
     }
-    for (var j=34; j<67; j++) {
-      if(j >= this.numberOfColoredBlocks) {
+    for (var j = 34; j < 67; j++) {
+      if (j >= this.numberOfColoredBlocks) {
         break;
       }
       blocks[j].style.background = `${circleColor[1]}`;
       blocks[j].style.boxShadow = `0 0 15px ${circleColor[1]}, 0 0 30px ${circleColor[1]} !important`;
     }
-    for (var k=67; k<this.numberOfColoredBlocks; k++) {
-      if(k >= this.numberOfColoredBlocks) {
+    for (var k = 67; k < this.numberOfColoredBlocks; k++) {
+      if (k >= this.numberOfColoredBlocks) {
         break;
       }
       blocks[k].style.background = `${circleColor[2]}`;
@@ -92,11 +97,11 @@ export class CircleProgressComponent implements OnInit {
     };
   }
 
-  changenumberOfColoredBlocks(newPercentage : number) {
+  changenumberOfColoredBlocks(newPercentage: number) {
     this.numberOfColoredBlocks = newPercentage;
   }
 
-  changeColor(newColor:any[]) {
+  changeColor(newColor: any[]) {
     this.circleColor = newColor;
   }
 

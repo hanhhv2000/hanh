@@ -145,19 +145,9 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     // let t :any =[];
     this.getMeta();
     this.getAllCamera();
+    // console.log('live', this.live)
     // this.currentLive = this.live;
-    this.subscription = this.ser.subscribe('playersStatus', d => {
-      this.cameraOnboard = d;
-    })
-    this.subscription = this.ser.subscribe('Live', d => {
-      this.live = d;
-      setTimeout(() => {
-        this.getCamToState(this.cameraGroups, this.live)
-      }, 200);
-    })
-    this.subscription = this.cameraStatus.socketEventWithNoFilter.subscribe(x => {
-      console.log('first: ' + x);
-    });
+
     // this.
   }
   ngDoCheck() {
@@ -216,6 +206,48 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     this.subscription = this.ser.subscribe('statusT', d => {
       this.isOn = d;
     })
+    this.subscription = this.ser.subscribe('playersStatus', d => {
+      this.cameraOnboard = d;
+    })
+    this.subscription = this.ser.subscribe('Live', d => {
+      this.live = d;
+      // console.log('Live', d)
+      setTimeout(() => {
+        this.getCamToState(this.cameraGroups, this.live)
+      }, 200);
+    })
+    this.subscription = this.ser.subscribe('Playback', d => {
+      this.live = !d;
+      // console.log('Playback', !d)
+      setTimeout(() => {
+        this.getCamToState(this.cameraGroups, this.live)
+      }, 200);
+    })
+    this.subscription = this.ser.subscribe('cutVideo', d => {
+      this.live = d;
+      // console.log('cutVideo', d)
+      setTimeout(() => {
+        this.getCamToState(this.cameraGroups, this.live)
+      }, 200);
+    })
+    this.subscription = this.ser.subscribe('Bando', d => {
+      this.live = d;
+      // console.log('Bando', d)
+      setTimeout(() => {
+        this.getCamToState(this.cameraGroups, this.live)
+      }, 200);
+    })
+    this.subscription = this.ser.subscribe('Admin', d => {
+      this.live = d;
+      // console.log('Admin', d)
+      setTimeout(() => {
+        this.getCamToState(this.cameraGroups, this.live)
+      }, 200);
+    })
+
+    this.subscription = this.cameraStatus.socketEventWithNoFilter.subscribe(x => {
+      console.log('first: ' + x);
+    });
 
   }
   onChange(tenCamera: any) {
@@ -592,17 +624,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     }
   }
   ondblClick(camera: any) {
-    // console.log(this.isOn);
-    // isOn :boolean =false;
-    // if (this.isOn === false) {
-    //   let navigationExtras: NavigationExtras = {
-    //     queryParams: {
-    //       "data": JSON.stringify(camera)
-    //     }
-    //   };
-    //   this.router.navigate(['/dashboard/cut-pictures'], navigationExtras);
-    // }
-    // else
+
     this.ser.transferData('sendCamDoubleClick', JSON.stringify(camera));
 
   }
@@ -887,7 +909,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     return item;
   }
   getCamToState(luong: any, state: boolean) {
-    // console.log('status:', state)
+    console.log('status:', state)
     luong.forEach(c => {
       c.cameras.forEach(item => {
         let count: number = 0;
