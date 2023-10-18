@@ -6,8 +6,6 @@ declare var window: any
   providedIn: 'root'
 })
 export class CamStatusManagerService {
-
-
   systemInfo = []
   socketEventWithFilter = new Subject();
   socketEventWithNoFilter = new Subject();
@@ -22,7 +20,6 @@ export class CamStatusManagerService {
 
   startSocket(token) {
     let self = this;
-
     window.socket_worker.postMessage({
       'action': 'socketURL',
       'url': this.appConfigServ.cameraStatusWsEndpoint
@@ -35,7 +32,7 @@ export class CamStatusManagerService {
     }, 1000);
 
     window.socket_worker.onmessage = function (event) {
-      console.log(event.data)
+      console.log('socket msg', event.data)
       switch (event.data.action) {
         case 'response':
           if (event.data.service == 'CAMERA_STATUS') {

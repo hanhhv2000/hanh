@@ -116,7 +116,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     private api: ApiService,
     private ser: ShareDataService,
     private cameraStatus: CamStatusManagerService,
-    private globalApp: AppConfigService,
+    // private globalApp: AppConfigService,
 
     private auth: AuthService,
     private fb: FormBuilder,
@@ -155,6 +155,10 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         this.getCamToState(this.cameraGroups, this.live)
       }, 200);
     })
+    this.subscription = this.cameraStatus.socketEventWithNoFilter.subscribe(x => {
+      console.log('first: ' + x);
+    });
+    // this.
   }
   ngDoCheck() {
     if (this.live) {
@@ -212,7 +216,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     this.subscription = this.ser.subscribe('statusT', d => {
       this.isOn = d;
     })
-    this.cameraStatus.socketEventWithNoFilter.subscribe(x => console.log('first: ' + x));
+
   }
   onChange(tenCamera: any) {
     let tam = [];

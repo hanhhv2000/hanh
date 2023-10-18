@@ -16,9 +16,9 @@ export class DieukhoanComponent implements OnInit {
   title: string;
   content: any;
   description: string;
-  selected:boolean = false;
+  selected: boolean = false;
   signUpForm: FormGroup;
-  constructor(@Inject(CLR_DIALOG_DATA) public data, public dialogRef: ClrDialogRef<DieukhoanComponent>,private fb: FormBuilder,private ser:ShareDataService) {
+  constructor(@Inject(CLR_DIALOG_DATA) public data, public dialogRef: ClrDialogRef<DieukhoanComponent>, private fb: FormBuilder, private ser: ShareDataService) {
     this.content = data.content;
     this.signUpForm = this.fb.group({
       chk: ['', [Validators.required]],
@@ -32,32 +32,29 @@ export class DieukhoanComponent implements OnInit {
     // console.log('dsf', this.content.data);
     this.description = "abc";
   }
-  submit(){
-    console.log(this.signUpForm.invalid);
+  submit() {
+    console.log(this.signUpForm.controls.chk.value);
     const controls = this.signUpForm.controls;
     this.clrForm.markAsTouched();
-    console.log(controls);
-    if (this.signUpForm.invalid) {
-      Object.keys(controls).forEach((controlName) =>
-        controls[controlName].markAsTouched()
-      );
+    console.log(controls.status);
+    if (this.signUpForm.controls.chk.value == undefined || !this.signUpForm.controls.chk.value) {
       this.modal = true;
-      this.ser.showInfo("Kiểm tra dữ liệu nhập!");
+      this.ser.showInfo("Chưa chọn đồng ý điều khoản!");
       return false;
     } else {
-      this.dialogRef.close({ data: false });
+      this.dialogRef.close({ data: true });
       this.modal = false;
     }
     // this.dialogRef.close({ data: false });
     // this.modal = false;
   }
-  btnNotOK_Click(){
+  btnNotOK_Click() {
     this.dialogRef.close({ data: false });
     this.modal = false;
   }
-  onChangeCheck(){
+  onChangeCheck() {
     // if( this.selected)
-    this.selected =!this.selected;
-   console.log(this.signUpForm.controls.chk.value);
+    this.selected = !this.selected;
+    console.log(this.signUpForm.controls.chk.value);
   }
 }

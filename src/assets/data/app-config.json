@@ -7,7 +7,7 @@
     "customerName": "VNPT IT2",
     "primaryColor": "#FF6347",
     "isProd": false,
-    "isApp": false,
+    "isApp": true,
     "coreVer": 2,
     "linkHLS": "http://icams.vnpt.vn:60"
 }

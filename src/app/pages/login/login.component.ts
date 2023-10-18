@@ -18,7 +18,7 @@ const TIMER: number = 300;
 const ERRORTIMELOGIN: number = 6;
 const CACHE_USER_INFO = 'userInfo';
 const CACHE_USER_ROLE = 'userRoles';
-const ACCEPT_ITEMS = 'accept';
+const ACCEPT_ITEMS = 'acceptCutomer';
 
 @Component({
   selector: 'app-login',
@@ -333,14 +333,13 @@ export class LoginComponent implements AfterViewInit, OnInit {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(result => {
       const tam = result.data;
-      console.log('tam',tam);
-      if(tam){
+      console.log('tam', tam);
+      if (tam) {
         this.updateUserInfo();
         this.router.navigate(['dashboard/display-cam']);
         // this.cam_status_manager.startSocket(res.data.token);
       }
-      else
-      {
+      else {
         this.auth.clearCache();
         this.router.navigate(['login']);
         this.showOtp = false;
@@ -351,7 +350,7 @@ export class LoginComponent implements AfterViewInit, OnInit {
   }
   onShowDieuKhoan() {
     // if (this.chkVaitroQuyen('cam_create')) {
-    let tua =  'Điều khoản khách hàng' ;
+    let tua = 'Điều khoản khách hàng';
     const tamData: any = [];
     let tam = {
       title: tua,
@@ -363,44 +362,74 @@ export class LoginComponent implements AfterViewInit, OnInit {
     this.openDialog(DieukhoanComponent, tam);
   }
   async chkUserData() {
-    if (this.auth.userInfo.userData?.accept == undefined) {
-      console.log('data', this.auth.userInfo.userData);
-      this.onShowDieuKhoan();
-    } else {
-      // console.log('data', this.auth.userInfo.userData);
+    if (this.auth.userInfo.userData?.acceptCutomer) {
       this.router.navigate(['dashboard/display-cam']);
+    } else {
+      this.onShowDieuKhoan();
     }
   }
   async updateUserInfo() {
     let res: any;
-    // console.log(this.selectVaitroUser, this.selectedVaitro);
-   // let vaitroUser: any = [];
-    let user: string;
-    let ten: string;
-    let sodt: string;
-    let email: string;
-    let donvi: string;
-    let vaitro: string[];
-    let ngaysinh: string;
-    let tinhtrang: string;
-    // console.log(user, ten, sodt, email, donvi, vaitro, ngaysinh, tinhtrang);
+    let user: string = this.auth.userInfo.userId;
+    let ten: string = this.auth.userInfo.name;
+    let sodt: string = this.auth.userInfo.phoneNumber;
+    let email: string = this.auth.userInfo.email;
+    let donvi: string = this.auth.userInfo.orgId;
+    let vaitro: any = [];//= this.auth.userRoles;
+    let ngaysinh: string = this.auth.userInfo.birthday;
+    let tinhtrang: string = this.auth.userInfo.status;
+    let userData: string = JSON.stringify({ 'acceptCutomer': true });
+    vaitro = [...new Set(this.auth.userRoles.map((c: any) => c.roleId).flat())];
+    console.log(user, ten, sodt, email, donvi, vaitro, ngaysinh, userData, tinhtrang);
+    // console.log(vaitro)
+    //  vaitro = [...]
     try {
 
-      res = await this.api.createOrUpdateUser(user, ten, sodt, email, donvi, vaitro, ngaysinh, '', tinhtrang);
-      //  console.log(res)
+
+      res = await this.api.createOrUpdateUser(user, ten, sodt, email, donvi, vaitro, ngaysinh, userData, tinhtrang);
+      console.log(res)
       if (res.code === 1) {
-        if (this.title == 'Thêm mới người dùng') {
-          this.ser.showSuccess('Thêm mới thành công!');
-          // this.dialogRef.close({ data: true });
-        } else {
-          this.ser.showSuccess('Cập nhật thành công!');
-          // this.dialogRef.close({ data: true });
-        }
+        this.updateInfoCache();
+        this.ser.showSuccess('Khách hàng đã đồng ý với các điều khoản!');
       }
     }
+    // }
     catch (er) {
       this.ser.showError('Lỗi: ' + er);
-      // this.modal = true;
+    }
+  }
+  async updateInfoCache() {
+    try {
+      const res = await this.api.getUserByUsername(this.auth.userInfo.userId);
+      //  console.log(res)
+      if (res.code === 1) {
+        // console.log('Get latest user info, updating cache...');
+        const {
+          username: userId,
+          email,
+          name,
+          phoneNumber,
+          orgId,
+          birthday,
+          // roleIds,
+          userData,
+          status
+        } = res.data.userInfo;
+
+        this.auth.updateUserInfoInCache({
+          userId,
+          email,
+          name,
+          phoneNumber,
+          orgId,
+          birthday,
+          //  roleIds,
+          userData,
+          status,
+        }, res.data.rolePermissions);
+      }
+    } catch (e) {
+      this.ser.showError(e);
     }
   }
 }

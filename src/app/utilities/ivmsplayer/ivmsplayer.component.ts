@@ -142,6 +142,8 @@ export class IvmsplayerComponent implements OnInit {
   private defaultRefreshPlayerTime = 3600;
   // luong = false;
 
+  private hiddenJPEG
+  private isTranscoderPlaying = false;
   constructor(public appConfig: AppConfigService, private el: ElementRef,
     private zone: NgZone, public host: ElementRef<HTMLElement>, private ser: ShareDataService
   ) { }
@@ -425,7 +427,7 @@ export class IvmsplayerComponent implements OnInit {
       this.config.autoRestart = true
     if (this.config.isPTZ == null)
       this.config.isPTZ = false;
-    if (this.config.isPlayback == null)
+    if (this.config.isPlayback == null || this.config.service.toLowerCase() == 'mjpeg')
       this.config.isPlayback = false;
     if (this.config.codec == null)
       this.config.codec = 'h264';
@@ -935,20 +937,43 @@ export class IvmsplayerComponent implements OnInit {
         panOnlyWhenZoomed: true,
         contain: "outside"
       })
-    // this.renderContext = window.nw.require("webgl-video-renderer").setupCanvas(this.canvas);
-    this.renderContext = setupCanvas(this.canvas);
-    // console.log(this.renderContext.gl.getSupportedExtensions());
-    console.log('Status of renderConetxt', this.renderContext)
-    // this.renderer = window.nw.require("wcjs-renderer");
-    // console.log('Status of render', this.renderer);
-    let vlcOptions = [
-      "--no-audio",
-      "--http-reconnect",
-      // "--width=480",
-      // "--height=360"
-    ]
-    this.webChimeraPlayer = window.nw.require("webchimera.js").createPlayer(vlcOptions);
 
+    if (this.config.service.toLowerCase() == 'mjpeg') {
+      let self = this;
+      this.renderContext = this.canvas.getContext('2d');
+      this.hiddenJPEG = document.createElement('img') as HTMLImageElement;
+      this.hiddenJPEG.onload = function () {
+        setTimeout(() => {
+          self.playerPlaceholder.style.visibility = "hidden";
+        }, 2000);
+        self.canvas.width = self.hiddenJPEG.naturalWidth;
+        self.canvas.height = self.hiddenJPEG.naturalHeight;
+        this.onload = null;
+        //Default as 42 frames/second
+        setInterval(draw, 42);
+      };
+      function draw() {
+        // draw the img directly on 'direct'
+        if (self.isTranscoderPlaying)
+          self.renderContext.drawImage(self.hiddenJPEG, 0, 0);
+      }
+      this.hiddenJPEG.src = this.config.url
+    }
+    else {
+      // this.renderContext = window.nw.require("webgl-video-renderer").setupCanvas(this.canvas);
+      this.renderContext = setupCanvas(this.canvas);
+      // console.log(this.renderContext.gl.getSupportedExtensions());
+      console.log('Status of renderConetxt', this.renderContext)
+      // this.renderer = window.nw.require("wcjs-renderer");
+      // console.log('Status of render', this.renderer);
+      let vlcOptions = [
+        "--no-audio",
+        "--http-reconnect",
+        // "--width=480",
+        // "--height=360"
+      ]
+      this.webChimeraPlayer = window.nw.require("webchimera.js").createPlayer(vlcOptions);
+    }
 
     //For Drawing Rec
     if (this.config.cutPicture) {
@@ -1082,7 +1107,7 @@ export class IvmsplayerComponent implements OnInit {
   }
   togglePlay() {
     console.log(this.webChimeraPlayer)
-    if (!this.webChimeraPlayer.playing) {
+    if ((this.webChimeraPlayer != null && !this.webChimeraPlayer.playing) || !this.isTranscoderPlaying) {
       this.playVideo();
     } else {
       this.pauseVideo();
@@ -1167,7 +1192,7 @@ export class IvmsplayerComponent implements OnInit {
   }
   //EVENT LISTENERS
   playVideo() {
-    if (!this.webChimeraPlayer.playing) {
+    if (this.webChimeraPlayer != null && !this.webChimeraPlayer.playing) {
 
       console.log('Play hit!')
       this.statusTxt = this.statusConfig.loading.text;
@@ -1312,6 +1337,14 @@ export class IvmsplayerComponent implements OnInit {
         console.log(error)
       }
     }
+    else if (this.config.service.toLowerCase() == 'mjpeg') {
+      this.statusTxt = this.statusConfig.loading.text;
+      this.changeStatusIconColor('loading')
+      this.statusTxt = this.statusConfig.running.text
+      this.changeStatusIconColor('running')
+      this.isTranscoderPlaying = true;
+      this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
+    }
   };
   killPlayer() {
     return new Promise((resolve, reject) => {
@@ -1329,7 +1362,7 @@ export class IvmsplayerComponent implements OnInit {
 
   }
   pauseVideo() {
-    if (this.webChimeraPlayer.playing) {
+    if (this.webChimeraPlayer != null && this.webChimeraPlayer.playing) {
       this.statusTxt = this.statusConfig.stop.text
       this.changeStatusIconColor('stop')
 
@@ -1356,6 +1389,12 @@ export class IvmsplayerComponent implements OnInit {
       }
       if (!this.config.cutPicture)
         this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
+    }
+    else if (this.config.service.toLowerCase() == 'mjpeg') {
+      this.isTranscoderPlaying = false;
+      this.statusTxt = this.statusConfig.stop.text;
+      this.changeStatusIconColor('stop');
+      this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
     }
   };
   private createStyle(style: string): void {
@@ -1403,7 +1442,7 @@ export class IvmsplayerComponent implements OnInit {
     }, 3000);
   }
   recordPlayback() {
-    if (!this.isRecording && this.webChimeraPlayer.playing) {
+    if ((this.webChimeraPlayer != null && this.webChimeraPlayer.playing) || this.isTranscoderPlaying) {
       this.isRecording = true;
       let startTime
 
@@ -1452,7 +1491,7 @@ export class IvmsplayerComponent implements OnInit {
   }
 
   snapshotTakingFromRecord() {
-    if (this.webChimeraPlayer.playing) {
+    if ((this.webChimeraPlayer != null && this.webChimeraPlayer.playing) || this.isTranscoderPlaying) {
       this.snapshotBtn.classList.add(`${this.config.videoID}-snapshot-btn-shake`);
       console.log('Taking SnapShot ------------------------------');
       let videoStream = this.canvas.captureStream(24);

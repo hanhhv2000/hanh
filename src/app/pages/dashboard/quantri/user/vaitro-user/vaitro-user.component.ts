@@ -117,7 +117,6 @@ export class VaitroUserComponent implements OnInit {
       this.shapeTitle = this.content.shapeTitle;
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
-
       this.userForm.get('maUser').disable();
       this.userForm.controls.maUser.setValue(this.content.data.username);
       this.userForm.controls.tenUser.setValue(this.content.data.name);
@@ -135,12 +134,7 @@ export class VaitroUserComponent implements OnInit {
       }
       this.userForm.controls.sodt.setValue(this.content.data.phoneNumber);
       this.userForm.controls.ngaysinh.patchValue(this.content.data.birthday);
-      // if (!this.ser.checkIfAllControlsAreValid(this.userForm)) {
-      //   this.ser.showInfo("Vui lòng kiểm tra dữ liệu đã nhập !");
-      // }
     }
-    // this.getColorClass();
-
   }
   async setData() {
     let res: any;
@@ -164,7 +158,7 @@ export class VaitroUserComponent implements OnInit {
     let vaitro: string[] = vaitroUser;
     let ngaysinh: string = this.userForm.controls.ngaysinh.value;
     let tinhtrang: string = this.userForm.controls.tinhtrang.value ? 'mở' : 'khóa';
-    // console.log(user, ten, sodt, email, donvi, vaitro, ngaysinh, tinhtrang);
+    console.log(user, ten, sodt, email, donvi, vaitro, ngaysinh, tinhtrang);
     try {
       if (!this.ser.checkIfAllControlsAreValid(this.userForm)) {
         this.ser.showInfo("Vui lòng kiểm tra dữ liệu đã nhập !");

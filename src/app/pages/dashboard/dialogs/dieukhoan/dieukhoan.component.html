@@ -28,7 +28,7 @@
                 </p>
                 <!-- <p class="card-text"> -->
                 <ol class="list">
-                    <li>Quyền của Khách Hàng</li>
+                    <!-- <li>Quyền của Khách Hàng</li> -->
                     <li>&nbsp;Quyền của Khách Hàng
                         <ol class="list">
                             <li>&nbsp; Được sử dụng Dịch Vụ theo đúng quy định tại Điều Khoản Sử Dụng Dịch Vụ, Chính
@@ -135,18 +135,20 @@
 
                 </p> -->
             </div>
-           
+
             <div class="card-footer">
-                <!-- <form clrForm [formGroup]="signUpForm" clrLayout="vertical"> -->
-                <clr-checkbox-container>
-                    <clr-checkbox-wrapper>
-                        <input type="checkbox" clrCheckbox value="chk" name="chk"  [(ngModel)]="selected" (change)="onChangeCheck();" />
-                        <label>Tôi đã đọc và đồng ý với các điều khoản trên</label>
-                    </clr-checkbox-wrapper>
-                    <clr-control-error >Chưa chọn đã đọc điều khoản!</clr-control-error>
-                    <!-- <clr-control-error *ngIf="signUpForm.invalid">Chưa chọn đã đọc điều khoản!</clr-control-error> -->
-                </clr-checkbox-container> 
-                <!-- </form> -->
+                <form clrForm [formGroup]="signUpForm" clrLayout="vertical">
+                    <clr-checkbox-container>
+                        <clr-checkbox-wrapper>
+                            <input type="checkbox" clrCheckbox value="chk" name="chk" [(ngModel)]="selected"
+                                (change)="onChangeCheck();" />
+                            <label>Tôi đã đọc và đồng ý với các điều khoản trên</label>
+                        </clr-checkbox-wrapper>
+                        <clr-control-error *clrIfError="'required'">YOU_ERROR_MESSAGE</clr-control-error>
+                        <!-- <clr-control-error>Chưa chọn đã đọc điều khoản!</clr-control-error> -->
+                        <!-- <clr-control-error *ngIf="signUpForm.invalid">Chưa chọn đã đọc điều khoản!</clr-control-error> -->
+                    </clr-checkbox-container>
+                </form>
             </div>
 
         </div>
