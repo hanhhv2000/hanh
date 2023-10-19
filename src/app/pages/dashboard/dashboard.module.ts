@@ -19,11 +19,11 @@ import '@cds/core/modal/register';
 import '@cds/core/button/register';
 
 import {
-  ClarityIcons, homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, usersIcon,
+  ClarityIcons, homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, usersIcon, containerIcon, hardDiskIcon,
   userIcon, boltIcon, sadFaceIcon, bugIcon, shieldIcon, certificateIcon, folderIcon, starIcon,
   mapIcon, lineChartIcon, dashboardIcon, fileIcon, rewindIcon, plusCircleIcon, videoCameraIcon,
   plusIcon, recycleIcon, vmwAppIcon, playIcon, storageIcon, warningStandardIcon, noteIcon, trashIcon,
-  cogIcon, gridViewIcon, objectsIcon, wrenchIcon, atomIcon, inboxIcon, timesCircleIcon, pauseIcon, shuffleIcon, stopIcon, stepForwardIcon, angleDoubleIcon, resizeIcon, shrinkIcon, administratorIcon, hostIcon
+  cogIcon, gridViewIcon, objectsIcon, wrenchIcon, atomIcon, inboxIcon, timesCircleIcon, pauseIcon, shuffleIcon, stopIcon, stepForwardIcon, angleDoubleIcon, resizeIcon, shrinkIcon, administratorIcon, hostIcon, computerIcon, cpuIcon
 } from '@cds/core/icon';
 import { CapnhatDonviComponent } from './quantri/donvi/capnhat-donvi/capnhat-donvi.component'
 import { ClrDialogModule } from 'clr-dialog';
@@ -66,6 +66,7 @@ import { updateIcon } from '@cds/core/icon/shapes/update';
 import { RtmpComponent } from './quantri/camera2/rtmp/rtmp.component';
 import { PlayvideoComponent } from './playvideo/playvideo.component';
 import { DieukhoanComponent } from './dialogs/dieukhoan/dieukhoan.component';
+import { CircleProgressComponent } from './circle-progress/circle-progress.component';
 
 // import { RoundProgressModule } from 'angular-svg-round-progressbar';
 //import { PresetPopupComponent } from '../preset-popup/preset-popup.component';
@@ -73,7 +74,7 @@ import { DieukhoanComponent } from './dialogs/dieukhoan/dieukhoan.component';
 registerLocaleData(localVi);
 ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, userIcon, boltIcon, sadFaceIcon, bugIcon, shieldIcon, certificateIcon, folderIcon, starIcon, administratorIcon,
   mapIcon, lineChartIcon, dashboardIcon, fileIcon, rewindIcon, plusCircleIcon, videoCameraIcon, plusIcon, recycleIcon, vmwAppIcon, playIcon, storageIcon, warningStandardIcon, noteIcon, trashIcon,
-  cogIcon, gridViewIcon, objectsIcon, wrenchIcon, atomIcon, inboxIcon, timesCircleIcon, pauseIcon,
+  cogIcon, gridViewIcon, objectsIcon, wrenchIcon, atomIcon, inboxIcon, timesCircleIcon, pauseIcon, computerIcon, cpuIcon, containerIcon, hardDiskIcon,
   shuffleIcon, stopIcon, stepForwardIcon, angleDoubleIcon, resizeIcon, shrinkIcon, usersIcon, hostIcon, updateIcon)
 
 
@@ -121,7 +122,8 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     WsComponent,
     RtmpComponent,
     PlayvideoComponent,
-    DieukhoanComponent
+    DieukhoanComponent,
+    CircleProgressComponent
     // PresetPopupComponent
   ],
   imports: [
@@ -142,7 +144,7 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
   exports: [
     VaitroComponent, CapnhatQuyenComponent, CapnhatQuyenComponent,
     CapnhatVaitroComponent, LogComponent,
-    CapnhatVaitroComponent, CapnhatServerComponent, DieukhoanComponent
+    CapnhatVaitroComponent, CapnhatServerComponent, DieukhoanComponent, CircleProgressComponent
   ],
   providers: [
     // { provide: LOCALE_ID, useValue: 'fr' },

@@ -841,7 +841,10 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     }
     );
     document.getElementById(e.srcElement.id).classList.add(`${this.config.videoID}-active`)
-    this.canvasAfterReady.playbackRate(rate)
+    if (this.config.service.toLowerCase() === 'hls')
+      this.html5Video.playbackRate = rate
+    else
+      this.canvasAfterReady.playbackRate(rate)
   }
   private neatTime(time) {
     console.log('neatTime', this.config.service)
@@ -895,7 +898,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       const newTime_ = e.offsetX / this.progressSlider.offsetWidth;
       console.log('newTime ', Math.round(newTime_ * this.html5Video.duration))
       this.progressFill.style.width = `${newTime_ * 100}%`;
-      this.canvasAfterReady.currentTime(Math.round(newTime_ * this.html5Video.duration));
+      this.html5Video.currentTime = Math.round(newTime_ * this.html5Video.duration);
     }
     else {
       const newTime = e.offsetX / this.progressSlider.offsetWidth;
@@ -1036,7 +1039,11 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     this.currentTimeUpdateInterval = setInterval(function () {
       try {
         if (self.config.isPlayback) {
-          let whereYouAt = self.canvasAfterReady.currentTime();
+          let whereYouAt
+          if (self.config.service.toLowerCase() === 'hls')
+            whereYouAt = self.html5Video.currentTime;
+          else
+            whereYouAt = self.canvasAfterReady.currentTime();
           let minutes = Math.floor(whereYouAt / 60);
           let seconds = Math.round(whereYouAt - (minutes * 60))
 
@@ -1053,7 +1060,10 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       if (self.config.isPlayback) {
         if (!self.initSetup) {
           self.initSetup = true
-          self.textTotal.innerHTML = ' / ' + self.neatTime(Math.round(self.canvasAfterReady.duration()) * 1000);
+          if (self.config.service.toLowerCase() === 'hls')
+            self.textTotal.innerHTML = ' / ' + self.neatTime(Math.round(self.html5Video.duration) * 1000);
+          else
+            self.textTotal.innerHTML = ' / ' + self.neatTime(Math.round(self.canvasAfterReady.duration()) * 1000);
           self.fps = 24
         }
         self.fpsCounter += 1;
@@ -1156,7 +1166,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       console.log('Kill player chủ động');
       try {
         this.pauseVideo();
-        // this.canvas.dispose();
+        this.canvas.dispose();
         resolve(true)
       } catch (error) {
         console.log(error);

@@ -685,6 +685,7 @@ export class PlaybackComponent implements OnInit {
 
   }
   async onFiredata(e) {
+    console.log('e', e)
     this.currentDatePick = '';
     this.currentTimePick = ''
     this.currentDatePick = e.currentDatePick;

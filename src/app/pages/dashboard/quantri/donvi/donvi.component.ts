@@ -60,7 +60,7 @@ export class DonviComponent implements OnInit {
   }
   async refresh_Org() {
     const res = await this.api.getAllOrganizations();
-    console.log(res.data);
+    // console.log(res.data);
     this.orgName = res.data;// res['data'];
     this.orgName.forEach(el => {
       if (el.status == 'hoạt động') {
@@ -75,7 +75,7 @@ export class DonviComponent implements OnInit {
     this.pCode = this.prCode.filter(this.onlyUnique);
     this.pCode.sort();
     this.pCode.reverse();
-    console.log(this.pCode);
+    // console.log(this.pCode);
     this.loading = false;
   }
   async deleteOrg(orgId: any) {

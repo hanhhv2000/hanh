@@ -12,14 +12,82 @@ export class CircleProgressComponent implements OnInit {
   numberOfColoredBlocks = 0;
   @Input() id: number;
   circleIDChange: string;
+  value: number = 0;
+  value1: number = 0;
+  value2: number = 0;
+  cssprop = 'circular-chart nill';
+  strokes = '0 ,100';
+  cssprop1 = 'circular-chart nill';
+  strokes1 = '0 ,100';
+  cssprop2 = 'circular-chart nill';
+  strokes2 = '0 ,100';
+  diskTotal: string = '0';
+  diskUsed: string = '0';
+  ramTotal: string = '0';
+  ramUsed: string = '0';
+  cpuNumber: number = 0;
+  cpuPercentage: number = 0;
+
   constructor(private systemInfo: CamStatusManagerService) { }
 
   ngOnInit(): void {
-    console.log('dfsgdfg')
-    this.systemInfo.socketSystemInfo.subscribe(d => {
+    //  console.log('dfsgdfg')
+    // const mau: any = ['yellow', 'red', 'white'];
+    // this.taomau(this.value);
+    this.systemInfo.socketSystemInfo.subscribe((d: any) => {
       console.log('sys', d);
+      this.value = parseFloat(d.info.cpuPercentage);
+      this.value1 = parseFloat(d.info.ramPercentage);
+      this.value2 = parseFloat(d.info.diskPercentage);
+      this.diskTotal = Number(parseFloat(d.info.diskTotal) / 1024 / 1024 / 1024).toLocaleString('vi');
+      this.diskUsed = Number(parseFloat(d.info.diskUsed) / 1024 / 1024 / 1024).toLocaleString('vi');
+      this.ramTotal = Number(parseFloat(d.info.ramTotal) / 1024 / 1024 / 1024).toLocaleString('vi');
+      this.ramUsed = Number(parseFloat(d.info.ramUsed) / 1024 / 1024 / 1024).toLocaleString('vi');
+      this.cpuNumber = d.info.cpuNumber;
+      this.cpuPercentage = d.info.cpuPercentage;
+      setTimeout(() => {
+        this.taomau(this.value, 'CPU');
+        this.taomau(this.value1, 'RAM');
+        this.taomau(this.value2, 'DISK');
+      }, 200);
+
     });
+
+
+    //}
     // this.onUpdatePercentage
+  }
+  taomau(value: number, loai: string) {
+    let a: string;
+    let b: string;
+    if (Number(value) > 0 && Number(value) <= 50) {
+      a = 'circular-chart green';
+      b = value + ' ,' + 100;
+    }
+    else if (Number(value) > 50 && Number(value) < 80) {
+      a = 'circular-chart yellow';
+      b = value + ' ,' + 100;
+    }
+    else if (Number(value) > 80 && Number(value) < 100) {
+      a = 'circular-chart red';
+      b = value + ' ,' + 100;
+    }
+    switch (loai) {
+      case 'CPU':
+        this.cssprop = a;
+        this.strokes = b;
+        break;
+      case 'RAM':
+        this.cssprop1 = a;
+        this.strokes1 = b;
+        break;
+      case 'DISK':
+        this.cssprop2 = a;
+        this.strokes2 = b;
+        break;
+    }
+
+
   }
 
   ngAfterViewInit() {
@@ -29,6 +97,7 @@ export class CircleProgressComponent implements OnInit {
   }
 
   onUpdatePercentage(IDChange: string, color: any[], num: number) {
+    console.log('afasaaaaaaaaaaaaa', IDChange, color);
     this.resetBlock();
     setTimeout(() => {
       this.items = new Array(100).fill(0);
@@ -36,7 +105,7 @@ export class CircleProgressComponent implements OnInit {
       this.changenumberOfColoredBlocks(num);
       this.circleIDChange = IDChange;
     }, 10);
-
+    // console.log('fffff', this.items);
     setTimeout(() => {
       this.changeBlockColor(this.circleColor);
       this.animateCounter();
@@ -44,7 +113,8 @@ export class CircleProgressComponent implements OnInit {
   }
 
   animateCounter() {
-    const counter = document.getElementById(`counter-${this.circleIDChange}`)
+    const counter = document.getElementById(`counter-${this.circleIDChange}`);
+    console.log('bbbbbb:', counter);
     counter.innerText = "0"
     const target = this.numberOfColoredBlocks;
     const numberCounter = () => {
@@ -65,8 +135,9 @@ export class CircleProgressComponent implements OnInit {
   }
 
   changeBlockColor(circleColor: any[]) {
+    console.log('a', circleColor, `[id='block-${this.circleIDChange}']`);
     const blocks = document.querySelectorAll(`[id='block-${this.circleIDChange}']`) as NodeListOf<HTMLElement>;
-
+    console.log('wwwwwwww', blocks);
     for (var i = 0; i < 34; i++) {
       if (i >= this.numberOfColoredBlocks) {
         break;
@@ -74,6 +145,7 @@ export class CircleProgressComponent implements OnInit {
       blocks[i].style.background = `${circleColor[0]}`;
       blocks[i].style.boxShadow = `0 0 15px ${circleColor[0]}, 0 0 30px ${circleColor[0]} !important`;
     }
+    console.log('wwwwwwww1', `${circleColor[0]}`)
     for (var j = 34; j < 67; j++) {
       if (j >= this.numberOfColoredBlocks) {
         break;
@@ -81,6 +153,7 @@ export class CircleProgressComponent implements OnInit {
       blocks[j].style.background = `${circleColor[1]}`;
       blocks[j].style.boxShadow = `0 0 15px ${circleColor[1]}, 0 0 30px ${circleColor[1]} !important`;
     }
+    console.log('wwwwwwww', `${circleColor[1]}`)
     for (var k = 67; k < this.numberOfColoredBlocks; k++) {
       if (k >= this.numberOfColoredBlocks) {
         break;

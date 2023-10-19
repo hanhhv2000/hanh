@@ -244,11 +244,15 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         this.getCamToState(this.cameraGroups, this.live)
       }, 200);
     })
+    this.subscription = this.cameraStatus.socketEventWithNoFilter.subscribe((x: any) => {
 
-    this.subscription = this.cameraStatus.socketEventWithNoFilter.subscribe(x => {
       console.log('first: ' + x);
+      this.cameraGroups.cameras.forEach(d => {
+        if (d.cameraId == x.ccid) {
+          d.run_status = x.run_status;
+        }
+      })
     });
-
   }
   onChange(tenCamera: any) {
     let tam = [];
