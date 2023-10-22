@@ -12,6 +12,7 @@ export class CircleProgressComponent implements OnInit {
   numberOfColoredBlocks = 0;
   @Input() id: number;
   circleIDChange: string;
+  progress:any;
   constructor(private systemInfo: CamStatusManagerService) { }
 
   ngOnInit(): void {
