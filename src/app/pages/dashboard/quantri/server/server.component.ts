@@ -7,6 +7,7 @@ import { ApiService } from 'src/app/services/api.service';
 import { AuthService } from 'src/app/services/auth.service';
 import { XacnhanComponent } from 'src/app/utilities/modal/xacnhan/xacnhan.component';
 import { CapnhatServerComponent } from './capnhat-server/capnhat-server.component';
+import { CamStatusManagerService } from 'src/app/services/cam-status-manager.service';
 
 @Component({
   selector: 'app-server',
@@ -25,6 +26,25 @@ export class ServerComponent implements OnInit {
   orgList: any = [];
   currentOrg: any = [];
   subscription: Subscription;
+  value: number = 0;
+  value1: string = '0';
+  value2: number = 0;
+  cssprop = 'circular-chart nill';
+  strokes = '0 ,100';
+  cssprop1 = 'circular-chart nill';
+  strokes1 = '0 ,100';
+  cssprop2 = 'circular-chart nill';
+  strokes2 = '0 ,100';
+  diskTotal: string = '0';
+  diskUsed: string = '0';
+  ramTotal: string = '0';
+  ramUsed: string = '0';
+  cpuNumber: number = 0;
+  cpuPercentage: number = 0;
+  showInfo: boolean = false;
+  onShowRes: string;
+
+
   constructor(private auth: AuthService, private ser: ShareDataService,
     private api: ApiService, private _clrDialogService: ClrDialogService,
     private elementRef: ElementRef,
@@ -34,12 +54,11 @@ export class ServerComponent implements OnInit {
     this.userRole = this.auth.userRoles;
     this.GetAllServers();
     this.GetOrg();
+
     // this.receiveChangeServer();
   }
   async GetOrg() {
     const res = await this.api.getAllOrganizations();
-    //console.log(res);
-    //  this.orgList = res.data;
     if (res.data.length > 0) {
       for (let i = 0; i < res.data.length; i++) {
         this.orgList.push({
@@ -201,45 +220,18 @@ export class ServerComponent implements OnInit {
       const clrFilter1 = clrVerticalFilter1[i].getElementsByTagName('button')[0];
       clrFilter1.addEventListener('click', this.on_click.bind(this))
     }
-    // const clrVerticalNav2 = this.verticalNavChildren2.first.nativeElement;
-    // const clrVerticalFilter2 = clrVerticalNav2.getElementsByTagName('clr-dg-filter');
-    // for (let i = 0; i < clrVerticalFilter2.length; i++) {
-    //   const clrFilter2 = clrVerticalFilter2[i].getElementsByTagName('button')[0];
-    //   clrFilter2.addEventListener('click', this.on_click.bind(this))
-    // }
+
   }
   ngAfterViewInit() {
     const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
     const clrVerticalFilter = clrVerticalNav.getElementsByTagName('clr-dg-filter');
-    // const clrtam = clrVerticalNav.getElementsByClassName('datagrid-expandable-caret');
-    // console.log(clrtam.firstElementChild)
-
-    // for (let i = 0; i < clrtam.length; i++) {
-    //   const clrtam1 = clrtam[i].getElementsByTagName('button');
-    //   console.log(clrtam1)
-    //   // clrtam1.addEventListener('click', this.onClick.bind(this))
-    // }
-    // clrtam.addEventListener('click', this.onClick.bind(this))
-
     for (let i = 0; i < clrVerticalFilter.length; i++) {
       const clrFilter = clrVerticalFilter[i].getElementsByTagName('button')[0];
       clrFilter.addEventListener('click', this.on_click.bind(this))
     }
-    // const clrVerticalNav1 = this.verticalNavChildren1;
-    //console.log(clrVerticalNav1)
-    // const clrVerticalFilter1 = clrVerticalNav1.getElementsByTagName('clr-dg-filter');
-    // for (let i = 0; i < clrVerticalFilter1.length; i++) {
-    //   const clrFilter1 = clrVerticalFilter1[i].getElementsByTagName('button')[0];
-    //   clrFilter1.addEventListener('click', this.on_click.bind(this))
-    // }
 
-    // const clrVerticalNav2 = this.verticalNavChildren2.first.nativeElement;
-    // const clrVerticalFilter2 = clrVerticalNav2.getElementsByTagName('clr-dg-filter');
-    // for (let i = 0; i < clrVerticalFilter2.length; i++) {
-    //   const clrFilter2 = clrVerticalFilter2[i].getElementsByTagName('button')[0];
-    //   clrFilter2.addEventListener('click', this.on_click.bind(this))
-    // }
   }
+
   onClick(e) {
     console.log('e', e);
   }
@@ -265,5 +257,21 @@ export class ServerComponent implements OnInit {
       currentElement = this.getParentNode(currentElement)
     }
     return currentElement
+  }
+  async onGetResource(el: any) {
+    this.showInfo = true;
+    try {
+      const res = await this.api.GetResourceServers(el);
+      if (res.code === 1) {
+        const tam = { id: el, data: res.data }
+        this.onShowRes = JSON.stringify(tam);
+      }
+      else
+        this.ser.showInfo('không lấy được tài nguyên máy chủ!');
+    }
+    catch (err) {
+      this.ser.showError('Lỗi lấy tài nguyên! ' + err);
+
+    }
   }
 }

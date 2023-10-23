@@ -120,7 +120,7 @@ body {
     display: block;
     margin: 10px auto;
     max-width: 100%;
-    max-height: 300px;
+    max-height: 120px;
 }
 
 .circle-bg {
@@ -166,7 +166,7 @@ body {
 }
 
 :host::ng-deep span.chu {
-    font: 16px bolder Georgia, serif;
+    font: 12px bolder Georgia, serif;
     /* font-size: 16px; */
     text-transform: uppercase;
     /*margin-top: 5px;*/

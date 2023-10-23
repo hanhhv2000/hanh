@@ -244,14 +244,25 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         this.getCamToState(this.cameraGroups, this.live)
       }, 200);
     })
-    this.subscription = this.cameraStatus.socketEventWithNoFilter.subscribe((x: any) => {
+    this.cameraStatus.socketEventWithNoFilter.subscribe((x: any) => {
+      setTimeout(() => {
+        //  console.log('first: ' + JSON.stringify(x.data));
+        const tam = JSON.stringify(x.data);
+        const streamT = JSON.parse(tam);
+        //  console.log(streamT)
+        if (tam) {
+          this.cameraGroups.forEach(c => {
+            c.cameras.forEach(d => {
+              if (d.cameraId == streamT.value.ccid) {
+                d.run_status = streamT.value.run_status;
+              }
+            })
+          })
 
-      console.log('first: ' + x);
-      this.cameraGroups.cameras.forEach(d => {
-        if (d.cameraId == x.ccid) {
-          d.run_status = x.run_status;
         }
-      })
+      }, 200);
+      //  console.log(this.cameraGroups)
+
     });
   }
   onChange(tenCamera: any) {

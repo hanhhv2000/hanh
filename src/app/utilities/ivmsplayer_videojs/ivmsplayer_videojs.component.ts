@@ -1166,7 +1166,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       console.log('Kill player chủ động');
       try {
         this.pauseVideo();
-        this.canvas.dispose();
+        // this.canvas.dispose();
         resolve(true)
       } catch (error) {
         console.log(error);
@@ -1227,7 +1227,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   }
   ngOnDestroy() {
     console.log('Player is about to be removed');
-    this.canvas.dispose();
+    // this.canvas.dispose();
   }
   restartPlayer() {
     this.statusTxt = this.statusConfig.restarting.text
@@ -1433,11 +1433,15 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   //   // this.stream.emit(tam);
   // }
   videoFrameUpdate() {
-    let tam = document.getElementById(this.config.videoID + '_html5_api');
+    let tam
+    if (this.config.service.toLowerCase() == 'hls')
+      tam = this.html5Video
+    else
+      tam = document.getElementById(this.config.videoID + '_html5_api');
     // console.log('Frame Updated:' + tam)
     if (tam !== null) {
       this.canvasDisplaylayCTX.drawImage(
-        document.getElementById(this.config.videoID + '_html5_api'),
+        tam,
         0,
         0,
         this.canvas_display.width,
@@ -1451,7 +1455,11 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     }
   }
   initCanvasDisplay() {
-    let video = <any>document.getElementById(this.config.videoID + '_html5_api')
+    let video
+    if (this.config.service.toLowerCase() == 'hls')
+      video = this.html5Video
+    else
+      video = <any>document.getElementById(this.config.videoID + '_html5_api')
     // console.log(video);
     this.canvas_display.width = video.videoWidth;
     this.canvas_display.height = video.videoHeight;

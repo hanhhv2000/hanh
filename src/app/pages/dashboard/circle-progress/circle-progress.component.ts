@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { CamStatusManagerService } from 'src/app/services/cam-status-manager.service';
 
 @Component({
@@ -7,13 +7,15 @@ import { CamStatusManagerService } from 'src/app/services/cam-status-manager.ser
   styleUrls: ['./circle-progress.component.css']
 })
 export class CircleProgressComponent implements OnInit {
+  // @Output() showData = new EventEmitter<any>();
+  @Input() showData: any;
   items = new Array(100).fill(0);
   circleColor: any[];
   numberOfColoredBlocks = 0;
   @Input() id: number;
   circleIDChange: string;
   value: number = 0;
-  value1: number = 0;
+  value1: string = '0';
   value2: number = 0;
   cssprop = 'circular-chart nill';
   strokes = '0 ,100';
@@ -27,37 +29,36 @@ export class CircleProgressComponent implements OnInit {
   ramUsed: string = '0';
   cpuNumber: number = 0;
   cpuPercentage: number = 0;
+  nameServer: string;
 
   constructor(private systemInfo: CamStatusManagerService) { }
 
   ngOnInit(): void {
-    //  console.log('dfsgdfg')
-    // const mau: any = ['yellow', 'red', 'white'];
-    // this.taomau(this.value);
+
     this.systemInfo.socketSystemInfo.subscribe((d: any) => {
       console.log('sys', d);
-      this.value = parseFloat(d.info.cpuPercentage);
-      this.value1 = parseFloat(d.info.ramPercentage);
-      this.value2 = parseFloat(d.info.diskPercentage);
-      this.diskTotal = Number(parseFloat(d.info.diskTotal) / 1024 / 1024 / 1024).toLocaleString('vi');
-      this.diskUsed = Number(parseFloat(d.info.diskUsed) / 1024 / 1024 / 1024).toLocaleString('vi');
-      this.ramTotal = Number(parseFloat(d.info.ramTotal) / 1024 / 1024 / 1024).toLocaleString('vi');
-      this.ramUsed = Number(parseFloat(d.info.ramUsed) / 1024 / 1024 / 1024).toLocaleString('vi');
-      this.cpuNumber = d.info.cpuNumber;
-      this.cpuPercentage = d.info.cpuPercentage;
-      setTimeout(() => {
-        this.taomau(this.value, 'CPU');
-        this.taomau(this.value1, 'RAM');
-        this.taomau(this.value2, 'DISK');
-      }, 200);
+      this.showResource(d.info);
 
     });
-
-
-    //}
-    // this.onUpdatePercentage
   }
-  taomau(value: number, loai: string) {
+  showResource(d: any) {
+    this.value = parseFloat(d.cpuPercentage);
+    this.value1 = parseFloat(d.ramPercentage).toFixed(2);
+    this.value2 = parseFloat(d.diskPercentage);
+    this.diskTotal = Number(parseFloat(d.diskTotal) / 1024 / 1024 / 1024).toLocaleString('vi');
+    this.diskUsed = Number(parseFloat(d.diskUsed) / 1024 / 1024 / 1024).toLocaleString('vi');
+    this.ramTotal = Number(parseFloat(d.ramTotal) / 1024 / 1024 / 1024).toLocaleString('vi');
+    this.ramUsed = Number(parseFloat(d.ramUsed) / 1024 / 1024 / 1024).toLocaleString('vi');
+    this.cpuNumber = d.cpuNumber;
+    this.cpuPercentage = d.cpuPercentage;
+    setTimeout(() => {
+      this.taomau(this.value, 'CPU');
+      this.taomau(this.value1, 'RAM');
+      this.taomau(this.value2, 'DISK');
+    }, 200);
+  }
+
+  taomau(value: any, loai: string) {
     let a: string;
     let b: string;
     if (Number(value) > 0 && Number(value) <= 50) {
@@ -91,6 +92,13 @@ export class CircleProgressComponent implements OnInit {
   }
 
   ngAfterViewInit() {
+    setTimeout(() => {
+      const d = JSON.parse(this.showData);
+      console.log(d);
+      this.nameServer = d.id;
+      this.showResource(d.data);
+    }, 200);
+
   }
 
   ngOnChanges(): void {

@@ -397,4 +397,20 @@ export class CameraComponent implements OnInit {
     }
     return currentElement
   }
+  async onRestart(el) {
+    console.log(el);
+    if (el.status !== '2') {
+      try {
+        const res = await this.api.restartStream(el.cameraId);
+        if (res.code == 1)
+          this.ser.showSuccess('Kích hoạt luồng ' + el + ' thành công!');
+      } catch (err) {
+        this.ser.showError('Lỗi kích hoạt Stream' + err);
+      }
+    }
+    else {
+      this.ser.showInfo('Luồng ' + el.cameraId + 'đã kích hoạt!');
+    }
+
+  }
 }
