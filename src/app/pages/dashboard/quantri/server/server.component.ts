@@ -261,9 +261,10 @@ export class ServerComponent implements OnInit {
   async onGetResource(el: any) {
     this.showInfo = true;
     try {
-      const res = await this.api.GetResourceServers(el);
+      const res = await this.api.GetResourceServers(el.serverId);
       if (res.code === 1) {
         const tam = { id: el, data: res.data }
+        //   console.log(tam);
         this.onShowRes = JSON.stringify(tam);
       }
       else

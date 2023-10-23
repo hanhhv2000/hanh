@@ -152,8 +152,8 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   setDefaultInput() {
     if (this.config.autoPlay == null)
       this.config.autoPlay = false;
-    if (this.config.autoRestart == null)
-      this.config.autoRestart = true
+    // if (this.config.autoRestart == null)
+    this.config.autoRestart = false
     if (this.config.isPTZ == null)
       this.config.isPTZ = false;
     if (this.config.isPlayback == null)
@@ -874,8 +874,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   }
   seekTime(time) {
     console.log('seekTime', this.config.service)
-
-    //time input is in seconds
     if (this.config.service.toLowerCase() === 'hls') {
       if (this.html5Video != null && time <= this.html5Video.duration) {
         let percentage = Math.floor(time * 100 / this.html5Video.duration);
@@ -1004,7 +1002,10 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     return a.every((val, i) => val === b[i]);
   }
   getCurrentTime() {
-    if (this.canvasAfterReady != null)
+    console.log(this.config.service.toLowerCase())
+    if (this.config.service.toLowerCase() === 'hls')
+      return this.html5Video.currentTime
+    else if (this.canvasAfterReady != null)
       return this.canvasAfterReady.currentTime();
     else
       return 0;

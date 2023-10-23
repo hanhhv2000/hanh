@@ -381,6 +381,7 @@ export class PlaybackComponent implements OnInit {
   }
   async addItem(item, index, dv) {
     let Id = item.cameraId;
+    console.log('cam', item);
     if (this.isNewItem(item)) {
       await this.refreshFileCamList(Id);
       if (typeof this.FileCamList !== undefined && this.FileCamList !== null && this.FileCamList.video_id !== undefined) {
@@ -400,7 +401,7 @@ export class PlaybackComponent implements OnInit {
               start_time: this.FileCamList.start_time,
               end_time: this.FileCamList.end_time
             };
-            // this.pl[index] = { 'videoID': item.cameraId, 'index': index, 'url_download': this.FileCamList.url_download, codec: dv.codec == undefined ? 'H264' : dv.codec };
+            this.pl[index] = { 'videoID': item.cameraId, 'index': index, 'url_download': this.FileCamList.url_download, codec: dv.codec == undefined ? 'H264' : dv.codec };
           } else
             this.ser.showInfo("Layout đã có camera !");
 
@@ -422,7 +423,6 @@ export class PlaybackComponent implements OnInit {
       const res = await this.apivideolist.getHashKey();
       console.log('file', res)
       if (res.data) {
-
         const url_t = url + res.data.data.coreData.extend_link;
         console.log('res', url_t);
         this.pl[index] = { 'videoID': cameraId, 'index': index, 'url_download': url_t, codec: codec == undefined ? 'H264' : codec };
@@ -436,7 +436,6 @@ export class PlaybackComponent implements OnInit {
   }
   isNewItem(newItem): boolean {
     let isNew = true;
-
     if (this.chkItemArrEmpty(this.playerConfig)) {
       this.playerConfig.forEach((item: any) => {
         if (isNew == true && item.videoID == newItem.cameraId) {
@@ -555,16 +554,15 @@ export class PlaybackComponent implements OnInit {
       this.ser.showInfo("Camera chưa được thêm vào dashboard");
   }
   onForward(): void {
+    console.log(this.playerConfig);
     if (this.chkItemArrEmpty(this.playerConfig)) {
-      // console.log(this.playerConfig);
-      // try {
       this.playerConfig.forEach((d, idx) => {
         if (this.modeHLS[idx] == 'H264') {
           this.listOfPlayersJS.forEach(player => {
             if (player['config'].videoID === d.videoID) {
               if (!player.getPlayerStatus()) {
                 let testTime = player.getCurrentTime();
-                //   console.log(this.STEP_TIME + testTime, (d.end_time - d.start_time) * 0.001)
+                console.log('time', testTime, (d.end_time - d.start_time) * 0.001)
                 if (this.STEP_TIME + testTime < (d.end_time - d.start_time) * 0.001) {
                   player.seekTime(this.STEP_TIME + testTime);
                 } else
@@ -806,7 +804,6 @@ export class PlaybackComponent implements OnInit {
     if (this.chkItemArrEmpty(this.playerConfig)) {
       //  console.log(this.playerConfig, this.chkItemArrEmpty(this.playerConfig));
       this.timeLineBlock = true;
-
       this.pl = Array.from(this.playerConfig);
       let listOfPlayerToKill = []
       this.listOfPlayers.forEach(player => {

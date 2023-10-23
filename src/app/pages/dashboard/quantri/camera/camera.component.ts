@@ -403,13 +403,13 @@ export class CameraComponent implements OnInit {
       try {
         const res = await this.api.restartStream(el.cameraId);
         if (res.code == 1)
-          this.ser.showSuccess('Kích hoạt luồng ' + el + ' thành công!');
+          this.ser.showSuccess('Kích hoạt luồng ' + el.cameraId + ' thành công!');
       } catch (err) {
-        this.ser.showError('Lỗi kích hoạt Stream' + err);
+        this.ser.showError('Lỗi kích hoạt Stream ' + err);
       }
     }
     else {
-      this.ser.showInfo('Luồng ' + el.cameraId + 'đã kích hoạt!');
+      this.ser.showInfo('Luồng ' + el.cameraId + ' đã được kích hoạt rồi!');
     }
 
   }

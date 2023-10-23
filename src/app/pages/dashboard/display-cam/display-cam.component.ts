@@ -190,30 +190,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     window.display_cam_global_this = this;
     this.browserRefresh = browserRefresh;
     console.log('dis', this.browserRefresh)
-    //    this.stopVideo();
-    this.ccid.socketEventWithNoFilter.subscribe(data => {
-      console.log('cam trả về : ' + data);
-
-      // let t = '';
-      // console.log(data['value'].cameraId + '-play-btn');
-      // if (data['service'] === 'HLS')
-      //   t = data['service'].hls['status'];
-      // else
-      //   t = data['value'].rtsp['status'];
-
-      // if (t === '1' && data['service'] === 'HLS') {
-      //   // let nodebtn = document.getElementsByClassName(data['value'].cameraId + '-play-btn');
-      //   // console.log(nodebtn);
-      //   this.listOfPlayers.forEach(player => {
-      //     console.log(player['config'].videoID);
-      //     if (data['value'].cameraId === player['config'].videoID) {
-      //       player.restartPlayer();
-      //       console.log('đã restart luồng : ' + player['config'].videoID + '-' + player['config'].url);
-      //     }
-      //   });
-      // }
-      // this.IvmsPlayer.restartPlayer();
-    });
   }
   ngAfterViewInit() {
     // console.log('Current route:,');

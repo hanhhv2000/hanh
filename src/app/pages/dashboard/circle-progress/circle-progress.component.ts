@@ -30,6 +30,7 @@ export class CircleProgressComponent implements OnInit {
   cpuNumber: number = 0;
   cpuPercentage: number = 0;
   nameServer: string;
+  ipAdrr: string;
 
   constructor(private systemInfo: CamStatusManagerService) { }
 
@@ -37,7 +38,8 @@ export class CircleProgressComponent implements OnInit {
 
     this.systemInfo.socketSystemInfo.subscribe((d: any) => {
       console.log('sys', d);
-      this.showResource(d.info);
+      if (d.ip === this.ipAdrr)
+        this.showResource(d.info);
 
     });
   }
@@ -94,8 +96,9 @@ export class CircleProgressComponent implements OnInit {
   ngAfterViewInit() {
     setTimeout(() => {
       const d = JSON.parse(this.showData);
-      console.log(d);
-      this.nameServer = d.id;
+      //  console.log(d);
+      this.nameServer = d.id.serverId;
+      this.ipAdrr = d.id.ipAddress;
       this.showResource(d.data);
     }, 200);
 
