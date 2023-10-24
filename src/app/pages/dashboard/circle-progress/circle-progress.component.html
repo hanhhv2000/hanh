@@ -1,4 +1,4 @@
-<body>
+<!-- <body>
     <div class="card" [id]="'card-'+id">
         <div class="rating">
             <div class="block" [id]="'block-'+id"
@@ -9,6 +9,101 @@
                 <sup>%</sup><br>CPU</h2>
         </div>
     </div>
-    <!-- <circle-progress [progress]="progress"></circle-progress> -->
-</body>
-
+</body> -->
+<div class="clr-row">
+    <div class="clr-col-lg-12 clr-col-12">
+        <span class="chu"> <cds-icon shape="computer" status="info">
+            </cds-icon>&nbsp;Thông tin hệ thống </span>
+    </div>
+</div>
+<br>
+<div class="clr-row">
+    <div class="clr-col-lg-4 clr-col-12">
+        <div class="card">
+            <div class="card-header">
+                <span class="chu"><cds-icon shape="cpu" status="info">
+                    </cds-icon> CPU </span>
+            </div>
+            <div class="card-block">
+                <div class="single-chart">
+                    <svg viewBox="0 0 60 60" [attr.class]="cssprop">
+                        <path class="circle-bg" d="M30 15.0845
+                            a 15.9155 15.9155 0 0 1 0 31.831
+                            a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path class="circle" [attr.stroke-dasharray]="strokes" d="M30 15.0845
+                                a 15.9155 15.9155 0 0 1 0 31.831
+                                a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <text x="30" y="32.35" class="percentage">{{value}}%</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="card-footer">
+                <ol style="display:inline-block; ">
+                    <li style="padding: 2px; margin: 2px 0;word-wrap: break-word;">Số CPU(cpuNumber) : {{cpuNumber}}
+                    </li>
+                    <li style="padding: 2px; margin: 2px 0;word-wrap: break-word;">Công suất: {{cpuPercentage}}</li>
+                    <!--  <li style="padding: 2px; margin: 2px 0;word-wrap: break-word;">Chủng loại: {{brand}}</li>
+                    <li style="padding: 2px; margin: 2px 0;word-wrap: break-word;">Dịch vụ : {{services}}</li> -->
+                </ol>
+            </div>
+        </div>
+    </div>
+    <div class="clr-col-lg-4 clr-col-12">
+        <div class="card">
+            <div class="card-header">
+                <label> <span class="chu"><cds-icon shape="container" status="info">
+                        </cds-icon> RAM </span></label>
+            </div>
+            <div class="card-block">
+                <div class="single-chart">
+                    <svg viewBox="0 0 60 60" [attr.class]="cssprop1">
+                        <path class="circle-bg" d="M30 15.0845
+                            a 15.9155 15.9155 0 0 1 0 31.831
+                            a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path class="circle" [attr.stroke-dasharray]="strokes1" d="M30 15.0845
+                                a 15.9155 15.9155 0 0 1 0 31.831
+                                a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <text x="30" y="32.35" class="percentage">{{value1}}%</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="card-footer">
+                <ol style="display:inline-block; ">
+                    <li style="padding: 2px; margin: 2px 0;word-wrap: break-word;">Tổng Số (GB) : {{ramTotal}}</li>
+                    <li style="padding: 2px; margin: 2px 0;word-wrap: break-word;">Sử dụng (GB) : {{ramUsed}}</li>
+                    <!-- <li style="padding: 2px; margin: 2px 0;word-wrap: break-word;">Chủng loại: {{brand}}</li> -->
+                    <!--   <li style="padding: 2px; margin: 2px 0;word-wrap: break-word;">Dịch vụ : {{services}}</li> -->
+                </ol>
+            </div>
+        </div>
+    </div>
+    <div class="clr-col-lg-4 clr-col-12">
+        <div class="card">
+            <div class="card-header">
+                <label> <span class="chu"><cds-icon shape="hard-disk" status="info" class="solid">
+                        </cds-icon> DISK </span></label>
+            </div>
+            <div class="card-block">
+                <div class="single-chart">
+                    <svg viewBox="0 0 60 60" [attr.class]="cssprop2">
+                        <path class="circle-bg" d="M30 15.0845
+                            a 15.9155 15.9155 0 0 1 0 31.831
+                            a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path class="circle" [attr.stroke-dasharray]="strokes2" d="M30 15.0845
+                                a 15.9155 15.9155 0 0 1 0 31.831
+                                a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <text x="30" y="32.35" class="percentage">{{value2}}%</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="card-footer">
+                <ol style="display:inline-block; ">
+                    <li style="padding: 2px; margin: 2px 0;word-wrap: break-word;">Tổng Số (GB): {{diskTotal}}</li>
+                    <li style="padding: 2px; margin: 2px 0;word-wrap: break-word;">Sử dụng (GB): {{diskUsed}}</li>
+                    <!-- <li style="padding: 2px; margin: 2px 0;word-wrap: break-word;">Chủng loại: {{brand}}</li> -->
+                    <!--   <li style="padding: 2px; margin: 2px 0;word-wrap: break-word;">Dịch vụ : {{services}}</li> -->
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
