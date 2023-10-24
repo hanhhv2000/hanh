@@ -8,6 +8,7 @@ import { CapnhatCameraComponent } from './capnhat-camera/capnhat-camera.componen
 //import { ChonComponent } from './chon/chon.component';
 import { AppConfigService } from 'src/app/services/app-config.service';
 import { Camera2Component } from '../camera2/camera2.component';
+import { ClrDatagridColumn } from '@clr/angular';
 //import { DatePipe } from '@angular/common';
 
 @Component({
@@ -17,6 +18,7 @@ import { Camera2Component } from '../camera2/camera2.component';
 })
 export class CameraComponent implements OnInit {
   @ViewChildren('clrVerticalNav', { read: ElementRef }) verticalNavChildren!: QueryList<ElementRef>;
+  @ViewChildren(ClrDatagridColumn) columns: QueryList<ClrDatagridColumn>;
   userRole: any = [];
   data: any = [];
   dialogResult: any;
@@ -364,6 +366,7 @@ export class CameraComponent implements OnInit {
 
   ngAfterViewInit() {
     // let tam: any;
+    this.columns.forEach(column => column.filterValue = "");
     const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
     const clrVerticalFilter = clrVerticalNav.getElementsByTagName('clr-dg-filter');
     for (let i = 0; i < clrVerticalFilter.length; i++) {

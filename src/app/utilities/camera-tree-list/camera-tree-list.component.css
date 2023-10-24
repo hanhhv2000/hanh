@@ -27,7 +27,7 @@
   display: flex;
   justify-content: space-around;
   visibility: hidden;
-  width: 3rem;
+  width: 4.5rem;
 }
 
 .status-indicator {
@@ -39,20 +39,20 @@
 
 .status-indicator:first-of-type,
 .more-button {
-  margin-left: .2rem;
+  margin-left: .05rem;
 }
 
 .more-button {
-  margin-right: .2rem;
+  margin-right: .05rem;
 }
 
-.more-button:hover {
+/* .more-button:hover {
   color: #59ae13;
 }
 
 .more-button clr-icon {
   margin-right: 0;
-}
+} */
 
 .status-indicator.on {
   background-color: #3ef456;
@@ -289,4 +289,39 @@ select.clr-select {
 
 :host::ng-deep div.clr-treenode-content {
   padding-left: 10px !important;
+}
+
+.btn-group {
+  font-size: 10px;
+  outline: none !important;
+  border: none;
+  background: none;
+  box-shadow: none;
+}
+
+.btn {
+  font-size: 10px;
+  -ms-text-size-adjust: 10px;
+}
+
+:host::ng-deep clr-button-group .btn-group-overflow>button {
+  outline: none !important;
+  max-width: 1.8rem;
+  max-height: 1.8rem;
+  border: none !important;
+  background-color: transparent !important;
+
+}
+
+.clr-icon-title {
+  color: red;
+}
+
+div.dropdown-menu {
+  font-size: 10px;
+  margin: 0px;
+}
+
+.dropdown-menu.clr-button-group-menu.clr-popover-content.ng-star-inserted>.btn.ng-star-inserted {
+  font-size: small;
 }

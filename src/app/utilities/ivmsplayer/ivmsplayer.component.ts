@@ -148,6 +148,7 @@ export class IvmsplayerComponent implements OnInit {
 
   canvasOnMouseDown(e) {
     if (this.config.cutPicture) {
+      console.log('current 1', this.currentRecList)
       if (this.webChimeraPlayer.playing && this.chkItemOfArrNull(this.currentRecList)) {
         //  console.log('mousedown')
         e.preventDefault();
@@ -314,7 +315,7 @@ export class IvmsplayerComponent implements OnInit {
     // if (index > -1) { // only splice array when item is found
     // this.a_sub.splice(indexToRemove, 1);
     this.arrSub[indexToRemove] = ''; // 2nd parameter means remove one item only
-    console.log(this.currentRecList);
+    console.log('current ', this.currentRecList);
     // }
 
     //this.a_sub.
@@ -1029,13 +1030,11 @@ export class IvmsplayerComponent implements OnInit {
     }
     // console.log('arr :' + this.arrSub);
     // if (this.arrSub !== undefined) {
-    //   this.lenArrSub = this.arrSub.length - 1;
-    //   if (this.lenArrSub > 0) {
-    //     for (let i = 0; i < this.lenArrSub; ++i) {
-    //       this.currentRecList[i] = null;
-    //     }
-    //   }
-    // }
+    if (this.arrSub.length > 0) {
+      for (let i = 0; i < this.arrSub.length - 1; ++i) {
+        this.currentRecList[i] = null;
+      }
+    }
     // console.log(this.currentRecList);
   }
 

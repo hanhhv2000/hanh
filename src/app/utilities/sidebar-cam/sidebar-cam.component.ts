@@ -54,9 +54,9 @@ export class SidebarCamComponent implements OnInit {
       if (data) {
         setTimeout(() => {
           this.refreshFavorite();
-        }, 200);
+        }, 500);
       }
-      console.log('username', this.username)
+
     })
   }
   async refreshFavorite() {
@@ -65,7 +65,7 @@ export class SidebarCamComponent implements OnInit {
     try {
       const res = await this.api.getAllFavorites();
       console.log('favorite', res.data)
-      if (res.code === 1 && res.data.length > 0) {
+      if (res.code === 1) {
         res.data.forEach(d => {
           let tam = new share_layoutConfigCam();
           tam.Id = d.favoriteId;
@@ -79,13 +79,11 @@ export class SidebarCamComponent implements OnInit {
         // this.username.sort((a, b) => (a.Name.toUpperCase() > b.Name.toUpperCase()) ? 1 : ((b.Name.toUpperCase() > a.Name.toUpperCase()) ? -1 : 0));
 
         // resolve(true);
+        console.log('username', this.username)
       }
     } catch (err) {
       this.ser.showError('Lỗi load data')
-      // this.toast.error('Lỗi load data: ' + err, 'Lỗi', {
-      //   tapToDismiss: true
-      // });
-      // resolve(true);
+
     }
 
     // });
@@ -103,7 +101,6 @@ export class SidebarCamComponent implements OnInit {
   refresh_userInfor() {
     this.username = [];
     let data: any = this.auth.userInfo.userData;
-    //console.log(data.userData);
     if (data['data'] !== undefined) {
       for (let i = 0; i < data['data'].length; i++) {
         this.username.push(data['data'][i]);
@@ -163,14 +160,20 @@ export class SidebarCamComponent implements OnInit {
     if (e.detail > 1) e.preventDefault();
   }
   ListOnHover(e, Id) {
-    // this.box = this.grdCam.first.nativeElement;
-    // console.log(this.box);
     let c = document.getElementById('ng_' + Id);
     c.style.visibility = 'visible';
-    const btn_group = document.getElementsByTagName("CLR-BUTTON-GROUP");
-    let b = btn_group[e].firstElementChild.getElementsByTagName("BUTTON")[0];
-    b.setAttribute('style', 'min-width:1.8rem;padding: 0px;border: none;outline: none;');
-    b.addEventListener('click', this.onClickButton.bind(this));
+    const btnGrp = document.getElementsByTagName('CLR-BUTTON-GROUP');
+    if (btnGrp.length > 0) {
+      for (let i = 0; i < btnGrp.length; i++) {
+        const b = btnGrp[i].firstElementChild.getElementsByTagName("BUTTON")[0];
+        b.setAttribute('style', 'min-width:1.8rem;padding: 0px;border: none;outline: none; background-color: transparent !important');
+        b.addEventListener('click', this.onClickButton.bind(this));
+        const c = b.getElementsByTagName("cds-icon")[0];
+        c.setAttribute('title', 'Chọn...');
+      }
+    }
+    // }, 100);
+
 
   }
   ListOutHover(e, Id) {
@@ -223,7 +226,7 @@ export class SidebarCamComponent implements OnInit {
       if (res.code === 1) {
         this.ser.showSuccess('Xóa thành công!');
         this.ser.transferData('DeleteFavoriteSuccess', true);
-        this.username = [];
+        // this.username = [];
         setTimeout(() => {
           this.refreshFavorite();
         }, 200);

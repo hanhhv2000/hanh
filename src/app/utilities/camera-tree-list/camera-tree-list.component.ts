@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
+import { Component, ElementRef, Input, OnDestroy, OnInit, QueryList, SimpleChanges, ViewChildren } from '@angular/core';
 // import { ClrDialogService } from 'clr-dialog/lib/clr-dialog.service';
 import { ToastrService } from 'ngx-toastr';
 import { ICameraInfo } from 'src/app/interfaces/camera-info';
@@ -33,7 +33,7 @@ enum HlsColorClass {
   retrying = 'retrying is-solid',
   down = 'down is-solid',
 }
-const linkHLS = 'http://10.70.123.100:87';
+// const linkHLS = 'http://10.70.123.100:87';
 const RUNSTATUS = [
   {
     type: '0',
@@ -69,6 +69,7 @@ type ServiceName = 'hls' | 'ptz' | 'recording' | 'mjpeg' | 'rtsp' | 'ws';
   styleUrls: ['./camera-tree-list.component.css']
 })
 export class CameraTreeListComponent implements OnDestroy, OnInit {
+  @ViewChildren('clrBtnGroup', { read: ElementRef }) clrBtnGroup!: QueryList<ElementRef>;
   @Input() height: number;
   live: boolean = true;
 
@@ -145,10 +146,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     // let t :any =[];
     this.getMeta();
     this.getAllCamera();
-    // console.log('live', this.live)
-    // this.currentLive = this.live;
 
-    // this.
   }
   ngDoCheck() {
     if (this.live) {
@@ -246,7 +244,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     })
     this.cameraStatus.socketEventWithNoFilter.subscribe((x: any) => {
       setTimeout(() => {
-        //  console.log('first: ' + JSON.stringify(x.data));
         const tam = JSON.stringify(x.data);
         const streamT = JSON.parse(tam);
         //  console.log(streamT)
@@ -261,9 +258,21 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
 
         }
       }, 200);
-      //  console.log(this.cameraGroups)
-
     });
+    let btnGrp
+    setTimeout(() => {
+      btnGrp = document.getElementsByTagName('CLR-BUTTON-GROUP');
+      if (btnGrp.length > 0) {
+        for (let i = 0; i < btnGrp.length; i++) {
+          const b = btnGrp[i].firstElementChild.getElementsByTagName("BUTTON")[0];
+          b.setAttribute('style', 'min-width:1.8rem;padding: 0px;border: none;outline: none;');
+          const c = b.getElementsByTagName("cds-icon")[0];
+          c.setAttribute('title', 'Chọn, kích hoạt luồng');
+        }
+      }
+    }, 300);
+
+
   }
   onChange(tenCamera: any) {
     let tam = [];
@@ -332,15 +341,19 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
 
   }
   getHlsColorClass(camera: any) {
-    let sta = camera.run_status == undefined ? '' : camera.run_status;
-    switch (sta) {
-      case '1': return HlsColorClass.retrying;
-      case '2': return HlsColorClass.on;
-      case '3': return HlsColorClass.off;
-      case '4': return HlsColorClass.down;
-      case '5': return HlsColorClass.off;
-      default: return HlsColorClass.off;
-    }
+    if (camera.status == 2) {
+      let sta = camera.run_status == undefined ? '' : camera.run_status;
+      switch (sta) {
+        case '1': return HlsColorClass.retrying;
+        case '2': return HlsColorClass.on;
+        case '3': return HlsColorClass.off;
+        case '4': return HlsColorClass.off;
+        case '5': return HlsColorClass.down;
+        default: return HlsColorClass.off;
+      }
+    } else
+      return HlsColorClass.off
+
   }
   getServiceColorClass(camera: any, type: string) {
     let tam: any;
@@ -982,4 +995,19 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     // console.log('xyz', cam)
     return cam;
   }
+  async onResetStream(el: any) {
+    if (el.status !== '2') {
+      try {
+        const res = await this.api.restartStream(el.cameraId);
+        if (res.code == 1)
+          this.ser.showSuccess('Kích hoạt luồng ' + el.cameraId + ' thành công!');
+      } catch (err) {
+        this.ser.showError('Lỗi kích hoạt Stream ' + err);
+      }
+    }
+    else {
+      this.ser.showInfo('Luồng ' + el.cameraId + ' đã được kích hoạt rồi!');
+    }
+  }
+  // }
 }

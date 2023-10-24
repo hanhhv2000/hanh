@@ -15,8 +15,17 @@
           </div>
           <div class="status-indicator" [ngClass]="getServiceColorClass(camera, 'ws')" title="Web socket streaming">
           </div>
-          <div class="more-button" (click)="showCameraModal(camera)">
-            <clr-icon shape="ellipsis-horizontal"></clr-icon>
+          <div class="more-button">
+            <clr-button-group #clrBtnGroup [clrMenuPosition]="'bottom-right'" class="btn-icon">
+              <clr-button class="btn" [clrInMenu]="true" (click)="showCameraModal(camera);">
+                <cds-icon shape="note" status="info"></cds-icon>&nbsp; Chọn luồng
+              </clr-button>
+              <clr-button class="btn" [clrInMenu]="true" (click)="onResetStream(camera);">
+                <cds-icon shape="replay-one" status="info"></cds-icon>&nbsp; Kích hoạt
+              </clr-button>
+            </clr-button-group>
+
+            <!-- <clr-icon shape="ellipsis-horizontal"></clr-icon> -->
           </div>
         </div>
       </clr-tree-node>

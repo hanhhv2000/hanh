@@ -26,8 +26,13 @@ ul li {
     display: flex;
     flex-wrap: nowrap;
     width: auto;
-    /* // max-width: 220px; */
-    /* // text-overflow: ellipsis; */
+}
+
+.side_cam:hover {
+    display: flex;
+    flex-wrap: nowrap;
+    width: auto;
+    background: #33393d;
 }
 
 .flex-item-left {
@@ -42,6 +47,19 @@ ul li {
     margin-top: 5px;
 }
 
+/* .flex-item-left:hover {
+    
+    padding-top: 5px;
+    margin-left: 20px;
+   
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 60%;
+    margin-top: 5px;
+    background: #333333;
+} */
+
 .flex-item-right {
     background-color: transparent;
     margin-left: 0px;
@@ -50,6 +68,13 @@ ul li {
     width: auto;
     flex: 20%;
 }
+
+/* .flex-item-right:hover {
+    background-color: #333333;
+    margin-left: 0px;
+     width: auto;
+    flex: 20%;
+} */
 
 .flex-item-right_ {
     background-color: transparent;
