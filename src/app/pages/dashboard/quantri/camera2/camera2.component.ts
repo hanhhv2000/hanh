@@ -37,6 +37,7 @@ function IPValidator(ip: string): ValidatorFn {
 })
 export class Camera2Component implements OnInit {
   @ViewChildren('clrVerticalNav', { read: ElementRef }) verticalNavChildren!: QueryList<ElementRef>;
+  @ViewChildren('clrVerticalNav1', { read: ElementRef }) verticalNavChildren1!: QueryList<ElementRef>;
   @ViewChild(ClrForm, { static: false }) clrForm: ClrForm;
   modal: boolean = true;
   content: any;
@@ -59,23 +60,10 @@ export class Camera2Component implements OnInit {
   quyen: string;
   options: string;
   meta: any = [];
-  // VideoOutputTypes: any = [];
-  // RecordingFPSs: any = [];
-  // RecordingResolutions: any = [];
-  // MjpegResolutions: any = [];
-  // RtspRestreamTypes: any = [];
-  // tamCodecOutPhu: any = [{ id: 0, value: 'None' }];
-  // OptionsCodec: any = []
-  // VideoCodecs: any = [];
-  // codec_Phu: any = [];
-  // codecOutFile: any = [];
-  // sizeOutMjpeg: any = [];
-  // resOutRtsp: any = [];
   bands: any = [];
   OptionsType: any = [{ id: 0, value: 'mp4' }];
   restreamHLS: any = [];
   restreamFILE: any = [];
-
   ptzDisable: boolean = false;
   fileDisable: boolean = false;
   hlsDisable: boolean = false;
@@ -93,6 +81,7 @@ export class Camera2Component implements OnInit {
   luongInputUpdate: any = [];
   inputArr: any = [];
   coreVer: number;
+  capnhatInfo: boolean = false;
   // outputArr: any = [];
 
   constructor(private auth: AuthService, @Inject(CLR_DIALOG_DATA) public data, private fb: FormBuilder, private _clrDialogService: ClrDialogService,
@@ -292,6 +281,7 @@ export class Camera2Component implements OnInit {
       return false;
     } else {
       try {
+        this.capnhatInfo = true;
         if (this.content.data.length === 0) {
           body.camBrand = this.signUpForm.controls.chungloai.value;
           if (this.luongInputUpdate.length > 0) {
@@ -372,8 +362,9 @@ export class Camera2Component implements OnInit {
             }
           } else {
             this.ser.showInfo('Chưa chọn luồng đầu vào!');
-            return false;
+            // return false;
           }
+          this.capnhatInfo = false;
         }
         else {
           body.brand = this.signUpForm.controls.chungloai.value
@@ -422,9 +413,11 @@ export class Camera2Component implements OnInit {
             this.ser.showWarn('Cập nhật camera không thành công!' + res.msg);
             this.modal = true;
           }
+          this.capnhatInfo = false;
         }
       } catch (er) {
         console.log(er);
+        this.capnhatInfo = false;
       }
     }
   }
@@ -751,13 +744,47 @@ export class Camera2Component implements OnInit {
     return luongCam;
   }
   ngAfterViewInit() {
-    // let tam: any;
-    const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
+    this.getElement();
+  }
+  getElement() {
+    let clrRow: any;
+    let clrVerticalNav = this.verticalNavChildren.first.nativeElement;
+    setTimeout(() => {
+      clrRow = clrVerticalNav.getElementsByTagName('clr-dg-row');
+      if (clrRow.length > 0) {
+        for (let i = 0; i < clrRow.length; i++) {
+          const btn0 = clrRow[i].firstElementChild.getElementsByTagName("BUTTON")[0];
+          const dBtn0 = btn0.getElementsByTagName("cds-icon")[0];
+          dBtn0.setAttribute('title', 'Chọn');
+          const btn1 = clrRow[i].firstElementChild.getElementsByTagName("BUTTON")[1];
+          const dBtn1 = btn1.getElementsByTagName("cds-icon")[0];
+          const e = dBtn1.getAttribute('direction');
+          if (e == 'right')
+            dBtn1.setAttribute('title', 'Mở');
+          btn1.addEventListener('click', this.onClickButton.bind(this));
+        }
+      }
+    }, 1000);
     const clrVerticalFilter = clrVerticalNav.getElementsByTagName('clr-dg-filter');
     for (let i = 0; i < clrVerticalFilter.length; i++) {
       const clrFilter = clrVerticalFilter[i].getElementsByTagName('button')[0];
       clrFilter.addEventListener('click', this.on_click.bind(this))
     }
+  }
+  onClickButton(e) {
+    const a = e.target.parentElement;
+    const dBtn0 = a.getElementsByTagName("cds-icon")[0];
+    const ie = dBtn0.getAttribute('direction');
+    if (ie == 'left') {
+      dBtn0.setAttribute('title', 'Đóng');
+      const clrVerticalNav1 = this.verticalNavChildren1.first.nativeElement;
+      const clrVerticalFilter1 = clrVerticalNav1.getElementsByTagName('clr-dg-filter');
+      for (let i = 0; i < clrVerticalFilter1.length; i++) {
+        const clrFilter1 = clrVerticalFilter1[i].getElementsByTagName('button')[0];
+        clrFilter1.addEventListener('click', this.on_click.bind(this))
+      }
+    } else
+      dBtn0.setAttribute('title', 'Mở');
   }
   on_click(e: any) {
     setTimeout(() => {

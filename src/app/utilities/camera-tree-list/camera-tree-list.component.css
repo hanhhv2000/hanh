@@ -291,17 +291,17 @@ select.clr-select {
   padding-left: 10px !important;
 }
 
-.btn-group {
-  font-size: 10px;
+:host::ng-deep .btn-group {
+  /* font-size: 10px; */
   outline: none !important;
   border: none;
   background: none;
   box-shadow: none;
 }
 
-.btn {
-  font-size: 10px;
-  -ms-text-size-adjust: 10px;
+:host::ng-deep .btn {
+  /* font-size: 10px; */
+  -ms-text-size-adjust: 12px;
 }
 
 :host::ng-deep clr-button-group .btn-group-overflow>button {
@@ -318,10 +318,10 @@ select.clr-select {
 }
 
 div.dropdown-menu {
-  font-size: 10px;
+  /* font-size: 10px; */
   margin: 0px;
 }
 
-.dropdown-menu.clr-button-group-menu.clr-popover-content.ng-star-inserted>.btn.ng-star-inserted {
+:host::ng-deep .dropdown-menu .clr-button-group-menu .clr-popover-content .ng-star-inserted {
   font-size: small;
 }

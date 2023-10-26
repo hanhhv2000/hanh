@@ -10,7 +10,7 @@
 
 .width--mail {
     font-size: 11px !important;
-    width: 12rem;
+    width: 10rem;
 }
 
 .width--ngaysinh {
@@ -25,9 +25,8 @@
 
 .width--status {
     font-size: 11px !important;
-    width: 4rem;
-    padding-bottom: 0px;
-    padding-top: 5px;
+    width: 6rem;
+
 }
 
 .width--donvi {

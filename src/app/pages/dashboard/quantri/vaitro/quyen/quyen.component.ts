@@ -39,15 +39,11 @@ export class QuyenComponent implements OnInit {
   }
   async refresh_Per() {
     const res = await this.api.getAllPermissions();
-    //  console.log(res);
     this.perName = res.data;
-    //CoreAPI
-    // this.perName = res.data.filter(i => !i.permissionId.includes('CoreAPI_'));
     this.loading = false;
   }
   receiveChangeQuyen() {
     this.subscription = this.ser.subscribe('InsertQuyen', d => {
-      //  console.log(d)
       if (d) {
         this.refresh_Per();
       }
@@ -125,7 +121,6 @@ export class QuyenComponent implements OnInit {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(result => {
       this.dialogResult = result.data;
-      // console.log(result);
       if (t == XacnhanComponent) {
         if (this.dialogResult)
           this.deletePer(s);
@@ -139,6 +134,16 @@ export class QuyenComponent implements OnInit {
   }
   ngAfterViewInit() {
     const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
+    setTimeout(() => {
+      const clrRow = clrVerticalNav.getElementsByTagName('clr-dg-row');
+      if (clrRow.length > 0) {
+        for (let i = 0; i < clrRow.length; i++) {
+          const btn0 = clrRow[i].firstElementChild.getElementsByTagName("BUTTON")[0];
+          const dBtn0 = btn0.getElementsByTagName("cds-icon")[0];
+          dBtn0.setAttribute('title', 'Chọn');
+        }
+      }
+    }, 300);
     const clrVerticalFilter = clrVerticalNav.getElementsByTagName('clr-dg-filter');
     for (let i = 0; i < clrVerticalFilter.length; i++) {
       const clrFilter = clrVerticalFilter[i].getElementsByTagName('button')[0];

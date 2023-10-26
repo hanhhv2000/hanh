@@ -223,13 +223,56 @@ export class ServerComponent implements OnInit {
 
   }
   ngAfterViewInit() {
-    const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
+    // const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
+    // const clrVerticalFilter = clrVerticalNav.getElementsByTagName('clr-dg-filter');
+    // for (let i = 0; i < clrVerticalFilter.length; i++) {
+    //   const clrFilter = clrVerticalFilter[i].getElementsByTagName('button')[0];
+    //   clrFilter.addEventListener('click', this.on_click.bind(this))
+    // }
+    this.getElement()
+  }
+  getElement() {
+    let clrRow: any;
+    let clrVerticalNav = this.verticalNavChildren.first.nativeElement;
+    setTimeout(() => {
+      clrRow = clrVerticalNav.getElementsByTagName('clr-dg-row');
+      if (clrRow.length > 0) {
+        for (let i = 0; i < clrRow.length; i++) {
+          const btn0 = clrRow[i].firstElementChild.getElementsByTagName("BUTTON")[0];
+          const dBtn0 = btn0.getElementsByTagName("cds-icon")[0];
+          dBtn0.setAttribute('title', 'Chọn');
+          const btn1 = clrRow[i].firstElementChild.getElementsByTagName("BUTTON")[1];
+          const dBtn1 = btn1.getElementsByTagName("cds-icon")[0];
+          const e = dBtn1.getAttribute('direction');
+          if (e == 'right')
+            dBtn1.setAttribute('title', 'Mở');
+          btn1.addEventListener('click', this.onClickButton.bind(this));
+        }
+      }
+    }, 1000);
     const clrVerticalFilter = clrVerticalNav.getElementsByTagName('clr-dg-filter');
     for (let i = 0; i < clrVerticalFilter.length; i++) {
       const clrFilter = clrVerticalFilter[i].getElementsByTagName('button')[0];
       clrFilter.addEventListener('click', this.on_click.bind(this))
     }
+  }
+  onClickButton(e) {
+    const a = e.target.parentElement;
+    // console.log(a)
+    const dBtn0 = a.getElementsByTagName("cds-icon")[0];
+    //console.log('dBtn0', dBtn0)
+    const ie = dBtn0.getAttribute('direction');
 
+    if (ie == 'down') {
+      dBtn0.setAttribute('title', 'Đóng');
+      const clrVerticalNav1 = this.verticalNavChildren1.first.nativeElement;
+      const clrVerticalFilter1 = clrVerticalNav1.getElementsByTagName('clr-dg-filter');
+      for (let i = 0; i < clrVerticalFilter1.length; i++) {
+        const clrFilter1 = clrVerticalFilter1[i].getElementsByTagName('button')[0];
+        clrFilter1.addEventListener('click', this.on_click.bind(this))
+      }
+    } else
+      dBtn0.setAttribute('title', 'Mở');
   }
 
   onClick(e) {

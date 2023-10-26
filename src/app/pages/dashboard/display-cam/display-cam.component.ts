@@ -19,6 +19,7 @@ import { ClrDialogService } from 'clr-dialog';
 import { IvmsplayerVideoJSComponent } from 'src/app/utilities/ivmsplayer_videojs/ivmsplayer_videojs.component';
 import { AppConfigService } from 'src/app/services/app-config.service';
 import { browserRefresh } from '../../login/login.component';
+import { GeneralService } from 'src/app/services/general.service';
 declare global {
   interface Window {
     display_cam_global_this: any;
@@ -28,6 +29,7 @@ interface Style {
   value: string;
   viewValue: string;
 }
+// const linkNew ='http://localhost:1111/send_mjpeg/<CCID>/@@@<input>';
 
 @Component({
   selector: 'app-display-cam',
@@ -94,6 +96,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     private dialog: DialogService,
     private ccid: CamStatusManagerService,
     private _clrDialogService: ClrDialogService,
+    private linkMjpeg: GeneralService
   ) {
 
     this.config = {
@@ -759,7 +762,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         e = d.service.filter(f => f.selected === true && f.locked == false);
       }
     })
-
     return { a: a, b: b, c: c, e: e == undefined ? e : e[0] };
   }
   addCameraId(item, index, d) {
@@ -871,6 +873,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     else {
       this.ser.showInfo(optionsCam.infor);
     }
+    console.log('config', this.playerConfig);
   }
   inputConfigCamera(item, optionsCam, s: any) {
     return {
@@ -880,7 +883,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       isPlayback: false,  //false
       autoPlay: true,    //false
       autoRestart: true, //false
-      service: s.dichvu.toUpperCase(),      //hls
+      service: optionsCam.service.toUpperCase(),      //hls
       isPTZ: false,
       codec: optionsCam.codec,
       restream: optionsCam.luongCamera,
@@ -889,15 +892,37 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     };
   }
   chonLuong(item, index, model, s: any) {
+    console.log(s);
     let url_link: string = '';
     let codec: string = '';
     let luongCamera: string = '';
     let infor: string = '';
+    let service: string = '';
     switch (model) {
       case 'hls':
         if (item.run_status === '2') {
-          url_link = this.globalConfig.link + s.link;
-          codec = s.codec;
+          if (s.codec == 'H264') {
+            url_link = this.globalConfig.link + s.link;
+            codec = s.codec;
+            service = s.dichvu;
+          }
+          else {
+            setTimeout(() => {
+              const tam = this.sendLink(item.cameraId, this.globalConfig.link + s.link);
+              if (tam) {
+                url_link = this.linkMjpeg.getPlayMejpegLink(item.cameraId);
+                codec = s.codec;
+                service = 'mjpeg';
+              }
+              //const lnk =  this.api.getSendMjpegLink(item.cameraId, this.globalConfig.link + s.link);
+              //console.log('link', lnk);
+            }, 300);
+
+            //console.log(link);
+            // if (link == 'Thêm luồng thành công') {
+
+            // }
+          }
         }
         else {
           infor = " Luồng hls không tốt !";
@@ -906,29 +931,39 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         break;
       case 'rtsp':
         if (item.run_status === '2') {
-          url_link = s.link;
+          // url_link = s.link;
+          // codec = s.codec;
+          this.sendLink(item.cameraId, s.link);
+
+          url_link = this.linkMjpeg.getSendMjpegLink(item.cameraId, s.link);
           codec = s.codec;
+          service = 'mjpeg';
         }
         else {
-          infor = " Luồng rtsp chưa tốt, chọn dịch vụ khác!";
+          infor = " Luồng rtsp chưa tốt!";
         }
         break;
       case 'rtmp':
         if (item.run_status === '2') {
-          url_link = s.link;
+          // url_link = s.link;
+          // codec = s.codec;
+          url_link = this.linkMjpeg.getSendMjpegLink(item.cameraId, s.link);
           codec = s.codec;
+          service = 'mjpeg';
         }
         else
-          infor = " Luồng rtmp chưa tốt, chọn dịch vụ khác!";
+          infor = " Luồng rtmp chưa tốt!";
         break;
       case 'ws':
 
         if (item.run_status === '2') {
-          url_link = s.link;
+
+          url_link = this.linkMjpeg.getSendMjpegLink(item.cameraId, s.link);
           codec = s.codec;
+          service = 'mjpeg';
         }
         else
-          infor = " Luồng ws chưa tốt, chọn dịch vụ khác!";
+          infor = " Luồng ws chưa tốt!";
         // }
         break;
     }
@@ -936,8 +971,18 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       url_link,
       codec,
       luongCamera,
-      infor
+      infor,
+      service
     }
+  }
+  async sendLink(cameraId: string, link) {
+    const res = await this.api.getSendMjpegLink(cameraId, link);
+    console.log(JSON.parse(res.response.status));
+    if (res.respone.status == 200)
+      return true
+    else
+      return false
+
   }
   isNewItem(newItem): boolean {
     let isNew = true;

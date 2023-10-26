@@ -243,3 +243,7 @@ span.symbol {
     font-size: 11px !important;
     width: 4rem;
 }
+
+--clr-spinner-fill-color {
+    color: aqua;
+}

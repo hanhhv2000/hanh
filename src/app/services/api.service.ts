@@ -15,6 +15,7 @@ const DEFAULT_REQUEST_TIMEOUT = 40000; // 20 seconds
 export class ApiService {
   private axiosCaller: any;
   mapUrl = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&';
+  linkUrl = 'http://localhost:1111/send_mjpeg/{1}/@@@';
 
   private authUrls = {
     login: '/auth/login',
@@ -1096,6 +1097,28 @@ export class ApiService {
     const result = await this.get(url);
     return result.data;
   }
+
+  public async getSendMjpegLink(ccid: string, input: string) {
+    let url = this.generateUrlWithParams(this.linkUrl, ccid);
+    url = url + input;
+    console.log(url);
+    // const result = await this.post(url, '');
+    try {
+      return await this.post(url, '');
+    } catch (error) {
+      console.log(error)
+      // setTimeout(() => {
+      // const loi = error.response.status
+      // if (loi === 500) {
+      return JSON.stringify(error);
+      // }
+      // }, 300);
+
+    }
+  }
+  // getPlayMejpegLink(ccid) {
+  //   return `http://localhost:1111/get_mjpeg/${ccid}`
+  // }
 
   /************************************************************************************************
    *                                          PRIVATE REGION

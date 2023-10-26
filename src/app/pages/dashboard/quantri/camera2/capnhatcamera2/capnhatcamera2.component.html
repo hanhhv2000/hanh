@@ -36,8 +36,6 @@
             <div class="clr-row">
                 <div class="clr-col-md-1">
                     <clr-toggle-container>
-                        <!-- <span class="label label-info"><clr-icon shape="plus-circle"
-                                    class="white is-solid"></clr-icon>&nbsp; HLS</span> -->
                         <label class="clr-control-label">HLS</label>
                         <clr-toggle-wrapper>
                             <input type="checkbox" clrToggle name="statusHLS" (change)="onChange('hls');"
@@ -74,8 +72,6 @@
                                 </button>
                             </clr-dg-action-overflow>
                             <clr-dg-cell class="width--numhls"> {{ item.outputID }} </clr-dg-cell>
-                            <!-- <clr-dg-cell class="width--rtspin"> {{ item.rtsp }} </clr-dg-cell> -->
-
                             <clr-dg-cell class="width--codec"> {{item.codec}} </clr-dg-cell>
                         </clr-dg-row>
                         <clr-dg-footer>

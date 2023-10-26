@@ -10,9 +10,9 @@
         </clr-dg-action-bar>
         <clr-dg-column [clrDgField]="'permissionId'" class="width--madv">Mã quyền</clr-dg-column>
         <clr-dg-column [clrDgField]="'permissionDescription'" class="width--tendv">Tên quyền</clr-dg-column>
-        <clr-dg-column [clrDgField]="'api'" class="width--api">API</clr-dg-column>
-        <clr-dg-column [clrDgField]="'assetType'" class="width--kieu">Kiểu</clr-dg-column>
-        <clr-dg-column [clrDgField]="'createdOn'" class="width--date">Ngày tạo</clr-dg-column>
+        <clr-dg-column class="width--api">API</clr-dg-column>
+        <clr-dg-column class="width--kieu">Kiểu</clr-dg-column>
+        <clr-dg-column class="width--date">Ngày tạo</clr-dg-column>
 
         <clr-dg-placeholder>Không tìm thấy dữ liệu quyền !</clr-dg-placeholder>
         <clr-dg-row *clrDgItems="let item of perName" [clrDgItem]="item">

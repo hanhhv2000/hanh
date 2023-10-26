@@ -15,6 +15,7 @@ import { CapnhatVaitroComponent } from '../capnhat-vaitro/capnhat-vaitro.compone
 })
 export class VaitroQuyenComponent implements OnInit {
   @ViewChildren('clrVerticalNav', { read: ElementRef }) verticalNavChildren!: QueryList<ElementRef>;
+  @ViewChildren('clrVerticalNav1', { read: ElementRef }) verticalNavChildren1!: QueryList<ElementRef>;
   state: any = null;
   name = 'Angular';
   default = true;
@@ -115,6 +116,7 @@ export class VaitroQuyenComponent implements OnInit {
     };
   }
   onDetailOpen(event: any) {
+    console.log(event)
   }
   allowDelete() {
     return this.rowsSelected.length;
@@ -130,7 +132,6 @@ export class VaitroQuyenComponent implements OnInit {
       let isDefault = this.roleToId.isDefault;
       Object.assign(e, { isDefault: isDefault });
       if (this.chkVaitroQuyen('role_update')) {
-        //   console.log(e);
         let tam = {
           title: 'Cập nhật vai trò',
           data: e,
@@ -158,7 +159,6 @@ export class VaitroQuyenComponent implements OnInit {
       this.ser.showInfo('Chưa được cấp quyền tạo vai trò!');
   }
   onDelete(e) {
-    //console.log(e);
     if (this.chkVaitroQuyen('role_delete')) {
       this.openDialog(XacnhanComponent, e.roleId);
     } else {
@@ -168,7 +168,6 @@ export class VaitroQuyenComponent implements OnInit {
   async deleteRole(roleId: any) {
     try {
       const res = await this.api.deleteRole(roleId);
-      //  console.log(res)
       if (res.code === 1) {
         this.ser.showSuccess('Xóa thành công đơn vị: ' + roleId);
         this.refresh_Role();
@@ -182,11 +181,9 @@ export class VaitroQuyenComponent implements OnInit {
     }
   }
   openDialog(t: any, s: any) {
-    // console.log(t, s);
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(TheResult => {
       this.dialogResult = TheResult.data;
-      console.log(TheResult)
       if (t == CapnhatVaitroComponent) {
         if (this.dialogResult) {
           this.refresh_Role();
@@ -212,12 +209,47 @@ export class VaitroQuyenComponent implements OnInit {
     }
   }
   ngAfterViewInit() {
+    this.getElement();
+  }
+  getElement() {
     const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
+    setTimeout(() => {
+      const clrRow = clrVerticalNav.getElementsByTagName('clr-dg-row');
+      if (clrRow.length > 0) {
+        for (let i = 0; i < clrRow.length; i++) {
+          const btn0 = clrRow[i].firstElementChild.getElementsByTagName("BUTTON")[0];
+          const dBtn0 = btn0.getElementsByTagName("cds-icon")[0];
+          dBtn0.setAttribute('title', 'Chọn');
+          const btn1 = clrRow[i].firstElementChild.getElementsByTagName("BUTTON")[1];
+          const cBtn1 = btn1.getAttribute('aria-expanded');
+          const dBtn1 = btn1.getElementsByTagName("cds-icon")[0];
+          const e = dBtn1.getAttribute('direction');
+          if (e == 'right')
+            dBtn1.setAttribute('title', 'Mở');
+          btn1.addEventListener('click', this.onClickButton.bind(this));
+        }
+      }
+    }, 500);
     const clrVerticalFilter = clrVerticalNav.getElementsByTagName('clr-dg-filter');
     for (let i = 0; i < clrVerticalFilter.length; i++) {
       const clrFilter = clrVerticalFilter[i].getElementsByTagName('button')[0];
       clrFilter.addEventListener('click', this.on_click.bind(this))
     }
+  }
+  onClickButton(e) {
+    const a = e.target.parentElement;
+    const dBtn0 = a.getElementsByTagName("cds-icon")[0];
+    const ie = dBtn0.getAttribute('direction');
+    if (ie == 'left') {
+      dBtn0.setAttribute('title', 'Đóng');
+      const clrVerticalNav1 = this.verticalNavChildren1.first.nativeElement;
+      const clrVerticalFilter1 = clrVerticalNav1.getElementsByTagName('clr-dg-filter');
+      for (let i = 0; i < clrVerticalFilter1.length; i++) {
+        const clrFilter1 = clrVerticalFilter1[i].getElementsByTagName('button')[0];
+        clrFilter1.addEventListener('click', this.on_click.bind(this))
+      }
+    } else
+      dBtn0.setAttribute('title', 'Mở');
   }
   on_click(e: any) {
     setTimeout(() => {

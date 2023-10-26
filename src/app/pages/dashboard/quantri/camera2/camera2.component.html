@@ -3,7 +3,8 @@
         <span class="chu">
             <cds-icon shape="{{shapeTitle}}" status="info">
             </cds-icon>&nbsp;{{title}}
-        </span>
+        </span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <clr-spinner [clrMedium]="true" *ngIf="capnhatInfo">Loading data</clr-spinner>
     </div>
     <div class="modal-body">
         <form clrForm [formGroup]="signUpForm" clrLayout="vertical">
@@ -12,7 +13,6 @@
                     <label *ngIf="true">Mã camera (<span class="symbol"><clr-icon shape="star" size="6"
                                 class="is-solid"></clr-icon></span>) </label>
                     <input clrInput type="text" formControlName="Ma" name="Ma" />
-                    <!-- <clr-control-helper>Nhập mã server từ 3 đến 12 ký tự</clr-control-helper> -->
                     <clr-control-error *clrIfError="'required'">Mã không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'minlength'">Tối thiểu 3 ký tự</clr-control-error>
                     <clr-control-error *clrIfError="'maxlength'">Tối đa 12 ký tự!</clr-control-error>
@@ -21,7 +21,6 @@
                     <label *ngIf="true"> Tên camera (<span class="symbol"><clr-icon shape="star" size="6"
                                 class="is-solid"></clr-icon></span>)</label>
                     <input clrInput type="text" formControlName="Ten" name="Ten" />
-                    <!-- <clr-control-helper>Nhập tên server</clr-control-helper> -->
                     <clr-control-error *clrIfError="'required'">Tên không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'maxlength'">Tối đa 45 ký tự </clr-control-error>
                 </clr-input-container>
@@ -33,10 +32,8 @@
                             {{item.camGroupName}}
                     </select>
                     <clr-control-error *clrIfError="'required'">Chưa chọn nhóm camera!</clr-control-error>
-                    <!-- <clr-control-helper>Helper text</clr-control-helper> -->
                     <clr-control-error *clrIfError="'maxlength'"></clr-control-error>
                 </clr-input-container>
-
                 <clr-input-container class="clr-col-12 clr-col-md-3">
                     <label *ngIf="true">Server (<span class="symbol"><clr-icon shape="star" size="6"
                                 class="is-solid"></clr-icon></span>)</label>
@@ -45,32 +42,19 @@
                             {{item.serverDescription}}
                     </select>
                     <clr-control-error *clrIfError="'required'">Chưa chọn server!</clr-control-error>
-                    <!-- <input clrInput type="text" formControlName="Server" [(ngModel)]="selectedGroup.Server"
-                        name="selectedGroup.Server" /> -->
-                    <!-- <clr-control-helper>Nhập mô tả tối thiểu 3, tối đa 45 ký tự</clr-control-helper> -->
-                    <!-- <clr-control-error *clrIfError="'required'">Confirm Password is required!</clr-control-error> -->
-                    <!-- <clr-control-error *clrIfError="'maxlength'">Tối đa 45 ký tự -->
-                    <!-- </clr-control-error> -->
-                    <!-- </clr-input-group> -->
                 </clr-input-container>
             </div>
-            <!-- </form> -->
             <div class="clr-row" style="height: 65px;">
                 <clr-input-container class="clr-col-12 clr-col-sm-3">
                     <label *ngIf="true">Đơn vị (<span class="symbol"><clr-icon shape="star" size="6"
                                 class="is-solid"></clr-icon></span>)</label>
-                    <!-- <input clrInput type="text" formControlName="donVi" [(ngModel)]="selectedGroup.donVi"
-                        name="selectedGroup.donVi" /> -->
                     <select clrInput name="donVi" formControlName="donVi">
                         <option *ngFor="let item of orgList; let i = index" [value]="item.orgId">
                             {{item.orgDescription}}
                     </select>
                     <clr-control-error *clrIfError="'required'">Chưa chọn đơn vị!</clr-control-error>
-                    <!-- <clr-control-helper>Nhập mô tả tối thiểu 3, tối đa 45 ký tự</clr-control-helper> -->
-                    <!-- <clr-control-error *clrIfError="'required'">Confirm Password is required!</clr-control-error> -->
                     <clr-control-error *clrIfError="'maxlength'">Tối đa 40 ký tự
                     </clr-control-error>
-                    <!-- </clr-input-group> -->
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-sm-2">
                     <label *ngIf="true">Kinh độ</label>
@@ -85,39 +69,28 @@
                     <clr-control-error *clrIfError="'max'">Tối đa là 24 </clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-sm-5">
-                    <!-- <clr-input-wrapper> -->
                     <label *ngIf="true"> Địa chỉ</label>
                     <input clrInput type="text" formControlName="diachi" name="diachi" />
                     <clr-control-error *clrIfError="'maxlength'">Tối đa 80 ký tự </clr-control-error>
-
                 </clr-input-container>
                 <clr-icon shape="world" class="is-solid is-info"
                     style="cursor: pointer;margin-top: 24px; margin-left: -18px;" title="Bản đồ"
                     (click)="onAddBando();">
                 </clr-icon>
-                <!-- </button> -->
-
             </div>
             <div class="clr-row" style="height: 65px;">
                 <clr-input-container class="clr-col-12 clr-col-md-3">
                     <label>Chủng loại </label>
-                    <!-- <input clrInput type="text" formControlName="donVi" [(ngModel)]="selectedGroup.donVi"
-                        name="selectedGroup.donVi" /> -->
                     <select clrInput name="chungloai" formControlName="chungloai">
                         <option *ngFor="let item of bands; let i = index" [value]="item.value">
                             {{item.text}}
                     </select>
-                    <!-- <clr-control-helper>Nhập mô tả tối thiểu 3, tối đa 45 ký tự</clr-control-helper> -->
-                    <!-- <clr-control-error *clrIfError="'required'">Confirm Password is required!</clr-control-error> -->
                     <clr-control-error *clrIfError="'maxlength'">Tối đa 80 ký tự
                     </clr-control-error>
-                    <!-- </clr-input-group> -->
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-md-3">
-                    <!-- <clr-input-wrapper> -->
                     <label *ngIf="true">Nhãn tag</label>
                     <input clrInput type="text" formControlName="nhan" name="nhan" />
-
                 </clr-input-container>
                 <clr-checkbox-container class=" clr-col-12 clr-col-md-1">
                     <clr-checkbox-wrapper>
@@ -144,7 +117,6 @@
                         <clr-control-error *clrIfError="'max'">Port tối đa bằng 65535 </clr-control-error>
                     </clr-input-container>
                     <clr-input-container class="clr-col-12 clr-col-md-3">
-                        <!-- <clr-input-wrapper> -->
                         <label *ngIf="true">User</label>
                         <input clrInput type="text" formControlName="userPtz" name="userPtz" />
                         <clr-control-error *clrIfError="'maxlength'">Tối đa 18 ký tự </clr-control-error>
@@ -156,19 +128,17 @@
 
                 </div>
             </fieldset>
-
         </form>
         <label class="label label-info" (click)="onAdd()" style="cursor: pointer">Thêm luồng</label>
-        <!-- <div class="limit-height"> -->
         <clr-datagrid #clrVerticalNav [clrDgLoading]="loading">
-            <clr-dg-column [clrDgField]="'note.num'" class="width--num">
+            <clr-dg-column class="width--num">
                 <ng-container>
-                    Num
+                    Luồng số
                 </ng-container>
             </clr-dg-column>
             <clr-dg-column [clrDgField]="'rtsp'" class="width--rtspin">
                 <ng-container>
-                    Rtsp input
+                    Luồng Rtsp vào
                 </ng-container>
             </clr-dg-column>
             <clr-dg-column [clrDgField]="'codec'" class="width--codecin">
@@ -193,9 +163,9 @@
                 </clr-dg-detail-header>
                 <clr-dg-detail-body>
                     <div class="limit-height">
-                        <clr-datagrid>
-                            <clr-dg-column [clrDgField]="'numOut'" class="width--service">STT</clr-dg-column>
-                            <clr-dg-column [clrDgField]="'dichvu'" class="width--service">dịch vụ</clr-dg-column>
+                        <clr-datagrid #clrVerticalNav1>
+                            <clr-dg-column class="width--service">STT</clr-dg-column>
+                            <clr-dg-column class="width--service">dịch vụ</clr-dg-column>
                             <clr-dg-placeholder>Không thấy dữ liệu!</clr-dg-placeholder>
                             <clr-dg-row *clrDgItems="let i of detail.service" [clrDgItem]="i">
                                 <clr-dg-cell class="width--outputNum">{{i.numOut}}</clr-dg-cell>
@@ -227,8 +197,6 @@
             <clr-icon shape="times-circle"></clr-icon>&nbsp;Đóng
         </button>
         <button type="button" class="btn btn-info btn-sm" (click)="submit()">
-            <!-- [disabled]="!signUpForm.dirty || signUpForm.invalid" [clrDialogClose]="TheResult"> -->
-
             <clr-icon [attr.shape]="shape" class="is-warning"></clr-icon>&nbsp;{{btn_title}}
         </button>
     </div>

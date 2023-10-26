@@ -146,7 +146,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     // let t :any =[];
     this.getMeta();
     this.getAllCamera();
-
+    this.getdoc();
   }
   ngDoCheck() {
     if (this.live) {
@@ -157,8 +157,22 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       return false
     }
   }
-
+  getdoc() {
+    setTimeout(() => {
+      const btnGrp = document.getElementsByTagName('CLR-BUTTON-GROUP');
+      // console.log('button', btnGrp)
+      if (btnGrp.length > 0) {
+        for (let i = 0; i < btnGrp.length; i++) {
+          const b = btnGrp[i].firstElementChild.getElementsByTagName("BUTTON")[0];
+          const c = b.getElementsByTagName("cds-icon")[0];
+          c.setAttribute('title', 'Chọn, kích hoạt luồng');
+          b.addEventListener('click', this.onClickButton.bind(this));
+        }
+      }
+    }, 500);
+  }
   async getAllCamera() {
+    this.cameraGroups = [];
     const result = await this.api.getAll_Cameras();
     //  console.log('result', this.live);
     if (result.code === 1) {
@@ -166,9 +180,10 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       let cameras: any = []; //= result.data;
       //  setTimeout(() => {
       this.convertCameras(tam);
+      //  console.log('result', this.cameraName);
       //  }, 10);
       cameras = this.cameraName;
-      //  console.log('cameras', cameras)
+      // console.log('cameras', cameras)
       const organizationIds = [...new Set(cameras.map((c: any) => c.organizationIds).flat())];
       organizationIds.forEach((orgId: string) => {
         const camerasInOrg = cameras.filter((c: any) => c.organizationIds.includes(orgId));
@@ -259,21 +274,21 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         }
       }, 200);
     });
-    let btnGrp
-    setTimeout(() => {
-      btnGrp = document.getElementsByTagName('CLR-BUTTON-GROUP');
-      if (btnGrp.length > 0) {
-        for (let i = 0; i < btnGrp.length; i++) {
-          const b = btnGrp[i].firstElementChild.getElementsByTagName("BUTTON")[0];
-          b.setAttribute('style', 'min-width:1.8rem;padding: 0px;border: none;outline: none;');
-          const c = b.getElementsByTagName("cds-icon")[0];
-          c.setAttribute('title', 'Chọn, kích hoạt luồng');
-        }
-      }
-    }, 300);
-
 
   }
+  onClickButton(btn) {
+    console.log('button', btn)
+    setTimeout(() => {
+      let e = document.getElementsByClassName('dropdown-menu clr-button-group-menu clr-popover-content ng-star-inserted')[0];
+      if (e !== undefined) {
+        let f = e.getElementsByTagName('BUTTON');
+        for (let j = 0; j < f.length; j++) {
+          f[j].setAttribute('style', 'font-size: 12px;color:azure');
+        }
+      }
+    }, 10);
+  }
+  // b.setAttribute('
   onChange(tenCamera: any) {
     let tam = [];
     if (this.cameraOnboard.length === 0)
@@ -341,18 +356,18 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
 
   }
   getHlsColorClass(camera: any) {
-    if (camera.status == 2) {
-      let sta = camera.run_status == undefined ? '' : camera.run_status;
-      switch (sta) {
-        case '1': return HlsColorClass.retrying;
-        case '2': return HlsColorClass.on;
-        case '3': return HlsColorClass.off;
-        case '4': return HlsColorClass.off;
-        case '5': return HlsColorClass.down;
-        default: return HlsColorClass.off;
-      }
-    } else
-      return HlsColorClass.off
+    // if (camera.status == 2) {
+    let sta = camera.run_status == undefined ? '' : camera.run_status;
+    switch (sta) {
+      case '1': return HlsColorClass.retrying;
+      case '2': return HlsColorClass.on;
+      // case '3': return HlsColorClass.off;
+      // case '4': return HlsColorClass.off;
+      case '5': return HlsColorClass.down;
+      default: return HlsColorClass.off;
+    }
+    // } else
+    //   return HlsColorClass.off
 
   }
   getServiceColorClass(camera: any, type: string) {
@@ -431,6 +446,10 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   }
   showCameraModal(camera: any) {
     //  console.log('cct', camera);
+    setTimeout(() => {
+      this.getAllCamera();
+      this.getdoc();
+    }, 200);
     this.selectedCamera = camera;
     let tam = {
       title: 'Chọn',

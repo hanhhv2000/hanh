@@ -31,6 +31,9 @@ export class DonviComponent implements OnInit {
   subscription: Subscription;
   userRole: any = [];
   loading: boolean = true;
+  status: boolean;
+  orgTam: any = [];
+  tam: any = [];
 
 
   constructor(private ser: ShareDataService, private api: ApiService,
@@ -52,7 +55,6 @@ export class DonviComponent implements OnInit {
   }
   receiveChangeDonvi() {
     this.subscription = this.ser.subscribe('InsertDonvi', d => {
-      // console.log(d)
       if (d) {
         this.refresh_Org();
       }
@@ -60,8 +62,8 @@ export class DonviComponent implements OnInit {
   }
   async refresh_Org() {
     const res = await this.api.getAllOrganizations();
-    // console.log(res.data);
     this.orgName = res.data;// res['data'];
+    this.orgTam = res.data;
     this.orgName.forEach(el => {
       if (el.status == 'hoạt động') {
         el.status = true;
@@ -75,7 +77,6 @@ export class DonviComponent implements OnInit {
     this.pCode = this.prCode.filter(this.onlyUnique);
     this.pCode.sort();
     this.pCode.reverse();
-    // console.log(this.pCode);
     this.loading = false;
   }
   async deleteOrg(orgId: any) {
@@ -93,7 +94,6 @@ export class DonviComponent implements OnInit {
     }
   }
   onDelete(e) {
-    //console.log(e);
     if (this.chkVaitroQuyen('org_delete')) {
       this.openDialog(XacnhanComponent, e.orgId);
     }
@@ -110,7 +110,6 @@ export class DonviComponent implements OnInit {
     }
   }
   onEdit(e) {
-    // console.log(e);
     if (this.chkVaitroQuyen('org_create')) {
       let tam = {
         title: 'Cập nhật đơn vị',
@@ -153,7 +152,6 @@ export class DonviComponent implements OnInit {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(result => {
       this.dialogResult = result.data;
-      //console.log(result);
       if (t == XacnhanComponent) {
         if (this.dialogResult)
           this.deleteOrg(s);
@@ -171,6 +169,16 @@ export class DonviComponent implements OnInit {
   }
   ngAfterViewInit() {
     const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
+    setTimeout(() => {
+      const clrRow = clrVerticalNav.getElementsByTagName('clr-dg-row');
+      if (clrRow.length > 0) {
+        for (let i = 0; i < clrRow.length; i++) {
+          const btn0 = clrRow[i].firstElementChild.getElementsByTagName("BUTTON")[0];
+          const dBtn0 = btn0.getElementsByTagName("cds-icon")[0];
+          dBtn0.setAttribute('title', 'Chọn');
+        }
+      }
+    }, 300);
     const clrVerticalFilter = clrVerticalNav.getElementsByTagName('clr-dg-filter');
     for (let i = 0; i < clrVerticalFilter.length; i++) {
       const clrFilter = clrVerticalFilter[i].getElementsByTagName('button')[0];
@@ -191,12 +199,28 @@ export class DonviComponent implements OnInit {
   getParentNode(node) {
     return this.renderer.parentNode(node);
   }
-
   getBodyElement(element) {
     let currentElement = element;
     while (this.getParentNode(currentElement) && this.getParentNode(currentElement).nodeName != 'HTML') {
       currentElement = this.getParentNode(currentElement)
     }
     return currentElement
+  }
+  toggleSelection(e) {
+    let t: boolean = e.target.value == 'true' ? true : false;
+    if (e.target.checked) {
+      if (this.tam.length < 2)
+        this.tam.push(t);
+    }
+    else {
+      const index: number = this.tam.indexOf(t);
+      if (index !== -1) {
+        this.tam.splice(index, 1);
+      }
+    }
+    if (this.tam.length == 0 || this.tam.length == 2)
+      this.orgName = this.orgTam;
+    else
+      this.orgName = this.orgTam.filter(d => this.tam.includes(d.status));
   }
 }

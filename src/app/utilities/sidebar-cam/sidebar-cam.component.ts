@@ -67,19 +67,21 @@ export class SidebarCamComponent implements OnInit {
       console.log('favorite', res.data)
       if (res.code === 1) {
         res.data.forEach(d => {
-          let tam = new share_layoutConfigCam();
-          tam.Id = d.favoriteId;
-          tam.Name = d.favoriteName;
-          tam.cols = d.maxCols;
-          tam.rows = d.maxRows;
-          tam.dashboard = this.checkisJson(d.dashboard) === false ? '' : JSON.parse(d.dashboard);
-          tam.playerConfig = this.checkisJson(d.playerConfig) === false ? '' : JSON.parse(d.playerConfig);
+          // let tam = new share_layoutConfigCam();
+          const tam = {
+            Id: d.favoriteId,
+            Name: d.favoriteName,
+            cols: d.maxCols,
+            rows: d.maxRows,
+            dashboard: this.checkisJson(d.dashboard) === false ? '' : JSON.parse(d.dashboard),
+            playerConfig: this.checkisJson(d.playerConfig) === false ? '' : JSON.parse(d.playerConfig),
+          }
           this.username.push(tam);
         })
-        // this.username.sort((a, b) => (a.Name.toUpperCase() > b.Name.toUpperCase()) ? 1 : ((b.Name.toUpperCase() > a.Name.toUpperCase()) ? -1 : 0));
+        this.username.sort((a, b) => (a.Name.toUpperCase() > b.Name.toUpperCase()) ? 1 : ((b.Name.toUpperCase() > a.Name.toUpperCase()) ? -1 : 0));
 
         // resolve(true);
-        console.log('username', this.username)
+        // console.log('username', this.username)
       }
     } catch (err) {
       this.ser.showError('Lỗi load data')

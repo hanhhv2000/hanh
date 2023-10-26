@@ -5,7 +5,6 @@
                 <cds-icon shape="user" solid status="info"></cds-icon>&nbsp;quản lý người dùng
             </span>
         </div>
-
         <div class="limit-height">
             <clr-datagrid #clrVerticalNav [clrDgLoading]="loading">
                 <clr-dg-action-bar>
@@ -25,22 +24,31 @@
                 <clr-dg-column [clrDgField]="'email'" class="width--mail">
                     Email
                 </clr-dg-column>
-                <clr-dg-column [clrDgField]="'birthday'" class="width--ngaysinh">
+                <clr-dg-column class="width--ngaysinh">
                     Ngày sinh
                 </clr-dg-column>
                 <clr-dg-column [clrDgField]="'phoneNumber'" class="width--sdt">
                     Điện thoại
                 </clr-dg-column>
-                <clr-dg-column [clrDgField]="'status'" class="width--status">
+                <clr-dg-column class="width--status">
                     Tình trạng
+                    <clr-dg-filter [clrDgFilter]="status">
+                        <clr-checkbox-wrapper>
+                            <input type="checkbox" clrCheckbox value="true" name="options"
+                                (change)="toggleSelection($event)" />
+                            <label>Hoạt động</label>
+                        </clr-checkbox-wrapper>
+                        <clr-checkbox-wrapper>
+                            <input type="checkbox" clrCheckbox value="false" name="options"
+                                (change)="toggleSelection($event)" />
+                            <label>Không hoạt động</label>
+                        </clr-checkbox-wrapper>
+                    </clr-dg-filter>
                 </clr-dg-column>
                 <clr-dg-column [clrDgField]="'orgId'" class="width--donvi">
                     Đơn vị
                 </clr-dg-column>
                 <clr-dg-placeholder>Không tìm thấy dữ liệu người dùng !</clr-dg-placeholder>
-                <!-- <clr-dg-column [clrDgField]="'name'" class="width--tenvt">
-            Tên người dùng
-        </clr-dg-column> -->
                 <clr-dg-row *clrDgItems="let item of data" [clrDgItem]="item">
                     <clr-dg-action-overflow>
                         <button class="action-item" (click)="onEdit(item)" style="font-size:12px;color:azure">
@@ -60,26 +68,19 @@
                             class='switch notoggle' disabled />
                     </clr-dg-cell>
                     <clr-dg-cell class="width--donvi"> {{ item.orgId }} </clr-dg-cell>
-                    <!-- <clr-dg-cell> {{ item.roleDescription }} </clr-dg-cell> -->
-                    <!-- <clr-dg-row-detail *clrIfExpanded>
-            Lorem ipsum...
-        </clr-dg-row-detail> -->
                 </clr-dg-row>
-                <!--<ng-template *ngIf="true" [(clrIfDetail)]="state" let-a (clrIfDetailChange)="onDetailOpen($event)">-->
                 <clr-dg-detail *clrIfDetail="let detail">
                     <clr-dg-detail-header>Mã người dùng :&nbsp; {{ detail.username }} &nbsp;
                     </clr-dg-detail-header>
                     <clr-dg-detail-body>
                         <div class="limit-height">
-                            <clr-datagrid>
-                                <!-- <clr-dg-column [clrDgField]="'idx'" class="width--madv">STT</clr-dg-column> -->
+                            <clr-datagrid #clrVerticalNav1>
                                 <clr-dg-column [clrDgField]="'roleId'" class="width--tendv">Mã vai trò
                                 </clr-dg-column>
                                 <clr-dg-column [clrDgField]="'roleDescription'" class="width--dvcha">Tên vai trò
                                 </clr-dg-column>
                                 <clr-dg-placeholder>Không tìm thấy dữ liệu vai trò !</clr-dg-placeholder>
                                 <clr-dg-row *clrDgItems="let i of detail.roleId" [clrDgItem]="i">
-                                    <!-- <clr-dg-cell class="width--madv">{{i.idx}}</clr-dg-cell> -->
                                     <clr-dg-cell class="width--tendv">{{i.roleId}}</clr-dg-cell>
                                     <clr-dg-cell class="width--dvcha">{{i.roleDescription}}</clr-dg-cell>
                                 </clr-dg-row>
@@ -102,7 +103,6 @@
                         của {{pagination.totalItems}} dòng
                     </clr-dg-pagination>
                 </clr-dg-footer>
-
             </clr-datagrid>
         </div>
     </div>

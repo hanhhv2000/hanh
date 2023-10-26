@@ -37,33 +37,22 @@ export class Capnhatcamera2Component implements OnInit {
   VideoOutputTypes: any = [];
   RecordingFPSs: any = [];
   RecordingResolutions: any = [];
-  // MjpegResolutions: any = [];
   RtspRestreamTypes: any = [];
-  // tamCodecOutPhu: any = [{ id: 0, value: 'None' }];
-  // OptionsCodec: any = []
   VideoCodecs: any = [];
-  // codec_Phu: any = [];
-  // codecOutFile: any = [];
-  // sizeOutMjpeg: any = [];
-  // resOutRtsp: any = [];
   bands: any = [];
   OptionsType: any = [{ id: 0, value: 'mp4' }];
   restreamHLS: any = [];
   restreamFILE: any = [];
-  //RestPhu: any = [];
   codecOutHLS: any = [];
   codecOutFILE: any = [];
   rateOutFile: any = [];
   sizeOutFile: any = [];
   codecOutWeb: any = [];
-  // ptzDisable: boolean = false;
   fileDisable: boolean = false;
   hlsDisable: boolean = false;
   webDisable: boolean = false;
   rtspDisable: boolean = false;
   mjpegDisable: boolean = false;
-  // phuDisable: boolean = false;
-  //@ViewChild(ClrForm) frm: ClrForm;
   loading: boolean = false;
   serviceHLS: any = [];
   service_HLS: any = [];
@@ -200,8 +189,6 @@ export class Capnhatcamera2Component implements OnInit {
           this.RecordingFPSs.push(JSON.parse(d.metaValue))
         else if (d.metaId === 'RecordingResolutions')
           this.RecordingResolutions.push(JSON.parse(d.metaValue));
-        // else if (d.metaId === 'MjpegResolutions')
-        //   this.MjpegResolutions.push(JSON.parse(d.metaValue));
         else if (d.metaId === 'RtspRestreamTypes')
           this.RtspRestreamTypes.push(JSON.parse(d.metaValue));
         else if (d.metaId === 'VideoBrands') {
@@ -214,17 +201,11 @@ export class Capnhatcamera2Component implements OnInit {
       }
       for (let i = 0; i < tam[0].length; i++) {
         this.VideoCodecs.push({ id: i, value: tam[0][i] });
-        //  this.tamCodecOutPhu.push({ id: i + 1, value: tam[0][i] });
       }
       this.restreamHLS = this.VideoOutputTypes[0];
       this.restreamFILE = this.VideoOutputTypes[0];
-      //  this.RestPhu = this.VideoOutputTypes[0];
-      // this.codecOutWeb = this.VideoOutputTypes[0];
       this.rateOutFile = this.RecordingFPSs[0];
       this.sizeOutFile = this.RecordingResolutions[0];
-      //   this.sizeOutMjpeg = this.MjpegResolutions[0];
-      // this.resOutRtsp = this.RtspRestreamTypes[0];
-      //console.log('size ', this.sizeOutFile);
     }
     catch (err) {
       console.log(err);
@@ -234,10 +215,8 @@ export class Capnhatcamera2Component implements OnInit {
   selectedCamera(d: any) {
     this.clearControls();
     this.service_HLS = [];
-    // console.log('d_hls', d);
     this.signUpForm.controls.rtsp.setValue(d.rtsp);
     this.signUpForm.controls.codecInput.setValue(d.codec == 'H264' ? 0 : 1);
-    //  console.log(d.input.codec);
     if (d.output !== undefined) {
       d.output.forEach((l, idx) => {
         const key = Object.keys(l);
@@ -255,16 +234,10 @@ export class Capnhatcamera2Component implements OnInit {
                 codec: l.hls.config.codec,
                 link: l.hls.link
               });
-              // this.serviceHLS.forEach(k => {
-              //   this.service_HLS.push(k);
-              // })
             }
-
-            //this.service_HLS = this.serviceHLS
             break;
           case 'file':
             if (l.file.enable == 1) {
-              // this.fileDisable = true;
               this.toggleFile = true;
               this.statusFile = 'Enalbe';
               this.serviceFile.push({
@@ -336,7 +309,6 @@ export class Capnhatcamera2Component implements OnInit {
             break;
         }
       })
-      // console.log('d', this.serviceHLS);
     }
 
   }
@@ -362,10 +334,8 @@ export class Capnhatcamera2Component implements OnInit {
       })
       if (this.content.data.length > 0) {
         let h = this.serviceHLS.filter(v => v.outputID !== undefined);
-        // console.log('h', h);
         res = this.getItemDelete(h, 'hls')
         if (Object.keys(res).length !== 0) {
-          // console.log("No properties");
           body.input[0].output.push(this.convertFormatToInsert(res, 'hls', this.content.data));
         }
       }
@@ -379,7 +349,6 @@ export class Capnhatcamera2Component implements OnInit {
         // console.log('h', k);
         let resfile = this.getItemDelete(k, 'file')
         if (Object.keys(resfile).length !== 0) {
-          // console.log("No properties");
           body.input[0].output.push(this.convertFormatToInsert(resfile, 'file', this.content.data));
         }
       }
@@ -411,11 +380,6 @@ export class Capnhatcamera2Component implements OnInit {
       );
       this.ser.showInfo("Kiểm tra dữ liệu nhập, thông tin đầu vào, ra!");
       return false;
-      // if (!this.ser.checkIfAllControlsAreValid(this.signUpForm)) {
-      //   this.ser.showInfo("Vui lòng kiểm tra dữ liệu đã nhập !");
-      //   this.modal = true;
-      //   this.frm.markAsTouched();
-      //   if (this.signUpForm.invalid) return;
     } else {
 
       this.dialogRef.close({ data: body });
@@ -900,8 +864,22 @@ export class Capnhatcamera2Component implements OnInit {
     return tam;
   }
   ngAfterViewInit() {
+    console.log(this.toggleHLS)
     if (this.toggleHLS) {
+      let clrRow: any;
       const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
+      console.log(clrVerticalNav)
+      setTimeout(() => {
+        clrRow = clrVerticalNav.getElementsByTagName('clr-dg-row');
+        console.log(clrRow)
+        if (clrRow.length > 0) {
+          for (let i = 0; i < clrRow.length; i++) {
+            const btn0 = clrRow[i].firstElementChild.getElementsByTagName("BUTTON")[0];
+            const dBtn0 = btn0.getElementsByTagName("cds-icon")[0];
+            dBtn0.setAttribute('title', 'Chọn');
+          }
+        }
+      }, 1000);
       const clrVerticalFilter = clrVerticalNav.getElementsByTagName('clr-dg-filter');
       for (let i = 0; i < clrVerticalFilter.length; i++) {
         const clrFilter = clrVerticalFilter[i].getElementsByTagName('button')[0];
@@ -909,6 +887,17 @@ export class Capnhatcamera2Component implements OnInit {
       }
     }
     if (this.toggleFile) {
+      let clrRow1: any;
+      setTimeout(() => {
+        clrRow1 = clrVerticalNav1.getElementsByTagName('clr-dg-row');
+        if (clrRow1.length > 0) {
+          for (let i = 0; i < clrRow1.length; i++) {
+            const btn0 = clrRow1[i].firstElementChild.getElementsByTagName("BUTTON")[0];
+            const dBtn0 = btn0.getElementsByTagName("cds-icon")[0];
+            dBtn0.setAttribute('title', 'Chọn');
+          }
+        }
+      }, 1000);
       const clrVerticalNav1 = this.verticalNavChildren1.first.nativeElement;
       const clrVerticalFilter1 = clrVerticalNav1.getElementsByTagName('clr-dg-filter');
       for (let i = 0; i < clrVerticalFilter1.length; i++) {
@@ -917,6 +906,17 @@ export class Capnhatcamera2Component implements OnInit {
       }
     }
     if (this.toggleRtsp) {
+      let clrRow2: any;
+      setTimeout(() => {
+        clrRow2 = clrVerticalNav2.getElementsByTagName('clr-dg-row');
+        if (clrRow2.length > 0) {
+          for (let i = 0; i < clrRow2.length; i++) {
+            const btn0 = clrRow2[i].firstElementChild.getElementsByTagName("BUTTON")[0];
+            const dBtn0 = btn0.getElementsByTagName("cds-icon")[0];
+            dBtn0.setAttribute('title', 'Chọn');
+          }
+        }
+      }, 1000);
       const clrVerticalNav2 = this.verticalNavChildren2.first.nativeElement;
       const clrVerticalFilter2 = clrVerticalNav2.getElementsByTagName('clr-dg-filter');
       for (let i = 0; i < clrVerticalFilter2.length; i++) {
@@ -925,6 +925,17 @@ export class Capnhatcamera2Component implements OnInit {
       }
     }
     if (this.toggleWs) {
+      let clrRow3: any;
+      setTimeout(() => {
+        clrRow3 = clrVerticalNav3.getElementsByTagName('clr-dg-row');
+        if (clrRow3.length > 0) {
+          for (let i = 0; i < clrRow3.length; i++) {
+            const btn0 = clrRow3[i].firstElementChild.getElementsByTagName("BUTTON")[0];
+            const dBtn0 = btn0.getElementsByTagName("cds-icon")[0];
+            dBtn0.setAttribute('title', 'Chọn');
+          }
+        }
+      }, 1000);
       const clrVerticalNav3 = this.verticalNavChildren3.first.nativeElement;
       const clrVerticalFilter3 = clrVerticalNav3.getElementsByTagName('clr-dg-filter');
       for (let i = 0; i < clrVerticalFilter3.length; i++) {
@@ -933,6 +944,17 @@ export class Capnhatcamera2Component implements OnInit {
       }
     }
     if (this.toggleRtmp) {
+      let clrRow4: any;
+      setTimeout(() => {
+        clrRow4 = clrVerticalNav4.getElementsByTagName('clr-dg-row');
+        if (clrRow4.length > 0) {
+          for (let i = 0; i < clrRow4.length; i++) {
+            const btn0 = clrRow4[i].firstElementChild.getElementsByTagName("BUTTON")[0];
+            const dBtn0 = btn0.getElementsByTagName("cds-icon")[0];
+            dBtn0.setAttribute('title', 'Chọn');
+          }
+        }
+      }, 1000);
       const clrVerticalNav4 = this.verticalNavChildren4.first.nativeElement;
       const clrVerticalFilter4 = clrVerticalNav4.getElementsByTagName('clr-dg-filter');
       for (let i = 0; i < clrVerticalFilter4.length; i++) {
@@ -941,6 +963,7 @@ export class Capnhatcamera2Component implements OnInit {
       }
     }
   }
+
   on_click(e: any) {
     setTimeout(() => {
       const bodyElement = this.getBodyElement(this.elementRef.nativeElement);
