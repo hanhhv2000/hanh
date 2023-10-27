@@ -44,7 +44,8 @@ export class ApiService {
     getStatus: '/v2/cameras/status',
     updateCameraV2: '/v2/cameras/{1}',
     getHashKey: '/v2/videos/keys?serverId=Corev2',
-    restartStream: '/v2/cameras/{1}'
+    restartStream: '/v2/cameras/{1}',
+    stopCamera: '/v2/stopcamera/{1}'
     // getHashKey: '/v2/videos/keys?ccid=' '/v2/videos/keys?serverId=Corev2'
   };
 
@@ -374,7 +375,12 @@ export class ApiService {
     const result = await this.post(url, '');
     return result.data;
   }
-
+  public async stopStream(cameraId: string) {
+    // const orgId = this.auth.userInfo.orgId;
+    const url = this.generateUrlWithParams(this.cameraCore2Urls.stopCamera, cameraId);
+    const result = await this.get(url);
+    return result.data;
+  }
 
   // ---------------------------------------- FAVORITE APIS ----------------------------------------
 
@@ -1102,18 +1108,11 @@ export class ApiService {
     let url = this.generateUrlWithParams(this.linkUrl, ccid);
     url = url + input;
     console.log(url);
-    // const result = await this.post(url, '');
     try {
       return await this.post(url, '');
     } catch (error) {
       console.log(error)
-      // setTimeout(() => {
-      // const loi = error.response.status
-      // if (loi === 500) {
       return JSON.stringify(error);
-      // }
-      // }, 300);
-
     }
   }
   // getPlayMejpegLink(ccid) {

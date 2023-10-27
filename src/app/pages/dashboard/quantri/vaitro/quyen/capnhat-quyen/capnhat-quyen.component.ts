@@ -54,15 +54,12 @@ export class CapnhatQuyenComponent implements OnInit {
 
     })
   }
-
   ngOnInit(): void {
     if (this.content.data.length === 0) {
       this.title = this.content.title;
       this.shapeTitle = this.content.shapeTitle;
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
-      // this.status = 'không hoạt động';
-      // this.quyen = 'false';
       this.quyenForm.controls.maQuyen.setValue('');
       this.quyenForm.controls.tenQuyen.setValue('');
       this.quyenForm.controls.api.setValue('');
@@ -73,9 +70,7 @@ export class CapnhatQuyenComponent implements OnInit {
       this.shapeTitle = this.content.shapeTitle;
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
-      // this.quyen = 'disabled'
       this.quyenForm.get('maQuyen').disable();
-
       this.quyenForm.controls.maQuyen.setValue(this.content.data.permissionId);
       this.quyenForm.controls.tenQuyen.setValue(this.content.data.permissionDescription);
       this.quyenForm.controls.api.setValue(this.content.data.api);
@@ -85,13 +80,11 @@ export class CapnhatQuyenComponent implements OnInit {
 
   }
   async setData() {
-
     let res: any;
     let maQuyen = this.quyenForm.controls.maQuyen.value;
     let tenQuyen = this.quyenForm.controls.tenQuyen.value;
     let api = this.quyenForm.controls.api.value;
     let kieu = this.quyenForm.controls.modelControl.value;
-
     if (!this.ser.checkIfAllControlsAreValid(this.quyenForm)) {
       this.ser.showInfo("Vui lòng kiểm tra dữ liệu đã nhập !");
       this.modal = true;
@@ -107,22 +100,17 @@ export class CapnhatQuyenComponent implements OnInit {
             this.ser.showWarn('Thêm mới không thành công; ' + res.msg);
             this.modal = true;
           }
-
         } else {
           res = await this.api.updatePermission(maQuyen, tenQuyen, api, kieu);
           if (res.code === 1) {
             this.ser.showSuccess('Cập nhật thành công!');
-            // this.modal = false;
             this._clrDialogService.close({ data: true })
-            // this.ser.transferData('InsertQuyen', true);
-
           }
           else {
             this.ser.showWarn('Cập nhật không thành công; ' + res.msg);
             this.modal = true;
           }
         }
-
       }
       catch (er) {
         this.ser.showError('Lỗi: ' + er);
@@ -134,17 +122,10 @@ export class CapnhatQuyenComponent implements OnInit {
     let s: string = '';
     if (this.selected.maQuyen == '')
       s = 'Chưa nhập mã quyền ';
-
     return s;
   }
   onChange(e) {
-    //console.log(e)
     this.modal = e;
-    // this.toggleTwo = !this.toggleTwo;
-    // if (this.toggleTwo)
-    //   this.status = 'hoạt động';
-    // else
-    //   this.status = 'không hoạt động';
   }
   decimalFilter(num: any) {
     const reg = /^-?\d*(\.\d{0,4})?$/;
@@ -152,7 +133,6 @@ export class CapnhatQuyenComponent implements OnInit {
     if (!reg.test(input) || input.length > 8) {
       num.preventDefault();
     }
-
   }
   onchkNum(num: any) {
     let input = num.target.value;
@@ -164,7 +144,6 @@ export class CapnhatQuyenComponent implements OnInit {
     }
     else
       this.err = '';
-    //  console.log(input)
   }
   decimalFilterVido(num: any) {
     const reg = /^-?\d*(\.\d{0,4})?$/;
@@ -173,22 +152,8 @@ export class CapnhatQuyenComponent implements OnInit {
       num.preventDefault();
     }
   }
-  // onchkNumVido(num: any) {
-  //   console.log(num.target.value)
-  //   let input = num.target.value;
-  //   if (input > 12) {
-  //     this.errVido = 'Số lớn hơn 12'
-  //   }
-  //   else if (input < 10 && input > 0) {
-  //     this.errVido = 'Số nhỏ hơn 10'
-  //   }
-  //   else
-  //     this.errVido = '';
-  // }
   selectOption(e) {
-    // console.log(e)
     this.selectedCode = e;
-
   }
 
 }

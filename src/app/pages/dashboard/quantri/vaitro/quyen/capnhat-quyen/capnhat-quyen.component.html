@@ -9,7 +9,8 @@
         <form clrForm [formGroup]="quyenForm" clrLayout="vertical">
             <div class="clr-row" style="height: 65px;">
                 <clr-input-container class="clr-col-12 clr-col-md-5">
-                    <label *ngIf="true">Mã quyền</label>
+                    <label *ngIf="true">Mã quyền(<span class="symbol"><clr-icon shape="star" size="6"
+                                class="is-solid"></clr-icon></span>)</label>
                     <input clrInput type="text" formControlName="maQuyen" name="maQuyen" />
                     <!-- <clr-control-helper>Nhập mã server từ 3 đến 12 ký tự</clr-control-helper> -->
                     <clr-control-error *clrIfError="'required'">Mã không để trống!</clr-control-error>
@@ -17,7 +18,8 @@
                     <clr-control-error *clrIfError="'maxlength'">Tối đa 12 ký tự!</clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-md-7">
-                    <label *ngIf="true"> Tên quyền</label>
+                    <label *ngIf="true"> Tên quyền(<span class="symbol"><clr-icon shape="star" size="6"
+                                class="is-solid"></clr-icon></span>)</label>
                     <input clrInput type="text" formControlName="tenQuyen" name="tenQuyen" />
                     <!-- <clr-control-helper>Nhập tên server</clr-control-helper> -->
                     <clr-control-error *clrIfError="'required'">Tên không để trống!</clr-control-error>
@@ -26,14 +28,16 @@
             </div>
             <div class="clr-row" style="height: 65px;">
                 <clr-input-container class="clr-col-12 clr-col-md-9">
-                    <label *ngIf="true"> API</label>
+                    <label *ngIf="true"> API(<span class="symbol"><clr-icon shape="star" size="6"
+                                class="is-solid"></clr-icon></span>)</label>
                     <input clrInput type="text" formControlName="api" name="api" />
                     <!-- <clr-control-helper>Nhập tên server</clr-control-helper> -->
                     <clr-control-error *clrIfError="'required'">API không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'maxlength'">Tối đa 60 ký tự </clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-md-3">
-                    <label for="modelControl">Kiểu</label>
+                    <label for="modelControl">Kiểu(<span class="symbol"><clr-icon shape="star" size="6"
+                                class="is-solid"></clr-icon></span>)</label>
                     <select clrInput (change)="selectOption($event.target.value)" formControlName="modelControl"
                         name="modelControl">
                         <option value="api">api</option>

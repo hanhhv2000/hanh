@@ -50,15 +50,16 @@
                             <span class="label label-info" (click)="onAdd('hls');" style="cursor: pointer"><clr-icon
                                     shape="plus-circle" class="white is-solid"></clr-icon>&nbsp;Thêm HLS</span>
                         </clr-dg-action-bar>
-                        <clr-dg-column [clrDgField]="'outputID'" class="width--numhls">
+                        <clr-dg-column class="width--numhls">
                             <ng-container>
                                 outputId
                             </ng-container>
                         </clr-dg-column>
-                        <clr-dg-column [clrDgField]="'codec'" class="width--codec">
+                        <clr-dg-column class="width--codec">
                             Codec HLS
                         </clr-dg-column>
-                        <clr-dg-placeholder>Không tìm thấy dữ liệu !</clr-dg-placeholder>
+                        <clr-dg-placeholder><Span style="font-size: 12px;">Không tìm thấy dữ
+                                liệu!</Span></clr-dg-placeholder>
                         <clr-dg-row *clrDgItems="let item of serviceHLS" [clrDgItem]="item" [clrDgSelectable]="disabled"
                             [class.highlight]="item.enable">
                             <clr-dg-action-overflow>
@@ -104,28 +105,28 @@
                                     shape="plus-circle" class="white is-solid"></clr-icon>&nbsp;Thêm File</span>
 
                         </clr-dg-action-bar>
-                        <clr-dg-column [clrDgField]="'outputID'" class="width--numhls">
+                        <clr-dg-column class="width--numhls">
                             <ng-container>
                                 OutputId
                             </ng-container>
                         </clr-dg-column>
-                        <clr-dg-column [clrDgField]="'codec'" class="width--codec">
+                        <clr-dg-column class="width--codec">
                             Codec
                         </clr-dg-column>
-                        <clr-dg-column [clrDgField]="'interval'" class="width--interval">
+                        <clr-dg-column class="width--interval">
                             Interval
                         </clr-dg-column>
-                        <clr-dg-column [clrDgField]="'rate'" class="width--rate">
+                        <clr-dg-column class="width--rate">
                             Rate
                         </clr-dg-column>
-                        <clr-dg-column [clrDgField]="'size'" class="width--size">
+                        <clr-dg-column class="width--size">
                             Size
                         </clr-dg-column>
-                        <clr-dg-column [clrDgField]="'type'" class="width--type">
+                        <clr-dg-column class="width--type">
                             Type
                         </clr-dg-column>
-                        <clr-dg-placeholder style="font-size: 11px;">Không tìm thấy dữ liệu
-                            !</clr-dg-placeholder>
+                        <clr-dg-placeholder><Span style="font-size: 12px;">Không tìm thấy dữ
+                                liệu!</Span></clr-dg-placeholder>
                         <clr-dg-row *clrDgItems="let item of serviceFile" [clrDgItem]="item">
                             <clr-dg-action-overflow>
                                 <button class="action-item" (click)="onEdit(item,'file')"
@@ -173,19 +174,19 @@
                             <span class="label label-info" (click)="onAdd('rtsp');" style="cursor: pointer"><clr-icon
                                     shape="plus-circle" class="white is-solid"></clr-icon>&nbsp;Thêm Rtsp</span>
                         </clr-dg-action-bar>
-                        <clr-dg-column [clrDgField]="'outputID'" class="width--outputrtsp">
+                        <clr-dg-column class="width--outputrtsp">
                             <ng-container>
                                 OutputId
                             </ng-container>
                         </clr-dg-column>
-                        <clr-dg-column [clrDgField]="'size'" class="width--sizertsp">
+                        <clr-dg-column class="width--sizertsp">
                             Rtsp
                         </clr-dg-column>
-                        <clr-dg-column [clrDgField]="'codec'" class="width--codecrtsp">
+                        <clr-dg-column class="width--codecrtsp">
                             Codec
                         </clr-dg-column>
-                        <clr-dg-placeholder style="font-size: 11px;">Không tìm thấy dữ liệu
-                            !</clr-dg-placeholder>
+                        <clr-dg-placeholder><Span style="font-size: 12px;">Không tìm thấy dữ
+                                liệu!</Span></clr-dg-placeholder>
                         <clr-dg-row *clrDgItems="let item of serviceRtsp" [clrDgItem]="item">
                             <clr-dg-action-overflow>
                                 <button class="action-item" (click)="onEdit(item,'rtsp')"
@@ -229,18 +230,18 @@
                             <span class="label label-info" (click)="onAdd('ws');" style="cursor: pointer"><clr-icon
                                     shape="plus-circle" class="white is-solid"></clr-icon>&nbsp;Thêm WS</span>
                         </clr-dg-action-bar>
-                        <clr-dg-column [clrDgField]="'outputID'" class="width--outputws">
+                        <clr-dg-column class="width--outputws">
                             <ng-container>
                                 OutputId
                             </ng-container>
                         </clr-dg-column>
-                        <clr-dg-column [clrDgField]="'size'" class="width--sizews">
+                        <clr-dg-column class="width--sizews">
                             Size
                         </clr-dg-column>
-                        <clr-dg-column [clrDgField]="'codec'" class="width--codecws">
+                        <clr-dg-column class="width--codecws">
                             Codec </clr-dg-column>
-                        <clr-dg-placeholder style="font-size: 11px;">Không tìm thấy dữ liệu
-                            !</clr-dg-placeholder>
+                        <clr-dg-placeholder><Span style="font-size: 12px;">Không tìm thấy dữ
+                                liệu!</Span></clr-dg-placeholder>
                         <clr-dg-row *clrDgItems="let item of serviceWs" [clrDgItem]="item">
                             <clr-dg-action-overflow>
                                 <button class="action-item" (click)="onEdit(item,'ws')"
@@ -285,19 +286,19 @@
                             <span class="label label-info" (click)="onAdd('rtmp');" style="cursor: pointer"><clr-icon
                                     shape="plus-circle" class="white is-solid"></clr-icon>&nbsp;Thêm RTMP</span>
                         </clr-dg-action-bar>
-                        <clr-dg-column [clrDgField]="'outputID'" class="width--numhls">
+                        <clr-dg-column class="width--numhls">
                             <ng-container>
                                 outputId
                             </ng-container>
                         </clr-dg-column>
-                        <clr-dg-column [clrDgField]="'size'" class="width--restream">
+                        <clr-dg-column class="width--restream">
                             Size
                         </clr-dg-column>
-                        <clr-dg-column [clrDgField]="'codec'" class="width--codecHLS">
+                        <clr-dg-column class="width--codecHLS">
                             Codec
                         </clr-dg-column>
-                        <clr-dg-placeholder style="font-size: 11px;">Không tìm thấy dữ liệu
-                            !</clr-dg-placeholder>
+                        <clr-dg-placeholder><Span style="font-size: 12px;">Không tìm thấy dữ liệu!</Span>
+                        </clr-dg-placeholder>
                         <clr-dg-row *clrDgItems="let item of serviceRtmp" [clrDgItem]="item">
                             <clr-dg-action-overflow>
                                 <button class="action-item" (click)="onEdit(item,'rtmp')"

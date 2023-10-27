@@ -100,7 +100,6 @@ export class CapnhatDonviComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // console.log(this.content)
     if (this.content.data.length === 0) {
       this.title = this.content.title;
       this.shapeTitle = this.content.shapeTitle;
@@ -112,7 +111,6 @@ export class CapnhatDonviComponent implements OnInit {
         this.parentCode.push({ Value: idx, Text: d });
         this.statusOrg = false;
       })
-
       this.donviForm.controls.donviCha.setValue(this.parentCode[0].Text);
       this.donviForm.controls.maDonVi.setValue('');
       this.donviForm.controls.tenDonVi.setValue('');
@@ -126,14 +124,12 @@ export class CapnhatDonviComponent implements OnInit {
       this.shapeTitle = this.content.shapeTitle;
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
-      // this.donvi = 'disabled';
       this.donviForm.get('maDonVi').disable();
       this.toggleTwo = this.content.data.status;
       this.status = this.toggleTwo == true ? 'Hoạt động' : 'Không hoạt động';
       this.content.prCode.forEach((d, idx) => {
         this.parentCode.push({ Value: idx, Text: d })
       });
-      // this.selectedCode = this.content.data.parentCode;
       this.donviForm.controls.donviCha.setValue(this.content.data.parentCode);
       this.donviForm.controls.maDonVi.setValue(this.content.data.orgId);
       this.donviForm.controls.tenDonVi.setValue(this.content.data.orgDescription);
@@ -166,7 +162,6 @@ export class CapnhatDonviComponent implements OnInit {
       };
       this.layerControl = L.control.layers(this.baseMaps).addTo(this.map);
     }, 100);
-    //  this.map.on
   }
   loadToolbar(t: any) {
     const lat = document.getElementById('lat') as HTMLInputElement | null;
@@ -213,7 +208,6 @@ export class CapnhatDonviComponent implements OnInit {
       var layers = e.layers;
       if (layers) {
         layers.eachLayer(function (layer) {
-          //   console.log(layer);
           if (layer._latlng) {
             lat.value = parseFloat(layer._latlng.lat).toFixed(6);
             lng.value = parseFloat(layer._latlng.lng).toFixed(6);
@@ -238,7 +232,6 @@ export class CapnhatDonviComponent implements OnInit {
   }
   async setData() {
     let parentcode = this.donviForm.controls.donviCha.value;
-    console.log(this.donviForm.controls.tinhtrang.value);
     let res: any;
     let maDonVi = this.donviForm.controls.maDonVi.value;
     let tenDonVi = this.donviForm.controls.tenDonVi.value;
@@ -338,7 +331,6 @@ export class CapnhatDonviComponent implements OnInit {
       this.errVido = '';
   }
   selectOption(e) {
-    // console.log(e)
     this.selectedCode = e;
   }
   loadMarkerOrg(data: any) {

@@ -8,27 +8,12 @@ input.clr-input {
     --text-color: rgb(131, 222, 250);
 }
 
-/* input.clr-input#ten {
-    background-color: #37474e;
-    border-radius: .2rem;
-    padding: .8rem;
-    width: 18rem;
+span.symbol {
+    color: red;
+    font-size: 10px;
+    margin-top: 3px;
 }
 
-
-
-input.clr-input#email,
-input.clr-input#sodt,
-input.clr-input#search {
-    background-color: #37474e;
-    border-radius: .2rem;
-    padding: .8rem;
-    width: 15rem;
-} */
-
-/* input[type=date] {
-    width: 15rem;
-} */
 :host::ng-deep .clr-control-container {
     max-width: 100% !important;
     width: 100% !important;

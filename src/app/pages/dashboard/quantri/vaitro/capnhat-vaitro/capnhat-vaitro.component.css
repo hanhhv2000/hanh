@@ -12,13 +12,12 @@ input.clr-input {
     width: 100% !important;
 }
 
-/* input.clr-toggle {
-    background-color: #37474e;
-    border-radius: .2rem;
-    padding: .8rem;
-    width: var(--switch-width);
-    height: var(--switch-height);
-} */
+span.symbol {
+    color: red;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
 select.clr-select {
     border-radius: .2rem;
     /* padding: .2rem; */

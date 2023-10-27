@@ -9,7 +9,7 @@
         <form clrForm [formGroup]="signUpForm" clrLayout="vertical">
             <div class="clr-row" *ngIf="rtmp">
                 <clr-input-container>
-                    <label for="codecOutWeb">Codec(<span class="symbol"><clr-icon shape="star" size="6"
+                    <label for="codecOutWeb">&nbsp;Codec(<span class="symbol"><clr-icon shape="star" size="6"
                                 class="is-solid"></clr-icon></span>)</label>
                     <select clrInput name="codecOutWeb" formControlName="codecOutWeb">
                         <option *ngFor="let item of VideoCodecs; let i = index" [value]="item.id">

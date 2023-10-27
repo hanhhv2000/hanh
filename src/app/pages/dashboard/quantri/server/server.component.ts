@@ -90,7 +90,6 @@ export class ServerComponent implements OnInit {
     this.loading = false;
   }
   rowChange(e: any, id) {
-    console.log(e, id)
     if (e) {
       this.filterClrNav();
     }
@@ -109,9 +108,7 @@ export class ServerComponent implements OnInit {
       return false;
   }
   chkUserName(q: string) {
-    //  let q = 'get_all_roles_pers';
     let str = this.data.find(x => x.username === q);
-    // console.log(str)
     if (str)
       return true;
     else
@@ -119,7 +116,6 @@ export class ServerComponent implements OnInit {
   }
   onEdit(e) {
     if (this.chkVaitroQuyen('server_update')) {
-      //   console.log(e);
       let tam = {
         title: 'Cập nhật máy chủ',
         data: e,
@@ -154,7 +150,6 @@ export class ServerComponent implements OnInit {
       this.ser.showWarn('Chưa được cấp quyền tạo mới!');
   }
   onDelete(e) {
-    //  console.log(this.checkExistCameraInServer(e.serverId));
     if (!this.checkExistCameraInServer(e.serverId)) {
       if (this.chkVaitroQuyen('server_delete')) {
         this.openDialog(XacnhanComponent, e.serverId);
@@ -167,7 +162,6 @@ export class ServerComponent implements OnInit {
   };
   checkExistCameraInServer(serverId: string) {
     let server = this.data.filter(d => d.serverId == serverId);
-    //  console.log(server);
     if (server[0].cameraList.length > 0)
       return true;
     else
@@ -195,7 +189,6 @@ export class ServerComponent implements OnInit {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(TheResult => {
       this.dialogResult = TheResult.data;
-      //  console.log(TheResult);
       if (t == CapnhatServerComponent) {
         if (this.dialogResult) {
           this.GetAllServers();
@@ -214,7 +207,6 @@ export class ServerComponent implements OnInit {
   }
   filterClrNav() {
     const clrVerticalNav1 = this.verticalNavChildren1.first.nativeElement;
-    //  console.log(clrVerticalNav1)
     const clrVerticalFilter1 = clrVerticalNav1.getElementsByTagName('clr-dg-filter');
     for (let i = 0; i < clrVerticalFilter1.length; i++) {
       const clrFilter1 = clrVerticalFilter1[i].getElementsByTagName('button')[0];
@@ -223,12 +215,6 @@ export class ServerComponent implements OnInit {
 
   }
   ngAfterViewInit() {
-    // const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
-    // const clrVerticalFilter = clrVerticalNav.getElementsByTagName('clr-dg-filter');
-    // for (let i = 0; i < clrVerticalFilter.length; i++) {
-    //   const clrFilter = clrVerticalFilter[i].getElementsByTagName('button')[0];
-    //   clrFilter.addEventListener('click', this.on_click.bind(this))
-    // }
     this.getElement()
   }
   getElement() {
@@ -258,9 +244,7 @@ export class ServerComponent implements OnInit {
   }
   onClickButton(e) {
     const a = e.target.parentElement;
-    // console.log(a)
     const dBtn0 = a.getElementsByTagName("cds-icon")[0];
-    //console.log('dBtn0', dBtn0)
     const ie = dBtn0.getAttribute('direction');
 
     if (ie == 'down') {
@@ -281,7 +265,6 @@ export class ServerComponent implements OnInit {
   on_click(e: any) {
     setTimeout(() => {
       const bodyElement = this.getBodyElement(this.elementRef.nativeElement);
-      // console.log(bodyElement);
       const tam = bodyElement.getElementsByClassName('datagrid-filter clr-popover-content ng-star-inserted');
       if (tam.length > 0) {
         const Vertical = tam[0].getElementsByTagName('input')[0];
@@ -307,7 +290,6 @@ export class ServerComponent implements OnInit {
       const res = await this.api.GetResourceServers(el.serverId);
       if (res.code === 1) {
         const tam = { id: el, data: res.data }
-        //   console.log(tam);
         this.onShowRes = JSON.stringify(tam);
       }
       else

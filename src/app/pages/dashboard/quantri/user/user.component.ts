@@ -145,7 +145,6 @@ export class UserComponent implements OnInit {
     return item.id;
   }
   getItem() {
-    console.log('here');
     return {
       test: 'test'
     };

@@ -278,7 +278,6 @@ export class CameraComponent implements OnInit {
       }
       else {
         this.ser.showWarn('Xóa không thành công camera : ' + cameraId);
-        //   console.log(res)
       }
     }
     catch (e) {
@@ -290,16 +289,13 @@ export class CameraComponent implements OnInit {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(Result => {
       this.dialogResult = Result.data;
-      //  console.log(Result)
       if (t === Camera2Component) {
         if (this.dialogResult) {
           this.GetAll_Cameras();
-          // console.log(this.dialogResult)
         }
       } else if (t == XacnhanComponent) {
         if (Result)
           this.deleteCam(s);
-        //   this.GetAllGroupCameras();
       }
     });
   }
@@ -312,15 +308,11 @@ export class CameraComponent implements OnInit {
   }
   async AssignCamera(Id: string, cam) {
     if (this.chkVaitroQuyen('assignCamerasToGroup')) {
-      //   console.log(Id, cam);
       try {
         const res = await this.api.assignCamerasToGroup(Id, cam);
         if (res.code == 1) {
           this.ser.showSuccess('Cập nhật thành công!');
-          //  setTimeout(() => {
           this.GetAllGroupCameras();
-          //   }, 500);
-          // this.ser.transferData('UpdateSuccessCamera', 'true');
         }
         else
           this.ser.showWarn('Cập nhật không thành công :' + res.msg)
@@ -330,7 +322,6 @@ export class CameraComponent implements OnInit {
       }
     }
   }
-
   ngAfterViewInit() {
     this.getElement();
   }
@@ -344,12 +335,6 @@ export class CameraComponent implements OnInit {
           const btn0 = clrRow[i].firstElementChild.getElementsByTagName("BUTTON")[0];
           const dBtn0 = btn0.getElementsByTagName("cds-icon")[0];
           dBtn0.setAttribute('title', 'Chọn');
-          // const btn1 = clrRow[i].firstElementChild.getElementsByTagName("BUTTON")[1];
-          // const dBtn1 = btn1.getElementsByTagName("cds-icon")[0];
-          // const e = dBtn1.getAttribute('direction');
-          // if (e == 'right')
-          //   dBtn1.setAttribute('title', 'Mở');
-          // btn1.addEventListener('click', this.onClickButton.bind(this));
         }
       }
     }, 1000);
@@ -359,21 +344,6 @@ export class CameraComponent implements OnInit {
       clrFilter.addEventListener('click', this.on_click.bind(this))
     }
   }
-  // onClickButton(e) {
-  //   const a = e.target.parentElement;
-  //   const dBtn0 = a.getElementsByTagName("cds-icon")[0];
-  //   const ie = dBtn0.getAttribute('direction');
-  //   if (ie == 'left') {
-  //     dBtn0.setAttribute('title', 'Đóng');
-  //     const clrVerticalNav1 = this.verticalNavChildren1.first.nativeElement;
-  //     const clrVerticalFilter1 = clrVerticalNav1.getElementsByTagName('clr-dg-filter');
-  //     for (let i = 0; i < clrVerticalFilter1.length; i++) {
-  //       const clrFilter1 = clrVerticalFilter1[i].getElementsByTagName('button')[0];
-  //       clrFilter1.addEventListener('click', this.on_click.bind(this))
-  //     }
-  //   } else
-  //     dBtn0.setAttribute('title', 'Mở');
-  // }
   on_click(e: any) {
     setTimeout(() => {
       const bodyElement = this.getBodyElement(this.elementRef.nativeElement);

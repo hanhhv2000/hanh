@@ -1,6 +1,6 @@
 import { Component, ElementRef, EventEmitter, Inject, Input, OnInit, Output, QueryList, Renderer2, ViewChildren } from '@angular/core';
 import { CLR_DIALOG_DATA } from 'clr-dialog';
-//import { Console } from 'console';
+
 import { ApiService } from 'src/app/services/api.service';
 
 @Component({
@@ -24,12 +24,10 @@ export class ChonquyenComponent implements OnInit {
   constructor(@Inject(CLR_DIALOG_DATA) public data, private api: ApiService, private elementRef: ElementRef,
     private renderer: Renderer2) {
     this.content = data.content;
-    //console.log(this.content)
   }
 
   ngOnInit(): void {
     this.refreshPer();
-    // console.log(this.content);
     setTimeout(() => {
       this.refresh_per();
     }, 300);
@@ -37,14 +35,11 @@ export class ChonquyenComponent implements OnInit {
   }
   async refreshPer() {
     const res = await this.api.getAllPermissions();
-    // console.log(res)
     if (res.code === 1) {
       this.perName = res.data;
     }
-    //  console.log(this.allPermission)
   }
   private refresh_per() {
-    // this.perName = this.content.allPermission;
     let tam = [];
     if (this.selectedPermission.length > 0) {
       this.selectedPermission.forEach(d => {
@@ -60,23 +55,18 @@ export class ChonquyenComponent implements OnInit {
       this.selected.forEach(el => {
         this.selectedPer.push({ permissionId: el.permissionId, permissionDescription: el.permissionDescription })
       });
-      // this.vaitroForm
     }
     else
       this.selected = [];
-    //  }
-    // console.log(this.selected)
   }
 
   selectionChanged(e: any) {
     this.selectedPer = [];
     e.forEach(el => {
       this.selectedPer.push({ permissionId: el.permissionId, permissionDescription: el.permissionDescription });
-
     });
     this.messageChanged.emit(this.selectedPer);
     this.len = this.selectedPer.length;
-    // console.log(this.selectedPer);
   }
   ngAfterViewInit() {
     const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
