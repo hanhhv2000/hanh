@@ -43,10 +43,7 @@ export class DonviComponent implements OnInit {
     this.ser.transferData("Admin", true);
     this.userRole = this.auth.userRoles;
     this.refresh_Org();
-    // this.ser.transferData('')
-    // this.ser.transferData('Live', true);
-    // this.receiveChangeDonvi();
-  }
+     }
   onMessageChange(e: any) {
 
   }

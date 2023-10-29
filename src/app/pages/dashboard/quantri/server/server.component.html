@@ -5,7 +5,9 @@
                 <cds-icon shape="host" size="sm" status="info" solid></cds-icon>&nbsp;quản lý máy chủ
             </span>
         </div>
-
+        <div>
+            <app-circle-progress *ngIf="showInfo" [showData]="onShowRes"> </app-circle-progress>
+        </div>
         <div class="limit-height">
             <clr-datagrid #clrVerticalNav [clrDgLoading]="loading">
                 <clr-dg-action-bar>
@@ -46,6 +48,9 @@
                         </button>
                         <button class="action-item" (click)="onDelete(item)" style="font-size:12px;color:azure">
                             <cds-icon shape="trash" status="danger"></cds-icon>&nbsp;Xóa
+                        </button>
+                        <button class="action-item" (click)="onGetResource(item)" style="font-size:12px;color:azure">
+                            <cds-icon shape="hard-drive-disks" status="info"></cds-icon>&nbsp;Tài nguyên
                         </button>
                     </clr-dg-action-overflow>
                     <clr-dg-cell class="width--id"> {{ item.serverId }} </clr-dg-cell>
@@ -133,11 +138,6 @@
                         </clr-dg-detail-body>
                     </clr-dg-row-detail>
                 </clr-dg-row>
-<<<<<<< HEAD
-              
-=======
-
->>>>>>> 25791c804a4d92af4ebc46caf824c5e4351595ef
                 <clr-dg-footer>
                     <clr-dg-pagination #pagination [clrDgPageSize]="10">
                         <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">dòng / trang</clr-dg-page-size>

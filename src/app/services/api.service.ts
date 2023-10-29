@@ -42,7 +42,8 @@ export class ApiService {
     getAllWithoutServicesStatus: '/v2/cameras/all',
     getStatus: '/v2/cameras/status',
     updateCameraV2: '/v2/cameras/{1}',
-    getHashKey: '/v2/videos/keys?serverId=Corev2'
+    getHashKey: '/v2/videos/keys?serverId=Corev2',
+    restartStream: '/v2/cameras/{1}'
     // getHashKey: '/v2/videos/keys?ccid=' '/v2/videos/keys?serverId=Corev2'
   };
 
@@ -126,6 +127,7 @@ export class ApiService {
     common: '/server',
     commonById: '/server/{1}',
     getAll: '/servers',
+    getResource: '/v2/system/info?serverId={1}'
   }
 
   private userUrls = {
@@ -363,6 +365,12 @@ export class ApiService {
   public async getHashKey() {
     // const orgId = this.auth.userInfo.orgId;
     const result = await this.get(this.cameraCore2Urls.getHashKey);
+    return result.data;
+  }
+  public async restartStream(cameraId: string) {
+    // const orgId = this.auth.userInfo.orgId;
+    const url = this.generateUrlWithParams(this.cameraCore2Urls.restartStream, cameraId);
+    const result = await this.post(url, '');
     return result.data;
   }
 
@@ -939,7 +947,12 @@ export class ApiService {
     const url = this.generateUrlWithParams(this.serverUrls.commonById, serverId);
     const result = await this.delete(url);
     return result.data;
+  }
 
+  public async GetResourceServers(serverId: string) {
+    const url = this.generateUrlWithParams(this.serverUrls.getResource, serverId);
+    const result = await this.get(url);
+    return result.data;
   }
   // ---------------------------------------- USER APIS ----------------------------------------
 

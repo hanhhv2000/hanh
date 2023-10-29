@@ -37,7 +37,7 @@ export class CamStatusManagerService {
           // console.log('--------------------------------', self.socketSystemInfo)
 
           if (event.data.data.service == 'CAMERA_STATUS') {
-            self.socketEventWithNoFilter.next(event.data.data.value);
+            self.socketEventWithNoFilter.next(event.data);
           }
           else if (event.data.data.service == 'SYSTEM') {
             self.socketSystemInfo.next({

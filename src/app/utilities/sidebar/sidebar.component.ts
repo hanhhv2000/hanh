@@ -44,7 +44,8 @@ export class SidebarComponent implements OnInit {
 
   camConfig: any = [];
 
-  constructor(private ser: ShareDataService, private api: ApiService, private toast: ToastrService, private shared: ShareDataService, private auth: AuthService) { }
+  constructor(private ser: ShareDataService, private api: ApiService, private toast: ToastrService,
+    private shared: ShareDataService, private auth: AuthService) { }
   // camUrl = this.api.APIUrl;
   ShareData: share_layoutConfigCam;
   subscription: Subscription;
@@ -90,7 +91,7 @@ export class SidebarComponent implements OnInit {
         url: '', videoID: '', videoName: '', isPlayback: false, autoPlay: false, autoRestart: false, service: 'hls',      //hls
         isPTZ: false
       }
-    //  if (api1[i].cameraDescription === 'P1_BV ND1') continue;
+      //  if (api1[i].cameraDescription === 'P1_BV ND1') continue;
 
       if (api1[i].output.hls.link !== "") {
         this.Cam_Config.url = api1[i].output.hls.link;

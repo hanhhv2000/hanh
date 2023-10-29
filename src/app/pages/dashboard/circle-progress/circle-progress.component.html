@@ -10,30 +10,31 @@
         </div>
     </div>
 </body> -->
-<div class="clr-row">
+<hr>
+<!-- <div class="clr-row">
     <div class="clr-col-lg-12 clr-col-12">
         <span class="chu"> <cds-icon shape="computer" status="info">
-            </cds-icon>&nbsp;Thông tin hệ thống </span>
+            </cds-icon>&nbsp;Thông tin tài nguyên server {{nameServer}} </span>
     </div>
 </div>
-<br>
+<br> -->
 <div class="clr-row">
     <div class="clr-col-lg-4 clr-col-12">
         <div class="card">
             <div class="card-header">
-                <span class="chu"><cds-icon shape="cpu" status="info">
-                    </cds-icon> CPU </span>
+                <span class="chu"><cds-icon shape="cpu" status="info" solid>
+                    </cds-icon>CPU-{{nameServer}} </span>
             </div>
             <div class="card-block">
                 <div class="single-chart">
                     <svg viewBox="0 0 60 60" [attr.class]="cssprop">
-                        <path class="circle-bg" d="M30 15.0845
+                        <path class="circle-bg" d="M30 10.0845
                             a 15.9155 15.9155 0 0 1 0 31.831
                             a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <path class="circle" [attr.stroke-dasharray]="strokes" d="M30 15.0845
+                        <path class="circle" [attr.stroke-dasharray]="strokes" d="M30 10.0845
                                 a 15.9155 15.9155 0 0 1 0 31.831
                                 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <text x="30" y="32.35" class="percentage">{{value}}%</text>
+                        <text x="30" y="28.35" class="percentage">{{value}}%</text>
                     </svg>
                 </div>
             </div>
@@ -51,19 +52,19 @@
     <div class="clr-col-lg-4 clr-col-12">
         <div class="card">
             <div class="card-header">
-                <label> <span class="chu"><cds-icon shape="container" status="info">
-                        </cds-icon> RAM </span></label>
+                <label> <span class="chu"><cds-icon shape="container" status="info" solid>
+                        </cds-icon>RAM-{{nameServer}}</span></label>
             </div>
             <div class="card-block">
                 <div class="single-chart">
                     <svg viewBox="0 0 60 60" [attr.class]="cssprop1">
-                        <path class="circle-bg" d="M30 15.0845
+                        <path class="circle-bg" d="M30 10.0845
                             a 15.9155 15.9155 0 0 1 0 31.831
                             a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <path class="circle" [attr.stroke-dasharray]="strokes1" d="M30 15.0845
+                        <path class="circle" [attr.stroke-dasharray]="strokes1" d="M30 10.0845
                                 a 15.9155 15.9155 0 0 1 0 31.831
                                 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <text x="30" y="32.35" class="percentage">{{value1}}%</text>
+                        <text x="30" y="28.35" class="percentage">{{value1}}%</text>
                     </svg>
                 </div>
             </div>
@@ -80,19 +81,19 @@
     <div class="clr-col-lg-4 clr-col-12">
         <div class="card">
             <div class="card-header">
-                <label> <span class="chu"><cds-icon shape="hard-disk" status="info" class="solid">
-                        </cds-icon> DISK </span></label>
+                <label> <span class="chu"><cds-icon shape="hard-disk" status="info" solid>
+                        </cds-icon>DISK-{{nameServer}}</span></label>
             </div>
             <div class="card-block">
                 <div class="single-chart">
                     <svg viewBox="0 0 60 60" [attr.class]="cssprop2">
-                        <path class="circle-bg" d="M30 15.0845
+                        <path class="circle-bg" d="M30 10.0845
                             a 15.9155 15.9155 0 0 1 0 31.831
                             a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <path class="circle" [attr.stroke-dasharray]="strokes2" d="M30 15.0845
+                        <path class="circle" [attr.stroke-dasharray]="strokes2" d="M30 10.0845
                                 a 15.9155 15.9155 0 0 1 0 31.831
                                 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <text x="30" y="32.35" class="percentage">{{value2}}%</text>
+                        <text x="30" y="28.35" class="percentage">{{value2}}%</text>
                     </svg>
                 </div>
             </div>
