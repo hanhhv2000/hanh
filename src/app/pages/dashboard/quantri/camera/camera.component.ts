@@ -51,10 +51,8 @@ export class CameraComponent implements OnInit {
   }
   async GetAllCameras() {
     this.cameraName = [];
-    // if()
     try {
       const res = await this.api.getAllCameras(false);
-      //  console.log(res.data);
       if (res.code == 1) {
         this.cameraList = res.data
         res.data.forEach(d => {
@@ -87,7 +85,6 @@ export class CameraComponent implements OnInit {
             this.cameraName.push(tam);
           });
         });
-        // console.log(this.cameraName);
       }
     } catch (e) {
       this.ser.showError(e);
@@ -96,16 +93,11 @@ export class CameraComponent implements OnInit {
   }
   async GetAll_Cameras() {
     this.cameraName = [];
-    //  let s =[];
-    // if()
     try {
       const res = await this.api.getAll_Cameras();
-      //  console.log(res);
       if (res.code == 1) {
         let tam = res.data.filter(cam => cam.serverId == 'Corev2')
-        //   console.log(tam);
         tam.forEach(d => {
-          // console.log('tam', d);
           let input: any = [];
           d.profileList.forEach(iput => {
 
@@ -114,7 +106,6 @@ export class CameraComponent implements OnInit {
               rtsp: iput.RTSP,
               codec: iput.SourceCodec,
               note: JSON.parse(iput.Note),
-              // }, 10),
               profileID: iput.ProfileID,
               output: iput.output
             });
@@ -136,14 +127,12 @@ export class CameraComponent implements OnInit {
             groupId: d.camGroupId,
             groupCamName: d.groupCamName,
             tag: d.Tag,
-            // output: output,
             input: input,
             run_status: d.run_status,
             status: d.status
           }
           this.cameraName.push(tam);
         });
-        // console.log('cameraName', this.cameraName);
       }
     } catch (e) {
       this.ser.showError(e);
@@ -157,42 +146,28 @@ export class CameraComponent implements OnInit {
       if (res.code == 1) {
         this.groupCamera = res.data
       }
-      //  console.log(this.groupCamera)
     }
   }
 
   onCreateArr(myarr: any) {
-    // console.log(myarr)
     let arrTam: any = [];
     let r = myarr.map(p => p.camGroupId);
     let unq = [...new Set(r)];
-    //  console.log(unq)
     unq.forEach(d => {
       let arr = myarr.filter((obj) => {
         return obj.camGroupId === d;
       });
-      // console.log(arr)
       var groups = arr.reduce((obj, item, index) => {
-        //  console.log(item.roleId, item.name);
         obj[item.camGroupId] = obj[item.camGroupId] || [];
         obj[item.camGroupId].push({ idx: index + 1, cameraId: item.cameraId, cameraDescription: item.cameraDescription });
-        //obj[item.roleDescription]
-        //   console.log(obj);
         return obj;
       }, {});
-      //console.log(groups);
       var myArray = Object.keys(groups).map(function (key) {
         return { camGroupId: key, cameraId: groups[key] };
       });
-
-
       Object.assign(myArray[0], { cameraDescription: arr[0].cameraDescription });
-      //   console.log(myArray);
-      //this.dataRoles = [...arrTam, ...myArray];
       arrTam = arrTam.concat(myArray);
     })
-
-    // console.log(arrTam);
     return arrTam;
 
   }
@@ -210,10 +185,7 @@ export class CameraComponent implements OnInit {
           }
           this.groupCamera.push(r);
         }
-        //     this.data = this.onCreateArr(unq);
-
       }
-      //  console.log(this.groupCamera)
     }
     else {
       this.ser.showWarn('Chưa được cấp quyền!');
@@ -235,12 +207,9 @@ export class CameraComponent implements OnInit {
   }
   async getServer() {
     this.server = [];
-    // if (this.chkVaitroQuyen('camgroup_getall')) {
     const res = await this.api.getAllServers();
     if (res.code == 1) {
       this.server = res.data;
-      //let tam: any = res.data;
-      // console.log(this.data);
     }
   }
   chkVaitroQuyen(q: string) {
@@ -252,9 +221,7 @@ export class CameraComponent implements OnInit {
   }
 
   onEdit(e) {
-    //let core = this.globalApp.coreVer;
     if (this.chkVaitroQuyen('cam_update')) {
-      // console.log(e);
       let tam = {
         title: 'Cập nhật camera',
         data: e,
@@ -311,7 +278,6 @@ export class CameraComponent implements OnInit {
       }
       else {
         this.ser.showWarn('Xóa không thành công camera : ' + cameraId);
-        //   console.log(res)
       }
     }
     catch (e) {
@@ -323,16 +289,13 @@ export class CameraComponent implements OnInit {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(Result => {
       this.dialogResult = Result.data;
-      //  console.log(Result)
       if (t === Camera2Component) {
         if (this.dialogResult) {
           this.GetAll_Cameras();
-          // console.log(this.dialogResult)
         }
       } else if (t == XacnhanComponent) {
         if (Result)
           this.deleteCam(s);
-        //   this.GetAllGroupCameras();
       }
     });
   }
@@ -345,15 +308,11 @@ export class CameraComponent implements OnInit {
   }
   async AssignCamera(Id: string, cam) {
     if (this.chkVaitroQuyen('assignCamerasToGroup')) {
-      //   console.log(Id, cam);
       try {
         const res = await this.api.assignCamerasToGroup(Id, cam);
         if (res.code == 1) {
           this.ser.showSuccess('Cập nhật thành công!');
-          //  setTimeout(() => {
           this.GetAllGroupCameras();
-          //   }, 500);
-          // this.ser.transferData('UpdateSuccessCamera', 'true');
         }
         else
           this.ser.showWarn('Cập nhật không thành công :' + res.msg)
@@ -363,18 +322,27 @@ export class CameraComponent implements OnInit {
       }
     }
   }
-
   ngAfterViewInit() {
-    // let tam: any;
-    this.columns.forEach(column => column.filterValue = "");
-    const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
+    this.getElement();
+  }
+  getElement() {
+    let clrRow: any;
+    let clrVerticalNav = this.verticalNavChildren.first.nativeElement;
+    setTimeout(() => {
+      clrRow = clrVerticalNav.getElementsByTagName('clr-dg-row');
+      if (clrRow.length > 0) {
+        for (let i = 0; i < clrRow.length; i++) {
+          const btn0 = clrRow[i].firstElementChild.getElementsByTagName("BUTTON")[0];
+          const dBtn0 = btn0.getElementsByTagName("cds-icon")[0];
+          dBtn0.setAttribute('title', 'Chọn');
+        }
+      }
+    }, 1000);
     const clrVerticalFilter = clrVerticalNav.getElementsByTagName('clr-dg-filter');
     for (let i = 0; i < clrVerticalFilter.length; i++) {
       const clrFilter = clrVerticalFilter[i].getElementsByTagName('button')[0];
       clrFilter.addEventListener('click', this.on_click.bind(this))
     }
-
-
   }
   on_click(e: any) {
     setTimeout(() => {
@@ -391,7 +359,6 @@ export class CameraComponent implements OnInit {
     //make sure you inject Render2 inside constructor.
     return this.renderer.parentNode(node);
   }
-
   getBodyElement(element) {
     let currentElement = element;
     // below can be optimised to have single `getParentNode` method call.
@@ -401,7 +368,6 @@ export class CameraComponent implements OnInit {
     return currentElement
   }
   async onRestart(el) {
-    console.log(el);
     if (el.status !== '2') {
       try {
         const res = await this.api.restartStream(el.cameraId);

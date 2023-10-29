@@ -1,18 +1,12 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject, OnInit, ViewChild } from '@angular/core';
 import { ClrDialogService, CLR_DIALOG_DATA, ClrDialogRef } from 'clr-dialog';
-// import { ToastrService } from 'ngx-toastr';
 import { ApiService } from 'src/app/services/api.service';
 import { ChonVaitroComponent } from '../chon-vaitro/chon-vaitro.component';
-// import { registerLocaleData } from '@angular/common';
 import { isDate } from 'moment';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ShareDataService } from 'src/app/pages/share-data.service';
-// import * as moment from 'moment';
-// import localeFr from '@angular/common/locales/fr';
-// import localEn from '@angular/common/locales/en';
-// import localVi from '@angular/common/locales/vi';
-// //registerLocaleData(localeFr);
-// registerLocaleData(localVi);
+import { ClrForm } from '@clr/angular';
+
 enum ColorClass {
   on = 'status-on',
   off = 'status-off',
@@ -25,6 +19,7 @@ enum ColorClass {
 })
 
 export class VaitroUserComponent implements OnInit {
+  @ViewChild(ClrForm, { static: false }) clrForm: ClrForm;
   content: any;
   title = 'Cập nhật đơn vị';
   shapeTitle: string
@@ -69,46 +64,38 @@ export class VaitroUserComponent implements OnInit {
       ngaysinh: ['', []],
 
       sodt: ['', [
-        // Validators.required,
-        Validators.min(99999999),
-        Validators.max(19999999999),
-        // Validators.pattern('^((\\+91-?)|0)?[0-9]{10}$'),
-        // passwordMatchValidator('password')
+        // Validators.min(99999999),
+        Validators.maxLength(10),
+        // Validators.pattern('(0)(32|33|34|35|36|37|38|39|52|56|58|59|70|76|78|79|81|82|83|84|85|87|86|90|91|92|93|94|96|97|98|99)\\d{7}')
+        // Validators.pattern(new RegExp('[0-9]{12}'))
+        Validators.pattern('^(0)(32|33|34|35|36|37|38|39|52|56|58|59|70|76|78|79|81|82|83|84|85|87|86|90|91|92|93|94|96|97|98|99)\\d{7}$')
       ]],
       email: ['', [
-        // Validators.required,
-        // Validators.minLength(4),
         Validators.maxLength(32),
         Validators.pattern('^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+.[a-zA-Z0-9-.]+$'),
-
-        // passwordMatchValidator('password')
       ]],
-      selectedDonvi: ['', [
-
+      selectedDonvi: ['', [Validators.required,
       ]],
       tinhtrang: ['', []],
     })
   }
 
   ngOnInit(): void {
-
     this.refresh_Org();
     this.GetInfo();
   }
   async refresh_Org() {
     const res = await this.api.getAllOrganizations();
-    // console.log(res);
     this.don_vi = res.data;
   }
   GetInfo() {
-    // console.log(this.content);
     if (this.content.data.length === 0) {
       this.title = this.content.title;
       this.shapeTitle = this.content.shapeTitle;
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
       this.userForm.controls.tinhtrang.setValue(true);
-      this.tinhtrang = this.userForm.controls.tinhtrang.value == true ? 'mở' : 'khóa';
+      this.tinhtrang = this.userForm.controls.tinhtrang.value == true ? 'Mở' : 'Khóa';
 
     } else {
       this.chonVaitro = false;
@@ -122,8 +109,7 @@ export class VaitroUserComponent implements OnInit {
       this.userForm.controls.tenUser.setValue(this.content.data.name);
       this.userForm.controls.email.setValue(this.content.data.email);
       this.userForm.controls.tinhtrang.setValue(this.content.data.status);
-      this.tinhtrang = this.content.data.status ? 'mở' : 'khóa';
-      // this.quyen = true;
+      this.tinhtrang = this.content.data.status ? 'Mở' : 'Khóa';
       this.refresh_Org().then(ax => {
         this.userForm.controls.selectedDonvi.setValue(this.content.data.orgId);
       });
@@ -138,9 +124,7 @@ export class VaitroUserComponent implements OnInit {
   }
   async setData() {
     let res: any;
-    // console.log(this.selectVaitroUser, this.selectedVaitro);
     let vaitroUser: any = [];
-    //  let is = this.options === 1 ? true : false;
     if (this.selectedVaitro.length > 0) {
       this.selectedVaitro.forEach(d => {
         vaitroUser.push(d.roleId)
@@ -157,15 +141,24 @@ export class VaitroUserComponent implements OnInit {
     let donvi: string = this.userForm.controls.selectedDonvi.value;
     let vaitro: string[] = vaitroUser;
     let ngaysinh: string = this.userForm.controls.ngaysinh.value;
-    let tinhtrang: string = this.userForm.controls.tinhtrang.value ? 'mở' : 'khóa';
+    let tinhtrang: string = this.userForm.controls.tinhtrang.value ? 'mở' : 'đóng';
     console.log(user, ten, sodt, email, donvi, vaitro, ngaysinh, tinhtrang);
     try {
-      if (!this.ser.checkIfAllControlsAreValid(this.userForm)) {
-        this.ser.showInfo("Vui lòng kiểm tra dữ liệu đã nhập !");
-        this.modal = true;
+      const controls = this.userForm.controls;
+      this.clrForm.markAsTouched();
+      if (this.userForm.invalid) {
+        Object.keys(controls).forEach((controlName) =>
+          controls[controlName].markAsTouched()
+        );
+        this.ser.showInfo("Kiểm tra dữ liệu nhập !");
+        return false;
+        // }
+
+        // if (!this.ser.checkIfAllControlsAreValid(this.userForm)) {
+        //   this.ser.showInfo("Vui lòng kiểm tra dữ liệu đã nhập !");
+        //   this.modal = true;
       } else {
         res = await this.api.createOrUpdateUser(user, ten, sodt, email, donvi, vaitro, ngaysinh, '', tinhtrang);
-        //  console.log(res)
         if (res.code === 1) {
           if (this.title == 'Thêm mới người dùng') {
             this.ser.showSuccess('Thêm mới thành công!');
@@ -206,10 +199,7 @@ export class VaitroUserComponent implements OnInit {
       return false;
   }
   formatDateToDate(dat) {
-    //if(dat)
     let d = dat.split("/");
-
-    //let formattedDate = d[2] + '/' + d[1] + '/' + d[0];
     return new Date(d[1] + '/' + d[0] + '/' + d[2]);
   }
   formatDate(date): string {
@@ -240,9 +230,7 @@ export class VaitroUserComponent implements OnInit {
       event.preventDefault();
     }
   }
-
   selectOption(e) {
-    // console.log(e)
     this.selected.tinhtrang = e;
 
   }
@@ -267,11 +255,9 @@ export class VaitroUserComponent implements OnInit {
     });
   }
   openDialog(t: any, s: any) {
-    // console.log(this.selected.permission);
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(result => {
       this.dialogResult = result;
-      //  console.log(result);
       if (t == ChonVaitroComponent) {
         if (this.dialogResult.length > 0)
           this.selectedRole = this.dialogResult;
@@ -279,45 +265,42 @@ export class VaitroUserComponent implements OnInit {
           this.selectedRole = [];
         this.getColorClass();
       }
-
     });
   }
-
   async refresh_roles() {
     const res = await this.api.getAllRoles(false);
-    // console.log(res)
     if (res.code === 1) {
       this.allRoles = res.data;
-
     }
-    //  console.log(this.allRoles)
   }
   getColorClass() {
     if (this.selectedRole.length > 0) {
-      // console.log('aaa');
       return ColorClass.on;
     }
     else {
-      //  console.log('bbb');
       return ColorClass.off;
     }
   }
   onChange(e) {
-    // console.log(e, this.toggleTwo)
     this.toggleTwo = !this.toggleTwo;
-    this.tinhtrang = this.toggleTwo == true ? 'mở' : 'khóa';
+    this.tinhtrang = this.toggleTwo == true ? 'Mở' : 'Khóa';
   }
   onChonVaitro(e) {
     if (e.length > 0) {
       this.selectedVaitro = e;
     } else
       this.selectedVaitro = [];
-
     this.chonVaitro = this.selectedVaitro.length > 0 ? true : false;
-    //console.log(e);
   }
   onChangeX(e) {
     this.modal = e;
   }
+  _keyPress(event: any) {
+    const pattern = /[0-9]/;
+    let inputChar = String.fromCharCode(event.charCode);
+    if (!pattern.test(inputChar)) {
+        event.preventDefault();
 
+    }
+}
 }

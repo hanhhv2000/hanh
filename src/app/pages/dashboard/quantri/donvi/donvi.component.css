@@ -62,11 +62,11 @@ clr-datagrid {
 }
 
 .width--status {
-    width: 5% !important;
-    min-width: 5%;
-    text-align: center !important;
-    margin-left: 35px;
-    padding-bottom: 0px;
+    width: 4rem !important;
+    padding-left: 40px;
+    /* min-width: 10%; */
+    /* text-align: center !important; */
+
 }
 
 .width--createdOn {
@@ -74,14 +74,3 @@ clr-datagrid {
     min-width: 10%;
     font-size: 11px !important;
 }
-
-/* span>cds-icon {
-    fill: aliceblue;
-} */
-
-/* input.clr-input {
-    background-color: #37474e;
-    border-radius: .2rem;
-    padding: .8rem;
-    width: 15rem;
-} */

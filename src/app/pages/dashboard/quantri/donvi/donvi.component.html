@@ -19,10 +19,23 @@
                 <clr-dg-column [clrDgField]="'orgDescription'" class="width--tendv">Tên đơn vị</clr-dg-column>
                 <clr-dg-column [clrDgField]="'parentCode'" class="width--dvcha">Đơn vị cha</clr-dg-column>
                 <clr-dg-column [clrDgField]="'address'" class="width--addr">Địa chỉ</clr-dg-column>
-                <clr-dg-column [clrDgField]="'lng'" class="width--kinhdo">Kinh độ</clr-dg-column>
-                <clr-dg-column [clrDgField]="'lat'" class="width--vido">Vĩ độ</clr-dg-column>
-                <clr-dg-column [clrDgField]="'status'" class="width--tus">Trạng thái</clr-dg-column>
-                <clr-dg-column [clrDgField]="'createdOn'" class="width--createdOn">Ngày tạo</clr-dg-column>
+                <clr-dg-column class="width--kinhdo">Kinh độ</clr-dg-column>
+                <clr-dg-column class="width--vido">Vĩ độ</clr-dg-column>
+                <clr-dg-column class="width--tus">Trạng thái
+                    <clr-dg-filter [clrDgFilter]="status">
+                        <clr-checkbox-wrapper>
+                            <input type="checkbox" clrCheckbox value="true" name="options"
+                                (change)="toggleSelection($event)" />
+                            <label>Hoạt động</label>
+                        </clr-checkbox-wrapper>
+                        <clr-checkbox-wrapper>
+                            <input type="checkbox" clrCheckbox value="false" name="options"
+                                (change)="toggleSelection($event)" />
+                            <label>Không hoạt động</label>
+                        </clr-checkbox-wrapper>
+                    </clr-dg-filter>
+                </clr-dg-column>
+                <clr-dg-column class="width--createdOn">Ngày tạo</clr-dg-column>
                 <clr-dg-placeholder>Không tìm thấy dữ liệu đơn vị !</clr-dg-placeholder>
                 <clr-dg-row *clrDgItems="let item of orgName" [clrDgItem]="item">
                     <clr-dg-action-overflow>
@@ -39,7 +52,7 @@
                     <clr-dg-cell class="width--addr">{{item.address}}</clr-dg-cell>
                     <clr-dg-cell class="width--kinhdo">{{item.lng}}</clr-dg-cell>
                     <clr-dg-cell class="width--vido">{{item.lat}}</clr-dg-cell>
-                    <clr-dg-cell class="width--status">
+                    <clr-dg-cell class="width--status" style="text-align: center;">
                         <input type="checkbox" name="options" clrCheckbox [(ngModel)]="item.status"
                             class='switch notoggle' disabled />
                     </clr-dg-cell>

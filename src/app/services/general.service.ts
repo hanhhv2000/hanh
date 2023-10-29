@@ -21,4 +21,11 @@ export class GeneralService {
     return true;
   }
 
+  getSendMjpegLink(ccid, input) {
+    return `http://localhost:1111/send_mjpeg/${ccid}/@@@${input}`
+  }
+  getPlayMejpegLink(ccid) {
+    return `http://localhost:1111/get_mjpeg/${ccid}`
+  }
+
 }

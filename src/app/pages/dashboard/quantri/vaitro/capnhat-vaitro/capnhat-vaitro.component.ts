@@ -45,23 +45,18 @@ export class CapnhatVaitroComponent implements OnInit {
       ]],
       tenVaitro: ['', [
         Validators.required,
-        // Validators.minLength(3),
         Validators.maxLength(45)
       ]],
 
     })
-
   }
 
   ngOnInit(): void {
-    // console.log(this.content);
     if (this.content.data.length === 0) {
       this.title = this.content.title;
       this.shapeTitle = this.content.shapeTitle;
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
-      // this.status = 'không hoạt động';
-      // this.quyen = 'false';
       this.vaitroForm.controls.maVaitro.setValue('');
       this.vaitroForm.controls.tenVaitro.setValue('');
       this.selectedPer = [];
@@ -72,7 +67,6 @@ export class CapnhatVaitroComponent implements OnInit {
       this.shapeTitle = this.content.shapeTitle;
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
-      // this.quyen = 'disabled';
       this.vaitroForm.get('maVaitro').disable();
       this.vaitroForm.controls.maVaitro.setValue(this.content.data.roleId);
       this.vaitroForm.controls.tenVaitro.setValue(this.content.data.roleDescription);
@@ -86,7 +80,6 @@ export class CapnhatVaitroComponent implements OnInit {
     let ma = this.vaitroForm.controls.maVaitro.value;
     let ten = this.vaitroForm.controls.tenVaitro.value;
     let selected_Per: any = [];
-    // let str = this.onchkData();
 
     if (!this.ser.checkIfAllControlsAreValid(this.vaitroForm)) {
       this.ser.showInfo("Vui lòng kiểm tra dữ liệu đã nhập !");
@@ -102,22 +95,14 @@ export class CapnhatVaitroComponent implements OnInit {
           selected_Per.push(d.permissionId);
         });
       }
-      //  console.log(ma, ten, selected_Per);
       try {
         res = await this.api.createRole(ma, ten, true, selected_Per);
-        // console.log(res)
         if (res.code === 1) {
           if (this.title == 'Thêm mới vai trò') {
-            // this.TheResult.push('true');
             this.ser.showSuccess('Thêm mới thành công!');
-            // this.modal = false;
-            //  this.ser.transferData('InsertVaitro', true);
             this._clrDialogService.close({ data: true });
           } else {
-            // this.TheResult.push('true');
             this.ser.showSuccess('Cập nhật thành công!');
-            //this.modal = false;
-            // this.ser.transferData('InsertVaitro', true);
             this._clrDialogService.close({ data: true });
           }
         } else {
@@ -130,8 +115,6 @@ export class CapnhatVaitroComponent implements OnInit {
         this.modal = true;
       }
     }
-    // else
-    //   this.ser.showWarn(str);
   }
   private onchkData() {
     let s: string = '';
@@ -149,13 +132,11 @@ export class CapnhatVaitroComponent implements OnInit {
   }
 
   selectOption(e) {
-    // console.log(e)
     this.options = e;
   }
 
   async refresh_per() {
     const res = await this.api.getAllPermissions();
-    // console.log(res)
     if (res.code === 1) {
       this.allPermission = res.data;
     }
@@ -164,7 +145,6 @@ export class CapnhatVaitroComponent implements OnInit {
     this.modal = e;
   }
   onChange(e) {
-    // console.log(e);
     this.selectedpermission = [];
     this.quyenSelected = false;
     if (e.length > 0) {
@@ -172,9 +152,5 @@ export class CapnhatVaitroComponent implements OnInit {
     } else
       this.selectedpermission = [];
     this.quyenSelected = this.selectedpermission.length > 0 ? true : false;
-    // console.log(e, this.selectedpermission);
   }
-
-  // }
-
 }

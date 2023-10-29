@@ -7,6 +7,7 @@ import { share_layoutConfigCam } from '../../share-data';
 import { ClrDialogService } from 'clr-dialog';
 import { MapComponent } from '../dialogs/map/map.component';
 import { AppConfigService } from 'src/app/services/app-config.service';
+import { CamStatusManagerService } from 'src/app/services/cam-status-manager.service';
 declare var L: any;
 @Component({
   selector: 'app-bando',
@@ -95,7 +96,8 @@ export class BandoComponent implements OnInit {
   constructor(private api: ApiService, private ser: ShareDataService,
     private auth: AuthService,
     private _clrDialogService: ClrDialogService,
-    private globalApp: AppConfigService) { }
+    // private globalApp: AppConfigService,
+    private cameraStatus: CamStatusManagerService) { }
 
   ngOnInit(): void {
     this.loadBanDo();
@@ -107,6 +109,7 @@ export class BandoComponent implements OnInit {
     this.opts = 'option1';
     this.selectedOption = true;
     this.ser.transferData('Bando', true);
+    this.getSocket();
   }
   loadBanDo() {
     setTimeout(() => {
@@ -121,6 +124,23 @@ export class BandoComponent implements OnInit {
       this.layerControl = L.control.layers(this.baseMaps).addTo(this.map);
     }, 100);
     //  this.map.on
+  }
+  getSocket() {
+    this.cameraStatus.socketEventWithNoFilter.subscribe((x: any) => {
+      setTimeout(() => {
+        const tam = JSON.stringify(x.data);
+        const streamT = JSON.parse(tam);
+        console.log('st', streamT)
+        if (tam) {
+          // this.cameraGroups.forEach(c => {
+          this.cameraName.forEach(d => {
+            if (d.cameraId == streamT.value.ccid) {
+              d.run_status = streamT.value.run_status;
+            }
+          })
+        }
+      }, 200);
+    });
   }
   async getAllOrg() {
     this.orgList = [];
@@ -442,7 +462,6 @@ export class BandoComponent implements OnInit {
   }
   conDeSelect(file: any, e) {
     try {
-
       //    console.log('test :', e);
     } catch (e) {
       console.log(e.message)

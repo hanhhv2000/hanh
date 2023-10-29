@@ -28,14 +28,14 @@
 
         </clr-dg-row>
         <!--<ng-template *ngIf="true" [(clrIfDetail)]="state" let-a (clrIfDetailChange)="onDetailOpen($event)">-->
-        <clr-dg-detail *clrIfDetail="let detail">
+        <clr-dg-detail *clrIfDetail="let detail" (clrIfDetailChange)="onDetailOpen($event)">
             <clr-dg-detail-header> Tên vai trò:&nbsp; {{ detail.roleDescription }} &nbsp; ( {{
                 detail.permissionId.length }}
                 )
             </clr-dg-detail-header>
             <clr-dg-detail-body>
                 <div class="limit-height">
-                    <clr-datagrid>
+                    <clr-datagrid #clrVerticalNav1>
                         <!-- <clr-dg-column [clrDgField]="'idx'" class="width--madv">STT</clr-dg-column> -->
                         <clr-dg-column [clrDgField]="'permissionId'" class="width--tendv">Mã quyền</clr-dg-column>
                         <clr-dg-column [clrDgField]="'permissionDescription'" class="width--dvcha">Tên quyền

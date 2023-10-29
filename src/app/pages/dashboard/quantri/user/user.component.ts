@@ -15,6 +15,7 @@ import { VaitroUserComponent } from './vaitro-user/vaitro-user.component';
 })
 export class UserComponent implements OnInit {
   @ViewChildren('clrVerticalNav', { read: ElementRef }) verticalNavChildren!: QueryList<ElementRef>;
+  @ViewChildren('clrVerticalNav1', { read: ElementRef }) verticalNavChildren1!: QueryList<ElementRef>;
   state: any = null;
   name = 'Angular';
   default = true;
@@ -29,6 +30,9 @@ export class UserComponent implements OnInit {
   userToName: any;
   subscription: Subscription;
   loading: boolean = true;
+  tam: any = [];
+  userTam: any = [];
+  status: boolean;
 
   constructor(private auth: AuthService, private ser: ShareDataService,
     private api: ApiService, private _clrDialogService: ClrDialogService,
@@ -43,14 +47,12 @@ export class UserComponent implements OnInit {
   }
   receiveChangeUser() {
     this.subscription = this.ser.subscribe('InsertUser', d => {
-      // console.log(d)
       if (d) {
         this.refreshUsers();
       }
     })
   }
   chkVaitroQuyen(q: string) {
-    //  let q = 'get_all_roles_pers';
     let str = this.userRole.find(x => x.permissionId === q);
     if (str)
       return true;
@@ -58,9 +60,7 @@ export class UserComponent implements OnInit {
       return false;
   }
   chkUserName(q: string) {
-    //  let q = 'get_all_roles_pers';
     let str = this.data.find(x => x.username === q);
-    // console.log(str)
     if (str)
       return true;
     else
@@ -69,16 +69,13 @@ export class UserComponent implements OnInit {
   async refreshUsers() {
     if (this.chkVaitroQuyen('user_select_multiple')) {
       const res = await this.api.getAllUsers(false);
-      console.log(res.data)
       if (res.code == 1) {
-        // this.data = res.data;
         let unq: any = [] = res.data;
         for (let i = 0; i < unq.length; i++) {
           if (unq[i].status === 'mở' || unq[i].status === true)
             unq[i].status = true;
           else
             unq[i].status = false;
-          //   console.log(unq[i])
           await this.refreshGetUserName(unq[i].username);
           let r = this.userToName.rolePermissions.map(p => p.roleId);
           let t = [...new Set(r)];
@@ -89,12 +86,9 @@ export class UserComponent implements OnInit {
             mang.push({ roleId: t[j], roleDescription: ar[j] });
           }
           Object.assign(unq[i], { roleId: mang });
-          //})
-          //      console.log(unq[i]);
         }
-
         this.data = unq;
-        // console.log(unq);
+        this.userTam = unq;
       }
     }
     else {
@@ -106,61 +100,43 @@ export class UserComponent implements OnInit {
   async refreshGetUserName(username: string) {
     try {
       const res = await this.api.getUserByUsername(username);
-      console.log(res)
       if (res.code == 1) {
         this.userToName = res.data;
       }
-      //  console.log(this.userToName);
     }
     catch (e) {
       this.ser.showError(e);
-
     }
   }
   loadData() {
     this.data = this.onCreateArr(this.userRole);
   }
   onCreateArr(myarr: any) {
-    // console.log(myarr)
     let arrTam: any = [];
     let r = myarr.map(p => p.username);
     let unq = [...new Set(r)];
-    //  console.log(unq)
     unq.forEach(d => {
       let arr = myarr.filter((obj) => {
         return obj.username === d;
       });
-      //   console.log(arr)
       var groups = arr.reduce((obj, item, index) => {
-        //  console.log(item.roleId, item.name);
         obj[item.username] = obj[item.username] || [];
         obj[item.username].push({ idx: index + 1, roleId: item.roleId, roleDescription: item.roleDescription });
-        //obj[item.roleDescription]
-        //   console.log(obj);
         return obj;
       }, {});
-      //console.log(groups);
       var myArray = Object.keys(groups).map(function (key) {
         return { username: key, roleId: groups[key] };
       });
-
-
       Object.assign(myArray[0], { name: arr[0].name }, { email: arr[0].email }, { phoneNumber: arr[0].phoneNumber },
         { birthday: arr[0].birthday }, { orgId: arr[0].orgId }, { status: arr[0].status === 'mở' ? true : false });
-      //   console.log(myArray);
-      //this.dataRoles = [...arrTam, ...myArray];
       arrTam = arrTam.concat(myArray);
     })
-
-    // console.log(arrTam);
     return arrTam;
 
   }
-
   clearData() {
     this.data = [];
   }
-
   loadNewData() {
     this.loadData();
   }
@@ -169,7 +145,6 @@ export class UserComponent implements OnInit {
     return item.id;
   }
   getItem() {
-    console.log('here');
     return {
       test: 'test'
     };
@@ -239,7 +214,6 @@ export class UserComponent implements OnInit {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(TheResult => {
       this.dialogResult = TheResult.data;
-      //  console.log(TheResult)
       if (t == VaitroUserComponent) {
         if (this.dialogResult) {
           this.refresh_Role();
@@ -265,14 +239,50 @@ export class UserComponent implements OnInit {
     }
   }
   ngAfterViewInit() {
-    const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
+    this.getElement();
+  }
+  getElement() {
+    let clrRow: any;
+    let clrVerticalNav = this.verticalNavChildren.first.nativeElement;
+    setTimeout(() => {
+      clrRow = clrVerticalNav.getElementsByTagName('clr-dg-row');
+      if (clrRow.length > 0) {
+        for (let i = 0; i < clrRow.length; i++) {
+          const btn0 = clrRow[i].firstElementChild.getElementsByTagName("BUTTON")[0];
+          const dBtn0 = btn0.getElementsByTagName("cds-icon")[0];
+          dBtn0.setAttribute('title', 'Chọn');
+          const btn1 = clrRow[i].firstElementChild.getElementsByTagName("BUTTON")[1];
+          const dBtn1 = btn1.getElementsByTagName("cds-icon")[0];
+          const e = dBtn1.getAttribute('direction');
+          if (e == 'right')
+            dBtn1.setAttribute('title', 'Mở');
+          btn1.addEventListener('click', this.onClickButton.bind(this));
+        }
+      }
+    }, 2000);
     const clrVerticalFilter = clrVerticalNav.getElementsByTagName('clr-dg-filter');
     for (let i = 0; i < clrVerticalFilter.length; i++) {
       const clrFilter = clrVerticalFilter[i].getElementsByTagName('button')[0];
       clrFilter.addEventListener('click', this.on_click.bind(this))
     }
   }
+  onClickButton(e) {
+    const a = e.target.parentElement;
+    const dBtn0 = a.getElementsByTagName("cds-icon")[0];
+    const ie = dBtn0.getAttribute('direction');
+    if (ie == 'left') {
+      dBtn0.setAttribute('title', 'Đóng');
+      const clrVerticalNav1 = this.verticalNavChildren1.first.nativeElement;
+      const clrVerticalFilter1 = clrVerticalNav1.getElementsByTagName('clr-dg-filter');
+      for (let i = 0; i < clrVerticalFilter1.length; i++) {
+        const clrFilter1 = clrVerticalFilter1[i].getElementsByTagName('button')[0];
+        clrFilter1.addEventListener('click', this.on_click.bind(this))
+      }
+    } else
+      dBtn0.setAttribute('title', 'Mở');
+  }
   on_click(e: any) {
+    // console.log(e)
     setTimeout(() => {
       const bodyElement = this.getBodyElement(this.elementRef.nativeElement);
       const tam = bodyElement.getElementsByClassName('datagrid-filter clr-popover-content ng-star-inserted');
@@ -293,5 +303,49 @@ export class UserComponent implements OnInit {
     }
     return currentElement
   }
+  toggleSelection(e) {
+    //  console.log(e)
 
+    let t: boolean = e.target.value == 'true' ? true : false;
+    if (e.target.checked) {
+      if (this.tam.length < 2) {
+        this.tam.push(t);
+       // this.getElementFilter(e, 1);
+      }
+    }
+    else {
+      const index: number = this.tam.indexOf(t);
+      if (index !== -1) {
+        this.tam.splice(index, 1);
+      }
+      
+    }
+    // if (this.tam.length == 0)
+        this.getElementFilter(e, this.tam.length);
+    if (this.tam.length == 0) {
+      this.data = this.userTam;
+
+    }
+    else
+      this.data = this.userTam.filter(d => this.tam.includes(d.status));
+
+  }
+  getElementFilter(e: any, num: number) {
+    const eFilter = e.target.parentElement.parentElement.id;
+
+    let clrVerticalNav = this.verticalNavChildren.first.nativeElement;
+    const clrVerticalFilter = clrVerticalNav.getElementsByTagName('clr-dg-filter');
+    for (let i = 0; i < clrVerticalFilter.length; i++) {
+      const clrFilter = clrVerticalFilter[i].getElementsByTagName('button')[0];
+      const b = clrFilter.getAttribute('aria-controls');
+
+      if (eFilter === b) {
+          const dBtn1 = clrFilter.getElementsByTagName("cds-icon")[0];
+        if (num !== 0)
+          dBtn1.setAttribute('shape', 'filter-grid-circle');
+        else
+          dBtn1.setAttribute('shape', 'filter-grid');
+      }
+       }
+  }
 }

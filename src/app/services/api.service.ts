@@ -15,6 +15,7 @@ const DEFAULT_REQUEST_TIMEOUT = 40000; // 20 seconds
 export class ApiService {
   private axiosCaller: any;
   mapUrl = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&';
+  linkUrl = 'http://localhost:1111/send_mjpeg/{1}/@@@';
 
   private authUrls = {
     login: '/auth/login',
@@ -43,7 +44,8 @@ export class ApiService {
     getStatus: '/v2/cameras/status',
     updateCameraV2: '/v2/cameras/{1}',
     getHashKey: '/v2/videos/keys?serverId=Corev2',
-    restartStream: '/v2/cameras/{1}'
+    restartStream: '/v2/cameras/{1}',
+    stopCamera: '/v2/stopcamera/{1}'
     // getHashKey: '/v2/videos/keys?ccid=' '/v2/videos/keys?serverId=Corev2'
   };
 
@@ -373,7 +375,12 @@ export class ApiService {
     const result = await this.post(url, '');
     return result.data;
   }
-
+  public async stopStream(cameraId: string) {
+    // const orgId = this.auth.userInfo.orgId;
+    const url = this.generateUrlWithParams(this.cameraCore2Urls.stopCamera, cameraId);
+    const result = await this.get(url);
+    return result.data;
+  }
 
   // ---------------------------------------- FAVORITE APIS ----------------------------------------
 
@@ -1096,6 +1103,21 @@ export class ApiService {
     const result = await this.get(url);
     return result.data;
   }
+
+  public async getSendMjpegLink(ccid: string, input: string) {
+    let url = this.generateUrlWithParams(this.linkUrl, ccid);
+    url = url + input;
+    console.log(url);
+    try {
+      return await this.post(url, '');
+    } catch (error) {
+      console.log(error)
+      return JSON.stringify(error);
+    }
+  }
+  // getPlayMejpegLink(ccid) {
+  //   return `http://localhost:1111/get_mjpeg/${ccid}`
+  // }
 
   /************************************************************************************************
    *                                          PRIVATE REGION

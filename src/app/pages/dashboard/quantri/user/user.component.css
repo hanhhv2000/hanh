@@ -1,38 +1,44 @@
 .width--tennd {
     font-size: 11px !important;
-    width: 12rem;
+    width: 25% !important;
+    min-width: 25%;
 }
 
 .width--mand {
     font-size: 11px !important;
-    width: 5rem;
+    width: 12%;
+    min-width: 12%;
 }
 
 .width--mail {
     font-size: 11px !important;
-    width: 12rem;
+    width: 15rem !important;
+    min-width: 15%;
 }
 
 .width--ngaysinh {
     font-size: 11px !important;
-    width: 4rem;
+    width: 10% !important;
+    min-width: 10%;
 }
 
 .width--sdt {
     font-size: 11px !important;
-    width: 4rem;
+    width: 10% !important;
+    min-width: 10%;
 }
 
 .width--status {
     font-size: 11px !important;
-    width: 4rem;
-    padding-bottom: 0px;
-    padding-top: 5px;
+    width: 10% !important;
+    min-width: 10%;
+
 }
 
 .width--donvi {
     font-size: 11px !important;
-    width: 4rem;
+    width: 10% !important;
+    min-width: 10%;
 }
 
 :host::ng-deep .clr-checkbox-wrapper>label {

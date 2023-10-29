@@ -17,15 +17,13 @@
                         </button>
                     </div>
                 </clr-dg-action-bar>
-                <clr-dg-column [clrDgField]="'camGroupId'" class="width--magrp">
+                <clr-dg-column class="width--magrp">
                     <ng-container *clrDgHideableColumn="{hidden: false}">
                         Mã nhóm
                     </ng-container>
                 </clr-dg-column>
                 <clr-dg-column [clrDgField]="'camGroupName'" class="width--tengrp">
-                    <!-- <ng-container *clrDgHideableColumn="{hidden: true}"> -->
                     Tên nhóm
-                    <!-- </ng-container> -->
                 </clr-dg-column>
                 <clr-dg-column [clrDgField]="'camGroupDescription'" class="width--mota">
                     Mô tả
@@ -34,13 +32,7 @@
                 <clr-dg-column [clrDgField]="'createdOn'" class="width--ngaytao">
                     Ngày tạo
                 </clr-dg-column>
-                <!-- <clr-dg-column [clrDgField]="'createdOn'" class="width--ngaytao">
-                    Gán camerra
-                </clr-dg-column> -->
                 <clr-dg-placeholder>Không tìm thấy dữ liệu !</clr-dg-placeholder>
-                <!-- <clr-dg-column [clrDgField]="'name'" class="width--tenvt">
-            Tên người dùng
-        </clr-dg-column> -->
                 <clr-dg-row *clrDgItems="let item of data" [clrDgItem]="item">
                     <clr-dg-action-overflow>
                         <button class="action-item" (click)="onEdit(item)" style="font-size:12px;color:azure">
@@ -56,20 +48,14 @@
 
                     <clr-dg-cell class="width--mota"> {{ item.camGroupDescription }} </clr-dg-cell>
                     <clr-dg-cell class="width--ngaytao"> {{ item.createdOn }} </clr-dg-cell>
-                    <!-- <clr-dg-cell class="width--ngaytao">
-                        <button type="button" class="btn btn-sm btn-icon" (click)="onGanCamera(item)">
-                            <cds-icon shape="ellipsis-horizontal" solid></cds-icon>&nbsp;
-                        </button>
-                    </clr-dg-cell> -->
                 </clr-dg-row>
-                <!--<ng-template *ngIf="true" [(clrIfDetail)]="state" let-a (clrIfDetailChange)="onDetailOpen($event)">-->
                 <clr-dg-detail *clrIfDetail="let detail">
                     <clr-dg-detail-header style="font-size:12px ;">Mã nhóm :&nbsp; {{ detail.camGroupName }} &nbsp;
                     </clr-dg-detail-header>
                     <clr-dg-detail-body>
                         <div class="limit-height">
-                            <clr-datagrid>
-                                <clr-dg-column [clrDgField]="'idx'" class="width--stt">STT</clr-dg-column>
+                            <clr-datagrid #clrVerticalNav1>
+                                <clr-dg-column class="width--stt">STT</clr-dg-column>
                                 <clr-dg-column [clrDgField]="'cameraId'" class="width--camid">Mã camera
                                 </clr-dg-column>
                                 <clr-dg-column [clrDgField]="'cameraDescription'" class="width--tencam">Tên camera

@@ -11,7 +11,8 @@
                 <form clrForm [formGroup]="donviForm" clrLayout="vertical">
                     <div class="clr-row">
                         <clr-input-container class="clr-col-12 clr-col-md-4">
-                            <label *ngIf="true">Mã đơn vị</label>
+                            <label *ngIf="true">Mã đơn vị(<span class="symbol"><clr-icon shape="star" size="6"
+                                        class="is-solid"></clr-icon></span>)</label>
                             <input clrInput type="text" formControlName="maDonVi" name="maDonVi" required />
                             <!-- <clr-control-helper>Nhập mã server từ 3 đến 12 ký tự</clr-control-helper> -->
                             <clr-control-error *clrIfError="'required'">Mã không để trống!</clr-control-error>
@@ -19,7 +20,8 @@
                             <clr-control-error *clrIfError="'maxlength'">Tối đa 12 ký tự!</clr-control-error>
                         </clr-input-container>
                         <clr-input-container class="clr-col-12 clr-col-md-8">
-                            <label *ngIf="true"> Tên đơn vị</label>
+                            <label *ngIf="true"> Tên đơn vị(<span class="symbol"><clr-icon shape="star" size="6"
+                                        class="is-solid"></clr-icon></span>)</label>
                             <input clrInput type="text" formControlName="tenDonVi" name="tenDonVi" required />
                             <!-- <clr-control-helper>Nhập tên server</clr-control-helper> -->
                             <clr-control-error *clrIfError="'required'">Tên không để trống!</clr-control-error>
@@ -50,7 +52,8 @@
                             <clr-control-error *clrIfError="'max'">Tối đa là 24 </clr-control-error>
                         </clr-input-container>
                         <clr-input-container class="clr-col-12 clr-col-md-4">
-                            <label for="donviCha">Đơn vị cha</label>
+                            <label for="donviCha">Đơn vị cha(<span class="symbol"><clr-icon shape="star" size="6"
+                                        class="is-solid"></clr-icon></span>)</label>
                             <select clrInput (change)="selectOption($event.target.value)" formControlName="donviCha"
                                 name="donviCha">
                                 <option *ngFor="let item of parentCode" [value]="item.Text"> {{item.Text}}
@@ -58,7 +61,6 @@
                             </select>
                             <clr-control-error *clrIfError="'required'">Mã không để trống!</clr-control-error>
                         </clr-input-container>
-
                     </div>
                     <div class="clr-row" *ngIf="statusOrg">
                         <clr-toggle-container class="clr-col-12 clr-col-md-5">
