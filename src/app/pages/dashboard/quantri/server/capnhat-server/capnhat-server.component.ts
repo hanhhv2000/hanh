@@ -5,15 +5,7 @@ import { ClrDialogService, CLR_DIALOG_DATA, ClrDialogRef } from 'clr-dialog';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 
-// function passwordMatchValidator(password: string): ValidatorFn {
-//   return (control: FormControl) => {
-//     // console.log(control)
-//     if (!control || !control.parent) {
-//       return null;
-//     }
-//     return control.parent.get(password).value === control.value ? null : { mismatch: true };
-//   };
-// }
+
 function customValidator(ip: string): ValidatorFn {
   return (control: FormControl) => {
     if (!control || !control.parent) {

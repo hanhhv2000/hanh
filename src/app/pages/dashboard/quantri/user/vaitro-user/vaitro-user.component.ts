@@ -64,9 +64,11 @@ export class VaitroUserComponent implements OnInit {
       ngaysinh: ['', []],
 
       sodt: ['', [
-        Validators.min(99999999),
-        Validators.maxLength(45),
-        Validators.pattern('^(0)(32|33|34|35|36|37|38|39|52|56|58|59|70|76|78|79|81|82|83|84|85|87|86|90|91|92|93|94|96|97|98|99)$')
+        // Validators.min(99999999),
+        Validators.maxLength(10),
+        // Validators.pattern('(0)(32|33|34|35|36|37|38|39|52|56|58|59|70|76|78|79|81|82|83|84|85|87|86|90|91|92|93|94|96|97|98|99)\\d{7}')
+        // Validators.pattern(new RegExp('[0-9]{12}'))
+        Validators.pattern('^(0)(32|33|34|35|36|37|38|39|52|56|58|59|70|76|78|79|81|82|83|84|85|87|86|90|91|92|93|94|96|97|98|99)\\d{7}$')
       ]],
       email: ['', [
         Validators.maxLength(32),
@@ -292,5 +294,13 @@ export class VaitroUserComponent implements OnInit {
   }
   onChangeX(e) {
     this.modal = e;
+  }
+  _keyPress(event: any) {
+    const pattern = /[0-9]/;
+    let inputChar = String.fromCharCode(event.charCode);
+    if (!pattern.test(inputChar)) {
+      event.preventDefault();
+
+    }
   }
 }

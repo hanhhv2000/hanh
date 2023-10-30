@@ -24,23 +24,19 @@
                 <clr-dg-column [clrDgField]="'serverDescription'" class="width--mota">
                     Tên server
                 </clr-dg-column>
-                <clr-dg-column [clrDgField]="'domain'" class="width--domain">
+                <clr-dg-column class="width--domain">
                     Tên domain
                 </clr-dg-column>
-                <clr-dg-column [clrDgField]="'ipAddress'" class="width--ip">
+                <clr-dg-column class="width--ip">
                     Địa chỉ IP
                 </clr-dg-column>
-                <clr-dg-column [clrDgField]="'createdOn'" class="width--ngaytao">
+                <clr-dg-column class="width--ngaytao">
                     Ngày tạo
                 </clr-dg-column>
-                <clr-dg-column [clrDgField]="'modifiedOn'" class="width--ngaysua">
+                <clr-dg-column class="width--ngaysua">
                     Ngày sửa
                 </clr-dg-column>
-
                 <clr-dg-placeholder>Không tìm thấy dữ liệu !</clr-dg-placeholder>
-                <!-- <clr-dg-column [clrDgField]="'name'" class="width--tenvt">
-            Tên người dùng
-        </clr-dg-column> -->
                 <clr-dg-row *clrDgItems="let item of data" [clrDgItem]="item">
                     <clr-dg-action-overflow>
                         <button class="action-item" (click)="onEdit(item)" style="font-size:12px;color:azure">
@@ -60,10 +56,7 @@
                     <clr-dg-cell class="width--ngaytao"> {{ item.createdOn }} </clr-dg-cell>
                     <clr-dg-cell class="width--ngaysua"> {{ item.modifiedOn }} </clr-dg-cell>
                     <clr-dg-row-detail clrIfExpanded (clrIfExpandedChange)="rowChange($event,item.serverId)">
-                        <!-- <clr-dg-detail-header style="font-size:12px ;">Mã server :&nbsp; {{ item.serverId }} &nbsp;
-                        </clr-dg-detail-header> -->
                         <clr-dg-detail-body>
-                            <!-- <div class="limit-height"> -->
                             <clr-datagrid #clrVerticalNav1>
                                 <clr-dg-column [clrDgField]="'serverId'" class="width--donvi">
                                     Mã server

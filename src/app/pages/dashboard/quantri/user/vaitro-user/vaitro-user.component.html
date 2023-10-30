@@ -29,10 +29,11 @@
                 </clr-date-container>
                 <clr-input-container class="clr-col-12 clr-col-md-3">
                     <label *ngIf="true"> Số điện thoại</label>
-                    <input clrInput type="number" formControlName="sodt" name="sodt" />
-                    <clr-control-error *clrIfError="'min'">Tối thiểu 10 số </clr-control-error>
+                    <input clrInput type="text" formControlName="sodt" name="sodt" (keypress)="_keyPress($event)"
+                        maxlength="10" />
+                    <!-- <clr-control-error *clrIfError="'min'">Tối thiểu 10 số </clr-control-error> -->
                     <clr-control-error *clrIfError="'maxlength'">Tối đa 11 số </clr-control-error>
-                    <clr-control-error *clrIfError="'pattern'">Nhập chưa đúng định dạng số !</clr-control-error>
+                    <clr-control-error *clrIfError="'pattern'">Nhập đúng số điện thoại VN!</clr-control-error>
                 </clr-input-container>
             </div>
             <div class="clr-row" style="height: 75px;">

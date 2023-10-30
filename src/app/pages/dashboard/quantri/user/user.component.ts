@@ -287,8 +287,10 @@ export class UserComponent implements OnInit {
       const tam = bodyElement.getElementsByClassName('datagrid-filter clr-popover-content ng-star-inserted');
       if (tam.length > 0) {
         const Vertical = tam[0].getElementsByTagName('input')[0];
+        const clrFilter1 = tam[0].getElementsByTagName('button')[0];
         Vertical.setAttribute("placeholder", "Lọc");
         Vertical.setAttribute("aria-label", "Lọc");
+        clrFilter1.setAttribute("style", "font-size: .0rem;");
       }
     }, 30);
   }
@@ -305,8 +307,9 @@ export class UserComponent implements OnInit {
   toggleSelection(e) {
     let t: boolean = e.target.value == 'true' ? true : false;
     if (e.target.checked) {
-      if (this.tam.length < 2)
+      if (this.tam.length < 2) {
         this.tam.push(t);
+      }
     }
     else {
       const index: number = this.tam.indexOf(t);
@@ -314,9 +317,28 @@ export class UserComponent implements OnInit {
         this.tam.splice(index, 1);
       }
     }
-    if (this.tam.length == 0 || this.tam.length == 2)
+    this.getElementFilter(e, this.tam.length);
+    if (this.tam.length == 0) {
       this.data = this.userTam;
+    }
     else
       this.data = this.userTam.filter(d => this.tam.includes(d.status));
+  }
+  getElementFilter(e: any, num: number) {
+    const eFilter = e.target.parentElement.parentElement.id;
+    let clrVerticalNav = this.verticalNavChildren.first.nativeElement;
+    const clrVerticalFilter = clrVerticalNav.getElementsByTagName('clr-dg-filter');
+    for (let i = 0; i < clrVerticalFilter.length; i++) {
+      const clrFilter = clrVerticalFilter[i].getElementsByTagName('button')[0];
+      const b = clrFilter.getAttribute('aria-controls');
+
+      if (eFilter === b) {
+        const dBtn1 = clrFilter.getElementsByTagName("cds-icon")[0];
+        if (num !== 0)
+          dBtn1.setAttribute('shape', 'filter-grid-circle');
+        else
+          dBtn1.setAttribute('shape', 'filter-grid');
+      }
+    }
   }
 }

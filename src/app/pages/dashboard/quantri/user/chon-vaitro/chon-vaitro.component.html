@@ -1,6 +1,7 @@
 <div class="clr-row">
     <div class="clr-col-6">
-        <label class="label label-info">Chọn vai trò </label>
+        <label class="label label-info">Chọn vai trò </label>(<span class="symbol"><clr-icon shape="star" size="6"
+                class="is-solid"></clr-icon></span>)
         <div class="limit-height">
             <clr-datagrid #clrVerticalNav [clrDgSelected]="selected" (clrDgSelectedChange)="selectionChanged($event)"
                 class="datagrid-compact">
@@ -25,7 +26,8 @@
         </div>
     </div>
     <div class="clr-col-6">
-        <label class="label label-info">Vai trò được chọn</label>
+        <label class="label label-info">Vai trò được chọn</label>(<span class="symbol"><clr-icon shape="star" size="6"
+                class="is-solid"></clr-icon></span>)
         <div class="limit-height">
             <clr-datagrid #clrVerticalNav1 class="datagrid-compact">
                 <clr-dg-column [clrDgField]="'roleId'" class="width--madv">

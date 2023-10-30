@@ -1,60 +1,44 @@
-input.clr-input {
-    /* background-color: #37474e; */
-    /* border-radius: .2rem;
-    padding: .8rem; */
-    width: 18rem;
-
-}
-
 :host::ng-deep {
     --text-color: rgb(131, 222, 250);
 }
 
-/* input.clr-input#ten {
-    background-color: #37474e;
-    border-radius: .2rem;
-    padding: .8rem;
-    width: 18rem;
-} */
-.clr-input,
-.clr-input-wrapper {
+
+:host::ng-deep div.modal-header--accessible {
+    padding: 0 0 0rem !important;
+}
+
+:host::ng-deep .clr-input,
+.clr-input-wrapper,
+clr-input-container {
     max-width: 100%;
     width: 100%;
-    font-size: 0.55rem !important;
 }
 
-
-input.clr-input#email,
-input.clr-input#ten,
-input.clr-input#search {
-    background-color: #37474e;
-    border-radius: .2rem;
-    padding: .8rem;
-    width: 18rem;
+.clr-form-control {
+    align-items: unset;
 }
 
-/* input[type=date] {
-    width: 15rem;
-} */
-
-/* select.clr-select {
-    border-radius: .2rem;
-    padding: .2rem;
-    width: 15rem;
-   
-} */
-
-.clr-form-compact .clr-form-control>.clr-control-label {
-    min-width: 3rem;
-    width: 4rem;
-    padding: .2rem;
+.clr-password-container {
+    max-width: 100%;
+    width: 100%;
 }
 
-.clr-input-wrapper,
-/* .clr-select-wrapper, */
-.clr-toggle-wrapper {
-    max-height: none;
+:host::ng-deep input.clr-* {
+    width: 100%;
+    font-size: 11px !important;
 }
+
+:host::ng-deep div.modal-body {
+    width: auto;
+    height: auto;
+    overflow: none;
+    font-size: 11px !important;
+}
+
+:host::ng-deep div.modal-header--accessible {
+    padding: 0 0 0rem !important;
+}
+
 
 .clr-form-control-disabled,
 .clr-form-control-disabled .clr-control-label,
@@ -85,35 +69,14 @@ div.modal-header {
     padding-bottom: 0rem !important;
 }
 
-/* *:focus {
-    outline: none !important;
-    text-transform: none;
-    width: 5rem;
-    border: 0 !important;
-    -webkit-tap-highlight-color: rgba(255, 255, 255, 0) !important;
-    -webkit-focus-ring-color: rgba(255, 255, 255, 0) !important;
-    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0) !important;
-} */
+span.symbol {
+    color: red;
+    font-size: 10px;
+    margin-top: 3px;
+}
 
 button {
     outline: none;
-}
-
-.clr-input-wrapper.status-off button {
-    background-color: transparent !important;
-}
-
-.clr-input-wrapper.status-on button {
-    /* border: 1px solid #a0adbb; */
-    background-color: rgb(99, 100, 97) !important;
-}
-
-.clr-input-wrapper.status-on button:active {
-    background-color: #bdbe9b !important;
-}
-
-.clr-input-wrapper.status-on button:hover {
-    background-color: #999b79 !important;
 }
 
 :host::ng-deep span.datagrid-placeholder-content {

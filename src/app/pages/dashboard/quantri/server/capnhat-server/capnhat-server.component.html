@@ -9,7 +9,8 @@
         <form clrForm [formGroup]="signUpForm" clrLayout="vertical">
             <div class="clr-row" style="height: 65px;">
                 <clr-input-container class="clr-col-12 clr-col-md-3">
-                    <label *ngIf="true">Mã server</label>
+                    <label *ngIf="true">Mã server(<span class="symbol"><clr-icon shape="star" size="6"
+                                class="is-solid"></clr-icon></span>)</label>
                     <input clrInput type="text" formControlName="ma" name="ma" required />
                     <!-- <clr-control-helper>Nhập mã server từ 3 đến 12 ký tự</clr-control-helper> -->
                     <clr-control-error *clrIfError="'required'">Mã không để trống!</clr-control-error>
@@ -17,7 +18,8 @@
                     <clr-control-error *clrIfError="'maxlength'">Tối đa 12 ký tự!</clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-md-3">
-                    <label *ngIf="true"> Tên server</label>
+                    <label *ngIf="true"> Tên server(<span class="symbol"><clr-icon shape="star" size="6"
+                                class="is-solid"></clr-icon></span>)</label>
                     <input clrInput type="text" formControlName="Ten" name="Ten" required />
                     <!-- <clr-control-helper>Nhập tên server</clr-control-helper> -->
                     <clr-control-error *clrIfError="'required'">Tên không để trống!</clr-control-error>
@@ -35,7 +37,8 @@
             </div>
             <div class="clr-row" style="height: 65px;">
                 <clr-control-container class="clr-col-12 clr-col-lg-3">
-                    <label *ngIf="true">Domain</label>
+                    <label *ngIf="true">Domain(<span class="symbol"><clr-icon shape="star" size="6"
+                                class="is-solid"></clr-icon></span>)</label>
                     <clr-input-group class="clr-row">
                         <select clrSelect name="options" [(ngModel)]="options" formControlName="http">
                             <option>http://</option>
@@ -52,7 +55,8 @@
                     <!-- </clr-input-wrapper> -->
                 </clr-control-container>
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
-                    <label *ngIf="true">Địa chỉ IP </label>
+                    <label *ngIf="true">Địa chỉ IP(<span class="symbol"><clr-icon shape="star" size="6"
+                                class="is-solid"></clr-icon></span>) </label>
                     <input clrInput formControlName="IP" name="IP" type="text" placeholder="xxx.xxx.xxx.xxx" required />
                     <clr-control-error *clrIfError="'required'">Địa chỉ IP không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'maxlength'"> Tối đa 18 ký tự! </clr-control-error>
@@ -97,7 +101,6 @@
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
                     <label *ngIf="true">Port WS</label>
                     <input clrInput formControlName="portWs" name="portWs" type="number" required />
-                    <!-- <clr-control-helper>Nhập port WS tối thiểu 2, tối đa 4 ký tự </clr-control-helper> -->
                     <clr-control-error *clrIfError="'required'">Port WebSocket không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'min'"> Port tối thiểu bằng 10 </clr-control-error>
                     <clr-control-error *clrIfError="'max'">Port tối đa bằng 65535 </clr-control-error>
@@ -106,17 +109,14 @@
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
                     <label *ngIf="true">Port PTZ </label>
                     <input clrInput formControlName="portPtz" name="portPtz" type="number" />
-                    <!-- <clr-control-helper>Nhập port PTZ tối thiểu 2, tối đa 4 ký tự </clr-control-helper> -->
-                    <!-- <clr-control-error *clrIfError="'required'">assword is required!</clr-control-error>
-                    <clr-control-error *clrIfError="'maxlength'">Password Confirmation must match password -->
-                    <!-- </clr-control-error> -->
                 </clr-input-container>
             </div>
         </form>
         <br />
         <div class="clr-row">
             <div class="clr-col-6">
-                <label class="label label-info">Chọn đơn vị</label>
+                <label class="label label-info">Chọn đơn vị</label>(<span class="symbol"><clr-icon shape="star" size="6"
+                        class="is-solid"></clr-icon></span>)
                 <div class="limit-height">
                     <clr-datagrid #clrVerticalNav [(clrDgSelected)]="selected"
                         (clrDgSelectedChange)="selectionChanged($event)" class="datagrid-compact">
@@ -140,7 +140,8 @@
                 </div>
             </div>
             <div class="clr-col-6">
-                <label class="label label-info">Đơn vị được chọn</label>
+                <label class="label label-info">Đơn vị được chọn</label>(<span class="symbol"><clr-icon shape="star"
+                        size="6" class="is-solid"></clr-icon></span>)
                 <div class="limit-height">
                     <clr-datagrid #clrVerticalNav1 class="datagrid-compact">
                         <clr-dg-column [clrDgField]="'orgId'">Mã đơn vị</clr-dg-column>

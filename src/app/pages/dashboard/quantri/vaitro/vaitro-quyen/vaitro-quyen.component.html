@@ -25,9 +25,7 @@
             </clr-dg-action-overflow>
             <clr-dg-cell class="width--mavt"> {{ item.roleId }} </clr-dg-cell>
             <clr-dg-cell class="width--tenvt"> {{ item.roleDescription }} </clr-dg-cell>
-
         </clr-dg-row>
-        <!--<ng-template *ngIf="true" [(clrIfDetail)]="state" let-a (clrIfDetailChange)="onDetailOpen($event)">-->
         <clr-dg-detail *clrIfDetail="let detail" (clrIfDetailChange)="onDetailOpen($event)">
             <clr-dg-detail-header> Tên vai trò:&nbsp; {{ detail.roleDescription }} &nbsp; ( {{
                 detail.permissionId.length }}
@@ -36,13 +34,11 @@
             <clr-dg-detail-body>
                 <div class="limit-height">
                     <clr-datagrid #clrVerticalNav1>
-                        <!-- <clr-dg-column [clrDgField]="'idx'" class="width--madv">STT</clr-dg-column> -->
                         <clr-dg-column [clrDgField]="'permissionId'" class="width--tendv">Mã quyền</clr-dg-column>
                         <clr-dg-column [clrDgField]="'permissionDescription'" class="width--dvcha">Tên quyền
                         </clr-dg-column>
                         <clr-dg-placeholder>Không tìm thấy dữ liệu quyền !</clr-dg-placeholder>
                         <clr-dg-row *clrDgItems="let i of detail.permissionId" [clrDgItem]="i">
-                            <!-- <clr-dg-cell class="width--madv">{{i.idx}}</clr-dg-cell> -->
                             <clr-dg-cell class="width--tendv">{{i.permissionId}}</clr-dg-cell>
                             <clr-dg-cell class="width--dvcha">{{i.permissionDescription}}</clr-dg-cell>
                         </clr-dg-row>

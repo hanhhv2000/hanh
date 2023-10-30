@@ -174,17 +174,12 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   async getAllCamera() {
     this.cameraGroups = [];
     const result = await this.api.getAll_Cameras();
-    //  console.log('result', this.live);
-    if (result.code === 1) {
+      if (result.code === 1) {
       let tam = result.data.filter(cam => cam.serverId == 'Corev2');
       let cameras: any = []; //= result.data;
-      //  setTimeout(() => {
-      this.convertCameras(tam);
-      //  console.log('result', this.cameraName);
-      //  }, 10);
-      cameras = this.cameraName;
-      // console.log('cameras', cameras)
-      const organizationIds = [...new Set(cameras.map((c: any) => c.organizationIds).flat())];
+        this.convertCameras(tam);
+       cameras = this.cameraName;
+            const organizationIds = [...new Set(cameras.map((c: any) => c.organizationIds).flat())];
       organizationIds.forEach((orgId: string) => {
         const camerasInOrg = cameras.filter((c: any) => c.organizationIds.includes(orgId));
         this.cameraGroups.push({
@@ -357,15 +352,15 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   }
   getHlsColorClass(camera: any) {
     // if (camera.status == 2) {
-    let sta = camera.run_status == undefined ? '' : camera.run_status;
-    switch (sta) {
-      case '1': return HlsColorClass.retrying;
-      case '2': return HlsColorClass.on;
-      // case '3': return HlsColorClass.off;
-      // case '4': return HlsColorClass.off;
-      case '5': return HlsColorClass.down;
-      default: return HlsColorClass.off;
-    }
+      let sta = camera.run_status == undefined ? '' : camera.run_status;
+      switch (sta) {
+        case '1': return HlsColorClass.retrying;
+        case '2': return HlsColorClass.on;
+        case '3': return HlsColorClass.off;
+        case '4': return HlsColorClass.off;
+        case '5': return HlsColorClass.down;
+        default: return HlsColorClass.off;
+      }
     // } else
     //   return HlsColorClass.off
 
@@ -420,36 +415,10 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
           return ServiceBlockColorClass.off;
 
 
-      // case 'hls':
-      //   if (this.selectedCamera.output.hls?.enable == 1 && this.selectedCamera.output.hls?.status == 1) {
-      //     return ServiceBlockColorClass.on;
-      //   } else
-      //     return ServiceBlockColorClass.off;
-
-      // case 'recording':
-      //   if (this.selectedCamera.output.file?.enable == 1 && this.selectedCamera.output.file?.status == 1) {
-      //     return ServiceBlockColorClass.on;
-      //   } else
-      //     return ServiceBlockColorClass.off;
-      // case 'mjpeg':
-      //   if (this.selectedCamera.output.mjpeg?.enable == 1 && this.selectedCamera.output.mjpeg?.status == 1) {
-      //     return ServiceBlockColorClass.on;
-      //   } else
-      //     return ServiceBlockColorClass.off;
-
-      // case 'ws':
-      //   if (this.selectedCamera.output.ws?.enable && this.selectedCamera.output.ws?.status == 1) {
-      //     return ServiceBlockColorClass.on;
-      //   } else
-      //     return ServiceBlockColorClass.off;
     }
   }
   showCameraModal(camera: any) {
-    //  console.log('cct', camera);
-    setTimeout(() => {
-      this.getAllCamera();
-      this.getdoc();
-    }, 200);
+       this.refreshCamera(camera.cameraId);
     this.selectedCamera = camera;
     let tam = {
       title: 'Chọn',
@@ -460,10 +429,8 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       shapeTitle: 'plus-circle'
     }
     this.openDialog(LuongComponent, tam);
-    // this.selectedCam();
-  }
+    }
   nodeExpandedChange(event: any, orgId: string) {
-    // console.log('live', event);
     this.cameraGroups.find((g: any) => g.orgId === orgId).expanded = event;
   }
   onNodeClick(event: any, orgId: string) {
@@ -1020,6 +987,8 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         const res = await this.api.restartStream(el.cameraId);
         if (res.code == 1)
           this.ser.showSuccess('Kích hoạt luồng ' + el.cameraId + ' thành công!');
+        else
+        this.ser.showInfo('Kích hoạt luồng ' + el.cameraId + ' không thành công!' + res.code);
       } catch (err) {
         this.ser.showError('Lỗi kích hoạt Stream ' + err);
       }

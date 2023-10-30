@@ -15,19 +15,19 @@
                         </button>
                     </div>
                 </clr-dg-action-bar>
-                <clr-dg-column [clrDgField]="'username'">
+                <clr-dg-column [clrDgField]="'username'" class="width--mand">
                     Mã người dùng
                 </clr-dg-column>
                 <clr-dg-column [clrDgField]="'name'" class="width--tennd">
                     Tên người dùng
                 </clr-dg-column>
-                <clr-dg-column [clrDgField]="'email'" class="width--mail">
+                <clr-dg-column class="width--mail">
                     Email
                 </clr-dg-column>
                 <clr-dg-column class="width--ngaysinh">
                     Ngày sinh
                 </clr-dg-column>
-                <clr-dg-column [clrDgField]="'phoneNumber'" class="width--sdt">
+                <clr-dg-column class="width--sdt">
                     Điện thoại
                 </clr-dg-column>
                 <clr-dg-column class="width--status">
@@ -36,16 +36,16 @@
                         <clr-checkbox-wrapper>
                             <input type="checkbox" clrCheckbox value="true" name="options"
                                 (change)="toggleSelection($event)" />
-                            <label>Hoạt động</label>
+                            <label>Mở</label>
                         </clr-checkbox-wrapper>
                         <clr-checkbox-wrapper>
                             <input type="checkbox" clrCheckbox value="false" name="options"
                                 (change)="toggleSelection($event)" />
-                            <label>Không hoạt động</label>
+                            <label>Khóa</label>
                         </clr-checkbox-wrapper>
                     </clr-dg-filter>
                 </clr-dg-column>
-                <clr-dg-column [clrDgField]="'orgId'" class="width--donvi">
+                <clr-dg-column class="width--donvi">
                     Đơn vị
                 </clr-dg-column>
                 <clr-dg-placeholder>Không tìm thấy dữ liệu người dùng !</clr-dg-placeholder>

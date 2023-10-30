@@ -96,8 +96,8 @@ clr-input-container {
     font-size: 12px;
 }
 
-/* .clr-control-container,
-.clr-input-wrapper.clr-input {
-    padding-left: 0;
-    padding-right: 0;
-} */
+span.symbol {
+    color: red;
+    font-size: 10px;
+    margin-top: 3px;
+}

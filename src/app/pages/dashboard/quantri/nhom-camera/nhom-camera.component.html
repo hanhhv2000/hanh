@@ -6,7 +6,6 @@
                 camera
             </span>
         </div>
-
         <div class="limit-height">
             <clr-datagrid #clrVerticalNav [clrDgLoading]="loading">
                 <clr-dg-action-bar>
@@ -17,7 +16,7 @@
                         </button>
                     </div>
                 </clr-dg-action-bar>
-                <clr-dg-column class="width--magrp">
+                <clr-dg-column [clrDgField]="'camGroupId'" class="width--magrp">
                     <ng-container *clrDgHideableColumn="{hidden: false}">
                         Mã nhóm
                     </ng-container>
@@ -28,8 +27,7 @@
                 <clr-dg-column [clrDgField]="'camGroupDescription'" class="width--mota">
                     Mô tả
                 </clr-dg-column>
-
-                <clr-dg-column [clrDgField]="'createdOn'" class="width--ngaytao">
+                <clr-dg-column class="width--ngaytao">
                     Ngày tạo
                 </clr-dg-column>
                 <clr-dg-placeholder>Không tìm thấy dữ liệu !</clr-dg-placeholder>
@@ -43,9 +41,7 @@
                         </button>
                     </clr-dg-action-overflow>
                     <clr-dg-cell class="width--magrp"> {{ item.camGroupId }} </clr-dg-cell>
-
                     <clr-dg-cell class="width--tengrp"> {{ item.camGroupName }} </clr-dg-cell>
-
                     <clr-dg-cell class="width--mota"> {{ item.camGroupDescription }} </clr-dg-cell>
                     <clr-dg-cell class="width--ngaytao"> {{ item.createdOn }} </clr-dg-cell>
                 </clr-dg-row>
@@ -85,7 +81,6 @@
                         của {{pagination.totalItems}} dòng
                     </clr-dg-pagination>
                 </clr-dg-footer>
-
             </clr-datagrid>
         </div>
     </div>

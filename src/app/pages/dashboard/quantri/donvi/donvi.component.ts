@@ -46,9 +46,6 @@ export class DonviComponent implements OnInit {
     this.ser.transferData("Admin", true);
     this.userRole = this.auth.userRoles;
     this.refresh_Org();
-    // this.ser.transferData('')
-    // this.ser.transferData('Live', true);
-    // this.receiveChangeDonvi();
   }
   onMessageChange(e: any) {
 
@@ -191,6 +188,8 @@ export class DonviComponent implements OnInit {
       const tam = bodyElement.getElementsByClassName('datagrid-filter clr-popover-content ng-star-inserted');
       if (tam.length > 0) {
         const Vertical = tam[0].getElementsByTagName('input')[0];
+        const clrFilter1 = tam[0].getElementsByTagName('button')[0];
+        clrFilter1.setAttribute("style", "font-size: .0rem;");
         Vertical.setAttribute("placeholder", "Lọc");
         Vertical.setAttribute("aria-label", "Lọc");
       }
@@ -218,9 +217,27 @@ export class DonviComponent implements OnInit {
         this.tam.splice(index, 1);
       }
     }
+    this.getElementFilter(e, this.tam.length);
     if (this.tam.length == 0 || this.tam.length == 2)
       this.orgName = this.orgTam;
     else
       this.orgName = this.orgTam.filter(d => this.tam.includes(d.status));
+  }
+  getElementFilter(e: any, num: number) {
+    const eFilter = e.target.parentElement.parentElement.id;
+    let clrVerticalNav = this.verticalNavChildren.first.nativeElement;
+    const clrVerticalFilter = clrVerticalNav.getElementsByTagName('clr-dg-filter');
+    for (let i = 0; i < clrVerticalFilter.length; i++) {
+      const clrFilter = clrVerticalFilter[i].getElementsByTagName('button')[0];
+      const b = clrFilter.getAttribute('aria-controls');
+
+      if (eFilter === b) {
+        const dBtn1 = clrFilter.getElementsByTagName("cds-icon")[0];
+        if (num !== 0)
+          dBtn1.setAttribute('shape', 'filter-grid-circle');
+        else
+          dBtn1.setAttribute('shape', 'filter-grid');
+      }
+    }
   }
 }
