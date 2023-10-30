@@ -66,7 +66,7 @@ export class VaitroUserComponent implements OnInit {
       sodt: ['', [
         Validators.min(99999999),
         Validators.maxLength(45),
-        Validators.pattern('(0)(32|33|34|35|36|37|38|39|52|56|58|59|70|76|78|79|81|82|83|84|85|87|86|90|91|92|93|94|96|97|98|99)\\d{7}')
+        Validators.pattern('^(0)(32|33|34|35|36|37|38|39|52|56|58|59|70|76|78|79|81|82|83|84|85|87|86|90|91|92|93|94|96|97|98|99)$')
       ]],
       email: ['', [
         Validators.maxLength(32),
