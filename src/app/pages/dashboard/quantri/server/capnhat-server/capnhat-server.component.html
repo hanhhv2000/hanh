@@ -9,7 +9,7 @@
         <form clrForm [formGroup]="signUpForm" clrLayout="vertical">
             <div class="clr-row" style="height: 65px;">
                 <clr-input-container class="clr-col-12 clr-col-md-3">
-                    <label *ngIf="true">Mã server(<span class="symbol"><clr-icon shape="star" size="6"
+                    <label>Mã server(<span class="symbol"><clr-icon shape="star" size="6"
                                 class="is-solid"></clr-icon></span>)</label>
                     <input clrInput type="text" formControlName="ma" name="ma" required />
                     <!-- <clr-control-helper>Nhập mã server từ 3 đến 12 ký tự</clr-control-helper> -->
@@ -18,44 +18,46 @@
                     <clr-control-error *clrIfError="'maxlength'">Tối đa 12 ký tự!</clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-md-3">
-                    <label *ngIf="true"> Tên server(<span class="symbol"><clr-icon shape="star" size="6"
+                    <label> Tên server(<span class="symbol"><clr-icon shape="star" size="6"
                                 class="is-solid"></clr-icon></span>)</label>
                     <input clrInput type="text" formControlName="Ten" name="Ten" required />
-                    <!-- <clr-control-helper>Nhập tên server</clr-control-helper> -->
                     <clr-control-error *clrIfError="'required'">Tên không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'maxlength'">Tối đa 45 ký tự </clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-md-6">
-                    <label *ngIf="true"> Mô tả</label>
+                    <label> Mô tả</label>
                     <input clrInput type="text" formControlName="Mota" name="Mota" />
-                    <!-- <clr-control-helper>Nhập mô tả tối thiểu 3, tối đa 45 ký tự</clr-control-helper> -->
-                    <!-- <clr-control-error *clrIfError="'required'">Confirm Password is required!</clr-control-error> -->
                     <clr-control-error *clrIfError="'maxlength'">Tối đa 45 ký tự
                     </clr-control-error>
-                    <!-- </clr-input-group> -->
                 </clr-input-container>
             </div>
             <div class="clr-row" style="height: 65px;">
-                <clr-control-container class="clr-col-12 clr-col-lg-3">
-                    <label *ngIf="true">Domain(<span class="symbol"><clr-icon shape="star" size="6"
+                <!-- <clr-control-container class="clr-col-12 clr-col-lg-3"> -->
+
+
+                <clr-select-container class="clr-col-12 clr-col-sm-1" id="select">
+                    <label>Domain(<span class="symbol"><clr-icon shape="star" size="6"
                                 class="is-solid"></clr-icon></span>)</label>
-                    <clr-input-group class="clr-row">
-                        <select clrSelect name="options" [(ngModel)]="options" formControlName="http">
-                            <option>http://</option>
-                            <option>https://</option>
-                        </select>
-                        <input clrInput type="text" formControlName="domain" name="domain" required />
-                    </clr-input-group>
+                    <!-- <clr-input-group> -->
+                    <select clrSelect name="options" [(ngModel)]="options" formControlName="http">
+                        <option>http://</option>
+                        <option>https://</option>
+                    </select>
+                </clr-select-container>
+                <clr-input-container class="clr-col-12 clr-col-sm-2" id="inputselect">
+                    <label visibility="visible">&nbsp;</label>
+
+                    <input clrInput type="text" formControlName="domain" name="domain" required />
+
+                    <!-- </clr-input-group> -->
                     <clr-control-error *clrIfError="'required'">Domain không để trống!</clr-control-error>
-                    <!-- <clr-control-error *clrIfError="'minlength'">Tối thiểu 3 ký tự</clr-control-error> -->
                     <clr-control-error *clrIfError="'maxlength'">Tối đa 45 ký tự!</clr-control-error>
                     <clr-control-error *clrIfError="'domainError'">Nhập chưa đúng định dạng tên miền !
                     </clr-control-error>
-                    <!-- <clr-control-helper>Nhập tên miền tối thiểu 3, tối đa 45 ký tự </clr-control-helper> -->
-                    <!-- </clr-input-wrapper> -->
-                </clr-control-container>
+                </clr-input-container>
+                <!-- </clr-control-container> -->
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
-                    <label *ngIf="true">Địa chỉ IP(<span class="symbol"><clr-icon shape="star" size="6"
+                    <label>Địa chỉ IP(<span class="symbol"><clr-icon shape="star" size="6"
                                 class="is-solid"></clr-icon></span>) </label>
                     <input clrInput formControlName="IP" name="IP" type="text" placeholder="xxx.xxx.xxx.xxx" required />
                     <clr-control-error *clrIfError="'required'">Địa chỉ IP không để trống!</clr-control-error>
@@ -63,7 +65,7 @@
                     <clr-control-error *clrIfError="'ipError'">Nhập chưa đúng định dạng địa chỉ IP!</clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
-                    <label *ngIf="true">Port</label>
+                    <label>Port</label>
                     <input clrInput formControlName="port" name="port" type="number" required />
                     <clr-control-error *clrIfError="'required'">Port không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'min'"> Port tối thiểu bằng 10 </clr-control-error>
@@ -71,7 +73,7 @@
                     <clr-control-error *clrIfError="'port'">Port đã sử dụng! </clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
-                    <label *ngIf="true">Port HLS</label>
+                    <label>Port HLS</label>
                     <input clrInput formControlName="portHls" name="portHls" type="number" required />
                     <clr-control-error *clrIfError="'required'">Port HLS không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'min'"> Port tối thiểu bằng 10 </clr-control-error>
@@ -81,7 +83,7 @@
             </div>
             <div class="clr-row" style="height: 65px;">
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
-                    <label *ngIf="true">Port video</label>
+                    <label>Port video</label>
                     <input clrInput formControlName="portVideo" name="portVideo" type="number" required />
                     <!-- <clr-control-helper>Nhập port video tối thiểu 2, tối đa 4 ký tự </clr-control-helper> -->
                     <clr-control-error *clrIfError="'required'">Port video không để trống!</clr-control-error>
@@ -90,7 +92,7 @@
                     <clr-control-error *clrIfError="'videoport'">Port video đã sử dụng! </clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
-                    <label *ngIf="true">Port MJPEG</label>
+                    <label>Port MJPEG</label>
                     <input clrInput formControlName="portMjpeg" name="portMjpeg" type="number" required />
                     <!-- <clr-control-helper>Nhập port MJPEG tối thiểu 2, tối đa 4 ký tự </clr-control-helper> -->
                     <clr-control-error *clrIfError="'required'">Port mjpeg không để trống!</clr-control-error>
@@ -99,7 +101,7 @@
                     <clr-control-error *clrIfError="'mjpegport'">Port MJPEG đã sử dụng! </clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
-                    <label *ngIf="true">Port WS</label>
+                    <label>Port WS</label>
                     <input clrInput formControlName="portWs" name="portWs" type="number" required />
                     <clr-control-error *clrIfError="'required'">Port WebSocket không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'min'"> Port tối thiểu bằng 10 </clr-control-error>
@@ -107,7 +109,7 @@
                     <clr-control-error *clrIfError="'wsport'">Port WS đã sử dụng! </clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
-                    <label *ngIf="true">Port PTZ </label>
+                    <label>Port PTZ </label>
                     <input clrInput formControlName="portPtz" name="portPtz" type="number" />
                 </clr-input-container>
             </div>

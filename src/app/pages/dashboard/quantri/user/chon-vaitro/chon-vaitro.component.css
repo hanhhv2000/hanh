@@ -25,3 +25,15 @@ span.symbol {
 button {
     outline: none;
 }
+
+.width--tendv {
+    font-size: 11px !important;
+    width: 60% !important;
+    min-width: 60%;
+}
+
+.width--madv {
+    font-size: 11px !important;
+    width: 40%;
+    min-width: 40%;
+}

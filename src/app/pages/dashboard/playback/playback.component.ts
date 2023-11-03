@@ -49,7 +49,7 @@ export class PlaybackComponent implements OnInit {
   linkVideoCam: string;
   title = 'ngx-video-timeline';
   STEP_TIME = 5;
-  time_step: number = 5;
+  time_step: number = 3;
   pl: any = [];
   timeLineBlock = false;
   elementBtn: any;
@@ -118,14 +118,6 @@ export class PlaybackComponent implements OnInit {
   }
   ngOnInit() {
 
-    //console.log(this.listOfPlayers, this.listOfPlayersJS)
-    //this.stopVideo();
-    // this.ReceiveData();
-    // this.GridDefault();
-    // this.GridResize();
-    // this.EventBtnGroup();
-    // this.receiveCamDoubleClick();
-    // this.ser.transferData('playersStatus', '');
   }
   ngAfterViewInit() {
     // this.refresh_size();
@@ -176,12 +168,14 @@ export class PlaybackComponent implements OnInit {
         if (res.code === 1 && res.data.length > 0) {
           this.convertDateToHours(res.data);
           let t = Date.parse(this.currentDatePick + ' ' + this.currentTimePick + ':' + '00');
+          console.log('t', t)
           let s = [];
           res.data.forEach(d => {
             s.push(d.start_time);
           })
           s.push(t);
           s.sort((a, b) => a - b);
+          console.log('s', s)
           let idx = s.indexOf(t);
           let idxBefore = s[idx - 1];
           let idxAfter = s[idx + 1];
@@ -189,6 +183,11 @@ export class PlaybackComponent implements OnInit {
             return d.start_time === idxBefore || d.start_time === idxAfter;
             ///Nhã hướng dẫn OK
           });
+          console.log(arrResult);
+          // if (idxBefore !== undefined)
+          //   this.FileCamList = idxBefore;
+          // else
+          //   this.FileCamList = idxAfter;
           if (idxBefore !== undefined && idxAfter !== undefined) {
             let result_ = arrResult.sort((a, b) => Math.abs(a.start_time - t) - Math.abs(b.start_time - t))
               .filter((item, index, array) => item.start_time === array[0].start_time);
@@ -213,7 +212,9 @@ export class PlaybackComponent implements OnInit {
         this.ser.showError('Lỗi load data cam - ' + Id + ': ' + err);   // this.FileCamList = null;
         resolve(true);
       }
+      console.log('fileplayback', this.FileCamList)
     });
+
   }
   public refreshFileVideoList(cameraId: string, videoId: string) {
     return new Promise(async resolve => {
@@ -407,7 +408,6 @@ export class PlaybackComponent implements OnInit {
 
           this.getHashCode(Id, index, this.FileCamList.url_download, dv.codec);
         }
-
       }
       else {
         if (this.FileCamList === null)
@@ -421,10 +421,10 @@ export class PlaybackComponent implements OnInit {
   async getHashCode(cameraId: string, index: number, url: string, codec: string) {
     try {
       const res = await this.apivideolist.getHashKey();
-      console.log('file', res)
+      // console.log('file', res)
       if (res.data) {
         const url_t = url + res.data.data.coreData.extend_link;
-        console.log('res', url_t);
+        // console.log('res', url_t);
         this.pl[index] = { 'videoID': cameraId, 'index': index, 'url_download': url_t, codec: codec == undefined ? 'H264' : codec };
       }
       else
@@ -554,7 +554,7 @@ export class PlaybackComponent implements OnInit {
       this.ser.showInfo("Camera chưa được thêm vào dashboard");
   }
   onForward(): void {
-    console.log(this.playerConfig);
+    //  console.log(this.playerConfig);
     if (this.chkItemArrEmpty(this.playerConfig)) {
       this.playerConfig.forEach((d, idx) => {
         if (this.modeHLS[idx] == 'H264') {
@@ -562,7 +562,7 @@ export class PlaybackComponent implements OnInit {
             if (player['config'].videoID === d.videoID) {
               if (!player.getPlayerStatus()) {
                 let testTime = player.getCurrentTime();
-                console.log('time', testTime, (d.end_time - d.start_time) * 0.001)
+                // console.log('time', testTime, (d.end_time - d.start_time) * 0.001)
                 if (this.STEP_TIME + testTime < (d.end_time - d.start_time) * 0.001) {
                   player.seekTime(this.STEP_TIME + testTime);
                 } else
@@ -621,7 +621,6 @@ export class PlaybackComponent implements OnInit {
             if (player['config'].videoID === d.videoID) {
               //  console.log(d.videoID, d.start_time, new Date(d.start_time), d.end_time, new Date(d.end_time))
               if (player.getPlayerStatus()) {
-
                 if (timeCurrent * 0.001 - this.STEP_TIME > this.STEP_TIME) {
                   // console.log(player.currentTime)
                   player.seekTime(timeCurrent * 0.001 - this.STEP_TIME);
@@ -638,7 +637,7 @@ export class PlaybackComponent implements OnInit {
       this.ser.showInfo("Camera chưa được thêm vào dashboard");
   }
   onPlayClick(date: number): void {
-    console.log(new Date(date));
+    // console.log(new Date(date));
     // this.canvasHeight = 60;
   }
   selectedTime(date: any): void {
@@ -683,7 +682,7 @@ export class PlaybackComponent implements OnInit {
 
   }
   async onFiredata(e) {
-    console.log('e', e)
+    // console.log('e', e)
     this.currentDatePick = '';
     this.currentTimePick = ''
     this.currentDatePick = e.currentDatePick;
@@ -699,7 +698,7 @@ export class PlaybackComponent implements OnInit {
 
     }
     else {
-      console.log('Bỏ qua');
+      // console.log('Bỏ qua');
       this.isInKillingProcess = false;
     }
   }
@@ -819,8 +818,8 @@ export class PlaybackComponent implements OnInit {
             this.rmClick(idx);
             if ((d !== null || d !== '') && d.videoID !== undefined) {
               this.getVideoFileChange(d.videoID, idx);
-            } else
-              console.log('abcd');
+            } //else
+            // console.log('abcd');
           })
 
         })
@@ -980,7 +979,7 @@ export class PlaybackComponent implements OnInit {
     // this.ser.transferData('onToggleResize', e.status);
   }
   async ondownloadVideo(e: any) {
-    console.log('e', e, this.pl)
+    // console.log('e', e, this.pl)
     let obj = this.pl.find(o => o.videoID === e);
     const link = this.renderer.createElement('a');
     link.setAttribute('target', '_blank');
@@ -1002,7 +1001,7 @@ export class PlaybackComponent implements OnInit {
       uniqueArray = arrTime.filter(function (item, pos, self) {
         return self.indexOf(item) == pos;
       }); // remove duplicate
-      //  console.log(uniqueArray);
+      console.log('time', uniqueArray);
     }
 
     this.ser.transferData('arrPlayerTime', uniqueArray);
@@ -1011,7 +1010,7 @@ export class PlaybackComponent implements OnInit {
     this.listOfPlayers.forEach(player => {
       this.playerConfig.forEach(d => {
         if (player['config'].videoID === d.videoID) {
-          console.log(player.config.videoID, player.getPlayerStatus());
+          // console.log(player.config.videoID, player.getPlayerStatus());
         }
       })
     });

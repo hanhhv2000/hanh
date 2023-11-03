@@ -65,10 +65,10 @@ export class VaitroUserComponent implements OnInit {
 
       sodt: ['', [
         // Validators.min(99999999),
-        Validators.maxLength(10),
+        // Validators.maxLength(10),
         // Validators.pattern('(0)(32|33|34|35|36|37|38|39|52|56|58|59|70|76|78|79|81|82|83|84|85|87|86|90|91|92|93|94|96|97|98|99)\\d{7}')
         // Validators.pattern(new RegExp('[0-9]{12}'))
-        Validators.pattern('^(0)(32|33|34|35|36|37|38|39|52|56|58|59|70|76|78|79|81|82|83|84|85|87|86|90|91|92|93|94|96|97|98|99)\\d{7}$')
+        Validators.pattern('^(212|213|214|215|216|218|203|204|205|206|207|208|209|210|219|211|220|221|222|024|225|226|227|228|229|232|233|234|237|238|239|235|236|252|255|256|257|258|259|260|261|262|263|269|028|251|254|271|274|276|270|272|273|275|277|290|291|292|293|294|296|297|299)\\d{8}|(0)(32|33|34|35|36|37|38|39|52|56|58|59|70|76|78|79|81|82|83|84|85|87|86|90|91|92|93|94|96|97|98|99)\\d{7}$')
       ]],
       email: ['', [
         Validators.maxLength(32),
@@ -152,11 +152,7 @@ export class VaitroUserComponent implements OnInit {
         );
         this.ser.showInfo("Kiểm tra dữ liệu nhập !");
         return false;
-        // }
 
-        // if (!this.ser.checkIfAllControlsAreValid(this.userForm)) {
-        //   this.ser.showInfo("Vui lòng kiểm tra dữ liệu đã nhập !");
-        //   this.modal = true;
       } else {
         res = await this.api.createOrUpdateUser(user, ten, sodt, email, donvi, vaitro, ngaysinh, '', tinhtrang);
         if (res.code === 1) {

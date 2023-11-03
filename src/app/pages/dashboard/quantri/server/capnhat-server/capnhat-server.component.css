@@ -61,6 +61,13 @@ clr-input-container {
 /* :host::ng-deep .clr-input-container {
     margin-top: 0.8rem !important;
 } */
+:host::ng-deep #select {
+    padding-right: 0px !important;
+}
+
+:host::ng-deep #inputselect {
+    padding-left: 0px !important;
+}
 
 :host::ng-deep clr-input-group {
     margin-left: 0rem !important;

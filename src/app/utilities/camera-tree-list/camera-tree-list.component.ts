@@ -174,12 +174,12 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   async getAllCamera() {
     this.cameraGroups = [];
     const result = await this.api.getAll_Cameras();
-      if (result.code === 1) {
+    if (result.code === 1) {
       let tam = result.data.filter(cam => cam.serverId == 'Corev2');
       let cameras: any = []; //= result.data;
-        this.convertCameras(tam);
-       cameras = this.cameraName;
-            const organizationIds = [...new Set(cameras.map((c: any) => c.organizationIds).flat())];
+      this.convertCameras(tam);
+      cameras = this.cameraName;
+      const organizationIds = [...new Set(cameras.map((c: any) => c.organizationIds).flat())];
       organizationIds.forEach((orgId: string) => {
         const camerasInOrg = cameras.filter((c: any) => c.organizationIds.includes(orgId));
         this.cameraGroups.push({
@@ -352,15 +352,15 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   }
   getHlsColorClass(camera: any) {
     // if (camera.status == 2) {
-      let sta = camera.run_status == undefined ? '' : camera.run_status;
-      switch (sta) {
-        case '1': return HlsColorClass.retrying;
-        case '2': return HlsColorClass.on;
-        case '3': return HlsColorClass.off;
-        case '4': return HlsColorClass.off;
-        case '5': return HlsColorClass.down;
-        default: return HlsColorClass.off;
-      }
+    let sta = camera.run_status == undefined ? '' : camera.run_status;
+    switch (sta) {
+      case '1': return HlsColorClass.retrying;
+      case '2': return HlsColorClass.on;
+      case '3': return HlsColorClass.off;
+      case '4': return HlsColorClass.off;
+      case '5': return HlsColorClass.down;
+      default: return HlsColorClass.off;
+    }
     // } else
     //   return HlsColorClass.off
 
@@ -418,7 +418,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     }
   }
   showCameraModal(camera: any) {
-       this.refreshCamera(camera.cameraId);
+    this.refreshCamera(camera.cameraId);
     this.selectedCamera = camera;
     let tam = {
       title: 'Chọn',
@@ -429,7 +429,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       shapeTitle: 'plus-circle'
     }
     this.openDialog(LuongComponent, tam);
-    }
+  }
   nodeExpandedChange(event: any, orgId: string) {
     this.cameraGroups.find((g: any) => g.orgId === orgId).expanded = event;
   }
@@ -988,13 +988,29 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         if (res.code == 1)
           this.ser.showSuccess('Kích hoạt luồng ' + el.cameraId + ' thành công!');
         else
-        this.ser.showInfo('Kích hoạt luồng ' + el.cameraId + ' không thành công!' + res.code);
+          this.ser.showInfo('Kích hoạt luồng ' + el.cameraId + ' không thành công!' + res.code);
       } catch (err) {
         this.ser.showError('Lỗi kích hoạt Stream ' + err);
       }
     }
     else {
       this.ser.showInfo('Luồng ' + el.cameraId + ' đã được kích hoạt rồi!');
+    }
+  }
+  async onStopStream(el: any) {
+    if (el.status === '2') {
+      try {
+        const res = await this.api.stopStream(el.cameraId);
+        if (res.code == 1)
+          this.ser.showSuccess('Ngừng kích hoạt luồng ' + el.cameraId + ' thành công!');
+        else
+          this.ser.showInfo(' Ngừng kích hoạt luồng ' + el.cameraId + ' không thành công!' + res.code);
+      } catch (err) {
+        this.ser.showError('Lỗi Ngừng kích hoạt Stream ' + err);
+      }
+    }
+    else {
+      this.ser.showInfo('Luồng ' + el.cameraId + ' đã ngừng kích hoạt rồi!');
     }
   }
   // }

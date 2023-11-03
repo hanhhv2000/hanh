@@ -7,7 +7,7 @@
     </div>
     <div class="modal-body">
         <form clrForm [formGroup]="userForm" clrLayout="vertical">
-            <div class="clr-row" style="height: 65px;">
+            <div class="clr-row">
                 <clr-input-container class="clr-col-12 clr-col-md-2">
                     <label *ngIf="true">Mã người dùng(<span class="symbol"><clr-icon shape="star" size="6"
                                 class="is-solid"></clr-icon></span>)</label>
@@ -30,16 +30,18 @@
                 <clr-input-container class="clr-col-12 clr-col-md-3">
                     <label *ngIf="true"> Số điện thoại</label>
                     <input clrInput type="text" formControlName="sodt" name="sodt" (keypress)="_keyPress($event)"
-                        maxlength="10" />
+                        maxlength="11" />
                     <!-- <clr-control-error *clrIfError="'min'">Tối thiểu 10 số </clr-control-error> -->
-                    <clr-control-error *clrIfError="'maxlength'">Tối đa 11 số </clr-control-error>
-                    <clr-control-error *clrIfError="'pattern'">Nhập đúng số điện thoại VN!</clr-control-error>
+                    <!-- <clr-control-error *clrIfError="'maxlength'">Tối đa 11 số </clr-control-error> -->
+                    <clr-control-helper>Nhập mã số điện thoại Việt Nam </clr-control-helper>
+                    <clr-control-error *clrIfError="'pattern'">Nhập không đúng mã số điện thoại!</clr-control-error>
                 </clr-input-container>
             </div>
-            <div class="clr-row" style="height: 75px;">
+            <div class="clr-row">
                 <clr-input-container class="clr-col-12 clr-col-md-3">
                     <label *ngIf="true"> Email</label>
                     <input clrInput type="text" formControlName="email" name="email" />
+                    <!-- <clr-control-helper>Định dạng email : x@  </clr-control-helper> -->
                     <clr-control-error *clrIfError="'maxlength'">Tối đa 32 ký tự </clr-control-error>
                     <clr-control-error *clrIfError="'pattern'">Nhập không đúng định dạng Email!</clr-control-error>
                 </clr-input-container>

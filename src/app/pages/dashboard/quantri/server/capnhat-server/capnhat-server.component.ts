@@ -268,7 +268,8 @@ export class CapnhatServerComponent implements OnInit {
             // this.ser.transferData('InsertServer', 'true');
             this.dialogRef.close({ data: true });
           } else {
-            this.ser.showWarn('Không thêm được tới database!');
+
+            this.ser.showWarn('Thêm mới không thành công!');
             // this.TheResult.push('false');
             this.modal = true;
           }
@@ -277,14 +278,14 @@ export class CapnhatServerComponent implements OnInit {
             , port, hlsPublicPort, videoPublicPort, mjpegPublicPort, wsStreamPublicPort, wsPtzPublicPort, orgIds);
           console.log(res)
           if (res.code === 1) {
-            this.TheResult.push('true');
+            // this.TheResult.push('true');
             this.ser.showSuccess('Cập nhật thành công!');
             this.dialogRef.close({ data: true });
             // this.modal = false;
             // this.ser.transferData('InsertServer', 'true');
           } else {
-            this.ser.showWarn('Không cập nhật được tới database!');
-            this.TheResult.push('false');
+            this.ser.showWarn('Cập nhật không thành công!');
+            // this.TheResult.push('false');
             this.modal = true;
           }
         }

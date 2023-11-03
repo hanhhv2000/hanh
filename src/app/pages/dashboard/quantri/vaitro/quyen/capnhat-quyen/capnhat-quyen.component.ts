@@ -36,7 +36,7 @@ export class CapnhatQuyenComponent implements OnInit {
       maQuyen: ['', [
         Validators.required,
         Validators.minLength(3),
-        Validators.maxLength(12)
+        Validators.maxLength(30)
       ]],
       tenQuyen: ['', [
         Validators.required,
@@ -97,7 +97,7 @@ export class CapnhatQuyenComponent implements OnInit {
             this._clrDialogService.close({ data: true });
           }
           else {
-            this.ser.showWarn('Thêm mới không thành công; ' + res.msg);
+            this.ser.showWarn('Thêm mới không thành công; ');
             this.modal = true;
           }
         } else {
@@ -107,7 +107,7 @@ export class CapnhatQuyenComponent implements OnInit {
             this._clrDialogService.close({ data: true })
           }
           else {
-            this.ser.showWarn('Cập nhật không thành công; ' + res.msg);
+            this.ser.showWarn('Cập nhật không thành công; ');
             this.modal = true;
           }
         }

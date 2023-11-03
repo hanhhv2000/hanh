@@ -744,6 +744,35 @@ export class IvmsplayerVideoJSComponent implements OnInit {
             'manifest loaded, found ' + data.levels.length + ' quality level',
           );
         });
+        this.canvas.on(Hls.Events.ERROR, function (event, data) {
+          if (data.fatal) {
+            switch (data.type) {
+              case Hls.ErrorTypes.MEDIA_ERROR:
+                console.log('fatal media error encountered, try to recover');
+                self.canvas.recoverMediaError();
+                break;
+              case Hls.ErrorTypes.NETWORK_ERROR:
+                console.error('fatal network error encountered, try to recover', data);
+                if (data.details === Hls.ErrorDetails.MANIFEST_LOAD_ERROR || data.details === Hls.ErrorDetails.MANIFEST_LOAD_TIMEOUT || data.details === Hls.ErrorDetails.MANIFEST_PARSING_ERROR) {
+                  self.canvas.loadSource(self.config.url)
+                }
+                else {
+                  self.canvas.startLoad()
+                }
+
+                console.log(self.html5Video.duration)
+                if (self.config.isPlayback) {
+                  if (self.config.service.toLowerCase() === 'hls')
+                    self.textTotal.innerHTML = ' / ' + self.neatTime(Math.round(self.html5Video.duration) * 1000);
+                }
+                break;
+              default:
+                // cannot recover
+                self.canvas.destroy();
+                break;
+            }
+          }
+        });
         this.canvas.loadSource(this.config.url);
         // bind them together
         this.canvas.attachMedia(this.html5Video);
@@ -859,7 +888,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   }
   private updateProgress() {
     try {
-      console.log('updateProgress', this.config.service)
+      // console.log('updateProgress', this.config.service)
       if (this.config.service.toLowerCase() === 'hls') {
         let currenTime = this.html5Video.currentTime
         this.progressFill.style.width = `${currenTime / this.html5Video.duration * 100}%`;
