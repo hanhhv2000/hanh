@@ -96,18 +96,24 @@ export class CapnhatVaitroComponent implements OnInit {
         });
       }
       try {
-        res = await this.api.createRole(ma, ten, true, selected_Per);
-        if (res.code === 1) {
-          if (this.title == 'Thêm mới vai trò') {
+        if (this.title == 'Thêm mới vai trò') {
+          res = await this.api.createRole(ma, ten, true, selected_Per, true);
+          if (res.code === 1) {
             this.ser.showSuccess('Thêm mới thành công!');
             this._clrDialogService.close({ data: true });
           } else {
+            this.ser.showWarn('Không cập nhật được tới database!');
+            this.modal = true;
+          }
+        }else{
+          res = await this.api.createRole(ma, ten, true, selected_Per, false);
+          if (res.code === 1) {
             this.ser.showSuccess('Cập nhật thành công!');
             this._clrDialogService.close({ data: true });
+          } else {
+            this.ser.showWarn('Không cập nhật được tới database!');
+            this.modal = true;
           }
-        } else {
-          this.ser.showWarn('Không cập nhật được tới database!');
-          this.modal = true;
         }
       }
       catch (er) {
