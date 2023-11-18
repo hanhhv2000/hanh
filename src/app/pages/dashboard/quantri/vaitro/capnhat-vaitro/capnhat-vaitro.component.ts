@@ -102,7 +102,11 @@ export class CapnhatVaitroComponent implements OnInit {
             this.ser.showSuccess('Thêm mới thành công!');
             this._clrDialogService.close({ data: true });
           } else {
-            this.ser.showWarn('Không cập nhật được tới database!');
+            if(res.msg){
+              this.ser.showWarn(res.msg);
+            }else{
+              this.ser.showWarn('Không cập nhật được tới database!');
+            }
             this.modal = true;
           }
         }else{
