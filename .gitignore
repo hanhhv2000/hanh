@@ -46,3 +46,4 @@ testem.log
 Thumbs.db
 
 /dist-ng
+.package-lock.json
