@@ -272,6 +272,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   async saveFavorite(favoritelist: any) {
     //  console.log('dataSave ', this.playerConfig);
+    let isUpdate = false;
     let id = '';
     let str = '';
     if (favoritelist.Id === '') {
@@ -281,9 +282,15 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     else {
       id = favoritelist.Id;
       str = 'Cập nhật ';
+      console.log('Case update favorite', favoritelist)
+      isUpdate=true;
     }
     try {
-      const res = await this.api.createUpdateFavorite(id, favoritelist.Name, JSON.stringify(this.dashboard), JSON.stringify(this.playerConfig), this.options.maxCols, this.options.maxRows, 1);
+      let res = null;
+      if(!isUpdate)
+      res = await this.api.createUpdateFavorite(id, favoritelist.Name, JSON.stringify(this.dashboard), JSON.stringify(this.playerConfig), this.options.maxCols, this.options.maxRows, 1);
+      else
+      res = await this.api.createUpdateFavorite(id, favoritelist.Name, JSON.stringify(favoritelist.dashboard), JSON.stringify(favoritelist.playerConfig), favoritelist.cols, favoritelist.rows, 1);
       //  console.log(res);
       if (res.code === 1) {
         this.ser.showSuccess(str + 'thành công!');
