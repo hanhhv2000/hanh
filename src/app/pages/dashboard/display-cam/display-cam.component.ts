@@ -295,7 +295,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       if (res.code === 1) {
         this.ser.showSuccess(str + 'thành công!');
         this.ser.transferData('UpdateFavoriteLayoutComplete', true);
-      }
+      } 
       else
         this.ser.showWarn(str + 'không thành công!');
     }
