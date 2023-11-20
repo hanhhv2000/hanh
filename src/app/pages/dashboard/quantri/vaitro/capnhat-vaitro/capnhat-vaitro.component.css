@@ -113,3 +113,7 @@ div.modal-header {
 button {
     outline: none;
 }
+
+.clr-form, .clr-form-group {
+    padding: 1%;
+}

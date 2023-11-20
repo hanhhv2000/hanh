@@ -15,7 +15,7 @@
                     <input clrInput type="text" formControlName="Ma" name="Ma" />
                     <clr-control-error *clrIfError="'required'">Mã không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'minlength'">Tối thiểu 3 ký tự</clr-control-error>
-                    <clr-control-error *clrIfError="'maxlength'">Tối đa 12 ký tự!</clr-control-error>
+                    <clr-control-error *clrIfError="'maxlength'">Tối đa 20 ký tự!</clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-md-4">
                     <label *ngIf="true"> Tên camera (<span class="symbol"><clr-icon shape="star" size="6"
@@ -59,19 +59,19 @@
                 <clr-input-container class="clr-col-12 clr-col-sm-2">
                     <label *ngIf="true">Kinh độ</label>
                     <input clrInput type="number" formControlName="kinhdo" name="kinhdo" step="0.1" />
-                    <clr-control-error *clrIfError="'min'">Tối thiểu là 102 </clr-control-error>
-                    <clr-control-error *clrIfError="'max'">Tối đa là 110 </clr-control-error>
+                    <clr-control-error *clrIfError="'min'">Tối thiểu là -180 </clr-control-error>
+                    <clr-control-error *clrIfError="'max'">Tối đa là 180 </clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-sm-2">
                     <label *ngIf="true">Vĩ độ</label>
                     <input clrInput type="number" formControlName="vido" name="vido" step="0.1" />
-                    <clr-control-error *clrIfError="'min'">Tối thiểu là 8 </clr-control-error>
-                    <clr-control-error *clrIfError="'max'">Tối đa là 24 </clr-control-error>
+                    <clr-control-error *clrIfError="'min'">Tối thiểu là -90 </clr-control-error>
+                    <clr-control-error *clrIfError="'max'">Tối đa là 90 </clr-control-error>
                 </clr-input-container>
-                <clr-input-container class="clr-col-12 clr-col-sm-5">
+                <clr-input-container  class="clr-col-12 clr-col-sm-5">
                     <label *ngIf="true"> Địa chỉ</label>
-                    <input clrInput type="text" formControlName="diachi" name="diachi" />
-                    <clr-control-error *clrIfError="'maxlength'">Tối đa 80 ký tự </clr-control-error>
+                    <input clrInput style="max-width: 92%;" type="text" formControlName="diachi" name="diachi" />
+                    <clr-control-error *clrIfError="'maxlength'">Tối đa 200 ký tự </clr-control-error>
                 </clr-input-container>
                 <clr-icon shape="world" class="is-solid is-info"
                     style="cursor: pointer;margin-top: 24px; margin-left: -18px;" title="Bản đồ"

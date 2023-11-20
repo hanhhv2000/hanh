@@ -36,15 +36,15 @@ export class CapnhatQuyenComponent implements OnInit {
       maQuyen: ['', [
         Validators.required,
         Validators.minLength(3),
-        Validators.maxLength(30)
+        Validators.maxLength(20)
       ]],
       tenQuyen: ['', [
         Validators.required,
-        Validators.maxLength(45),
+        Validators.maxLength(200),
       ]],
       api: ['', [
         Validators.required,
-        Validators.maxLength(60),
+        Validators.maxLength(100),
       ]],
 
       modelControl: ['', [

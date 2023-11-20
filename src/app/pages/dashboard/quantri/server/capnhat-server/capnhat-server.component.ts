@@ -86,7 +86,7 @@ export class CapnhatServerComponent implements OnInit {
       ma: ['', [
         Validators.required,
         Validators.minLength(3),
-        Validators.maxLength(24)
+        Validators.maxLength(20)
       ]],
       Ten: ['', [
         Validators.required,
@@ -102,14 +102,14 @@ export class CapnhatServerComponent implements OnInit {
       domain: ['', [
         Validators.required,
         // Validators.minLength(4),
-        Validators.maxLength(45),
+        // Validators.maxLength(100),
         customdomainValidator('domain'),
         // passwordMatchValidator('password')
       ]],
       IP: ['', [
         Validators.required,
         // Validators.minLength(4),
-        Validators.maxLength(18),
+        // Validators.maxLength(20),
         customValidator('IP'),
         // passwordMatchValidator('password')
       ]],

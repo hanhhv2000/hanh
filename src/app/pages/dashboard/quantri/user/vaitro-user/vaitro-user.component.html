@@ -14,7 +14,7 @@
                     <input clrInput type="text" formControlName="maUser" name="maUser" [disabled]="quyen" />
                     <clr-control-error *clrIfError="'required'">Mã không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'minlength'">Tối thiểu 3 ký tự</clr-control-error>
-                    <clr-control-error *clrIfError="'maxlength'">Tối đa 12 ký tự!</clr-control-error>
+                    <clr-control-error *clrIfError="'maxlength'">Tối đa 20 ký tự!</clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-md-4">
                     <label *ngIf="true"> Tên người dùng(<span class="symbol"><clr-icon shape="star" size="6"
@@ -42,7 +42,7 @@
                     <label *ngIf="true"> Email</label>
                     <input clrInput type="text" formControlName="email" name="email" />
                     <!-- <clr-control-helper>Định dạng email : x@  </clr-control-helper> -->
-                    <clr-control-error *clrIfError="'maxlength'">Tối đa 32 ký tự </clr-control-error>
+                    <clr-control-error *clrIfError="'maxlength'">Tối đa 100 ký tự </clr-control-error>
                     <clr-control-error *clrIfError="'pattern'">Nhập không đúng định dạng Email!</clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-md-3">
