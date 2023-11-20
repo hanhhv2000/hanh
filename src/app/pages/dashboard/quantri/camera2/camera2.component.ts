@@ -92,7 +92,7 @@ export class Camera2Component implements OnInit {
       Ma: ['', [
         Validators.required,
         Validators.minLength(3),
-        Validators.maxLength(24)
+        Validators.maxLength(20)
       ]],
       Ten: ['', [
         Validators.required,
@@ -118,15 +118,15 @@ export class Camera2Component implements OnInit {
         // passwordMatchValidator('password')
       ]],
       kinhdo: ['', [
-        Validators.min(102),
-        Validators.max(110),
+        Validators.min(-180),
+        Validators.max(180),
       ]],
       vido: ['', [
-        Validators.min(8),
-        Validators.max(24),
+        Validators.min(-90),
+        Validators.max(90),
       ]],
       diachi: ['', [
-        Validators.maxLength(80),
+        Validators.maxLength(200),
       ]],
       nhan: ['', []],
       chungloai: ['', []],
@@ -235,6 +235,23 @@ export class Camera2Component implements OnInit {
     this.luongInputUpdate = [... this.streamCamera];
   }
   async submit() {
+    let lngVal = this.signUpForm.controls.kinhdo.value;
+    let latVal = this.signUpForm.controls.vido.value;
+    let kinhdo = "";
+    let vido = "";
+    if(lngVal){
+      let lngStr = lngVal.toString();
+      if(lngStr.length > 50){
+        kinhdo = lngStr.substring(0,50);
+      }
+    }
+    if(latVal){
+      let latStr = latVal.toString();
+      if(latStr.length > 50){
+        vido = latStr.substring(0,50);
+      }
+    }
+
     let body: any = {
       cameraID: this.signUpForm.controls.Ma.value,
       cameraDescription: this.signUpForm.controls.Ten.value,
@@ -242,8 +259,8 @@ export class Camera2Component implements OnInit {
       serverID: this.signUpForm.controls.Server.value,
       orgID: [this.signUpForm.controls.donVi.value],
       tag: this.signUpForm.controls.nhan.value == undefined ? '' : this.signUpForm.controls.nhan.value,
-      long: this.signUpForm.controls.kinhdo.value == null ? '' : this.signUpForm.controls.kinhdo.value.toString(),
-      lat: this.signUpForm.controls.vido.value == null ? '' : this.signUpForm.controls.vido.value.toString(),
+      long: kinhdo,
+      lat: vido,
       address: this.signUpForm.controls.diachi.value,
     }
     let res: any;

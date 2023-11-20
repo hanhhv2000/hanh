@@ -247,3 +247,11 @@ span.symbol {
 --clr-spinner-fill-color {
     color: aqua;
 }
+
+.clr-form, .clr-form-group {
+    padding: 1%;
+}
+
+.modal-footer{
+    padding: 1%;
+}

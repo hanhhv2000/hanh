@@ -19,14 +19,14 @@
                     <input clrInput type="text" formControlName="ma" name="ma" />
                     <clr-control-error *clrIfError="'required'">Mã không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'minlength'">Tối thiểu 1 ký tự</clr-control-error>
-                    <clr-control-error *clrIfError="'maxlength'">Tối đa 12 ký tự!</clr-control-error>
+                    <clr-control-error *clrIfError="'maxlength'">Tối đa 100 ký tự!</clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-md-8">
                     <label>Mô tả(<span class="symbol"><clr-icon shape="star" size="6"
                                 class="is-solid"></clr-icon></span>)</label>
                     <input clrInput type="text" formControlName="Ten" name="Ten" />
                     <clr-control-error *clrIfError="'required'">Mô tả không để trống!</clr-control-error>
-                    <clr-control-error *clrIfError="'maxlength'">Tối đa 45 ký tự </clr-control-error>
+                    <clr-control-error *clrIfError="'maxlength'">Tối đa 200 ký tự </clr-control-error>
                 </clr-input-container>
             </div>
         </form>

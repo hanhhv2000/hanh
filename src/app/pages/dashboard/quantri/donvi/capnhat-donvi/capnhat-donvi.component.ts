@@ -77,22 +77,22 @@ export class CapnhatDonviComponent implements OnInit {
       maDonVi: ['', [
         Validators.required,
         Validators.minLength(3),
-        Validators.maxLength(12),
+        Validators.maxLength(20),
       ]],
       tenDonVi: ['', [
         Validators.required,
         Validators.maxLength(45),
       ]],
       diachi: ['', [
-        Validators.maxLength(80),
+        Validators.maxLength(200),
       ]],
       kinhdo: ['', [
-        Validators.min(102),
-        Validators.max(110),
+        Validators.min(-180),
+        Validators.max(180),
       ]],
       vido: ['', [
-        Validators.min(8),
-        Validators.max(24),
+        Validators.min(-90),
+        Validators.max(90),
       ]],
       tinhtrang: ['', []],
     })
@@ -236,8 +236,23 @@ export class CapnhatDonviComponent implements OnInit {
     let maDonVi = this.donviForm.controls.maDonVi.value;
     let tenDonVi = this.donviForm.controls.tenDonVi.value;
     let diachi = this.donviForm.controls.diachi.value;
-    let kinhdo = this.donviForm.controls.kinhdo.value == null ? null : this.donviForm.controls.kinhdo.value.toString();
-    let vido = this.donviForm.controls.vido.value == null ? null : this.donviForm.controls.vido.value.toString();
+    //todo: substring (20)
+    let longitudeVal = this.donviForm.controls.kinhdo.value;
+    let kinhdo = "";
+    if(longitudeVal){
+      let longitudeStr = longitudeVal.toString();
+      if(longitudeStr.length > 50){
+        kinhdo = longitudeStr.substring(0,50);
+      }
+    }
+    let vido = "";
+    let latitudeVal = this.donviForm.controls.vido.value;
+    if(latitudeVal){
+      let latitudeStr = latitudeVal.toString();
+      if(latitudeStr.length > 50){
+        vido = latitudeStr.substring(0,50);
+      }
+    }
     const sta = this.donviForm.controls.tinhtrang.value == true ? 'hoạt động' : 'không hoạt động';
     if (!this.ser.checkIfAllControlsAreValid(this.donviForm)) {
       this.ser.showInfo("Kiểm tra dữ liệu nhập !");

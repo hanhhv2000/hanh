@@ -41,7 +41,7 @@ export class CapnhatVaitroComponent implements OnInit {
       maVaitro: ['', [
         Validators.required,
         Validators.minLength(3),
-        Validators.maxLength(24)
+        Validators.maxLength(20)
       ]],
       tenVaitro: ['', [
         Validators.required,

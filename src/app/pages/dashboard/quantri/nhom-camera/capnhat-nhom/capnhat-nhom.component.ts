@@ -44,11 +44,11 @@ export class CapnhatNhomComponent implements OnInit {
       ma: ['', [
         Validators.required,
         Validators.minLength(1),
-        Validators.maxLength(12)
+        Validators.maxLength(100)
       ]],
       Ten: ['', [
         Validators.required,
-        Validators.maxLength(45)
+        Validators.maxLength(200)
       ]],
       id: ['', [
         // Validators.required,

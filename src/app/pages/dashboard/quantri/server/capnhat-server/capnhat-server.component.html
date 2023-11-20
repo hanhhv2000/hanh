@@ -15,7 +15,7 @@
                     <!-- <clr-control-helper>Nhập mã server từ 3 đến 12 ký tự</clr-control-helper> -->
                     <clr-control-error *clrIfError="'required'">Mã không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'minlength'">Tối thiểu 3 ký tự</clr-control-error>
-                    <clr-control-error *clrIfError="'maxlength'">Tối đa 12 ký tự!</clr-control-error>
+                    <clr-control-error *clrIfError="'maxlength'">Tối đa 20 ký tự!</clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-md-3">
                     <label> Tên server(<span class="symbol"><clr-icon shape="star" size="6"
@@ -51,7 +51,6 @@
 
                     <!-- </clr-input-group> -->
                     <clr-control-error *clrIfError="'required'">Domain không để trống!</clr-control-error>
-                    <clr-control-error *clrIfError="'maxlength'">Tối đa 45 ký tự!</clr-control-error>
                     <clr-control-error *clrIfError="'domainError'">Nhập chưa đúng định dạng tên miền !
                     </clr-control-error>
                 </clr-input-container>
@@ -61,7 +60,6 @@
                                 class="is-solid"></clr-icon></span>) </label>
                     <input clrInput formControlName="IP" name="IP" type="text" placeholder="xxx.xxx.xxx.xxx" required />
                     <clr-control-error *clrIfError="'required'">Địa chỉ IP không để trống!</clr-control-error>
-                    <clr-control-error *clrIfError="'maxlength'"> Tối đa 18 ký tự! </clr-control-error>
                     <clr-control-error *clrIfError="'ipError'">Nhập chưa đúng định dạng địa chỉ IP!</clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
