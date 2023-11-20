@@ -97,7 +97,11 @@ export class CapnhatQuyenComponent implements OnInit {
             this._clrDialogService.close({ data: true });
           }
           else {
-            this.ser.showWarn('Thêm mới không thành công; ');
+            if(res.msg){
+              this.ser.showWarn(res.msg);
+            }else{
+              this.ser.showWarn('Thêm mới không thành công; ');
+            }
             this.modal = true;
           }
         } else {
