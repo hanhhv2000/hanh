@@ -74,6 +74,8 @@ export class CapnhatServerComponent implements OnInit {
   mjpegList: any = [];
   wsList: any = [];
   domainPort: any = [];
+
+
   constructor(private fb: FormBuilder, @Inject(CLR_DIALOG_DATA) public data,
     private ser: ShareDataService, private api: ApiService, private elementRef: ElementRef,
     private renderer: Renderer2,
@@ -269,7 +271,7 @@ export class CapnhatServerComponent implements OnInit {
             this.dialogRef.close({ data: true });
           } else {
 
-            this.ser.showWarn('Thêm mới không thành công!');
+            this.ser.showWarn(res.msg != null ? res.msg : 'Thêm mới không thành công!');
             // this.TheResult.push('false');
             this.modal = true;
           }
