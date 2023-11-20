@@ -16,6 +16,14 @@ body {
   margin: 0;
 }
 
+.modal-dialog {
+  min-width: 90vw;
+  }
+
+.clr-form, .clr-form-group {
+    margin: 0.3rem;
+}
+
 ::-webkit-scrollbar {
   width: .5rem;
 }

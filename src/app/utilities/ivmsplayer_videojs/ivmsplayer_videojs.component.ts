@@ -1289,13 +1289,14 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     }, 3000);
   }
   recordPlayback() {
-    if ((this.config.service.toLowerCase() == 'hls' && !this.isRecording && !this.html5Video.paused)
+    let isHLS = this.config.service.toLowerCase() == 'hls'?true:false;
+    if ((isHLS && !this.isRecording && !this.html5Video.paused)
       || (!this.isRecording && !this.canvas.paused())) {
       this.isRecording = true;
       let startTime
 
       this.recordBtn.classList.add(`${this.config.videoID}-record-btn-blink`);
-      let videosrc = document.querySelector(`#${this.config.videoID} video`);
+      let videosrc = isHLS?this.html5Video:document.querySelector(`#${this.config.videoID} video`);
       this.videoStream = (videosrc as any).captureStream ? (videosrc as any).captureStream(30) : (videosrc as any).mozCaptureStream(30);
       this.mediaRecorder = new MediaRecorder(this.videoStream);
 
@@ -1340,9 +1341,21 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   }
 
   public snapshotTaking() {
-    this.canvasAfterReady.pause()
+    let isHLS = false;
+    if (this.config.service.toLowerCase() === 'hls')
+      isHLS = true;
+
+    if (!isHLS)
+      this.canvasAfterReady.pause()
+    else
+      this.html5Video.pause()
+
     let canvas = document.getElementById(this.config.videoID + '-canvas-wraper') as HTMLCanvasElement;
-    let videosrc = document.querySelector(`#${this.config.videoID} video`) as HTMLVideoElement;
+    let videosrc
+    if (!isHLS)
+      videosrc = document.querySelector(`#${this.config.videoID} video`) as HTMLVideoElement;
+    else
+      videosrc = this.html5Video
     canvas.width = videosrc.videoWidth;
     canvas.height = videosrc.videoHeight;
     let context = canvas.getContext('2d');
@@ -1356,7 +1369,10 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       a.click();
       a.remove();
       setTimeout(() => {
-        this.canvasAfterReady.play()
+        if (!isHLS)
+          this.canvasAfterReady.play()
+        else
+          this.html5Video.play()
       }, 2000);
     });
   }

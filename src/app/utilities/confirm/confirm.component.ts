@@ -79,7 +79,7 @@ export class ConfirmComponent implements AfterViewInit, OnInit {
     //this.close.emit(null);
   }
   onUpdateCreate() {
-    //  console.log('bb', this.favoriteList)
+     console.log('here', this.favoriteList)
     let favlist: share_layoutConfigCam = new share_layoutConfigCam();
     if (this.favoriteList !== null || this.favoriteList !== undefined) {
       favlist.Id = this.favoriteList.Id;

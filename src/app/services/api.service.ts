@@ -734,13 +734,15 @@ export class ApiService {
     roleId: string,
     roleDescription: string,
     isDefault: boolean,
-    permissionIds: string[]
+    permissionIds: string[],
+    isCreate: boolean
   ) {
     const data = {
       roleId,
       roleDescription,
       isDefault,
       permissionIds,
+      isCreate
     };
     const result = await this.post(this.roleUrls.common, data);
 
