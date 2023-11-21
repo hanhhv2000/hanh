@@ -169,7 +169,7 @@ export class ShareDataService {
     console.log('popup', JSON.stringify(data))
     let parsedUrl = new URL(wd.location.href);
     let baseUrl = parsedUrl.origin;
-    let params = 'scrollbars=no,resizable=no,status=no,location=no,toolbar=no,menubar=no,width=600,height=300,left=100,top=100';
+    let params = `scrollbars=no,resizable=no,status=no,location=no,toolbar=no,menubar=no,width=${wd.screen.width},height=${wd.screen.height},left=100,top=100`;
 
     let id = 'popup_' + this.popups.length
     await localStorage.setItem(id, JSON.stringify(data))
