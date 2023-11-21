@@ -402,6 +402,7 @@ export class ApiService {
       maxRows,
       status,
     };
+    console.log(data)
     const result = await this.post(this.favoriteUrls.common, data);
     return result.data;
   }
@@ -915,7 +916,8 @@ export class ApiService {
       mjpegPublicPort,
       wsStreamPublicPort,
       wsPtzPublicPort,
-      orgIds
+      orgIds,
+      rtmpPublicPort:''
     }
     const result = await this.post(this.serverUrls.common, data);
     return result.data;
@@ -932,7 +934,8 @@ export class ApiService {
     mjpegPublicPort: string,
     wsStreamPublicPort: string,
     wsPtzPublicPort: string,
-    orgIds: string[]
+    orgIds: string[],
+    
   ) {
     const data = {
       serverName,
@@ -945,7 +948,8 @@ export class ApiService {
       mjpegPublicPort,
       wsStreamPublicPort,
       wsPtzPublicPort,
-      orgIds
+      orgIds,
+      rtmpPublicPort:''
     }
     const url = this.generateUrlWithParams(this.serverUrls.commonById, serverId);
     const result = await this.put(url, data);

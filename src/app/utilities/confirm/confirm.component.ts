@@ -86,11 +86,15 @@ export class ConfirmComponent implements AfterViewInit, OnInit {
       favlist.Name = this.ten;
       favlist.dashboard = this.favoriteList.dashboard;
       favlist.playerConfig = this.favoriteList.playerConfig;
+      favlist.cols = this.favoriteList.cols;
+      favlist.rows = this.favoriteList.rows;
     } else {
       favlist.Id = '';
       favlist.Name = this.ten;
       favlist.dashboard = [];
       favlist.playerConfig = [];
+      favlist.cols = this.favoriteList.cols;
+      favlist.rows = this.favoriteList.rows;
     }
     // console.log('log UpdateFavoriteLayout')
     this.load.transferData('UpdateFavoriteLayout', favlist);

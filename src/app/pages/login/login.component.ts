@@ -34,7 +34,7 @@ export class LoginComponent implements AfterViewInit, OnInit {
   customerName: string;
   username: string;
   password: string;
-  rememberMe: boolean = false;
+  rememberMe: boolean = true;
   otp: string;
   showOtp: boolean = false;
   showResetPass: boolean = false;

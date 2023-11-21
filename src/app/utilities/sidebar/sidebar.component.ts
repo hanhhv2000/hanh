@@ -155,6 +155,11 @@ export class SidebarComponent implements OnInit {
     }
   }
   openFile(ten: string, fileName: string, ele) {
+    console.log('chọn layout')
+    //Chọn play một sample layout mới, xóa current preset nếu có
+    this.ser.currentPlayingPreset = null
+
+    
     let new_data = new share_layoutConfigCam();
     let tam_playCof: any = [];
     let t: number = 0;

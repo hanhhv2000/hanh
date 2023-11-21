@@ -24,10 +24,10 @@
           autocomplete="new-password" />
       </clr-input-container>
 
-      <clr-checkbox-wrapper *ngIf="!showResetPass">
+      <!-- <clr-checkbox-wrapper *ngIf="!showResetPass">
         <label>Duy trì đăng nhập</label>
         <input type="checkbox" name="rememberMe" clrCheckbox [(ngModel)]="rememberMe" />
-      </clr-checkbox-wrapper>
+      </clr-checkbox-wrapper> -->
       <span class="label label-light-blue" *ngIf="ErrorShowNote">Tài khoản đăng nhập sai không quá 5 lần! </span>
       <button *ngIf="!(showOtp || showResetPass)" type="button" class="btn btn-primary" (click)="login()"
         [disabled]="btnLogin">

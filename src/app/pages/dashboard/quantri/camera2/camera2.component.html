@@ -149,7 +149,7 @@
             <clr-dg-row *clrDgItems="let item of streamCamera" [clrDgItem]="item">
                 <clr-dg-action-overflow>
                     <button class="action-item" (click)="onEdit(item)" style="font-size:12px;color:azure">
-                        <clr-icon shape="note" class="is-highlight"></clr-icon>&nbsp;Sửa
+                        <clr-icon shape="note" ></clr-icon>&nbsp;Sửa
                     </button>
                     <ng-container *ngIf="isInputCannotBeRemoved">
                         <button class="action-item" data-toggle="tooltip" data-placement="right" title="Chỉ được xóa khi camera có nhiều hơn 1 luồng đầu vào!" [disabled]="isInputCannotBeRemoved" (click)="onDelete(item)" style="font-size:12px;color:azure">
