@@ -9,7 +9,7 @@
         <form clrForm [formGroup]="userForm" clrLayout="vertical">
             <div class="clr-row">
                 <clr-input-container class="clr-col-12 clr-col-md-2">
-                    <label *ngIf="true">Mã người dùng(<span class="symbol"><clr-icon shape="star" size="6"
+                    <label *ngIf="true">Mã người dùng (<span class="symbol"><clr-icon shape="star" size="6"
                                 class="is-solid"></clr-icon></span>)</label>
                     <input clrInput type="text" formControlName="maUser" name="maUser" [disabled]="quyen" />
                     <clr-control-error *clrIfError="'required'">Mã không để trống!</clr-control-error>
@@ -17,7 +17,7 @@
                     <clr-control-error *clrIfError="'maxlength'">Tối đa 20 ký tự!</clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-md-4">
-                    <label *ngIf="true"> Tên người dùng(<span class="symbol"><clr-icon shape="star" size="6"
+                    <label *ngIf="true"> Tên người dùng (<span class="symbol"><clr-icon shape="star" size="6"
                                 class="is-solid"></clr-icon></span>)</label>
                     <input clrInput type="text" formControlName="tenUser" name="tenUser" />
                     <clr-control-error *clrIfError="'required'">Tên không để trống!</clr-control-error>
@@ -46,7 +46,7 @@
                     <clr-control-error *clrIfError="'pattern'">Nhập không đúng định dạng Email!</clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-md-3">
-                    <label for="selectedDonvi">Đơn vị(<span class="symbol"><clr-icon shape="star" size="6"
+                    <label for="selectedDonvi">Đơn vị (<span class="symbol"><clr-icon shape="star" size="6"
                                 class="is-solid"></clr-icon></span>)</label>
                     <select clrInput (change)="selectOrg($event.target.value)" formControlName="selectedDonvi"
                         name="selectedDonvi">
@@ -56,7 +56,7 @@
                     <clr-control-error *clrIfError="'required'">Chọn đơn vị!</clr-control-error>
                 </clr-input-container>
                 <clr-toggle-container class="clr-col-12 clr-col-md-3">
-                    <label *ngIf="true">Tình trạng(<span class="symbol"><clr-icon shape="star" size="6"
+                    <label *ngIf="true">Tình trạng (<span class="symbol"><clr-icon shape="star" size="6"
                                 class="is-solid"></clr-icon></span>)</label>
                     <clr-toggle-wrapper>
                         <input type="checkbox" clrToggle name="tinhtrang" formControlName="tinhtrang"

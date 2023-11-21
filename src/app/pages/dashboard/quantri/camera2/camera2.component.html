@@ -80,7 +80,8 @@
             </div>
             <div class="clr-row" style="height: 65px;">
                 <clr-input-container class="clr-col-12 clr-col-md-3">
-                    <label>Chủng loại </label>
+                    <label>Chủng loại (<span class="symbol"><clr-icon shape="star" size="6"
+                        class="is-solid"></clr-icon></span>)</label>
                     <select clrInput name="chungloai" formControlName="chungloai">
                         <option *ngFor="let item of bands; let i = index" [value]="item.value">
                             {{item.text}}
@@ -128,7 +129,8 @@
                 </div>
             </fieldset>
         </form>
-        <label class="label label-info" (click)="onAdd()" style="cursor: pointer">Thêm luồng</label>
+        <label class="label label-info" (click)="onAdd()" style="cursor: pointer">Thêm luồng </label> (<span class="symbol"><clr-icon shape="star" size="6"
+            class="is-solid"></clr-icon></span>)
         <clr-datagrid #clrVerticalNav [clrDgLoading]="loading">
             <clr-dg-column class="width--num">
                 <ng-container>
@@ -149,9 +151,16 @@
                     <button class="action-item" (click)="onEdit(item)" style="font-size:12px;color:azure">
                         <clr-icon shape="note" class="is-highlight"></clr-icon>&nbsp;Sửa
                     </button>
-                    <button class="action-item" (click)="onDelete(item)" style="font-size:12px;color:azure">
-                        <clr-icon shape="trash" class="is-error"></clr-icon>&nbsp;Xóa
-                    </button>
+                    <ng-container *ngIf="isInputCannotBeRemoved">
+                        <button class="action-item" data-toggle="tooltip" data-placement="right" title="Chỉ được xóa khi camera có nhiều hơn 1 luồng đầu vào!" [disabled]="isInputCannotBeRemoved" (click)="onDelete(item)" style="font-size:12px;color:azure">
+                            <clr-icon shape="trash" class="is-error"></clr-icon>&nbsp;Xóa
+                        </button>
+                    </ng-container>
+                    <ng-container *ngIf="!isInputCannotBeRemoved">
+                        <button class="action-item" (click)="onDelete(item)" style="font-size:12px;color:azure">
+                            <clr-icon shape="trash" class="is-error"></clr-icon>&nbsp;Xóa
+                        </button>
+                    </ng-container>
                 </clr-dg-action-overflow>
                 <clr-dg-cell class="width--num"> {{ item.note.num }} </clr-dg-cell>
                 <clr-dg-cell class="width--rtspin"> {{ item.rtsp }} </clr-dg-cell>

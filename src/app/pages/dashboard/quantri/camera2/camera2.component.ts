@@ -81,7 +81,7 @@ export class Camera2Component implements OnInit {
   inputArr: any = [];
   coreVer: number;
   capnhatInfo: boolean = false;
-
+  isInputCannotBeRemoved=false;
   constructor(private auth: AuthService, @Inject(CLR_DIALOG_DATA) public data, private fb: FormBuilder, private _clrDialogService: ClrDialogService,
     public dialogRef: ClrDialogRef<CapnhatCameraComponent>,
     private api: ApiService, private ser: ShareDataService,
@@ -141,6 +141,11 @@ export class Camera2Component implements OnInit {
   }
 
   ngOnInit(): void {
+    //Kiểm tra xem cam có it hon 1 input, neu true thi inputCannotBeRemoved = true
+    let cameraInputs = this.content?.data?.input;
+    if(cameraInputs && cameraInputs.length <= 1){
+      this.isInputCannotBeRemoved = true;
+    }
     this.GetInfo();
     this.getMeta();
     this.GetAllGroupCameras();
@@ -607,6 +612,11 @@ export class Camera2Component implements OnInit {
               tam.input.forEach((d, idx) => {
                 this.streamCamera.push(d);
               })
+              if (this.streamCamera.length > 1){
+                this.isInputCannotBeRemoved = false;
+              }else{
+                this.isInputCannotBeRemoved = true;
+              }
             }
             else {
               for (let i = 0; i < this.streamCamera.length; i++) {
@@ -624,6 +634,12 @@ export class Camera2Component implements OnInit {
               const idx = this.streamCamera.findIndex(luong => luong.note.num === s.note.num);
               if (idx > -1)
                 this.streamCamera.splice(idx, 1);
+              //check button delete
+              if (this.streamCamera.length > 1){
+                this.isInputCannotBeRemoved = false;
+              }else{
+                this.isInputCannotBeRemoved = true;
+              }
             }
             break;
           case CammeraChinhComponent:

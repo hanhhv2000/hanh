@@ -8,7 +8,8 @@
     <div class="modal-body">
         <form clrForm [formGroup]="signUpForm" clrLayout="vertical">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border"><span class="label label-warning">Thông tin luồng vào</span> </legend>
+                <legend class="scheduler-border"><span class="label label-warning">Thông tin luồng vào</span> (<span class="symbol"><clr-icon shape="star" size="6"
+                    class="is-solid"></clr-icon></span>)</legend>
                 <div class="clr-row">
                     <clr-input-container class="clr-col-12 clr-col-md-9">
                         <label *ngIf="true">RTSP (<span class="symbol"><clr-icon shape="star" size="6"
@@ -32,7 +33,8 @@
             </fieldset>
         </form>
         <fieldset class="scheduler-border">
-            <legend class="scheduler-border"> <span class="label label-warning">Thông tin luồng ra</span></legend>
+            <legend class="scheduler-border"> <span class="label label-warning">Thông tin luồng ra</span> (<span class="symbol"><clr-icon shape="star" size="6"
+                class="is-solid"></clr-icon></span>)</legend>
             <div class="clr-row">
                 <div class="clr-col-md-1">
                     <clr-toggle-container>
@@ -48,7 +50,8 @@
                     <clr-datagrid #clrVerticalNav [clrDgLoading]="loading">
                         <clr-dg-action-bar style="margin-top: 10px;">
                             <span class="label label-info" (click)="onAdd('hls');" style="cursor: pointer"><clr-icon
-                                    shape="plus-circle" class="white is-solid"></clr-icon>&nbsp;Thêm HLS</span>
+                                    shape="plus-circle" class="white is-solid"></clr-icon>&nbsp;Thêm HLS</span> (<span class="symbol"><clr-icon shape="star" size="6"
+                                        class="is-solid"></clr-icon></span>)
                         </clr-dg-action-bar>
                         <clr-dg-column class="width--numhls">
                             <ng-container>
@@ -102,7 +105,8 @@
                     <clr-datagrid #clrVerticalNav1 [clrDgLoading]="loading">
                         <clr-dg-action-bar style="margin-top: 10px;">
                             <span class="label label-info" (click)="onAdd('file');" style="cursor: pointer"><clr-icon
-                                    shape="plus-circle" class="white is-solid"></clr-icon>&nbsp;Thêm File</span>
+                                    shape="plus-circle" class="white is-solid"></clr-icon>&nbsp;Thêm File</span>(<span class="symbol"><clr-icon shape="star" size="6"
+                                        class="is-solid"></clr-icon></span>)
 
                         </clr-dg-action-bar>
                         <clr-dg-column class="width--numhls">
@@ -172,7 +176,8 @@
                     <clr-datagrid #clrVerticalNav2 [clrDgLoading]="loading">
                         <clr-dg-action-bar style="margin-top: 10px;">
                             <span class="label label-info" (click)="onAdd('rtsp');" style="cursor: pointer"><clr-icon
-                                    shape="plus-circle" class="white is-solid"></clr-icon>&nbsp;Thêm Rtsp</span>
+                                    shape="plus-circle" class="white is-solid"></clr-icon>&nbsp;Thêm Rtsp</span> (<span class="symbol"><clr-icon shape="star" size="6"
+                                        class="is-solid"></clr-icon></span>)
                         </clr-dg-action-bar>
                         <clr-dg-column class="width--outputrtsp">
                             <ng-container>
@@ -228,7 +233,8 @@
                     <clr-datagrid #clrVerticalNav3 [clrDgLoading]="loading">
                         <clr-dg-action-bar style="margin-top: 10px;">
                             <span class="label label-info" (click)="onAdd('ws');" style="cursor: pointer"><clr-icon
-                                    shape="plus-circle" class="white is-solid"></clr-icon>&nbsp;Thêm WS</span>
+                                    shape="plus-circle" class="white is-solid"></clr-icon>&nbsp;Thêm WS</span> (<span class="symbol"><clr-icon shape="star" size="6"
+                                        class="is-solid"></clr-icon></span>)
                         </clr-dg-action-bar>
                         <clr-dg-column class="width--outputws">
                             <ng-container>
@@ -284,7 +290,8 @@
                     <clr-datagrid #clrVerticalNav4 [clrDgLoading]="loading">
                         <clr-dg-action-bar style="margin-top: 10px;">
                             <span class="label label-info" (click)="onAdd('rtmp');" style="cursor: pointer"><clr-icon
-                                    shape="plus-circle" class="white is-solid"></clr-icon>&nbsp;Thêm RTMP</span>
+                                    shape="plus-circle" class="white is-solid"></clr-icon>&nbsp;Thêm RTMP</span> (<span class="symbol"><clr-icon shape="star" size="6"
+                                        class="is-solid"></clr-icon></span>)
                         </clr-dg-action-bar>
                         <clr-dg-column class="width--numhls">
                             <ng-container>
