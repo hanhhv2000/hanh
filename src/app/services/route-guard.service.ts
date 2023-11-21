@@ -3,6 +3,7 @@ import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot, UrlTr
 import { Observable } from 'rxjs';
 
 import { AuthService } from './auth.service';
+import { ShareDataService } from '../pages/share-data.service';
 
 @Injectable({
   providedIn: 'root'
@@ -11,13 +12,22 @@ export class RouteGuardService implements CanActivate {
 
   constructor(
     private auth: AuthService,
-    private router: Router
+    private router: Router,
+    private ser:ShareDataService
   ) { }
 
   canActivate(
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
   ): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
+    //clear current preset data if available
+    try {
+      if(route.data.link.includes('display-cam'))
+      this.ser.currentPlayingPreset = null;
+      console.log(route.data)
+    } catch (error) {
+      
+    }
     if (!this.auth.userInfo) {
       console.log('Route guard activated!');
       return this.router.parseUrl('/login');

@@ -103,6 +103,7 @@ export class ShareDataService {
   currenttinhieu = this.detailTinhieu.asObservable();
   currentPreset = this.detailPreset.asObservable();
 
+  currentPlayingPreset=null;
   //currentDetail = new Subject();
   constructor(private toast: ToastrService, private router: Router, private globalConfig: AppConfigService) { }
 

@@ -402,6 +402,7 @@ export class ApiService {
       maxRows,
       status,
     };
+    console.log(data)
     const result = await this.post(this.favoriteUrls.common, data);
     return result.data;
   }

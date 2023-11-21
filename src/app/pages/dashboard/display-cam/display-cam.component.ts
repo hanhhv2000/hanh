@@ -281,15 +281,20 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     }
     else {
       id = favoritelist.Id;
-      str = 'Cập nhật ';
+      str = 'Cập nhật Preset ';
       console.log('Case update favorite', favoritelist)
       isUpdate=true;
     }
     try {
       let res = null;
       if(!isUpdate)
+      //Tạo mới
       res = await this.api.createUpdateFavorite(id, favoritelist.Name, JSON.stringify(this.dashboard), JSON.stringify(this.playerConfig), this.options.maxCols, this.options.maxRows, 1);
+      else if(isUpdate && this.ser.currentPlayingPreset!=null)
+      //Cập nhật tự động
+      res = await this.api.createUpdateFavorite(id, this.ser.currentPlayingPreset.Name, JSON.stringify(this.dashboard), JSON.stringify(this.playerConfig), this.options.maxCols, this.options.maxRows, 1);
       else
+      //Đổi tên
       res = await this.api.createUpdateFavorite(id, favoritelist.Name, JSON.stringify(favoritelist.dashboard), JSON.stringify(favoritelist.playerConfig), favoritelist.cols, favoritelist.rows, 1);
       //  console.log(res);
       if (res.code === 1) {
@@ -746,7 +751,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.ser.showInfo('Đang chạy tuần tự, để thực hiện việc này vui lòng tắt chạy tuần tự !');
     } else {
       var item = JSON.parse(ev.dataTransfer.getData("item"));
-
+      console.log('An item has been dropped', item)
       const t = this.selectedService(item);
       // console.log(t)
       if (t.e !== undefined)
@@ -871,6 +876,15 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         if (this.playerConfig[index] === '') {
           this.playerConfig[index] = this.inputConfigCamera(item, optionsCam, s);
           this.ser.transferData('playersStatus', this.dataPlayer);
+
+          //Lúc này một cam mới đã được thêm vào layout và play thành công
+          //console.log('Ổn áp')
+          //kiểm tra xem có preset nào đang chạy hay ko, nếu có auto save preset
+          if(this.ser.currentPlayingPreset!=null)
+          {
+            console.log('một cam mới thêm vào preset đang chạy', this.ser.currentPlayingPreset)
+            this.autoSavePreset();
+          }
         } else
           this.ser.showInfo("Layout đã có camera !");
       } else {
@@ -882,6 +896,20 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     }
     console.log('config', this.playerConfig);
   }
+
+  autoSavePreset()
+  {
+    let favlist: share_layoutConfigCam = new share_layoutConfigCam();
+    favlist.Id = this.ser.currentPlayingPreset.Id;
+    favlist.Name = this.ser.currentPlayingPreset.ten;
+    favlist.dashboard = this.ser.currentPlayingPreset.dashboard;
+    favlist.playerConfig = this.ser.currentPlayingPreset.playerConfig;
+    favlist.cols = this.ser.currentPlayingPreset.cols;
+    favlist.rows = this.ser.currentPlayingPreset.rows;
+    this.ser.transferData('UpdateFavoriteLayout', favlist);
+  }
+
+
   inputConfigCamera(item, optionsCam, s: any) {
     return {
       url: optionsCam.url_link,
@@ -899,7 +927,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     };
   }
   chonLuong(item, index, model, s: any) {
-    console.log(s);
+    console.log('Kiểm tra luồng ', s);
     let url_link: string = '';
     let codec: string = '';
     let luongCamera: string = '';
@@ -1018,7 +1046,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     return item.id;
   }
   rmClick(index) {
-
+    console.log('rm player from layout');
     if (index > -1) {
       let tam = this.playerConfig[index];
       this.ccid.listOfCurrentCCID.splice(this.ccid.listOfCurrentCCID.indexOf(tam), 1);
@@ -1026,6 +1054,27 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.playerConfig[index] = '';
       this.option[index] = '';
       this.ser.transferData('playersStatus', this.dataPlayer);
+    }
+
+    //kiểm tra xem có đang chạy preset nào ko, có thì auto update
+    if(this.ser.currentPlayingPreset!=null)
+    {
+      try {
+        this.api.createUpdateFavorite(this.ser.currentPlayingPreset.Id, this.ser.currentPlayingPreset.Name, JSON.stringify(this.dashboard), JSON.stringify(this.playerConfig), this.options.maxCols, this.options.maxRows, 1)
+        .then(res=>{
+          if (res.code === 1) {
+            this.ser.showSuccess('Cập nhật Preset thành công!');
+            this.ser.transferData('UpdateFavoriteLayoutComplete', true);
+          } 
+          else
+            this.ser.showWarn('Cập nhật Preset không thành công!');
+        })
+      }
+      catch (err) {
+        this.toast.error('Lỗi :' + err, 'Thông báo', {
+          tapToDismiss: true
+        });
+      }
     }
   }
   refreshBtnResize(cameraId): void {

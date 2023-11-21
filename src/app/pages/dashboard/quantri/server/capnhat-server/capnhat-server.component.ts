@@ -270,8 +270,8 @@ export class CapnhatServerComponent implements OnInit {
             // this.ser.transferData('InsertServer', 'true');
             this.dialogRef.close({ data: true });
           } else {
-
-            this.ser.showWarn(res.msg != null ? res.msg : 'Thêm mới không thành công!');
+            let msgElement = res?.msg? res.msg : 'Thêm mới không thành công!';
+            this.ser.showWarn(msgElement);
             // this.TheResult.push('false');
             this.modal = true;
           }

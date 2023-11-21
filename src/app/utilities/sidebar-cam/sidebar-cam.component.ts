@@ -29,6 +29,7 @@ export class SidebarCamComponent implements OnInit {
   ShareData: share_layoutConfigCam;
   dialogResult: string;
   box: any;
+
   //th: spiner_sig;
   constructor(private api: ApiService, private ser: ShareDataService,
     private toast: ToastrService,
@@ -158,6 +159,9 @@ export class SidebarCamComponent implements OnInit {
     this.ser.transferData('Layout', new_data);
     this.ser.transferData('playersStatus', '');
 
+    //Đang chọn play preset này, lưu lại
+    this.ser.currentPlayingPreset = new_data;
+    console.log('Playing preset',this.ser.currentPlayingPreset)
   }
   onMouseDown(e: MouseEvent) {
     if (e.detail > 1) e.preventDefault();
