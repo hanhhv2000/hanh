@@ -18,9 +18,9 @@ export class XacnhanComponent implements OnInit {
   // subscription: Subscription;
   content: string;
   constructor(@Inject(CLR_DIALOG_DATA) public data, public dialogRef: ClrDialogRef<XacnhanComponent>) {
-    this.content = data.content;
-    // console.log(this.content);
-    this.modalContent = 'Xác nhận xóa ?'
+    this.content = (typeof data.content === 'string' || data.content instanceof String) ? data.content : '';
+    console.log('dialog Xóa Content', this.content);
+    this.modalContent = `Xác nhận xóa ${this.content}?`
   }
 
   ngOnInit(): void {

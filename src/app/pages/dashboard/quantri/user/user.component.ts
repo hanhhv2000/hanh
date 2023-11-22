@@ -191,7 +191,7 @@ export class UserComponent implements OnInit {
   onDelete(e) {
 
     if (this.chkVaitroQuyen('user_delete') && this.auth.userInfo.userId !== e.username) {
-      this.openDialog(XacnhanComponent, e.username);
+      this.openDialog(XacnhanComponent, 'người dùng' + e.username);
     }
     else
       this.ser.showWarn('Không được xóa người dùng :' + e.username)

@@ -16,6 +16,33 @@ function passwordMatchValidator(password: string): ValidatorFn {
   };
 }
 
+function isPasswordInTheRightFormat(password: string): ValidatorFn {
+  return (control: FormControl) => {
+    console.log(control)
+    if (!control || !control.parent) {
+      return null;
+    }
+
+    let pattern = new RegExp(
+      "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[-+_!@#$%^&*.,?]).+$"
+    );
+
+    // If the string is empty or does not meet the minimum
+    // then print No
+    if (!control.parent.get(password).value  || control.parent.get(password).value .length === 0 || control.parent.get(password).value .length < 10) {
+      return { wrongformat: true };
+    }
+    // Print Yes If the string matches
+    // with the Regex
+    if (pattern.test(control.parent.get(password).value )) {
+      return null;
+    } else {
+      return { wrongformat: true };
+    }
+
+  };
+}
+
 @Component({
   selector: 'app-change-password',
   templateUrl: './change-password.component.html',
@@ -30,13 +57,14 @@ export class ChangePasswordComponent implements OnInit {
     this.MatKhauForm = this.fb.group({
       matKhauCu: ['', [
         Validators.required,
-        Validators.minLength(8),
+        Validators.minLength(10),
         Validators.maxLength(24)
       ]],
       matKhauMoi: ['', [
         Validators.required,
-        Validators.minLength(3),
-        Validators.maxLength(24)
+        Validators.minLength(10),
+        Validators.maxLength(24),
+        isPasswordInTheRightFormat('matKhauMoi'),
       ]],
       matKhauMoi2: ['', [
         Validators.required,
@@ -64,7 +92,7 @@ export class ChangePasswordComponent implements OnInit {
         this.ser.showSuccess('Đổi mật khẩu thành công!');
         this.logOut();
       } else {
-        this.ser.showWarn('Không đổi được mật khẩu!');
+        this.ser.showWarn(res.msg != null ? res.msg : 'Không đổi được mật khẩu!');
         // console.log(res.msg);
       }
     }
@@ -83,4 +111,9 @@ export class ChangePasswordComponent implements OnInit {
       this.router.navigate(['login']);
     }
   }
+  closeForm()
+  {
+    this.router.navigate(['home']);
+  }
+
 }

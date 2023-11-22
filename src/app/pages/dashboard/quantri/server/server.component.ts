@@ -152,7 +152,7 @@ export class ServerComponent implements OnInit {
   onDelete(e) {
     if (!this.checkExistCameraInServer(e.serverId)) {
       if (this.chkVaitroQuyen('server_delete')) {
-        this.openDialog(XacnhanComponent, e.serverId);
+        this.openDialog(XacnhanComponent, 'server' + e.serverId);
       }
       else
         this.ser.showWarn('Không cấp quyền xóa!  :' + e.serverId);

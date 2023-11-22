@@ -103,7 +103,7 @@ export class NhomCameraComponent implements OnInit {
   onDelete(e) {
 
     if (this.chkVaitroQuyen('camgroup_del')) {
-      this.openDialog(XacnhanComponent, e.camGroupId);
+      this.openDialog(XacnhanComponent, 'nhóm camera ' + e.camGroupId);
     }
     else
       this.ser.showWarn('Không được xóa nhóm :' + e.camgroupName);

@@ -595,7 +595,7 @@ export class Camera2Component implements OnInit {
   onDelete(e) {
     if (this.chkVaitroQuyen('cam_delete')) {
       //let tam  = this.auth.userRoles;
-      this.openDialog(XacnhanComponent, e);
+      this.openDialog(XacnhanComponent, 'camera ' + e.cameraId);
     }
     else
       this.ser.showWarn('Không cấp quyền xóa camera: ');

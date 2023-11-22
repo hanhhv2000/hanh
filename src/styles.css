@@ -17,9 +17,11 @@ body {
 }
 
 .modal-dialog {
-  min-width: 90vw;
+  min-width: fit-content;
   }
-
+  .modal-body-wrapper {
+    padding: 0 0.3rem;
+  }
 .clr-form, .clr-form-group {
     margin: 0.3rem;
 }

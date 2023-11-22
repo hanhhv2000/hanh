@@ -160,7 +160,7 @@ export class VaitroQuyenComponent implements OnInit {
   }
   onDelete(e) {
     if (this.chkVaitroQuyen('role_delete')) {
-      this.openDialog(XacnhanComponent, e.roleId);
+      this.openDialog(XacnhanComponent, 'vai trò ' + e.roleId);
     } else {
       this.ser.showInfo('Chưa được cấp quyền xóa!')
     }

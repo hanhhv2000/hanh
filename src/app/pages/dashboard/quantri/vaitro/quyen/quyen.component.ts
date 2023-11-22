@@ -74,7 +74,7 @@ export class QuyenComponent implements OnInit {
   }
   onDelete(e) {
     if (this.chkVaitroQuyen('permission_delete')) {
-      this.openDialog(XacnhanComponent, e.permissionId);
+      this.openDialog(XacnhanComponent, 'quyền ' + e.permissionId);
     } else
       this.ser.showInfo('Chưa có quyền xóa!');
   };
