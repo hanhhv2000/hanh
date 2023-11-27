@@ -62,6 +62,10 @@
         <clr-icon shape="caret down" size="16"></clr-icon>
       </button>
       <clr-dropdown-menu *clrIfOpen clrPosition="bottom-right">
+        <a href="javascript://" (click)="onShowDieuKhoan()" clrDropdownItem>
+          <clr-icon shape="list"></clr-icon>
+          Điều khoản sử dụng
+        </a>
         <a routerLink="/dashboard/quantri/change-password" clrDropdownItem>
           <clr-icon shape="key" class="is-solid" size="12"></clr-icon>
           Đổi mật khẩu

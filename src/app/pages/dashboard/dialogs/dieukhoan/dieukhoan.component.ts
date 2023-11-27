@@ -57,4 +57,8 @@ export class DieukhoanComponent implements OnInit {
     this.selected = !this.selected;
     console.log(this.signUpForm.controls.chk.value);
   }
+  revertAgreement_Click() {
+    this.dialogRef.close({ data: true });
+    this.modal = false;
+  }
 }

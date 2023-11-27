@@ -17,8 +17,11 @@ export class XacnhanComponent implements OnInit {
   modalContent: string;
   // subscription: Subscription;
   content: string;
+  isRevertAgreement = null
   constructor(@Inject(CLR_DIALOG_DATA) public data, public dialogRef: ClrDialogRef<XacnhanComponent>) {
     this.content = (typeof data.content === 'string' || data.content instanceof String) ? data.content : '';
+    if(this.content =='')
+    this.isRevertAgreement = data.content;
     console.log('dialog Xóa Content', this.content);
     this.modalContent = `Xác nhận xóa ${this.content}?`
   }

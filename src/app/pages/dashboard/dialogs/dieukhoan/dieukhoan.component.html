@@ -136,7 +136,7 @@
                 </p> -->
             </div>
 
-            <div class="card-footer">
+            <div *ngIf="content.isReview==null" class="card-footer">
                 <form clrForm [formGroup]="signUpForm" clrLayout="vertical">
                     <clr-checkbox-container>
                         <clr-checkbox-wrapper>
@@ -155,12 +155,21 @@
         <!-- </div>
         </div> -->
     </div>
-    <div class="modal-footer">
-        <button type="button" class="btn btn-info btn-sm" (click)="btnNotOK_Click();">
+    <div *ngIf="content.isReview==null" class="modal-footer">
+        <button type="button" class="btn btn-info btn-sm" (click)="btnNotOK_Click()">
             <clr-icon shape="times-circle"></clr-icon>&nbsp;Không đồng ý
         </button>
-        <button type="button" class="btn btn-info btn-sm" (click)="submit();">
+        <button type="button" class="btn btn-info btn-sm" (click)="submit()">
             <clr-icon shape="times-circle"></clr-icon>&nbsp;Đồng ý
+        </button>
+    </div>
+
+    <div *ngIf="content.isReview!=null && content.isReview" class="modal-footer">
+        <button type="button" class="btn btn-info btn-sm" (click)="revertAgreement_Click()">
+            <clr-icon style="color: tomato;" shape="times-circle"></clr-icon>&nbsp;Hủy bỏ Đồng Ý Điều Khoản
+        </button>
+        <button type="button" class="btn btn-info btn-sm" (click)="btnNotOK_Click()">
+            Đóng
         </button>
     </div>
 

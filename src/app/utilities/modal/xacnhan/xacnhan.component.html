@@ -5,18 +5,34 @@
             <!-- <cds-icon shape="grid-view" size="sm" status="info"></cds-icon>&nbsp;{{title}} -->
         </span>
     </div>
-    <div class="modal-body">
+    <div *ngIf="isRevertAgreement==null" class="modal-body">
         <clr-icon shape="warning-standard" class="is-warning"></clr-icon>&nbsp;
         {{modalContent}}
         <!-- <app-childsequence (messageChanged)="onMessageChange($event)"></app-childsequence> -->
     </div>
+
+    <div *ngIf="isRevertAgreement!=null" class="modal-body">
+        <clr-icon shape="warning-standard" class="is-warning"></clr-icon>&nbsp;
+        VỀ VIỆC PHẢN ĐỐI - HẠN CHẾ - RÚT LẠI SỰ ĐỒNG Ý XỬ LÝ DỮ LIỆU CÁ NHÂN<br><br>
+        <div style="max-width: 50vw;">
+            Kính gửi Quý khách hàng,<br><br>
+            Khách hàng có quyền phản đối, hạn chế hoặc rút lại sự đồng ý xử lý Dữ liệu cá nhân của Khách hàng. Tuy nhiên,
+            việc phản đối, hạn chế hoặc rút lại sự đồng ý xử lý Dữ liệu cá nhân của Khách hàng có thể dẫn tới việc VNPT/Công
+            †y con của VNPT không thể cung cấp Sản phẩm, dịch vụ cho Khách hàng, điều này đồng nghĩa với việc
+            'VNPT/Công ty con của VNPT có thể đơn phương chấm dứt hợp đồng mà không cần phải bồi thường cho Khách
+            hàng do các điều kiện để thực hiện hợp đồng đã thay đổi. Do đó, VNPT/Công ty con của VNPT khuyến nghị Khách
+            hàng cân nhắc kĩ lưỡng trước khi phản đối, hạn chế hoặc rút lại sự đồng ý xử lý Dữ liệu cá nhân của Khách hàng.
+        </div>
+       
+    </div>
+
     <div class="modal-footer">
         <button type="button" class="btn btn-info btn-sm" clrDialogClose>
             <clr-icon shape="vmw-app"></clr-icon>
             Bỏ qua
         </button>
         <button type="button" class="btn btn-info btn-sm" (click)="setData()">
-            <clr-icon shape="success-standard" class="is-warning" solid></clr-icon>&nbsp;Đồng ý
+            <clr-icon shape="success-standard" class="is-warning" solid></clr-icon>&nbsp;Đồng ý <span *ngIf="isRevertAgreement">tiếp tục hủy bỏ</span>
         </button>
     </div>
 </clr-modal>
