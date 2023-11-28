@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import jwt_decode from 'jwt-decode';
 import * as dayjs from 'dayjs';
 import { IUserInfo } from '../interfaces/user-info';
+import { AppConfigService } from './app-config.service';
 //import { IrolePermissionInfo } from '../interfaces/rolepermission-info';
 
 const CACHE_ITEM_NAME = 'userInfo';
@@ -16,7 +17,7 @@ export class AuthService {
   userToLogout: string = null;
   userRoles: any = [];
 
-  constructor() {
+  constructor(private globalConfig:AppConfigService) {
     this.loadUserSessionFromCache();
   }
 
@@ -103,15 +104,14 @@ export class AuthService {
 
   public clearCache() {
     this.userInfo = null;
-    localStorage.removeItem(CACHE_ITEM_NAME);
+    (this.globalConfig.isPersistentData?localStorage:sessionStorage).removeItem(CACHE_ITEM_NAME);
     this.userRoles = null;
-    localStorage.removeItem(CACHE_ITEM_ROLEPERMISSION);
-
+    (this.globalConfig.isPersistentData?localStorage:sessionStorage).removeItem(CACHE_ITEM_ROLEPERMISSION);    
   }
 
   private loadUserSessionFromCache() {
-    const cachedUserInfo = localStorage.getItem(CACHE_ITEM_NAME);
-    const cachedRolesInfo = localStorage.getItem(CACHE_ITEM_ROLEPERMISSION);
+    const cachedUserInfo = (this.globalConfig.isPersistentData?localStorage:sessionStorage).getItem(CACHE_ITEM_NAME);
+    const cachedRolesInfo = (this.globalConfig.isPersistentData?localStorage:sessionStorage).getItem(CACHE_ITEM_ROLEPERMISSION);
     this.userRoles = JSON.parse(cachedRolesInfo);
     if (cachedUserInfo) {
       try {
@@ -133,7 +133,7 @@ export class AuthService {
   }
 
   private setCache() {
-    localStorage.setItem(CACHE_ITEM_NAME, JSON.stringify(this.userInfo));
-    localStorage.setItem(CACHE_ITEM_ROLEPERMISSION, JSON.stringify(this.userRoles));
+    (this.globalConfig.isPersistentData?localStorage:sessionStorage).setItem(CACHE_ITEM_NAME, JSON.stringify(this.userInfo));
+    (this.globalConfig.isPersistentData?localStorage:sessionStorage).setItem(CACHE_ITEM_ROLEPERMISSION, JSON.stringify(this.userRoles));
   }
 }

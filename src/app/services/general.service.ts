@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
+import { AppConfigService } from './app-config.service';
 
 @Injectable({
   providedIn: 'root'
@@ -8,11 +9,11 @@ export class GeneralService {
   isLogin = false;
   userData
   APIUrl = 'http://10.70.123.100:8086/api/';
-  constructor(private router: Router) { }
+  constructor(private router: Router, private globalConfig:AppConfigService) { }
   token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySUQiOiJzdXBlcjEiLCJpYXQiOjE2NTMzNzY4MzcsImV4cCI6MTY4NDkzNDQzN30.TXGAHAbf02oua-RkQ8B0BYZlLbbxxdr22FQl5M5yu_8';
   logout() {
     this.isLogin = false;
-    localStorage.removeItem('userData');
+    (this.globalConfig.isPersistentData?localStorage:sessionStorage).removeItem('userData');
     this.router.navigate(['/home'], { queryParams: { clearHistory: true } });
   }
 

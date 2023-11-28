@@ -68,7 +68,7 @@ export class PresetPopupComponent implements OnInit {
       let self = this;
       var win = window.nw.Window.get(); win.on('close', function () {
         if (window.location.href.includes('preset-popup')) {
-          localStorage.removeItem(self.popup_id);
+          (this.globalConfig.isPersistentData?localStorage:sessionStorage).removeItem(self.popup_id);
           self.share.popups = self.share.popups.filter(e => e.id == self.popup_id);
         }
         win.close(true);
@@ -100,7 +100,7 @@ export class PresetPopupComponent implements OnInit {
   async setUpDataProd() {
     return new Promise((resolve, reject) => {
       try {
-        for (const [key, value] of Object.entries(localStorage)) {
+        for (const [key, value] of Object.entries(this.globalConfig.isPersistentData?localStorage:sessionStorage)) {
           if (key.includes('popup')) {
             this.popup_id = key
             this.popup_data = value

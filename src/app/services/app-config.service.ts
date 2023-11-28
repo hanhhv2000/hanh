@@ -15,6 +15,7 @@ export class AppConfigService {
   isApp: boolean;
   coreVer: number;
   link: string;
+  isPersistentData: boolean
   load() {
     return new Promise((resolve, reject) => {
       const req = new XMLHttpRequest();
@@ -32,6 +33,7 @@ export class AppConfigService {
         this.isApp = config.isApp;
         this.coreVer = config.coreVer;
         this.link = config.linkHLS;
+        this.isPersistentData = config.isPersistentData!=null?config.isPersistentData:true;
         resolve(this);
       };
       req.send();

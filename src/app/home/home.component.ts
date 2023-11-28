@@ -18,7 +18,7 @@ export class HomeComponent implements OnInit {
 
     if (this.globalConfig.isProd) {
       let checkIfThisIsPopup = false
-      for (const [key, value] of Object.entries(localStorage)) {
+      for (const [key, value] of Object.entries(this.globalConfig.isPersistentData?localStorage:sessionStorage)) {
         if (key.includes('popup')) {
           checkIfThisIsPopup = true; break;
         }

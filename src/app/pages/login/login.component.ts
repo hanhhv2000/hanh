@@ -184,14 +184,14 @@ export class LoginComponent implements AfterViewInit, OnInit {
   setLoginCounter() {
     this.loginCounter += 1;
     let Counter = {}
-    const tam = localStorage.getItem(CACHE_LOGIN_COUNTER);
+    const tam = (this.appConfig.isPersistentData?localStorage:sessionStorage).getItem(CACHE_LOGIN_COUNTER);
     const sTime = JSON.parse(tam);
     if (sTime != null) {
       Counter = {
         startTime: this.startTimeLogin.toString(),
         counter: this.loginCounter.toString()
-      }
-      localStorage.setItem(CACHE_LOGIN_COUNTER, JSON.stringify(Counter));
+      };
+      (this.appConfig.isPersistentData?localStorage:sessionStorage).setItem(CACHE_LOGIN_COUNTER, JSON.stringify(Counter));
     }
     else {
       this.startTimeLogin = moment(new Date());
@@ -220,7 +220,7 @@ export class LoginComponent implements AfterViewInit, OnInit {
         this.time = true;
         this.btnLogin = false;
         this.loginCounter = 0;
-        localStorage.clear();
+        (this.appConfig.isPersistentData?localStorage:sessionStorage).clear();
       }
     }, 1000);
   }
