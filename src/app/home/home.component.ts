@@ -18,7 +18,7 @@ export class HomeComponent implements OnInit {
 
     if (this.globalConfig.isProd) {
       let checkIfThisIsPopup = false
-      for (const [key, value] of Object.entries(this.globalConfig.isPersistentData?localStorage:sessionStorage)) {
+      for (const [key, value] of Object.entries(this.globalConfig.isPersistentData ? localStorage : sessionStorage)) {
         if (key.includes('popup')) {
           checkIfThisIsPopup = true; break;
         }
@@ -26,31 +26,24 @@ export class HomeComponent implements OnInit {
       if (checkIfThisIsPopup)
         this.router.navigate(['/preset-popup']);
       else {
-        if (this.authen.userInfo == null)
-          this.router.navigate(['/login'])
-        else {
-          this.router.navigate(['/dashboard/display-cam']).then(res => {
-            console.log("navigate video ok")
-          });
-          // this.router.navigate(['/dashboard/ffmpeg'])
-        }
+        this.regularNavigateFlow();
       }
     }
-    else {
-      if (this.authen.userInfo == null)
-        this.router.navigate(['/login'])
-      else {
-        this.router.navigate(['/dashboard/display-cam']).then(res => {
-          console.log("navigate video ok")
-        });
-        // this.router.navigate(['/dashboard/ffmpeg'])
-      }
-    }
-
+    else this.regularNavigateFlow()
 
 
   }
 
-
+  regularNavigateFlow() {
+    if (this.authen.userInfo == null)
+      this.router.navigate(['/login'])
+    else {
+      this.router.navigate(['/dashboard/display-cam']).then(res => {
+        console.log("navigate video ok")
+      });
+    }
+  }
 
 }
+
+

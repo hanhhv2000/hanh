@@ -369,6 +369,10 @@ export class LoginComponent implements AfterViewInit, OnInit {
     }
   }
   async updateUserInfo() {
+
+    let tmpUserData = this.auth.userInfo.userData;
+    tmpUserData['acceptCutomer']=true;
+
     let res: any;
     let user: string = this.auth.userInfo.userId;
     let ten: string = this.auth.userInfo.name;
@@ -378,7 +382,7 @@ export class LoginComponent implements AfterViewInit, OnInit {
     let vaitro: any = [];//= this.auth.userRoles;
     let ngaysinh: string = this.auth.userInfo.birthday;
     let tinhtrang: string = this.auth.userInfo.status;
-    let userData: string = JSON.stringify({ 'acceptCutomer': true });
+    let userData: string = JSON.stringify(tmpUserData);
     vaitro = [...new Set(this.auth.userRoles.map((c: any) => c.roleId).flat())];
     console.log(user, ten, sodt, email, donvi, vaitro, ngaysinh, userData, tinhtrang);
     // console.log(vaitro)

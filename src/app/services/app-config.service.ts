@@ -15,7 +15,8 @@ export class AppConfigService {
   isApp: boolean;
   coreVer: number;
   link: string;
-  isPersistentData: boolean
+  isPersistentData: boolean;
+  isCheckFirstTimeChangePass:boolean
   load() {
     return new Promise((resolve, reject) => {
       const req = new XMLHttpRequest();
@@ -34,6 +35,7 @@ export class AppConfigService {
         this.coreVer = config.coreVer;
         this.link = config.linkHLS;
         this.isPersistentData = config.isPersistentData!=null?config.isPersistentData:true;
+        this.isCheckFirstTimeChangePass = config.isCheckFirstTimeChangePass!=null?config.isCheckFirstTimeChangePass:false;
         resolve(this);
       };
       req.send();

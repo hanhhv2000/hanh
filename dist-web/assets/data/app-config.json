@@ -9,5 +9,6 @@
   "isProd": false,
   "isApp": false,
   "coreVer": 2,
-  "linkHLS": "http://10.70.123.100:88"
+  "linkHLS": "http://10.70.123.100:88",
+  "isPersistentData":false
 }

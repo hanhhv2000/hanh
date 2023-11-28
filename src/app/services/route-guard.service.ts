@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 
 import { AuthService } from './auth.service';
 import { ShareDataService } from '../pages/share-data.service';
+import { AppConfigService } from './app-config.service';
 
 @Injectable({
   providedIn: 'root'
@@ -13,7 +14,8 @@ export class RouteGuardService implements CanActivate {
   constructor(
     private auth: AuthService,
     private router: Router,
-    private ser:ShareDataService
+    private ser: ShareDataService,
+    private appConfig:AppConfigService
   ) { }
 
   canActivate(
@@ -22,16 +24,32 @@ export class RouteGuardService implements CanActivate {
   ): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
     //clear current preset data if available
     try {
-      if(route.data.link.includes('display-cam'))
-      this.ser.currentPlayingPreset = null;
+      if (route.data.link.includes('display-cam'))
+        this.ser.currentPlayingPreset = null;
       console.log(route.data)
     } catch (error) {
-      
+
     }
     if (!this.auth.userInfo) {
       console.log('Route guard activated!');
       return this.router.parseUrl('/login');
-    } else {
+    }
+    else {
+      try {
+        console.log(this.auth.userInfo.userData)
+        if (!route.data.link.includes('change-password') && this.appConfig.isCheckFirstTimeChangePass)
+        {
+          if ((this.auth.userInfo.userData?.changedPasswordFirstTime == null) ||
+          (this.auth.userInfo.userData?.changedPasswordFirstTime != null && !this.auth.userInfo.userData?.changedPasswordFirstTime)) {
+          //kiem tra xem da doi tk lan dau hay chua
+          this.router.navigate(['/dashboard/quantri/change-password']);
+          console.log('Chưa đổi pass lần đầu')
+        }
+      }
+      } catch (error) {
+        console.log(error)
+      }
+
       return true;
       // if (Object.keys(route.data).length === 0) {
       //   return true;
