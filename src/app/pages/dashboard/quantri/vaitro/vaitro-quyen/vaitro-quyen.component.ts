@@ -151,7 +151,7 @@ export class VaitroQuyenComponent implements OnInit {
         title: 'Thêm mới vai trò',
         data: [],
         btn_title: 'Lưu',
-        shape: 'inbox',
+        shape: 'check',
         shapeTitle: 'plus-circle'
       }
       this.openDialog(CapnhatVaitroComponent, tam);

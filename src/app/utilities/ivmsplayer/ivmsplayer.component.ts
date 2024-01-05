@@ -8,6 +8,7 @@ import fixWebmDuration from "fix-webm-duration";
 import { AppConfigService } from '../../services/app-config.service';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 //import { ShareDataService } from 'src/app/pages/share-data.service.js';
+import axios from 'axios';
 declare var Panzoom
 @Component({
   selector: 'app-ivmsplayer',
@@ -144,10 +145,25 @@ export class IvmsplayerComponent implements OnInit {
 
   private hiddenJPEG
   private isTranscoderPlaying = false;
+  private isMjpegStreamAlive = false;
+
   constructor(public appConfig: AppConfigService, private el: ElementRef,
     private zone: NgZone, public host: ElementRef<HTMLElement>, private ser: ShareDataService
   ) { }
 
+  //Các hàm dùng riêng cho v2, force player1 sử dụng mjpeg từ client transcoder.
+  mjpeg_adjustInputConfig() {
+    this.config.service = 'mjpeg';
+    this.config.isPlayback = false;
+  }
+  async initializeMjpegStream() {
+    try {
+      await axios.post(`http://127.0.0.1:1111/send_mjpeg/${this.config.videoID}/@@@${this.config.url}`);
+      this.isMjpegStreamAlive = true;
+    } catch (error) {
+      console.log(error)
+    }
+  }
   canvasOnMouseDown(e) {
     if (this.config.cutPicture) {
       if (this.webChimeraPlayer.playing && this.chkItemOfArrNull(this.currentRecList)) {
@@ -393,6 +409,10 @@ export class IvmsplayerComponent implements OnInit {
   ngOnInit(): void {
     //this.arrSub = [];
     this.setDefaultInput();
+    if(this.appConfig.coreVer==2)
+    this.mjpeg_adjustInputConfig();
+
+
     // if (this.kieu !== undefined) {
     //   this.kieuDichVu = this.kieu;
     //   // console.log('start: ' + this.mode, this.modeLuong);
@@ -434,7 +454,6 @@ export class IvmsplayerComponent implements OnInit {
     if (this.config.cutPicture == null)
       this.config.cutPicture = false;
   }
-
   styleSetup() {
     let self = this
     document.addEventListener("visibilitychange", function (this) {
@@ -939,25 +958,29 @@ export class IvmsplayerComponent implements OnInit {
       })
 
     if (this.config.service.toLowerCase() == 'mjpeg') {
-      let self = this;
-      this.renderContext = this.canvas.getContext('2d');
-      this.hiddenJPEG = document.createElement('img') as HTMLImageElement;
-      this.hiddenJPEG.onload = function () {
-        setTimeout(() => {
-          self.playerPlaceholder.style.visibility = "hidden";
-        }, 2000);
-        self.canvas.width = self.hiddenJPEG.naturalWidth;
-        self.canvas.height = self.hiddenJPEG.naturalHeight;
-        this.onload = null;
-        //Default as 42 frames/second
-        setInterval(draw, 42);
-      };
-      function draw() {
-        // draw the img directly on 'direct'
-        if (self.isTranscoderPlaying)
-          self.renderContext.drawImage(self.hiddenJPEG, 0, 0);
+
+      this.initializeMjpegStream().then()
+      {
+        let self = this;
+        this.renderContext = this.canvas.getContext('2d');
+        this.hiddenJPEG = document.createElement('img') as HTMLImageElement;
+        this.hiddenJPEG.onload = function () {
+          setTimeout(() => {
+            self.playerPlaceholder.style.visibility = "hidden";
+          }, 2000);
+          self.canvas.width = self.hiddenJPEG.naturalWidth;
+          self.canvas.height = self.hiddenJPEG.naturalHeight;
+          this.onload = null;
+          //Default as 42 frames/second
+          setInterval(draw, 42);
+        };
+        function draw() {
+          // draw the img directly on 'direct'
+          if (self.isTranscoderPlaying)
+            self.renderContext.drawImage(self.hiddenJPEG, 0, 0);
+        }
+        this.hiddenJPEG.src = `http://127.0.0.1:1111/get_mjpeg/${this.config.videoID}`;
       }
-      this.hiddenJPEG.src = this.config.url
     }
     else {
       // this.renderContext = window.nw.require("webgl-video-renderer").setupCanvas(this.canvas);
@@ -1043,7 +1066,6 @@ export class IvmsplayerComponent implements OnInit {
     }
   }
   ngAfterViewInit() {
-
     this.styleSetup();
     this.uiAndLibsBinding();
     if (this.config.autoPlay) {
@@ -1337,7 +1359,7 @@ export class IvmsplayerComponent implements OnInit {
         console.log(error)
       }
     }
-    else if (this.config.service.toLowerCase() == 'mjpeg') {
+    else if (this.config.service.toLowerCase() == 'mjpeg' && this.isMjpegStreamAlive) {
       this.statusTxt = this.statusConfig.loading.text;
       this.changeStatusIconColor('loading')
       this.statusTxt = this.statusConfig.running.text
@@ -1360,7 +1382,7 @@ export class IvmsplayerComponent implements OnInit {
       }
     })
 
-  }
+  };
   pauseVideo() {
     if (this.webChimeraPlayer != null && this.webChimeraPlayer.playing) {
       this.statusTxt = this.statusConfig.stop.text
@@ -1489,7 +1511,6 @@ export class IvmsplayerComponent implements OnInit {
       this.recordBtn.classList.remove(`${this.config.videoID}-record-btn-blink`)
     }
   }
-
   snapshotTakingFromRecord() {
     if ((this.webChimeraPlayer != null && this.webChimeraPlayer.playing) || this.isTranscoderPlaying) {
       this.snapshotBtn.classList.add(`${this.config.videoID}-snapshot-btn-shake`);

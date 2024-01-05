@@ -9,10 +9,10 @@
         <app-sequence-app-child (messageChanged)="onMessageChange($event)"></app-sequence-app-child>
     </div>
     <div class="modal-footer">
-        <button type="button" class="btn btn-info btn-sm" clrDialogClose>
+        <button type="button" class="btn btn-info btn-lg" clrDialogClose>
             <cds-icon shape="times-circle"></cds-icon>&nbsp;Đóng
         </button>
-        <button type="button" class="btn btn-info btn-sm" (click)="getdata()" [clrDialogClose]="'true'">
+        <button type="button" class="btn btn-info btn-lg" (click)="getdata()" [clrDialogClose]="'true'">
             <cds-icon shape="play" solid status="warning" solid></cds-icon>&nbsp;Chạy tuần tự
         </button>
     </div>

@@ -356,7 +356,7 @@ export class LoginComponent implements AfterViewInit, OnInit {
       title: tua,
       data: tamData,
       btn_title: 'Lưu',
-      shape: 'inbox',
+      shape: 'check',
       shapeTitle: 'world'
     }
     this.openDialog(DieukhoanComponent, tam);

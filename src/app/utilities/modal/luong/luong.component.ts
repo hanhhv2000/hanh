@@ -69,7 +69,7 @@ export class LuongComponent implements OnInit {
       data: item,
       // prCode: this.pCode,
       btn_title: 'Lưu',
-      shape: 'inbox',
+      shape: 'check',
       shapeTitle: 'update',
       }
        this.openDialog(ChitietComponent, tam);

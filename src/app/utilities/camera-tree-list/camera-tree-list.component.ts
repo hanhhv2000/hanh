@@ -426,7 +426,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       data: camera,
       status: this.live,
       btn_title: 'Lưu',
-      shape: 'inbox',
+      shape: 'check',
       shapeTitle: 'plus-circle'
     }
     this.openDialog(LuongComponent, tam);

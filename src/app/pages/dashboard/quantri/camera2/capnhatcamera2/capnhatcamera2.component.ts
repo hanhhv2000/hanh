@@ -463,7 +463,7 @@ export class Capnhatcamera2Component implements OnInit {
       data: [],
       // prCode: this.pCode,
       btn_title: 'Lưu',
-      shape: 'inbox',
+      shape: 'check',
       shapeTitle: 'plus-circle',
       stream: this.signUpForm.controls.rtsp.value.substring(0, 4)
     }
@@ -478,7 +478,7 @@ export class Capnhatcamera2Component implements OnInit {
       data: item,
       // prCode: this.pCode,
       btn_title: 'Lưu',
-      shape: 'inbox',
+      shape: 'check',
       shapeTitle: 'update',
       stream: this.signUpForm.controls.rtsp.value.substring(0, 4)
     }

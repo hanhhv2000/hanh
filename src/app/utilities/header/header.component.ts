@@ -91,7 +91,7 @@ export class HeaderComponent implements OnInit {
       title: tua,
       data: tamData,
       btn_title: 'Lưu',
-      shape: 'inbox',
+      shape: 'check',
       shapeTitle: 'world',
       isReview: true
     }

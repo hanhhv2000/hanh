@@ -249,7 +249,7 @@ export class CameraComponent implements OnInit {
         data: [],
         //  prCode: this.pCode,
         btn_title: 'Lưu',
-        shape: 'inbox',
+        shape: 'check',
         shapeTitle: 'plus-circle',
         groupCamera: this.groupCamera,
         server: this.server,

@@ -127,7 +127,7 @@ export class DonviComponent implements OnInit {
         data: [],
         prCode: this.pCode,
         btn_title: 'Lưu',
-        shape: 'inbox',
+        shape: 'check',
         shapeTitle: 'plus-circle'
       }
       this.openDialog(CapnhatDonviComponent, tam);

@@ -93,7 +93,6 @@ export class ShareDataService {
       .pipe(map(message => message.dataload))
       .subscribe(callback);
   }
-
   private detailSource = new BehaviorSubject<share_layoutConfigCam>(this.layoutConfigCam);
   private detailSig = new BehaviorSubject<spiner_sig>(this.spinerData);
   private detailTinhieu = new BehaviorSubject<resize_scr>(this.tinhieuData);

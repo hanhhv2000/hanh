@@ -139,7 +139,7 @@ export class ServerComponent implements OnInit {
         data: [],
         //  prCode: this.pCode,
         btn_title: 'Lưu',
-        shape: 'inbox',
+        shape: 'check',
         shapeTitle: 'plus-circle',
         orgList: this.orgList,
         currentOrg: [],

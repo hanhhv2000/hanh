@@ -107,7 +107,7 @@
                     </clr-control-error>
                     <!-- </clr-input-group> -->
                 </clr-input-container>
-                <!-- <button class="btn btn-icon btn-sm" aria-label="main menu"> -->
+                <!-- <button class="btn btn-icon btn-lg" aria-label="main menu"> -->
                 <clr-icon shape="world" class="is-solid is-info" style="cursor: pointer; margin-top: 30px;"
                     (click)="onAdd();">
                 </clr-icon>&nbsp;<label style="cursor: pointer; margin-top: 30px; color: rgb(131, 222, 250);"
@@ -393,10 +393,10 @@
         </form>
     </div>
     <div class="modal-footer">
-        <button type="button" class="btn btn-info btn-sm" clrDialogClose>
+        <button type="button" class="btn btn-info btn-lg" clrDialogClose>
             <clr-icon shape="times-circle"></clr-icon>&nbsp;Đóng
         </button>
-        <button type="button" class="btn btn-info btn-sm" (click)="submit()">
+        <button type="button" class="btn btn-info btn-lg" (click)="submit()">
             <!-- [disabled]="!signUpForm.dirty || signUpForm.invalid" [clrDialogClose]="TheResult"> -->
 
             <clr-icon [attr.shape]="shape" class="is-warning"></clr-icon>&nbsp;{{btn_title}}

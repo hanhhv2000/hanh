@@ -549,7 +549,7 @@ export class Camera2Component implements OnInit {
         data: tamData,
         // prCode: this.pCode,
         btn_title: 'Lưu',
-        shape: 'inbox',
+        shape: 'check',
         shapeTitle: 'plus-circle'
       }
       this.openDialog(Capnhatcamera2Component, tam);
@@ -567,7 +567,7 @@ export class Camera2Component implements OnInit {
         data: tamData,
         // prCode: this.pCode,
         btn_title: 'Lưu',
-        shape: 'inbox',
+        shape: 'check',
         shapeTitle: 'world'
       }
       this.openDialog(CammeraChinhComponent, tam);

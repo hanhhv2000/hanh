@@ -180,7 +180,7 @@ export class UserComponent implements OnInit {
         title: 'Thêm mới người dùng',
         data: [],
         btn_title: 'Lưu',
-        shape: 'inbox',
+        shape: 'check',
         shapeTitle: 'plus-circle'
       }
       this.openDialog(VaitroUserComponent, tam);

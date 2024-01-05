@@ -107,7 +107,7 @@ export class QuyenComponent implements OnInit {
         title: 'Thêm mới quyền',
         data: [],
         btn_title: 'Lưu',
-        shape: 'inbox',
+        shape: 'check',
         shapeTitle: 'plus-circle'
       }
       this.openDialog(CapnhatQuyenComponent, tam);

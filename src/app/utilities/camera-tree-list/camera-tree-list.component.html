@@ -77,13 +77,13 @@
             <span class="service-status">{{(selectedCamera.output.hls?.enable === 1 &&
               selectedCamera.output.hls?.status
               == 1 )? 'Đã kích hoạt' : 'Chưa kích hoạt'}}</span>
-            <button type="button" class="btn btn-sm" (click)="activateService('hls')"
+            <button type="button" class="btn btn-lg" (click)="activateService('hls')"
               *ngIf="selectedCamera.output.hls?.enable === 0 || selectedCamera.output.hls?.status === 2">
               <cds-icon shape="shield-check" solid></cds-icon>
 
               Kích hoạt
             </button>
-            <button type="button" class="btn btn-sm" (click)="deactivateService('hls')"
+            <button type="button" class="btn btn-lg" (click)="deactivateService('hls')"
               *ngIf="selectedCamera.output.hls?.enable && selectedCamera.output.hls?.status !== 2">
               <cds-icon shape="shield-x" solid></cds-icon>
               Hủy
@@ -95,12 +95,12 @@
             <span class="service-status">{{(selectedCamera.output.file?.enable === 1 &&
               selectedCamera.output.file?.status === 1 ) ? 'Đã kích hoạt' : 'Chưa kích
               hoạt'}}</span>
-            <button type="button" class="btn btn-sm" (click)="activateService('recording')"
+            <button type="button" class="btn btn-lg" (click)="activateService('recording')"
               *ngIf="selectedCamera.output.file?.enable === 0 || selectedCamera.output.file?.status === 2">
               <cds-icon shape="shield-check" solid></cds-icon>
               Kích hoạt
             </button>
-            <button type="button" class="btn btn-sm" (click)="deactivateService('recording')"
+            <button type="button" class="btn btn-lg" (click)="deactivateService('recording')"
               *ngIf="selectedCamera.output.file?.enable && selectedCamera.output.file?.status !== 2">
               <cds-icon shape="shield-x" solid></cds-icon> Hủy
             </button>
@@ -109,11 +109,11 @@
             <label><u>Mjpeg</u></label>
             <span class="service-status">{{(selectedCamera.output.mjpeg?.enable === 1 &&
               selectedCamera.output.mjpeg?.status === 1) ? 'Đã kích hoạt' : 'Chưa kích hoạt'}}</span>
-            <button type="button" class="btn btn-sm" (click)="activateService('mjpeg')"
+            <button type="button" class="btn btn-lg" (click)="activateService('mjpeg')"
               *ngIf="selectedCamera.output.mjpeg?.enable === 0 || selectedCamera.output.mjpeg?.status === 2">
               <cds-icon shape="shield-check" solid></cds-icon> Kích hoạt
             </button>
-            <button type="button" class="btn btn-sm" (click)="deactivateService('mjpeg')"
+            <button type="button" class="btn btn-lg" (click)="deactivateService('mjpeg')"
               *ngIf="selectedCamera.output.mjpeg?.enable && selectedCamera.output.mjpeg?.status !== 2">
               <cds-icon shape="shield-x" solid></cds-icon> Hủy
             </button>
@@ -123,11 +123,11 @@
             <label><u>Rtsp</u></label>
             <span class="service-status">{{(selectedCamera.output.rtsp?.enable === 1 &&
               selectedCamera.output.rtsp?.status === 1) ? 'Đã kích hoạt' : 'Chưa kích hoạt'}}</span>
-            <button type="button" class="btn btn-sm" (click)="activateService('rtsp')"
+            <button type="button" class="btn btn-lg" (click)="activateService('rtsp')"
               *ngIf="selectedCamera.output.rtsp?.enable === 0 || selectedCamera.output.rtsp?.status === 3">
               <cds-icon shape="shield-check" solid></cds-icon> Kích hoạt
             </button>
-            <button type="button" class="btn btn-sm" (click)="deactivateService('rtsp')"
+            <button type="button" class="btn btn-lg" (click)="deactivateService('rtsp')"
               *ngIf="selectedCamera.output.rtsp?.enable && selectedCamera.output.rtsp?.status !== 3">
               <cds-icon shape="shield-x" solid></cds-icon> Hủy
             </button>
@@ -137,11 +137,11 @@
             <label><u>WebSocket</u></label>
             <span class="service-status">{{(selectedCamera.output.ws?.enable === 1 &&
               selectedCamera.output.ws?.status === 1)? 'Đã kích hoạt' : 'Chưa kích hoạt'}}</span>
-            <button type="button" class="btn btn-sm" (click)="activateService('ws')"
+            <button type="button" class="btn btn-lg" (click)="activateService('ws')"
               *ngIf="selectedCamera.output.ws?.enable === 0 || selectedCamera.output.ws?.status === 2">
               <cds-icon shape="shield-check" solid></cds-icon> Kích hoạt
             </button>
-            <button type="button" class="btn btn-sm" (click)="deactivateService('ws')"
+            <button type="button" class="btn btn-lg" (click)="deactivateService('ws')"
               *ngIf="selectedCamera.output.ws?.enable && selectedCamera.output.ws?.status !== 2">
               <cds-icon shape="shield-x" solid></cds-icon> Hủy
             </button>
@@ -261,10 +261,10 @@
     </form>
   </cds-modal-content>
   <cds-modal-actions>
-    <button type="button" class="btn btn-outline btn-sm" (click)="modalHls = false">
+    <button type="button" class="btn btn-outline btn-lg" (click)="modalHls = false">
       <cds-icon shape="times-circle"></cds-icon>&nbsp;Đóng
     </button>
-    <button type="button" class="btn btn-primary btn-sm" (click)="setData();">
+    <button type="button" class="btn btn-primary btn-lg" (click)="setData();">
       <cds-icon shape="storage" status="warning" solid></cds-icon>&nbsp;
       Đồng ý</button>
   </cds-modal-actions>

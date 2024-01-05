@@ -93,7 +93,7 @@ export class NhomCameraComponent implements OnInit {
         title: 'Thêm mới nhóm camera',
         data: [],
         btn_title: 'Lưu',
-        shape: 'inbox',
+        shape: 'check',
         shapeTitle: 'plus-circle'
       }
       this.openDialog(CapnhatNhomComponent, tam);

@@ -8,7 +8,7 @@
         <div class="limit-height">
             <clr-datagrid #clrVerticalNav [clrDgLoading]="loading">
                 <clr-dg-action-bar>
-                    <div class="btn-group btn-outline-primary btn-sm">
+                    <div class="btn-group btn-outline-primary btn-lg">
                         <button id="edit" class="btn" (click)="onAdd()" style="outline:none;">
                             <cds-icon shape="plus-circle" status="info"></cds-icon>
                             Thêm
@@ -53,8 +53,10 @@
                     <clr-dg-cell class="width--kinhdo">{{item.lng}}</clr-dg-cell>
                     <clr-dg-cell class="width--vido">{{item.lat}}</clr-dg-cell>
                     <clr-dg-cell class="width--status" style="text-align: center;">
-                        <input type="checkbox" name="options" clrCheckbox [(ngModel)]="item.status"
-                            class='switch notoggle' disabled />
+                        <!-- <input type="checkbox" name="options" clrCheckbox [(ngModel)]="item.status"
+                            class='switch notoggle' disabled /> -->
+                        <cds-icon *ngIf="item.status" shape="check"></cds-icon>
+                        <clr-icon *ngIf="!item.status" shape="lock"> </clr-icon>
                     </clr-dg-cell>
                     <clr-dg-cell class="width--createdOn">{{item.createdOn}}</clr-dg-cell>
                 </clr-dg-row>

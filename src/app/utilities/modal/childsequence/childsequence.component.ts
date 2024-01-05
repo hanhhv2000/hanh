@@ -92,7 +92,7 @@ export class ChildsequenceComponent implements OnInit {
       data: [],
       time: 0,
       btn_title: 'Lưu',
-      shape: 'inbox',
+      shape: 'check',
       shapeTitle: 'plus-circle'
     }
     this.preset = tam;
