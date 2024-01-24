@@ -20,9 +20,10 @@ export class XacnhanComponent implements OnInit {
   isRevertAgreement = null
   constructor(@Inject(CLR_DIALOG_DATA) public data, public dialogRef: ClrDialogRef<XacnhanComponent>) {
     this.content = (typeof data.content === 'string' || data.content instanceof String) ? data.content : '';
-    if(this.content =='')
+    // console.log('du lieu xoa', data)
+    if(this.content =='' && data.content.service==null)
     this.isRevertAgreement = data.content;
-    console.log('dialog Xóa Content', this.content);
+    // console.log('dialog Xóa Content', this.content);
     this.modalContent = `Xác nhận xóa ${this.content}?`
   }
 

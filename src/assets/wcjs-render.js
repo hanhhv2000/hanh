@@ -65,7 +65,6 @@ function setupCanvas(canvas, vlc, options) {
         delete canvas.gl; // in case of fallback renderer
         return;
     }
-
     vlc.pixelFormat = vlc.I420;
     canvas.I420Program = gl.createProgram();
     var program = canvas.I420Program;
@@ -98,7 +97,6 @@ function setupCanvas(canvas, vlc, options) {
         " gl_FragColor = vec4( texture2D(YTexture, vTextureCoord).x, texture2D(UTexture, vTextureCoord).x, texture2D(VTexture, vTextureCoord).x, 1) * YUV2RGB;",
         "}"
     ].join("\n");
-
     var fragmentShader = gl.createShader(gl.FRAGMENT_SHADER);
     gl.shaderSource(fragmentShader, fragmentShaderSource);
     gl.compileShader(fragmentShader);
@@ -113,7 +111,6 @@ function setupCanvas(canvas, vlc, options) {
     gl.enableVertexAttribArray(vertexPositionAttribute);
     var textureCoordAttribute = gl.getAttribLocation(program, "aTextureCoord");
     gl.enableVertexAttribArray(textureCoordAttribute);
-
     var verticesBuffer = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, verticesBuffer);
     gl.bufferData(gl.ARRAY_BUFFER,
@@ -126,7 +123,6 @@ function setupCanvas(canvas, vlc, options) {
         new Float32Array([1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0]),
         gl.STATIC_DRAW);
     gl.vertexAttribPointer(textureCoordAttribute, 2, gl.FLOAT, false, 0, 0);
-
     gl.y = new Texture(gl);
     gl.u = new Texture(gl);
     gl.v = new Texture(gl);

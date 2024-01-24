@@ -1,15 +1,15 @@
 {
-  "apiEndPoint": "http://10.70.123.100:8085/api",
-  "ptzWsEndpoint": "ws://10.70.123.6:8200",
-  "cameraStatusWsEndpoint": "http://10.70.123.100:8772",
+  "apiEndPoint": "http://10.70.123.6:8085/api",
+  "ptzWsEndpoint": "ws://10.70.123.6:9082",
+  "cameraStatusWsEndpoint": "http://10.70.123.6:9082",
   "enableRestartHlsOnScheduler": false,
   "appTitle": "iVMS",
   "customerName": "VNPT IT2",
   "primaryColor": "#FF6347",
   "isProd": false,
-  "isApp": false,
+  "isApp": true,
   "coreVer": 2,
-  "linkHLS": "http://10.70.123.100:88",
-  "isPersistentData":true,
+  "linkHLS": "http://10.70.123.6:81",
+  "isPersistentData":false,
   "isCheckFirstTimeChangePass":true
 }

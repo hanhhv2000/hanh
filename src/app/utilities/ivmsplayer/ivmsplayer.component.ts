@@ -152,6 +152,7 @@ export class IvmsplayerComponent implements OnInit {
   ) { }
 
   //Các hàm dùng riêng cho v2, force player1 sử dụng mjpeg từ client transcoder.
+
   mjpeg_adjustInputConfig() {
     this.config.service = 'mjpeg';
     this.config.isPlayback = false;
@@ -160,8 +161,10 @@ export class IvmsplayerComponent implements OnInit {
     try {
       await axios.post(`http://127.0.0.1:1111/send_mjpeg/${this.config.videoID}/@@@${this.config.url}`);
       this.isMjpegStreamAlive = true;
+      return Promise.resolve(true)
     } catch (error) {
-      console.log(error)
+      console.log('Fail to init mjpeg stream',error)
+      return Promise.reject(false)
     }
   }
   canvasOnMouseDown(e) {
@@ -1074,16 +1077,6 @@ export class IvmsplayerComponent implements OnInit {
         this.togglePlay();
       }, randomNumber * 1000);
     }
-    // console.log('arr :' + this.arrSub);
-    // if (this.arrSub !== undefined) {
-    //   this.lenArrSub = this.arrSub.length - 1;
-    //   if (this.lenArrSub > 0) {
-    //     for (let i = 0; i < this.lenArrSub; ++i) {
-    //       this.currentRecList[i] = null;
-    //     }
-    //   }
-    // }
-    // console.log(this.currentRecList);
   }
 
   //PLAYER FUNCTIONS
@@ -1427,7 +1420,9 @@ export class IvmsplayerComponent implements OnInit {
   ngOnDestroy() {
     console.log('Player is about to be removed');
     try {
-      this.renderContext.gl.getExtension('WEBGL_lose_context').loseContext();
+      // this.renderContext.gl.getExtension('WEBGL_lose_context').loseContext();
+      if(this.config.service.toLowerCase() == 'mjpeg' && this.isMjpegStreamAlive)
+      axios.get(`http://127.0.0.1:1111/remove_mjpeg/${this.config.videoID}`);
     } catch (error) {
       console.log(error)
     }
