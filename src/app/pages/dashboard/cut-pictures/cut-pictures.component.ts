@@ -154,11 +154,13 @@ export class CutPicturesComponent implements OnInit {
     // this.changedOptions();
   }
   addCameraId(playerConfig, dataCamera, dv) {
-    console.log(dv);
+    console.log('Thông tin cam vừa gửi qua', playerConfig, dataCamera, dv);
     if (playerConfig.length > 0) {
       let j = this.indexArr;
       let resultCheck = dv.dichvu;// this.checkLiveLink(dataCamera);
       this.option[j] = resultCheck;
+      console.log('resultCheck', resultCheck);
+
       if (resultCheck == 'hls')
         this.modeHLS[j] = this.checkMode('hls', dataCamera, dv);
       else

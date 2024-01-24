@@ -15,7 +15,7 @@ const DEFAULT_REQUEST_TIMEOUT = 40000; // 20 seconds
 export class ApiService {
   private axiosCaller: any;
   mapUrl = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&';
-  linkUrl = 'http://localhost:1111/send_mjpeg/{1}/@@@';
+  linkUrl = 'http://127.0.0.1:1111/send_mjpeg/{1}/@@@';
 
   private authUrls = {
     login: '/auth/login',

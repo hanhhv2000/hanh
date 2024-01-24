@@ -159,17 +159,24 @@ export class IvmsplayerComponent implements OnInit {
   }
   async initializeMjpegStream() {
     try {
-      await axios.post(`http://127.0.0.1:1111/send_mjpeg/${this.config.videoID}/@@@${this.config.url}`);
+      // let url = `http://127.0.0.1:1111/send_mjpeg/${this.config.videoID}/@@@${this.config.url}`;
+      if(!this.config.url.startsWith('http://127.0.0.1:1111'))
+      this.config.url = `http://127.0.0.1:1111/send_mjpeg/${this.config.videoID}/@@@${this.config.url}`;
+    
+      console.log('here', this.config.url);
+      await axios.post(this.config.url, {}, { headers: { 'Content-Type': 'text/plain' } });
+      console.log('mjpeg stream is created')
       this.isMjpegStreamAlive = true;
       return Promise.resolve(true)
     } catch (error) {
-      console.log('Fail to init mjpeg stream',error)
+      console.log('Fail to init mjpeg stream', error)
       return Promise.reject(false)
     }
   }
   canvasOnMouseDown(e) {
+    console.log('Trang thai player' + this.isTranscoderPlaying, 'Trang thai mjpeg' + this.isMjpegStreamAlive, 'Danh sách hiện tại' + this.chkItemOfArrNull(this.currentRecList) )
     if (this.config.cutPicture) {
-      if (this.webChimeraPlayer.playing && this.chkItemOfArrNull(this.currentRecList)) {
+      if (((this.webChimeraPlayer!=null && this.webChimeraPlayer.playing) || this.isTranscoderPlaying) && this.chkItemOfArrNull(this.currentRecList)) {
         //  console.log('mousedown')
         e.preventDefault();
         e.stopPropagation();
@@ -191,7 +198,7 @@ export class IvmsplayerComponent implements OnInit {
   }
   canvasOnMouseUp(e) {
     if (this.config.cutPicture) {
-      if (this.webChimeraPlayer.playing) {
+      if ((this.webChimeraPlayer!=null && this.webChimeraPlayer.playing) || this.isTranscoderPlaying) {
         // console.log('mouseup') 
         e.preventDefault();
         e.stopPropagation();
@@ -245,7 +252,7 @@ export class IvmsplayerComponent implements OnInit {
   }
   canvasOnMouseMove(e) {
     if (this.config.cutPicture) {
-      if (this.webChimeraPlayer.playing) {
+      if ((this.webChimeraPlayer!=null && this.webChimeraPlayer.playing) || this.isTranscoderPlaying) {
         // console.log('mousemove') 
         e.preventDefault();
         e.stopPropagation();
@@ -297,7 +304,7 @@ export class IvmsplayerComponent implements OnInit {
   }
   canvasOnMouseOut(e) {
     if (this.config.cutPicture) {
-      if (this.webChimeraPlayer.playing && this.currentRecList.length < 5) {
+      if (((this.webChimeraPlayer!=null && this.webChimeraPlayer.playing) || this.isTranscoderPlaying) && this.currentRecList.length < 5) {
         // console.log('mouseout')
 
         e.preventDefault();
@@ -412,8 +419,8 @@ export class IvmsplayerComponent implements OnInit {
   ngOnInit(): void {
     //this.arrSub = [];
     this.setDefaultInput();
-    if(this.appConfig.coreVer==2)
-    this.mjpeg_adjustInputConfig();
+    if (this.appConfig.coreVer == 2)
+      this.mjpeg_adjustInputConfig();
 
 
     // if (this.kieu !== undefined) {
@@ -980,7 +987,11 @@ export class IvmsplayerComponent implements OnInit {
         function draw() {
           // draw the img directly on 'direct'
           if (self.isTranscoderPlaying)
-            self.renderContext.drawImage(self.hiddenJPEG, 0, 0);
+            {
+              self.renderContext.drawImage(self.hiddenJPEG, 0, 0);
+              if (self.config.cutPicture && self.currentRecList.length > 0)
+              self.cutFrameToSubview();
+            }
         }
         this.hiddenJPEG.src = `http://127.0.0.1:1111/get_mjpeg/${this.config.videoID}`;
       }
@@ -1075,7 +1086,7 @@ export class IvmsplayerComponent implements OnInit {
       let randomNumber = Math.floor(Math.random() * 5) + 1;
       setTimeout(() => {
         this.togglePlay();
-      }, randomNumber * 1000);
+      }, randomNumber * 5000);
     }
   }
 
@@ -1121,7 +1132,7 @@ export class IvmsplayerComponent implements OnInit {
     this.currentTime = newTime * this.webChimeraPlayer.input.length;
   }
   togglePlay() {
-    console.log(this.webChimeraPlayer)
+    console.log('Trạng thái play của mjpeg', this.isTranscoderPlaying)
     if ((this.webChimeraPlayer != null && !this.webChimeraPlayer.playing) || !this.isTranscoderPlaying) {
       this.playVideo();
     } else {
@@ -1207,6 +1218,7 @@ export class IvmsplayerComponent implements OnInit {
   }
   //EVENT LISTENERS
   playVideo() {
+    console.log('Trag thái mjpeg', this.isMjpegStreamAlive)
     if (this.webChimeraPlayer != null && !this.webChimeraPlayer.playing) {
 
       console.log('Play hit!')
@@ -1353,12 +1365,16 @@ export class IvmsplayerComponent implements OnInit {
       }
     }
     else if (this.config.service.toLowerCase() == 'mjpeg' && this.isMjpegStreamAlive) {
-      this.statusTxt = this.statusConfig.loading.text;
-      this.changeStatusIconColor('loading')
-      this.statusTxt = this.statusConfig.running.text
-      this.changeStatusIconColor('running')
-      this.isTranscoderPlaying = true;
-      this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
+      try {
+        this.statusTxt = this.statusConfig.loading.text;
+        this.changeStatusIconColor('loading')
+        this.statusTxt = this.statusConfig.running.text
+        this.changeStatusIconColor('running')
+        this.isTranscoderPlaying = true;
+        this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
+      } catch (error) {
+        console.log(error)
+      }
     }
   };
   killPlayer() {
@@ -1421,8 +1437,8 @@ export class IvmsplayerComponent implements OnInit {
     console.log('Player is about to be removed');
     try {
       // this.renderContext.gl.getExtension('WEBGL_lose_context').loseContext();
-      if(this.config.service.toLowerCase() == 'mjpeg' && this.isMjpegStreamAlive)
-      axios.get(`http://127.0.0.1:1111/remove_mjpeg/${this.config.videoID}`);
+      if (this.config.service.toLowerCase() == 'mjpeg')
+        axios.get(`http://127.0.0.1:1111/remove_mjpeg/${this.config.videoID}`);
     } catch (error) {
       console.log(error)
     }
@@ -1682,6 +1698,7 @@ export class IvmsplayerComponent implements OnInit {
   //   }
   // }
   chkItemOfArrNull(arr): boolean {
+    console.log(arr)
     for (let i = 0; i < arr.length; i++) {
       if (arr[i] === null)
         return true;
