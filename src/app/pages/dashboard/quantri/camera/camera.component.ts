@@ -271,7 +271,8 @@ export class CameraComponent implements OnInit {
   };
   async deleteCam(cameraId: any) {
     try {
-      const res = await this.api.deleteCameras(cameraId, true);
+      //Xóa thừa ký tự trong camid
+      const res = await this.api.deleteCameras(cameraId.replace('camera ',''), true);
       if (res.code === 1) {
         this.ser.showSuccess('Xóa thành công camera : ' + cameraId);
         this.GetAll_Cameras();
