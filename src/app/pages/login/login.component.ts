@@ -29,7 +29,8 @@ export class LoginComponent implements AfterViewInit, OnInit {
   @ViewChild('txtUsername') usernameInputElement: ElementRef;
   @ViewChild('txtPassword') passwordInputElement: ElementRef;
   @ViewChild('txtOtp') otpInputElement: ElementRef;
-
+  @ViewChild('txtResetOtp') reset_otpInputElement: ElementRef;
+  reset_otp=''
   appTitle: string;
   customerName: string;
   username: string;
@@ -38,6 +39,7 @@ export class LoginComponent implements AfterViewInit, OnInit {
   otp: string;
   showOtp: boolean = false;
   showResetPass: boolean = false;
+  showResetPassOTP: boolean = false;
   spinnerVisible: boolean = false;
   loginCounter: number = 0;
   counter: number;
@@ -255,9 +257,43 @@ export class LoginComponent implements AfterViewInit, OnInit {
       this.hideSpinner();
 
       if (res.code === 1) {
-        this.ser.showSuccess('Mật khẩu mới đã được gửi đến số điện thoại và email của bạn.');
-        this.showResetPass = false;
+        this.ser.showSuccess('Mã OTP xác nhận đặt lại mật khẩu đã được gửi đến email ');
+        // this.showResetPass = false;
+        this.showResetPassOTP = true;
+        // setTimeout(() => {
+        //   this.usernameInputElement.nativeElement.focus();
+        // }, 0);
+      } else {
+        this.ser.showError('Gửi mã OTP reset mật khẩu không thành công.');
+      }
+    } catch (err) {
+      console.error('Reset password error:', err);
+      this.hideSpinner();
+      this.ser.showError('Gửi mã OTP reset mật khẩu không thành công.');
+    }
+  }
 
+  public async verifyResetPassword() {
+    if (this.reset_otp.trim() === '') {
+      this.ser.showWarn('Chưa nhập mã OTP.');
+      setTimeout(() => {
+        this.reset_otpInputElement.nativeElement.focus();
+      }, 0);
+      return;
+    }
+
+    this.showSpinner();
+
+    try {
+      const res = await this.api.verifyResetPassOtp(this.username, this.reset_otp,'reset-password');
+
+      this.hideSpinner();
+
+      if (res.code === 1) {
+        this.ser.showSuccess('Mật khẩu mới đã được gửi đến số điện thoại và email của bạn.');
+        this.showResetPassOTP = false;
+        this.showResetPass = false;
+        this.reset_otp = ''
         setTimeout(() => {
           this.usernameInputElement.nativeElement.focus();
         }, 0);
@@ -435,5 +471,15 @@ export class LoginComponent implements AfterViewInit, OnInit {
     } catch (e) {
       this.ser.showError(e);
     }
+  }
+
+  goBack()
+  {
+    this.showOtp=false;
+  }
+  goBackFromResetOTP()
+  {
+    this.showResetPassOTP=false;
+    this.showResetPass=false;
   }
 }

@@ -164,11 +164,16 @@ export class PlaybackComponent implements OnInit {
     return new Promise(async resolve => {
       try {
         const res = await this.apivideolist.searchVideo(Id, null, null, Date.parse(this.currentDatePick + ' 00:00:00'), this.endDate);
-        console.log(res)
+        console.log('Tìm kiếm videos', res)
         if (res.code === 1 && res.data.length > 0) {
+          //Chọn ra các khung giờ có file và tô màu timeline.
           this.convertDateToHours(res.data);
+
+          //Thời gian search hiện tại (ko phải chỉ theo ngày)
           let t = Date.parse(this.currentDatePick + ' ' + this.currentTimePick + ':' + '00');
           console.log('t', t)
+
+          //Tạo mảng chứa các h start của các videos tìm thấy trong ngày + h chọn hiện tại và sort theo thời gian tăng dần.
           let s = [];
           res.data.forEach(d => {
             s.push(d.start_time);
@@ -176,6 +181,8 @@ export class PlaybackComponent implements OnInit {
           s.push(t);
           s.sort((a, b) => a - b);
           console.log('s', s)
+
+          //Tìm index của h chọn trong mảng s, lấy ra video liền trước hoặc liền sau so với h chọn.
           let idx = s.indexOf(t);
           let idxBefore = s[idx - 1];
           let idxAfter = s[idx + 1];
@@ -192,17 +199,23 @@ export class PlaybackComponent implements OnInit {
             let result_ = arrResult.sort((a, b) => Math.abs(a.start_time - t) - Math.abs(b.start_time - t))
               .filter((item, index, array) => item.start_time === array[0].start_time);
             let num = Math.abs(result_[0].start_time - t);
-            if (num <= this.time_step * 60 * 1000)
+            // if (num <= this.time_step * 60 * 1000)
+            //   this.FileCamList = result_[0];
+            // else
+            //   this.FileCamList = null;
+
               this.FileCamList = result_[0];
-            else
-              this.FileCamList = null;
           } else if ((idxBefore !== undefined && idxAfter === undefined) || (idxBefore === undefined && idxAfter !== undefined)) {
             let so = Math.abs(arrResult[0].start_time - t);
-            if (so <= this.time_step * 60 * 1000) {
-              this.FileCamList = arrResult[0];
-            }
-            else
-              this.FileCamList = null;
+
+            //Nếu file duy nhất tìm được nằm trong khoảng chênh lệch nhỏ hơn timestep (phút) quy định, thì tính là có file
+            this.FileCamList = arrResult[0];
+
+            // if (so <= this.time_step * 60 * 1000) {
+            //   this.FileCamList = arrResult[0];
+            // }
+            // else
+            //   this.FileCamList = null;
           }
         } else {
           this.FileCamList = null;
@@ -682,7 +695,7 @@ export class PlaybackComponent implements OnInit {
 
   }
   async onFiredata(e) {
-    // console.log('e', e)
+    console.log('on Time Changed', e)
     this.currentDatePick = '';
     this.currentTimePick = ''
     this.currentDatePick = e.currentDatePick;
@@ -758,6 +771,7 @@ export class PlaybackComponent implements OnInit {
         doneInitializing++
         this.getVideoFileChange(d, idx).then(res => {
           // this.onProcessChangePlayer(res, d.videoID, idx);
+
           this.onShowAlarm();
           if (this.FileCamList !== null)
             this.refreshBtnResize(d.videoID);

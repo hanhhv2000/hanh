@@ -233,26 +233,29 @@ export class CapnhatDonviComponent implements OnInit {
   async setData() {
     let parentcode = this.donviForm.controls.donviCha.value;
     let res: any;
-    let maDonVi = this.donviForm.controls.maDonVi.value;
+    let maDonVi = this.donviForm.controls.maDonVi.value.toString().replaceAll(' ','');
     let tenDonVi = this.donviForm.controls.tenDonVi.value;
     let diachi = this.donviForm.controls.diachi.value;
     //todo: substring (20)
-    let longitudeVal = this.donviForm.controls.kinhdo.value;
+    let longitudeVal = this.donviForm.controls.kinhdo.value.toString().replaceAll(' ','');
     let kinhdo = "";
     if(longitudeVal){
       let longitudeStr = longitudeVal.toString();
+      kinhdo = longitudeStr
       if(longitudeStr.length > 50){
         kinhdo = longitudeStr.substring(0,50);
       }
     }
     let vido = "";
-    let latitudeVal = this.donviForm.controls.vido.value;
+    let latitudeVal = this.donviForm.controls.vido.value.toString().replaceAll(' ','');
     if(latitudeVal){
       let latitudeStr = latitudeVal.toString();
+      vido = latitudeStr
       if(latitudeStr.length > 50){
         vido = latitudeStr.substring(0,50);
       }
     }
+    console.log(longitudeVal, latitudeVal)
     const sta = this.donviForm.controls.tinhtrang.value == true ? 'hoạt động' : 'không hoạt động';
     if (!this.ser.checkIfAllControlsAreValid(this.donviForm)) {
       this.ser.showInfo("Kiểm tra dữ liệu nhập !");
@@ -260,12 +263,16 @@ export class CapnhatDonviComponent implements OnInit {
     else {
       try {
         if (this.title == 'Thêm mới đơn vị') {
+          debugger
           res = await this.api.createOrganization(maDonVi, parentcode, tenDonVi, diachi, vido, kinhdo);
           if (res.code === 1) {
             this.ser.showSuccess('Thêm mới thành công!');
             this.dialogRef.close({ data: true });
           }
           else {
+            if(res.msg!=null && res.msg!='')
+            this.ser.showWarn(res.msg);
+            else
             this.ser.showWarn('Thêm mới không thành công!');
             this.modal = true;
           }

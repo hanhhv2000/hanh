@@ -5,7 +5,7 @@
       {{customerName}}
     </section>
 
-    <div class="login-group">
+    <div *ngIf="!showResetPassOTP" class="login-group">
       <clr-input-container *ngIf="!showOtp">
         <label class="clr-sr-only">Username</label>
         <input #txtUsername type="text" name="username" clrInput placeholder="Tên đăng nhập" [(ngModel)]="username"
@@ -37,6 +37,9 @@
       <button *ngIf="showOtp" type="button" class="btn btn-primary" (click)="verifyOtp()">
         Xác nhận mã OTP
       </button>
+      <button *ngIf="showOtp" type="button" class="btn btn-error" (click)="goBack()">
+        Hủy
+      </button>
 
       <button *ngIf="showResetPass" type="button" class="btn btn-primary" (click)="resetPassword()">
         Đặt lại mật khẩu
@@ -51,6 +54,21 @@
         Quên mật khẩu
       </a>
     </div>
+
+    <div *ngIf="showResetPassOTP" class="login-group">      
+
+      <clr-input-container>
+        <input #txtResetOtp type="text" name="otp" clrInput placeholder="Mã OTP xác nhận reset mật khẩu" [(ngModel)]="reset_otp" (keyup.enter)="verifyResetPassword()"           />
+      </clr-input-container>
+
+      <button  type="button" class="btn btn-primary" (click)="verifyResetPassword()">
+        Xác nhận
+      </button>
+      <button  type="button" class="btn btn-error" (click)="goBackFromResetOTP()">
+        Hủy
+      </button>   
+    </div>
+
   </form>
 </div>
 

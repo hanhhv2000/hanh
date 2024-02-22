@@ -92,7 +92,7 @@ export class DonviComponent implements OnInit {
   }
   onDelete(e) {
     if (this.chkVaitroQuyen('org_delete')) {
-      this.openDialog(XacnhanComponent, 'đơn vị ' + e.orgId);
+      this.openDialog(XacnhanComponent, e.orgId);
     }
     else
       this.ser.showWarn('Chưa có quyền xóa!');

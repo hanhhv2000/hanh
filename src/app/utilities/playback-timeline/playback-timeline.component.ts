@@ -168,6 +168,7 @@ export class PlaybackTimelineComponent implements OnInit {
 
   }
   getTimeFromplayback() {
+    //Hàm dùng tô màu các khung giờ có file ghi.
     this.subscription = this.sharedData.subscribe('arrPlayerTime', d => {
       let arr = [];
       for (let i = 0; i < 24; i++) {

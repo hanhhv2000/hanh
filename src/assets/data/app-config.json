@@ -1,5 +1,5 @@
 {
-  "apiEndPoint": "http://10.70.123.6:8085/api",
+  "apiEndPoint": "http://localhost:8081/api",
   "ptzWsEndpoint": "ws://10.70.123.6:9082",
   "cameraStatusWsEndpoint": "http://10.70.123.6:9082",
   "enableRestartHlsOnScheduler": false,
@@ -7,9 +7,9 @@
   "customerName": "VNPT IT2",
   "primaryColor": "#FF6347",
   "isProd": false,
-  "isApp": true,
+  "isApp": false,
   "coreVer": 2,
   "linkHLS": "http://10.70.123.6:81",
-  "isPersistentData":false,
-  "isCheckFirstTimeChangePass":true
+  "isPersistentData":true,
+  "isCheckFirstTimeChangePass":false
 }

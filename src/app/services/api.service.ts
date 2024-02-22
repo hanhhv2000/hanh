@@ -204,6 +204,16 @@ export class ApiService {
     return result.data;
   }
 
+  public async verifyResetPassOtp(username: string, otp: string, type: string) {
+    const data = {
+      username,
+      otp,
+      type
+    };
+    const result = await this.post(this.authUrls.verifyOtp, data, '');
+    return result.data;
+  }
+
   public async logout(username: string, token: string = null) {
     let result;
 
@@ -221,6 +231,14 @@ export class ApiService {
 
     return result.data;
   }
+
+  public async verifyResetPassword(username: string, otp: string) {
+    const url = this.generateUrlWithParams(this.authUrls.resetPassword, username);
+    const result = await this.post(url, null, '');
+
+    return result.data;
+  }
+
 
   // ---------------------------------------- CAMERA APIS ----------------------------------------
 
