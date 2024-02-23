@@ -77,7 +77,8 @@ export class CapnhatVaitroComponent implements OnInit {
   }
   async setData() {
     let res: any;
-    let ma = this.vaitroForm.controls.maVaitro.value;
+    let ma = this.vaitroForm.controls.maVaitro.value.toString().replaceAll(' ','');
+    console.log(ma)
     let ten = this.vaitroForm.controls.tenVaitro.value;
     let selected_Per: any = [];
 
