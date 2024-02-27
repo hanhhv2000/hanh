@@ -191,7 +191,7 @@ export class UserComponent implements OnInit {
   onDelete(e) {
 
     if (this.chkVaitroQuyen('user_delete') && this.auth.userInfo.userId !== e.username) {
-      this.openDialog(XacnhanComponent, 'người dùng' + e.username);
+      this.openDialog(XacnhanComponent, 'người dùng' + e.username, e.username);
     }
     else
       this.ser.showWarn('Không được xóa người dùng :' + e.username)
@@ -210,7 +210,7 @@ export class UserComponent implements OnInit {
 
 
   }
-  openDialog(t: any, s: any) {
+  openDialog(t: any, s: any, deleteID?:any) {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(TheResult => {
       this.dialogResult = TheResult.data;
@@ -220,7 +220,12 @@ export class UserComponent implements OnInit {
         }
       } else if (t == XacnhanComponent) {
         if (this.dialogResult)
+        {
+          if(deleteID!=null)
+          this.deleteUser(deleteID);
+          else
           this.deleteUser(s);
+        }
       }
     });
   }

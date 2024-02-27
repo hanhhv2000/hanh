@@ -426,7 +426,7 @@ export class LoginComponent implements AfterViewInit, OnInit {
     try {
 
 
-      res = await this.api.createOrUpdateUser(user, ten, sodt, email, donvi, vaitro, ngaysinh, userData, tinhtrang);
+      res = await this.api.createOrUpdateUser(user, ten, sodt, email, donvi, vaitro, ngaysinh, userData, tinhtrang, 0);
       console.log(res)
       if (res.code === 1) {
         this.updateInfoCache();

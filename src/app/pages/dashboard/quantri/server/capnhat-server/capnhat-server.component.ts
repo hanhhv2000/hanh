@@ -245,16 +245,16 @@ export class CapnhatServerComponent implements OnInit {
       this.frm.markAsTouched();
       if (this.signUpForm.invalid) return;
     } else {
-      let serverId = this.signUpForm.controls.ma.value;
+      let serverId = this.signUpForm.controls.ma.value.toString().replaceAll(' ','');
       let serverName = this.signUpForm.controls.Ten.value;
       let serverDescription = this.signUpForm.controls.Mota.value;
-      let ipAddress = this.signUpForm.controls.IP.value;
-      let domain = this.signUpForm.controls.http.value + this.signUpForm.controls.domain.value;
-      let port = this.signUpForm.controls.port.value.toString();
-      let hlsPublicPort = this.signUpForm.controls.portHls.value.toString();
-      let videoPublicPort = this.signUpForm.controls.portVideo.value.toString();
-      let mjpegPublicPort = this.signUpForm.controls.portMjpeg.value.toString();
-      let wsStreamPublicPort = this.signUpForm.controls.portWs.value.toString();
+      let ipAddress = this.signUpForm.controls.IP.value.toString().replaceAll(' ','');
+      let domain = this.signUpForm.controls.http.value + this.signUpForm.controls.domain.value.toString().replaceAll(' ','');
+      let port = this.signUpForm.controls.port.value.toString().replaceAll(' ','');
+      let hlsPublicPort = this.signUpForm.controls.portHls.value.toString().replaceAll(' ','');
+      let videoPublicPort = this.signUpForm.controls.portVideo.value.toString().replaceAll(' ','');
+      let mjpegPublicPort = this.signUpForm.controls.portMjpeg.value.toString().replaceAll(' ','');
+      let wsStreamPublicPort = this.signUpForm.controls.portWs.value.toString().replaceAll(' ','');
       let wsPtzPublicPort = this.signUpForm.controls.portPtz.value !== null ? this.signUpForm.controls.portPtz.value.toString() : '';
       let orgIds = this.getOrg(this.selected);
       // console.log(serverId, serverName, serverDescription, ipAddress, domain
@@ -328,6 +328,7 @@ export class CapnhatServerComponent implements OnInit {
       })
     });
     this.donviSelected = this.orgSelected.length > 0 ? true : false;
+    console.log(this.donviSelected)
     // this.len = this.orgSelected.length;
   }
   public compPort(): ValidatorFn {

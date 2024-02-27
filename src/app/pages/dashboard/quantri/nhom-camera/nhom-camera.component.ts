@@ -103,7 +103,7 @@ export class NhomCameraComponent implements OnInit {
   onDelete(e) {
 
     if (this.chkVaitroQuyen('camgroup_del')) {
-      this.openDialog(XacnhanComponent, 'nhóm camera ' + e.camGroupId);
+      this.openDialog(XacnhanComponent, 'nhóm camera ' + e.camGroupId, e.camGroupId);
     }
     else
       this.ser.showWarn('Không được xóa nhóm :' + e.camgroupName);
@@ -120,7 +120,7 @@ export class NhomCameraComponent implements OnInit {
       this.ser.showError(e);
     }
   }
-  openDialog(t: any, s: any) {
+  openDialog(t: any, s: any, deleteID?:any) {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(Result => {
       this.dialogResult = Result.data;
@@ -131,7 +131,12 @@ export class NhomCameraComponent implements OnInit {
           this.AssignCamera(s.camGroupId, Result);
       } else if (t == XacnhanComponent) {
         if (this.dialogResult)
+        {
+          if(deleteID!=null)
+          this.deleteCamGroup(deleteID);
+          else
           this.deleteCamGroup(s);
+        }
 
       }
     });

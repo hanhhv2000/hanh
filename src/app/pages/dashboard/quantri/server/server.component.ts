@@ -152,7 +152,7 @@ export class ServerComponent implements OnInit {
   onDelete(e) {
     if (!this.checkExistCameraInServer(e.serverId)) {
       if (this.chkVaitroQuyen('server_delete')) {
-        this.openDialog(XacnhanComponent, 'server' + e.serverId);
+        this.openDialog(XacnhanComponent, 'server' + e.serverId, e.serverId);
       }
       else
         this.ser.showWarn('Không cấp quyền xóa!  :' + e.serverId);
@@ -185,7 +185,7 @@ export class ServerComponent implements OnInit {
 
 
   }
-  openDialog(t: any, s: any) {
+  openDialog(t: any, s: any, deleteID?:any) {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(TheResult => {
       this.dialogResult = TheResult.data;
@@ -195,7 +195,12 @@ export class ServerComponent implements OnInit {
         }
       } else if (t == XacnhanComponent) {
         if (this.dialogResult)
+        {
+          if(deleteID!=null)
+          this.deleteServer(deleteID);
+          else
           this.deleteServer(s);
+        }
       }
     });
   }

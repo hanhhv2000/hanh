@@ -997,6 +997,7 @@ export class ApiService {
     birthday: string,
     userData: string,
     status: string,
+    isCreateNewUser?:number
   ) {
     const data = {
       username,
@@ -1008,6 +1009,7 @@ export class ApiService {
       birthday,
       userData,
       status,
+      isCreateNewUser
     };
     const result = await this.post(this.userUrls.common, data);
 

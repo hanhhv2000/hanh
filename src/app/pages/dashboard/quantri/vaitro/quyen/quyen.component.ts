@@ -74,7 +74,7 @@ export class QuyenComponent implements OnInit {
   }
   onDelete(e) {
     if (this.chkVaitroQuyen('permission_delete')) {
-      this.openDialog(XacnhanComponent, 'quyền ' + e.permissionId);
+      this.openDialog(XacnhanComponent, 'quyền ' + e.permissionId, e.permissionId);
     } else
       this.ser.showInfo('Chưa có quyền xóa!');
   };
@@ -117,13 +117,16 @@ export class QuyenComponent implements OnInit {
   selectionChanged(e) {
 
   }
-  openDialog(t: any, s: any) {
+  openDialog(t: any, s: any, deletePermissionId?: any) {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(result => {
       this.dialogResult = result.data;
       if (t == XacnhanComponent) {
-        if (this.dialogResult)
-          this.deletePer(s);
+        if (this.dialogResult) {
+          if (deletePermissionId != undefined)
+            this.deletePer(deletePermissionId)
+          else this.deletePer(s);
+        }
       }
 
       if (t == CapnhatQuyenComponent) {

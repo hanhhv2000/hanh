@@ -135,10 +135,10 @@ export class VaitroUserComponent implements OnInit {
         vaitroUser.push(d.roleId)
       });
     }
-    let user: string = this.userForm.controls.maUser.value;
+    let user: string = this.userForm.controls.maUser.value.toString().replaceAll(' ','');
     let ten: string = this.userForm.controls.tenUser.value;
-    let sodt: string = this.userForm.controls.sodt.value.toString();
-    let email: string = this.userForm.controls.email.value;
+    let sodt: string = this.userForm.controls.sodt.value.toString().replaceAll(' ','');
+    let email: string = this.userForm.controls.email.value.toString().replaceAll(' ','');
     let donvi: string = this.userForm.controls.selectedDonvi.value;
     let vaitro: string[] = vaitroUser;
     let ngaysinh: string = this.userForm.controls.ngaysinh.value;
@@ -155,7 +155,7 @@ export class VaitroUserComponent implements OnInit {
         return false;
 
       } else {
-        res = await this.api.createOrUpdateUser(user, ten, sodt, email, donvi, vaitro, ngaysinh, '', tinhtrang);
+        res = await this.api.createOrUpdateUser(user, ten, sodt, email, donvi, vaitro, ngaysinh, '', tinhtrang, this.title == 'Thêm mới người dùng'?1:0);
         if (res.code === 1) {
           if (this.title == 'Thêm mới người dùng') {
             this.ser.showSuccess('Thêm mới thành công!');

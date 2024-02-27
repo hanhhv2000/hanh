@@ -160,7 +160,7 @@ export class VaitroQuyenComponent implements OnInit {
   }
   onDelete(e) {
     if (this.chkVaitroQuyen('role_delete')) {
-      this.openDialog(XacnhanComponent, 'vai trò ' + e.roleId);
+      this.openDialog(XacnhanComponent, 'vai trò ' + e.roleId, e.roleId);
     } else {
       this.ser.showInfo('Chưa được cấp quyền xóa!')
     }
@@ -169,7 +169,7 @@ export class VaitroQuyenComponent implements OnInit {
     try {
       const res = await this.api.deleteRole(roleId);
       if (res.code === 1) {
-        this.ser.showSuccess('Xóa thành công đơn vị: ' + roleId);
+        this.ser.showSuccess('Xóa thành công vai trò: ' + roleId);
         this.refresh_Role();
       }
       else {
@@ -180,7 +180,7 @@ export class VaitroQuyenComponent implements OnInit {
       this.ser.showError('Lỗi: ' + e);
     }
   }
-  openDialog(t: any, s: any) {
+  openDialog(t: any, s: any, deleteID?: any) {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(TheResult => {
       this.dialogResult = TheResult.data;
@@ -189,8 +189,12 @@ export class VaitroQuyenComponent implements OnInit {
           this.refresh_Role();
         }
       } else if (t == XacnhanComponent) {
-        if (this.dialogResult)
-          this.deleteRole(s);
+        if (this.dialogResult) {
+          if (typeof deleteID !== 'undefined')
+            this.deleteRole(deleteID);
+          else
+            this.deleteRole(s);
+        }
       }
     });
   }
