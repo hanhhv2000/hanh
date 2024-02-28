@@ -82,7 +82,7 @@ export class CapnhatQuyenComponent implements OnInit {
   async setData() {
     let res: any;
     let maQuyen = this.quyenForm.controls.maQuyen.value.toString().replaceAll(' ','');
-    let tenQuyen = this.quyenForm.controls.tenQuyen.value;
+    let tenQuyen = this.quyenForm.controls.tenQuyen.value.toString().trimEnd().trimStart();
     let api = this.quyenForm.controls.api.value.toString().replaceAll(' ','');
     let kieu = this.quyenForm.controls.modelControl.value;
     if (!this.ser.checkIfAllControlsAreValid(this.quyenForm)) {

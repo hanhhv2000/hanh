@@ -234,8 +234,8 @@ export class CapnhatDonviComponent implements OnInit {
     let parentcode = this.donviForm.controls.donviCha.value;
     let res: any;
     let maDonVi = this.donviForm.controls.maDonVi.value.toString().replaceAll(' ','');
-    let tenDonVi = this.donviForm.controls.tenDonVi.value;
-    let diachi = this.donviForm.controls.diachi.value;
+    let tenDonVi = this.donviForm.controls.tenDonVi.value.toString().trimEnd().trimStart();
+    let diachi = this.donviForm.controls.diachi.value.toString().trimEnd().trimStart();
     //todo: substring (20)
     let longitudeVal = this.donviForm.controls.kinhdo.value.toString().replaceAll(' ','');
     let kinhdo = "";

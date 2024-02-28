@@ -136,7 +136,7 @@ export class VaitroUserComponent implements OnInit {
       });
     }
     let user: string = this.userForm.controls.maUser.value.toString().replaceAll(' ','');
-    let ten: string = this.userForm.controls.tenUser.value;
+    let ten: string = this.userForm.controls.tenUser.value.toString().trimEnd().trimStart();
     let sodt: string = this.userForm.controls.sodt.value.toString().replaceAll(' ','');
     let email: string = this.userForm.controls.email.value.toString().replaceAll(' ','');
     let donvi: string = this.userForm.controls.selectedDonvi.value;

@@ -79,7 +79,7 @@ export class CapnhatVaitroComponent implements OnInit {
     let res: any;
     let ma = this.vaitroForm.controls.maVaitro.value.toString().replaceAll(' ','');
     console.log(ma)
-    let ten = this.vaitroForm.controls.tenVaitro.value;
+    let ten = this.vaitroForm.controls.tenVaitro.value.toString().trimEnd().trimStart();
     let selected_Per: any = [];
 
     if (!this.ser.checkIfAllControlsAreValid(this.vaitroForm)) {

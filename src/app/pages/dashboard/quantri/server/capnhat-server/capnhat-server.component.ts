@@ -246,8 +246,8 @@ export class CapnhatServerComponent implements OnInit {
       if (this.signUpForm.invalid) return;
     } else {
       let serverId = this.signUpForm.controls.ma.value.toString().replaceAll(' ','');
-      let serverName = this.signUpForm.controls.Ten.value;
-      let serverDescription = this.signUpForm.controls.Mota.value;
+      let serverName = this.signUpForm.controls.Ten.value.toString().trimEnd().trimStart();
+      let serverDescription = this.signUpForm.controls.Mota.value.toString().trimEnd().trimStart();
       let ipAddress = this.signUpForm.controls.IP.value.toString().replaceAll(' ','');
       let domain = this.signUpForm.controls.http.value + this.signUpForm.controls.domain.value.toString().replaceAll(' ','');
       let port = this.signUpForm.controls.port.value.toString().replaceAll(' ','');
