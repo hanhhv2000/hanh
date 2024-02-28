@@ -108,6 +108,8 @@ export class ListpresetComponent implements OnInit {
         str = this.prt['data'].sequenceId
       // console.log(this.prt );
       try {
+        str= str.toString().replaceAll(' ','');
+        this.ten = this.ten.toString().trimEnd().trimStart();
         const res = await this.api.createUpdateSequence(str, this.ten, '', '', parseInt(this.time), this.item);
         //  console.log('update', res);
         if (res.code === 1) {
