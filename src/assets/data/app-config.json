@@ -1,5 +1,5 @@
 {
-  "apiEndPoint": "http://localhost:8081/api",
+  "apiEndPoint": "http://10.70.123.100:8085/api",
   "ptzWsEndpoint": "ws://10.70.123.6:9082",
   "cameraStatusWsEndpoint": "http://10.70.123.6:9082",
   "enableRestartHlsOnScheduler": false,

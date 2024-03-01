@@ -62,14 +62,14 @@ export class VaitroUserComponent implements OnInit {
         Validators.maxLength(45),
       ]],
       ngaysinh: ['', []],
-
+ 
       sodt: ['', [
         // Validators.min(99999999),
         // Validators.maxLength(10),
         // Validators.pattern('(0)(32|33|34|35|36|37|38|39|52|56|58|59|70|76|78|79|81|82|83|84|85|87|86|90|91|92|93|94|96|97|98|99)\\d{7}')
         // Validators.pattern(new RegExp('[0-9]{12}'))
         // Validators.pattern('^(212|213|214|215|216|218|203|204|205|206|207|208|209|210|219|211|220|221|222|024|225|226|227|228|229|232|233|234|237|238|239|235|236|252|255|256|257|258|259|260|261|262|263|269|028|251|254|271|274|276|270|272|273|275|277|290|291|292|293|294|296|297|299)\\d{8}|(0)(32|33|34|35|36|37|38|39|52|56|58|59|70|76|78|79|81|82|83|84|85|87|86|90|91|92|93|94|96|97|98|99)\\d{7}$')
-          Validators.pattern(/^(0|84)(2(0[3-9]|1[0-6|8|9]|2[0-2|5-9]|3[2-9]|4[0-9]|5[1|2|4-9]|6[0-3|9]|7[0-7]|8[0-9]|9[0-4|6|7|9])|3[2-9]|5[5|6|8|9]|7[0|6-9]|8[0-6|8|9]|9[0-4|6-9])([0-9]{7})$/mg)
+          Validators.pattern(new RegExp('^(0|84)(2(0[3-9]|1[0-6|8|9]|2[0-2|5-9]|3[2-9]|4[0-9]|5[1|2|4-9]|6[0-3|9]|7[0-7]|8[0-9]|9[0-4|6|7|9])|3[2-9]|5[5|6|8|9]|7[0|6-9]|8[0-6|8|9]|9[0-4|6-9])([0-9]{7})$'))
       ]],
       email: ['', [
         Validators.maxLength(100),
@@ -144,6 +144,7 @@ export class VaitroUserComponent implements OnInit {
     let ngaysinh: string = this.userForm.controls.ngaysinh.value;
     let tinhtrang: string = this.userForm.controls.tinhtrang.value ? 'mở' : 'đóng';
     console.log(user, ten, sodt, email, donvi, vaitro, ngaysinh, tinhtrang);
+    console.log(this.userForm.invalid)
     try {
       const controls = this.userForm.controls;
       this.clrForm.markAsTouched();
