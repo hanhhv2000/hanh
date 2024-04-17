@@ -253,8 +253,9 @@ export class ApiService {
       orgId: this.auth.userInfo.orgId,
       tree: asTree ? 1 : undefined,
     };
-    const result = await this.get(this.cameraUrls.common, query);
-
+    // console.log('----------------------------------------------------HERE')
+    let result = await this.get(this.cameraUrls.common, query);
+    // console.log('----------------------------------------------------',result)
     return result.data;
   }
 
@@ -1159,7 +1160,9 @@ export class ApiService {
       url += this.generateQueryString(query);
     }
     try {
-      return await this.axiosCaller.get(url, this.getBearerHeader());
+      let res = await this.axiosCaller.get(url, this.getBearerHeader());
+      // console.log(res)
+      return res
     } catch (error) {
       const loi = JSON.parse(JSON.stringify(error)).status
       if (loi === 403) {

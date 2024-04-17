@@ -1,4 +1,5 @@
 <div #grdCamera class="grid-height">
+    <app-spinner [visible]="spinnerVisible"></app-spinner>
     <gridster [options]="options" (drop)="drop($event,this)" (dragover)="allow_Drop($event)">
         <gridster-item [item]="item" *ngFor="let item of dashboard;let idx=index;" (dragover)="allowDrop($event,idx)">
             <ng-container *ngIf="!isMode(idx)">

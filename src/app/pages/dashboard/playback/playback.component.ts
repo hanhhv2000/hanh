@@ -24,7 +24,7 @@ export class PlaybackComponent implements OnInit {
   @ViewChildren(IvmsplayerComponent) listOfPlayers: QueryList<IvmsplayerComponent>;
   @ViewChild('playBack') playBack: PlaybackTimelineComponent;
   @ViewChildren('grdCamera', { read: ElementRef }) grdCam!: QueryList<ElementRef>;
-
+  spinnerVisible = false
   isInKillingProcess = false;
   // color of canvas backgraound
   // @Input() bgColor: string;
@@ -394,42 +394,50 @@ export class PlaybackComponent implements OnInit {
     return { a: a, b: b, c: c, e: e == undefined ? e : e[0] };
   }
   async addItem(item, index, dv) {
-    let Id = item.cameraId;
-    console.log('cam', item);
-    if (this.isNewItem(item)) {
-      await this.refreshFileCamList(Id);
-      if (typeof this.FileCamList !== undefined && this.FileCamList !== null && this.FileCamList.video_id !== undefined) {
-        await this.refreshFileVideoList(Id, this.FileCamList.video_id);
-        if (this.linkVideoCam !== '') {
-          if (this.playerConfig[index] === '') {
-            this.playerConfig[index] = {
-              url: this.linkVideoCam, //this.arrLiveStreams[this.idx], //          //api/cameras/status?orgId=superorg
-              videoID: item.cameraId,      //api/cameras/all?orgId=superorg
-              videoName: item.cameraId,    //api/cameras/all?orgId=superorg
-              isPlayback: true,  //false
-              autoPlay: true,    //false
-              autoRestart: true, //false
-              service: 'FILE',      //hls
-              isPTZ: false,
-              codec: dv.codec,// == undefined ? 'H264' : item.output.file.config.codec,
-              start_time: this.FileCamList.start_time,
-              end_time: this.FileCamList.end_time
-            };
-            this.pl[index] = { 'videoID': item.cameraId, 'index': index, 'url_download': this.FileCamList.url_download, codec: dv.codec == undefined ? 'H264' : dv.codec };
-          } else
-            this.ser.showInfo("Layout đã có camera !");
-
-          this.getHashCode(Id, index, this.FileCamList.url_download, dv.codec);
+    this.spinnerVisible = true;
+    try {
+      let Id = item.cameraId;
+      console.log('cam-------------------------', item);
+      if (this.isNewItem(item)) {
+        await this.refreshFileCamList(Id);
+        if (typeof this.FileCamList !== undefined && this.FileCamList !== null && this.FileCamList.video_id !== undefined) {
+          await this.refreshFileVideoList(Id, this.FileCamList.video_id);
+          if (this.linkVideoCam !== '') {
+            if (this.playerConfig[index] === '') {
+              this.playerConfig[index] = {
+                url: this.linkVideoCam, //this.arrLiveStreams[this.idx], //          //api/cameras/status?orgId=superorg
+                videoID: item.cameraId,      //api/cameras/all?orgId=superorg
+                videoName: item.cameraId,    //api/cameras/all?orgId=superorg
+                isPlayback: true,  //false
+                autoPlay: true,    //false
+                autoRestart: true, //false
+                service: 'FILE',      //hls
+                isPTZ: false,
+                codec: dv.codec,// == undefined ? 'H264' : item.output.file.config.codec,
+                start_time: this.FileCamList.start_time,
+                end_time: this.FileCamList.end_time
+              };
+              this.pl[index] = { 'videoID': item.cameraId, 'index': index, 'url_download': this.FileCamList.url_download, codec: dv.codec == undefined ? 'H264' : dv.codec };
+            } else
+              this.ser.showInfo("Layout đã có camera !");
+  
+            this.getHashCode(Id, index, this.FileCamList.url_download, dv.codec);
+          }
         }
+        else {
+          if (this.FileCamList === null)
+            this.ser.showInfo('Không có file của camera: ' + item.cameraId);
+        }
+      } else {
+        this.ser.showInfo("Camera đã được thêm vào dashboard");
       }
-      else {
-        if (this.FileCamList === null)
-          this.ser.showInfo('Không có file của camera: ' + item.cameraId);
-      }
-    } else {
-      this.ser.showInfo("Camera đã được thêm vào dashboard");
+    } catch (error) {
+      console.log(error)
     }
+ 
     // console.log(this.playerConfig, this.pl)
+    this.spinnerVisible = false;
+
   }
   async getHashCode(cameraId: string, index: number, url: string, codec: string) {
     try {
