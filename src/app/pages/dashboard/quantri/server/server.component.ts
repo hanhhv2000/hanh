@@ -82,9 +82,19 @@ export class ServerComponent implements OnInit {
   async GetAllServers() {
     this.data = [];
     // if (this.chkVaitroQuyen('camgroup_getall')) {
+    //  console.log('user:', this.auth.userInfo.orgId)
     const res = await this.api.getAllServers();
     if (res.code == 1) {
-      this.data = res.data;
+      if (this.auth.userInfo.userId == 'super1') {
+        this.data = res.data;
+      } else
+        res.data.forEach(e => {
+          if (e.serverId === 'IDC' + this.auth.userInfo.orgId)
+            this.data.push(e);
+          // console.log(e)
+        });
+
+      //  console.log('server:', this.data);
     } else
       this.ser.showInfo('Chưa có thông tin server trong database');
     this.loading = false;
@@ -185,7 +195,7 @@ export class ServerComponent implements OnInit {
 
 
   }
-  openDialog(t: any, s: any, deleteID?:any) {
+  openDialog(t: any, s: any, deleteID?: any) {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(TheResult => {
       this.dialogResult = TheResult.data;
@@ -194,12 +204,11 @@ export class ServerComponent implements OnInit {
           this.GetAllServers();
         }
       } else if (t == XacnhanComponent) {
-        if (this.dialogResult)
-        {
-          if(deleteID!=null)
-          this.deleteServer(deleteID);
+        if (this.dialogResult) {
+          if (deleteID != null)
+            this.deleteServer(deleteID);
           else
-          this.deleteServer(s);
+            this.deleteServer(s);
         }
       }
     });
@@ -296,13 +305,15 @@ export class ServerComponent implements OnInit {
       if (res.code === 1) {
         const tam = { id: el, data: res.data }
         this.onShowRes = JSON.stringify(tam);
+        // console.log('run', this.onShowRes);
       }
       else
-        this.ser.showInfo('không lấy được tài nguyên máy chủ!');
+        this.ser.showInfo('Không lấy được tài nguyên máy chủ!');
     }
     catch (err) {
       this.ser.showError('Lỗi lấy tài nguyên! ' + err);
 
     }
   }
+
 }
