@@ -96,7 +96,7 @@ export class BandoComponent implements OnInit {
   constructor(private api: ApiService, private ser: ShareDataService,
     private auth: AuthService,
     private _clrDialogService: ClrDialogService,
-    // private globalApp: AppConfigService,
+    private globalApp: AppConfigService,
     private cameraStatus: CamStatusManagerService) { }
 
   ngOnInit(): void {
@@ -404,16 +404,24 @@ export class BandoComponent implements OnInit {
       const res = await this.api.getAll_Cameras();
       if (res.code == 1) {
         this.cameraList = res.data
-        let tam = res.data.filter(cam => cam.serverId == 'Corev2')
+        // let tam = res.data.filter(cam => cam.serverId == 'Corev2')
+        let tam = []
+        if (this.globalApp.coreVer == 2)
+          tam = res.data
         let cameras: any = []; //= result.data;
         this.convertCameras(tam);
         this.getCamToState(this.cameraName, true);
         cameras = this.cameraName;
         temp = cameras;//this.cameraList;
+
         if (temp.length > 0) {
           const organizationIds = [...new Set(temp.map((c: any) => c.organizationIds).flat())];
+          console.log(organizationIds,'------------------------------------')
           organizationIds.forEach(d => {
+            // console.log(d)
+            // console.log(temp)
             const camerasInOrg = temp.filter((c: any) => c.organizationIds.includes(d));
+            console.log('camerasInOrg',camerasInOrg)
             const camtest: any = [];
             setTimeout(() => {
               camerasInOrg.forEach(d => {
