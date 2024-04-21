@@ -11,5 +11,6 @@
   "coreVer": 2,
   "linkHLS": "http://10.70.123.6:81",
   "isPersistentData":true,
-  "isCheckFirstTimeChangePass":false
+  "isCheckFirstTimeChangePass":false,
+  "adminApiEndPoint": "http://10.70.123.99:8085/admin/api"
 }

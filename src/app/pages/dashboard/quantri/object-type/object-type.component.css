@@ -1,0 +1,21 @@
+.object-type {
+  width: 100%;
+  height: 100%;
+  padding: 10px 5px 5px 5px;
+  background-color: #1e1e2f;
+}
+
+.object-type__container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  padding: 0 15px;
+  font-size: 14px;
+}
+
+.object-type__container
+  app-object-type-sidebar:has(.object-type__sidebar.hide) {
+  width: calc(2.5% + 0px) !important;
+  overflow: hidden;
+  background: #27293d;
+}

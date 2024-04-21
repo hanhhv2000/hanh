@@ -1,0 +1,41 @@
+.face-profile-data-grid {
+  font-size: 11px;
+  width: 100%;
+  height: 735px;
+}
+
+.face-profile-data-grid clr-dg-column, .face-profile-data-grid clr-dg-row clr-dg-cell {
+  flex-shrink: 0;
+}
+
+.face-profile-data-grid clr-dg-column:focus, .face-profile-data-grid clr-dg-row clr-dg-cell:focus {
+  outline: 0;
+}
+
+.face-profile-data-grid clr-dg-row clr-dg-cell.with-image img {
+  width: 100%;
+  object-fit: contain;
+}
+
+.face-profile-data-grid clr-dg-row clr-dg-cell.with-btn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.width-5 {
+  width: 5% !important;
+  min-width: 5%;
+}
+
+.width-10 {
+  width: 10% !important;
+  min-width: 10%;
+}
+
+.width-15 {
+  width: 15% !important;
+  min-width: 15%;
+}
+
+

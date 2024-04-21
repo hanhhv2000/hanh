@@ -3,7 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ClrDialogRef, CLR_DIALOG_DATA } from 'clr-dialog';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
-declare var L: any;
+declare let L: any;
 @Component({
   selector: 'app-capnhat-donvi',
   templateUrl: './capnhat-donvi.component.html',
@@ -12,27 +12,27 @@ declare var L: any;
 export class CapnhatDonviComponent implements OnInit {
   content: any;
   title = 'Cập nhật đơn vị';
-  shapeTitle: string
+  shapeTitle: string;
   btn_title: string;
   shape: string;
   status: string;
-  toggleTwo: boolean = true;
-  err: string = '';
-  errVido: string = '';
+  toggleTwo = true;
+  err = '';
+  errVido = '';
   parentCode: any = [];
   selectedCode: any;
   selected: any;
   donvi: string;
-  TheResult: string = 'true';
+  TheResult = 'true';
   selectedOption: string;
   donviForm: FormGroup;
-  modal: boolean = true;
+  modal = true;
   map: any;
   baseMaps: any;
   lat_Map: any;
   lng_Map: any;
   drawlayer: any;
-  statusOrg: boolean = true;
+  statusOrg = true;
   osm: any = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 20,
     attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -95,7 +95,7 @@ export class CapnhatDonviComponent implements OnInit {
         Validators.max(90),
       ]],
       tinhtrang: ['', []],
-    })
+    });
 
   }
 
@@ -110,7 +110,7 @@ export class CapnhatDonviComponent implements OnInit {
       this.content.prCode.forEach((d, idx) => {
         this.parentCode.push({ Value: idx, Text: d });
         this.statusOrg = false;
-      })
+      });
       this.donviForm.controls.donviCha.setValue(this.parentCode[0].Text);
       this.donviForm.controls.maDonVi.setValue('');
       this.donviForm.controls.tenDonVi.setValue('');
@@ -128,7 +128,7 @@ export class CapnhatDonviComponent implements OnInit {
       this.toggleTwo = this.content.data.status;
       this.status = this.toggleTwo == true ? 'Hoạt động' : 'Không hoạt động';
       this.content.prCode.forEach((d, idx) => {
-        this.parentCode.push({ Value: idx, Text: d })
+        this.parentCode.push({ Value: idx, Text: d });
       });
       this.donviForm.controls.donviCha.setValue(this.content.data.parentCode);
       this.donviForm.controls.maDonVi.setValue(this.content.data.orgId);
@@ -158,7 +158,7 @@ export class CapnhatDonviComponent implements OnInit {
         layers: [this.osm]
       });
       this.baseMaps = {
-        "StreetMap": this.osm,
+        StreetMap: this.osm,
       };
       this.layerControl = L.control.layers(this.baseMaps).addTo(this.map);
     }, 100);
@@ -170,7 +170,7 @@ export class CapnhatDonviComponent implements OnInit {
       position: 'topright',
       collapsed: false,
     }).addTo(this.map);
-    var drawPluginOptions = {
+    const drawPluginOptions = {
       position: 'topright',
       edit: {
         featureGroup: this.drawlayer,
@@ -189,12 +189,12 @@ export class CapnhatDonviComponent implements OnInit {
         }
       },
     };
-    var drawControl = new L.Control.Draw(drawPluginOptions);
+    const drawControl = new L.Control.Draw(drawPluginOptions);
     this.map.addControl(drawControl);
-    var app = this;
-    this.map.on(L.Draw.Event.CREATED, function (e) {
-      var type = e.layerType,
-        layer = e.layer;
+    const app = this;
+    this.map.on(L.Draw.Event.CREATED, function(e) {
+      const type = e.layerType;
+        const layer = e.layer;
       if (type === 'marker') {
         lat.value = parseFloat(layer._latlng.lat).toFixed(6);
         lng.value = parseFloat(layer._latlng.lng).toFixed(6);
@@ -204,10 +204,10 @@ export class CapnhatDonviComponent implements OnInit {
         // this.onClickOK();
       }
     });
-    this.map.on(L.Draw.Event.EDITED, function (e) {
-      var layers = e.layers;
+    this.map.on(L.Draw.Event.EDITED, function(e) {
+      const layers = e.layers;
       if (layers) {
-        layers.eachLayer(function (layer) {
+        layers.eachLayer(function(layer) {
           if (layer._latlng) {
             lat.value = parseFloat(layer._latlng.lat).toFixed(6);
             lng.value = parseFloat(layer._latlng.lng).toFixed(6);
@@ -217,11 +217,11 @@ export class CapnhatDonviComponent implements OnInit {
 
       }
     });
-    this.map.on(L.Draw.Event.DELETED, function (e) {
+    this.map.on(L.Draw.Event.DELETED, function(e) {
       e.layers.eachLayer(layer => {
         app.drawlayer.removeLayer(layer);
       });
-    })
+    });
 
   }
 
@@ -231,39 +231,39 @@ export class CapnhatDonviComponent implements OnInit {
 
   }
   async setData() {
-    let parentcode = this.donviForm.controls.donviCha.value;
+    const parentcode = this.donviForm.controls.donviCha.value;
     let res: any;
-    let maDonVi = this.donviForm.controls.maDonVi.value.toString().replaceAll(' ','');
-    let tenDonVi = this.donviForm.controls.tenDonVi.value.toString().trimEnd().trimStart();
-    let diachi = this.donviForm.controls.diachi.value.toString().trimEnd().trimStart();
+    const maDonVi = this.donviForm.controls.maDonVi.value.toString().replaceAll(' ','');
+    const tenDonVi = this.donviForm.controls.tenDonVi.value.toString().trimEnd().trimStart();
+    const diachi = this.donviForm.controls.diachi.value.toString().trimEnd().trimStart();
     //todo: substring (20)
-    let longitudeVal = this.donviForm.controls.kinhdo.value.toString().replaceAll(' ','');
-    let kinhdo = "";
+    const longitudeVal = this.donviForm.controls.kinhdo.value.toString().replaceAll(' ','');
+    let kinhdo = '';
     if(longitudeVal){
-      let longitudeStr = longitudeVal.toString();
-      kinhdo = longitudeStr
+      const longitudeStr = longitudeVal.toString();
+      kinhdo = longitudeStr;
       if(longitudeStr.length > 50){
         kinhdo = longitudeStr.substring(0,50);
       }
     }
-    let vido = "";
-    let latitudeVal = this.donviForm.controls.vido.value.toString().replaceAll(' ','');
+    let vido = '';
+    const latitudeVal = this.donviForm.controls.vido.value.toString().replaceAll(' ','');
     if(latitudeVal){
-      let latitudeStr = latitudeVal.toString();
-      vido = latitudeStr
+      const latitudeStr = latitudeVal.toString();
+      vido = latitudeStr;
       if(latitudeStr.length > 50){
         vido = latitudeStr.substring(0,50);
       }
     }
-    console.log(longitudeVal, latitudeVal)
+    console.log(longitudeVal, latitudeVal);
     const sta = this.donviForm.controls.tinhtrang.value == true ? 'hoạt động' : 'không hoạt động';
     if (!this.ser.checkIfAllControlsAreValid(this.donviForm)) {
-      this.ser.showInfo("Kiểm tra dữ liệu nhập !");
+      this.ser.showInfo('Kiểm tra dữ liệu nhập !');
     }
     else {
       try {
         if (this.title == 'Thêm mới đơn vị') {
-          debugger
+          debugger;
           res = await this.api.createOrganization(maDonVi, parentcode, tenDonVi, diachi, vido, kinhdo);
           if (res.code === 1) {
             this.ser.showSuccess('Thêm mới thành công!');
@@ -271,9 +271,9 @@ export class CapnhatDonviComponent implements OnInit {
           }
           else {
             if(res.msg!=null && res.msg!='')
-            this.ser.showWarn(res.msg);
+            {this.ser.showWarn(res.msg);}
             else
-            this.ser.showWarn('Thêm mới không thành công!');
+            {this.ser.showWarn('Thêm mới không thành công!');}
             this.modal = true;
           }
         } else {
@@ -297,75 +297,75 @@ export class CapnhatDonviComponent implements OnInit {
     }
   }
   private onchkData() {
-    let s: string = '';
+    let s = '';
     if (this.selected.maDonVi == '')
-      s = 'Chưa nhập mã đơn vị ';
+      {s = 'Chưa nhập mã đơn vị ';}
     else if (this.err !== '')
-      s += ' nhập sai kinh độ';
+      {s += ' nhập sai kinh độ';}
     else if (this.errVido !== '')
-      s += ' nhập sai vĩ độ';
+      {s += ' nhập sai vĩ độ';}
     return s;
   }
   onChange() {
 
     this.toggleTwo = !this.toggleTwo;
     if (this.toggleTwo)
-      this.status = 'Hoạt động';
+      {this.status = 'Hoạt động';}
     else
-      this.status = 'Không hoạt động';
+      {this.status = 'Không hoạt động';}
   }
   decimalFilter(num: any) {
     const reg = /^-?\d*(\.\d{0,4})?$/;
-    let input = num.target.value + String.fromCharCode(num.charCode);;
+    const input = num.target.value + String.fromCharCode(num.charCode);;
     if (!reg.test(input) || input.length > 8) {
       num.preventDefault();
     }
 
   }
   onchkNum(num: any) {
-    let input = num.target.value;
+    const input = num.target.value;
     if (input > 108) {
-      this.err = 'Số lớn hơn 108'
+      this.err = 'Số lớn hơn 108';
     }
     else if (input < 105 && input > 0) {
-      this.err = 'Số nhỏ hơn 105'
+      this.err = 'Số nhỏ hơn 105';
     }
     else
-      this.err = '';
+      {this.err = '';}
 
   }
   decimalFilterVido(num: any) {
     const reg = /^-?\d*(\.\d{0,4})?$/;
-    let input = num.target.value + String.fromCharCode(num.charCode);;
+    const input = num.target.value + String.fromCharCode(num.charCode);;
     if (!reg.test(input) || input.length > 7) {
       num.preventDefault();
     }
   }
   onchkNumVido(num: any) {
-    let input = num.target.value;
+    const input = num.target.value;
     if (input > 12) {
-      this.errVido = 'Số lớn hơn 12'
+      this.errVido = 'Số lớn hơn 12';
     }
     else if (input < 10 && input > 0) {
-      this.errVido = 'Số nhỏ hơn 10'
+      this.errVido = 'Số nhỏ hơn 10';
     }
     else
-      this.errVido = '';
+      {this.errVido = '';}
   }
   selectOption(e) {
     this.selectedCode = e;
   }
   loadMarkerOrg(data: any) {
-    var to = new this.MyCustomMarker();
+    const to = new this.MyCustomMarker();
     const lat = document.getElementById('lat') as HTMLInputElement | null;
     const lng = document.getElementById('lng') as HTMLInputElement | null;
     lat.value = data.lat;
     lng.value = data.lng == undefined ? data.long : data.lng;
-    let kinhdo = data.lng == undefined ? data.long : data.lng;
+    const kinhdo = data.lng == undefined ? data.long : data.lng;
     const template = '<div style="font-size:10px; text-align:center; font-weight:bold; background:#0077b3; color:white"> Mã: ' + data.orgId + '</div>' +
       '<ul style="padding-left: 10px;font-size:10px;"><li style="font-size:10px;">Tên: ' + data.orgDescription +
       '</li><li style="font-size:10px;">Địa chỉ: ' + data.address + '</li><li style="font-size:10px;">Đơn vị cha : ' + data.parentCode + '</li><li style="font-size:10px;"> Tình trạng: ' + data.status + '</li></ul>';
-    var marker = new L.marker([data.lat == '' || data.lat == null ? '' : parseFloat(data.lat), kinhdo == '' || kinhdo == null ? '' : parseFloat(kinhdo)])
+    const marker = new L.marker([data.lat == '' || data.lat == null ? '' : parseFloat(data.lat), kinhdo == '' || kinhdo == null ? '' : parseFloat(kinhdo)])
       .addTo(this.map);
     marker.setIcon(to);
     this.drawlayer.addLayer(marker);
@@ -479,7 +479,7 @@ export class CapnhatDonviComponent implements OnInit {
     };
   }
   clickHandler(e) {
-    let kinhdo = e.lng == undefined ? e.long : e.lng;
+    const kinhdo = e.lng == undefined ? e.long : e.lng;
     if (e.lat !== null && kinhdo !== null) {
       this.map.panTo(new L.LatLng(e.lat, kinhdo));
       // this.changeColorMarker(e, this.layerOrg);
@@ -487,25 +487,25 @@ export class CapnhatDonviComponent implements OnInit {
   }
   async onClickOK() {
 
-    let url = this.api.mapUrl;
+    const url = this.api.mapUrl;
     const lat = document.getElementById('lat') as HTMLInputElement | null;
     const lng = document.getElementById('lng') as HTMLInputElement | null;
     if (lat.value !== '' && lng.value !== '') {
       const res = await this.api.getViTri(url + 'lat=' + lat.value + '&lon=' + lng.value);//.then((res) => {
-      let result = res;
+      const result = res;
       if (result) {
-        let res = result.address.residential == null ? '' : result.address.residential + ', ';
-        let duong = result.address.road == null ? '' : this.convertDuong(result.address.road) + ', ';
-        let phuong = result.address.suburb == null ? '' : this.convertPhuong(result.address.suburb) + ', ';
-        let quan = result.address.city_district == null ? '' : this.convertQuan(result.address.city_district) + ', ';
-        let tp = result.address.city == null ? '' : this.convertCity(result.address.city);
+        const res = result.address.residential == null ? '' : result.address.residential + ', ';
+        const duong = result.address.road == null ? '' : this.convertDuong(result.address.road) + ', ';
+        const phuong = result.address.suburb == null ? '' : this.convertPhuong(result.address.suburb) + ', ';
+        const quan = result.address.city_district == null ? '' : this.convertQuan(result.address.city_district) + ', ';
+        const tp = result.address.city == null ? '' : this.convertCity(result.address.city);
         this.donviForm.controls.vido.setValue(parseFloat(result.lat).toFixed(6));
         this.donviForm.controls.kinhdo.setValue(parseFloat(result.lon).toFixed(6));
         this.donviForm.controls.diachi.setValue(res + duong + phuong + quan + tp);
       }
     }
     else
-      this.ser.showInfo("Chưa chọn toạ độ!");
+      {this.ser.showInfo('Chưa chọn toạ độ!');}
   }
   cancel() {
 
@@ -514,9 +514,9 @@ export class CapnhatDonviComponent implements OnInit {
     this.modal = e;
   }
   convertPhuong(p: string) {
-    let position = p.search("Ward");
+    const position = p.search('Ward');
     if (position == 0)
-      p = p.replace("Ward", "Phường")
+      {p = p.replace('Ward', 'Phường');}
     else {
       if (p.includes('Ward') || p.includes('ward')) {
         return 'Phường ' + p.substring(0, p.length - 4);
@@ -526,7 +526,7 @@ export class CapnhatDonviComponent implements OnInit {
 
   }
   convertQuan(q: string) {
-    let position = q.search("District");
+    const position = q.search('District');
     if (position == 0) {
       if (q.includes('District') || q.includes('district')) {
         return q.replace('District', 'Quận');
@@ -542,13 +542,13 @@ export class CapnhatDonviComponent implements OnInit {
     if (d.includes('Street')) {
       return 'Đường ' + d.substring(0, d.length - 6);
     } else if (d.includes('Road'))
-      return 'Đường ' + d.substring(0, d.length - 4);
+      {return 'Đường ' + d.substring(0, d.length - 4);}
     else
-      return d;
+      {return d;}
 
   }
   convertCity(q: string) {
-    let position = q.search("City");
+    const position = q.search('City');
     if (position == 0) {
       if (q.includes('City') || q.includes('City')) {
         return q.replace('City', 'Tp');

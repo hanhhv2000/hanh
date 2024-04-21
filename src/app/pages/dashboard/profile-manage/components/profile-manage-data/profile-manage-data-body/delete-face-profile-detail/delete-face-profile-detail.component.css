@@ -1,0 +1,24 @@
+.action-item {
+  border: none;
+  font-size: 12px;
+  color: azure;
+  outline: 0;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.modal-container .modal-title {
+  font-size: 20px;
+  text-align: center;
+}
+
+.modal-container .modal-body .modal-body__description {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.modal-container .modal-footer {
+  justify-content: center;
+}

@@ -1,0 +1,8 @@
+.action-item {
+  border: none;
+  font-size: 12px;
+  color: azure;
+  outline: 0;
+  background-color: transparent;
+  cursor: pointer;
+}
