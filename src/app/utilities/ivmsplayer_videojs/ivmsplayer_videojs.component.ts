@@ -114,8 +114,8 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   private playtimeCounter = null;
   private defaultRefreshPlayerTime = 3600;
   listOfSVG: string[];
-
-
+  isPlayback265 =false;
+  srcType='video/mp4'
   //PLAYER WRAPPER
   timeoutForReDrawing = null
   //Extra Canvas Att for Drawing
@@ -163,8 +163,18 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     if (this.config.cutPicture == null)
       this.config.cutPicture = false;
     if (this.config.service.toLowerCase() == 'file')
-      this.config.service = 'hls';
-    console.log(this.config)
+      {
+        this.config.service = 'hls';
+        if(this.config.codec.toLowerCase()=='h265')
+        {
+          this.isPlayback265=true;
+          this.srcType='video/webm'
+          this.config.url=`http://127.0.0.1:1111/webm_stream/${this.config.videoID}/@@@${this.config.url}`        
+        }
+      }
+
+  
+    console.log('Config----', this.config)
   }
 
   styleSetup() {
@@ -724,7 +734,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       })
     console.log(this.config.service.toLowerCase())
 
-    if (this.config.service.toLowerCase() != 'hls') {
+    if (this.config.service.toLowerCase() != 'hls' || this.isPlayback265) {
       console.log('dùng video.js')
 
       this.canvas = videojs(`${this.config.videoID}`);

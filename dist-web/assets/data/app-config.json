@@ -9,7 +9,7 @@
   "isProd": false,
   "isApp": false,
   "coreVer": 2,
-  "linkHLS": "http://10.70.123.6:81",
+  "linkHLS": "",
   "isPersistentData": true,
   "isCheckFirstTimeChangePass": false
 }

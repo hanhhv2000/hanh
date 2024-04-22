@@ -156,6 +156,7 @@ export class PlaybackComponent implements OnInit {
   }
   checkAndAddPlayer(item, index, d) {
     this.modeHLS[index] = d.codec;
+    console.log('Kiem tra codec ----------------------------', item, d, this.modeHLS[index])
     this.addItem(item, index, d);
     this.refreshBtnResize(item.cameraId);
   }
@@ -204,7 +205,7 @@ export class PlaybackComponent implements OnInit {
             // else
             //   this.FileCamList = null;
 
-              this.FileCamList = result_[0];
+            this.FileCamList = result_[0];
           } else if ((idxBefore !== undefined && idxAfter === undefined) || (idxBefore === undefined && idxAfter !== undefined)) {
             let so = Math.abs(arrResult[0].start_time - t);
 
@@ -360,6 +361,7 @@ export class PlaybackComponent implements OnInit {
     }
   }
   isMode(index) {
+    console.log('checking mode', index, this.modeHLS)
     if (this.modeHLS[index] === 'H264')
       return true;
     else
@@ -398,6 +400,11 @@ export class PlaybackComponent implements OnInit {
     try {
       let Id = item.cameraId;
       console.log('cam-------------------------', item);
+      let dv_codec_playback = null;
+      item.output.forEach(out => {
+        if (out['file'] != null && out['file'].enable == 1)
+          dv_codec_playback = out['file'].config.codec;
+      });
       if (this.isNewItem(item)) {
         await this.refreshFileCamList(Id);
         if (typeof this.FileCamList !== undefined && this.FileCamList !== null && this.FileCamList.video_id !== undefined) {
@@ -413,15 +420,15 @@ export class PlaybackComponent implements OnInit {
                 autoRestart: true, //false
                 service: 'FILE',      //hls
                 isPTZ: false,
-                codec: dv.codec,// == undefined ? 'H264' : item.output.file.config.codec,
+                codec: dv_codec_playback != null ? dv_codec_playback : dv.codec,// == undefined ? 'H264' : item.output.file.config.codec,
                 start_time: this.FileCamList.start_time,
                 end_time: this.FileCamList.end_time
               };
-              this.pl[index] = { 'videoID': item.cameraId, 'index': index, 'url_download': this.FileCamList.url_download, codec: dv.codec == undefined ? 'H264' : dv.codec };
+              this.pl[index] = { 'videoID': item.cameraId, 'index': index, 'url_download': this.FileCamList.url_download_full, codec: dv.codec == undefined ? 'H264' : dv.codec };
             } else
               this.ser.showInfo("Layout đã có camera !");
-  
-            this.getHashCode(Id, index, this.FileCamList.url_download, dv.codec);
+
+            this.getHashCode(Id, index, this.FileCamList.url_download_full, dv.codec);
           }
         }
         else {
@@ -434,7 +441,7 @@ export class PlaybackComponent implements OnInit {
     } catch (error) {
       console.log(error)
     }
- 
+
     // console.log(this.playerConfig, this.pl)
     this.spinnerVisible = false;
 
@@ -489,10 +496,10 @@ export class PlaybackComponent implements OnInit {
             end_time: this.FileCamList.end_time
           };
           this.playerConfig.splice(index, 1, item);
-          this.pl[index] = { 'videoID': cam.videoID, 'index': index, 'url_download': this.FileCamList.url_download, 'codec': cam.codec };
+          this.pl[index] = { 'videoID': cam.videoID, 'index': index, 'url_download': this.FileCamList.url_download_full, 'codec': cam.codec };
           // return true;
         }
-        this.getHashCode(cam.videoID, index, this.FileCamList.url_download, cam.codec);
+        this.getHashCode(cam.videoID, index, this.FileCamList.url_download_full, cam.codec);
       }
       else {
         if (this.FileCamList === null) {

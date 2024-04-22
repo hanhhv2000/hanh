@@ -188,6 +188,7 @@ export class BandoComponent implements OnInit {
     var marker;
     var temp: any;
     let arrDichvu: any = [];
+    console.log('CameraName----------', this.cameraName)
     temp = this.cameraName.filter(item => item.cameraId.includes(data))[0];
     if (temp !== undefined) {
       temp.input.forEach(e => {
@@ -234,6 +235,7 @@ export class BandoComponent implements OnInit {
     }
   }
   showPopup(e) {
+    console.log('--------------------------------', e)
     let tam = {
       title: 'camera',
       data: e,
@@ -561,7 +563,8 @@ export class BandoComponent implements OnInit {
           tag: d.Tag,
           input: input,
           run_status: d.run_status,
-          status: d.status
+          status: d.status,
+          serverInfo: d.serverInfo
         }
         this.cameraName.push(tam);
       });

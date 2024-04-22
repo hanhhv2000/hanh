@@ -65,7 +65,7 @@ export class MapComponent implements OnInit {
 
   ngOnInit(): void {
     const temp = this.content.data;
-    console.log('temp', temp);
+    console.log('temp----------------------------------', temp);
     this.GridDefault();
     const tam = this.selectedService(temp);
     this.addCameraId(temp, 0, tam);
@@ -174,6 +174,7 @@ export class MapComponent implements OnInit {
     return tam
   }
   chonLuong(item, index, model, s: any) {
+    // console.log('cam marker ------------------------------',item, s.e.link)
     let url_link: string = '';
     let codec: string = '';
     let luongCamera: string = '';
@@ -182,7 +183,8 @@ export class MapComponent implements OnInit {
 
       switch (model) {
         case 'hls':
-          url_link = this.linkHLS.link + s.e.link;
+          // url_link = this.linkHLS.link + s.e.link;
+          url_link = item.serverInfo.Domain + ':' + item.serverInfo.HLSPort + s.e.link
           codec = s.e.codec;
           break;
         case 'rtsp':
@@ -219,6 +221,7 @@ export class MapComponent implements OnInit {
     return isNew;
   }
   onEventLuong(e, id) {
+
     switch (e) {
       case 'chinh':
         this.modeluong = '0';

@@ -78,9 +78,9 @@
     </div>
     <video [hidden]="config.cutPicture" (loadedmetadata)="videoDoneLoadingMeta()" (ended)="videoEnded()"
       (pause)="videoPaused()" (playing)="videoIsPlaying()" (play)="videoStarted()" (error)="videoError()"
-      [id]="config.videoID" class="video-js"
+      [id]="config.videoID"
       data-setup='{"controls": false, "autoplay": false, "preload": "metadata", "fluid": true}'>
-      <source [src]="config.url" />
+      <source [src]="config.url" [type]="srcType" />
       <p class="vjs-no-js">
         To view this video please enable JavaScript, and consider upgrading to a
         web browser that
