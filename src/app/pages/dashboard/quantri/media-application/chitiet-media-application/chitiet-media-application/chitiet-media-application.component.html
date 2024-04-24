@@ -1,0 +1,60 @@
+<clr-modal [clrModalOpen]="modal" [clrModalSize]="'md'" (clrModalOpenChange)="onChange($event)">
+    <div class="modal-title">
+        <span class="chu">
+            <cds-icon shape="{{shapeTitle}}" status="info">
+            </cds-icon>&nbsp;{{title}}
+        </span>
+    </div>
+    <div class="modal-body">
+        <form clrForm [formGroup]="mediaForm" clrLayout="vertical">
+            <div class="clr-row" style="height: 65px;">
+                <clr-input-container class="clr-col-12 clr-col-md-5">
+                    <label *ngIf="true">Mã khách hàng (<span class="symbol"><clr-icon shape="star" size="6"
+                                class="is-solid"></clr-icon></span>)</label>
+                    <input clrInput type="text" formControlName="maKH" name="maKH" />
+                    <!-- <clr-control-helper>Nhập mã server từ 3 đến 12 ký tự</clr-control-helper> -->
+                    <clr-control-error *clrIfError="'required'">Mã không để trống!</clr-control-error>
+                    <clr-control-error *clrIfError="'minlength'">Tối thiểu 3 ký tự</clr-control-error>
+                    <clr-control-error *clrIfError="'maxlength'">Tối đa 20 ký tự!</clr-control-error>
+                </clr-input-container>
+                <clr-input-container class="clr-col-12 clr-col-md-7">
+                    <label *ngIf="true"> Tên khách hàng (<span class="symbol"><clr-icon shape="star" size="6"
+                                class="is-solid"></clr-icon></span>)</label>
+                    <input clrInput type="text" formControlName="tenKH" name="tenKH" />
+                    <clr-control-error *clrIfError="'required'">Tên không để trống!</clr-control-error>
+                    <clr-control-error *clrIfError="'maxlength'">Tối đa 200 ký tự </clr-control-error>
+                </clr-input-container>
+            </div>
+            <div class="clr-row" style="height: 65px;">
+                <clr-input-container class="clr-col-12">
+                    <label for="modelControl">Chọn media server (<span class="symbol"><clr-icon shape="star" size="6"
+                                class="is-solid"></clr-icon></span>)</label>
+                    <select clrInput (change)="selectOption($event.target.value)" formControlName="modelControl"
+                        name="modelControl">
+                        <option value="api">api</option>
+                        <option value="menu">menu</option>
+                        <option value="cam">cam</option>
+                    </select>
+                    <clr-control-error *clrIfError="'required'">Kiểu không để trống!</clr-control-error>
+                </clr-input-container>
+            </div>
+            <div class="clr-row" style="height: 65px;">
+                <clr-input-container class="clr-col-12 clr-col-md-9">
+                    <label *ngIf="true"> Ghi chú (<span class="symbol"><clr-icon shape="star" size="6"
+                                class="is-solid"></clr-icon></span>)</label>
+                    <input clrInput type="text" formControlName="api" name="api" />
+                    <clr-control-error *clrIfError="'maxlength'">Tối đa 100 ký tự </clr-control-error>
+                </clr-input-container>
+            </div>
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-info btn-lg" clrDialogClose>
+            <cds-icon shape="times-circle"></cds-icon>&nbsp;Đóng
+        </button>
+        <button type="button" class="btn btn-info btn-lg" (click)="setData()" [disabled]="mediaForm.invalid">
+            <!-- <cds-icon shape="play" solid status="warning" solid></cds-icon>&nbsp;Chạy tuần tự -->
+            <cds-icon shape="{{shape}}" status="warning" solid></cds-icon>&nbsp;{{btn_title}}
+        </button>
+    </div>
+</clr-modal>

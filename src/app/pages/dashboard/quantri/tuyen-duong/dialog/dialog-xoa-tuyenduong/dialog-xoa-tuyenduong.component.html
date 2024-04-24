@@ -1,0 +1,10 @@
+<clr-modal [(clrModalOpen)]="modal">
+    <h3 class="modal-title">Xác nhận</h3>
+    <div class="modal-body">
+        <p>Bạn muốn xóa tuyến đường này ?</p>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-outline" (click)="modal = false">Hủy bỏ</button>
+        <button type="button" (click)="onOk()" class="btn btn-primary" (click)="modal = false">Đúng</button>
+    </div>
+</clr-modal>
