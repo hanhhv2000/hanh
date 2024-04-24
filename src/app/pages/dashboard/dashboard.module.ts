@@ -153,6 +153,10 @@ import { ObjectTypeFormComponent } from 'app/pages/dashboard/quantri/object-type
 import { ObjectTypeDataListComponent } from './quantri/object-type/components/object-type-data-list/object-type-data-list.component';
 import { ObjectTypeConfirmRemoveComponent } from './quantri/object-type/components/object-type-confirm-remove/object-type-confirm-remove.component';
 import { ImportObjectTypeComponent } from './quantri/object-type/import-object-type/import-object-type.component';
+import { TuyenduongComponent } from './quantri/tuyen-duong/tuyenduong/tuyenduong.component';
+import { ChitietTuyenduongComponent } from './quantri/tuyen-duong/tuyenduong/chitiet-tuyenduong/chitiet-tuyenduong/chitiet-tuyenduong.component';
+import { ImportTuyenduongComponent } from './quantri/tuyen-duong/tuyenduong/import-tuyenduong/import-tuyenduong/import-tuyenduong.component';
+import { DialogXoaTuyenduongComponent } from './quantri/tuyen-duong/dialog/dialog-xoa-tuyenduong/dialog-xoa-tuyenduong.component';
 
 // import { RoundProgressModule } from 'angular-svg-round-progressbar';
 //import { PresetPopupComponent } from '../preset-popup/preset-popup.component';
@@ -299,6 +303,10 @@ ClarityIcons.addIcons(
     ObjectTypeDataListComponent,
     ObjectTypeConfirmRemoveComponent,
     ImportObjectTypeComponent,
+    TuyenduongComponent,
+    ChitietTuyenduongComponent,
+    ImportTuyenduongComponent,
+    DialogXoaTuyenduongComponent,
   ],
   imports: [
     CommonModule,
@@ -316,7 +324,7 @@ ClarityIcons.addIcons(
     // RoundProgressModule
     NgMultiSelectDropDownModule.forRoot(),
     ImageCropperModule,
-    NgSelect2Module,
+    NgSelect2Module
   ],
   exports: [
     VaitroComponent,
