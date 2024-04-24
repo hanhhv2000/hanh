@@ -1,0 +1,110 @@
+<aside
+  class="administration-unit__sidebar"
+  [ngClass]="{ hide: !isSidebarExpand }"
+>
+  <button
+    class="administration-unit__sidebar-btn"
+    (click)="handleCollapseSidebar()"
+  >
+    <cds-icon
+      shape="angle-double"
+      class="transition-ease-in-out"
+      [attr.direction]="isSidebarExpand ? 'left' : 'right'"
+    ></cds-icon>
+  </button>
+  <div class="administration-unit__sidebar-widget">
+    <ul class="widget-nav" [ngClass]="{ hide: !isSidebarExpand }">
+      <li class="widget-nav__item transition-ease-in-out">
+        Danh sách đơn vị hành chính
+      </li>
+    </ul>
+    <div *ngIf="isSidebarExpand" class="widget-body">
+      <div class="form-search">
+        <div class="input-group">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Tìm kiếm đợn vị hành chính..."
+          />
+          <button class="btn btn-primary">
+            <cds-icon shape="search" style="color: #ffffff"></cds-icon>
+          </button>
+        </div>
+      </div>
+      <div class="form-list-tree">
+        <clr-tree [clrLazy]="true">
+          <clr-tree-node
+            *ngFor="let administrationUnitRootItem of administrationUnitRoot"
+            [clrExpanded]="false"
+            [clrLoading]="loading === administrationUnitRootItem.pathWithType"
+          >
+            <div class="form-list-tree__wrap">
+              <span>{{ administrationUnitRootItem.nameWithType }}</span>
+              <app-administration-unit-sidebar-actions
+                [administrationUnitData]="
+                  handleGenerateAdministrationUnit(administrationUnitRootItem)
+                "
+              ></app-administration-unit-sidebar-actions>
+            </div>
+            <ng-template
+              clrIfExpanded
+              (clrIfExpandedChange)="
+                $event
+                  ? handleExpandAdministrationUnitTree(
+                      administrationUnitRootItem.pathWithType
+                    )
+                  : null
+              "
+            >
+              <clr-tree-node *ngFor="let item of administrationUnitRootTree">
+                <div class="form-list-tree__wrap">
+                  <span>{{ item.pathWithType }}</span>
+                  <app-administration-unit-sidebar-actions
+                    [administrationUnitData]="
+                      handleGenerateAdministrationUnit(item)
+                    "
+                  ></app-administration-unit-sidebar-actions>
+                </div>
+                <clr-tree-node *ngFor="let child of item.children">
+                  <div class="form-list-tree__wrap">
+                    <span>{{ child.pathWithType }}</span>
+                    <app-administration-unit-sidebar-actions
+                      [administrationUnitData]="
+                        handleGenerateAdministrationUnit(child)
+                      "
+                    ></app-administration-unit-sidebar-actions>
+                  </div>
+                </clr-tree-node>
+              </clr-tree-node>
+            </ng-template>
+          </clr-tree-node>
+        </clr-tree>
+      </div>
+      <div class="form-footer">
+        <clr-checkbox-container>
+          <clr-checkbox-wrapper>
+            <input
+              type="checkbox"
+              clrCheckbox
+              [defaultChecked]="true"
+              value="administrationUnitEnable"
+              name="administrationUnitEnable"
+            />
+            <label>Chỉ bao gồm ĐVHC đang kích hoạt</label>
+          </clr-checkbox-wrapper>
+          <clr-checkbox-wrapper>
+            <input
+              type="checkbox"
+              clrCheckbox
+              [defaultChecked]="true"
+              value="administrationUnitInCameraList"
+              name="administrationUnitInCameraList"
+            />
+            <label>Chỉ bao gồm ĐVHC hiển thị trên danh sách chọn Camera</label>
+          </clr-checkbox-wrapper>
+        </clr-checkbox-container>
+        <button class="btn btn-primary" (click)="onAdd()">Thêm mới</button>
+      </div>
+    </div>
+  </div>
+</aside>

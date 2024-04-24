@@ -1,0 +1,135 @@
+<div class="object-type__container-right">
+  <div class="content-container">
+    <div class="content-area">
+      <div class="content-area__header">
+        <h6 class="text">
+          <cds-icon shape="users" size="sm" status="info" solid></cds-icon
+          >&nbsp;Danh sách đối tượng
+        </h6>
+      </div>
+
+      <div class="limit-height">
+        <clr-datagrid>
+          <clr-dg-action-bar>
+            <div class="search-input-section">
+              <div class="form-search">
+                <div class="input-group">
+                  <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Tìm kiếm Camera..."
+                  />
+                  <button class="btn btn-primary">
+                    <cds-icon shape="search" style="color: #ffffff"></cds-icon>
+                  </button>
+                </div>
+              </div>
+              <div class="btn-actions">
+                <button
+                  class="btn btn-secondary"
+                  (click)="handleCreateNewObjectType()"
+                >
+                  <cds-icon shape="plus"></cds-icon>
+                  Thêm nhóm
+                </button>
+                <a
+                  routerLink="/dashboard/quantri/object-type-import"
+                  class="btn btn-secondary"
+                >
+                  <cds-icon shape="import"></cds-icon>
+                  Import
+                </a>
+              </div>
+            </div>
+          </clr-dg-action-bar>
+
+          <clr-dg-column class="data-table__title">STT</clr-dg-column>
+          <clr-dg-column [clrDgSortBy]="'name'" class="data-table__title"
+            >Tên loại đối tượng
+          </clr-dg-column>
+          <clr-dg-column [clrDgSortBy]="'partners'" class="data-table__title"
+            >Đối tác
+          </clr-dg-column>
+          <clr-dg-column [clrDgSortBy]="'description'" class="data-table__title"
+            >Mô tả
+          </clr-dg-column>
+          <clr-dg-column [clrDgSortBy]="'type'" class="data-table__title"
+            >Phân loại
+          </clr-dg-column>
+          <clr-dg-column [clrDgSortBy]="'createdDate'" class="data-table__title"
+            >Ngày tạo
+          </clr-dg-column>
+          <clr-dg-column class="data-table__title">Thao tác</clr-dg-column>
+
+          <clr-dg-placeholder>Không có dữ liệu hiển thị</clr-dg-placeholder>
+
+          <clr-dg-row
+            *clrDgItems="let item of objectTypeDataList; let i = index"
+            [clrDgItem]="item"
+          >
+            <clr-dg-cell>{{ i + 1 }}</clr-dg-cell>
+            <clr-dg-cell>{{ item.name }}</clr-dg-cell>
+            <clr-dg-cell
+              >{{ handleMappingPartnerString(item.partners) }}
+            </clr-dg-cell>
+            <clr-dg-cell>{{ item.description }}</clr-dg-cell>
+            <clr-dg-cell>
+              <span
+                class="badge"
+                [ngClass]="
+                  item.type === 2
+                    ? 'badge-vip'
+                    : item.type === 1
+                      ? 'badge-blacklist'
+                      : ''
+                "
+                >{{ handleGenerateTypeName(item.type) }}
+              </span>
+            </clr-dg-cell>
+            <clr-dg-cell
+              >{{ handleFormatCreatedDate(item.createdDate) }}
+            </clr-dg-cell>
+            <clr-dg-cell>
+              <div class="clr-row">
+                <button
+                  type="button"
+                  class="action-btn"
+                  (click)="handleUpdateObjectType(item)"
+                >
+                  <cds-icon
+                    size="sm"
+                    shape="pencil"
+                    status="info"
+                    solid="true"
+                  ></cds-icon>
+                </button>
+                <button
+                  type="button"
+                  class="action-btn"
+                  (click)="handleRemoveObjectType(item.objectId)"
+                >
+                  <cds-icon
+                    size="sm"
+                    shape="trash"
+                    status="danger"
+                    solid="true"
+                  ></cds-icon>
+                </button>
+              </div>
+            </clr-dg-cell>
+          </clr-dg-row>
+
+          <clr-dg-footer>
+            <clr-dg-pagination #pagination [clrDgPageSize]="10">
+              <clr-dg-page-size [clrPageSizeOptions]="[1, 3, 5, 10, 20]"
+                >dòng / trang
+              </clr-dg-page-size>
+              {{ pagination.firstItem + 1 }} - {{ pagination.lastItem + 1 }} của
+              {{ pagination.totalItems }} dòng
+            </clr-dg-pagination>
+          </clr-dg-footer>
+        </clr-datagrid>
+      </div>
+    </div>
+  </div>
+</div>

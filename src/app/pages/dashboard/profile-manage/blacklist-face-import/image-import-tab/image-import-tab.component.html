@@ -1,0 +1,50 @@
+<div class="tab-content-wrapper image-upload-section">
+  <button class="btn btn-primary">Tải ảnh lên</button>
+  <div
+    class="upload-box"
+    (dragover)="handleDragOver($event)"
+    (dragleave)="isDraggingImage = false"
+    (drop)="handleSelectedFile($event, 'drag')"
+  >
+    <input
+      type="file"
+      accept="image/*"
+      multiple="multiple"
+      name="image_import"
+      id="image_import"
+      (change)="handleSelectedFile($event, 'input')"
+    />
+    <p
+      [attr.class]="
+        ['drag-drop-text', isDraggingImage ? 'dragging-image' : ''].join(' ')
+      "
+    >
+      <cds-icon shape="upload-cloud" size="'xl'"></cds-icon>
+      Drag&Drop files here
+    </p>
+    <span class="divider-text">or</span>
+    <div class="clr-row clr-flex-items-xs-center">
+      <label for="image_import" class="btn btn-secondary">Chọn ảnh</label>
+    </div>
+  </div>
+
+  <div *ngIf="imageUploadedList.length" class="image-import-preview">
+    <div
+      *ngFor="let image of imageUploadedList"
+      class="image-import-preview__item"
+    >
+      <div class="image-import-preview__item-wrapper">
+        <div class="image-container">
+          <img [attr.src]="image.base64" alt="image import preview" />
+        </div>
+      </div>
+      <button
+        class="remove-import-image"
+        title="Xóa"
+        (click)="handleRemoveImage(image.id)"
+      >
+        <cds-icon shape="trash"></cds-icon>
+      </button>
+    </div>
+  </div>
+</div>

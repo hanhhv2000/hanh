@@ -13,7 +13,6 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SidebarNavComponent } from './sidebar-nav/sidebar-nav.component';
 import { LayoutComponent } from './modal/layout/layout.component';
 import { ClrDialogModule } from 'clr-dialog';
-import { NgxVideoTimelineModule } from 'ngx-video-timeline';
 import "@cds/core/icon/register.js"
 // import '@cds/core/icon/register.js';
 import {
@@ -69,7 +68,7 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     SidebarplaybackComponent, PlaybackTimelineComponent, CameraActiveComponent, SubviewComponent, LuongComponent, ChitietComponent],
   imports: [
     CommonModule, FlexLayoutModule, RouterModule, ClarityModule, ModalModule, FormsModule, ClrDialogModule
-    , NgxVideoTimelineModule, ReactiveFormsModule, GridsterModule
+    , ReactiveFormsModule, GridsterModule
     //  CoreModule
   ],
   exports: [

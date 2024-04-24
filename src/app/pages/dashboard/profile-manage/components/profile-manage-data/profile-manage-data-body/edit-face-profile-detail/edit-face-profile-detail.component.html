@@ -1,0 +1,17 @@
+<button type="button" class="action-item" (click)="isOpenModal = true">
+  <cds-icon size="sm" shape="pencil" status="info" solid="true"></cds-icon>
+</button>
+
+<clr-modal
+  [(clrModalOpen)]="isOpenModal"
+  [clrModalClosable]="false"
+  [clrModalSize]="'xl'"
+>
+  <h3 class="modal-title">Nhập thông tin hồ sơ</h3>
+  <div class="modal-body">
+    <app-profile-data-form
+      (onCancel)="isOpenModal = false"
+      (onOK)="handleSubmit($event)"
+    ></app-profile-data-form>
+  </div>
+</clr-modal>

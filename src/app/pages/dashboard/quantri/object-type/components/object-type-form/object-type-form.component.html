@@ -1,0 +1,91 @@
+<clr-modal
+  [clrModalOpen]="modal"
+  (clrModalOpenChange)="handleModalOpenChange($event)"
+>
+  <div class="modal-title">
+    <span class="chu">{{ title }}</span>
+  </div>
+  <div class="modal-body">
+    <form [formGroup]="objectTypeForm">
+      <div class="form-group">
+        <label for="objectName" class="control-label required"
+          >Tên loại đối tượng
+        </label>
+        <input
+          type="text"
+          class="clr-input"
+          name="objectName"
+          id="objectName"
+          formControlName="objectName"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="cameraGroup" class="control-label required"
+          >Nhóm camera
+        </label>
+        <ng-multiselect-dropdown
+          id="cameraGroup"
+          class="form-control__multi-select"
+          [placeholder]="'-- Lựa chọn --'"
+          [settings]="multiSelectSettings"
+          [data]="cameraGroupSelectData"
+          formControlName="cameraGroup"
+        >
+        </ng-multiselect-dropdown>
+      </div>
+
+      <div class="form-group">
+        <label for="aiEngine" class="control-label required">AI Engine</label>
+        <ng-multiselect-dropdown
+          id="aiEngine"
+          class="form-control__multi-select"
+          [placeholder]="'-- Lựa chọn --'"
+          [settings]="multiSelectSettings"
+          [data]="aiEngineSelectData"
+          formControlName="aiEngine"
+        >
+        </ng-multiselect-dropdown>
+      </div>
+
+      <div class="form-group">
+        <label for="description" class="control-label">Mô tả</label>
+        <input
+          type="text"
+          id="description"
+          name="description"
+          class="clr-input"
+          formControlName="description"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="type" class="control-label">Phân loại</label>
+        <select
+          type="text"
+          class="clr-input"
+          name="type"
+          id="type"
+          formControlName="type"
+        >
+          <option value="1">Danh sách đen</option>
+          <option value="2">VIP</option>
+          <option value="0">Khác</option>
+        </select>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-info btn-lg" clrDialogClose>
+      <cds-icon shape="times"></cds-icon>&nbsp;Hủy bỏ
+    </button>
+    <button
+      type="button"
+      class="btn btn-info btn-lg"
+      [disabled]="!objectTypeForm.valid"
+      (click)="handleSubmitForm()"
+    >
+      <cds-icon shape="floppy" class="is-warning"></cds-icon>&nbsp;Lưu
+    </button>
+  </div>
+</clr-modal>
