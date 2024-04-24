@@ -69,8 +69,11 @@
     "select2": "^4.1.0-rc.0",
     "split.js": "^1.6.5",
     "tslib": "^2.3.1",
-    "webchimera.js": "^0.2.7",
-    "zone.js": "^0.11.4"
+    "zone.js": "^0.11.4",
+    "exceljs": "^4.4.0",
+    "file-saver": "^2.0.5",
+    "stream": "0.0.2",
+    "xlsx": "^0.16.9"
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^12.2.3",

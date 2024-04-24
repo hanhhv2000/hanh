@@ -23,6 +23,8 @@ import { BlacklistFaceImportComponent } from 'app/pages/dashboard/profile-manage
 import { AdministrationUnitComponent } from 'app/pages/dashboard/quantri/administration-unit/administration-unit.component';
 import { ObjectTypeComponent } from 'app/pages/dashboard/quantri/object-type/object-type.component';
 import { ImportObjectTypeComponent } from 'app/pages/dashboard/quantri/object-type/import-object-type/import-object-type.component';
+import { TuyenduongComponent } from './quantri/tuyen-duong/tuyenduong/tuyenduong.component';
+
 
 const routes: Routes = [
   {
@@ -150,6 +152,20 @@ const routes: Routes = [
         data: { link: '/dashboard/quantri/object-type-import' },
         component: ImportObjectTypeComponent,
       },
+      {
+        canActivate: [RouteGuardService],
+        path: 'quantri/tuyen-duong',
+        data: { link: '/dashboard/quantri/tuyen-duong' },
+        component: TuyenduongComponent,
+      },
+
+      {
+        canActivate: [RouteGuardService],
+        path: 'quantri/log',
+        data: { link: '/dashboard/quantri/log' },
+        component: LogComponent,
+      },
+
     ],
   },
 ];
