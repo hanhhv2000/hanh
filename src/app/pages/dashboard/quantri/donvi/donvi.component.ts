@@ -64,16 +64,19 @@ export class DonviComponent implements OnInit {
     this.orgName.forEach(el => {
       if (el.status == 'hoạt động') {
         el.status = true;
+        this.prCode.push(el.orgId);
+        this.prCode.push(el.parentCode);
       }
       else {
         el.status = false;
       }
-      this.prCode.push(el.parentCode);
+
     });
 
     this.pCode = this.prCode.filter(this.onlyUnique);
     this.pCode.sort();
     this.pCode.reverse();
+    console.log(res)
     this.loading = false;
   }
   async deleteOrg(orgId: any) {
@@ -107,16 +110,20 @@ export class DonviComponent implements OnInit {
     }
   }
   onEdit(e) {
+    console.log('e', e)
     if (this.chkVaitroQuyen('org_create')) {
+      let nd = this.auth.userInfo.orgId;
       let tam = {
         title: 'Cập nhật đơn vị',
         data: e,
-        prCode: this.pCode,
+        prCode: this.pCode.filter((c: any) => !c.includes(e.orgId)),
         btn_title: 'Đồng ý',
         shape: 'storage',
         shapeTitle: 'wrench'
       }
+      console.log('tam', tam, this.auth.userInfo)
       this.openDialog(CapnhatDonviComponent, tam);
+
     } else
       this.ser.showWarn('Chưa có quyền cập nhật!');
   }

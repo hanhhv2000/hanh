@@ -164,8 +164,8 @@ export class CapnhatDonviComponent implements OnInit {
     }, 100);
   }
   loadToolbar(t: any) {
-    const lat = document.getElementById('lat') as HTMLInputElement | null;
-    const lng = document.getElementById('lng') as HTMLInputElement | null;
+    // const lat = document.getElementById('lat') as HTMLInputElement | null;
+    // const lng = document.getElementById('lng') as HTMLInputElement | null;
     this.drawlayer = L.featureGroup({
       position: 'topright',
       collapsed: false,
@@ -196,21 +196,28 @@ export class CapnhatDonviComponent implements OnInit {
       var type = e.layerType,
         layer = e.layer;
       if (type === 'marker') {
-        lat.value = parseFloat(layer._latlng.lat).toFixed(6);
-        lng.value = parseFloat(layer._latlng.lng).toFixed(6);
+        // lat.value = parseFloat(layer._latlng.lat).toFixed(6);
+        // lng.value = parseFloat(layer._latlng.lng).toFixed(6);
+        app.onClickOK(parseFloat(layer._latlng.lat).toFixed(6), parseFloat(layer._latlng.lng).toFixed(6));
+        app.donviForm.controls.kinhdo.setValue(parseFloat(layer._latlng.lng).toFixed(6));
+        app.donviForm.controls.vido.setValue(parseFloat(layer._latlng.lat).toFixed(6));
 
         app.drawlayer.addLayer(layer);
         //  app.onClickOK(lat.value, lng.value);
         // this.onClickOK();
       }
+
     });
     this.map.on(L.Draw.Event.EDITED, function (e) {
       var layers = e.layers;
       if (layers) {
         layers.eachLayer(function (layer) {
           if (layer._latlng) {
-            lat.value = parseFloat(layer._latlng.lat).toFixed(6);
-            lng.value = parseFloat(layer._latlng.lng).toFixed(6);
+
+            app.onClickOK(parseFloat(layer._latlng.lat).toFixed(6), parseFloat(layer._latlng.lng).toFixed(6));
+            app.donviForm.controls.kinhdo.setValue(parseFloat(layer._latlng.lng).toFixed(6));
+            app.donviForm.controls.vido.setValue(parseFloat(layer._latlng.lat).toFixed(6));
+
             app.drawlayer.addLayer(layer);
           }
         });
@@ -233,26 +240,26 @@ export class CapnhatDonviComponent implements OnInit {
   async setData() {
     let parentcode = this.donviForm.controls.donviCha.value;
     let res: any;
-    let maDonVi = this.donviForm.controls.maDonVi.value.toString().replaceAll(' ','');
+    let maDonVi = this.donviForm.controls.maDonVi.value.toString().replaceAll(' ', '');
     let tenDonVi = this.donviForm.controls.tenDonVi.value.toString().trimEnd().trimStart();
     let diachi = this.donviForm.controls.diachi.value.toString().trimEnd().trimStart();
     //todo: substring (20)
-    let longitudeVal = this.donviForm.controls.kinhdo.value.toString().replaceAll(' ','');
+    let longitudeVal = this.donviForm.controls.kinhdo.value.toString().replaceAll(' ', '');
     let kinhdo = "";
-    if(longitudeVal){
+    if (longitudeVal) {
       let longitudeStr = longitudeVal.toString();
       kinhdo = longitudeStr
-      if(longitudeStr.length > 50){
-        kinhdo = longitudeStr.substring(0,50);
+      if (longitudeStr.length > 50) {
+        kinhdo = longitudeStr.substring(0, 50);
       }
     }
     let vido = "";
-    let latitudeVal = this.donviForm.controls.vido.value.toString().replaceAll(' ','');
-    if(latitudeVal){
+    let latitudeVal = this.donviForm.controls.vido.value.toString().replaceAll(' ', '');
+    if (latitudeVal) {
       let latitudeStr = latitudeVal.toString();
       vido = latitudeStr
-      if(latitudeStr.length > 50){
-        vido = latitudeStr.substring(0,50);
+      if (latitudeStr.length > 50) {
+        vido = latitudeStr.substring(0, 50);
       }
     }
     console.log(longitudeVal, latitudeVal)
@@ -270,10 +277,10 @@ export class CapnhatDonviComponent implements OnInit {
             this.dialogRef.close({ data: true });
           }
           else {
-            if(res.msg!=null && res.msg!='')
-            this.ser.showWarn(res.msg);
+            if (res.msg != null && res.msg != '')
+              this.ser.showWarn(res.msg);
             else
-            this.ser.showWarn('Thêm mới không thành công!');
+              this.ser.showWarn('Thêm mới không thành công!');
             this.modal = true;
           }
         } else {
@@ -307,7 +314,6 @@ export class CapnhatDonviComponent implements OnInit {
     return s;
   }
   onChange() {
-
     this.toggleTwo = !this.toggleTwo;
     if (this.toggleTwo)
       this.status = 'Hoạt động';
@@ -357,10 +363,10 @@ export class CapnhatDonviComponent implements OnInit {
   }
   loadMarkerOrg(data: any) {
     var to = new this.MyCustomMarker();
-    const lat = document.getElementById('lat') as HTMLInputElement | null;
-    const lng = document.getElementById('lng') as HTMLInputElement | null;
-    lat.value = data.lat;
-    lng.value = data.lng == undefined ? data.long : data.lng;
+    // const lat = document.getElementById('lat') as HTMLInputElement | null;
+    // const lng = document.getElementById('lng') as HTMLInputElement | null;
+    // lat.value = data.lat;
+    // lng.value = data.lng == undefined ? data.long : data.lng;
     let kinhdo = data.lng == undefined ? data.long : data.lng;
     const template = '<div style="font-size:10px; text-align:center; font-weight:bold; background:#0077b3; color:white"> Mã: ' + data.orgId + '</div>' +
       '<ul style="padding-left: 10px;font-size:10px;"><li style="font-size:10px;">Tên: ' + data.orgDescription +
@@ -485,13 +491,12 @@ export class CapnhatDonviComponent implements OnInit {
       // this.changeColorMarker(e, this.layerOrg);
     }
   }
-  async onClickOK() {
-
+  async onClickOK(lat, lng) {
     let url = this.api.mapUrl;
-    const lat = document.getElementById('lat') as HTMLInputElement | null;
-    const lng = document.getElementById('lng') as HTMLInputElement | null;
-    if (lat.value !== '' && lng.value !== '') {
-      const res = await this.api.getViTri(url + 'lat=' + lat.value + '&lon=' + lng.value);//.then((res) => {
+    // const lat = //document.getElementById('lat') as HTMLInputElement | null;
+    // const lng = //document.getElementById('lng') as HTMLInputElement | null;
+    if (lat !== '' && lng !== '') {
+      const res = await this.api.getViTri(url + 'lat=' + lat + '&lon=' + lng);//.then((res) => {
       let result = res;
       if (result) {
         let res = result.address.residential == null ? '' : result.address.residential + ', ';

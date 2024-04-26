@@ -82,19 +82,19 @@ export class ServerComponent implements OnInit {
   async GetAllServers() {
     this.data = [];
     // if (this.chkVaitroQuyen('camgroup_getall')) {
-    //  console.log('user:', this.auth.userInfo.orgId)
+    // console.log('user:', this.auth)
     const res = await this.api.getAllServers();
-    if (res.code == 1) {
-      if (this.auth.userInfo.userId == 'super1') {
+    if (res.code === 1) {
+      if (this.auth.userInfo.orgId == 'superOrg') {
         this.data = res.data;
-      } else
+      } else {
         res.data.forEach(e => {
-          if (e.serverId === 'IDC' + this.auth.userInfo.orgId)
+          if (e.organizationList[0].orgId === this.auth.userInfo.orgId)
             this.data.push(e);
           // console.log(e)
         });
-
-      //  console.log('server:', this.data);
+      }
+      //  console.log('server:', this.data, res.data);
     } else
       this.ser.showInfo('Chưa có thông tin server trong database');
     this.loading = false;

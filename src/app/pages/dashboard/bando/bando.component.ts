@@ -101,7 +101,10 @@ export class BandoComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadBanDo();
-    this.getAllOrg();
+    setTimeout(() => {
+      this.getAllOrg();
+    }, 100);
+
     setTimeout(() => {
       this.GetAllCameras();
     }, 100);
@@ -130,7 +133,6 @@ export class BandoComponent implements OnInit {
       setTimeout(() => {
         const tam = JSON.stringify(x.data);
         const streamT = JSON.parse(tam);
-        console.log('st', streamT)
         if (tam) {
           // this.cameraGroups.forEach(c => {
           this.cameraName.forEach(d => {
@@ -148,15 +150,22 @@ export class BandoComponent implements OnInit {
     if (res.code === 1) {
       this.orgList = res.data;
       let temp: any = this.orgList
-      this.dataOrg = this.getNestedChildren(temp, "");
+      let test = temp.find((c: any) => c.orgId === this.auth.userInfo.orgId);
+      // if (InOrg.length)
+      //   this.dataOrg = this.getDataTree(temp, "");
+      // else
+      // this.dataOrg = this.getDataTree(temp, "superOrg");
+      this.dataOrg = this.getDataTree(temp, test.parentCode);
     }
+
   }
+
   async getAllCam() {
     try {
       const res = await this.api.getAllCameras(false);
       if (res.code == 1) {
         this.cameraList = res.data
-        let temp: any = this.cameraList
+        // let temp: any = this.cameraList
       }
     } catch (e) {
 
@@ -188,7 +197,6 @@ export class BandoComponent implements OnInit {
     var marker;
     var temp: any;
     let arrDichvu: any = [];
-    console.log('CameraName----------', this.cameraName)
     temp = this.cameraName.filter(item => item.cameraId.includes(data))[0];
     if (temp !== undefined) {
       temp.input.forEach(e => {
@@ -197,7 +205,6 @@ export class BandoComponent implements OnInit {
         })
       })
       let mauIcon = temp.run_status == '2' ? this.blueIcon : temp.run_status == '1' ? this.yellowIcon : this.redIcon;
-      //let tt = temp.output.hls.status == 1 ? 'T' : temp.output.hls.status == 2 ? this.yellowIcon : this.redIcon;
       const _this = this;
       const template = '<div style=" width:100%; ">' +
         '<div style="font-size:12px; text-align:center;  font-weight:bold; background:#0077b3; color:white; border-radius: 5px 5px 0px 0px;height:20px; line-height: 20px;"> Mã camera: ' + temp.cameraId + '</div>' +
@@ -207,9 +214,6 @@ export class BandoComponent implements OnInit {
         '<li style="font-size:10px;">Địa chỉ: <span style="color:#4d0019;">' + temp.address + '</span></li>' +
         '<li style="font-size:10px;">Dịch vụ : <span style="color:#4d0019;">' + arrDichvu.toString() + '</span></li>' +
         '<li style="font-size:10px;"> Chủng loại: <span style="color:#4d0019;">' + temp.brand + '</span></li> ' +
-        // '<li style="font-size:10px;"> Tình trạng: <span style="color:#4d0019;">' + temp.brand + '</span></li> ' +
-        // '<li style="font-size:10px;display: flex; flex-wrap: wrap;"> Luồng stream: ' + temp.input.rtsp + '</li> ' +
-        // '<li style="font-size:10px;display: flex; flex-wrap: wrap;"> Luồng HLS: ' + temp.output.hls.link + '</li> </ul>' +
         '</div><button class="button1_' + data + '" style="background-color: #4CAF50;border: none;color: white;padding: 10px 12px; text-align: center;' +
         'text-decoration: none; display: inline-block; font-size: 9px; margin: 2px 2px; cursor: pointer; border-radius: 10px;' +
         '-webkit-transition-duration: 0.4s; transition-duration: 0.4s; width:45px;height:10px;line-height: 0px;">Xem</button> </div>';
@@ -235,7 +239,6 @@ export class BandoComponent implements OnInit {
     }
   }
   showPopup(e) {
-    console.log('--------------------------------', e)
     let tam = {
       title: 'camera',
       data: e,
@@ -309,59 +312,33 @@ export class BandoComponent implements OnInit {
     })
     this.markerGroupCam = new_markers;
   }
-  getNestedChildren(arr, parent) {
-    var out = []
-    for (var i in arr) {
-      if (arr[i].parentCode == parent) {
-        var items = this.getNestedChildren(arr, arr[i].orgId);
+  getDataTree(arr, parentid) {
+    let output = []
+    for (const obj of arr) {
+      if (obj.parentCode == parentid) {
+        var items = this.getDataTree(arr, obj.orgId)
         if (items.length) {
-          arr[i].items = items;
-          this.orgParent.push({ name: arr[i].orgId, selected: "ClrSelectedState.UNSELECTED" });
+          obj.items = items;
         }
-        if (arr[i].items)
-          out.push({
-            name: arr[i].orgId, //orgDescription: arr[i].orgDescription, parentCode: arr[i].parentCode,
-            selected: "ClrSelectedState.UNSELECTED",// status: arr[i].status, lat: arr[i].lat, lng: arr[i].lng, address: arr[i].address,
-            files: arr[i].items
+        if (obj.items) {
+          output.push({
+            name: obj.orgId,
+            selected: "ClrSelectedState.UNSELECTED",
+            files: obj.items
           });
+        }
         else {
-          out.push({
-            name: arr[i].orgId, //orgDescription: arr[i].orgDescription, parentCode: arr[i].parentCode,
+          output.push({
+            name: obj.orgId,
             selected: "ClrSelectedState.UNSELECTED",
           });
         }
       }
     }
-
-    return out;
-  }
-  getNestedChildrenCamera(arr, parent) {
-    var out = []
-    for (var i in arr) {
-      if (arr[i].parentCode == parent) {
-        var items = this.getNestedChildren(arr, arr[i].orgId);
-        if (items.length) {
-          arr[i].items = items;
-          this.orgParent.push({ name: arr[i].orgId, selected: "ClrSelectedState.UNSELECTED" });
-        }
-        if (arr[i].items)
-          out.push({
-            name: arr[i].orgId, //orgDescription: arr[i].orgDescription, parentCode: arr[i].parentCode,
-            selected: "ClrSelectedState.UNSELECTED",// status: arr[i].status, lat: arr[i].lat, lng: arr[i].lng, address: arr[i].address,
-            files: arr[i].items
-          });
-        else {
-          out.push({
-            name: arr[i].orgId, //orgDescription: arr[i].orgDescription, parentCode: arr[i].parentCode,
-            selected: "ClrSelectedState.UNSELECTED",
-          });
-        }
-      }
-    }
-
-    return out;
+    return output
   }
   changeSelected(file, e): void {
+    console.log('file', file, e)
     this.selected = [];
     if (e === 1) {
       this.selected.push(file.name);
@@ -376,6 +353,7 @@ export class BandoComponent implements OnInit {
     }
   }
   change_Selected(file, e): void {
+    //  console.log('file', file, e)
     this.selected = [];
     if (e === 1) {
       this.selected.push(file.name);
@@ -401,12 +379,10 @@ export class BandoComponent implements OnInit {
   async GetAllCameras() {
     this.camParent = [];
     let temp;
-
     try {
       const res = await this.api.getAll_Cameras();
       if (res.code == 1) {
         this.cameraList = res.data
-        // let tam = res.data.filter(cam => cam.serverId == 'Corev2')
         let tam = []
         if (this.globalApp.coreVer == 2)
           tam = res.data
@@ -414,16 +390,11 @@ export class BandoComponent implements OnInit {
         this.convertCameras(tam);
         this.getCamToState(this.cameraName, true);
         cameras = this.cameraName;
-        temp = cameras;//this.cameraList;
-
+        temp = cameras;
         if (temp.length > 0) {
           const organizationIds = [...new Set(temp.map((c: any) => c.organizationIds).flat())];
-          console.log(organizationIds,'------------------------------------')
           organizationIds.forEach(d => {
-            // console.log(d)
-            // console.log(temp)
             const camerasInOrg = temp.filter((c: any) => c.organizationIds.includes(d));
-            console.log('camerasInOrg',camerasInOrg)
             const camtest: any = [];
             setTimeout(() => {
               camerasInOrg.forEach(d => {
@@ -449,10 +420,6 @@ export class BandoComponent implements OnInit {
     if (res.code === 1) {
       tam = res.data;
     }
-    // await this.api.httpCall(url, {}, {}, "get").then((res) => {
-    //   let result = <any>res;
-    //   tam = result.data;
-    // });
     return tam;
   }
   async GetGroupCameraName() {
@@ -472,7 +439,6 @@ export class BandoComponent implements OnInit {
   }
   conDeSelect(file: any, e) {
     try {
-      //    console.log('test :', e);
     } catch (e) {
       console.log(e.message)
     }
@@ -504,7 +470,6 @@ export class BandoComponent implements OnInit {
     });
     return isNew;
   }
-
   GridData(datashare: share_layoutConfigCam) {
     this.playerConfig = [];
     return new Promise((resolve, reject) => {
