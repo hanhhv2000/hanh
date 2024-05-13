@@ -68,7 +68,7 @@
                     <clr-control-error *clrIfError="'min'">Tối thiểu là -90 </clr-control-error>
                     <clr-control-error *clrIfError="'max'">Tối đa là 90 </clr-control-error>
                 </clr-input-container>
-                <clr-input-container  class="clr-col-12 clr-col-sm-5">
+                <clr-input-container class="clr-col-12 clr-col-sm-5">
                     <label *ngIf="true"> Địa chỉ</label>
                     <input clrInput style="max-width: 92%;" type="text" formControlName="diachi" name="diachi" />
                     <clr-control-error *clrIfError="'maxlength'">Tối đa 200 ký tự </clr-control-error>
@@ -81,7 +81,7 @@
             <div class="clr-row" style="height: 65px;">
                 <clr-input-container class="clr-col-12 clr-col-md-3">
                     <label>Chủng loại (<span class="symbol"><clr-icon shape="star" size="6"
-                        class="is-solid"></clr-icon></span>)</label>
+                                class="is-solid"></clr-icon></span>)</label>
                     <select clrInput name="chungloai" formControlName="chungloai">
                         <option *ngFor="let item of bands; let i = index" [value]="item.value">
                             {{item.text}}
@@ -129,8 +129,8 @@
                 </div>
             </fieldset>
         </form>
-        <label class="label label-info" (click)="onAdd()" style="cursor: pointer">Thêm luồng </label> (<span class="symbol"><clr-icon shape="star" size="6"
-            class="is-solid"></clr-icon></span>)
+        <label class="label label-info" (click)="onAdd()" style="cursor: pointer">Thêm luồng </label> (<span
+            class="symbol"><clr-icon shape="star" size="6" class="is-solid"></clr-icon></span>)
         <clr-datagrid #clrVerticalNav [clrDgLoading]="loading">
             <clr-dg-column class="width--num">
                 <ng-container>
@@ -149,10 +149,13 @@
             <clr-dg-row *clrDgItems="let item of streamCamera" [clrDgItem]="item">
                 <clr-dg-action-overflow>
                     <button class="action-item" (click)="onEdit(item)" style="font-size:12px;color:azure">
-                        <clr-icon shape="note" ></clr-icon>&nbsp;Sửa
+                        <clr-icon shape="note"></clr-icon>&nbsp;Sửa
                     </button>
                     <ng-container *ngIf="isInputCannotBeRemoved">
-                        <button class="action-item" data-toggle="tooltip" data-placement="right" title="Chỉ được xóa khi camera có nhiều hơn 1 luồng đầu vào!" [disabled]="isInputCannotBeRemoved" (click)="onDelete(item)" style="font-size:12px;color:azure">
+                        <button class="action-item" data-toggle="tooltip" data-placement="right"
+                            title="Chỉ được xóa khi camera có nhiều hơn 1 luồng đầu vào!"
+                            [disabled]="isInputCannotBeRemoved" (click)="onDelete(item)"
+                            style="font-size:12px;color:azure">
                             <clr-icon shape="trash" class="is-error"></clr-icon>&nbsp;Xóa
                         </button>
                     </ng-container>
@@ -201,11 +204,14 @@
         </clr-datagrid>
     </div>
     <div class="modal-footer">
-        <button type="button" class="btn btn-info btn-lg" clrDialogClose>
+        <button type="button" class="btn btn-info btn-lg" clrDialogClose id="btn_close">
             <clr-icon shape="times-circle"></clr-icon>&nbsp;Đóng
         </button>
-        <button type="button" class="btn btn-info btn-lg" (click)="submit()">
+        <button type="button" class="btn btn-info btn-lg" (click)="submit()" id="btn_update">
             <clr-icon [attr.shape]="shape" class="is-warning"></clr-icon>&nbsp;{{btn_title}}
         </button>
     </div>
 </clr-modal>
+<!-- <span class="spinner" *ngIf="capnhatInfo">
+    Loading...
+</span> -->

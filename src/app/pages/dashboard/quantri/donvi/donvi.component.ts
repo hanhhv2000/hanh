@@ -72,11 +72,9 @@ export class DonviComponent implements OnInit {
       }
 
     });
-
     this.pCode = this.prCode.filter(this.onlyUnique);
     this.pCode.sort();
     this.pCode.reverse();
-    console.log(res)
     this.loading = false;
   }
   async deleteOrg(orgId: any) {
@@ -110,32 +108,38 @@ export class DonviComponent implements OnInit {
     }
   }
   onEdit(e) {
-    console.log('e', e)
+
     if (this.chkVaitroQuyen('org_create')) {
-      let nd = this.auth.userInfo.orgId;
+      //let nd = this.auth.userInfo.orgId;
       let tam = {
         title: 'Cập nhật đơn vị',
         data: e,
         prCode: this.pCode.filter((c: any) => !c.includes(e.orgId)),
         btn_title: 'Đồng ý',
         shape: 'storage',
-        shapeTitle: 'wrench'
+        shapeTitle: 'wrench',
+        org: this.orgTam
       }
-      console.log('tam', tam, this.auth.userInfo)
       this.openDialog(CapnhatDonviComponent, tam);
-
     } else
       this.ser.showWarn('Chưa có quyền cập nhật!');
   }
   onAdd() {
+    let pOrg;
+    let temp = this.orgTam.filter(el => el.orgId == this.auth.userInfo.orgId);
+    if (temp[0].parentCode !== '')
+      pOrg = this.pCode.filter(i => i !== temp[0].parentCode);
+    else
+      pOrg = this.pCode;
     if (this.chkVaitroQuyen('org_create')) {
       let tam = {
         title: 'Thêm mới đơn vị',
         data: [],
-        prCode: this.pCode,
+        prCode: pOrg,
         btn_title: 'Lưu',
         shape: 'check',
-        shapeTitle: 'plus-circle'
+        shapeTitle: 'plus-circle',
+        org: this.orgTam
       }
       this.openDialog(CapnhatDonviComponent, tam);
     }

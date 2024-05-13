@@ -78,8 +78,7 @@
     </div>
     <video [hidden]="config.cutPicture" (loadedmetadata)="videoDoneLoadingMeta()" (ended)="videoEnded()"
       (pause)="videoPaused()" (playing)="videoIsPlaying()" (play)="videoStarted()" (error)="videoError()"
-      [id]="config.videoID"
-      data-setup='{"controls": false, "autoplay": false, "preload": "metadata", "fluid": true}'>
+      [id]="config.videoID" data-setup='{"controls": false, "autoplay": false, "preload": "metadata", "fluid": true}'>
       <source [src]="config.url" [type]="srcType" />
       <p class="vjs-no-js">
         To view this video please enable JavaScript, and consider upgrading to a
@@ -99,6 +98,7 @@
 
 
     <section [hidden]="!config.isPTZ">
+
       <div hidden [class]="config.videoID + '-ptz-controls'">
         <div [class]="config.videoID + '-ptz-controls-left'">
           <div [class]="config.videoID + '-ptz-controls-left-top'">

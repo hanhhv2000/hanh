@@ -175,21 +175,18 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     this.cameraGroups = [];
     const result = await this.api.getAll_Cameras();
     if (result.code === 1) {
-      let tam=[]
-      if(this.globalApp.coreVer==2)
-      // let tam = result.data.filter(cam => cam.serverId == 'Corev2');
-      tam = result.data;
-      console.log('TAM ________________________________________',tam)
+      let tam = []
+      if (this.globalApp.coreVer == 2)
+        // let tam = result.data.filter(cam => cam.serverId == 'Corev2');
+        tam = result.data;
+      // console.log('TAM ________________________________________',tam)
       tam.forEach(cam => {
         let hlsRoot = cam.serverInfo.Domain + ':' + cam.serverInfo.HLSPort
-        if(cam.profileList!=null && cam.profileList.length>0)
-        {
+        if (cam.profileList != null && cam.profileList.length > 0) {
           cam.profileList.forEach(profile => {
-            if(profile.output!=null && profile.output.length>0)
-            {
+            if (profile.output != null && profile.output.length > 0) {
               profile.output.forEach(out => {
-                if(out['hls']!=null)
-                {
+                if (out['hls'] != null) {
                   out['hls'].link = hlsRoot + out['hls'].link
                 }
               });
@@ -197,7 +194,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
           });
         }
       });
-      console.log('TAM ________________________________________',tam)
+      // console.log('TAM ________________________________________',tam)
 
       let cameras: any = []; //= result.data;
       this.convertCameras(tam);
@@ -213,6 +210,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       });
       this.getCamToState(this.cameraGroups, true);
     }
+    console.log('TAM ________________________________________', this.cameraGroups)
 
   }
   checkIsPlayer(item: any) {
@@ -295,7 +293,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
 
   }
   onClickButton(btn) {
-    console.log('button', btn)
+    // console.log('button', btn)
     setTimeout(() => {
       let e = document.getElementsByClassName('dropdown-menu clr-button-group-menu clr-popover-content ng-star-inserted')[0];
       if (e !== undefined) {
@@ -330,7 +328,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
 
   }
   onDrag(event: any, camera: any) {
-    console.log('ondrag')
+    console.log('ondrag', camera)
     event.dataTransfer.setData('item', JSON.stringify(camera));
     event.dataTransfer.effectAllowed = 'copyMove';
   }
@@ -850,7 +848,9 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
           tag: d.Tag,
           input: input,
           run_status: d.run_status,
-          status: d.status
+          status: d.status,
+          enabled_ptz: d.enabled_ptz,
+          config_ptz: d.config_ptz
         }
         this.cameraName.push(tam);
 

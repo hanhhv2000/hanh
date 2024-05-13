@@ -56,10 +56,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
 
   }
   playback() {
-    //   this.camExpand = false;
     this.subscription = this.ser.subscribe('Playback', d => {
-      // console.log('playback', d)
-      //  this.ser.transferData('Live', !d);
       if (d) {
         //  setTimeout(() => {
         this.preset_ = false;
@@ -95,7 +92,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
   Admin() {
     this.subscription = this.ser.subscribe('Admin', d => {
       if (d) {
-        //  console.log(d)
+        console.log('d', d)
         this.hethong = true;
         this.preset_ = false;
         this.layout_ = false;

@@ -156,7 +156,7 @@ export class PlaybackComponent implements OnInit {
   }
   checkAndAddPlayer(item, index, d) {
     this.modeHLS[index] = d.codec;
-    console.log('Kiem tra codec ----------------------------', item, d, this.modeHLS[index])
+    // console.log('Kiem tra codec ----------------------------', item, d, this.modeHLS[index])
     this.addItem(item, index, d);
     this.refreshBtnResize(item.cameraId);
   }
@@ -165,7 +165,7 @@ export class PlaybackComponent implements OnInit {
     return new Promise(async resolve => {
       try {
         const res = await this.apivideolist.searchVideo(Id, null, null, Date.parse(this.currentDatePick + ' 00:00:00'), this.endDate);
-        console.log('Tìm kiếm videos', res)
+        //  console.log('Tìm kiếm videos', res)
         if (res.code === 1 && res.data.length > 0) {
           //Chọn ra các khung giờ có file và tô màu timeline.
           this.convertDateToHours(res.data);
@@ -181,7 +181,7 @@ export class PlaybackComponent implements OnInit {
           })
           s.push(t);
           s.sort((a, b) => a - b);
-          console.log('s', s)
+          //   console.log('s', s)
 
           //Tìm index của h chọn trong mảng s, lấy ra video liền trước hoặc liền sau so với h chọn.
           let idx = s.indexOf(t);
@@ -191,7 +191,7 @@ export class PlaybackComponent implements OnInit {
             return d.start_time === idxBefore || d.start_time === idxAfter;
             ///Nhã hướng dẫn OK
           });
-          console.log(arrResult);
+          //    console.log(arrResult);
           // if (idxBefore !== undefined)
           //   this.FileCamList = idxBefore;
           // else
@@ -399,7 +399,7 @@ export class PlaybackComponent implements OnInit {
     this.spinnerVisible = true;
     try {
       let Id = item.cameraId;
-      console.log('cam-------------------------', item);
+      //    console.log('cam-------------------------', item);
       let dv_codec_playback = null;
       item.output.forEach(out => {
         if (out['file'] != null && out['file'].enable == 1)

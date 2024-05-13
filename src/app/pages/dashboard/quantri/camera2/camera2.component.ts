@@ -99,6 +99,7 @@ export class Camera2Component implements OnInit {
   coreVer: number;
   capnhatInfo: boolean = false;
   isInputCannotBeRemoved = false;
+
   constructor(
     private auth: AuthService,
     @Inject(CLR_DIALOG_DATA) public data,
@@ -246,8 +247,17 @@ export class Camera2Component implements OnInit {
     }
   }
   selectedCamera(d: any) {
-    console.log(d);
+    // console.log('cam ', d);
     this.clearControls();
+    if (d.enabled_ptz == 1) {
+      let config_ptz = JSON.parse(d.config_ptz);
+      this.signUpForm.controls.checkPtz.setValue(true);
+      this.ptzDisable = true;
+      this.signUpForm.controls.addressPtz.setValue(config_ptz.params.address);
+      this.signUpForm.controls.portPtz.setValue(config_ptz.params.port);
+      this.signUpForm.controls.userPtz.setValue(config_ptz.params.user);
+      this.signUpForm.controls.passPtz.setValue(config_ptz.params.pass);
+    }
     this.signUpForm.controls.Ma.setValue(d.cameraId);
     this.signUpForm.controls.Ten.setValue(d.cameraDescription);
     this.signUpForm.controls.Nhom.setValue(d.camGroupId);
@@ -266,6 +276,39 @@ export class Camera2Component implements OnInit {
     console.log("LuonginputUpdate", this.luongInputUpdate);
   }
   async submit() {
+    // let el_btn = this.verticalNavChildren.first.nativeElement;
+    let strPtz: any;
+    // let temp_btn = document.getElementById("btn_update");
+    // let tam_btn = document.getElementById("btn_close");
+    // console.log('btn_update', temp_btn)
+    // temp_btn.setAttribute("disabled", "disabled");
+    // tam_btn.setAttribute("disabled", "disabled");
+
+    let chkPtz = this.signUpForm.controls.checkPtz.value;
+    let addressPtz = this.signUpForm.controls.addressPtz.value;
+    let portPtz = this.signUpForm.controls.portPtz.value;
+    let userPtz = this.signUpForm.controls.userPtz.value;
+    let passPtz = this.signUpForm.controls.passPtz.value;
+    if (chkPtz) {
+
+      let config = {
+        'method': 'connect',
+        'params': {
+          'address': addressPtz,
+          'port': portPtz,
+          'user': userPtz,
+          'pass': passPtz
+        }
+      }
+      strPtz = {
+        'enable': 1,
+        'config': JSON.stringify(config)
+      }
+      // console.log('strPtz', strPtz);
+      // strPtz = JSON.stringify(strPtz);
+    }
+
+
     let lngVal = this.signUpForm.controls.kinhdo.value;
     let latVal = this.signUpForm.controls.vido.value;
     let kinhdo = "";
@@ -282,11 +325,9 @@ export class Camera2Component implements OnInit {
         vido = latStr.substring(0, 50);
       } else vido = latStr;
     }
-    // console.log(
-    //   this.signUpForm.controls.donVi.value,
-    //   "------------------------"
-    // );
+
     let body: any = {
+
       cameraID: this.signUpForm.controls.Ma.value,
       cameraDescription: this.signUpForm.controls.Ten.value,
       camGroupID: parseInt(this.signUpForm.controls.Nhom.value),
@@ -299,6 +340,7 @@ export class Camera2Component implements OnInit {
       long: kinhdo,
       lat: vido,
       address: this.signUpForm.controls.diachi.value,
+      ptz: strPtz
     };
     let res: any;
     this.streamUpdate = [];
@@ -313,9 +355,10 @@ export class Camera2Component implements OnInit {
     } else {
       try {
         this.capnhatInfo = true;
+
         console.log(
-          this.content.data,
-          "dsaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          body,
+          // "dsaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
         );
         if (this.content.data.length === 0) {
           body.camBrand = this.signUpForm.controls.chungloai.value;
@@ -542,7 +585,7 @@ export class Camera2Component implements OnInit {
       output: [{}],
     };
   }
-  onCapquyen() {}
+  onCapquyen() { }
   checkPtz() {
     if (this.signUpForm.controls.checkPtz.value == true) {
       this.ptzDisable = true;
@@ -629,7 +672,7 @@ export class Camera2Component implements OnInit {
     } else this.ser.showWarn("Không cấp quyền xóa camera: ");
   }
   openDialog(t: any, s: any) {
-    console.log(t, s);
+    // console.log(t, s);
     if (s.type != null && s.type != "map") this.luongInputUpdate = [];
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe((result) => {
@@ -675,7 +718,7 @@ export class Camera2Component implements OnInit {
             }
             break;
           case CammeraChinhComponent:
-            console.log(tam, "map-------------------------");
+            // console.log(tam, "map-------------------------");
             let res =
               tam.address.residential == null
                 ? ""
@@ -770,7 +813,7 @@ export class Camera2Component implements OnInit {
   }
   showOutputNum(streamCamera: any) {
     let luongCam: any = streamCamera;
-    console.log(luongCam);
+    // console.log(luongCam);
     luongCam.forEach((d, index) => {
       const service = [];
       d.note.num = index + 1;

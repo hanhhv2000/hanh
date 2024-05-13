@@ -328,7 +328,9 @@ export class Capnhatcamera2Component implements OnInit {
       })
       if (this.content.data.length > 0) {
         let h = this.serviceHLS.filter(v => v.outputID !== undefined);
-        res = this.getItemDelete(h, 'hls')
+        // console.log('h--------', h)
+        res = this.getItemDelete(h, 'hls');
+        // console.log('res----', res)
         if (Object.keys(res).length !== 0) {
           body.input[0].output.push(this.convertFormatToInsert(res, 'hls', this.content.data));
         }
@@ -753,7 +755,6 @@ export class Capnhatcamera2Component implements OnInit {
     // if (this.content.data.length > 0) {
     for (let i = 0; i < this.content.data.output.length; ++i) {
       const key = Object.keys(this.content.data.output[i]);
-
       let output = this.content.data.output[i][`${key[0]}`];
       let check = false;
       for (let x = 0; x < h.length; ++x) {

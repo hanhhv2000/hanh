@@ -43,6 +43,7 @@ export class ServerComponent implements OnInit {
   cpuPercentage: number = 0;
   showInfo: boolean = false;
   onShowRes: string;
+  parentCode: string;
 
 
   constructor(private auth: AuthService, private ser: ShareDataService,
@@ -52,8 +53,8 @@ export class ServerComponent implements OnInit {
 
   ngOnInit(): void {
     this.userRole = this.auth.userRoles;
-    this.GetAllServers();
     this.GetOrg();
+    this.GetAllServers();
 
     // this.receiveChangeServer();
   }
@@ -68,7 +69,10 @@ export class ServerComponent implements OnInit {
         })
       }
     }
-
+    let tam = [];
+    tam = this.orgList.filter(e => e.orgId == this.auth.userInfo.orgId);
+    this.parentCode = tam[0].parentCode;
+    // console.log(this.orgList, tam[0].parentCode);
   }
   getOrgCurrent(id: any) {
     if (this.data.length > 0) {
@@ -81,20 +85,19 @@ export class ServerComponent implements OnInit {
   }
   async GetAllServers() {
     this.data = [];
-    // if (this.chkVaitroQuyen('camgroup_getall')) {
-    // console.log('user:', this.auth)
+
+
+    // })
     const res = await this.api.getAllServers();
     if (res.code === 1) {
-      if (this.auth.userInfo.orgId == 'superOrg') {
+      if (this.parentCode === '') {
         this.data = res.data;
       } else {
         res.data.forEach(e => {
           if (e.organizationList[0].orgId === this.auth.userInfo.orgId)
             this.data.push(e);
-          // console.log(e)
         });
       }
-      //  console.log('server:', this.data, res.data);
     } else
       this.ser.showInfo('Chưa có thông tin server trong database');
     this.loading = false;
