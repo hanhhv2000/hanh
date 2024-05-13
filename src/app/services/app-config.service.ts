@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class AppConfigService {
   apiEndPoint: string;
@@ -16,7 +16,8 @@ export class AppConfigService {
   coreVer: number;
   link: string;
   isPersistentData: boolean;
-  isCheckFirstTimeChangePass:boolean
+  isCheckFirstTimeChangePass: boolean;
+  adminApiEndPoint: string;
   load() {
     return new Promise((resolve, reject) => {
       const req = new XMLHttpRequest();
@@ -34,12 +35,16 @@ export class AppConfigService {
         this.isApp = config.isApp;
         this.coreVer = config.coreVer;
         this.link = config.linkHLS;
-        this.isPersistentData = config.isPersistentData!=null?config.isPersistentData:true;
-        this.isCheckFirstTimeChangePass = config.isCheckFirstTimeChangePass!=null?config.isCheckFirstTimeChangePass:false;
+        this.isPersistentData =
+          config.isPersistentData != null ? config.isPersistentData : true;
+        this.isCheckFirstTimeChangePass =
+          config.isCheckFirstTimeChangePass != null
+            ? config.isCheckFirstTimeChangePass
+            : false;
+        this.adminApiEndPoint = config.adminApiEndPoint;
         resolve(this);
       };
       req.send();
     });
   }
-
 }

@@ -1,0 +1,84 @@
+<clr-modal [clrModalOpen]="modal" [clrModalSize]="'xl'" (clrModalOpenChange)="onChange($event)">
+    <div class="modal-title">
+        <span class="chu">
+            &nbsp;Import tuyến đường
+        </span>
+    </div>
+    <div class="modal-body">
+        <form clrForm [formGroup]="mediaForm" clrLayout="vertical">
+            <div class="clr-row">
+                <label>
+                    Import file tuyến đường
+                    <input clrInput type="file" name="files" id="files" (change)="onFileChange($event)"
+                        placeholder="Import file tuyến đường"
+                        accept="application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
+                </label>
+            </div>
+            <div class="clr-row">
+                <a href="assets/IMPORT.xlsx" style="margin-top:10px; " download>Download file mẫu</a>
+            </div>
+
+            <clr-tabs>
+                <clr-tab>
+                    <button clrTabLink>Dữ liệu hợp lệ</button>
+                    <clr-tab-content *clrIfActive>
+                        <clr-datagrid #clrVerticalNav [clrDgLoading]="loading">
+                            <clr-dg-column class="width--stt">STT</clr-dg-column>
+                            <clr-dg-column class="width--addr">Tên đường</clr-dg-column>
+                            <clr-dg-column class="width--donvi">Đơn vị hành chính</clr-dg-column>
+                            <clr-dg-column class="width-noted">Ghi chú</clr-dg-column>
+                            <clr-dg-placeholder>Không tìm thấy dữ liệu !</clr-dg-placeholder>
+                            <clr-dg-row *clrDgItems="let item of listHopLe" [clrDgItem]="item">
+                                <clr-dg-cell class="width--stt">{{item.index ?? 0}}</clr-dg-cell>
+                                <clr-dg-cell class="width--addr">{{item.name}}</clr-dg-cell>
+                                <clr-dg-cell class="width--donvi">{{item.provinceId}}</clr-dg-cell>
+                                <clr-dg-cell class="width--noted">{{item.description}}</clr-dg-cell>
+                            </clr-dg-row>
+                        </clr-datagrid>
+                    </clr-tab-content>
+                </clr-tab>
+
+                <clr-tab>
+
+                    <button clrTabLink>Dữ liệu không hợp lệ</button>
+                        <clr-tab-content *clrIfActive>
+                            <clr-datagrid #clrVerticalNav [clrDgLoading]="loading">
+                                <clr-dg-column class="width--stt">STT</clr-dg-column>
+                                <clr-dg-column class="width--loi">Lỗi</clr-dg-column>
+                                <clr-dg-placeholder>Không tìm thấy dữ liệu !</clr-dg-placeholder>
+                                <clr-dg-row *clrDgItems="let item of listKhongHopLe" [clrDgItem]="item">
+                                    <clr-dg-cell class="width--stt">{{item.index ?? 0}}</clr-dg-cell>
+                                    <clr-dg-cell class="width--loi">{{item.msg ?? ''}}</clr-dg-cell>
+                                </clr-dg-row>
+                            </clr-datagrid>
+                        </clr-tab-content>
+                </clr-tab>
+            </clr-tabs>
+
+
+            <!-- <div class="clr-row">
+                <label style="margin-top:10px; ">Dữ liệu hợp lệ</label>
+            </div>
+
+            <clr-datagrid  #clrVerticalNav [clrDgLoading]="loading">
+                <clr-dg-column class="width--stt">STT</clr-dg-column>
+                <clr-dg-column class="width--addr">Tên đường</clr-dg-column>
+                <clr-dg-column class="width--donvi">Đơn vị hành chính</clr-dg-column>
+                <clr-dg-column class="width-noted">Ghi chú</clr-dg-column>
+                <clr-dg-placeholder>Không tìm thấy dữ liệu !</clr-dg-placeholder>
+                <clr-dg-row *clrDgItems="let item of listHopLe" [clrDgItem]="item">
+                    <clr-dg-cell class="width--stt">{{item.index ?? 0}}</clr-dg-cell>
+                    <clr-dg-cell class="width--addr">{{item.name}}</clr-dg-cell>
+                    <clr-dg-cell class="width--donvi">{{item.provinceId}}</clr-dg-cell>
+                    <clr-dg-cell class="width--noted">{{item.description}}</clr-dg-cell>
+                </clr-dg-row>
+            </clr-datagrid> -->
+        </form>
+
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-info btn-lg" (click)="onClose()">
+            <cds-icon shape="times-circle"></cds-icon>&nbsp;Đóng
+        </button>
+    </div>
+</clr-modal>

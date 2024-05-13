@@ -4,7 +4,6 @@ import { Observable, Subscription, throwError } from 'rxjs';
 import { CamStatusManagerService } from 'src/app/services/cam-status-manager.service';
 import { resize_scr, share_layoutConfigCam, spiner_sig } from '../../share-data';
 import { ShareDataService } from '../../share-data.service';
-import { VideoCellType } from 'ngx-video-timeline/lib/timeline.component';
 import { ApiService } from 'src/app/services/api.service';
 //import * as dayjs from 'dayjs';
 import { IvmsplayerComponent } from 'src/app/utilities/ivmsplayer/ivmsplayer.component';
@@ -60,7 +59,7 @@ export class PlaybackComponent implements OnInit {
   canvasHeight: number;
   startTimeThreshold: number | string | Date;
   endTimeThreshold: number | string | Date;
-  videoCells: VideoCellType[];
+  // videoCells: VideoCellType[];
   playTime: Date;
   isPlayClick: boolean;
   bgColor: string;
@@ -111,7 +110,7 @@ export class PlaybackComponent implements OnInit {
     this.canvasHeight = 80;
     this.startTimeThreshold = new Date();
     this.endTimeThreshold = new Date(new Date().getTime() + (3 * 3600 * 1000));
-    this.videoCells = [];
+    // this.videoCells = [];
     this.playTime = new Date();
     this.bgColor = 'white';
 
