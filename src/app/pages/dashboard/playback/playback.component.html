@@ -1,7 +1,8 @@
 <div #grdCamera class="grid-height">
+    <app-spinner [visible]="spinnerVisible"></app-spinner>
     <gridster [options]="options" (drop)="drop($event,this)" (dragover)="allow_Drop($event)">
         <gridster-item [item]="item" *ngFor="let item of dashboard;let idx=index;" (dragover)="allowDrop($event,idx)">
-            <ng-container *ngIf="!isMode(idx)">
+            <!-- <ng-container *ngIf="!isMode(idx)">
                 <app-ivmsplayer *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
                     (fullScreen)="onfullScreen($event)" (downloadVideo)="ondownloadVideo($event)">
                 </app-ivmsplayer>
@@ -10,7 +11,12 @@
                 <app-ivmsplayer-videojs *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
                     (fullScreen)="onfullScreen($event)" (downloadVideo)="ondownloadVideo($event)">
                 </app-ivmsplayer-videojs>
-            </ng-container>
+            </ng-container> -->
+
+            <app-ivmsplayer-videojs *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
+                (fullScreen)="onfullScreen($event)" (downloadVideo)="ondownloadVideo($event)">
+            </app-ivmsplayer-videojs>
+
             <ng-template #elseBlock>
                 <div style="height: 100%;width:100%;display: flex;align-items: center; justify-content: center; ">
                     <img src="../../../../assets/imgs/nocam.gif" alt="Girl in a jacket"

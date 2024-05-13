@@ -114,8 +114,8 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   private playtimeCounter = null;
   private defaultRefreshPlayerTime = 3600;
   listOfSVG: string[];
-
-
+  isPlayback265 = false;
+  srcType = 'video/mp4'
   //PLAYER WRAPPER
   timeoutForReDrawing = null
   //Extra Canvas Att for Drawing
@@ -162,9 +162,17 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       this.config.codec = 'h264';
     if (this.config.cutPicture == null)
       this.config.cutPicture = false;
-    if (this.config.service.toLowerCase() == 'file')
+    if (this.config.service.toLowerCase() == 'file') {
       this.config.service = 'hls';
-    console.log(this.config)
+      if (this.config.codec.toLowerCase() == 'h265') {
+        this.isPlayback265 = true;
+        this.srcType = 'video/webm'
+        this.config.url = `http://127.0.0.1:1111/webm_stream/${this.config.videoID}/@@@${this.config.url}`
+      }
+    }
+
+
+    console.log('Config----', this.config)
   }
 
   styleSetup() {
@@ -724,7 +732,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       })
     console.log(this.config.service.toLowerCase())
 
-    if (this.config.service.toLowerCase() != 'hls') {
+    if (this.config.service.toLowerCase() != 'hls' || this.isPlayback265) {
       console.log('dùng video.js')
 
       this.canvas = videojs(`${this.config.videoID}`);
@@ -1289,14 +1297,14 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     }, 3000);
   }
   recordPlayback() {
-    let isHLS = this.config.service.toLowerCase() == 'hls'?true:false;
+    let isHLS = this.config.service.toLowerCase() == 'hls' ? true : false;
     if ((isHLS && !this.isRecording && !this.html5Video.paused)
       || (!this.isRecording && !this.canvas.paused())) {
       this.isRecording = true;
       let startTime
 
       this.recordBtn.classList.add(`${this.config.videoID}-record-btn-blink`);
-      let videosrc = isHLS?this.html5Video:document.querySelector(`#${this.config.videoID} video`);
+      let videosrc = isHLS ? this.html5Video : document.querySelector(`#${this.config.videoID} video`);
       this.videoStream = (videosrc as any).captureStream ? (videosrc as any).captureStream(30) : (videosrc as any).mozCaptureStream(30);
       this.mediaRecorder = new MediaRecorder(this.videoStream);
 
@@ -1415,6 +1423,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
 
   }
   togglePTZMode() {
+    console.log('Clicked PTZ', this.isPTZShown)
     if (this.isPTZShown) {
       this.isPTZShown = false;
       this.ptzControlGroup.style.visibility = "hidden";

@@ -100,6 +100,15 @@ export class ApiService {
     getAll: '/auth/permissions',
   };
 
+  private ptzUrls = {
+    testconn: '/ptz/test-connection',
+    movePtz: '/ptz/move-camera',
+    moveHomePtz: '/ptz/move-camera-home',
+    snapshotPtz: '/ptz/camera-snapshot',
+    statusPtz: '/ptz/camera-status',
+
+  }
+
   private recordingUrls = {
     activate: '/recording/activate',
     deactivate: '/recording/deactivate',
@@ -267,8 +276,9 @@ export class ApiService {
       orgId: this.auth.userInfo.orgId,
       tree: asTree ? 1 : undefined,
     };
-    const result = await this.get(this.cameraUrls.common, query);
-
+    // console.log('----------------------------------------------------HERE')
+    let result = await this.get(this.cameraUrls.common, query);
+    // console.log('----------------------------------------------------',result)
     return result.data;
   }
 
@@ -732,7 +742,89 @@ export class ApiService {
 
     return result.data;
   }
+  // ---------------------------------------- PTZ ----------------------------------------
 
+  public async getTest_Connection(
+    hostname: string,
+    username: string,
+    password: string,
+    port: string
+  ) {
+    const data = {
+      hostname,
+      username,
+      password,
+      port
+    };
+    const result = await this.post(this.ptzUrls.testconn, data);
+    return result.data;
+  }
+  public async getMovePtz(
+    hostname: string,
+    username: string,
+    password: string,
+    port: string,
+    x: number,
+    y: number,
+    z: number
+  ) {
+    const data = {
+      hostname,
+      username,
+      password,
+      port, x, y, z
+    };
+    const result = await this.post(this.ptzUrls.movePtz, data);
+    return result.data;
+  }
+  public async getMoveHomePtz(
+    hostname: string,
+    username: string,
+    password: string,
+    port: string,
+
+  ) {
+    const data = {
+      hostname,
+      username,
+      password,
+      port
+    };
+    const result = await this.post(this.ptzUrls.moveHomePtz, data);
+    return result.data;
+  }
+  public async getSnapshotPtz(
+    hostname: string,
+    username: string,
+    password: string,
+    port: string,
+
+  ) {
+    const data = {
+      hostname,
+      username,
+      password,
+      port
+    };
+    const result = await this.post(this.ptzUrls.snapshotPtz, data);
+    return result.data;
+  }
+  public async getStatusPtz(
+    hostname: string,
+    username: string,
+    password: string,
+    port: string
+
+  ) {
+    const data = {
+      hostname,
+      username,
+      password,
+      port
+    };
+    const result = await this.post(this.ptzUrls.statusPtz, data);
+    return result.data;
+  }
   // ---------------------------------------- RECORDING APIS ----------------------------------------
 
   // public async activateRecording(cameraId: string, interval?: number, output?: string) {
@@ -985,7 +1077,7 @@ export class ApiService {
       wsStreamPublicPort,
       wsPtzPublicPort,
       orgIds,
-      rtmpPublicPort:''
+      rtmpPublicPort: ''
     }
     const result = await this.post(this.serverUrls.common, data);
     return result.data;
@@ -1003,7 +1095,7 @@ export class ApiService {
     wsStreamPublicPort: string,
     wsPtzPublicPort: string,
     orgIds: string[],
-    
+
   ) {
     const data = {
       serverName,
@@ -1017,7 +1109,7 @@ export class ApiService {
       wsStreamPublicPort,
       wsPtzPublicPort,
       orgIds,
-      rtmpPublicPort:''
+      rtmpPublicPort: ''
     }
     const url = this.generateUrlWithParams(this.serverUrls.commonById, serverId);
     const result = await this.put(url, data);
@@ -1047,7 +1139,7 @@ export class ApiService {
     birthday: string,
     userData: string,
     status: string,
-    isCreateNewUser?:number
+    isCreateNewUser?: number
   ) {
     const data = {
       username,
@@ -1209,7 +1301,9 @@ export class ApiService {
       url += this.generateQueryString(query);
     }
     try {
-      return await this.axiosCaller.get(url, this.getBearerHeader());
+      let res = await this.axiosCaller.get(url, this.getBearerHeader());
+      // console.log(res)
+      return res
     } catch (error) {
       const loi = JSON.parse(JSON.stringify(error)).status
       if (loi === 403) {

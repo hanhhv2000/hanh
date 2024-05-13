@@ -43,60 +43,67 @@ export class CameraComponent implements OnInit {
     private renderer: Renderer2) { }
 
   ngOnInit(): void {
+    console.log('Here')
     this.core = this.globalApp.coreVer;
     this.GetAll_Cameras();
     this.getOrg();
     this.getServer();
     this.titleAction = 'Thao tác';
   }
-  async GetAllCameras() {
-    this.cameraName = [];
-    try {
-      const res = await this.api.getAllCameras(false);
-      if (res.code == 1) {
-        this.cameraList = res.data
-        res.data.forEach(d => {
-          let grpName: any
-          this.GetGroupCameraName().then(x => {
-            grpName = this.groupCamera.find(a => a.camGroupId = d.groupId).camGroupName;
+  // async GetAllCameras() {
+  //   this.cameraName = [];
+  //   try {
+  //     console.log('get all cam')
+  //     const res = await this.api.getAllCameras(false);
+  //     if (res.code == 1) {
+  //       this.cameraList = res.data
+  //       // console.log(this.cameraList)
+  //       res.data.forEach(d => {
+  //         let grpName: any
+  //         this.GetGroupCameraName().then(x => {
+  //           grpName = this.groupCamera.find(a => a.camGroupId = d.groupId).camGroupName;
+  //           console.log('grpName', grpName)
+  //           let tam = {
+  //             cameraId: d.cameraId,
+  //             name: d.name,
+  //             brand: d.brand,
+  //             long: d.long,
+  //             lat: d.lat,
+  //             address: d.address,
+  //             cameraDescription: d.cameraDescription,
+  //             camGroupId: d.camGroupId,
+  //             createdOn: d.createdOn,
+  //             organizationIds: d.organizationIds[0],
+  //             serverId: d.serverId,
+  //             serviceIds: d.serviceIds,
+  //             groupId: d.groupId,
+  //             groupCamName: grpName,
+  //             tag: d.tag,
+  //             output: d.output,
+  //             input: d.input,
+  //             enabledPtz: d.enabledPtz,
+  //             ptz: d.ptz,
+  //             subChannel: d.subChannel
+  //           }
+  //           this.cameraName.push(tam);
+  //         });
+  //       });
+  //     }
+  //   } catch (e) {
+  //     this.ser.showError(e);
 
-            let tam = {
-              cameraId: d.cameraId,
-              name: d.name,
-              brand: d.brand,
-              long: d.long,
-              lat: d.lat,
-              address: d.address,
-              cameraDescription: d.cameraDescription,
-              camGroupId: d.camGroupId,
-              createdOn: d.createdOn,
-              organizationIds: d.organizationIds[0],
-              serverId: d.serverId,
-              serviceIds: d.serviceIds,
-              groupId: d.groupId,
-              groupCamName: grpName,
-              tag: d.tag,
-              output: d.output,
-              input: d.input,
-              enabledPtz: d.enabledPtz,
-              ptz: d.ptz,
-              subChannel: d.subChannel
-            }
-            this.cameraName.push(tam);
-          });
-        });
-      }
-    } catch (e) {
-      this.ser.showError(e);
-
-    }
-  }
+  //   }
+  // }
   async GetAll_Cameras() {
     this.cameraName = [];
     try {
       const res = await this.api.getAll_Cameras();
       if (res.code == 1) {
-        let tam = res.data.filter(cam => cam.serverId == 'Corev2')
+        // console.log('res----', res);
+        let tam = []
+        if (this.globalApp.coreVer == 2)
+          // let tam = res.data.filter(cam => cam.serverId == 'Corev2')
+          tam = res.data;
         tam.forEach(d => {
           let input: any = [];
           d.profileList.forEach(iput => {
@@ -129,10 +136,14 @@ export class CameraComponent implements OnInit {
             tag: d.Tag,
             input: input,
             run_status: d.run_status,
-            status: d.status
+            status: d.status,
+            enabled_ptz: d.enabled_ptz,
+            config_ptz: d.config_ptz
           }
           this.cameraName.push(tam);
+
         });
+        console.log('res----', this.cameraName);
       }
     } catch (e) {
       this.ser.showError(e);
@@ -272,7 +283,7 @@ export class CameraComponent implements OnInit {
   async deleteCam(cameraId: any) {
     try {
       //Xóa thừa ký tự trong camid
-      const res = await this.api.deleteCameras(cameraId.replace('camera ',''), true);
+      const res = await this.api.deleteCameras(cameraId.replace('camera ', ''), true);
       if (res.code === 1) {
         this.ser.showSuccess('Xóa thành công camera : ' + cameraId);
         this.GetAll_Cameras();

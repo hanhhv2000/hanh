@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@angular/core';
 import { CamStatusManagerService } from 'src/app/services/cam-status-manager.service';
 
 @Component({
@@ -44,6 +44,7 @@ export class CircleProgressComponent implements OnInit {
     });
   }
   showResource(d: any) {
+    console.log(d)
     this.value = parseFloat(d.cpuPercentage);
     this.value1 = parseFloat(d.ramPercentage).toFixed(2);
     this.value2 = parseFloat(d.diskPercentage);
@@ -94,17 +95,24 @@ export class CircleProgressComponent implements OnInit {
   }
 
   ngAfterViewInit() {
-    setTimeout(() => {
-      const d = JSON.parse(this.showData);
-      //  console.log(d);
-      this.nameServer = d.id.serverId;
-      this.ipAdrr = d.id.ipAddress;
-      this.showResource(d.data);
-    }, 200);
+    // setTimeout(() => {
+    //   const d = JSON.parse(this.showData);
+    //   console.log('mau:', d);
+    //   this.nameServer = d.id.serverId;
+    //   this.ipAdrr = d.id.ipAddress;
+    //   this.showResource(d.data);
+    // }, 200);
 
   }
 
-  ngOnChanges(): void {
+
+  ngOnChanges(changes: SimpleChanges) {
+    // console.log('disk:', JSON.parse(changes.showData.currentValue))
+    const d = JSON.parse(changes.showData.currentValue);
+    this.nameServer = d.id.serverId;
+    this.ipAdrr = d.id.ipAddress;
+    this.showResource(d.data);
+    // this.rateData = changes.data.currentValue;
   }
 
   onUpdatePercentage(IDChange: string, color: any[], num: number) {

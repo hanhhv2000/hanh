@@ -94,17 +94,6 @@ input[type=text] {
     font-size: 0.55rem !important;
 }
 
-/* select.clr-select {
-    border-radius: .2rem;
-    padding: .2rem;
-    width: 5rem;
-    color: var(--text-color);
-} */
-
-/* .clr-form-compact .clr-form-control>.clr-control-label {
-    min-width: 3rem;
-    width: 6rem;
-} */
 
 .clr-input-wrapper,
 /* .clr-select-wrapper, */

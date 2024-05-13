@@ -1,5 +1,5 @@
 {
-  "apiEndPoint": "http://10.70.123.100:8085/api",
+  "apiEndPoint": "http://10.70.123.123:8085/api",
   "ptzWsEndpoint": "ws://10.70.123.6:9082",
   "cameraStatusWsEndpoint": "http://10.70.123.6:9082",
   "enableRestartHlsOnScheduler": false,
@@ -9,7 +9,7 @@
   "isProd": false,
   "isApp": false,
   "coreVer": 2,
-  "linkHLS": "http://10.70.123.6:81",
-  "isPersistentData":true,
-  "isCheckFirstTimeChangePass":false
+  "linkHLS": "",
+  "isPersistentData": true,
+  "isCheckFirstTimeChangePass": false
 }

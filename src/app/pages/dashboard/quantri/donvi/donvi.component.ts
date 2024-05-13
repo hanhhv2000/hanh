@@ -64,13 +64,14 @@ export class DonviComponent implements OnInit {
     this.orgName.forEach(el => {
       if (el.status == 'hoạt động') {
         el.status = true;
+        this.prCode.push(el.orgId);
+        this.prCode.push(el.parentCode);
       }
       else {
         el.status = false;
       }
-      this.prCode.push(el.parentCode);
-    });
 
+    });
     this.pCode = this.prCode.filter(this.onlyUnique);
     this.pCode.sort();
     this.pCode.reverse();
@@ -107,28 +108,38 @@ export class DonviComponent implements OnInit {
     }
   }
   onEdit(e) {
+
     if (this.chkVaitroQuyen('org_create')) {
+      //let nd = this.auth.userInfo.orgId;
       let tam = {
         title: 'Cập nhật đơn vị',
         data: e,
-        prCode: this.pCode,
+        prCode: this.pCode.filter((c: any) => !c.includes(e.orgId)),
         btn_title: 'Đồng ý',
         shape: 'storage',
-        shapeTitle: 'wrench'
+        shapeTitle: 'wrench',
+        org: this.orgTam
       }
       this.openDialog(CapnhatDonviComponent, tam);
     } else
       this.ser.showWarn('Chưa có quyền cập nhật!');
   }
   onAdd() {
+    let pOrg;
+    let temp = this.orgTam.filter(el => el.orgId == this.auth.userInfo.orgId);
+    if (temp[0].parentCode !== '')
+      pOrg = this.pCode.filter(i => i !== temp[0].parentCode);
+    else
+      pOrg = this.pCode;
     if (this.chkVaitroQuyen('org_create')) {
       let tam = {
         title: 'Thêm mới đơn vị',
         data: [],
-        prCode: this.pCode,
+        prCode: pOrg,
         btn_title: 'Lưu',
         shape: 'check',
-        shapeTitle: 'plus-circle'
+        shapeTitle: 'plus-circle',
+        org: this.orgTam
       }
       this.openDialog(CapnhatDonviComponent, tam);
     }
