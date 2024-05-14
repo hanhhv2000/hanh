@@ -716,13 +716,13 @@ export class ApiService {
     port: string,
     x: number,
     y: number,
-    z: number
+    zoom: number
   ) {
     const data = {
       hostname,
       username,
       password,
-      port, x, y, z
+      port, x, y, zoom
     };
     const result = await this.post(this.ptzUrls.movePtz, data);
     return result.data;

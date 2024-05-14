@@ -39,7 +39,10 @@ export class AppComponent implements OnInit {
     console.log('App init');
     this.titleService.setTitle(this.appConfig.appTitle);
     window.nw?.Window?.get().maximize();
-
+    // this.router.events.subscribe((val) => {
+    //   // see also 
+    //   console.log('Path Hiện tại', val)
+    // });
     if (!environment.production) {
       console.debug(`Current route: ${this.router.url}`);
       window.nw?.Window?.get().showDevTools();

@@ -910,10 +910,11 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
 
   inputConfigCamera(item, optionsCam, s: any) {
     console.log('item:----', item.enabled_ptz);
-    // if (item.enabled_ptz == 1) {
-    //   let config_ptz = JSON.parse(item.config_ptz);
-
-    // }
+    let temp;
+    if (item.enabled_ptz == 1) {
+      let config_ptz = JSON.parse(item.config_ptz);
+      temp = config_ptz.params
+    }
     return {
       url: optionsCam.url_link,
       videoID: item.cameraId,      //api/cameras/all?orgId=superorg
@@ -926,7 +927,8 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       codec: optionsCam.codec,
       restream: optionsCam.luongCamera,
       cutPicture: false,
-      isTrueOut: s
+      isTrueOut: s,
+      configPtz: item.enabled_ptz == 1 ? temp : null
     };
   }
   chonLuong(item, index, model, s: any) {

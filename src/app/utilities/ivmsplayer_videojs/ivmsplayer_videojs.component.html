@@ -96,33 +96,37 @@
         (mouseout)="canvasOnMouseOut($event)"></canvas>
     </ng-container>
 
-
     <section [hidden]="!config.isPTZ">
-
-      <div hidden [class]="config.videoID + '-ptz-controls'">
+      <div [class]="config.videoID + '-ptz-controls'">
         <div [class]="config.videoID + '-ptz-controls-left'">
-          <div [class]="config.videoID + '-ptz-controls-left-top'">
-            <img src="../../../assets/imgs/arrowup.png" (error)="changeImgSource($event, 'assets/imgs/arrowup.png')" />
+          <div [class]="config.videoID + '-ptz-controls-left-top'" title="Chỉnh lên">
+            <img src="../../../assets/imgs/arrowup.png" (error)="changeImgSource($event, 'assets/imgs/arrowup.png')"
+              (click)="getMoveUpPtz()" />
+            <!-- <button type="button" class="btn btn-icon" aria-label="home">
+              <clr-icon shape="cog" class="is-solid"></clr-icon>
+            </button> -->
           </div>
           <div [class]="config.videoID + '-ptz-controls-left-middle'">
-            <img src="../../../assets/imgs/arrowleft.png"
-              (error)="changeImgSource($event, 'assets/imgs/arrowleft.png')" />
-            <img src="../../../assets/imgs/arrowhome.png"
-              (error)="changeImgSource($event, 'assets/imgs/arrowhome.png')" />
-            <img src="../../../assets/imgs/arrowright.png"
-              (error)="changeImgSource($event, 'assets/imgs/arrowright.png')" />
+            <img src="../../../assets/imgs/arrowleft.png" (error)="changeImgSource($event, 'assets/imgs/arrowleft.png')"
+              (click)="getMoveLeftPtz()" title="Chỉnh trái" />
+            <img src="../../../assets/imgs/arrowhome.png" (error)="changeImgSource($event, 'assets/imgs/arrowhome.png')"
+              (click)="getMoveHomePtz()" title="Chỉnh về ban đầu" />
+            <img src="../../../assets/imgs/arrowright.png" title="Chỉnh phải"
+              (error)="changeImgSource($event, 'assets/imgs/arrowright.png')" (click)="getMoveRightPtz()" />
           </div>
           <div [class]="config.videoID + '-ptz-controls-left-bottom'">
-            <img src="../../../assets/imgs/arrowdown.png"
-              (error)="changeImgSource($event, 'assets/imgs/arrowdown.png')" />
+            <img src="../../../assets/imgs/arrowdown.png" (error)="changeImgSource($event, 'assets/imgs/arrowdown.png')"
+              (click)="getMoveDownPtz()" title="Chỉnh xuống" />
           </div>
         </div>
         <div [class]="config.videoID + '-ptz-controls-right'">
           <div [class]="config.videoID + '-ptz-controls-right-top'">
-            <img src="../../../assets/imgs/zoomin.png" (error)="changeImgSource($event, 'assets/imgs/zoomin.png')" />
-            <img src="../../../assets/imgs/zoomout.png" (error)="changeImgSource($event, 'assets/imgs/zoomout.png')" />
+            <!-- <img src="../../../assets/imgs/zoomout.png" (error)="changeImgSource($event, 'assets/imgs/zoomout.png')"
+              (click)="getZoomOut();" /> -->
+            <img src="../../../assets/imgs/zoomin.png" (error)="changeImgSource($event, 'assets/imgs/zoomin.png')"
+              (click)="getZoomIn();" title="Phóng to" />
           </div>
-          <div [class]="config.videoID + '-ptz-controls-right-bottom'">
+          <!-- <div [class]="config.videoID + '-ptz-controls-right-bottom'">
             <div><input type="radio" id="age1" name="age" value="30">
               <label for="age1">Slow</label>
               <input checked="checked" type="radio" id="age2" name="age" value="60">
@@ -130,7 +134,7 @@
               <input type="radio" id="age3" name="age" value="100">
               <label for="age3">Fast</label>
             </div>
-          </div>
+          </div> -->
         </div>
       </div>
     </section>
@@ -190,7 +194,7 @@
 
           <div (click)="restartPlayer()" [class]="config.videoID + '-reset-btn'" title="Khởi động">
             <object [id]="config.videoID + '-reset-btn-svg'" type="image/svg+xml"
-              data="../../../assets/imgs/video_refresh.svg" style="pointer-events: none;">
+              data="../../../assets/imgs/video_refresh.svg" style="pointer-events: none; ">
               <img src="assets/imgs/video_refresh.svg" />
             </object>
           </div>
@@ -221,13 +225,10 @@
           <img (click)="onDownloadVideo()" *ngIf="config.isPlayback" [class]="config.videoID + '-download-btn'"
             src="../../../assets/imgs/video_download.svg"
             (error)="changeImgSource($event, 'assets/imgs/video_download.svg')" title="Tải file video" /> -->
-
         </div>
-
         <div [class]="config.videoID + '-play-btn' + ' ' + config.videoID + '-paused'" (click)="togglePlay()"
           title="Dừng/Phát video"></div>
         <div [class]="config.videoID + '-controls-right'">
-
           <div *ngIf="config.isPlayback" [class]="config.videoID + '-speed'">
             <ul [class]="config.videoID + '-speed-list'">
               <li [class]="config.videoID + '-speed-item'" (click)="setSpeed($event, 0.5)"
@@ -242,15 +243,13 @@
                 [id]="config.videoID + '-speed-item-2'">2x</li>
             </ul>
           </div>
-
-
-          <div (click)="togglePTZMode()" [hidden]="!config.isPTZ" [class]="config.videoID + '-ptzSwitchBtn'">
+          <div (click)="togglePTZMode()" [hidden]="!config.isPTZ" [class]="config.videoID + '-ptzSwitchBtn'"
+            title="Bật Ptz camera">
             <object [id]="config.videoID + '-ptzSwitchBtn-svg'" data="../../../assets/imgs/ptz.svg" type="image/svg+xml"
               style="pointer-events: none;">
               <img src="assets/imgs/ptz.svg" />
             </object>
           </div>
-
           <!-- <img (click)="togglePTZMode()" [hidden]="!config.isPTZ" [class]="config.videoID + '-ptzSwitchBtn'"
               src="../../../assets/imgs/ptz.svg" (error)="changeImgSource($event, 'assets/imgs/ptz.svg')" /> -->
 
