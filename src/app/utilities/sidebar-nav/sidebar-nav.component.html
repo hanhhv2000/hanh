@@ -1,73 +1,155 @@
-<clr-vertical-nav #clrVerticalNav [clrVerticalNavCollapsible]="true" [(clrVerticalNavCollapsed)]="collapsed"
-  (window:resize)="onWindowResize($event)">
-  <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)" *ngIf="layout_">
-    <clr-icon shape="grid-view" class="is-solid is-success" clrVerticalNavIcon></clr-icon>
+<clr-vertical-nav
+  #clrVerticalNav
+  [clrVerticalNavCollapsible]="true"
+  [(clrVerticalNavCollapsed)]="collapsed"
+  (window:resize)="onWindowResize($event)"
+>
+  <clr-vertical-nav-group
+    (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)"
+    *ngIf="layout_"
+  >
+    <clr-icon
+      shape="grid-view"
+      class="is-solid is-success"
+      clrVerticalNavIcon
+    ></clr-icon>
     Danh sách Layout thông thường
     <!-- Normal -->
     <clr-vertical-nav-group-children *clrIfExpanded="false">
       <app-sidebar [height]="sidebarGroupContentHeight"></app-sidebar>
     </clr-vertical-nav-group-children>
   </clr-vertical-nav-group>
-  <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)" *ngIf="preset_">
-    <clr-icon shape="heart" class="is-solid is-success" clrVerticalNavIcon></clr-icon>
+  <clr-vertical-nav-group
+    (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)"
+    *ngIf="preset_"
+  >
+    <clr-icon
+      shape="heart"
+      class="is-solid is-success"
+      clrVerticalNavIcon
+    ></clr-icon>
     Danh sách Preset người dùng
     <clr-vertical-nav-group-children *clrIfExpanded="false">
       <app-sidebar-cam [height]="sidebarGroupContentHeight"></app-sidebar-cam>
     </clr-vertical-nav-group-children>
   </clr-vertical-nav-group>
-  <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)" *ngIf="cam">
-    <clr-icon shape="video-camera" class="is-solid is-success" clrVerticalNavIcon></clr-icon>
+  <clr-vertical-nav-group
+    (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)"
+    *ngIf="cam"
+  >
+    <clr-icon
+      shape="video-camera"
+      class="is-solid is-success"
+      clrVerticalNavIcon
+    ></clr-icon>
     Danh Sách Camera
     <clr-vertical-nav-group-children *clrIfExpanded="camExpand">
-      <app-camera-tree-list [height]="sidebarGroupContentHeight" [live]="loadLive"></app-camera-tree-list>
+      <app-camera-tree-list
+        [height]="sidebarGroupContentHeight"
+        [live]="loadLive"
+      ></app-camera-tree-list>
     </clr-vertical-nav-group-children>
   </clr-vertical-nav-group>
-  <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)" *ngIf="hethong">
-    <clr-icon shape="network-settings" class="is-solid is-success" clrVerticalNavIcon></clr-icon>
+  <clr-vertical-nav-group
+    (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)"
+    *ngIf="hethong"
+  >
+    <clr-icon
+      shape="network-settings"
+      class="is-solid is-success"
+      clrVerticalNavIcon
+    ></clr-icon>
     Quản trị hệ thống
     <clr-vertical-nav-group-children *clrIfExpanded="true">
       <clr-tree>
         <clr-tree-node>
-          <a class="nav-link nav-text" routerLink="/dashboard/quantri/donvi" routerLinkActive="active">
-            <clr-icon shape="users" class="is-solid is-info"></clr-icon> Quản lý đơn vị
-          </a>
-        </clr-tree-node>
-        <clr-tree-node><a class="nav-link nav-text" routerLink="/dashboard/quantri/vaitro" routerLinkActive="active">
-            <clr-icon shape="administrator" class="is-solid is-info"></clr-icon> Quản lý quyền
+          <a
+            class="nav-link nav-text"
+            routerLink="/dashboard/quantri/donvi"
+            routerLinkActive="active"
+          >
+            <clr-icon shape="users" class="is-solid is-info"></clr-icon>
+            Quản lý đơn vị
           </a>
         </clr-tree-node>
         <clr-tree-node>
-          <a class="nav-link nav-text" routerLink="/dashboard/quantri/user" routerLinkActive="active">
-            <clr-icon shape="user" class="is-solid is-info"></clr-icon> Quản lý người dùng
+          <a
+            class="nav-link nav-text"
+            routerLink="/dashboard/quantri/vaitro"
+            routerLinkActive="active"
+          >
+            <clr-icon shape="administrator" class="is-solid is-info"></clr-icon>
+            Quản lý quyền
           </a>
         </clr-tree-node>
-
+        <clr-tree-node>
+          <a
+            class="nav-link nav-text"
+            routerLink="/dashboard/quantri/user"
+            routerLinkActive="active"
+          >
+            <clr-icon shape="user" class="is-solid is-info"></clr-icon>
+            Quản lý người dùng
+          </a>
+        </clr-tree-node>
       </clr-tree>
     </clr-vertical-nav-group-children>
   </clr-vertical-nav-group>
-  <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)" *ngIf="hethong">
-    <clr-icon shape="objects" class="is-solid is-success" clrVerticalNavIcon></clr-icon>
+  <clr-vertical-nav-group
+    (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)"
+    *ngIf="hethong"
+  >
+    <clr-icon
+      shape="objects"
+      class="is-solid is-success"
+      clrVerticalNavIcon
+    ></clr-icon>
     Quản trị tài nguyên
     <clr-vertical-nav-group-children>
       <clr-tree>
         <clr-tree-node>
-          <a class="nav-link nav-text" routerLink="/dashboard/quantri/server" routerLinkActive="active">
-            <clr-icon shape="host" class="is-solid is-info"></clr-icon> Quản lý máy chủ
+          <a
+            class="nav-link nav-text"
+            routerLink="/dashboard/quantri/server"
+            routerLinkActive="active"
+          >
+            <clr-icon shape="host" class="is-solid is-info"></clr-icon>
+            Quản lý máy chủ
           </a>
         </clr-tree-node>
         <clr-tree-node>
-          <a class="nav-link nav-text" routerLink="/dashboard/quantri/nhom-camera" routerLinkActive="active">
-            <clr-icon shape="video-gallery" class="is-solid is-info"></clr-icon> Quản lý nhóm camera
+          <a
+            class="nav-link nav-text"
+            routerLink="/dashboard/quantri/nhom-camera"
+            routerLinkActive="active"
+          >
+            <clr-icon shape="video-gallery" class="is-solid is-info"></clr-icon>
+            Quản lý nhóm camera
           </a>
         </clr-tree-node>
         <clr-tree-node>
-          <a class="nav-link nav-text" routerLink="/dashboard/quantri/camera" routerLinkActive="active">
-            <clr-icon shape="video-camera" class="is-solid is-info"></clr-icon> Quản lý camera
+          <a
+            class="nav-link nav-text"
+            routerLink="/dashboard/quantri/camera"
+            routerLinkActive="active"
+          >
+            <clr-icon shape="video-camera" class="is-solid is-info"></clr-icon>
+            Quản lý camera
           </a>
         </clr-tree-node>
         <clr-tree-node>
-          <a class="nav-link nav-text" routerLink="/dashboard/quantri/log" routerLinkActive="active">
-            <clr-icon shape="application" class="is-solid is-info"></clr-icon> Nhật ký
+          <a
+            class="nav-link nav-text"
+            routerLink="/dashboard/quantri/log"
+            routerLinkActive="active"
+          >
+            <clr-icon shape="application" class="is-solid is-info"></clr-icon>
+            Nhật ký
+          </a>
+        </clr-tree-node>
+        <clr-tree-node>
+          <a class="nav-link nav-text" routerLink="/dashboard/quantri/tuyen-duong" routerLinkActive="active">
+            <clr-icon shape="application" class="is-solid is-info"></clr-icon> Tuyến đường
           </a>
         </clr-tree-node>
         <!-- <clr-tree-node>
@@ -75,6 +157,41 @@
             <clr-icon shape="application" class="is-solid is-info"></clr-icon> Hệ thống
           </a>
         </clr-tree-node> -->
+      </clr-tree>
+    </clr-vertical-nav-group-children>
+  </clr-vertical-nav-group>
+  <clr-vertical-nav-group
+    (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)"
+    *ngIf="hethong"
+  >
+    <clr-icon
+      shape="objects"
+      class="is-solid is-success"
+      clrVerticalNavIcon
+    ></clr-icon>
+    Danh mục hệ thống
+    <clr-vertical-nav-group-children>
+      <clr-tree>
+        <clr-tree-node>
+          <a
+            class="nav-link nav-text"
+            routerLink="/dashboard/quantri/administration-unit"
+            routerLinkActive="active"
+          >
+            <clr-icon shape="host" class="is-solid is-info"></clr-icon>
+            Đơn vị hành chính
+          </a>
+        </clr-tree-node>
+        <clr-tree-node>
+          <a
+            class="nav-link nav-text"
+            routerLink="/dashboard/quantri/object-type"
+            routerLinkActive="active"
+          >
+            <clr-icon shape="host" class="is-solid is-info"></clr-icon>
+            Loại đối tượng
+          </a>
+        </clr-tree-node>
       </clr-tree>
     </clr-vertical-nav-group-children>
   </clr-vertical-nav-group>

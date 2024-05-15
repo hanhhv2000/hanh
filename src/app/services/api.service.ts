@@ -6,7 +6,14 @@ import { AppConfigService } from './app-config.service';
 import { AuthService } from './auth.service';
 import { Router } from '@angular/router';
 import { ShareDataService } from '../pages/share-data.service';
+import * as XLSX from 'xlsx';
+import { Workbook } from 'exceljs';
+import * as fs from 'file-saver';
 
+
+
+const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
+const EXCEL_EXTENSION = '.xlsx';
 const DEFAULT_REQUEST_TIMEOUT = 40000; // 20 seconds
 
 @Injectable({
@@ -79,6 +86,12 @@ export class ApiService {
     common: '/auth/organization',
     commonById: '/auth/organization/{1}',
     getAll: '/auth/organizations',
+  };
+
+  private roadUrls = {
+    common: '/auth/road',
+    commonById: '/auth/road/{1}',
+    getAll: '/auth/roads',
   };
 
   private permissionUrls = {
@@ -188,6 +201,7 @@ export class ApiService {
       },
       timeout: DEFAULT_REQUEST_TIMEOUT,
     });
+   
     //console.log('aa',this.axiosCaller)
   }
 
@@ -602,11 +616,47 @@ export class ApiService {
     return result.data;
   }
 
+  public async updateTuyenDuong(
+    data: any
+  ) {
+
+    const result = await this.put(this.roadUrls.common, data);
+
+    return result.data;
+  }
+
+  public async deleteTuyenDuong(
+    road: any
+  ) {
+    const url = await this.generateUrlWithParams(this.roadUrls.commonById,road.id);
+    const result = await this.delete(url);
+    return result.data;
+  }
+
+  public async addTuyenDuong(
+    data: any
+  ) {
+
+
+    console.log('addTuyenDuong ',data);
+    const result = await this.post(this.roadUrls.common, data);
+
+    return result.data;
+  }
+
   public async getAllOrganizations() {
     const result = await this.get(this.organizationUrls.getAll);
 
     return result.data;
   }
+
+  public async getListTuyenDuong() {
+    const url = await this.generateUrlWithParams(this.roadUrls.getAll);
+    const result = await this.get(url);
+
+    return result.data;
+  }
+
   public async getOrganizationsId(organizationId: string) {
     const url = this.generateUrlWithParams(this.organizationUrls.commonById, organizationId);
     const result = await this.get(url);
@@ -1341,6 +1391,116 @@ export class ApiService {
       url = url.replace(regExp, encodeURIComponent(params[i].toString()));
     }
     return url;
+  }
+
+  public exportAsExcelFilerReportDossier(
+    reportHeading: string,
+    headersArray: any[],
+    json: any[],
+    excelFileName: string,
+    sheetName: string,
+  ) {
+    const header = headersArray;
+    const data = json;
+    // create workbook and worksheet
+    const workbook = new Workbook();
+    workbook.creator = 'Snippet Coder';
+    workbook.lastModifiedBy = 'SnippetCoder';
+    workbook.created = new Date();
+    workbook.modified = new Date();
+    const worksheet = workbook.addWorksheet(sheetName);
+
+    
+
+
+
+
+    worksheet.addRow([]);
+
+    worksheet.addRow([]);
+    worksheet.mergeCells('A1:' + this.numToAlpha(header.length - 1) + '2');
+    worksheet.getCell('A1').value = reportHeading;
+    worksheet.getCell('A1').alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+    worksheet.getCell('A1').font = { size: 15, bold: true };
+
+   
+    const headerRow = worksheet.addRow(header);
+    // const subheaderRow = worksheet.addRow(subheader);
+
+    worksheet.getColumn('D').alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+    worksheet.getColumn('E').alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+    worksheet.getColumn('F').alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+    worksheet.getColumn('G').alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+    worksheet.getColumn('H').alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+    worksheet.getColumn('I').alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+    worksheet.getColumn('J').alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+    worksheet.getColumn('K').alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+    worksheet.getColumn('M').alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+    worksheet.getColumn('N').alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+
+    worksheet.properties.outlineLevelCol = 2; worksheet.properties.defaultRowHeight = 15;
+
+    headerRow.eachCell((cell, index) => {
+      cell.fill = {
+        type: 'pattern',
+        pattern: 'solid',
+        fgColor: { argb: 'C0C0C0C0' },
+        bgColor: { argb: 'FF0000FF' }
+      };
+      cell.border = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } };
+      cell.font = { size: 12, bold: true };
+      cell.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+
+      worksheet.getColumn(index).width = header[index - 1].length < 20 ? 20 : header[index - 1].length;
+    });
+
+    // get all columns from JSON
+    let columnsArray: any[];
+    for (const key in json) {
+      if (json.hasOwnProperty(key)) {
+        columnsArray = Object.keys(json[key]);
+      }
+    }
+    // Add Data and Conditional Formatting
+    data.forEach((element: any) => {
+      const eachRow = [];
+      columnsArray.forEach((column) => {
+        eachRow.push(element[column]);
+      });
+      if (element.isDeleted === 'Y') {
+        const deletedRow = worksheet.addRow(eachRow);
+        deletedRow.eachCell((cell) => {
+          cell.font = { name: 'Calibri', family: 4, size: 11, bold: false, strike: true };
+        });
+      } else {
+        const borderrow = worksheet.addRow(eachRow);
+        borderrow.eachCell((cell) => {
+          cell.border = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } };
+          if (cell.address.indexOf('C') !== -1) {
+            cell.alignment = { wrapText: true, horizontal: 'left', vertical: 'middle' };
+          } else {
+            cell.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+          }
+        });
+      }
+    });
+
+    
+
+    // Save Excel File
+    workbook.xlsx.writeBuffer().then((data: ArrayBuffer) => {
+      const blob = new Blob([data], { type: EXCEL_TYPE });
+      fs.saveAs(blob, excelFileName + EXCEL_EXTENSION);
+    });
+  }
+
+  private numToAlpha(num: number) {
+    let alpha = '';
+    for (; num >= 0; num = parseInt((num / 26).toString(), 10) - 1) {
+      alpha = String.fromCharCode(num % 26 + 0x41) + alpha;
+    }
+
+    return alpha;
   }
 
 }

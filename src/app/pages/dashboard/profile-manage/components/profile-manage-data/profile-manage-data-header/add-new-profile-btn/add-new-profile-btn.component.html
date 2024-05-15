@@ -1,0 +1,22 @@
+<button
+  type="button"
+  class="btn btn-default my-0 mr-0"
+  (click)="isOpenModal = true"
+>
+  <cds-icon shape="plus"></cds-icon>
+  Thêm hồ sơ
+</button>
+
+<clr-modal
+  [(clrModalOpen)]="isOpenModal"
+  [clrModalClosable]="false"
+  [clrModalSize]="'xl'"
+>
+  <h3 class="modal-title">Nhập thông tin hồ sơ</h3>
+  <div class="modal-body">
+    <app-profile-data-form
+      (onCancel)="isOpenModal = false"
+      (onOK)="handleSubmit($event)"
+    ></app-profile-data-form>
+  </div>
+</clr-modal>

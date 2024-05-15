@@ -1,0 +1,50 @@
+<div class="sidebar-actions">
+  <clr-toggle-wrapper>
+    <input
+      type="checkbox"
+      [defaultChecked]="administrationUnitData.active"
+      clrToggle
+      class="sidebar-actions__checkbox"
+      (change)="handleUpdateStatus($event)"
+    />
+  </clr-toggle-wrapper>
+  <button class="btn btn-link btn-sm" (click)="onEdit()">
+    <cds-icon shape="note"></cds-icon>
+  </button>
+  <button class="btn btn-link btn-sm" (click)="onAdd()">
+    <cds-icon shape="plus"></cds-icon>
+  </button>
+  <button
+    class="btn btn-link btn-sm remove-btn"
+    (click)="isOpenRemoveModal = true"
+  >
+    <cds-icon shape="trash"></cds-icon>
+  </button>
+</div>
+
+<!--INFO: remove administration unit-->
+<clr-modal [(clrModalOpen)]="isOpenRemoveModal">
+  <h3 class="modal-title">Thông Báo</h3>
+  <div class="modal-body">
+    <p>
+      Bạn có muốn xóa Đơn vị hành chính:
+      {{ administrationUnitData.unitName }}
+    </p>
+  </div>
+  <div class="modal-footer">
+    <button
+      type="button"
+      class="btn btn-outline"
+      (click)="isOpenRemoveModal = false"
+    >
+      Đóng
+    </button>
+    <button
+      type="button"
+      class="btn btn-primary"
+      (click)="isOpenRemoveModal = false"
+    >
+      Xóa
+    </button>
+  </div>
+</clr-modal>

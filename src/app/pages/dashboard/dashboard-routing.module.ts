@@ -12,13 +12,19 @@ import { ChangePasswordComponent } from './quantri/change-password/change-passwo
 import { CameraComponent } from './quantri/camera/camera.component';
 import { NhomCameraComponent } from './quantri/nhom-camera/nhom-camera.component';
 import { ServerComponent } from './quantri/server/server.component';
-import { PresetPopupComponent } from '../preset-popup/preset-popup.component';
 import { CutPicturesComponent } from './cut-pictures/cut-pictures.component';
 import { LogComponent } from './quantri/log/log.component';
 import { TestComponent } from './quantri/test/test.component';
 import { BandoComponent } from './bando/bando.component';
 import { PlayvideoComponent } from './playvideo/playvideo.component';
 import { CircleProgressComponent } from './circle-progress/circle-progress.component';
+import { ProfileManageComponent } from './profile-manage/profile-manage.component';
+import { BlacklistFaceImportComponent } from 'app/pages/dashboard/profile-manage/blacklist-face-import/blacklist-face-import.component';
+import { AdministrationUnitComponent } from 'app/pages/dashboard/quantri/administration-unit/administration-unit.component';
+import { ObjectTypeComponent } from 'app/pages/dashboard/quantri/object-type/object-type.component';
+import { ImportObjectTypeComponent } from 'app/pages/dashboard/quantri/object-type/import-object-type/import-object-type.component';
+import { TuyenduongComponent } from './quantri/tuyen-duong/tuyenduong/tuyenduong.component';
+
 
 const routes: Routes = [
   {
@@ -116,16 +122,57 @@ const routes: Routes = [
         data: { link: '/dashboard/bieudo' },
         component: CircleProgressComponent,
       },
-    ]
-  }
+      {
+        canActivate: [RouteGuardService],
+        path: 'black-list-face',
+        data: { link: '/dashboard/black-list-face' },
+        component: ProfileManageComponent,
+      },
+      {
+        canActivate: [RouteGuardService],
+        path: 'black-list-face-import',
+        data: { link: '/dashboard/black-list-face-import' },
+        component: BlacklistFaceImportComponent,
+      },
+      {
+        canActivate: [RouteGuardService],
+        path: 'quantri/administration-unit',
+        data: { link: '/dashboard/quantri/administration-unit' },
+        component: AdministrationUnitComponent,
+      },
+      {
+        canActivate: [RouteGuardService],
+        path: 'quantri/object-type',
+        data: { link: '/dashboard/quantri/object-type' },
+        component: ObjectTypeComponent,
+      },
+      {
+        canActivate: [RouteGuardService],
+        path: 'quantri/object-type-import',
+        data: { link: '/dashboard/quantri/object-type-import' },
+        component: ImportObjectTypeComponent,
+      },
+      {
+        canActivate: [RouteGuardService],
+        path: 'quantri/tuyen-duong',
+        data: { link: '/dashboard/quantri/tuyen-duong' },
+        component: TuyenduongComponent,
+      },
+
+      {
+        canActivate: [RouteGuardService],
+        path: 'quantri/log',
+        data: { link: '/dashboard/quantri/log' },
+        component: LogComponent,
+      },
+
+    ],
+  },
 ];
 
 @NgModule({
   declarations: [],
-  imports: [
-    CommonModule,
-    RouterModule.forChild(routes)
-  ],
-  exports: [RouterModule]
+  imports: [CommonModule, RouterModule.forChild(routes)],
+  exports: [RouterModule],
 })
-export class DashboardRouting { }
+export class DashboardRouting {}

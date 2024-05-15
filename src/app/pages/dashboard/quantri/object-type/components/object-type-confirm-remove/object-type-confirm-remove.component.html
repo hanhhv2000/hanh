@@ -1,0 +1,23 @@
+<clr-modal
+  [clrModalOpen]="modal"
+  (clrModalOpenChange)="handleModalOpenChange($event)"
+>
+  <div class="modal-title">
+    <span class="chu"> Bạn có chắc chắn muốn xóa?</span>
+  </div>
+
+  <div class="modal-body"></div>
+
+  <div class="modal-footer">
+    <button type="button" class="btn btn-info btn-lg" clrDialogClose>
+      <cds-icon shape="times"></cds-icon>&nbsp;Hủy bỏ
+    </button>
+    <button
+      type="button"
+      class="btn btn-info btn-lg"
+      (click)="handleRemoveObjectType()"
+    >
+      <cds-icon shape="trash" class="is-warning"></cds-icon>&nbsp;Xóa
+    </button>
+  </div>
+</clr-modal>

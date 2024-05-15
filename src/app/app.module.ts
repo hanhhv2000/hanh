@@ -1,5 +1,9 @@
 import { HttpClient, HttpClientModule } from '@angular/common/http';
-import { APP_INITIALIZER, CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
+import {
+  APP_INITIALIZER,
+  CUSTOM_ELEMENTS_SCHEMA,
+  NgModule,
+} from '@angular/core';
 import { FlexLayoutModule } from '@angular/flex-layout';
 import { FormsModule } from '@angular/forms';
 import { BrowserModule, Title } from '@angular/platform-browser';
@@ -12,13 +16,20 @@ import { SharedModule } from './shared/shared.module';
 import { UtilitiesModule } from './utilities/utilities.module';
 import { ModalModule } from 'angular-custom-modal';
 import { AppConfigService } from './services/app-config.service';
-import { NgxVideoTimelineModule } from 'ngx-video-timeline';
-import '@cds/core/icon/register.js';
+// import '@cds/core/icon/register.js';
 
 // AFTER: import the ClarityIcons API and any icon shapes you need
-import {
-  cameraIcon, ClarityIcons, cloudIcon, homeIcon, imageIcon, infoStandardIcon, playIcon, successStandardIcon
-} from '@cds/core/icon';
+// import {
+//   cameraIcon,
+//   ClarityIcons,
+//   cloudIcon,
+//   homeIcon,
+//   imageIcon,
+//   infoStandardIcon,
+//   playIcon,
+//   successStandardIcon,
+//   plusCircleIcon
+// } from '@cds/core/icon';
 
 // AFTER: import the file that creates the cds-icon component
 import '@cds/core/alert/register.js';
@@ -33,10 +44,17 @@ import { PresetPopupComponent } from './pages/preset-popup/preset-popup.componen
 import { GridsterModule } from 'angular-gridster2';
 import { HomeComponent } from './home/home.component';
 
-
 // add the icons to the @cds/core ClarityIcons API
-ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon
-  , playIcon, cloudIcon);
+// ClarityIcons.addIcons(
+//   homeIcon,
+//   successStandardIcon,
+//   infoStandardIcon,
+//   imageIcon,
+//   cameraIcon,
+//   playIcon,
+//   cloudIcon,
+//   plusCircleIcon
+// );
 
 @NgModule({
   declarations: [
@@ -45,7 +63,6 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
     AutofocusDirective,
     PresetPopupComponent,
     HomeComponent,
-
   ],
   imports: [
     BrowserModule,
@@ -64,13 +81,12 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
       preventDuplicates: true,
     }),
     ModalModule,
-    NgxVideoTimelineModule,
-
   ],
   providers: [
     {
       provide: APP_INITIALIZER,
-      useFactory: (appConfigService: AppConfigService) => () => appConfigService.load(),
+      useFactory: (appConfigService: AppConfigService) => () =>
+        appConfigService.load(),
       deps: [AppConfigService, HttpClient],
       multi: true,
     },
@@ -79,4 +95,4 @@ ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon
   bootstrap: [AppComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
-export class AppModule { }
+export class AppModule {}
