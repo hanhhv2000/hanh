@@ -16,19 +16,20 @@ import { SharedModule } from './shared/shared.module';
 import { UtilitiesModule } from './utilities/utilities.module';
 import { ModalModule } from 'angular-custom-modal';
 import { AppConfigService } from './services/app-config.service';
-import '@cds/core/icon/register.js';
+// import '@cds/core/icon/register.js';
 
 // AFTER: import the ClarityIcons API and any icon shapes you need
-import {
-  cameraIcon,
-  ClarityIcons,
-  cloudIcon,
-  homeIcon,
-  imageIcon,
-  infoStandardIcon,
-  playIcon,
-  successStandardIcon,
-} from '@cds/core/icon';
+// import {
+//   cameraIcon,
+//   ClarityIcons,
+//   cloudIcon,
+//   homeIcon,
+//   imageIcon,
+//   infoStandardIcon,
+//   playIcon,
+//   successStandardIcon,
+//   plusCircleIcon
+// } from '@cds/core/icon';
 
 // AFTER: import the file that creates the cds-icon component
 import '@cds/core/alert/register.js';
@@ -44,15 +45,16 @@ import { GridsterModule } from 'angular-gridster2';
 import { HomeComponent } from './home/home.component';
 
 // add the icons to the @cds/core ClarityIcons API
-ClarityIcons.addIcons(
-  homeIcon,
-  successStandardIcon,
-  infoStandardIcon,
-  imageIcon,
-  cameraIcon,
-  playIcon,
-  cloudIcon,
-);
+// ClarityIcons.addIcons(
+//   homeIcon,
+//   successStandardIcon,
+//   infoStandardIcon,
+//   imageIcon,
+//   cameraIcon,
+//   playIcon,
+//   cloudIcon,
+//   plusCircleIcon
+// );
 
 @NgModule({
   declarations: [
