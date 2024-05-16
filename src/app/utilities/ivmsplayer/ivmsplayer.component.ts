@@ -9,6 +9,7 @@ import { AppConfigService } from '../../services/app-config.service';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 //import { ShareDataService } from 'src/app/pages/share-data.service.js';
 import axios from 'axios';
+import { reject } from 'lodash';
 declare var Panzoom
 @Component({
   selector: 'app-ivmsplayer',
@@ -158,20 +159,27 @@ export class IvmsplayerComponent implements OnInit {
     this.config.isPlayback = false;
   }
   async initializeMjpegStream() {
-    try {
-      // let url = `http://127.0.0.1:1111/send_mjpeg/${this.config.videoID}/@@@${this.config.url}`;
-      if(!this.config.url.startsWith('http://127.0.0.1:1111'))
-      this.config.url = `http://127.0.0.1:1111/send_mjpeg/${this.config.videoID}/@@@${this.config.url}`;
-    
-      console.log('here', this.config.url);
-      await axios.post(this.config.url, {}, { headers: { 'Content-Type': 'text/plain' } });
-      console.log('mjpeg stream is created')
-      this.isMjpegStreamAlive = true;
-      return Promise.resolve(true)
-    } catch (error) {
-      console.log('Fail to init mjpeg stream', error)
-      return Promise.reject(false)
-    }
+    return new Promise((resolve,reject)=>{
+      try {
+        // let url = `http://127.0.0.1:1111/send_mjpeg/${this.config.videoID}/@@@${this.config.url}`;
+        if(!this.config.url.startsWith('http://127.0.0.1:1111'))
+        this.config.url = `http://127.0.0.1:1111/send_mjpeg/${this.config.videoID}/@@@${this.config.url}`;
+      
+        console.log('here', this.config.url);
+        axios.post(this.config.url, {}, { headers: { 'Content-Type': 'text/plain' } });
+  
+        setTimeout(() => {
+          console.log('mjpeg stream is created')
+          this.isMjpegStreamAlive = true;
+          resolve(true)
+        }, 3000);
+  
+      } catch (error) {
+        console.log('Fail to init mjpeg stream', error)
+        reject(false)
+      }
+    })
+
   }
   canvasOnMouseDown(e) {
     console.log('Trang thai player' + this.isTranscoderPlaying, 'Trang thai mjpeg' + this.isMjpegStreamAlive, 'Danh sách hiện tại' + this.chkItemOfArrNull(this.currentRecList) )
