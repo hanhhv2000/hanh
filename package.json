@@ -72,6 +72,7 @@
     "split.js": "^1.6.5",
     "stream": "0.0.2",
     "tslib": "^2.3.1",
+    "webchimera.js": "^0.2.7",
     "xlsx": "^0.16.9",
     "zone.js": "^0.11.4"
   },

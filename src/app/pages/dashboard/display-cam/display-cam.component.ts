@@ -207,8 +207,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.stopTimer();
     }
     this.box = this.grdCam.first.nativeElement;
-
-
   }
   refreshFullScreen() {
     this.subscription = this.ser.subscribe('fullScreen', d => {
@@ -906,7 +904,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     favlist.rows = this.ser.currentPlayingPreset.rows;
     this.ser.transferData('UpdateFavoriteLayout', favlist);
   }
-
 
   inputConfigCamera(item, optionsCam, s: any) {
     console.log('item:----', item.enabled_ptz);

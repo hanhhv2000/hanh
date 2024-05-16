@@ -1,6 +1,6 @@
 /// <reference types="@types/dom-mediacapture-record" />
 
-import { Component, ElementRef, Input, OnInit, NgZone, Output, EventEmitter, SimpleChanges } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, NgZone, Output, EventEmitter, SimpleChanges, ViewChildren, QueryList } from '@angular/core';
 import * as moment from 'moment';
 import fixWebmDuration from "fix-webm-duration";
 declare var Hls: any;
@@ -20,6 +20,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   @Output('fullScreen') fullScreen = new EventEmitter<any>();
   @Output('dichVu') dichVu = new EventEmitter<any>();
   @Output('stream') stream = new EventEmitter<any>();
+  @ViewChildren('divPtz', { read: ElementRef }) divPtzChildren!: QueryList<ElementRef>;
   @Input() arrSub: any = [];
   @Input() config: {
     url: string,
@@ -149,7 +150,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   private stepPanTilt: number = 0.015;
 
   constructor(public appConfig: AppConfigService, private el: ElementRef, private zone: NgZone
-    , public host: ElementRef<HTMLElement>, private ser: ShareDataService, private api: ApiService) {
+    , public host: ElementRef<HTMLElement>, private ser: ShareDataService, private api: ApiService,) {
   }
 
   refreshPlayer() {
@@ -445,7 +446,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       opacity: 0.5;
       border-radius: 50%;
       height:100%;
-      width:35%;
+      width:20%;
     }
     .${this.config.videoID}-ptz-controls-left-top {      
       height:30%;
@@ -508,11 +509,11 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       opacity: 0.5;
       border-radius: 5%;
       height:30%;
-      width:10%;
+      width:5%;
+      margin: 50px 25px 25px 80px;
     }
     .${this.config.videoID}-ptz-controls-right-top {      
       height:20%;
-      width: 30%;
       display:flex;      
     }
     .${this.config.videoID}-ptz-controls-right-bottom {      
@@ -531,8 +532,9 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     .${this.config.videoID}-ptz-controls-right-top>img {      
       width: 20px;
       height: 20px;  
-      margin:auto;
+      margin-top: 10px;
       cursor: pointer;
+
      }
      .${this.config.videoID}-ptz-controls-right-top>img:active {      
       width: 23px;
@@ -920,7 +922,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         this.currentRecList[i] = null;
       }
     }
-    // console.log(this.currentRecList)
+
   }
 
   //PLAYER FUNCTIONS
@@ -1477,7 +1479,9 @@ export class IvmsplayerVideoJSComponent implements OnInit {
 
   }
   togglePTZMode() {
-    console.log('Clicked PTZ', this.isPTZShown)
+
+    console.log('Clicked PTZ', this.isPTZShown);
+
     if (this.isPTZShown) {
       this.isPTZShown = false;
       this.ptzControlGroup.style.visibility = "hidden";
@@ -1485,6 +1489,8 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     else {
       this.isPTZShown = true;
       this.ptzControlGroup.style.visibility = "visible";
+      const divPtz = this.divPtzChildren.first.nativeElement;
+      console.log('divPtz', divPtz);
     }
   }
   onDownloadVideo() {
@@ -1829,92 +1835,32 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   getMoveUpPtz() {
     // console.log('Up');
     if (this.getTestConnect()) {
-      return new Promise(async resolve => {
-        try {
-          const res = await this.api.getStatusPtz(this.addPtz, this.userPtz, this.passPtz, this.portPtz.toString());
-          if (res.code == 1) {
-            let t = res.data.ptzstatus.position
-            this.xPtz = 0;
-            this.yPtz = this.stepPanTilt;
-            this.zPtz = 0;
-            setTimeout(() => {
-              this.move(this.xPtz, this.yPtz, this.zPtz);
-            }, 500);
+      this.move(0, this.stepPanTilt, 0);
+    } else
+      this.ser.showWarn('lỗi, camera không xoay lên được');
 
-          }
-        }
-        catch (err) {
-          this.ser.showError('lỗi, không xoay lên được');
-          resolve(true);
-        }
-      })
-    }
   }
   getMoveLeftPtz() {
-    // console.log('Left')
     if (this.getTestConnect()) {
-      return new Promise(async resolve => {
-        try {
-          const res = await this.api.getStatusPtz(this.addPtz, this.userPtz, this.passPtz, this.portPtz.toString());
-          if (res.code == 1) {
-            this.xPtz = -this.stepPanTilt;
-            this.yPtz = 0;
-            this.zPtz = 0;
-            setTimeout(() => {
-              this.move(this.xPtz, this.yPtz, this.zPtz);
-            }, 500);
-          }
-        }
-        catch (err) {
-          this.ser.showError('lỗi, không xoay trái được');
-          resolve(true);
-        }
-      });
+      this.move(-this.stepPanTilt, 0, 0);
+    } else
+      this.ser.showWarn('lỗi, camera không xoay trái được');
 
-    }
   }
   getMoveRightPtz() {
     if (this.getTestConnect()) {
-      return new Promise(async resolve => {
-        try {
-          const res = await this.api.getStatusPtz(this.addPtz, this.userPtz, this.passPtz, this.portPtz.toString());
-          if (res.code == 1) {
-            this.xPtz = this.stepPanTilt;
-            this.yPtz = 0;
-            this.zPtz = 0;
-            setTimeout(() => {
-              this.move(this.xPtz, this.yPtz, this.zPtz);
-            }, 500);
-          }
-        }
-        catch (err) {
-          this.ser.showError('lỗi, không xoay phải được');
-          resolve(true);
-        }
-      });
-    }
+      this.move(this.stepPanTilt, 0, 0);
+    } else
+      this.ser.showWarn('lỗi, camera không xoay phải được');
+
   }
   getMoveDownPtz() {
     // console.log('Down');
     if (this.getTestConnect()) {
-      return new Promise(async resolve => {
-        try {
-          const res = await this.api.getStatusPtz(this.addPtz, this.userPtz, this.passPtz, this.portPtz.toString());
-          if (res.code == 1) {
-            this.xPtz = 0;
-            this.yPtz = -this.stepPanTilt;
-            this.zPtz = 0;
-            setTimeout(() => {
-              this.move(this.xPtz, this.yPtz, this.zPtz);
-            }, 500);
-          }
-        }
-        catch (err) {
-          this.ser.showError('lỗi, không xoay xuống được');
-          resolve(true);
-        }
-      });
-    }
+      this.move(0, -this.stepPanTilt, 0);
+    } else
+      this.ser.showWarn('lỗi, camera không xoay xuống được');
+
   }
   async getMoveHomePtz() {
     // console.log('Home')
@@ -1929,46 +1875,9 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   }
   async getZoomIn() {
     if (this.getTestConnect()) {
-      return new Promise(async resolve => {
-        try {
-          const res = await this.api.getStatusPtz(this.addPtz, this.userPtz, this.passPtz, this.portPtz.toString());
-          if (res.code == 1) {
-            this.xPtz = 0;
-            this.yPtz = 0;
-            this.zPtz = 0.1;
-            setTimeout(() => {
-              this.move(this.xPtz, this.yPtz, this.zPtz);
-            }, 500);
-          }
-        }
-        catch (err) {
-          this.ser.showError('lỗi, không xoay xuống được');
-          resolve(true);
-        }
-      });
-    }
+      this.move(0, 0, 0.1);
+    } else
+      this.ser.showWarn('lỗi, không phóng lớn được');
   }
-  getZoomOut() {
-    console.log('zoomout')
-    if (this.getTestConnect()) {
-      return new Promise(async resolve => {
-        try {
-          const res = await this.api.getStatusPtz(this.addPtz, this.userPtz, this.passPtz, this.portPtz.toString());
 
-          if (res.code == 1) {
-            this.xPtz = 0;
-            this.yPtz = 0;
-            this.zPtz = 0;
-            setTimeout(() => {
-              this.move(this.xPtz, this.yPtz, this.zPtz);
-            }, 500);
-          }
-        }
-        catch (err) {
-          this.ser.showError('lỗi, không xoay xuống được');
-          resolve(true);
-        }
-      });
-    }
-  }
 }
