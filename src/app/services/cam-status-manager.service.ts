@@ -20,16 +20,26 @@ export class CamStatusManagerService {
 
   startSocket(token) {
     let self = this;
-    window.socket_worker.postMessage({
-      'action': 'socketURL',
-      'url': this.appConfigServ.cameraStatusWsEndpoint
-    })
-    setTimeout(() => {
-      window.socket_worker.postMessage({
-        'action': 'startSocket',
-        'token': token
-      })
-    }, 1000);
+    console.log(this.appConfigServ.cameraStatusWsEndpoint)
+    this.appConfigServ.cameraStatusWsEndpoint.forEach(url => {
+      setTimeout(() => {
+        window.socket_worker.postMessage({
+          'action': 'startSocket',
+          'token': token,
+          'url':url
+        })
+      }, 1000);
+    });
+    // window.socket_worker.postMessage({
+    //   'action': 'socketURL',
+    //   'url': this.appConfigServ.cameraStatusWsEndpoint
+    // })
+    // setTimeout(() => {
+    //   window.socket_worker.postMessage({
+    //     'action': 'startSocket',
+    //     'token': token
+    //   })
+    // }, 1000);
     window.socket_worker.onmessage = function (event) {
       console.log('socket msg', event.data)
       switch (event.data.action) {
