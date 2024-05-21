@@ -8,6 +8,7 @@ import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 import { AuthService } from 'src/app/services/auth.service';
 import { XacnhanComponent } from '../modal/xacnhan/xacnhan.component';
+import { GeneralService } from 'app/services/general.service';
 //declare var loadSFdata: Function;
 @Component({
   selector: 'app-header',
@@ -25,7 +26,8 @@ export class HeaderComponent implements OnInit {
     private router: Router,
     private api: ApiService,
     private auth: AuthService,
-    private ser: ShareDataService
+    private ser: ShareDataService,
+    public general: GeneralService
   ) { }
 
   ngOnInit() {

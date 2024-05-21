@@ -5,6 +5,7 @@ import { Observable } from 'rxjs';
 import { AuthService } from './auth.service';
 import { ShareDataService } from '../pages/share-data.service';
 import { AppConfigService } from './app-config.service';
+import { GeneralService } from './general.service';
 
 @Injectable({
   providedIn: 'root'
@@ -15,7 +16,8 @@ export class RouteGuardService implements CanActivate {
     private auth: AuthService,
     private router: Router,
     private ser: ShareDataService,
-    private appConfig: AppConfigService
+    private appConfig: AppConfigService,
+    private general: GeneralService
   ) { }
 
   canActivate(
@@ -39,14 +41,19 @@ export class RouteGuardService implements CanActivate {
     else {
       try {
         console.log(this.auth.userInfo.userData)
-        if (!route.data.link.includes('change-password') && this.appConfig.isCheckFirstTimeChangePass) {
-          if ((this.auth.userInfo.userData?.changedPasswordFirstTime == null) ||
-            (this.auth.userInfo.userData?.changedPasswordFirstTime != null && !this.auth.userInfo.userData?.changedPasswordFirstTime)) {
-            //kiem tra xem da doi tk lan dau hay chua
-            this.router.navigate(['/dashboard/quantri/change-password']);
-            console.log('Chưa đổi pass lần đầu')
+        if (route.data.link != null || route.data.link != undefined) {
+          if (!route.data.link.includes('change-password') && this.appConfig.isCheckFirstTimeChangePass) {
+            if ((this.auth.userInfo.userData?.changedPasswordFirstTime == null) ||
+              (this.auth.userInfo.userData?.changedPasswordFirstTime != null && !this.auth.userInfo.userData?.changedPasswordFirstTime)) {
+              //kiem tra xem da doi tk lan dau hay chua
+              this.router.navigate(['/dashboard/quantri/change-password']);
+              console.log('Chưa đổi pass lần đầu')
+            }
+          } else {
+            return this.general.checkIfHasMenuAccess(route.data.link);
           }
         }
+
       } catch (error) {
         console.log(error)
       }

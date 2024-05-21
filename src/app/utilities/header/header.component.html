@@ -8,7 +8,8 @@
   </div>
   <div class="header-nav">
     <!-- <cds-icon shape="atom" size="xs" solid direction="left"></cds-icon> -->
-    <a routerLink="/dashboard/display-cam" class="nav-link nav-text" routerLinkActive="active">
+    <a *ngIf="general.checkIfHasMenuAccess('/dashboard/display-cam')" routerLink="/dashboard/display-cam"
+      class="nav-link nav-text" routerLinkActive="active">
       <clr-icon shape="tablet" class="is-solid" style="color: #3ef456;"></clr-icon>
       <!-- <clr-icon shape="tablet" class="is-solid is-warning" *ngIf="!active"></clr-icon> -->
       <span style="float:right ; margin-left: 15px;">

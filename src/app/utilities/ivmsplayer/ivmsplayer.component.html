@@ -92,30 +92,33 @@ height:100%; z-index:90" (mousedown)="canvasOnMouseDown($event)" (mouseup)="canv
 
 
     <section [hidden]="!config.isPTZ">
-      <div hidden [class]="config.videoID + '-ptz-controls'">
+      <div [class]="config.videoID + '-ptz-controls'" #divPtz>
         <div [class]="config.videoID + '-ptz-controls-left'">
-          <div [class]="config.videoID + '-ptz-controls-left-top'">
-            <img src="../../../assets/imgs/arrowup.png" (error)="changeImgSource($event, 'assets/imgs/arrowup.png')" />
+          <div [class]="config.videoID + '-ptz-controls-left-top'" title="Chỉnh lên">
+            <img src="../../../assets/imgs/arrowup.png" (error)="changeImgSource($event, 'assets/imgs/arrowup.png')"
+              (click)="getMoveUpPtz()" />
           </div>
           <div [class]="config.videoID + '-ptz-controls-left-middle'">
-            <img src="../../../assets/imgs/arrowleft.png"
-              (error)="changeImgSource($event, 'assets/imgs/arrowleft.png')" />
-            <img src="../../../assets/imgs/arrowhome.png"
-              (error)="changeImgSource($event, 'assets/imgs/arrowhome.png')" />
+            <img src="../../../assets/imgs/arrowleft.png" (error)="changeImgSource($event, 'assets/imgs/arrowleft.png')"
+              (click)="getMoveLeftPtz()" title="Chỉnh trái" />
+            <img src="../../../assets/imgs/arrowhome.png" (error)="changeImgSource($event, 'assets/imgs/arrowhome.png')"
+              (click)="getMoveHomePtz()" title="Chỉnh về ban đầu" />
             <img src="../../../assets/imgs/arrowright.png"
-              (error)="changeImgSource($event, 'assets/imgs/arrowright.png')" />
+              (error)="changeImgSource($event, 'assets/imgs/arrowright.png')" (click)="getMoveRightPtz()"
+              title="Chỉnh phải" />
           </div>
           <div [class]="config.videoID + '-ptz-controls-left-bottom'">
-            <img src="../../../assets/imgs/arrowdown.png"
-              (error)="changeImgSource($event, 'assets/imgs/arrowdown.png')" />
+            <img src="../../../assets/imgs/arrowdown.png" (error)="changeImgSource($event, 'assets/imgs/arrowdown.png')"
+              (click)="getMoveDownPtz()" title="Chỉnh xuống" />
           </div>
         </div>
         <div [class]="config.videoID + '-ptz-controls-right'">
           <div [class]="config.videoID + '-ptz-controls-right-top'">
-            <img src="../../../assets/imgs/zoomin.png" (error)="changeImgSource($event, 'assets/imgs/zoomin.png')" />
-            <img src="../../../assets/imgs/zoomout.png" (error)="changeImgSource($event, 'assets/imgs/zoomout.png')" />
+            <img src="../../../assets/imgs/zoomin.png" (error)="changeImgSource($event, 'assets/imgs/zoomin.png')"
+              (click)="getZoomIn();" title="Phóng to" />
+            <!-- <img src="../../../assets/imgs/zoomout.png" (error)="changeImgSource($event, 'assets/imgs/zoomout.png')" /> -->
           </div>
-          <div [class]="config.videoID + '-ptz-controls-right-bottom'">
+          <!-- <div [class]="config.videoID + '-ptz-controls-right-bottom'">
             <div><input type="radio" id="age1" name="age" value="30">
               <label for="age1">Slow</label>
               <input checked="checked" type="radio" id="age2" name="age" value="60">
@@ -123,7 +126,7 @@ height:100%; z-index:90" (mousedown)="canvasOnMouseDown($event)" (mouseup)="canv
               <input type="radio" id="age3" name="age" value="100">
               <label for="age3">Fast</label>
             </div>
-          </div>
+          </div> -->
         </div>
       </div>
     </section>

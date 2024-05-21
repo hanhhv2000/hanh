@@ -201,7 +201,7 @@ export class ApiService {
       },
       timeout: DEFAULT_REQUEST_TIMEOUT,
     });
-   
+
     //console.log('aa',this.axiosCaller)
   }
 
@@ -628,7 +628,7 @@ export class ApiService {
   public async deleteTuyenDuong(
     road: any
   ) {
-    const url = await this.generateUrlWithParams(this.roadUrls.commonById,road.id);
+    const url = await this.generateUrlWithParams(this.roadUrls.commonById, road.id);
     const result = await this.delete(url);
     return result.data;
   }
@@ -638,7 +638,7 @@ export class ApiService {
   ) {
 
 
-    console.log('addTuyenDuong ',data);
+    console.log('addTuyenDuong ', data);
     const result = await this.post(this.roadUrls.common, data);
 
     return result.data;
@@ -766,13 +766,18 @@ export class ApiService {
     port: string,
     x: number,
     y: number,
-    zoom: number
+    zoom: number,
+    isAbsolute: boolean
   ) {
     const data = {
       hostname,
       username,
       password,
-      port, x, y, zoom
+      port,
+      x,
+      y,
+      zoom,
+      isAbsolute
     };
     const result = await this.post(this.ptzUrls.movePtz, data);
     return result.data;
@@ -782,7 +787,6 @@ export class ApiService {
     username: string,
     password: string,
     port: string,
-
   ) {
     const data = {
       hostname,
@@ -1410,7 +1414,7 @@ export class ApiService {
     workbook.modified = new Date();
     const worksheet = workbook.addWorksheet(sheetName);
 
-    
+
 
 
 
@@ -1423,7 +1427,7 @@ export class ApiService {
     worksheet.getCell('A1').alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
     worksheet.getCell('A1').font = { size: 15, bold: true };
 
-   
+
     const headerRow = worksheet.addRow(header);
     // const subheaderRow = worksheet.addRow(subheader);
 
@@ -1485,7 +1489,7 @@ export class ApiService {
       }
     });
 
-    
+
 
     // Save Excel File
     workbook.xlsx.writeBuffer().then((data: ArrayBuffer) => {
