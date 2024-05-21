@@ -15,13 +15,15 @@ export class RouteGuardService implements CanActivate {
     private auth: AuthService,
     private router: Router,
     private ser: ShareDataService,
-    private appConfig:AppConfigService
+    private appConfig: AppConfigService
   ) { }
 
   canActivate(
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
   ): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
+
+    console.log('Bắt link:', route.data.link)
     //clear current preset data if available
     try {
       if (route.data.link.includes('display-cam'))
@@ -37,15 +39,14 @@ export class RouteGuardService implements CanActivate {
     else {
       try {
         console.log(this.auth.userInfo.userData)
-        if (!route.data.link.includes('change-password') && this.appConfig.isCheckFirstTimeChangePass)
-        {
+        if (!route.data.link.includes('change-password') && this.appConfig.isCheckFirstTimeChangePass) {
           if ((this.auth.userInfo.userData?.changedPasswordFirstTime == null) ||
-          (this.auth.userInfo.userData?.changedPasswordFirstTime != null && !this.auth.userInfo.userData?.changedPasswordFirstTime)) {
-          //kiem tra xem da doi tk lan dau hay chua
-          this.router.navigate(['/dashboard/quantri/change-password']);
-          console.log('Chưa đổi pass lần đầu')
+            (this.auth.userInfo.userData?.changedPasswordFirstTime != null && !this.auth.userInfo.userData?.changedPasswordFirstTime)) {
+            //kiem tra xem da doi tk lan dau hay chua
+            this.router.navigate(['/dashboard/quantri/change-password']);
+            console.log('Chưa đổi pass lần đầu')
+          }
         }
-      }
       } catch (error) {
         console.log(error)
       }

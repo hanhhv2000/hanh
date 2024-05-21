@@ -6,7 +6,7 @@ import { Injectable } from '@angular/core';
 export class AppConfigService {
   apiEndPoint: string;
   ptzWsEndpoint: string;
-  cameraStatusWsEndpoint: string;
+  cameraStatusWsEndpoint: string [];
   enableRestartHlsOnScheduler: boolean;
   appTitle: string;
   customerName: string;

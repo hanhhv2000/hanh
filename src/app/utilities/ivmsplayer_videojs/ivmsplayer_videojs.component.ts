@@ -1,6 +1,6 @@
 /// <reference types="@types/dom-mediacapture-record" />
 
-import { Component, ElementRef, Input, OnInit, NgZone, Output, EventEmitter, SimpleChanges } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, NgZone, Output, EventEmitter, SimpleChanges, ViewChildren, QueryList } from '@angular/core';
 import * as moment from 'moment';
 import fixWebmDuration from "fix-webm-duration";
 declare var Hls: any;
@@ -8,6 +8,7 @@ declare var videojs: any;
 declare var Panzoom
 import { AppConfigService } from '../../services/app-config.service';
 import { ShareDataService } from 'src/app/pages/share-data.service';
+import { ApiService } from 'src/app/services/api.service';
 
 @Component({
   selector: 'app-ivmsplayer-videojs',
@@ -19,6 +20,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   @Output('fullScreen') fullScreen = new EventEmitter<any>();
   @Output('dichVu') dichVu = new EventEmitter<any>();
   @Output('stream') stream = new EventEmitter<any>();
+  @ViewChildren('divPtz', { read: ElementRef }) divPtzChildren!: QueryList<ElementRef>;
   @Input() arrSub: any = [];
   @Input() config: {
     url: string,
@@ -31,7 +33,8 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     isPTZ: boolean,
     codec: string,
     restream: string,
-    cutPicture: boolean
+    cutPicture: boolean,
+    configPtz: any
   };
   // @Input() mode: string;
   // @Input() modeLuong: any;
@@ -54,6 +57,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   private resetBtn
   private recordBtn
   private snapshotBtn
+  private ptzSwitchBtn
   private fullscreenBtn
   private fullscreen = false;
   private progressSlider
@@ -108,7 +112,8 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   private playerStopIntentionally = false
   private windowHasFocus = true
   private controlIconSize = '15px';
-  private isPTZShown = false
+  private controlIconSizeActive = '16px';
+  private isPTZShown = false;
   private isPlayerInitialized = null
   private playtimeNumber = 0;
   private playtimeCounter = null;
@@ -135,9 +140,17 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   private prevWidth = 0;
   private prevHeight = 0;
   public currentRecList = []
+  private addPtz: string;
+  private userPtz: string;
+  private passPtz: string;
+  private portPtz: string;
+  private xPtz: number;
+  private yPtz: number;
+  private zPtz: number;
+  private stepPanTilt: number = 0.015;
 
   constructor(public appConfig: AppConfigService, private el: ElementRef, private zone: NgZone
-    , public host: ElementRef<HTMLElement>, private ser: ShareDataService) {
+    , public host: ElementRef<HTMLElement>, private ser: ShareDataService, private api: ApiService,) {
   }
 
   refreshPlayer() {
@@ -148,6 +161,14 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   }
   ngOnInit(): void {
     this.setDefaultInput();
+    if (this.config.isPTZ) {
+      this.addPtz = this.config.configPtz.address;
+      this.userPtz = this.config.configPtz.user;
+      this.passPtz = this.config.configPtz.pass;
+      this.portPtz = this.config.configPtz.port;
+      // this.isPTZShown = true;
+    }
+
   }
   setDefaultInput() {
     if (this.config.autoPlay == null)
@@ -413,19 +434,19 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       height: 35%;
       box-sizing: border-box;
       background: none;
-      opacity: 0.5;
+      opacity: 0.8;
       display:flex;
       flex-direction: row; 
       justify-content: space-between; 
       visibility: hidden; 
-      z-index:4     
+      z-index:1000     
     }
     .${this.config.videoID}-ptz-controls-left {
       background-color: whitesmoke;
       opacity: 0.5;
       border-radius: 50%;
       height:100%;
-      width:35%;
+      width:20%;
     }
     .${this.config.videoID}-ptz-controls-left-top {      
       height:30%;
@@ -437,6 +458,14 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       height: ${this.controlIconSize};  
       margin:auto;
       cursor: pointer;
+     }
+     .${this.config.videoID}-ptz-controls-left-top>img:active {      
+      width: ${this.controlIconSizeActive};
+      height: ${this.controlIconSizeActive};  
+      margin:auto;
+      cursor: pointer;
+      font-weight:bold;
+      background-color: yellow;
      }
     .${this.config.videoID}-ptz-controls-left-middle {
       height:40%;
@@ -450,6 +479,13 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       margin:auto;
       cursor: pointer;
      }
+     .${this.config.videoID}-ptz-controls-left-middle>img:active {      
+      width: ${this.controlIconSizeActive};
+      height: ${this.controlIconSizeActive};  
+      margin:auto;
+      cursor: pointer;
+      background-color: yellow;
+     }
     .${this.config.videoID}-ptz-controls-left-bottom {
       height:30%;
       width: 100%;
@@ -461,16 +497,23 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       margin:auto;
       cursor: pointer;
      }
+     .${this.config.videoID}-ptz-controls-left-bottom>img:active {      
+      width: ${this.controlIconSizeActive};
+      height: ${this.controlIconSizeActive};
+      margin:auto;
+      cursor: pointer;
+      background-color: yellow;
+     }
     .${this.config.videoID}-ptz-controls-right {
       background-color: whitesmoke;
       opacity: 0.5;
       border-radius: 5%;
-      height:100%;
-      width:35%;
+      height:30%;
+      width:5%;
+      margin: 50px 25px 25px 80px;
     }
     .${this.config.videoID}-ptz-controls-right-top {      
-      height:50%;
-      width: 100%;
+      height:20%;
       display:flex;      
     }
     .${this.config.videoID}-ptz-controls-right-bottom {      
@@ -489,8 +532,16 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     .${this.config.videoID}-ptz-controls-right-top>img {      
       width: 20px;
       height: 20px;  
+      margin-top: 10px;
+      cursor: pointer;
+
+     }
+     .${this.config.videoID}-ptz-controls-right-top>img:active {      
+      width: 23px;
+      height: 23px;  
       margin:auto;
       cursor: pointer;
+      background-color: yellow;
      }
     .${this.config.videoID}-controls {
       padding: 0;
@@ -567,7 +618,10 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       height: ${this.controlIconSize};  
       cursor: pointer; 
       margin-right:15px;
-    }
+      display: flex;
+      justify-content: center;
+      
+     }
     .${this.config.videoID}-snapshot-btn
     {
       width: ${this.controlIconSize};
@@ -690,7 +744,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       display: flex;
       justify-content: center;
       cursor: pointer;
-      padding-bottom: 5px;
+      padding-bottom: 0px;
       height:${this.controlIconSize};
       width:${this.controlIconSize};
     }
@@ -823,6 +877,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     this.recordBtn = document.querySelector(`.${this.config.videoID}-record-btn`);
     this.snapshotBtn = document.querySelector(`.${this.config.videoID}-snapshot-btn`);
     this.fullscreenBtn = document.querySelector(`.${this.config.videoID}-fullscreen`);
+    this.ptzSwitchBtn = document.querySelector(`.${this.config.videoID}-ptzSwitchBtn`);
     if (this.config.isPTZ) {
       this.ptzControlGroup = document.querySelector(`.${this.config.videoID}-ptz-controls`);
       this.ptzControlGroupLeft = document.querySelector(`.${this.config.videoID}-ptz-controls-left`);
@@ -867,7 +922,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         this.currentRecList[i] = null;
       }
     }
-    // console.log(this.currentRecList)
+
   }
 
   //PLAYER FUNCTIONS
@@ -1386,6 +1441,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   }
 
   changeImgSource(event, newSrc) {
+    // console.log(event, newSrc);
     event.target.src = newSrc;
   }
   changeStatusIconColor(status) {
@@ -1423,7 +1479,9 @@ export class IvmsplayerVideoJSComponent implements OnInit {
 
   }
   togglePTZMode() {
-    console.log('Clicked PTZ', this.isPTZShown)
+
+    console.log('Clicked PTZ', this.isPTZShown);
+
     if (this.isPTZShown) {
       this.isPTZShown = false;
       this.ptzControlGroup.style.visibility = "hidden";
@@ -1431,6 +1489,8 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     else {
       this.isPTZShown = true;
       this.ptzControlGroup.style.visibility = "visible";
+      const divPtz = this.divPtzChildren.first.nativeElement;
+      console.log('divPtz', divPtz);
     }
   }
   onDownloadVideo() {
@@ -1761,4 +1821,63 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     }
     // return this.statusModel;
   }
+
+  async getTestConnect() {
+    const res = await this.api.getTest_Connection(this.addPtz, this.userPtz, this.passPtz, this.portPtz.toString());
+    // console.log('r', res)
+    if (res.code == 1) {
+      return true
+    }
+    else
+      return false;
+  }
+
+  getMoveUpPtz() {
+    // console.log('Up');
+    if (this.getTestConnect()) {
+      this.move(0, this.stepPanTilt, 0);
+    } else
+      this.ser.showWarn('lỗi, camera không xoay lên được');
+
+  }
+  getMoveLeftPtz() {
+    if (this.getTestConnect()) {
+      this.move(-this.stepPanTilt, 0, 0);
+    } else
+      this.ser.showWarn('lỗi, camera không xoay trái được');
+
+  }
+  getMoveRightPtz() {
+    if (this.getTestConnect()) {
+      this.move(this.stepPanTilt, 0, 0);
+    } else
+      this.ser.showWarn('lỗi, camera không xoay phải được');
+
+  }
+  getMoveDownPtz() {
+    // console.log('Down');
+    if (this.getTestConnect()) {
+      this.move(0, -this.stepPanTilt, 0);
+    } else
+      this.ser.showWarn('lỗi, camera không xoay xuống được');
+
+  }
+  async getMoveHomePtz() {
+    // console.log('Home')
+    const res = await this.api.getMoveHomePtz(this.addPtz, this.userPtz, this.passPtz, this.portPtz.toString());
+    if (res.code !== 1)
+      this.ser.showWarn('camera không xoay được! Vui lòng kiểm tra chương trình!');
+  }
+  async move(x: number, y: number, z: number) {
+    const res = await this.api.getMovePtz(this.addPtz, this.userPtz, this.passPtz, this.portPtz.toString(), x, y, z);
+    if (res.code !== 1)
+      this.ser.showWarn('camera không xoay được! Vui lòng kiểm tra chương trình!')
+  }
+  async getZoomIn() {
+    if (this.getTestConnect()) {
+      this.move(0, 0, 0.1);
+    } else
+      this.ser.showWarn('lỗi, không phóng lớn được');
+  }
+
 }
