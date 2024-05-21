@@ -97,7 +97,7 @@
     </ng-container>
 
     <section [hidden]="!config.isPTZ">
-      <div [class]="config.videoID + '-ptz-controls'">
+      <div [class]="config.videoID + '-ptz-controls'" #divPtz>
         <div [class]="config.videoID + '-ptz-controls-left'">
           <div [class]="config.videoID + '-ptz-controls-left-top'" title="Chỉnh lên">
             <img src="../../../assets/imgs/arrowup.png" (error)="changeImgSource($event, 'assets/imgs/arrowup.png')"
