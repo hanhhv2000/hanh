@@ -19,7 +19,7 @@ export class GeneralService {
   }
 
   checkIfUserHasRightToThisRoute(routeToCheck) {
-    console.log(routeToCheck)
+    // console.log(routeToCheck)
     return true;
   }
 
@@ -32,11 +32,11 @@ export class GeneralService {
 
   checkIfHasMenuAccess(path) {
     let menuList = this.auth.userRoles.filter(e => e.assetType == 'menu');
-    console.log('menu', menuList);
+    // console.log('menu', menuList);
     let check = false;
     menuList.forEach(menu => {
       if (menu.api === path)
-        check = true
+        check = true;
     });
     // console.log('Quyền Menu: ' + path + " " + check)
     return check;

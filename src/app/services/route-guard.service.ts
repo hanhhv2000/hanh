@@ -30,7 +30,8 @@ export class RouteGuardService implements CanActivate {
     try {
       if (route.data.link.includes('display-cam'))
         this.ser.currentPlayingPreset = null;
-      console.log(route.data)
+      // console.log(route.data);
+
     } catch (error) {
 
     }
@@ -40,7 +41,7 @@ export class RouteGuardService implements CanActivate {
     }
     else {
       try {
-        console.log(this.auth.userInfo.userData)
+        //  console.log(this.auth.userInfo.userData)
         if (route.data.link != null || route.data.link != undefined) {
           if (!route.data.link.includes('change-password') && this.appConfig.isCheckFirstTimeChangePass) {
             if ((this.auth.userInfo.userData?.changedPasswordFirstTime == null) ||

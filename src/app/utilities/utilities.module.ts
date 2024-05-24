@@ -17,7 +17,7 @@ import "@cds/core/icon/register.js"
 // import '@cds/core/icon/register.js';
 import {
   ClarityIcons, homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, replayOneIcon,
-  userIcon, boltIcon, sadFaceIcon, bugIcon, shieldIcon, certificateIcon, folderIcon, starIcon,
+  userIcon, boltIcon, sadFaceIcon, bugIcon, shieldIcon, certificateIcon, folderIcon, starIcon, angleIcon,
   mapIcon, lineChartIcon, dashboardIcon, fileIcon, rewindIcon, plusCircleIcon, videoCameraIcon, applicationIcon,
   plusIcon, recycleIcon, vmwAppIcon, playIcon, storageIcon, warningStandardIcon, noteIcon, trashIcon,
   cogIcon, gridViewIcon, objectsIcon, wrenchIcon, atomIcon, inboxIcon, timesCircleIcon, pauseIcon, shuffleIcon, stopIcon, stepForwardIcon,
@@ -53,7 +53,7 @@ import { ChitietComponent } from './modal/luong/chitiet/chitiet.component';
 // import { BrowserModule } from '@angular/platform-browser';
 
 
-ClarityIcons.addIcons(homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, userIcon, boltIcon, replayOneIcon,
+ClarityIcons.addIcons(homeIcon, angleIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, userIcon, boltIcon, replayOneIcon,
   fileIcon, rewindIcon, plusCircleIcon, videoCameraIcon, plusIcon, vmwAppIcon, playIcon, storageIcon, starIcon,
   sadFaceIcon, shieldIcon, certificateIcon, bugIcon, folderIcon, mapIcon, warningStandardIcon, noteIcon, trashIcon,
   lineChartIcon, cogIcon, gridViewIcon, objectsIcon, wrenchIcon, recycleIcon, atomIcon, resizeIcon, shrinkIcon, applicationIcon,

@@ -16,26 +16,30 @@
         Trực tiếp
       </span>
     </a>
-    <a routerLink="/dashboard/playback" class="nav-link nav-text" routerLinkActive="active">
+    <a *ngIf="general.checkIfHasMenuAccess('/dashboard/playback')" routerLink="/dashboard/playback"
+      class="nav-link nav-text" routerLinkActive="active">
       <clr-icon shape="play" class="is-solid" style="color: #3ef456;"></clr-icon>
       <span style="float:right ; margin-left: 15px;">
         Phát lại
       </span>
     </a>
-    <a routerLink="/dashboard/cut-pictures" class="nav-link nav-text" routerLinkActive="active">
+    <a *ngIf="general.checkIfHasMenuAccess('/dashboard/cut-pictures')" routerLink="/dashboard/cut-pictures"
+      class="nav-link nav-text" routerLinkActive="active">
       <!-- <clr-icon shape="asterisk" class="is-solid" style="color: #3ef456;"></clr-icon> -->
       <clr-icon shape="video-gallery" class="is-solid" style="color: #3ef456;"></clr-icon>
       <span style="float:right ; margin-left: 15px;">&nbsp;&nbsp;
         Tạo nhiều video
       </span>
     </a>
-    <a routerLink="/dashboard/bando" class="nav-link nav-text" routerLinkActive="active">
+    <a *ngIf="general.checkIfHasMenuAccess('/dashboard/bando')" routerLink="/dashboard/bando" class="nav-link nav-text"
+      routerLinkActive="active">
       <clr-icon shape="world" class="has-badge is-solid" style="color: #3ef456;"></clr-icon>&nbsp;&nbsp;
       <span style="float:right ; margin-left: 15px;">
         Bản đồ
       </span>
     </a>
-    <a routerLink="/dashboard/quantri/donvi" class="nav-link nav-text" routerLinkActive="active">
+    <a *ngIf="general.checkIfHasMenuAccess('/dashboard/quantri/donvi')" routerLink="/dashboard/quantri/donvi"
+      class="nav-link nav-text" routerLinkActive="active">
       <clr-icon shape="administrator" class="is-solid" style="color: #3ef456;"></clr-icon>
       <span style="float:right ; margin-left: 15px;">
         Quản trị

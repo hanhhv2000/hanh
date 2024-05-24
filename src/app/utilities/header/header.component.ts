@@ -32,10 +32,7 @@ export class HeaderComponent implements OnInit {
 
   ngOnInit() {
     this.username = this.auth.userInfo.userId;
-    //console.log(this.attShape)
-    //let ele =el.
     this.subscription = this.ser.subscribe('onToggleResize', d => {
-      //   console.log(d);
       if (!d) {
         this.ontoggleResize();
       }

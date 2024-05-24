@@ -78,8 +78,8 @@ export class CapnhatVaitroComponent implements OnInit {
   }
   async setData() {
     let res: any;
-    let ma = this.vaitroForm.controls.maVaitro.value.toString().replaceAll(' ', '');
-    console.log(ma)
+    let ma = this.ser.replaceSpace(this.vaitroForm.controls.maVaitro.value.toString());//.replaceAll(' ', '');
+    // console.log(ma)
     let ten = this.vaitroForm.controls.tenVaitro.value.toString().trimEnd().trimStart();
     let selected_Per: any = [];
 
@@ -97,6 +97,7 @@ export class CapnhatVaitroComponent implements OnInit {
           selected_Per.push(d.permissionId);
         });
       }
+      console.log('s', selected_Per)
       try {
         if (this.title == 'Thêm mới vai trò') {
           res = await this.api.createRole(ma, ten, true, selected_Per, true);
@@ -113,6 +114,7 @@ export class CapnhatVaitroComponent implements OnInit {
           }
         } else {
           res = await this.api.createRole(ma, ten, true, selected_Per, false);
+          console.log(res)
           if (res.code === 1) {
             this.ser.showSuccess('Cập nhật thành công!');
             this._clrDialogService.close({ data: true });

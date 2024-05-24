@@ -1,4 +1,4 @@
-<clr-modal [clrModalOpen]="true" [clrModalSize]="'lg'">
+<clr-modal [clrModalOpen]="modal" [clrModalSize]="'lg'">
     <div class="modal-title">
         <span class="chu">
             <cds-icon shape="grid-view" size="sm" status="info"></cds-icon>&nbsp;{{title}}
@@ -9,7 +9,8 @@
     </div>
     <div class="modal-footer">
         <button type="button" class="btn btn-info btn-lg" [clrDialogClose]="'thisIsTheResult'">
-            <cds-icon shape="times-circle" status="info"></cds-icon>&nbsp;Đóng
+            <clr-icon shape="times-circle" class="is-info"></clr-icon>&nbsp;Đóng
         </button>
+
     </div>
 </clr-modal>

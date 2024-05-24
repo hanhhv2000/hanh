@@ -71,7 +71,7 @@ type ServiceName = 'hls' | 'ptz' | 'recording' | 'mjpeg' | 'rtsp' | 'ws';
 export class CameraTreeListComponent implements OnDestroy, OnInit {
   @ViewChildren('clrBtnGroup', { read: ElementRef }) clrBtnGroup!: QueryList<ElementRef>;
   @Input() height: number;
-  live: boolean = true;
+  @Input() live: boolean;
 
   cameraGroups: any = [];
   cameraModalVisible = false;
@@ -110,6 +110,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   displayCam: boolean = false;
   currentLive: boolean;
   changeDetected: boolean = false;
+  dup: boolean = false;
 
 
   constructor(
@@ -238,13 +239,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     this.subscription = this.ser.subscribe('playersStatus', d => {
       this.cameraOnboard = d;
     })
-    this.subscription = this.ser.subscribe('Live', d => {
-      this.live = d;
-      // console.log('Live', d)
-      setTimeout(() => {
-        this.getCamToState(this.cameraGroups, this.live)
-      }, 200);
-    })
+
     this.subscription = this.ser.subscribe('Playback', d => {
       this.live = !d;
       // console.log('Playback', !d)
@@ -335,7 +330,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   async getMeta() {
     try {
       const res = await this.api.getAllMeta();
-      // console.log('meta',res)
+      console.log('meta', res)
       this.meta = res.data;
       let tam = []
       this.meta.forEach(d => {
@@ -1037,5 +1032,25 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       this.ser.showInfo('Luồng ' + el.cameraId + ' đã ngừng kích hoạt rồi!');
     }
   }
-  // }
+  ngOnChanges(changes: SimpleChanges) {
+    for (const propName in changes) {
+      if (changes.hasOwnProperty(propName)) {
+        if (propName == 'live') {
+          setTimeout(() => {
+            console.log('propName', propName, changes[propName].currentValue);
+            this.getCamToState(this.cameraGroups, this.live)
+          }, 300);
+          this.dup = false;
+        }
+        // if (propName == 'playback') {
+        //   this.dup = true;
+        // }
+
+
+        console.log(propName);
+      }
+
+
+    }
+  }
 }

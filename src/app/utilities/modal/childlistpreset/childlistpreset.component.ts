@@ -1,5 +1,5 @@
 //import { assertNotNull } from '@angular/compiler/src/output/output_ast';
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@angular/core';
 import { share_layoutConfigCam } from 'src/app/pages/share-data';
 import { ApiService } from 'src/app/services/api.service';
 import { AuthService } from 'src/app/services/auth.service';
@@ -30,8 +30,8 @@ export class ChildlistpresetComponent implements OnInit {
   async refreshFavorite() {
     this.username = [];
     const res = await this.api.getAllFavorites();
-
-    if (res['data'] !== undefined) {
+    console.log(res);
+    if (res.data !== undefined) {
       for (let i = 0; i < res['data'].length; i++) {
         let tam = new share_layoutConfigCam();
         tam.Id = res['data'][i].favoriteId;
@@ -43,14 +43,11 @@ export class ChildlistpresetComponent implements OnInit {
         this.username.push(tam);
       }
       this.username.sort((a, b) => (a.Name > b.Name) ? 1 : ((b.Name > a.Name) ? -1 : 0));
-      // console.log(this.username.sort());
-      // setTimeout(() => {
-      //   this.refreshbutton();
-      // }, 300);
+
     }
 
-    //  console.log(this.item['data'].favoriteList);
-    if (this.item['data'].length !== 0) {
+    console.log('item', this.item);
+    if (this.item !== '') {
       let tam = this.item['data'].favoriteList;
       this.username.forEach((el, idx) => {
         //   console.log(el);
@@ -84,6 +81,21 @@ export class ChildlistpresetComponent implements OnInit {
     });
     //  console.log(this.presetId);
     this.messageChanged.next(this.presetId);
+  }
+  ngOnChanges(changes: SimpleChanges) {
+    for (const propName in changes) {
+      if (changes.hasOwnProperty(propName)) {
+        if (propName == 'item' && changes[propName].currentValue) {
+          // setTimeout(() => {
+          console.log('propName', changes[propName].currentValue);
+          //   this.getCamToState(this.cameraGroups, this.live)
+          // }, 300);
+        }
+
+
+        // console.log(propName);
+      }
+    }
   }
 
 }

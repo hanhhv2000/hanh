@@ -33,6 +33,17 @@ export class ListpresetComponent implements OnInit {
   min: number = 5
   subscription: Subscription;
   shape: string;
+  title: string;
+  chuoi = 'Preset sẽ được cấu hình';
+  btn_title: string;
+  show = false;
+  selected = [];
+  // user: User;
+  prt: Preset;
+  message = '';
+  items: any;
+  shapeTitle: string;
+  note: string;
 
   //options$: Observable<ConfirmOptions>;
 
@@ -46,18 +57,8 @@ export class ListpresetComponent implements OnInit {
   ngOnInit(): void {
 
   }
-  title: string;
-  chuoi = 'Preset sẽ được cấu hình';
-  btn_title: string;
-  show = false;
-  selected = [];
-  // user: User;
-  prt: Preset;
-  message = '';
-  items: any;
-  shapeTitle: string;
-  open(prt: Preset) {
 
+  open(prt: Preset) {
     this.lst = true;
     this.title = prt.title;
     this.btn_title = prt.btn_title;
@@ -65,15 +66,17 @@ export class ListpresetComponent implements OnInit {
     this.shapeTitle = prt.shapeTitle;
     this.prt = Object.create(prt); // clone the user (we don't want to modify the original in the dialog)
     // console.log(prt);
-    if (prt.time !== 0) {
+    if (prt.data.length !== 0) {
       this.items = prt;
-      this.ten = prt['data'].sequenceName;
+      this.ten = prt.data.sequenceName;
       this.time = prt.time;
+      this.note = prt.data.note;
     }
     else {
       this.time = 10;
       this.ten = '';
       this.items = '';
+      this.note = '';
     }
     setTimeout(() => {
       if (this.autofocus) {
@@ -83,16 +86,14 @@ export class ListpresetComponent implements OnInit {
   }
   refresh_userInfor() {
     this.username = [];
-    let data: any = this.auth.userInfo.userData;
+    let d: any = this.auth.userInfo.userData;
     //console.log(data.userData);
-    if (data['data'] !== undefined) {
-      for (let i = 0; i < data['data'].length; i++) {
-        this.username.push(data['data'][i]);
+    if (d['data'] !== undefined) {
+      for (let i = 0; i < d['data'].length; i++) {
+        this.username.push(d['data'][i]);
       }
     }
     this.username.sort((a, b) => (a.Name > b.Name) ? 1 : ((b.Name > a.Name) ? -1 : 0));
-
-
   }
   async savedataSequence() {
     let str = '';
@@ -101,17 +102,18 @@ export class ListpresetComponent implements OnInit {
       this.lst = 'a';
     }
     else {
-      console.log('ten', this.ten);
-      if (this.prt['data'].length === 0)
+      // console.log('ten', this.item);
+      if (this.prt.data.length === 0)
         str = this.cvTen.convertViToEn(this.ten, false);
       else
-        str = this.prt['data'].sequenceId
+        str = this.prt.data.sequenceId
       // console.log(this.prt );
       try {
-        str= str.toString().replaceAll(' ','');
+        str = this.cvTen.replaceSpace(str.toString());//.replaceAll(' ','');
         this.ten = this.ten.toString().trimEnd().trimStart();
-        const res = await this.api.createUpdateSequence(str, this.ten, '', '', parseInt(this.time), this.item);
-        //  console.log('update', res);
+        this.note = this.note.trimEnd().trimStart();
+        const res = await this.api.createUpdateSequence(str, this.ten, '', this.note, parseInt(this.time), this.item);
+        // console.log('update', res);
         if (res.code === 1) {
           this.cvTen.showSuccess(this.title + ' thành công !');
           this.msg.emit(true);
@@ -121,9 +123,7 @@ export class ListpresetComponent implements OnInit {
           this.cvTen.showWarn(this.title + ' không thành công!');
       }
       catch (err) {
-        this.toast.error('Lỗi :' + err, 'Lỗi', {
-          tapToDismiss: true
-        });
+        this.cvTen.showError('Lỗi :' + err);
       }
       this.lst = null;
     }
@@ -143,15 +143,7 @@ export class ListpresetComponent implements OnInit {
   static get styles() {
     return [baseStyles];
   }
-  // render() {
-  //   return this.hasAttribute('cds-layout')
-  //     ? html`<slot></slot>`
-  //     : html`<div cds-layout="horizontal gap:xs align:right"><slot></slot></div>`;
-  // }
-  // connectedCallback() {
-  //   super.connectedCallback();
-  //   this.setAttribute('slot', 'modal-actions');
-  // }
+
 
 }
 
