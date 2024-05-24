@@ -20,6 +20,7 @@ export class SequenceComponent implements OnInit {
   username: any = [];
   item: any = [];
   name: any;
+  modal: boolean = true;
   content: string;
   subscription: Subscription;
   constructor(private loaddata: ShareDataService,
@@ -28,6 +29,7 @@ export class SequenceComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    // console.log('ddddddddddddddd', this.content);
 
   }
 
@@ -35,15 +37,19 @@ export class SequenceComponent implements OnInit {
   open() {
     this.basic = true;
   }
-  getdata() {
-    if (this.name !== undefined || this.item.length > 0) {
+  setData() {
+    if (this.name !== undefined) {
       let tam = this.dataPreset(this.name, this.item);
-      this.loaddata.transferData('transferDataPreset', tam);
+      // console.log('t', tam);
+      this.dialogRef.close({ data: tam });
+      // this.loaddata.transferData('transferDataPreset', tam);
       this.seq = null;
+      this.modal = false;
       //this.loaddata.changePresets(this.item);//
     }
     else {
       this.toast.info('Chưa nhập thời gian hoặc chưa chọn Layout!');
+      this.modal = true;
       this.seq = 'a';
     }
   }
@@ -57,6 +63,6 @@ export class SequenceComponent implements OnInit {
   onMessageChange(item: any) {
     this.item = [];
     this.item = item;
-    // console.log(this.item);
+    // console.log('item', item);
   }
 }

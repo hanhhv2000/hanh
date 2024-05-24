@@ -1,80 +1,36 @@
 <div class="tree-wrapper" [ngStyle]="{ 'height.px': height }">
   <clr-tree>
-    <clr-tree-node
-      *ngFor="let group of cameraGroups"
-      [(clrExpanded)]="group.expanded"
-      (clrExpandedChange)="nodeExpandedChange($event, group.orgId)"
-      (click)="onNodeClick($event, group.orgId)"
-    >
-      <clr-icon
-        shape="folder"
-        class="is-solid is-warning"
-        *ngIf="!group.expanded"
-      ></clr-icon>
-      <clr-icon
-        shape="folder-open"
-        class="is-solid is-warning"
-        *ngIf="group.expanded"
-      ></clr-icon>
+    <clr-tree-node *ngFor="let group of cameraGroups" [(clrExpanded)]="group.expanded"
+      (clrExpandedChange)="nodeExpandedChange($event, group.orgId)" (click)="onNodeClick($event, group.orgId)">
+      <clr-icon shape="folder" class="is-solid is-warning" *ngIf="!group.expanded"></clr-icon>
+      <clr-icon shape="folder-open" class="is-solid is-warning" *ngIf="group.expanded"></clr-icon>
       <div>{{ group.orgId }}</div>
-      <clr-tree-node
-        (dblclick)="ondblClick(camera)"
-        *ngFor="let camera of group.cameras"
-        draggable="true"
-        (dragstart)="onDrag($event, camera)"
-      >
-        <clr-icon
-          shape="star"
-          class="is-solid"
-          [ngStyle]="{ color: onChange(camera.cameraId) }"
-        ></clr-icon>
-        <clr-icon
-          shape="video-camera"
-          [ngClass]="getHlsColorClass(camera)"
-        ></clr-icon>
+      <clr-tree-node (dblclick)="ondblClick(camera)" *ngFor="let camera of group.cameras" draggable="true"
+        (dragstart)="onDrag($event, camera)">
+        <clr-icon shape="star" class="is-solid" [ngStyle]="{ color: onChange(camera.cameraId) }"></clr-icon>
+        <clr-icon shape="video-camera" [ngClass]="getHlsColorClass(camera)"></clr-icon>
         <div class="camera-name" [title]="camera.cameraId">
           {{ camera.cameraId }}
         </div>
         <div class="status-wrapper">
-          <div
-            class="status-indicator"
-            [ngClass]="getServiceColorClass(camera, 'file')"
-            title="File recording"
-          ></div>
-          <div
-            class="status-indicator"
-            [ngClass]="getServiceColorClass(camera, 'ws')"
-            title="Web socket streaming"
-          ></div>
+          <div class="status-indicator" [ngClass]="getServiceColorClass(camera, 'file')" title="File recording"></div>
+          <div class="status-indicator" [ngClass]="getServiceColorClass(camera, 'ws')" title="Web socket streaming">
+          </div>
+          <div *ngIf="dup" class="status-indicator" [ngClass]="getServiceColorClass(camera, 'file')"
+            title="chọn trùng camera">
+          </div>
           <div class="more-button">
-            <clr-button-group
-              #clrBtnGroup
-              [clrMenuPosition]="'bottom-right'"
-              class="btn-icon"
-            >
-              <clr-button
-                class="btn"
-                [clrInMenu]="true"
-                (click)="showCameraModal(camera)"
-              >
+            <clr-button-group #clrBtnGroup [clrMenuPosition]="'bottom-right'" class="btn-icon">
+              <clr-button class="btn" [clrInMenu]="true" (click)="showCameraModal(camera)">
                 <cds-icon shape="note" status="info"></cds-icon>&nbsp; Chọn
                 luồng
               </clr-button>
-              <clr-button
-                class="btn"
-                [clrInMenu]="true"
-                (click)="onResetStream(camera)"
-              >
+              <clr-button class="btn" [clrInMenu]="true" (click)="onResetStream(camera)">
                 <cds-icon shape="replay-one" status="warning"></cds-icon>&nbsp;
                 Kích hoạt
               </clr-button>
-              <clr-button
-                class="btn"
-                [clrInMenu]="true"
-                (click)="onStopStream(camera)"
-              >
-                <cds-icon shape="window-close" status="warning"></cds-icon
-                >&nbsp; Ngừng kích hoạt
+              <clr-button class="btn" [clrInMenu]="true" (click)="onStopStream(camera)">
+                <cds-icon shape="window-close" status="warning"></cds-icon>&nbsp; Ngừng kích hoạt
               </clr-button>
             </clr-button-group>
 
@@ -84,12 +40,7 @@
       </clr-tree-node>
     </clr-tree-node>
     <clr-tree-node>
-      <a
-        routerLink="/dashboard/black-list-face"
-        class="nav-link nav-text"
-        routerLinkActive="active"
-        >Quản lý hồ sơ</a
-      >
+      <a routerLink="/dashboard/black-list-face" class="nav-link nav-text" routerLinkActive="active">Quản lý hồ sơ</a>
     </clr-tree-node>
   </clr-tree>
 </div>
@@ -107,12 +58,7 @@
         <label class="clr-control-label">Mã camera</label>
         <div class="clr-control-container">
           <div class="clr-input-wrapper">
-            <input
-              class="clr-input"
-              type="text"
-              [value]="selectedCamera.cameraId"
-              readonly
-            />
+            <input class="clr-input" type="text" [value]="selectedCamera.cameraId" readonly />
           </div>
         </div>
       </div>
@@ -120,12 +66,7 @@
         <label class="clr-control-label">Tên camera</label>
         <div class="clr-control-container">
           <div class="clr-input-wrapper">
-            <input
-              class="clr-input"
-              type="text"
-              [value]="selectedCamera.cameraDescription"
-              readonly
-            />
+            <input class="clr-input" type="text" [value]="selectedCamera.cameraDescription" readonly />
           </div>
         </div>
       </div>
@@ -137,194 +78,129 @@
           }}</textarea>
           <span class="label label-warning">{{
             selectedCamera.input.codec
-          }}</span>
+            }}</span>
         </div>
       </div>
       <div class="clr-form-control clr-form-control-disabled">
         <label class="clr-control-label">Dịch vụ</label>
 
         <div class="clr-control-container clr-control-inline">
-          <div
-            class="service-block"
-            [ngClass]="getServiceBlockColorClass('hls')"
-          >
+          <div class="service-block" [ngClass]="getServiceBlockColorClass('hls')">
             <label><u>HLS</u></label>
             <span class="service-status">{{
               selectedCamera.output.hls?.enable === 1 &&
               selectedCamera.output.hls?.status == 1
-                ? "Đã kích hoạt"
-                : "Chưa kích hoạt"
-            }}</span>
-            <button
-              type="button"
-              class="btn btn-lg"
-              (click)="activateService('hls')"
-              *ngIf="
+              ? "Đã kích hoạt"
+              : "Chưa kích hoạt"
+              }}</span>
+            <button type="button" class="btn btn-lg" (click)="activateService('hls')" *ngIf="
                 selectedCamera.output.hls?.enable === 0 ||
                 selectedCamera.output.hls?.status === 2
-              "
-            >
+              ">
               <cds-icon shape="shield-check" solid></cds-icon>
 
               Kích hoạt
             </button>
-            <button
-              type="button"
-              class="btn btn-lg"
-              (click)="deactivateService('hls')"
-              *ngIf="
+            <button type="button" class="btn btn-lg" (click)="deactivateService('hls')" *ngIf="
                 selectedCamera.output.hls?.enable &&
                 selectedCamera.output.hls?.status !== 2
-              "
-            >
+              ">
               <cds-icon shape="shield-x" solid></cds-icon>
               Hủy
             </button>
           </div>
 
-          <div
-            class="service-block"
-            [ngClass]="getServiceBlockColorClass('recording')"
-          >
+          <div class="service-block" [ngClass]="getServiceBlockColorClass('recording')">
             <label><u>Recording</u></label>
             <span class="service-status">{{
               selectedCamera.output.file?.enable === 1 &&
               selectedCamera.output.file?.status === 1
-                ? "Đã kích hoạt"
-                : "Chưa kích
-                  hoạt"
-            }}</span>
-            <button
-              type="button"
-              class="btn btn-lg"
-              (click)="activateService('recording')"
-              *ngIf="
+              ? "Đã kích hoạt"
+              : "Chưa kích
+              hoạt"
+              }}</span>
+            <button type="button" class="btn btn-lg" (click)="activateService('recording')" *ngIf="
                 selectedCamera.output.file?.enable === 0 ||
                 selectedCamera.output.file?.status === 2
-              "
-            >
+              ">
               <cds-icon shape="shield-check" solid></cds-icon>
               Kích hoạt
             </button>
-            <button
-              type="button"
-              class="btn btn-lg"
-              (click)="deactivateService('recording')"
-              *ngIf="
+            <button type="button" class="btn btn-lg" (click)="deactivateService('recording')" *ngIf="
                 selectedCamera.output.file?.enable &&
                 selectedCamera.output.file?.status !== 2
-              "
-            >
+              ">
               <cds-icon shape="shield-x" solid></cds-icon>
               Hủy
             </button>
           </div>
-          <div
-            class="service-block"
-            [ngClass]="getServiceBlockColorClass('mjpeg')"
-          >
+          <div class="service-block" [ngClass]="getServiceBlockColorClass('mjpeg')">
             <label><u>Mjpeg</u></label>
             <span class="service-status">{{
               selectedCamera.output.mjpeg?.enable === 1 &&
               selectedCamera.output.mjpeg?.status === 1
-                ? "Đã kích hoạt"
-                : "Chưa kích hoạt"
-            }}</span>
-            <button
-              type="button"
-              class="btn btn-lg"
-              (click)="activateService('mjpeg')"
-              *ngIf="
+              ? "Đã kích hoạt"
+              : "Chưa kích hoạt"
+              }}</span>
+            <button type="button" class="btn btn-lg" (click)="activateService('mjpeg')" *ngIf="
                 selectedCamera.output.mjpeg?.enable === 0 ||
                 selectedCamera.output.mjpeg?.status === 2
-              "
-            >
+              ">
               <cds-icon shape="shield-check" solid></cds-icon>
               Kích hoạt
             </button>
-            <button
-              type="button"
-              class="btn btn-lg"
-              (click)="deactivateService('mjpeg')"
-              *ngIf="
+            <button type="button" class="btn btn-lg" (click)="deactivateService('mjpeg')" *ngIf="
                 selectedCamera.output.mjpeg?.enable &&
                 selectedCamera.output.mjpeg?.status !== 2
-              "
-            >
+              ">
               <cds-icon shape="shield-x" solid></cds-icon>
               Hủy
             </button>
           </div>
 
-          <div
-            class="service-block"
-            [ngClass]="getServiceBlockColorClass('rtsp')"
-          >
+          <div class="service-block" [ngClass]="getServiceBlockColorClass('rtsp')">
             <label><u>Rtsp</u></label>
             <span class="service-status">{{
               selectedCamera.output.rtsp?.enable === 1 &&
               selectedCamera.output.rtsp?.status === 1
-                ? "Đã kích hoạt"
-                : "Chưa kích hoạt"
-            }}</span>
-            <button
-              type="button"
-              class="btn btn-lg"
-              (click)="activateService('rtsp')"
-              *ngIf="
+              ? "Đã kích hoạt"
+              : "Chưa kích hoạt"
+              }}</span>
+            <button type="button" class="btn btn-lg" (click)="activateService('rtsp')" *ngIf="
                 selectedCamera.output.rtsp?.enable === 0 ||
                 selectedCamera.output.rtsp?.status === 3
-              "
-            >
+              ">
               <cds-icon shape="shield-check" solid></cds-icon>
               Kích hoạt
             </button>
-            <button
-              type="button"
-              class="btn btn-lg"
-              (click)="deactivateService('rtsp')"
-              *ngIf="
+            <button type="button" class="btn btn-lg" (click)="deactivateService('rtsp')" *ngIf="
                 selectedCamera.output.rtsp?.enable &&
                 selectedCamera.output.rtsp?.status !== 3
-              "
-            >
+              ">
               <cds-icon shape="shield-x" solid></cds-icon>
               Hủy
             </button>
           </div>
 
-          <div
-            class="service-block"
-            [ngClass]="getServiceBlockColorClass('ws')"
-          >
+          <div class="service-block" [ngClass]="getServiceBlockColorClass('ws')">
             <label><u>WebSocket</u></label>
             <span class="service-status">{{
               selectedCamera.output.ws?.enable === 1 &&
               selectedCamera.output.ws?.status === 1
-                ? "Đã kích hoạt"
-                : "Chưa kích hoạt"
-            }}</span>
-            <button
-              type="button"
-              class="btn btn-lg"
-              (click)="activateService('ws')"
-              *ngIf="
+              ? "Đã kích hoạt"
+              : "Chưa kích hoạt"
+              }}</span>
+            <button type="button" class="btn btn-lg" (click)="activateService('ws')" *ngIf="
                 selectedCamera.output.ws?.enable === 0 ||
                 selectedCamera.output.ws?.status === 2
-              "
-            >
+              ">
               <cds-icon shape="shield-check" solid></cds-icon>
               Kích hoạt
             </button>
-            <button
-              type="button"
-              class="btn btn-lg"
-              (click)="deactivateService('ws')"
-              *ngIf="
+            <button type="button" class="btn btn-lg" (click)="deactivateService('ws')" *ngIf="
                 selectedCamera.output.ws?.enable &&
                 selectedCamera.output.ws?.status !== 2
-              "
-            >
+              ">
               <cds-icon shape="shield-x" solid></cds-icon>
               Hủy
             </button>
@@ -332,13 +208,10 @@
         </div>
       </div>
 
-      <div
-        class="clr-form-control"
-        *ngIf="
+      <div class="clr-form-control" *ngIf="
           selectedCamera.output.hls?.enable == 1 &&
           selectedCamera.output.hls?.status == 1
-        "
-      >
+        ">
         <label class="clr-control-label">Link stream HLS</label>
         <div class="clr-control-container">
           <div class="clr-input-wrapper">
@@ -349,13 +222,10 @@
         </div>
       </div>
 
-      <div
-        class="clr-form-control"
-        *ngIf="
+      <div class="clr-form-control" *ngIf="
           selectedCamera.output.ws?.enable == 1 &&
           selectedCamera.output.ws?.status == 1
-        "
-      >
+        ">
         <label class="clr-control-label">Link stream WebSocket</label>
         <div class="clr-control-container">
           <div class="clr-input-wrapper">
@@ -369,11 +239,7 @@
   </cds-modal-content>
 </cds-modal>
 <!-- =====================Modal Active services=================== -->
-<cds-modal
-  size="md"
-  *ngIf="modalHls"
-  (closeChange)="closeModalActive($event.detail)"
->
+<cds-modal size="md" *ngIf="modalHls" (closeChange)="closeModalActive($event.detail)">
   <cds-modal-header>
     <span class="chu" cds-text="section">
       <cds-icon shape="network-globe" badge="info" size="22"></cds-icon>
@@ -385,32 +251,18 @@
       <div class="clr-row" style="height: 65px" *ngIf="hlsDisable">
         <clr-input-container class="clr-col-12 clr-col-md-6">
           <label for="restreamHLS">RestreamType</label>
-          <select
-            clrInput
-            name="restreamHLS"
-            formControlName="restreamHLS"
-            (change)="onclickrestreamHLS($event.target.value)"
-          >
-            <option
-              *ngFor="let item of restreamHLS; let i = index"
-              [value]="item.id"
-            >
+          <select clrInput name="restreamHLS" formControlName="restreamHLS"
+            (change)="onclickrestreamHLS($event.target.value)">
+            <option *ngFor="let item of restreamHLS; let i = index" [value]="item.id">
               {{ item.value }}
             </option>
           </select>
         </clr-input-container>
         <clr-input-container class="clr-col-12 clr-col-md-6">
           <label for="codecOutHLS">Codec</label>
-          <select
-            clrInput
-            name="codecOutHLS"
-            formControlName="codecOutHLS"
-            (change)="onchangeCodecHLS($event.target.value)"
-          >
-            <option
-              *ngFor="let item of codecOutHLS; let i = index"
-              [value]="item.id"
-            >
+          <select clrInput name="codecOutHLS" formControlName="codecOutHLS"
+            (change)="onchangeCodecHLS($event.target.value)">
+            <option *ngFor="let item of codecOutHLS; let i = index" [value]="item.id">
               {{ item.value }}
             </option>
           </select>
@@ -419,16 +271,8 @@
       <div class="clr-row" style="height: 65px" *ngIf="fileDisable">
         <clr-input-container class="clr-col-12 clr-col-md-6">
           <label for="restreamFILE">RestreamType</label>
-          <select
-            clrInput
-            name="restreamFILE"
-            formControlName="restreamFILE"
-            (change)="onclickrestreamFILE($event)"
-          >
-            <option
-              *ngFor="let item of restreamFILE; let i = index"
-              [value]="item.id"
-            >
+          <select clrInput name="restreamFILE" formControlName="restreamFILE" (change)="onclickrestreamFILE($event)">
+            <option *ngFor="let item of restreamFILE; let i = index" [value]="item.id">
               {{ item.value }}
             </option>
           </select>
@@ -436,10 +280,7 @@
         <clr-input-container class="clr-col-12 clr-col-md-6">
           <label for="codecOutFILE">Codec</label>
           <select clrInput name="codecOutFILE" formControlName="codecOutFILE">
-            <option
-              *ngFor="let item of codecOutFile; let i = index"
-              [value]="item.id"
-            >
+            <option *ngFor="let item of codecOutFile; let i = index" [value]="item.id">
               {{ item.value }}
             </option>
           </select>
@@ -449,10 +290,7 @@
         <clr-input-container class="clr-col-12 clr-col-md-6">
           <label for="rateOutFile">Rate</label>
           <select clrInput name="rateOutFile" formControlName="rateOutFile">
-            <option
-              *ngFor="let item of rateOutFile; let i = index"
-              [value]="item.id"
-            >
+            <option *ngFor="let item of rateOutFile; let i = index" [value]="item.id">
               {{ item.value }}
             </option>
           </select>
@@ -460,10 +298,7 @@
         <clr-input-container class="clr-col-12 clr-col-md-6">
           <label for="sizeOutFile">Size</label>
           <select clrInput name="sizeOutFile" formControlName="sizeOutFile">
-            <option
-              *ngFor="let item of sizeOutFile; let i = index"
-              [value]="item.id"
-            >
+            <option *ngFor="let item of sizeOutFile; let i = index" [value]="item.id">
               {{ item.value }}
             </option>
           </select>
@@ -473,10 +308,7 @@
         <clr-input-container class="clr-col-12 clr-col-md-12">
           <label for="sizeOutMjpeg">Size</label>
           <select clrInput name="sizeOutMjpeg" formControlName="sizeOutMjpeg">
-            <option
-              *ngFor="let item of sizeOutMjpeg; let i = index"
-              [value]="item.id"
-            >
+            <option *ngFor="let item of sizeOutMjpeg; let i = index" [value]="item.id">
               {{ item.value }}
             </option>
           </select>
@@ -485,15 +317,8 @@
       <div class="clr-row" style="height: 65px" *ngIf="rtspdisable">
         <clr-input-container class="clr-col-12 clr-col-md-12">
           <label for="RestreamTypeRtsp">RestreamType</label>
-          <select
-            clrInput
-            name="RestreamTypeRtsp"
-            formControlName="RestreamTypeRtsp"
-          >
-            <option
-              *ngFor="let item of RtspRestreamTypes; let i = index"
-              [value]="item.restream"
-            >
+          <select clrInput name="RestreamTypeRtsp" formControlName="RestreamTypeRtsp">
+            <option *ngFor="let item of RtspRestreamTypes; let i = index" [value]="item.restream">
               {{ item.restream }}
             </option>
           </select>
@@ -503,10 +328,7 @@
         <clr-input-container class="clr-col-12 clr-col-md-12">
           <label for="codecOutWeb">Codec</label>
           <select clrInput name="codecOutWeb" formControlName="codecOutWeb">
-            <option
-              *ngFor="let item of VideoCodecs; let i = index"
-              [value]="item.id"
-            >
+            <option *ngFor="let item of VideoCodecs; let i = index" [value]="item.id">
               {{ item.value }}
             </option>
           </select>
@@ -515,11 +337,7 @@
     </form>
   </cds-modal-content>
   <cds-modal-actions>
-    <button
-      type="button"
-      class="btn btn-outline btn-lg"
-      (click)="modalHls = false"
-    >
+    <button type="button" class="btn btn-outline btn-lg" (click)="modalHls = false">
       <cds-icon shape="times-circle"></cds-icon>&nbsp;Đóng
     </button>
     <button type="button" class="btn btn-primary btn-lg" (click)="setData()">

@@ -144,10 +144,9 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   private userPtz: string;
   private passPtz: string;
   private portPtz: string;
-  private xPtz: number;
-  private yPtz: number;
-  private zPtz: number;
-  private stepPanTilt: number = 0.015;
+  private stepPanTilt: number = 0.05;
+  private isAbsolute: boolean = true;
+  private stepZoom: number = 0.05;
 
   constructor(public appConfig: AppConfigService, private el: ElementRef, private zone: NgZone
     , public host: ElementRef<HTMLElement>, private ser: ShareDataService, private api: ApiService,) {
@@ -508,17 +507,19 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       background-color: whitesmoke;
       opacity: 0.5;
       border-radius: 5%;
-      height:30%;
-      width:5%;
-      margin: 50px 25px 25px 80px;
+      margin: 45px 25px;
+      height:40%;
+      width:20%;
+     
     }
     .${this.config.videoID}-ptz-controls-right-top {      
-      height:20%;
+      width:20%;
+      margin: 5px 20px 10px;
       display:flex;      
     }
     .${this.config.videoID}-ptz-controls-right-bottom {      
       height:50%;
-      width: 100%;
+      width: 30%;
     }
     .${this.config.videoID}-ptz-controls-right-bottom>label {      
       font-weight:bold;
@@ -530,16 +531,16 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       cursor: pointer;
     }
     .${this.config.videoID}-ptz-controls-right-top>img {      
-      width: 20px;
+      
       height: 20px;  
-      margin-top: 10px;
+      margin-right: 20px;
       cursor: pointer;
 
      }
      .${this.config.videoID}-ptz-controls-right-top>img:active {      
-      width: 23px;
-      height: 23px;  
-      margin:auto;
+      
+      height: 20px;  
+      margin-right: 20px;
       cursor: pointer;
       background-color: yellow;
      }
@@ -1043,6 +1044,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     }
     if (this.config.isPTZ && this.isPTZShown) {
       this.ptzControlGroupLeft.style.width = '20%';
+      this.ptzControlGroupLeft.style.height = '100%';
       this.ptzControlGroupRight.style.width = '20%';
     }
   }
@@ -1056,8 +1058,9 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       self.webkitExitFullscreen();
     }
     if (this.config.isPTZ && this.isPTZShown) {
-      this.ptzControlGroupLeft.style.width = '35%';
-      this.ptzControlGroupRight.style.width = '35%';
+      this.ptzControlGroupLeft.style.width = '20%';
+      this.ptzControlGroupLeft.style.height = '100%';
+      this.ptzControlGroupRight.style.width = '20%';
     }
   }
   toggleFullscreen() {
@@ -1342,11 +1345,9 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     }
 
     this.pauseVideo();
-
     setTimeout(() => {
       this.playVideo();
     }, 1000);
-
     setTimeout(() => {
       this.resetBtn.classList.remove(`${this.config.videoID}-reset-btn-rotation`);
     }, 3000);
@@ -1479,9 +1480,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
 
   }
   togglePTZMode() {
-
     console.log('Clicked PTZ', this.isPTZShown);
-
     if (this.isPTZShown) {
       this.isPTZShown = false;
       this.ptzControlGroup.style.visibility = "hidden";
@@ -1489,8 +1488,25 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     else {
       this.isPTZShown = true;
       this.ptzControlGroup.style.visibility = "visible";
-      const divPtz = this.divPtzChildren.first.nativeElement;
-      console.log('divPtz', divPtz);
+      // const divPtz = this.divPtzChildren.first.nativeElement;
+      //   console.log('divPtz', this.ptzControlGroupRight);
+      // this.ptzControlGroupLeft.style.width = '20%';
+      // this.ptzControlGroupLeft.style.height = '100%';
+      // this.ptzControlGroupRight.style.width = '20%';
+      // setTimeout(() => {
+      //   const clrRow = divPtz.getElementsByClassName(this.config.videoID + '-ptz-controls-left');
+      //   console.log('clrRow', clrRow);
+      //   if (clrRow.length > 0) {
+      //     for (let i = 0; i < clrRow.length; i++) {
+      //       //     const btn0 = clrRow[i].firstElementChild.getElementsByTagName("BUTTON")[0];
+      //       //     const dBtn0 = btn0.getElementsByTagName("cds-icon")[0];
+      //       // const b = window.getComputedStyle(clrRow[i]);
+      //       clrRow[i].setAttribute("style", "width:20%;");
+      //       const b = clrRow[i].getAttribute('style');
+      //       // console.log('b', clrRow, b);
+      //     }
+      //   }
+      // }, 300);
     }
   }
   onDownloadVideo() {
@@ -1824,32 +1840,30 @@ export class IvmsplayerVideoJSComponent implements OnInit {
 
   async getTestConnect() {
     const res = await this.api.getTest_Connection(this.addPtz, this.userPtz, this.passPtz, this.portPtz.toString());
-    // console.log('r', res)
+    console.log('r', res)
     if (res.code == 1) {
       return true
     }
     else
       return false;
   }
-
   getMoveUpPtz() {
     // console.log('Up');
     if (this.getTestConnect()) {
-      this.move(0, this.stepPanTilt, 0);
+      this.move(0, this.stepPanTilt, 0, 'UP');
     } else
       this.ser.showWarn('lỗi, camera không xoay lên được');
-
   }
   getMoveLeftPtz() {
     if (this.getTestConnect()) {
-      this.move(-this.stepPanTilt, 0, 0);
+      this.move(-this.stepPanTilt, 0, 0, 'LEFT');
     } else
       this.ser.showWarn('lỗi, camera không xoay trái được');
 
   }
   getMoveRightPtz() {
     if (this.getTestConnect()) {
-      this.move(this.stepPanTilt, 0, 0);
+      this.move(this.stepPanTilt, 0, 0, 'RIGHT');
     } else
       this.ser.showWarn('lỗi, camera không xoay phải được');
 
@@ -1857,7 +1871,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   getMoveDownPtz() {
     // console.log('Down');
     if (this.getTestConnect()) {
-      this.move(0, -this.stepPanTilt, 0);
+      this.move(0, -this.stepPanTilt, 0, 'DOWN');
     } else
       this.ser.showWarn('lỗi, camera không xoay xuống được');
 
@@ -1868,14 +1882,73 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     if (res.code !== 1)
       this.ser.showWarn('camera không xoay được! Vui lòng kiểm tra chương trình!');
   }
-  async move(x: number, y: number, z: number) {
-    const res = await this.api.getMovePtz(this.addPtz, this.userPtz, this.passPtz, this.portPtz.toString(), x, y, z);
-    if (res.code !== 1)
-      this.ser.showWarn('camera không xoay được! Vui lòng kiểm tra chương trình!')
+  async move(x: number, y: number, z: number, opt: string) {
+    return new Promise(async resolve => {
+      // console.log(resolve)
+      const resStatus = await this.api.getStatusPtz(this.addPtz, this.userPtz, this.passPtz, this.portPtz.toString());
+      //  console.log('res', resStatus);
+      if (resStatus.code == 1) {
+        let tam = resStatus.data.ptzstatus.position;
+        let newX = tam.x + x;
+        let newY = tam.y + y;
+        let newZ = tam.zoom + z;
+        console.log(newX, newY, newZ, opt);
+        switch (opt) {
+          case 'UP':
+            if (newX >= 1) {
+              this.ser.showWarn('Lỗi, tới hạn góc xoay camera lên!');
+              return false;
+            }
+            break;
+          case 'DOWN':
+            if (newX <= -1) {
+              this.ser.showWarn('Lỗi, tới hạn góc xoay camera xuống!');
+              return false;
+            }
+            break;
+          case 'LEFT':
+            if (newY >= 1) {
+              this.ser.showWarn('Lỗi, tới hạn góc xoay trái camera !');
+              return false;
+            }
+            break;
+          case 'RIGHT':
+            if (newY <= -1) {
+              this.ser.showWarn('Lỗi, tới hạn góc xoay phải camera!');
+              return false;
+            }
+            break;
+          case 'IN':
+            if (newZ >= 1) {
+              this.ser.showWarn('Lỗi, tới hạn góc zoomin camera!');
+              return false;
+            }
+            break;
+          case 'OUT':
+            if (newZ <= 0) {
+              this.ser.showWarn('Lỗi, tới hạn góc zoomout camera!');
+              return false;
+            }
+            break;
+        }
+        // console.log(resStatus.data.ptzstatus, newZ)
+        const res = await this.api.getMovePtz(this.addPtz, this.userPtz, this.passPtz, this.portPtz.toString(), newX, newY, newZ, this.isAbsolute);
+        if (res.code !== 1)
+          this.ser.showWarn('Lỗi! Vui lòng kiểm tra chương trình!')
+      }
+    })
   }
-  async getZoomIn() {
+  getZoomIn() {
+    // console.log('IN')
     if (this.getTestConnect()) {
-      this.move(0, 0, 0.1);
+      this.move(0, 0, this.stepZoom, 'IN');
+    } else
+      this.ser.showWarn('lỗi, không phóng lớn được');
+  }
+  getZoomOut() {
+    //  console.log('OUT')
+    if (this.getTestConnect()) {
+      this.move(0, 0, -this.stepZoom, 'OUT');
     } else
       this.ser.showWarn('lỗi, không phóng lớn được');
   }

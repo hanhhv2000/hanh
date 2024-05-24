@@ -102,7 +102,7 @@ export class ShareDataService {
   currenttinhieu = this.detailTinhieu.asObservable();
   currentPreset = this.detailPreset.asObservable();
 
-  currentPlayingPreset=null;
+  currentPlayingPreset = null;
   //currentDetail = new Subject();
   constructor(private toast: ToastrService, private router: Router, private globalConfig: AppConfigService) { }
 
@@ -172,7 +172,7 @@ export class ShareDataService {
     let params = `scrollbars=no,resizable=no,status=no,location=no,toolbar=no,menubar=no,width=${wd.screen.width},height=${wd.screen.height},left=100,top=100`;
 
     let id = 'popup_' + this.popups.length
-    await (this.globalConfig.isPersistentData?localStorage:sessionStorage).setItem(id, JSON.stringify(data))
+    await (this.globalConfig.isPersistentData ? localStorage : sessionStorage).setItem(id, JSON.stringify(data))
     let item = null;
     if (this.globalConfig.isProd)
       item = {
@@ -195,7 +195,7 @@ export class ShareDataService {
     console.log('win:' + win.location.href);
     win.on('close', function () {
       if (window.location.href.includes('preset-popup')) {
-        (self.globalConfig.isPersistentData?localStorage:sessionStorage).removeItem(self.popup_id);
+        (self.globalConfig.isPersistentData ? localStorage : sessionStorage).removeItem(self.popup_id);
         self.popups = self.popups.filter(e => e.id == self.popup_id);
       }
       win.close(true);
@@ -226,4 +226,7 @@ export class ShareDataService {
     return true;
   }
 
+  replaceSpace(str) {
+    return str.replace(/[" "]/g, "")
+  }
 }

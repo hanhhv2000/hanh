@@ -15,10 +15,12 @@ import { DonviComponent } from './quantri/donvi/donvi.component';
 import { VaitroComponent } from './quantri/vaitro/vaitro.component';
 import { ClarityModule, ClrFormsModule } from '@clr/angular';
 import '@cds/core/icon/register.js';
-import '@cds/core/modal/register';
-import '@cds/core/button/register';
+// import '@cds/core/modal/register';
+// import '@cds/core/button/register';
+// import '@clr/icons/shapes/travel-shapes';
 
 import {
+  ClarityIcons,
   administratorIcon,
   angleDoubleIcon,
   arrowIcon,
@@ -28,7 +30,6 @@ import {
   cameraIcon,
   certificateIcon,
   checkIcon,
-  ClarityIcons,
   cogIcon,
   computerIcon,
   containerIcon,
@@ -82,6 +83,8 @@ import {
   vmwAppIcon,
   warningStandardIcon,
   wrenchIcon,
+  angleIcon,
+  ellipsisVerticalIcon
 } from '@cds/core/icon';
 import { CapnhatDonviComponent } from './quantri/donvi/capnhat-donvi/capnhat-donvi.component';
 import { ClrDialogModule } from 'clr-dialog';
@@ -230,6 +233,8 @@ ClarityIcons.addIcons(
   trashIcon,
   checkIcon,
   timesCircleIcon,
+  angleIcon,
+  ellipsisVerticalIcon
 );
 
 @NgModule({
@@ -345,4 +350,4 @@ ClarityIcons.addIcons(
   // ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
-export class DashboardModule {}
+export class DashboardModule { }

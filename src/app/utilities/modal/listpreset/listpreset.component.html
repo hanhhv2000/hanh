@@ -8,8 +8,8 @@
     <cds-modal-content cds-layout="horizontal gap:lg">
         <form class="clr-form">
             <clr-input-container>
-                <input clrInput type="text" maxlength="32" placeholder="Nhập tên sequence" name="ten" [(ngModel)]="ten"
-                    size="45" />
+                <input clrInput type="text" maxlength="32" placeholder="Nhập tên sequence(tối thiểu 5 ký tự)" name="ten"
+                    [(ngModel)]="ten" size="45" />
                 <clr-control-error>Không để trống</clr-control-error>
             </clr-input-container>
             <clr-input-container>
@@ -17,6 +17,11 @@
                     onKeyPress="if(this.value.length==4) return false;"
                     placeholder="Nhập thời gian (s) min = 10, max=3600" name="time" [(ngModel)]="time" size="60" />
                 <clr-control-error>Nhập vào số chưa đúng quy định </clr-control-error>
+            </clr-input-container>
+            <clr-input-container>
+                <input clrInput type="text" maxlength="32" placeholder="Ghi chú" name="note" [(ngModel)]="note"
+                    size="45" />
+                <!-- <clr-control-error>Không để trống</clr-control-error> -->
             </clr-input-container>
         </form>
         <app-childlistpreset (messageChanged)="onMessageChange($event)" [item]="items"></app-childlistpreset>

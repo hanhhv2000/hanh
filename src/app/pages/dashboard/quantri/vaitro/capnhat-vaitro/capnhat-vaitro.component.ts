@@ -52,6 +52,7 @@ export class CapnhatVaitroComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    console.log(this.content)
     if (this.content.data.length === 0) {
       this.title = this.content.title;
       this.shapeTitle = this.content.shapeTitle;
@@ -77,8 +78,8 @@ export class CapnhatVaitroComponent implements OnInit {
   }
   async setData() {
     let res: any;
-    let ma = this.vaitroForm.controls.maVaitro.value.toString().replaceAll(' ','');
-    console.log(ma)
+    let ma = this.ser.replaceSpace(this.vaitroForm.controls.maVaitro.value.toString());//.replaceAll(' ', '');
+    // console.log(ma)
     let ten = this.vaitroForm.controls.tenVaitro.value.toString().trimEnd().trimStart();
     let selected_Per: any = [];
 
@@ -96,6 +97,7 @@ export class CapnhatVaitroComponent implements OnInit {
           selected_Per.push(d.permissionId);
         });
       }
+      console.log('s', selected_Per)
       try {
         if (this.title == 'Thêm mới vai trò') {
           res = await this.api.createRole(ma, ten, true, selected_Per, true);
@@ -103,15 +105,16 @@ export class CapnhatVaitroComponent implements OnInit {
             this.ser.showSuccess('Thêm mới thành công!');
             this._clrDialogService.close({ data: true });
           } else {
-            if(res.msg){
+            if (res.msg) {
               this.ser.showWarn(res.msg);
-            }else{
+            } else {
               this.ser.showWarn('Không cập nhật được tới database!');
             }
             this.modal = true;
           }
-        }else{
+        } else {
           res = await this.api.createRole(ma, ten, true, selected_Per, false);
+          console.log(res)
           if (res.code === 1) {
             this.ser.showSuccess('Cập nhật thành công!');
             this._clrDialogService.close({ data: true });

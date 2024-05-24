@@ -190,32 +190,17 @@ export class PlaybackComponent implements OnInit {
             return d.start_time === idxBefore || d.start_time === idxAfter;
             ///Nhã hướng dẫn OK
           });
-          //    console.log(arrResult);
-          // if (idxBefore !== undefined)
-          //   this.FileCamList = idxBefore;
-          // else
-          //   this.FileCamList = idxAfter;
+
           if (idxBefore !== undefined && idxAfter !== undefined) {
             let result_ = arrResult.sort((a, b) => Math.abs(a.start_time - t) - Math.abs(b.start_time - t))
               .filter((item, index, array) => item.start_time === array[0].start_time);
             let num = Math.abs(result_[0].start_time - t);
-            // if (num <= this.time_step * 60 * 1000)
-            //   this.FileCamList = result_[0];
-            // else
-            //   this.FileCamList = null;
-
             this.FileCamList = result_[0];
           } else if ((idxBefore !== undefined && idxAfter === undefined) || (idxBefore === undefined && idxAfter !== undefined)) {
             let so = Math.abs(arrResult[0].start_time - t);
 
             //Nếu file duy nhất tìm được nằm trong khoảng chênh lệch nhỏ hơn timestep (phút) quy định, thì tính là có file
             this.FileCamList = arrResult[0];
-
-            // if (so <= this.time_step * 60 * 1000) {
-            //   this.FileCamList = arrResult[0];
-            // }
-            // else
-            //   this.FileCamList = null;
           }
         } else {
           this.FileCamList = null;
