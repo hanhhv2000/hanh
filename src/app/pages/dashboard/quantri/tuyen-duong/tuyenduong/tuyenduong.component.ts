@@ -200,7 +200,7 @@ export class TuyenduongComponent implements OnInit {
       })
     })
 
-    this.api.exportAsExcelFilerReportDossier(title, columns, dataExport, nameFile, 'Sheet1');
+    this.api.exportAsExcelFilerRoad(title, columns, dataExport, nameFile, 'Sheet1');
 
 
 

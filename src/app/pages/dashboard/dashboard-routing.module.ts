@@ -24,6 +24,7 @@ import { AdministrationUnitComponent } from 'app/pages/dashboard/quantri/adminis
 import { ObjectTypeComponent } from 'app/pages/dashboard/quantri/object-type/object-type.component';
 import { ImportObjectTypeComponent } from 'app/pages/dashboard/quantri/object-type/import-object-type/import-object-type.component';
 import { TuyenduongComponent } from './quantri/tuyen-duong/tuyenduong/tuyenduong.component';
+import { ProfileManageDataBodyComponent } from './profile-manage/components/profile-manage-data/profile-manage-data-body/profile-manage-data-body.component';
 
 
 const routes: Routes = [
@@ -126,7 +127,7 @@ const routes: Routes = [
         canActivate: [RouteGuardService],
         path: 'black-list-face',
         data: { link: '/dashboard/black-list-face' },
-        component: ProfileManageComponent,
+        component: ProfileManageDataBodyComponent,
       },
       {
         canActivate: [RouteGuardService],

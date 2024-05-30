@@ -3,6 +3,7 @@ import { INationalityMinimalData } from 'app/interfaces/nationality';
 import { ISelectionOptions } from 'app/interfaces/selection-options';
 
 export interface IFaceProfileData {
+  id?: number;
   numericalOrder?: number;
   faceProfileId?: string;
   idCardNo?: string;
@@ -34,6 +35,7 @@ export interface IFaceProfileData {
   communeName?: string;
   createdDate?: string;
   modifiedDate?: string;
+  linkImage?: string;
   originalImage?: string;
 }
 
