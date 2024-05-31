@@ -13,7 +13,7 @@
     </div>
   </form>
   <div class="form-btn-group">
-    <app-add-new-profile-btn></app-add-new-profile-btn>
+    <app-add-new-profile-btn (addItemSuccess)="addItemSuccessHeader($event)"></app-add-new-profile-btn>
     <app-delete-profile-btn></app-delete-profile-btn>
     <app-import-profile-btn></app-import-profile-btn>
     <app-export-profile-btn></app-export-profile-btn>

@@ -1,32 +1,46 @@
 <div class="profile-data-form__upload-image">
-  <div class="image-inputs">
-    <div class="image-inputs__preview" *ngFor="let image of imageCroppedData">
+  <div  ngi class="image-inputs">
+    <div *ngIf="profileData.linkImage!=''"  class="image-inputs__preview" >
       <div class="image-inputs__preview-wrapper">
-        <img [src]="image.base64" alt="image-cropped-alt" />
-        <button class="remove-image" (click)="handleRemoveImage(image.id)">
+        <img
+            src="{{ profileData.linkImage }}"
+            alt="{{ profileData.fullName }}"
+          />
+        <button class="remove-image" (click)="handleRemoveFace()">
           <cds-icon shape="times"></cds-icon>
         </button>
       </div>
     </div>
+    <!-- *ngFor="let image of imageCroppedData" -->
+    <!-- <div *ngIf="profileData.linkImage=='' && imageCroppedData.length>0" class="image-inputs__preview" >
+      <div class="image-inputs__preview-wrapper">
+        <img [src]="imageCroppedData[0].base64" alt="image-cropped-alt" />
+        <button class="remove-image" (click)="handleRemoveImage(imageCroppedData[0].id)">
+          <cds-icon shape="times"></cds-icon>
+        </button>
+      </div>
+    </div> -->
     <div
+      *ngIf="profileData.linkImage==''"
       class="btn btn-file image-upload-btn"
       onmouseover="this.style.color='rgba(255, 255, 255, 0.9)'"
       onmouseout="this.style.color='rgba(255, 255, 255, 0.6)'"
       (change)="handleFileChange($event)"
     >
-      <div class="btn-file-label">
+      <div class="btn-file-label" >
         <cds-icon shape="plus" size="'xl'"></cds-icon>
         <p class="btn-file-label__text">Tải ảnh lên</p>
       </div>
       <input accept="image/*" type="file" [ngModel]="imageUploadEvent" />
     </div>
     <div
+      *ngIf="profileData.linkImage==''"
       class="btn btn-file import-image-btn"
       onmouseover="this.style.color='rgba(255, 255, 255, 0.9)'"
       onmouseout="this.style.color='rgba(255, 255, 255, 0.6)'"
       (click)="isShowImportImageInput = true"
     >
-      <div class="btn-file-label">
+      <div class="btn-file-label" >
         <cds-icon shape="plus" size="'xl'"></cds-icon>
         <p class="btn-file-label__text">Tải ảnh lên từ link</p>
       </div>
@@ -122,7 +136,7 @@
         name="idNoCard"
         placeholder="Nhập CMND/CCCD"
         class="form-control"
-        formControlName="idNoCard"
+        formControlName="idCardNo"
       />
     </div>
     <div class="form-item form-group">

@@ -94,6 +94,12 @@ export class ApiService {
     getAll: '/auth/roads',
   };
 
+  private faceUrls = {
+    common: '/auth/face',
+    commonById: '/auth/face/{1}',
+    getAll: '/auth/faces',
+  };
+
   private permissionUrls = {
     common: '/auth/permission',
     commonById: '/auth/permission/{1}',
@@ -1397,7 +1403,108 @@ export class ApiService {
     return url;
   }
 
-  public exportAsExcelFilerReportDossier(
+  public exportAsExcelFilerRoad(
+    reportHeading: string,
+    headersArray: any[],
+    json: any[],
+    excelFileName: string,
+    sheetName: string,
+  ) {
+    const header = headersArray;
+    const data = json;
+    // create workbook and worksheet
+    const workbook = new Workbook();
+    workbook.creator = 'Snippet Coder';
+    workbook.lastModifiedBy = 'SnippetCoder';
+    workbook.created = new Date();
+    workbook.modified = new Date();
+    const worksheet = workbook.addWorksheet(sheetName);
+
+    
+
+
+
+
+    worksheet.addRow([]);
+
+    worksheet.addRow([]);
+    worksheet.mergeCells('A1:' + this.numToAlpha(header.length - 1) + '2');
+    worksheet.getCell('A1').value = reportHeading;
+    worksheet.getCell('A1').alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+    worksheet.getCell('A1').font = { size: 15, bold: true };
+
+   
+    const headerRow = worksheet.addRow(header);
+    // const subheaderRow = worksheet.addRow(subheader);
+
+    worksheet.getColumn('D').alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+    worksheet.getColumn('E').alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+    worksheet.getColumn('F').alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+    worksheet.getColumn('G').alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+    worksheet.getColumn('H').alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+    worksheet.getColumn('I').alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+    worksheet.getColumn('J').alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+    worksheet.getColumn('K').alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+    worksheet.getColumn('M').alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+    worksheet.getColumn('N').alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+
+    worksheet.properties.outlineLevelCol = 2; worksheet.properties.defaultRowHeight = 15;
+
+    headerRow.eachCell((cell, index) => {
+      cell.fill = {
+        type: 'pattern',
+        pattern: 'solid',
+        fgColor: { argb: 'C0C0C0C0' },
+        bgColor: { argb: 'FF0000FF' }
+      };
+      cell.border = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } };
+      cell.font = { size: 12, bold: true };
+      cell.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+
+      worksheet.getColumn(index).width = header[index - 1].length < 20 ? 20 : header[index - 1].length;
+    });
+
+    // get all columns from JSON
+    let columnsArray: any[];
+    for (const key in json) {
+      if (json.hasOwnProperty(key)) {
+        columnsArray = Object.keys(json[key]);
+      }
+    }
+    // Add Data and Conditional Formatting
+    data.forEach((element: any) => {
+      const eachRow = [];
+      columnsArray.forEach((column) => {
+        eachRow.push(element[column]);
+      });
+      if (element.isDeleted === 'Y') {
+        const deletedRow = worksheet.addRow(eachRow);
+        deletedRow.eachCell((cell) => {
+          cell.font = { name: 'Calibri', family: 4, size: 11, bold: false, strike: true };
+        });
+      } else {
+        const borderrow = worksheet.addRow(eachRow);
+        borderrow.eachCell((cell) => {
+          cell.border = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } };
+          if (cell.address.indexOf('C') !== -1) {
+            cell.alignment = { wrapText: true, horizontal: 'left', vertical: 'middle' };
+          } else {
+            cell.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+          }
+        });
+      }
+    });
+
+    
+
+    // Save Excel File
+    workbook.xlsx.writeBuffer().then((data: ArrayBuffer) => {
+      const blob = new Blob([data], { type: EXCEL_TYPE });
+      fs.saveAs(blob, excelFileName + EXCEL_EXTENSION);
+    });
+  }
+
+  public exportAsExcelFilerKhuonMat(
     reportHeading: string,
     headersArray: any[],
     json: any[],
@@ -1506,5 +1613,100 @@ export class ApiService {
 
     return alpha;
   }
+
+
+  public async updateFace(
+    data: any
+  ) {
+
+    const result = await this.put(this.faceUrls.common, data);
+
+    return result.data;
+  }
+
+  public async deleteFace(
+    face: any
+  ) {
+    const url = await this.generateUrlWithParams(this.faceUrls.commonById,face.id);
+    const result = await this.delete(url);
+    return result.data;
+  }
+
+  public async addFace(
+    data: any
+  ) {
+
+    const result = await this.post(this.faceUrls.common, data);
+
+    return result.data;
+  }
+
+  public async getListFace() {
+    const url = await this.generateUrlWithParams(this.faceUrls.getAll);
+    const result = await this.get(url);
+
+    return result.data;
+  }
+
+  // public async registerFace(image: any) {
+  //   try {
+  //     // const result = await this.axiosCaller.post('http://10.70.39.40:90/dossiers/', {
+  //     //   "active": true,
+  //     //   "name": "Nhan",
+  //     //   "comment": "test",
+  //     //   "dossier_lists": ["it20000"],
+  //     //   "meta": {}
+  //     // }, this.getBearerHeader(null));
+
+  //     var formData = new FormData();
+  //     formData.append("dossier", 'dossier_it20000_1716802924_248643');
+  //     formData.append("create_from", 'detectionID');
+  //     formData.append("source_photo",image);
+
+  //     const result = await this.axiosCaller.post('http://10.70.39.40:90/dossier-faces/', formData, this.getBearerHeader(null));
+      
+  //   } catch (error) {
+  //     const loi = JSON.parse(JSON.stringify(error)).status
+  //     if (loi === 403) {
+  //       this.auth.clearCache();
+  //       this.ser.showInfo('Hết thời hạn trong chương trình, đề nghị đăng nhập lại!');
+  //       this.router.navigate(['login']);
+  //     }
+  //   }
+
+  //   return { success: true };
+  // }
+
+
+  public async registerFace(
+    name: any,
+    image: any
+  ) {
+
+    
+    const result = await this.axiosCaller.post('http://localhost:8081/api/auth/face/registerFace', {
+        "name": name,
+        "image": image,
+      }, this.getBearerHeader(null));
+
+    return result;
+  
+  }
+
+  public async removeFace(
+    name: any,
+  ) {
+
+    
+    const result = await this.axiosCaller.post('http://localhost:8081/api/auth/face/removeFace', {
+        "name": name,
+      }, this.getBearerHeader(null));
+
+    return result;
+  
+  }
+
+
+  
 
 }
