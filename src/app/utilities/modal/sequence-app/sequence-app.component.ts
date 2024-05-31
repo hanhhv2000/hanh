@@ -67,15 +67,9 @@ export class SequenceAppComponent implements OnInit {
       })
       let tam = this.dataPreset(this.time, this.sequenceApp);
       this.loaddata.transferData('transferDataPreset', tam);
-      //this.seq = null;
-      // this.Signal = 'false';
     }
     else {
-      this.toast.info('Chưa chọn Sequence để thực hiện!', 'Thông báo', {
-        tapToDismiss: true
-      });
-      // this.Signal = 'true';
-
+      this.loaddata.showInfo('Chưa chọn Sequence để thực hiện!')
     }
   }
   dataPreset(tg, data): object {

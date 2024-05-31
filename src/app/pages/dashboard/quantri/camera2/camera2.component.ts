@@ -278,11 +278,6 @@ export class Camera2Component implements OnInit {
   async submit() {
     // let el_btn = this.verticalNavChildren.first.nativeElement;
     let strPtz: any;
-    // let temp_btn = document.getElementById("btn_update");
-    // let tam_btn = document.getElementById("btn_close");
-    // console.log('btn_update', temp_btn)
-    // temp_btn.setAttribute("disabled", "disabled");
-    // tam_btn.setAttribute("disabled", "disabled");
 
     let chkPtz = this.signUpForm.controls.checkPtz.value;
     let addressPtz = this.signUpForm.controls.addressPtz.value;

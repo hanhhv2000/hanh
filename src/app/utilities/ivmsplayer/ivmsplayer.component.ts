@@ -7,9 +7,11 @@ import * as moment from 'moment';
 import fixWebmDuration from "fix-webm-duration";
 import { AppConfigService } from '../../services/app-config.service';
 import { ShareDataService } from 'src/app/pages/share-data.service';
+import { ApiService } from '../../services/api.service';
 //import { ShareDataService } from 'src/app/pages/share-data.service.js';
 import axios from 'axios';
-import { reject } from 'lodash';
+// import { reject } from 'lodash';
+
 declare var Panzoom
 @Component({
   selector: 'app-ivmsplayer',
@@ -33,7 +35,8 @@ export class IvmsplayerComponent implements OnInit {
     isPTZ: boolean,
     codec: string,
     restream: string,
-    cutPicture: boolean
+    cutPicture: boolean,
+    configPtz: any
   };
   // @Input() mode: string;
   // @Input() modeLuong: any;
@@ -137,6 +140,7 @@ export class IvmsplayerComponent implements OnInit {
   private playerStopIntentionally = false
   private windowHasFocus = true
   private controlIconSize = '15px';
+  private controlIconSizeActive = '16px';
   private isPTZShown = false
   private isPlayerInitialized = null
   private playtimeNumber = 0;
@@ -147,8 +151,15 @@ export class IvmsplayerComponent implements OnInit {
   private hiddenJPEG
   private isTranscoderPlaying = false;
   private isMjpegStreamAlive = false;
+  private addPtz: string;
+  private userPtz: string;
+  private passPtz: string;
+  private portPtz: string;
+  private stepPanTilt: number = 0.05;
+  private isAbsolute: boolean = true;
+  private stepZoom: number = 0.05;
 
-  constructor(public appConfig: AppConfigService, private el: ElementRef,
+  constructor(public appConfig: AppConfigService, private el: ElementRef, private api: ApiService,
     private zone: NgZone, public host: ElementRef<HTMLElement>, private ser: ShareDataService
   ) { }
 
@@ -159,21 +170,21 @@ export class IvmsplayerComponent implements OnInit {
     this.config.isPlayback = false;
   }
   async initializeMjpegStream() {
-    return new Promise((resolve,reject)=>{
+    return new Promise((resolve, reject) => {
       try {
         // let url = `http://127.0.0.1:1111/send_mjpeg/${this.config.videoID}/@@@${this.config.url}`;
-        if(!this.config.url.startsWith('http://127.0.0.1:1111'))
-        this.config.url = `http://127.0.0.1:1111/send_mjpeg/${this.config.videoID}/@@@${this.config.url}`;
-      
+        if (!this.config.url.startsWith('http://127.0.0.1:1111'))
+          this.config.url = `http://127.0.0.1:1111/send_mjpeg/${this.config.videoID}/@@@${this.config.url}`;
+
         console.log('here', this.config.url);
         axios.post(this.config.url, {}, { headers: { 'Content-Type': 'text/plain' } });
-  
+
         setTimeout(() => {
           console.log('mjpeg stream is created')
           this.isMjpegStreamAlive = true;
           resolve(true)
         }, 3000);
-  
+
       } catch (error) {
         console.log('Fail to init mjpeg stream', error)
         reject(false)
@@ -182,9 +193,9 @@ export class IvmsplayerComponent implements OnInit {
 
   }
   canvasOnMouseDown(e) {
-    console.log('Trang thai player' + this.isTranscoderPlaying, 'Trang thai mjpeg' + this.isMjpegStreamAlive, 'Danh sách hiện tại' + this.chkItemOfArrNull(this.currentRecList) )
+    console.log('Trang thai player' + this.isTranscoderPlaying, 'Trang thai mjpeg' + this.isMjpegStreamAlive, 'Danh sách hiện tại' + this.chkItemOfArrNull(this.currentRecList))
     if (this.config.cutPicture) {
-      if (((this.webChimeraPlayer!=null && this.webChimeraPlayer.playing) || this.isTranscoderPlaying) && this.chkItemOfArrNull(this.currentRecList)) {
+      if (((this.webChimeraPlayer != null && this.webChimeraPlayer.playing) || this.isTranscoderPlaying) && this.chkItemOfArrNull(this.currentRecList)) {
         //  console.log('mousedown')
         e.preventDefault();
         e.stopPropagation();
@@ -206,7 +217,7 @@ export class IvmsplayerComponent implements OnInit {
   }
   canvasOnMouseUp(e) {
     if (this.config.cutPicture) {
-      if ((this.webChimeraPlayer!=null && this.webChimeraPlayer.playing) || this.isTranscoderPlaying) {
+      if ((this.webChimeraPlayer != null && this.webChimeraPlayer.playing) || this.isTranscoderPlaying) {
         // console.log('mouseup') 
         e.preventDefault();
         e.stopPropagation();
@@ -260,7 +271,7 @@ export class IvmsplayerComponent implements OnInit {
   }
   canvasOnMouseMove(e) {
     if (this.config.cutPicture) {
-      if ((this.webChimeraPlayer!=null && this.webChimeraPlayer.playing) || this.isTranscoderPlaying) {
+      if ((this.webChimeraPlayer != null && this.webChimeraPlayer.playing) || this.isTranscoderPlaying) {
         // console.log('mousemove') 
         e.preventDefault();
         e.stopPropagation();
@@ -312,7 +323,7 @@ export class IvmsplayerComponent implements OnInit {
   }
   canvasOnMouseOut(e) {
     if (this.config.cutPicture) {
-      if (((this.webChimeraPlayer!=null && this.webChimeraPlayer.playing) || this.isTranscoderPlaying) && this.currentRecList.length < 5) {
+      if (((this.webChimeraPlayer != null && this.webChimeraPlayer.playing) || this.isTranscoderPlaying) && this.currentRecList.length < 5) {
         // console.log('mouseout')
 
         e.preventDefault();
@@ -429,7 +440,13 @@ export class IvmsplayerComponent implements OnInit {
     this.setDefaultInput();
     if (this.appConfig.coreVer == 2)
       this.mjpeg_adjustInputConfig();
-
+    if (this.config.isPTZ) {
+      this.addPtz = this.config.configPtz.address;
+      this.userPtz = this.config.configPtz.user;
+      this.passPtz = this.config.configPtz.pass;
+      this.portPtz = this.config.configPtz.port;
+      // this.isPTZShown = true;
+    }
 
     // if (this.kieu !== undefined) {
     //   this.kieuDichVu = this.kieu;
@@ -681,7 +698,7 @@ export class IvmsplayerComponent implements OnInit {
       height: 35%;
       box-sizing: border-box;
       background: none;
-      opacity: 0.5;
+      opacity: 0.8;
       display:flex;
       flex-direction: row; 
       justify-content: space-between; 
@@ -705,6 +722,14 @@ export class IvmsplayerComponent implements OnInit {
       margin:auto;
       cursor: pointer;
      }
+     .${this.config.videoID}-ptz-controls-left-top>img:active {      
+      width: ${this.controlIconSizeActive};
+      height: ${this.controlIconSizeActive};  
+      margin:auto;
+      cursor: pointer;
+      font-weight:bold;
+      background-color: yellow;
+     }
     .${this.config.videoID}-ptz-controls-left-middle {
       height:40%;
       width: 100%;
@@ -717,6 +742,13 @@ export class IvmsplayerComponent implements OnInit {
       margin:auto;
       cursor: pointer;
      }
+     .${this.config.videoID}-ptz-controls-left-middle>img:active {      
+      width: ${this.controlIconSizeActive};
+      height: ${this.controlIconSizeActive};  
+      margin:auto;
+      cursor: pointer;
+      background-color: yellow;
+     }
     .${this.config.videoID}-ptz-controls-left-bottom {
       height:30%;
       width: 100%;
@@ -728,16 +760,23 @@ export class IvmsplayerComponent implements OnInit {
       margin:auto;
       cursor: pointer;
      }
+     .${this.config.videoID}-ptz-controls-left-bottom>img:active {      
+      width: ${this.controlIconSizeActive};
+      height: ${this.controlIconSizeActive};
+      margin:auto;
+      cursor: pointer;
+      background-color: yellow;
+     }
     .${this.config.videoID}-ptz-controls-right {
       background-color: whitesmoke;
       opacity: 0.5;
       border-radius: 5%;
       height:100%;
-      width:35%;
+      width:5%;
+      margin: 50px 25px 25px 80px;
     }
     .${this.config.videoID}-ptz-controls-right-top {      
-      height:50%;
-      width: 100%;
+      height:20%;
       display:flex;      
     }
     .${this.config.videoID}-ptz-controls-right-bottom {      
@@ -758,6 +797,13 @@ export class IvmsplayerComponent implements OnInit {
       height: 20px;  
       margin:auto;
       cursor: pointer;
+     }
+     .${this.config.videoID}-ptz-controls-right-top>img:active {      
+      width: 23px;
+      height: 23px;  
+      margin:auto;
+      cursor: pointer;
+      background-color: yellow;
      }
     .${this.config.videoID}-controls {
       padding: 0;
@@ -806,6 +852,8 @@ export class IvmsplayerComponent implements OnInit {
       height: ${this.controlIconSize};  
       cursor: pointer; 
       margin-right:15px;
+      display: flex;
+      justify-content: center;
     }
     .${this.config.videoID}-snapshot-btn
     {
@@ -994,12 +1042,11 @@ export class IvmsplayerComponent implements OnInit {
         };
         function draw() {
           // draw the img directly on 'direct'
-          if (self.isTranscoderPlaying)
-            {
-              self.renderContext.drawImage(self.hiddenJPEG, 0, 0);
-              if (self.config.cutPicture && self.currentRecList.length > 0)
+          if (self.isTranscoderPlaying) {
+            self.renderContext.drawImage(self.hiddenJPEG, 0, 0);
+            if (self.config.cutPicture && self.currentRecList.length > 0)
               self.cutFrameToSubview();
-            }
+          }
         }
         this.hiddenJPEG.src = `http://127.0.0.1:1111/get_mjpeg/${this.config.videoID}`;
       }
@@ -1714,5 +1761,115 @@ export class IvmsplayerComponent implements OnInit {
     // console.log(arr)
     return false;
   }
+  async getTestConnect() {
+    const res = await this.api.getTest_Connection(this.addPtz, this.userPtz, this.passPtz, this.portPtz.toString());
+    // console.log('r', res)
+    if (res.code == 1) {
+      return true
+    }
+    else
+      return false;
+  }
 
+  getMoveUpPtz() {
+    // console.log('Up');
+    if (this.getTestConnect()) {
+      this.move(0, this.stepPanTilt, 0, 'UP');
+    } else
+      this.ser.showWarn('lỗi, camera không xoay lên được');
+
+  }
+  getMoveLeftPtz() {
+    if (this.getTestConnect()) {
+      this.move(-this.stepPanTilt, 0, 0, 'LEFT');
+    } else
+      this.ser.showWarn('lỗi, camera không xoay trái được');
+
+  }
+  getMoveRightPtz() {
+    if (this.getTestConnect()) {
+      this.move(this.stepPanTilt, 0, 0, 'RIGHT');
+    } else
+      this.ser.showWarn('lỗi, camera không xoay phải được');
+
+  }
+  getMoveDownPtz() {
+    // console.log('Down');
+    if (this.getTestConnect()) {
+      this.move(0, -this.stepPanTilt, 0, 'DOWN');
+    } else
+      this.ser.showWarn('lỗi, camera không xoay xuống được');
+
+  }
+  async getMoveHomePtz() {
+    // console.log('Home')
+    const res = await this.api.getMoveHomePtz(this.addPtz, this.userPtz, this.passPtz, this.portPtz.toString());
+    if (res.code !== 1)
+      this.ser.showWarn('camera không xoay được! Vui lòng kiểm tra chương trình!');
+  }
+  async move(x: number, y: number, z: number, opt: string) {
+    return new Promise(async resolve => {
+      const resStatus = await this.api.getStatusPtz(this.addPtz, this.userPtz, this.passPtz, this.portPtz.toString());
+      if (resStatus.code == 1) {
+        let tam = resStatus.data.ptzstatus.position;
+        let newX = tam.x + x;
+        let newY = tam.y + y;
+        let newZ = tam.zoom + z;
+        switch (opt) {
+          case 'UP':
+            if (newX >= 1) {
+              this.ser.showWarn('Lỗi, tới hạn góc xoay camera!');
+              return false;
+            }
+            break;
+          case 'DOWN':
+            if (newX <= -1) {
+              this.ser.showWarn('Lỗi, tới hạn góc xoay camera!');
+              return false;
+            }
+            break;
+          case 'LEFT':
+            if (newY >= 1) {
+              this.ser.showWarn('Lỗi, tới hạn góc xoay camera!');
+              return false;
+            }
+            break;
+          case 'RIGHT':
+            if (newY <= -1) {
+              this.ser.showWarn('Lỗi, tới hạn góc xoay camera!');
+              return false;
+            }
+            break;
+          case 'IN':
+            if (newZ >= 1) {
+              this.ser.showWarn('Lỗi, tới hạn góc xoay camera!');
+              return false;
+            }
+            break;
+          case 'OUT':
+            if (newZ <= 0) {
+              this.ser.showWarn('Lỗi, tới hạn góc xoay camera!');
+              return false;
+            }
+            break;
+        }
+        // console.log(resStatus.data.ptzstatus, newZ)
+        const res = await this.api.getMovePtz(this.addPtz, this.userPtz, this.passPtz, this.portPtz.toString(), newX, newY, newZ, this.isAbsolute);
+        if (res.code !== 1)
+          this.ser.showWarn('Lỗi! Vui lòng kiểm tra chương trình!')
+      }
+    })
+  }
+  async getZoomIn() {
+    if (this.getTestConnect()) {
+      this.move(0, 0, this.stepZoom, 'IN');
+    } else
+      this.ser.showWarn('lỗi, không phóng lớn được');
+  }
+  async getZoomOut() {
+    if (this.getTestConnect()) {
+      this.move(0, 0, -this.stepZoom, 'OUT');
+    } else
+      this.ser.showWarn('lỗi, không phóng lớn được');
+  }
 }

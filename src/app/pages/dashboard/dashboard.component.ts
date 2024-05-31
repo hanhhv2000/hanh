@@ -17,11 +17,11 @@ export class DashboardComponent implements AfterViewInit, OnInit {
   subscription: Subscription;
   sideBarOpen = false;
   downloadingFile: boolean = true;
- // khoa: any = [];
+  // khoa: any = [];
   sig: spiner_sig;
 
   constructor(private ser: ShareDataService, private router: Router) {
-    console.log('Dashboard component constructor');
+    // console.log('Dashboard component constructor');
     this.subscription = this.ser.currentSig.subscribe(msg => {
       this.sig = msg
       //  console.log(this.sig.signal);
@@ -36,18 +36,6 @@ export class DashboardComponent implements AfterViewInit, OnInit {
     })
 
   }
-
-  // closeModal(myModal) {
-  //   myModal.close();
-  //   console.log('abc');
-  // }
-  // itemChange(item, itemComponent) {
-  //   console.info('itemChanged', item, itemComponent);
-  // }
-
-  // itemResize(item, itemComponent) {
-  //   console.info('itemResized', item, itemComponent);
-  // }
 
   ngOnInit() {
 

@@ -8,6 +8,7 @@ import { IFaceProfileData } from 'app/interfaces/face-profile';
 })
 export class ViewFaceProfileDetailComponent implements OnInit {
   @Input() profileData: IFaceProfileData;
+  @Input() face: any;
   isOpenModal: boolean;
 
   constructor() {

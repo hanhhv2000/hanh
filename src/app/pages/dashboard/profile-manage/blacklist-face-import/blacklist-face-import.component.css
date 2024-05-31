@@ -60,7 +60,10 @@
   .tab-content-wrapper.data-table
   .data-table__title {
   font-size: 14px;
-  font-width: 600;
 }
 
 
+.width-10 {
+  width: 10% !important;
+  min-width: 10%;
+}

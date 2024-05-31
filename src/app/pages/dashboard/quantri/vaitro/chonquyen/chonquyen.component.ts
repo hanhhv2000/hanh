@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, Inject, Input, OnInit, Output, QueryList, Renderer2, ViewChildren } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Inject, Input, OnInit, Output, QueryList, Renderer2, SimpleChanges, ViewChildren } from '@angular/core';
 import { CLR_DIALOG_DATA } from 'clr-dialog';
 
 import { ApiService } from 'src/app/services/api.service';
@@ -28,9 +28,9 @@ export class ChonquyenComponent implements OnInit {
 
   ngOnInit(): void {
     this.refreshPer();
-    setTimeout(() => {
-      this.refresh_per();
-    }, 300);
+    // setTimeout(() => {
+    //   this.refresh_per();
+    // }, 300);
 
   }
   async refreshPer() {
@@ -40,6 +40,7 @@ export class ChonquyenComponent implements OnInit {
     }
   }
   private refresh_per() {
+    // console.log(this.selectedPermission)
     let tam = [];
     if (this.selectedPermission.length > 0) {
       this.selectedPermission.forEach(d => {
@@ -104,4 +105,14 @@ export class ChonquyenComponent implements OnInit {
     }
     return currentElement
   }
+  ngOnChanges(changes: SimpleChanges) {
+    for (let property in changes) {
+      if (property === 'selectedPermission') {
+        setTimeout(() => {
+          this.refresh_per();
+        }, 500);
+      }
+    }
+  }
+
 }

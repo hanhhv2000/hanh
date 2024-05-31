@@ -139,7 +139,6 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     this.cutVideo();
     this.Bando();
     // this.playBack()
-
     // setTimeout(() => {
     this.refresh_btn();
     // }, 200);
@@ -158,20 +157,15 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     const groupHeaderHeight = clrVerticalNav.getElementsByClassName('nav-group-content')[0].offsetHeight;
     const navToggleButtons = clrVerticalNav.getElementsByClassName('nav-trigger');
     let groupCount = clrVerticalNavGroups.length;
-    // console.log(clrVerticalNav);
-    // console.log('groupHeaderHeight: ' + groupHeaderHeight);
     if (navToggleButtons.length > 0) {
       groupCount++;
     }
-    // console.log('groupCount: ' + groupCount);
     this.sidebarAllGroupsHeaderHeight = groupHeaderHeight * groupCount;
-    // console.log(groupCount, groupHeaderHeight);
     for (const group of clrVerticalNavGroups) {
       if (group.classList.contains('is-expanded')) {
         this.sidebarExpandedGroupCount++;
       }
     }
-    // console.log('sidebarExpandedGroupCount: ' + this.sidebarExpandedGroupCount);
     this.calculateSidebarHeight();
     this.calculateGroupHeight();
     this.trans_sig_button(true);
@@ -180,11 +174,8 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
 
   refresh_btn() {
     const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
-    // const el = document.getElementsByTagName("CLR-VERTICAL-NAV")[0];
     const tam = clrVerticalNav.getElementsByTagName("BUTTON")[0];
-    // console.log(tam);
     tam.addEventListener('click', this.on_click.bind(this));
-    // tam1.addEventListener('click', this.on_clickIcon.bind(this));
   }
 
   private trans_sig_button(sig: boolean) {

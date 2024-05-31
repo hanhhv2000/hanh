@@ -36,7 +36,7 @@ export class ChildsequenceComponent implements OnInit {
   constructor(private toast: ToastrService, private api: ApiService, private _clrDialogService: ClrDialogService) { }
 
   ngOnInit(): void {
-    this.refresh_userInfor();
+    this.refresh_sequence();
 
   }
   openDialog(s: string) {
@@ -50,15 +50,15 @@ export class ChildsequenceComponent implements OnInit {
       }
     });
   }
-  async refresh_userInfor() {
+  async refresh_sequence() {
     //this.sequencename = [];
     const res = await this.api.getAllSequences();
-    console.log(res);
+    // console.log(res);
     this.sequencename = res['data'];
 
   }
   selectionChanged(value: any) {
-    console.log(value);
+    // console.log(value);
     this.messageChanged.next(value);
   }
   onDelete(e) {
@@ -69,11 +69,11 @@ export class ChildsequenceComponent implements OnInit {
   };
   onMsgChange(item: any) {
     if (item) {
-      this.refresh_userInfor();
+      this.refresh_sequence();
     }
   }
   onEdit(e) {
-    console.log(e);
+    // console.log(e);
     let tam: Preset = {
       title: 'Cập nhật sequence',
       data: e,
@@ -81,7 +81,6 @@ export class ChildsequenceComponent implements OnInit {
       btn_title: 'Đồng ý',
       shape: 'storage',
       shapeTitle: 'wrench'
-
     }
     this.preset = tam;
     this.modalPreset.open(this.preset);
@@ -110,7 +109,7 @@ export class ChildsequenceComponent implements OnInit {
         this.toast.success('Xóa thành công !', 'Thông báo', {
           tapToDismiss: true
         })
-        this.refresh_userInfor();
+        this.refresh_sequence();
       } else
         this.toast.info('Xóa không thành công ! ' + res.message, 'Thông báo', {
           tapToDismiss: true
@@ -122,6 +121,11 @@ export class ChildsequenceComponent implements OnInit {
     }
 
   }
+  // ngAfterViewInit() {
+  //   this.modalPreset.msg.subscribe(us => {
+  //     console.log('msg:', us);
+  //   })
+  // }
 
 
 }

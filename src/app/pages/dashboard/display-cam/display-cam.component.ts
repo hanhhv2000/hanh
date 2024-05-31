@@ -180,6 +180,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     this.lst.dashboard = [];
     this.lst.playerConfig = [];
     this.modalfavList.open(this.lst);
+
   }
   public modalHitSequence(): void {
     this.openDialog();
@@ -192,7 +193,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   ngOnInit() {
     window.display_cam_global_this = this;
     this.browserRefresh = browserRefresh;
-    console.log('dis', this.browserRefresh)
+    // console.log('dis', this.browserRefresh)
   }
   ngAfterViewInit() {
     // console.log('Current route:,');
@@ -228,12 +229,20 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       // console.log(this.dashboard, this.playerConfig)
     }, 400);
   }
+  openDialogchung() {
+    const dialogRef = this._clrDialogService.open(ConfirmComponent, { data: { content: 'abc' } });
+    // Handle the dialog result
+    dialogRef.afterClosed().subscribe(result => {
+      this.dialogResult = result;
+      //console.log(this.dialogResult);
+    });
+  }
   openDialog() {
     const dialogRef = this._clrDialogService.open(SequenceComponent, { data: { content: 'abc' } });
     // Handle the dialog result
     dialogRef.afterClosed().subscribe(result => {
       this.dialogResult = result;
-      //console.log(this.dialogResult);
+      console.log('result', this.dialogResult);
     });
   }
   openDialogSequence() {
@@ -241,7 +250,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     // Handle the dialog result
     dialogRef.afterClosed().subscribe(result => {
       this.dialogResult = result;
-      //   console.log(this.dialogResult);
+      console.log(this.dialogResult);
       // if (this.dialogResult) {
       //   this.openDialogSequence();
       // }
@@ -327,20 +336,20 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   ReceivePreset() {
     this.subscription = this.ser.subscribe("transferDataPreset", msg => {
-      //   console.log('msg', msg);
+      console.log('msg', msg);
       if (this.interval) {
         this.toast.info('Đang chạy tuần tự, vui lòng tắt thao tác này !', 'Thông báo', {
           tapToDismiss: true
         });
       } else {
         if (msg !== null) {
-          if (msg['preset'].length > 0) {
+          if (msg.preset.length > 0) {
             this.time = false;
             this.ser.transferData('transferTimer', true);
             setTimeout(() => {
               this.refresh_size();
             }, 300);
-            this.startTimer(msg['time'], msg['preset']);
+            this.startTimer(msg.time, msg.preset);
           }
           else {
             this.toast.info('Sequence không có Preset!', 'Thông báo');

@@ -50,50 +50,7 @@ export class CameraComponent implements OnInit {
     this.getServer();
     this.titleAction = 'Thao tác';
   }
-  // async GetAllCameras() {
-  //   this.cameraName = [];
-  //   try {
-  //     console.log('get all cam')
-  //     const res = await this.api.getAllCameras(false);
-  //     if (res.code == 1) {
-  //       this.cameraList = res.data
-  //       // console.log(this.cameraList)
-  //       res.data.forEach(d => {
-  //         let grpName: any
-  //         this.GetGroupCameraName().then(x => {
-  //           grpName = this.groupCamera.find(a => a.camGroupId = d.groupId).camGroupName;
-  //           console.log('grpName', grpName)
-  //           let tam = {
-  //             cameraId: d.cameraId,
-  //             name: d.name,
-  //             brand: d.brand,
-  //             long: d.long,
-  //             lat: d.lat,
-  //             address: d.address,
-  //             cameraDescription: d.cameraDescription,
-  //             camGroupId: d.camGroupId,
-  //             createdOn: d.createdOn,
-  //             organizationIds: d.organizationIds[0],
-  //             serverId: d.serverId,
-  //             serviceIds: d.serviceIds,
-  //             groupId: d.groupId,
-  //             groupCamName: grpName,
-  //             tag: d.tag,
-  //             output: d.output,
-  //             input: d.input,
-  //             enabledPtz: d.enabledPtz,
-  //             ptz: d.ptz,
-  //             subChannel: d.subChannel
-  //           }
-  //           this.cameraName.push(tam);
-  //         });
-  //       });
-  //     }
-  //   } catch (e) {
-  //     this.ser.showError(e);
 
-  //   }
-  // }
   async GetAll_Cameras() {
     this.cameraName = [];
     try {

@@ -1,8 +1,8 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import "@cds/core/alert/register";
-import "@cds/core/button/register";
+// import "@cds/core/alert/register";
+// import "@cds/core/button/register";
 import "@cds/core/modal/register";
-import "@cds/core/tag/register";
+// import "@cds/core/tag/register";
 import { fromEvent, Observable, Subscription } from 'rxjs';
 import { share_layoutConfigCam } from 'src/app/pages/share-data';
 import { ShareDataService } from 'src/app/pages/share-data.service';
@@ -36,14 +36,14 @@ export class ConfirmComponent implements AfterViewInit, OnInit {
   shapeTitle: string;
   // title :string ='';
   ngOnInit(): void {
-
+    console.log('asddddddddddddddfsf')
   }
 
   openModal = false;
   //btnText = 'OK!';
   open(lst: any) {
     // setTimeout(() => {
-    //   console.log('layout:' + JSON.stringify(lst));
+    console.log('layout:' + JSON.stringify(lst));
     // }, 200);
 
     this.list = 'u';
@@ -79,10 +79,10 @@ export class ConfirmComponent implements AfterViewInit, OnInit {
     //this.close.emit(null);
   }
   onUpdateCreate() {
-     console.log('here', this.favoriteList)
+    console.log('here', this.favoriteList)
     let favlist: share_layoutConfigCam = new share_layoutConfigCam();
     if (this.favoriteList !== null || this.favoriteList !== undefined) {
-      favlist.Id = this.favoriteList.Id.toString().replaceAll(' ','');
+      favlist.Id = this.load.replaceSpace(this.favoriteList.Id.toString());//.replaceAll(' ', '');
       favlist.Name = this.ten.toString().trimStart().trimEnd();
       favlist.dashboard = this.favoriteList.dashboard;
       favlist.playerConfig = this.favoriteList.playerConfig;
