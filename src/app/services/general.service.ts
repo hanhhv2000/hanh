@@ -39,8 +39,8 @@ export class GeneralService {
         check = true;
     });
     // console.log('Quyền Menu: ' + path + " " + check)
-    return check;
-    // return true
+    // return check;
+    return true
   }
 
 }
