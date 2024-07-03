@@ -39,7 +39,7 @@
                                 class="is-solid"></clr-icon></span>)</label>
                     <select clrInput name="Server" formControlName="Server">
                         <option *ngFor="let item of Server; let i = index" [value]="item.serverId">
-                            {{item.serverDescription}}
+                            {{item.serverName}}
                     </select>
                     <clr-control-error *clrIfError="'required'">Chưa chọn server!</clr-control-error>
                 </clr-input-container>

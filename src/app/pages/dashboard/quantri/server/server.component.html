@@ -21,7 +21,7 @@
                 <clr-dg-column [clrDgField]="'serverId'" class="width--id">
                     Mã server
                 </clr-dg-column>
-                <clr-dg-column [clrDgField]="'serverDescription'" class="width--mota">
+                <clr-dg-column [clrDgField]="'serverName'" class="width--mota">
                     Tên server
                 </clr-dg-column>
                 <clr-dg-column class="width--domain">
@@ -50,7 +50,7 @@
                         </button>
                     </clr-dg-action-overflow>
                     <clr-dg-cell class="width--id"> {{ item.serverId }} </clr-dg-cell>
-                    <clr-dg-cell class="width--mota"> {{ item.serverDescription }} </clr-dg-cell>
+                    <clr-dg-cell class="width--mota"> {{ item.serverName }} </clr-dg-cell>
                     <clr-dg-cell class="width--domain"> {{ item.domain }} </clr-dg-cell>
                     <clr-dg-cell class="width--ip"> {{ item.ipAddress }} </clr-dg-cell>
                     <clr-dg-cell class="width--ngaytao"> {{ item.createdOn }} </clr-dg-cell>
