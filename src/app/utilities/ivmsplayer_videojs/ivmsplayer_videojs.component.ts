@@ -5,7 +5,8 @@ import * as moment from 'moment';
 import fixWebmDuration from "fix-webm-duration";
 declare var Hls: any;
 declare var videojs: any;
-declare var Panzoom
+declare var Panzoom: any;
+declare var cv: any;
 import { AppConfigService } from '../../services/app-config.service';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
@@ -123,6 +124,9 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   srcType = 'video/mp4'
   //PLAYER WRAPPER
   timeoutForReDrawing = null
+  //Wrapper for motion
+  private motion_canvas
+  private motion_canvas_ctx
   //Extra Canvas Att for Drawing
   private canvas_display;
   private canvasDisplaylayCTX;
@@ -147,6 +151,18 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   private stepPanTilt: number = 0.05;
   private isAbsolute: boolean = true;
   private stepZoom: number = 0.05;
+
+  //MOTION
+  public motionObj = {
+    motionDetection:false,
+    msrc:null,
+    mdst:null,
+    mgray:null,
+    mcap:null,
+    mprevGray:null,
+    mdiff:null,
+  }
+ 
 
   constructor(public appConfig: AppConfigService, private el: ElementRef, private zone: NgZone
     , public host: ElementRef<HTMLElement>, private ser: ShareDataService, private api: ApiService,) {
@@ -391,7 +407,24 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       cursor: pointer; 
       color_fill: #000;
       font-size:1em;
-    }  
+    }      
+    .${this.config.videoID}-player-motionBtn{
+      text-align: center;
+      z-index: 9999;
+      position: absolute;
+      top: 50%;
+      left: 5px;
+      height:25px;
+      width:25px;
+      padding-top: 5px;
+      padding-bottom: 5px;
+      border: solid 1px ${this.appConfig.primaryColor};
+      border-radius:15px;
+      font-weight: bold;
+      font-size: 0.8rem;
+      cursor: pointer;
+      color: ${this.appConfig.primaryColor};
+    }
     .${this.config.videoID}-player-zoom-btns{
       z-index: 9999;
       position: absolute;
@@ -778,7 +811,9 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       `${this.config.videoID}-fullscreenBtn-svg`
     ]
     let self = this
-    this.html5Video = document.getElementById(`${this.config.videoID}`)
+    this.html5Video = document.getElementById(`${this.config.videoID}`);
+    this.motion_canvas = document.getElementById(`${this.config.videoID}-canvas-wraper`);
+    this.motion_canvas_ctx = this.motion_canvas.getContext('2d');
     this.canvas_display = document.getElementById(`${this.config.videoID}-canvas-wraper-display`);
     if (!this.config.cutPicture)
       this.panzoom = Panzoom(this.html5Video, {
@@ -839,6 +874,23 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         this.canvas.loadSource(this.config.url);
         // bind them together
         this.canvas.attachMedia(this.html5Video);
+
+        // Start processing motion when the video is playing
+        let self=this; 
+        this.html5Video.addEventListener('play', () => {
+          console.log('----------------------------------',self.html5Video.videoHeight, self.html5Video.videoWidth)
+          self.html5Video.height = self.html5Video.videoHeight;
+          self.html5Video.width = self.html5Video.videoWidth;
+          self.motionObj.msrc = new cv.Mat(self.html5Video.videoHeight, self.html5Video.videoWidth, cv.CV_8UC4);
+          self.motionObj.mdst = new cv.Mat(self.html5Video.videoHeight, self.html5Video.videoWidth, cv.CV_8UC1);
+          self.motionObj.mgray = new cv.Mat();
+          self.motionObj.mcap = new cv.VideoCapture(self.html5Video);
+          self.motionObj.mprevGray = new cv.Mat(self.html5Video.videoHeight, self.html5Video.videoWidth, cv.CV_8UC1);
+          self.motionObj.mdiff = new cv.Mat(self.html5Video.videoHeight, self.html5Video.videoWidth, cv.CV_8UC1);
+          requestAnimationFrame(function() {
+            self.motionDectionFn(self.motionObj, self.html5Video);
+          });
+        });
       }
     }
 
@@ -1951,6 +2003,68 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       this.move(0, 0, -this.stepZoom, 'OUT');
     } else
       this.ser.showWarn('lỗi, không phóng lớn được');
+  }
+  motionClick() {
+    if (this.motionObj.motionDetection)
+      this.motionObj.motionDetection = false
+    else
+    {
+      this.motionObj.motionDetection = true;
+      let self=this;
+      requestAnimationFrame(()=>{
+        self.motionDectionFn(self.motionObj, self.html5Video)
+      });    }
+  }
+
+  motionDectionFn(motionObj, html5Video) {
+    let self=this;
+    if (motionObj.motionDetection) {
+      try {
+        if (!html5Video.paused && !html5Video.ended) {
+          // console.log(html5Video)
+          motionObj.mcap.read(motionObj.msrc);
+          cv.cvtColor(motionObj.msrc, motionObj.mgray, cv.COLOR_RGBA2GRAY);
+          cv.GaussianBlur(motionObj.mgray, motionObj.mgray, new cv.Size(21, 21), 0, 0, cv.BORDER_DEFAULT);
+          cv.absdiff(motionObj.mgray, motionObj.mprevGray, motionObj.mdiff);
+          cv.threshold(motionObj.mdiff, motionObj.mdiff, 25, 255, cv.THRESH_BINARY);
+          cv.dilate(motionObj.mdiff, motionObj.mdiff, cv.Mat.ones(5, 5, cv.CV_8U), new cv.Point(-1, -1), 1);
+          let contours = new cv.MatVector();
+          let hierarchy = new cv.Mat();
+          cv.findContours(motionObj.mdiff, contours, hierarchy, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_SIMPLE);
+
+          let motionDetected = false;
+          for (let i = 0; i < contours.size(); ++i) {
+            let cnt = contours.get(i);
+            let rect = cv.boundingRect(cnt);
+            if (rect.width > 10 && rect.height > 10) {
+              let color = new cv.Scalar(255, 0, 0, 255);
+              cv.rectangle(motionObj.msrc, new cv.Point(rect.x, rect.y), new cv.Point(rect.x + rect.width, rect.y + rect.height), color, 2);
+              // Set motion detected to true
+              motionDetected = true;
+            }
+            cnt.delete();
+          }
+
+          // If motion is detected, trigger the notification
+          if (motionDetected) {
+            // console.log('Motion detected!');
+          }
+
+          // Show the processed frame on the canvas
+          cv.imshow(html5Video.id + '-canvas-wraper', motionObj.msrc);
+          // Store the current grayscale image as the previous one for the next iteration
+          motionObj.mprevGray = motionObj.mgray.clone();
+
+          // Clean up
+          contours.delete(); hierarchy.delete();
+          requestAnimationFrame(()=>{
+            self.motionDectionFn(motionObj, html5Video)
+          });
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    }
   }
 
 }
