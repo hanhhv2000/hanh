@@ -10,6 +10,7 @@ declare var cv: any;
 import { AppConfigService } from '../../services/app-config.service';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
+import { timestamp } from 'rxjs';
 
 @Component({
   selector: 'app-ivmsplayer-videojs',
@@ -21,6 +22,8 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   @Output('fullScreen') fullScreen = new EventEmitter<any>();
   @Output('dichVu') dichVu = new EventEmitter<any>();
   @Output('stream') stream = new EventEmitter<any>();
+  @Output('motion-alert') motionAlert = new EventEmitter<any>();
+
   @ViewChildren('divPtz', { read: ElementRef }) divPtzChildren!: QueryList<ElementRef>;
   @Input() arrSub: any = [];
   @Input() config: {
@@ -154,15 +157,15 @@ export class IvmsplayerVideoJSComponent implements OnInit {
 
   //MOTION
   public motionObj = {
-    motionDetection:false,
-    msrc:null,
-    mdst:null,
-    mgray:null,
-    mcap:null,
-    mprevGray:null,
-    mdiff:null,
+    motionDetection: false,
+    msrc: null,
+    mdst: null,
+    mgray: null,
+    mcap: null,
+    mprevGray: null,
+    mdiff: null,
   }
- 
+  private lastMotionAlert = null
 
   constructor(public appConfig: AppConfigService, private el: ElementRef, private zone: NgZone
     , public host: ElementRef<HTMLElement>, private ser: ShareDataService, private api: ApiService,) {
@@ -186,6 +189,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
 
   }
   setDefaultInput() {
+    // console.log('OriginalConfig', this.config)
     if (this.config.autoPlay == null)
       this.config.autoPlay = false;
     // if (this.config.autoRestart == null)
@@ -198,7 +202,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       this.config.codec = 'h264';
     if (this.config.cutPicture == null)
       this.config.cutPicture = false;
-    if (this.config.service.toLowerCase() == 'file') {
+    if (this.config.service.toLowerCase() == 'file' || this.config.service.toLowerCase() == 'webm') {
       this.config.service = 'hls';
       if (this.config.codec.toLowerCase() == 'h265') {
         this.isPlayback265 = true;
@@ -206,8 +210,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         this.config.url = `http://127.0.0.1:1111/webm_stream/${this.config.videoID}/@@@${this.config.url}`
       }
     }
-
-
     console.log('Config----', this.config)
   }
 
@@ -874,27 +876,24 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         this.canvas.loadSource(this.config.url);
         // bind them together
         this.canvas.attachMedia(this.html5Video);
-
-        // Start processing motion when the video is playing
-        let self=this; 
-        this.html5Video.addEventListener('play', () => {
-          console.log('----------------------------------',self.html5Video.videoHeight, self.html5Video.videoWidth)
-          self.html5Video.height = self.html5Video.videoHeight;
-          self.html5Video.width = self.html5Video.videoWidth;
-          self.motionObj.msrc = new cv.Mat(self.html5Video.videoHeight, self.html5Video.videoWidth, cv.CV_8UC4);
-          self.motionObj.mdst = new cv.Mat(self.html5Video.videoHeight, self.html5Video.videoWidth, cv.CV_8UC1);
-          self.motionObj.mgray = new cv.Mat();
-          self.motionObj.mcap = new cv.VideoCapture(self.html5Video);
-          self.motionObj.mprevGray = new cv.Mat(self.html5Video.videoHeight, self.html5Video.videoWidth, cv.CV_8UC1);
-          self.motionObj.mdiff = new cv.Mat(self.html5Video.videoHeight, self.html5Video.videoWidth, cv.CV_8UC1);
-          requestAnimationFrame(function() {
-            self.motionDectionFn(self.motionObj, self.html5Video);
-          });
-        });
       }
     }
 
-
+    // Start processing motion when the video is playing
+    this.html5Video.addEventListener('play', () => {
+      console.log('----------------------------------', self.html5Video.videoHeight, self.html5Video.videoWidth)
+      self.html5Video.height = self.html5Video.videoHeight;
+      self.html5Video.width = self.html5Video.videoWidth;
+      self.motionObj.msrc = new cv.Mat(self.html5Video.videoHeight, self.html5Video.videoWidth, cv.CV_8UC4);
+      self.motionObj.mdst = new cv.Mat(self.html5Video.videoHeight, self.html5Video.videoWidth, cv.CV_8UC1);
+      self.motionObj.mgray = new cv.Mat();
+      self.motionObj.mcap = new cv.VideoCapture(self.html5Video);
+      self.motionObj.mprevGray = new cv.Mat(self.html5Video.videoHeight, self.html5Video.videoWidth, cv.CV_8UC1);
+      self.motionObj.mdiff = new cv.Mat(self.html5Video.videoHeight, self.html5Video.videoWidth, cv.CV_8UC1);
+      requestAnimationFrame(function () {
+        self.motionDectionFn(self.motionObj, self.html5Video);
+      });
+    });
     //For Drawing Rec
     try {
       this.canvasDisplaylayCTX = this.canvas_display.getContext("2d");
@@ -2007,17 +2006,17 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   motionClick() {
     if (this.motionObj.motionDetection)
       this.motionObj.motionDetection = false
-    else
-    {
+    else {
       this.motionObj.motionDetection = true;
-      let self=this;
-      requestAnimationFrame(()=>{
+      let self = this;
+      requestAnimationFrame(() => {
         self.motionDectionFn(self.motionObj, self.html5Video)
-      });    }
+      });
+    }
   }
 
   motionDectionFn(motionObj, html5Video) {
-    let self=this;
+    let self = this;
     if (motionObj.motionDetection) {
       try {
         if (!html5Video.paused && !html5Video.ended) {
@@ -2048,16 +2047,32 @@ export class IvmsplayerVideoJSComponent implements OnInit {
           // If motion is detected, trigger the notification
           if (motionDetected) {
             // console.log('Motion detected!');
+            if (self.lastMotionAlert == null) {
+              self.lastMotionAlert = moment().valueOf();
+            }
+            else {
+              let current = moment().valueOf();
+              let diff = current - self.lastMotionAlert;
+              if (diff >= 5000) {
+                //kiểm tra trong khoảng 5s gần nhất có chuyển động hay không, nếu có thì bỏ qua cảnh báo này.
+                self.lastMotionAlert = current;
+                self.motionAlert.emit({
+                  timestamp: self.lastMotionAlert
+                })
+                console.log(self.lastMotionAlert)
+              }
+            }
           }
 
           // Show the processed frame on the canvas
-          cv.imshow(html5Video.id + '-canvas-wraper', motionObj.msrc);
+          let id = self.config.videoID + '-canvas-wraper';
+          cv.imshow(id, motionObj.msrc);
           // Store the current grayscale image as the previous one for the next iteration
           motionObj.mprevGray = motionObj.mgray.clone();
 
           // Clean up
           contours.delete(); hierarchy.delete();
-          requestAnimationFrame(()=>{
+          requestAnimationFrame(() => {
             self.motionDectionFn(motionObj, html5Video)
           });
         }

@@ -876,7 +876,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     // return this.dataPlayer[idx].ouput[service].enable;
   }
   addItem(item, index, model, s: any) {
-
     let optionsCam = this.chonLuong(item, index, model, s);
     if (optionsCam.infor == '') {
       if (this.isNewItem(item)) {
@@ -915,7 +914,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
 
   inputConfigCamera(item, optionsCam, s: any) {
-    console.log('item:----', item.enabled_ptz);
+    // console.log('inputConfigCamera:----', item, optionsCam, s);
     let temp;
     if (item.enabled_ptz == 1) {
       let config_ptz = JSON.parse(item.config_ptz);
@@ -938,7 +937,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     };
   }
   chonLuong(item, index, model, s: any) {
-    console.log('Kiểm tra luồng ', s);
+    // console.log('Kiểm tra luồng ', s);
     let url_link: string = '';
     let codec: string = '';
     let luongCamera: string = '';
@@ -953,21 +952,10 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
             service = s.dichvu;
           }
           else {
-            setTimeout(() => {
-              const tam = this.sendLink(item.cameraId, this.globalConfig.link + s.link);
-              if (tam) {
-                url_link = this.linkMjpeg.getPlayMejpegLink(item.cameraId);
-                codec = s.codec;
-                service = 'mjpeg';
-              }
-              //const lnk =  this.api.getSendMjpegLink(item.cameraId, this.globalConfig.link + s.link);
-              //console.log('link', lnk);
-            }, 300);
-
-            //console.log(link);
-            // if (link == 'Thêm luồng thành công') {
-
-            // }
+            //In HLS265 case, use webm
+            url_link = this.globalConfig.link + s.link;
+            codec = s.codec;
+            service = 'webm';
           }
         }
         else {
