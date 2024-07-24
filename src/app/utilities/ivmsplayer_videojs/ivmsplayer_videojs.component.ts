@@ -202,6 +202,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       this.config.codec = 'h264';
     if (this.config.cutPicture == null)
       this.config.cutPicture = false;
+    //if playback hls 265 or live hls 265, convert to webm
     if (this.config.service.toLowerCase() == 'file' || this.config.service.toLowerCase() == 'webm') {
       this.config.service = 'hls';
       if (this.config.codec.toLowerCase() == 'h265') {
