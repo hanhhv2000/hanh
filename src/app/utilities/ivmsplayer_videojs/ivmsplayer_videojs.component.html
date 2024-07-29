@@ -15,68 +15,12 @@
       <div (click)="zoomout()" title="Thu nhỏ">-</div>
       <div (click)="resetZoom()" title="Về kích thước lúc đầu"><span>⟳</span></div>
     </div>
-    <!-- <div [class]="config.videoID + '-player-right-dichvu'" title="Chọn dịch vụ" *ngIf="!config.isPlayback">
-      <clr-signpost>
-        <button class="btn btn-link btn-icon" aria-label="Icon Button Trigger" clrSignpostTrigger>
-          <clr-icon shape="cog" class="is-solid" style="color: white ;font-size: 16px;" aria-placeholder="Chọn dịch vụ">
-          </clr-icon>
-        </button>
-        <clr-signpost-content [clrPosition]="'left-bottom'" *clrIfOpen>
-          <h6>Chọn dịch vụ</h6>
-          <hr style="text-align:left;margin-left:0; margin-top: 0px; margin-bottom: 0px;">
-          <clr-radio-container style="font-size: 11px;">
-            
-            <clr-radio-wrapper *ngIf="kieu.hls">
-              <input type="radio" clrRadio name="option" value="0" [(ngModel)]="statusModel" (change)="changeMode();" />
-              <label>HLS</label>
-            </clr-radio-wrapper>
-            <clr-radio-wrapper *ngIf="kieu.rtsp">
-              <input type="radio" clrRadio name="option" value="1" [(ngModel)]="statusModel" (change)="changeMode();" />
-              <label>RTSP</label>
-            </clr-radio-wrapper>
-            <clr-radio-wrapper *ngIf="kieu.mjpeg">
-              <input type="radio" clrRadio name="option" value="2" [(ngModel)]="statusModel" (change)="changeMode();" />
-              <label>MJPEG</label>
-            </clr-radio-wrapper>
-            <clr-radio-wrapper *ngIf="kieu.ws">
-              <input type="radio" clrRadio name="option" value="3" [(ngModel)]="statusModel" (change)="changeMode();" />
-              <label>WEBSOCKET</label>
-            </clr-radio-wrapper>
-          </clr-radio-container>
-        </clr-signpost-content>
-      </clr-signpost>
-    </div>
-    <div [class]="config.videoID + '-player-right-luong'" *ngIf="kieuLuong == true && config.isPlayback !== true"
-      title="Chọn luồng">
-      <clr-signpost>
-        <button class="btn btn-link btn-icon" aria-label="Icon Button Trigger" clrSignpostTrigger>
-          <clr-icon shape="vmw-app" class="is-solid" style="color: white ;font-size: 16px;">
-          </clr-icon>
-        </button>
-        <clr-signpost-content [clrPosition]="'left-bottom'" *clrIfOpen>
-          <h6>Chọn luồng</h6>
-          <hr style="text-align:left;margin-left:0; margin-top: 0px; margin-bottom: 0px;">
-          <clr-radio-container>
-           
-            <clr-radio-wrapper>
-              <input type="radio" clrRadio name="opt" [value]="0" [(ngModel)]="statusLuong"
-                (change)="changeStream();" />
-              <label>Chính</label>
-            </clr-radio-wrapper>
-            <clr-radio-wrapper>
-              <input type="radio" clrRadio name="opt" [value]="1" [(ngModel)]="statusLuong"
-                (change)="changeStream();" />
-              <label>Phụ</label>
-            </clr-radio-wrapper>
-          </clr-radio-container>
-        </clr-signpost-content>
-      </clr-signpost>
-    </div> -->
+    <div [class]="config.videoID + '-player-motionBtn'" (click)="motionClick()">M</div>
 
     <div [class]="config.videoID + '-player-placeholder'">
       <img src="../../../assets/imgs/nocam.gif" (error)="changeImgSource($event, 'assets/imgs/nocam.gif')" />
     </div>
-    <video [hidden]="config.cutPicture" (loadedmetadata)="videoDoneLoadingMeta()" (ended)="videoEnded()"
+    <video crossorigin="anonymous" [hidden]="config.cutPicture || motionObj.motionDetection" (loadedmetadata)="videoDoneLoadingMeta()" (ended)="videoEnded()"
       (pause)="videoPaused()" (playing)="videoIsPlaying()" (play)="videoStarted()" (error)="videoError()"
       [id]="config.videoID" data-setup='{"controls": false, "autoplay": false, "preload": "metadata", "fluid": true}'>
       <source [src]="config.url" [type]="srcType" />
@@ -86,7 +30,7 @@
         <a href="https://videojs.com/html5-video-support/" target="_blank">supports HTML5 video</a>
       </p>
     </video>
-    <canvas [id]="config.videoID + '-canvas-wraper'"></canvas>
+    <canvas [hidden]="!motionObj.motionDetection" [id]="config.videoID + '-canvas-wraper'"></canvas>
 
     <ng-container *ngIf="config.cutPicture">
       <canvas [id]="config.videoID + '-canvas-wraper-display'"></canvas>

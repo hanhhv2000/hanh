@@ -7,7 +7,6 @@ import { ApiService } from 'src/app/services/api.service';
 import { AuthService } from 'src/app/services/auth.service';
 import { XacnhanComponent } from 'src/app/utilities/modal/xacnhan/xacnhan.component';
 import { CapnhatServerComponent } from './capnhat-server/capnhat-server.component';
-import { CamStatusManagerService } from 'src/app/services/cam-status-manager.service';
 
 @Component({
   selector: 'app-server',
