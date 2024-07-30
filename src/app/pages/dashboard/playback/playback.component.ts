@@ -10,6 +10,8 @@ import { IvmsplayerComponent } from 'src/app/utilities/ivmsplayer/ivmsplayer.com
 import { PlaybackTimelineComponent } from 'src/app/utilities/playback-timeline/playback-timeline.component';
 import { isPrefixedOrSuffixedBy } from '@cds/core/internal';
 import { IvmsplayerVideoJSComponent } from 'src/app/utilities/ivmsplayer_videojs/ivmsplayer_videojs.component';
+import { QrCodeComponent } from '../dialogs/qr-code/qr-code.component';
+import { ClrDialogService } from 'clr-dialog';
 
 
 @Component({
@@ -42,6 +44,7 @@ export class PlaybackComponent implements OnInit {
   sharedData: share_layoutConfigCam = null;
   private subscription: Subscription[] = [];
   resize: resize_scr;
+  dialogResult: any;
   sig: spiner_sig;
   lst: share_layoutConfigCam;
   FileCamList: any = [];
@@ -102,8 +105,8 @@ export class PlaybackComponent implements OnInit {
     private ccid: CamStatusManagerService,
     private video: ShareDataService,
     private apivideolist: ApiService,
-    private renderer: Renderer2
-
+    private renderer: Renderer2,
+    private _clrDialogService: ClrDialogService,
   ) {
     this.speed = 1;
     this.isPlayClick = false;
@@ -932,6 +935,24 @@ export class PlaybackComponent implements OnInit {
     }
 
   }
+
+  genQrCode(index) {
+    console.log('genQrCode ', index);
+
+    if (index > -1) {
+      let tam = this.playerConfig[index];
+
+      const dialogRef = this._clrDialogService.open(QrCodeComponent, { data: { content: 'true', data:tam, url:tam.url } });
+      dialogRef.afterClosed().subscribe(result => {
+        this.dialogResult = result;
+        console.log(this.dialogResult);
+       
+      });
+    }
+
+   
+  } 
+
   chkItemArrEmpty(arr): boolean {
     for (let i = 0; i < arr.length; i++) {
       if (arr[i] !== '')

@@ -1,0 +1,19 @@
+<clr-modal [clrModalOpen]="modal" [clrModalSize]="'xl'" [clrModalClosable]="false">
+    <div class="modal-title">
+        <clr-icon shape="qr-code" status="info" class="is-solid">
+        </clr-icon>&nbsp;<span class="chu">QR code
+        </span>
+    </div>
+    <div class="modal-body">
+            <div style=" display: block;
+            margin-left: auto;
+            margin-right: auto;
+            width: 40%;" id="qrcode"></div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-info btn-lg" clrDialogClose>
+            <clr-icon shape="times-circle"></clr-icon>&nbsp;Đóng
+        </button>
+    </div>
+
+</clr-modal>

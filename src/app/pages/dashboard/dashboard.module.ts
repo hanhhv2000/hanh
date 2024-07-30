@@ -160,6 +160,7 @@ import { TuyenduongComponent } from './quantri/tuyen-duong/tuyenduong/tuyenduong
 import { ChitietTuyenduongComponent } from './quantri/tuyen-duong/tuyenduong/chitiet-tuyenduong/chitiet-tuyenduong/chitiet-tuyenduong.component';
 import { ImportTuyenduongComponent } from './quantri/tuyen-duong/tuyenduong/import-tuyenduong/import-tuyenduong/import-tuyenduong.component';
 import { DialogXoaTuyenduongComponent } from './quantri/tuyen-duong/dialog/dialog-xoa-tuyenduong/dialog-xoa-tuyenduong.component';
+import { QrCodeComponent } from './dialogs/qr-code/qr-code.component';
 
 // import { RoundProgressModule } from 'angular-svg-round-progressbar';
 //import { PresetPopupComponent } from '../preset-popup/preset-popup.component';
@@ -312,6 +313,7 @@ ClarityIcons.addIcons(
     ChitietTuyenduongComponent,
     ImportTuyenduongComponent,
     DialogXoaTuyenduongComponent,
+    QrCodeComponent,
   ],
   imports: [
     CommonModule,

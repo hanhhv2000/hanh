@@ -31,6 +31,9 @@
             <cds-icon shape="window-close" solid *ngIf="playerConfig[idx] !== ''" (click)="rmClick(idx)" size="md"
                 style="background:transparent; --color: white ; position: absolute; top: 0; right: 0; z-index: 1000;cursor: pointer; ">
             </cds-icon>
+            <clr-icon shape="qr-code" *ngIf="playerConfig[idx] !== ''" (click)="genQrCode(idx)" size="22" title="Chia sẻ"
+            style="background:transparent; --color: white ; position: absolute; top: 30px; right: 5px; z-index: 1000;cursor: pointer;">
+        </clr-icon>
         </gridster-item>
     </gridster>
 </div>

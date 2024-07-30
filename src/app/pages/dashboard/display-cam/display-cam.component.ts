@@ -20,6 +20,8 @@ import { IvmsplayerVideoJSComponent } from 'src/app/utilities/ivmsplayer_videojs
 import { AppConfigService } from 'src/app/services/app-config.service';
 import { browserRefresh } from '../../login/login.component';
 import { GeneralService } from 'src/app/services/general.service';
+import { QrCodeComponent } from '../dialogs/qr-code/qr-code.component';
+declare var QRCode: any;
 declare global {
   interface Window {
     display_cam_global_this: any;
@@ -1072,6 +1074,22 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       }
     }
   }
+
+  genQrCode(index) {
+    console.log('genQrCode ', index);
+
+    if (index > -1) {
+      let tam = this.playerConfig[index];
+
+      const dialogRef = this._clrDialogService.open(QrCodeComponent, { data: { content: 'true', data:tam, url:tam.url } });
+      dialogRef.afterClosed().subscribe(result => {
+        this.dialogResult = result;
+        console.log(this.dialogResult);
+       
+      });
+    }
+  } 
+
   refreshBtnResize(cameraId): void {
     let t = cameraId + '-player-container';
     let tam, tam1, tam2: any;
@@ -1202,4 +1220,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       })
     }
   }
+
+  
 }
