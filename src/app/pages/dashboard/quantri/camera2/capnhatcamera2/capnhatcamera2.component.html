@@ -129,6 +129,9 @@
                         <clr-dg-column class="width--type">
                             Type
                         </clr-dg-column>
+                        <clr-dg-column class="width--type">
+                            isMotion
+                        </clr-dg-column>
                         <clr-dg-placeholder><Span style="font-size: 12px;">Không tìm thấy dữ
                                 liệu!</Span></clr-dg-placeholder>
                         <clr-dg-row *clrDgItems="let item of serviceFile" [clrDgItem]="item">
@@ -148,6 +151,9 @@
                             <clr-dg-cell class="width--rate"> {{ item.rate }} </clr-dg-cell>
                             <clr-dg-cell class="width--size"> {{ item.size }} </clr-dg-cell>
                             <clr-dg-cell class="width--type"> {{ item.type }} </clr-dg-cell>
+                            <clr-dg-cell class="width--type" style="text-align: center;">
+                                <cds-icon *ngIf="item.isMotion" shape="success-standard" status="neutral"></cds-icon>
+                            </clr-dg-cell>
                         </clr-dg-row>
 
                         <clr-dg-footer>
