@@ -170,6 +170,86 @@
             <div class="clr-row">
                 <div class="clr-col-md-1">
                     <clr-toggle-container>
+                        <label>TIMER</label>
+                        <clr-toggle-wrapper>
+                            <input type="checkbox" clrToggle name="statusTimer" (change)="onChange('Timer');"
+                                [checked]='toggleTimer' />
+                            <label>{{statusTimer}}</label>
+                        </clr-toggle-wrapper>
+                    </clr-toggle-container>
+                </div>
+
+                <div class="clr-col-md-11" *ngIf="toggleTimer">
+                    <clr-datagrid #clrVerticalNav1 [clrDgLoading]="loading">
+                        <clr-dg-action-bar style="margin-top: 10px;">
+                            <span class="label label-info" (click)="onAdd('timer');" style="cursor: pointer"><clr-icon
+                                    shape="plus-circle" class="white is-solid"></clr-icon>&nbsp;Thêm Timer</span>(<span
+                                class="symbol"><clr-icon shape="star" size="6" class="is-solid"></clr-icon></span>)
+
+                        </clr-dg-action-bar>
+                        <clr-dg-column class="width--numhls">
+                            <ng-container>
+                                Status
+                            </ng-container>
+                        </clr-dg-column>
+                        <clr-dg-column class="width--codec">
+                            Codec
+                        </clr-dg-column>
+                        <clr-dg-column class="width--interval">
+                            Interval
+                        </clr-dg-column>
+                        <clr-dg-column class="width--rate">
+                            Rate
+                        </clr-dg-column>
+                        <clr-dg-column class="width--size">
+                            Size
+                        </clr-dg-column>
+                        <clr-dg-column class="width--type">
+                            Type
+                        </clr-dg-column>
+                        <clr-dg-column class="width--type">
+                            Bắt đầu
+                        </clr-dg-column>
+                        <clr-dg-column class="width--type">
+                            Kết thúc
+                        </clr-dg-column>
+                        <clr-dg-placeholder><Span style="font-size: 12px;">Không tìm thấy dữ
+                                liệu!</Span></clr-dg-placeholder>
+                        <clr-dg-row *clrDgItems="let item of serviceTimer" [clrDgItem]="item">
+                            <clr-dg-action-overflow>
+                                <button class="action-item" (click)="onEdit(item,'timer')"
+                                    style="font-size:12px;color:azure">
+                                    <clr-icon shape="note" class="is-highlight"></clr-icon>&nbsp;Sửa
+                                </button>
+                                <button class="action-item" (click)="onDelete(item,'file')"
+                                    style="font-size:12px;color:azure">
+                                    <clr-icon shape="trash" class="is-error"></clr-icon>&nbsp;Xóa
+                                </button>
+                            </clr-dg-action-overflow>
+                            <clr-dg-cell class="width--numhls"> {{ (item.outputID !==null && item.outputID !== undefined && item.outputID !== 1) ? 'STOP' : 'START'  }} </clr-dg-cell>
+                            <clr-dg-cell class="width--codec"> {{item.codec}} </clr-dg-cell>
+                            <clr-dg-cell class="width--interval"> {{ item.interval }} </clr-dg-cell>
+                            <clr-dg-cell class="width--rate"> {{ item.rate }} </clr-dg-cell>
+                            <clr-dg-cell class="width--size"> {{ item.size }} </clr-dg-cell>
+                            <clr-dg-cell class="width--type"> {{ item.type }} </clr-dg-cell>
+                            <clr-dg-cell class="width--type"> {{ item.timeStartFile }} </clr-dg-cell>
+                            <clr-dg-cell class="width--type"> {{ item.timeEndFile }} </clr-dg-cell>
+                        </clr-dg-row>
+
+                        <clr-dg-footer>
+                            <clr-dg-pagination #pagination [clrDgPageSize]="5">
+                                <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">dòng /
+                                    trang</clr-dg-page-size>
+                                {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
+                                của {{pagination.totalItems}} dòng
+                            </clr-dg-pagination>
+                        </clr-dg-footer>
+                    </clr-datagrid>
+                </div>
+            </div>
+            <div class="clr-row">
+                <div class="clr-col-md-1">
+                    <clr-toggle-container>
                         <label>RTSP</label>
                         <clr-toggle-wrapper>
                             <input type="checkbox" clrToggle name="statusRtsp" (change)="onChange('Rtsp');"

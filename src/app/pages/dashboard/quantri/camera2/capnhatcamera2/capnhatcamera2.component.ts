@@ -11,6 +11,7 @@ import { RtspComponent } from '../rtsp/rtsp.component';
 import { WsComponent } from '../ws/ws.component';
 import { XacnhanComponent } from 'src/app/utilities/modal/xacnhan/xacnhan.component';
 import { RtmpComponent } from '../rtmp/rtmp.component';
+import { TimerComponent } from '../timer/timer.component';
 
 @Component({
   selector: 'app-capnhatcamera2',
@@ -56,25 +57,30 @@ export class Capnhatcamera2Component implements OnInit {
   serviceHLS: any = [];
   service_HLS: any = [];
   serviceFile: any = [];
+  serviceTimer: any = [];
   serviceRtsp: any = [];
   serviceWs: any = [];
   serviceRtmp: any = [];
   toggleHLS: boolean = false;
   toggleFile: boolean = false;
+  toggleTimer: boolean = false;
   toggleRtsp: boolean = false;
   toggleWs: boolean = false;
   toggleRtmp: boolean = false;
   statusHLS: string = 'Disable';
   statusFile: string = 'Disable';
+  statusTimer: string = 'Disable';
   statusRtsp: string = 'Disable';
   status_WS: string = 'Disable';
   statusRtmp: string = 'Disable';
   arrData: any = [];
+  lstJob: any = [];
   selectedRow: boolean = true;
   constructor(@Inject(CLR_DIALOG_DATA) public data, private fb: FormBuilder, private _clrDialogService: ClrDialogService,
     public dialogRef: ClrDialogRef<CapnhatCameraComponent>, private api: ApiService,
     private ser: ShareDataService, private elementRef: ElementRef, private renderer: Renderer2) {
     this.content = data.content;
+    console.log('capnhat2  this.content',  this.content);
     this.signUpForm = this.fb.group({
       rtsp: ['', [
         Validators.required,
@@ -134,6 +140,18 @@ export class Capnhatcamera2Component implements OnInit {
           }, 300);
 
         break;
+      case 'Timer':
+        this.toggleTimer = !this.toggleTimer;
+        this.statusTimer = this.toggleTimer == true ? 'Enable' : 'Disable';
+        if (!this.toggleTimer) {
+          this.serviceTimer = [];
+        } else
+
+          setTimeout(() => {
+            this.getElement(this.verticalNavChildren1.first.nativeElement);
+          }, 300);
+
+        break;
       case 'Rtsp':
         this.toggleRtsp = !this.toggleRtsp;
         this.statusRtsp = this.toggleRtsp == true ? 'Enable' : 'Disable';
@@ -171,6 +189,7 @@ export class Capnhatcamera2Component implements OnInit {
   async getMeta() {
     try {
       const res = await this.api.getAllMeta();
+      this.lstJob = await this.api.getListJob();
       this.meta = res.data;
       let tam = [];
       let s: any = [];
@@ -249,7 +268,29 @@ export class Capnhatcamera2Component implements OnInit {
                 isMotion: l.file.config.isMotion
               });
             }
-
+            break;
+          case 'timer':
+            if (l.timer.enable == 1) {
+           
+              this.toggleTimer = true;
+              this.statusTimer = 'Enalbe';
+              this.serviceTimer.push({
+                index: this.serviceTimer.length,
+                profileID: d.profileID,
+                enable: 1,
+                status: 'alo',
+                outputID: l.timer.outputID,
+                outputNum: l.timer.outputNum,
+                codec: l.timer.config.codec,
+                interval: l.timer.config.interval,
+                rate: this.rateOutFile.find(y => y.id == l.timer.config.rate).value,// tam.config.rate,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
+                size: this.sizeOutFile.find(x => x.id == l.timer.config.size).value,// tam.config.size,
+                type: l.timer.config.type,
+                link: l.timer.link,
+                timeStartFile: l.timer.config.timeStartFile ?? '',
+                timeEndFile: l.timer.config.timeEndFile ?? '',
+              });
+            }
             break;
           case 'rtsp':
             if (l.rtsp.enable == 1) {
@@ -344,6 +385,19 @@ export class Capnhatcamera2Component implements OnInit {
         let resfile = this.getItemDelete(k, 'file')
         if (Object.keys(resfile).length !== 0) {
           body.input[0].output.push(this.convertFormatToInsert(resfile, 'file', this.content.data));
+        }
+      }
+    }
+
+    if (this.serviceTimer.length > 0) {
+      this.serviceTimer.forEach(d => {
+        body.input[0].output.push(this.convertFormatToInsert(d, 'timer', this.content.data));
+      })
+      if (this.content.data.length > 0) {
+        let k = this.serviceTimer.filter(v => v.outputID !== undefined);
+        let resfile = this.getItemDelete(k, 'timer')
+        if (Object.keys(resfile).length !== 0) {
+          body.input[0].output.push(this.convertFormatToInsert(resfile, 'timer', this.content.data));
         }
       }
     }
@@ -458,6 +512,7 @@ export class Capnhatcamera2Component implements OnInit {
   openDialog(t: any, s: any) {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(result => {
+      console.log('capnhat2 ', result);
       const tam = result.data;
       if (tam) {
         switch (t) {
@@ -521,6 +576,40 @@ export class Capnhatcamera2Component implements OnInit {
             }
             this.getElement(this.verticalNavChildren1.first.nativeElement);
             break;
+
+            case TimerComponent:
+              if (s.title == 'Thêm mới')
+                this.serviceTimer.push({
+                  index: this.serviceTimer.length,
+                  enable: 1,
+                  outputID: tam.outputID,
+                  outputNum: tam.outputNum,
+                  codec: tam.config.codec,
+                  interval: tam.config.interval,           // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
+                  rate: this.rateOutFile.find(y => y.id == tam.config.rate).value,// tam.config.rate,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
+                  size: this.sizeOutFile.find(x => x.id == tam.config.size).value,// tam.config.size,
+                  type: tam.config.type,
+                  timeStartFile: tam.config.timeStartFile,
+                  timeEndFile: tam.config.timeEndFile,
+                });
+              else {
+                this.serviceTimer.forEach(d => {
+                  // if()
+                  if (d.index == s.data.index) {
+                    setTimeout(() => {
+                      d.codec = tam.config.codec;
+                      d.interval = tam.config.interval;          // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
+                      d.rate = this.rateOutFile.find(y => y.id == tam.config.rate).value,// tam.config.rate,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
+                        d.size = this.sizeOutFile.find(x => x.id == tam.config.size).value,// tam.config.size,
+                        d.type = tam.config.type;
+                      d.timeStartFile = tam.config.timeStartFile.value;
+                      d.timeEndFile = tam.config.timeEndFile.value;
+                    }, 300);
+                  }
+                })
+              }
+              this.getElement(this.verticalNavChildren1.first.nativeElement);
+              break;  
           case RtspComponent:
             if (s.title == 'Thêm mới')
               this.serviceRtsp.push({
@@ -626,6 +715,8 @@ export class Capnhatcamera2Component implements OnInit {
         return HlsComponent;
       case 'file':
         return FileComponent;
+      case 'timer':
+        return TimerComponent;
       case 'rtsp':
         return RtspComponent;
       case 'ws':
@@ -660,6 +751,8 @@ export class Capnhatcamera2Component implements OnInit {
         return tam
       case 'file':
         // if (loai != undefined) {
+        console.log('capnhat2 arrService', arrService);
+
         tam = {
           file: {
             enable: arrService.enable,
@@ -678,6 +771,27 @@ export class Capnhatcamera2Component implements OnInit {
         if (arrService['isMotion'] == undefined)
           delete tam.file.config.isMotion;
 
+      case 'timer':
+        // if (loai != undefined) {
+        console.log('capnhat2 arrService', arrService);
+
+        tam = {
+          timer: {
+            enable: arrService.enable,
+            outputID: arrService.outputID,
+            outputNum: arrService.outputNum,
+            config: {
+              codec: arrService.codec,
+              interval: arrService.interval,           // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
+              rate: this.rateOutFile.find(x => x.value == arrService.rate).id,//arrService.rate,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
+              size: this.sizeOutFile.find(y => y.value == arrService.size).id,// arrService.size,
+              type: arrService.type,
+              timeStartFile: arrService.timeStartFile,
+              timeEndFile: arrService.timeEndFile,
+            },
+          }
+        }
+        console.log('capnhat2 tam', tam);
         return tam
       case 'rtsp':
         tam = {
@@ -765,6 +879,23 @@ export class Capnhatcamera2Component implements OnInit {
                 size: output.config.size,// output.size,
                 type: output.config.type,
                 profileID: this.content.data.profileID
+              }
+            }
+            break;
+          case 'timer':
+            tam = {
+              file: {
+                enable: 0,
+                outputID: output.outputID,
+                outputNum: output.outputNum,
+                codec: output.config.codec,
+                interval: output.config.interval,           // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
+                rate: output.config.rate,//output.rate,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
+                size: output.config.size,// output.size,
+                type: output.config.type,
+                profileID: this.content.data.profileID,
+                timeStartFile: output.config.timeStartFile,// output.size,
+                timeEndFile: output.config.timeEndFile,
               }
             }
             break;

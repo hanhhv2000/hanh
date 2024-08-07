@@ -33,6 +33,7 @@ export class CameraComponent implements OnInit {
   groupCamera: any = [];
   cameraList: any = [];
   server: any = [];
+  lstJob: any = [];
   orgList: any = [];
   core: number;
   titleAction: string;
@@ -47,6 +48,7 @@ export class CameraComponent implements OnInit {
     this.GetAll_Cameras();
     this.getOrg();
     this.getServer();
+    this.getListJob();
     this.titleAction = 'Thao tác';
   }
 
@@ -69,7 +71,6 @@ export class CameraComponent implements OnInit {
               profileID: iput.ProfileID,
               output: iput.output
             });
-
           })
 
           let tam = {
@@ -93,6 +94,30 @@ export class CameraComponent implements OnInit {
             enabled_ptz: d.enabled_ptz,
             config_ptz: d.config_ptz
           }
+          console.log('tam ', tam);
+
+          var temp = [];
+          this.lstJob.forEach(element => {
+            if (element.cameraId.includes(d.cameraId) && (element.status == 0 || element.status == 1)) {
+              temp.push(element);
+            }
+          });
+          console.log('temp ', temp);
+          temp.forEach(element => {
+            console.log('element ', element);
+            console.log(element.cameraId.split('_')[1]-1);
+            console.log(tam.input[element.cameraId.split('_')[1]-1]);
+            tam.input[element.cameraId.split('_')[1]-1].output.push({
+              timer: {
+                "outputID":  JSON.parse(element.value).outputID ?? 1,
+                "outputNum": 1,
+                "enable": 1,
+                "config": JSON.parse(element.value).config,
+                "value": element
+              }
+            });
+          });
+
           this.cameraName.push(tam);
 
         });
@@ -175,6 +200,13 @@ export class CameraComponent implements OnInit {
       this.server = res.data;
     }
   }
+  async getListJob() {
+    this.lstJob = [];
+    const res = await this.api.getListJob();
+    if (res.code == 1) {
+      this.lstJob = res.data;
+    }
+  }
   chkVaitroQuyen(q: string) {
     let str = this.auth.userRoles.find(x => x.permissionId === q);
     if (str)
@@ -185,6 +217,9 @@ export class CameraComponent implements OnInit {
 
   onEdit(e) {
     if (this.chkVaitroQuyen('cam_update')) {
+
+      
+      
       let tam = {
         title: 'Cập nhật camera',
         data: e,
@@ -255,7 +290,9 @@ export class CameraComponent implements OnInit {
       this.dialogResult = Result.data;
       if (t === Camera2Component) {
         if (this.dialogResult) {
+          this.getListJob()
           this.GetAll_Cameras();
+
         }
       } else if (t == XacnhanComponent) {
         if (Result)

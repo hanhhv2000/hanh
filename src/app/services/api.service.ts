@@ -94,6 +94,12 @@ export class ApiService {
     getAll: '/auth/roads',
   };
 
+  private jobUrls = {
+    common: '/auth/job',
+    commonById: '/auth/job/{1}',
+    getAll: '/auth/jobs',
+  };
+
   private faceUrls = {
     common: '/auth/face',
     commonById: '/auth/face/{1}',
@@ -1706,7 +1712,40 @@ export class ApiService {
 
   }
 
+  public async updateJob(
+    data: any
+  ) {
 
 
+    const result = await this.put(this.jobUrls.common, data);
+
+    return result.data;
+  }
+
+  public async deleteJob(
+    job: any
+  ) {
+    const url = await this.generateUrlWithParams(this.jobUrls.commonById, job.cameraId);
+    const result = await this.delete(url);
+    return result.data;
+  }
+
+  public async addJob(
+    data: any
+  ) {
+
+
+    console.log('addJob ', data);
+    const result = await this.post(this.jobUrls.common, data);
+
+    return result.data;
+  }
+  
+  public async getListJob() {
+    const url = await this.generateUrlWithParams(this.jobUrls.getAll);
+    const result = await this.get(url);
+
+    return result.data;
+  }
 
 }
