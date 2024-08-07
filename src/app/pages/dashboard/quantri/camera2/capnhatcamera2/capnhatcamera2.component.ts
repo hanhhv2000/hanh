@@ -208,7 +208,6 @@ export class Capnhatcamera2Component implements OnInit {
 
   }
   selectedCamera(d: any) {
-    console.log('isMotion', d)
     this.service_HLS = [];
     this.signUpForm.controls.rtsp.setValue(d.rtsp);
     this.signUpForm.controls.codecInput.setValue(d.codec == 'H264' ? 0 : 1);
@@ -330,9 +329,7 @@ export class Capnhatcamera2Component implements OnInit {
       })
       if (this.content.data.length > 0) {
         let h = this.serviceHLS.filter(v => v.outputID !== undefined);
-        // console.log('h--------', h)
         res = this.getItemDelete(h, 'hls');
-        // console.log('res----', res)
         if (Object.keys(res).length !== 0) {
           body.input[0].output.push(this.convertFormatToInsert(res, 'hls', this.content.data));
         }
@@ -592,7 +589,6 @@ export class Capnhatcamera2Component implements OnInit {
                   if (indexhls > -1) { // only splice array when item is found
                     this.serviceHLS.splice(indexhls, 1);
                   }
-
                   break;
                 case 'file':
                   let indexfile = s.data.index;
@@ -612,7 +608,7 @@ export class Capnhatcamera2Component implements OnInit {
                     this.serviceWs.splice(indexws, 1); // 2nd parameter means remove one item only
                   }
                   break;
-                case 'ws':
+                case 'rtmp':
                   let indexrtmp = s.data.index;
                   if (indexrtmp > -1) { // only splice array when item is found
                     this.serviceRtmp.splice(indexrtmp, 1); // 2nd parameter means remove one item only
@@ -622,7 +618,6 @@ export class Capnhatcamera2Component implements OnInit {
             break
         }
       }
-
     });
   }
   convertToComponent(com: string) {

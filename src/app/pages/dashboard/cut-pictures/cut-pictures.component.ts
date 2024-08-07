@@ -21,7 +21,7 @@ export class CutPicturesComponent implements OnInit {
   @ViewChildren(IvmsplayerComponent) listOfPlayers: QueryList<IvmsplayerComponent>;
   @ViewChildren(SubviewComponent) listOfSubView: QueryList<SubviewComponent>;
   dashboard: Array<GridsterItem>;
-  subscription: Subscription;
+  subscription: Subscription[] = [];
   dashboardList: any = [];
   cam: any = [];
   col: number = 3;
@@ -79,7 +79,7 @@ export class CutPicturesComponent implements OnInit {
 
   ngOnInit(): void {
     this.refreshLayout();
-    this.ser.transferData('cutVideo', true);
+    // this.ser.transferData('cutVideo', true);
 
   }
   public async refreshLayout() {
@@ -97,7 +97,7 @@ export class CutPicturesComponent implements OnInit {
     }
   }
   receiveCamera() {
-    this.subscription = this.ser.subscribe('sendCamDoubleClick', msg => {
+    this.subscription.push(this.ser.subscribe('sendCamDoubleClick', msg => {
       this.dataCamera = JSON.parse(msg);
       const t = this.selectedService(this.dataCamera)
       if (this.dataCamera !== '') {
@@ -107,15 +107,15 @@ export class CutPicturesComponent implements OnInit {
           this.addCameraId(this.playerConfig, this.dataCamera, t.e);
         }, 200);
       }
-    });
+    }));
   }
   receiveRecVideo() {
-    this.subscription = this.ser.subscribe('recVideo', msg => {
+    this.subscription.push(this.ser.subscribe('recVideo', msg => {
       let d = msg;
       if (msg) {
         this.refreshBtnSub(d.id, d.idx);
       }
-    });
+    }));
   }
   resetZoom() {
     this.listOfSubView.forEach(p => {
@@ -142,7 +142,7 @@ export class CutPicturesComponent implements OnInit {
 
     // }
     this.changedOptions();
-    this.ser.transferData('Live', true);
+    // this.ser.transferData('Live', true);
     setTimeout(() => {
       this.refresh_size();
     }, 200);
@@ -273,7 +273,7 @@ export class CutPicturesComponent implements OnInit {
   ngOnDestroy() {
     try {
       if (this.subscription) {
-        this.subscription.unsubscribe();
+        this.subscription.forEach(subscription => { subscription.unsubscribe() });
       }
       // this.ccid.socketEventWithFilter.unsubscribe();
     } catch (error) {
@@ -334,6 +334,7 @@ export class CutPicturesComponent implements OnInit {
     setTimeout(() => {
       this.mainLayout();
     }, 200);
+    // this.ser.transferData('cut_Video', true);
 
   }
   mainLayout() {
@@ -352,11 +353,11 @@ export class CutPicturesComponent implements OnInit {
   }
 
   gridSelect() {
-    this.subscription = this.ser.subscribe('Layout', msg => {
+    this.subscription.push(this.ser.subscribe('Layout', msg => {
       this.onClearPreset();
       this.GridDefault(msg);
       this.mainLayout();
-    })
+    }))
   }
   onClearPreset() {
     this.options.maxCols = 0;

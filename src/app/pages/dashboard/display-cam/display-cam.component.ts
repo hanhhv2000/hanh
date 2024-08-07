@@ -110,7 +110,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     };
   }
   sharedData: share_layoutConfigCam;
-  subscription: Subscription;
+  subscription: Subscription[] = [];
   resize: resize_scr;
   sig: spiner_sig;
   lst: share_layoutConfigCam;
@@ -207,18 +207,18 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     if (this.interval) {
       this.stopTimer();
     }
+    // this.ser.transferData('live', true);
     this.box = this.grdCam.first.nativeElement;
   }
   refreshFullScreen() {
-    this.subscription = this.ser.subscribe('fullScreen', d => {
+    this.subscription.push(this.ser.subscribe('fullScreen', d => {
       setTimeout(() => {
         this.refreshBtnResize(d);
         this.listOfPlayersJS.forEach(player => {
           player.resetZoom();
         })
       }, 400);
-
-    })
+    }))
   }
   onfullScreen(e: any) {
     setTimeout(() => {
@@ -257,16 +257,15 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     });
   }
   DeleteFavoriteLayout() {
-    this.subscription = this.ser.subscribe("DeleteFavoriteSuccess", msg => {
+    this.subscription.push(this.ser.subscribe("DeleteFavoriteSuccess", msg => {
       if (msg) {
         this.GridDefault();
       }
-    });
+    }));
   }
   UpdateFavoriteLayout() {
-    this.subscription = this.ser.subscribe("UpdateFavoriteLayout", msg => {
+    this.subscription.push(this.ser.subscribe("UpdateFavoriteLayout", msg => {
       if (msg !== null || msg !== undefined) {
-        //  console.log(msg)
         let data = msg;
         if (data.Name !== '') {
           this.saveFavorite(data);
@@ -275,7 +274,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
           this.ser.showInfo('Tên layout không được để trống !')
         }
       }
-    });
+    }));
   }
   async saveFavorite(favoritelist: any) {
     //  console.log('dataSave ', this.playerConfig);
@@ -319,7 +318,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
 
   }
   ReceiveData() {
-    this.subscription = this.ser.subscribe('Layout', msg => {
+    this.subscription.push(this.ser.subscribe('Layout', msg => {
       this.sharedData = msg;
       //   console.log('shared', this.sharedData);
       if (this.interval) {
@@ -331,11 +330,10 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         //setTimeout(() => {
         this.GridData(this.sharedData);
       }
-
-    });
+    }));
   }
   ReceivePreset() {
-    this.subscription = this.ser.subscribe("transferDataPreset", msg => {
+    this.subscription.push(this.ser.subscribe("transferDataPreset", msg => {
       console.log('msg', msg);
       if (this.interval) {
         this.toast.info('Đang chạy tuần tự, vui lòng tắt thao tác này !', 'Thông báo', {
@@ -361,7 +359,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
           }
         }
       }
-    });
+    }));
 
   }
   startTimer(time: any, preset: any) {
@@ -414,16 +412,15 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     });
   }
   GridResize() {
-    this.subscription = this.ser.subscribe('resizeSignalLive', d => {
+    this.subscription.push(this.ser.subscribe('resizeSignalLive', d => {
       console.log(d);
       if (d) {
         setTimeout(() => {
           this.refresh_size();
 
         }, 500);
-
       }
-    })
+    }))
 
   }
   refresh_size() {
@@ -449,7 +446,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.playerConfig = Array(this.dashboard.length).fill('');
       this.option = Array(this.dashboard.length).fill('');
       this.modeHLS = Array(this.dashboard.length).fill('');
-      this.ser.transferData('Live', true);
+      // this.ser.transferData('Live', true);
       this.ser.transferData('loadDisplaycam', true);
       this.changedOptions();
       this.ser.transferData('statusT', false);
@@ -715,7 +712,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   ngOnDestroy() {
     try {
       if (this.subscription) {
-        this.subscription.unsubscribe();
+        this.subscription.forEach(subscription => { subscription.unsubscribe() });
       }
       // this.ccid.socketEventWithFilter.unsubscribe();
     } catch (error) {

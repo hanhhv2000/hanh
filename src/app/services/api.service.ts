@@ -1420,7 +1420,7 @@ export class ApiService {
     workbook.modified = new Date();
     const worksheet = workbook.addWorksheet(sheetName);
 
-    
+
 
 
 
@@ -1433,7 +1433,7 @@ export class ApiService {
     worksheet.getCell('A1').alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
     worksheet.getCell('A1').font = { size: 15, bold: true };
 
-   
+
     const headerRow = worksheet.addRow(header);
     // const subheaderRow = worksheet.addRow(subheader);
 
@@ -1495,7 +1495,7 @@ export class ApiService {
       }
     });
 
-    
+
 
     // Save Excel File
     workbook.xlsx.writeBuffer().then((data: ArrayBuffer) => {
@@ -1627,7 +1627,7 @@ export class ApiService {
   public async deleteFace(
     face: any
   ) {
-    const url = await this.generateUrlWithParams(this.faceUrls.commonById,face.id);
+    const url = await this.generateUrlWithParams(this.faceUrls.commonById, face.id);
     const result = await this.delete(url);
     return result.data;
   }
@@ -1664,7 +1664,7 @@ export class ApiService {
   //     formData.append("source_photo",image);
 
   //     const result = await this.axiosCaller.post('http://10.70.39.40:90/dossier-faces/', formData, this.getBearerHeader(null));
-      
+
   //   } catch (error) {
   //     const loi = JSON.parse(JSON.stringify(error)).status
   //     if (loi === 403) {
@@ -1683,30 +1683,30 @@ export class ApiService {
     image: any
   ) {
 
-    
+
     const result = await this.axiosCaller.post('http://localhost:8081/api/auth/face/registerFace', {
-        "name": name,
-        "image": image,
-      }, this.getBearerHeader(null));
+      "name": name,
+      "image": image,
+    }, this.getBearerHeader(null));
 
     return result;
-  
+
   }
 
   public async removeFace(
     name: any,
   ) {
 
-    
+
     const result = await this.axiosCaller.post('http://localhost:8081/api/auth/face/removeFace', {
-        "name": name,
-      }, this.getBearerHeader(null));
+      "name": name,
+    }, this.getBearerHeader(null));
 
     return result;
-  
+
   }
 
 
-  
+
 
 }
