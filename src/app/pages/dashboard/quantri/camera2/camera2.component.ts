@@ -199,6 +199,7 @@ export class Camera2Component implements OnInit {
       this.signUpForm.get("Ma").disable();
       this.coreVer = this.content.core;
       this.selectedCamera(this.content.data);
+      // console.log('olddata==', this.content.oldData)
     }
   }
   async GetAllGroupCameras() {
@@ -357,6 +358,7 @@ export class Camera2Component implements OnInit {
                     config: {
                       codec: o.hls.config.codec,
                       outputNum: index + 1,
+                      isAdaptiveHLS: o.hls.config.isAdaptiveHLS,
                     },
                   });
                 }
@@ -431,8 +433,6 @@ export class Camera2Component implements OnInit {
           this.capnhatInfo = false;
         } else {
           body.brand = this.signUpForm.controls.chungloai.value;
-
-
           this.luongInputUpdate.forEach((d, index) => {
             let arrTam = [];
             d.output.forEach((l, idx) => {
@@ -470,6 +470,8 @@ export class Camera2Component implements OnInit {
           });
 
           body.profileList = this.streamUpdate;
+          console.log('body Update', body)
+          let kq: boolean = this.checkChangeUpdate(this.content.oldData, body);
           res = await this.api.updateCameraV2(body);
           if (res.code == 1) {
             this.ser.showSuccess("Cập nhật camera thành công!");
@@ -677,6 +679,7 @@ export class Camera2Component implements OnInit {
               }
             }
             this.luongInputUpdate = [...this.streamCamera];
+            // console.log('luong--', this.luongInputUpdate, tam);
             break;
           case XacnhanComponent:
             if (tam) {
@@ -923,5 +926,12 @@ export class Camera2Component implements OnInit {
     });
 
     return streamCamera;
+  }
+  private checkChangeUpdate(oldObj: any, newObj: any): boolean {
+    let kq: boolean = false;
+    let tam = oldObj.filter(d => d.cameraId == newObj.cameraID);
+    // console.log('tam-----', tam);
+    return kq
+
   }
 }

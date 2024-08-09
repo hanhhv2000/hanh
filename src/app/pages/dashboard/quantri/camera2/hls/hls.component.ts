@@ -2,6 +2,7 @@ import { Component, OnInit, Inject, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ClrForm } from '@clr/angular';
 import { CLR_DIALOG_DATA, ClrDialogRef, ClrDialogService } from 'clr-dialog';
+import { update } from 'lodash';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 
@@ -21,6 +22,7 @@ export class HlsComponent implements OnInit {
   shape: string;
   title: string;
   shapeTitle: string;
+  toggleResolute: boolean = false;
   constructor(@Inject(CLR_DIALOG_DATA) public data, private fb: FormBuilder,
     private ser: ShareDataService,
     private api: ApiService,
@@ -28,6 +30,7 @@ export class HlsComponent implements OnInit {
     this.content = data.content;
     this.signUpForm = this.fb.group({
       codecOutHLS: ['', [Validators.required]],
+      resolute: ['', []]
     });
   }
 
@@ -36,25 +39,27 @@ export class HlsComponent implements OnInit {
     this.getMeta();
   }
   GetInfo() {
-    console.log(this.content);
     this.clearControls();
-
     if (this.content.data.length === 0) {
       this.title = this.content.title;
       this.shapeTitle = this.content.shapeTitle;
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
+      this.toggleResolute = false;
     } else {
       this.title = this.content.title;
       this.shapeTitle = this.content.shapeTitle;
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
-      // 
+      // this.toggleResolute = this.content.data.isAdaptiveHLS == undefined ? false : this.content.data.isAdaptiveHLS;
       this.getMeta();
       setTimeout(() => {
         this.signUpForm.controls.codecOutHLS.setValue(this.content.data.codec == 'H264' ? 0 : 1)
+        this.toggleResolute = this.content.data.isAdaptiveHLS == undefined ? false : this.content.data.isAdaptiveHLS;
       }, 200);
     }
+    // console.log('old', this.content)
+
   }
   async getMeta() {
     try {
@@ -66,38 +71,14 @@ export class HlsComponent implements OnInit {
       this.meta.forEach(d => {
         if (d.metaId === 'VideoCodecs')
           tam.push(JSON.parse(d.metaValue))
-        // else if (d.metaId === 'VideoOutputTypes')
-        //   this.VideoOutputTypes.push(JSON.parse(d.metaValue))
-        // else if (d.metaId === 'RecordingFPSs')
-        //   this.RecordingFPSs.push(JSON.parse(d.metaValue))
-        // else if (d.metaId === 'RecordingResolutions')
-        //   this.RecordingResolutions.push(JSON.parse(d.metaValue));
-        // else if (d.metaId === 'MjpegResolutions')
-        //   this.MjpegResolutions.push(JSON.parse(d.metaValue));
-        // else if (d.metaId === 'RtspRestreamTypes')
-        //   this.RtspRestreamTypes.push(JSON.parse(d.metaValue));
         else if (d.metaId === 'VideoBrands') {
           s = JSON.parse(d.metaValue);
         }
       })
-      // const arr = s.map(object => object);
-      // for (var i = 0; i < arr.length; i++) {
-      //   this.bands.push({ value: arr[i].id, text: arr[i].value });
-      // }
       for (let i = 0; i < tam[0].length; i++) {
         this.VideoCodecs.push({ id: i, value: tam[0][i] });
-        //  this.tamCodecOutPhu.push({ id: i + 1, value: tam[0][i] });
       }
-      // this.restreamHLS = this.VideoOutputTypes[0];
-      // this.restreamFILE = this.VideoOutputTypes[0];
-      //  this.RestPhu = this.VideoOutputTypes[0];
-      // this.codecOutWeb = this.VideoOutputTypes[0];
 
-      // this.rateOutFile = this.RecordingFPSs[0];
-      // this.sizeOutFile = this.RecordingResolutions[0];
-      // this.sizeOutMjpeg = this.MjpegResolutions[0];
-      // this.resOutRtsp = this.RtspRestreamTypes[0];
-      //  console.log(this.VideoCodecs);
     }
     catch (err) {
       console.log(err);
@@ -105,15 +86,29 @@ export class HlsComponent implements OnInit {
 
   }
   submit() {
-    let tam = {
-      config: {
-        codec: this.signUpForm.controls.codecOutHLS.value == '1' ? 'H265' : 'H264',
-      },
+    // let tam = {
+    //   config: {
+    //     codec: this.signUpForm.controls.codecOutHLS.value == '1' ? 'H265' : 'H264',
+    //     isAdaptiveHLS: this.toggleResolute
+    //   },
+    //   outputID: this.content.data.outputID,
+    //   outputNum: this.content.data.outputNum,
+    //   index: this.content.data.index,
+    //   link: this.content.data.link
+    // }
+    let data = {
+      codec: this.signUpForm.controls.codecOutHLS.value == '1' ? 'H265' : 'H264',
+      isAdaptiveHLS: this.toggleResolute,
       outputID: this.content.data.outputID,
       outputNum: this.content.data.outputNum,
       index: this.content.data.index,
-      link: this.content.data.link
+      link: this.content.data.link,
+      enable: 1,
+      profileID: this.content.data.profileID
     }
+
+    // let newObj = JSON.stringify(this.sortObject(data));
+    // let oldObj = JSON.stringify(this.sortObject(this.content.data));
     const controls = this.signUpForm.controls;
     this.clrForm.markAsTouched();
     if (this.signUpForm.invalid) {
@@ -122,31 +117,35 @@ export class HlsComponent implements OnInit {
       );
       this.ser.showInfo("Kiểm tra dữ liệu nhập!");
       return false;
-    } else {
-      this.dialogRef.close({ data: tam });
+    }
+    else {
+      //   if (newObj === oldObj) {
+      //     this.ser.showInfo('Dữ liệu nhập không thay đổi');
+      //     this.modal = true;
+      //     return false;
+      //   } else {
+      this.dialogRef.close({ data: data });
       this.modal = false;
+      // }
     }
   }
   clearControls() {
-
-    // this.signUpForm.controls.checkHLS.setValue(false);
     this.signUpForm.controls.codecOutHLS.setValue("")
-    // this.clearHls();
-    // this.signUpForm.controls.checkFILE.setValue(false);
-    // this.clearFile();
-
-    // // this.signUpForm.controls.checkMJPEG.setValue(false);
-    // // this.clearmjpeg();
-    // this.signUpForm.controls.checkRTSP.setValue(false);
-    // this.clearrtsp();
-    // this.signUpForm.controls.checkWebSocket.setValue(false);
-    // this.clearWeb();
-
   }
   clearHls() {
     this.signUpForm.controls.restreamHLS.setValue("");
     this.signUpForm.controls.codecOutHLS.setValue("")
     //  this.OptionsCodecOutHls = [];
+  }
+  isResoluionChange() {
+    this.toggleResolute = !this.toggleResolute;
+  }
+  sortObject(obj: any) {
+    return Object.keys(obj)
+      .sort().reduce((a, v) => {
+        a[v] = obj[v];
+        return a;
+      }, {});
   }
 
 }

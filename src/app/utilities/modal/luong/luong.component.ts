@@ -38,7 +38,6 @@ export class LuongComponent implements OnInit {
   ngOnInit(): void {
     this.shapeTitle = this.content.shapeTitle;
     this.shape = this.content.shape;
-    console.log(this.content.data);
     setTimeout(() => {
       this.selectedCamera(this.content.data);
     }, 200);
@@ -56,8 +55,6 @@ export class LuongComponent implements OnInit {
           this.RecordingResolutions.push(JSON.parse(d.metaValue));
 
       })
-      //  console.log(tam);
-
     }
     catch (err) {
       console.log(err);
@@ -88,24 +85,19 @@ export class LuongComponent implements OnInit {
     }
   }
   selectedCamera(d: any) {
-    console.log('select', d)
     this.streamCamera = d.input;
-    // console.log('streamCamera', this.streamCamera)
     this.streamCamera.forEach((x, i) => {
       x.service.forEach((y, idx) => {
         if (y.selected) {
-          console.log(y.selected, y, x);
           this.singleSelectedIN = x;
           this.singleSelected = y;
 
         }
       })
     })
-    // console.log('obj',objservice);
     this.loading = false;
   }
   selectionChanged(e: any) {
-    console.log('test', e)
     if (e !== undefined) {
       this.streamCamera.forEach((t, idx) => {
         const tam = t.service.findIndex(d => d.outputID === e.outputID);
@@ -116,14 +108,10 @@ export class LuongComponent implements OnInit {
     }
   }
   selectionChangedIN(e: any) {
-    console.log('tam', e)
     if (e !== undefined) {
       this.streamCamera.forEach((d, idx) => {
-        // console.log(d.profileID, e.profileID)
-        // if (d.profileID !== e.profileID) {
         d.service.forEach((k, i) => {
           if (!k.locked) {
-            // console.log(k, i, idx)
             this.singleSelected = e.service[i];
             e.service[i].selected = true;
           }

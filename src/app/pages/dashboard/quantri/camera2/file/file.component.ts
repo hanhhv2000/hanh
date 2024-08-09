@@ -59,7 +59,6 @@ export class FileComponent implements OnInit {
 
   }
   GetInfo() {
-    console.log(this.content);
     let fi = this.content.data;
     this.clearControls();
     if (this.content.data.length === 0) {
@@ -83,8 +82,9 @@ export class FileComponent implements OnInit {
       this.signUpForm.controls.codecOutFILE.setValue(fi.codec == 'H264' ? 0 : 1);
       this.signUpForm.controls.interval.setValue(fi.interval);
       this.signUpForm.controls.typeOutFile.setValue((fi.type == 'mp4' || fi.type == 'MP4') ? 0 : '');
-      this.toggleMotion = fi.isMotion;
+      this.toggleMotion = fi.isMotion == undefined ? false : fi.isMotion;
     }
+
   }
   async getMeta() {
     try {

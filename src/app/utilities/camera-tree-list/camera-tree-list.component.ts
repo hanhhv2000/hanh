@@ -281,39 +281,43 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     //   }
     // }))
     this.subscription.push(this.ser.subscribe('Playback', d => {
-      console.log('Playback==', d)
       if (this.live == undefined) {
         this.getAllCamera().then(a => {
           this.getCamToState(this.cameraGroups, false);
         })
       } else
-        this.getCamToState(this.cameraGroups, false);
+        setTimeout(() => {
+          this.getCamToState(this.cameraGroups, false);
+        }, 300);
+
       this.duplicated = true;
     }))
     this.subscription.push(this.ser.subscribe('Live', d => {
-      console.log('Live==', d)
       if (this.live == undefined) {
         this.getAllCamera().then(a => {
           this.getCamToState(this.cameraGroups, true);
         })
       }
       else
-        this.getCamToState(this.cameraGroups, true);
+        setTimeout(() => {
+          this.getCamToState(this.cameraGroups, true);
+        }, 300);
+
       this.duplicated = false;
     }));
     this.subscription.push(this.ser.subscribe('cutVideo', d => {
-      console.log('cutVideo==', d)
       if (this.live == undefined) {
         this.getAllCamera().then(a => {
           this.getCamToState(this.cameraGroups, true);
         })
       } else
-        this.getCamToState(this.cameraGroups, true);
+        setTimeout(() => {
+          this.getCamToState(this.cameraGroups, true);
+        }, 300);
       this.duplicated = false;
     }));
   }
   onClickButton(btn) {
-    // console.log('button', btn)
     setTimeout(() => {
       let e = document.getElementsByClassName('dropdown-menu clr-button-group-menu clr-popover-content ng-star-inserted')[0];
       if (e !== undefined) {
@@ -335,7 +339,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
           tam.push(d.cameraId);
       })
     }
-    //   console.log(tam, tenCamera)
     if (tam.includes(tenCamera))
       return '#ff9900';//'#ff3300';//#000099';
     else
@@ -345,14 +348,12 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     this.subscription.forEach(subscription => { subscription.unsubscribe() });
   }
   onDrag(event: any, camera: any) {
-    console.log('ondrag', camera)
     event.dataTransfer.setData('item', JSON.stringify(camera));
     event.dataTransfer.effectAllowed = 'copyMove';
   }
   async getMeta() {
     try {
       const res = await this.api.getAllMeta();
-      console.log('meta', res)
       this.meta = res.data;
       let tam = []
       this.meta.forEach(d => {
@@ -375,14 +376,11 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       }
       this.restreamHLS = this.VideoOutputTypes[0];
       this.restreamFILE = this.VideoOutputTypes[0];
-      // this.RestPhu = this.VideoOutputTypes[0];
-      // this.codecOutWeb = this.VideoOutputTypes[0];
-
       this.rateOutFile = this.RecordingFPSs[0];
       this.sizeOutFile = this.RecordingResolutions[0];
       this.sizeOutMjpeg = this.MjpegResolutions[0];
       this.RtspRestreamTypes = this.RtspRestreamTypes[0];
-      // console.log(this.RtspRestreamTypes);
+
     }
     catch (err) {
       console.log(err);
@@ -428,7 +426,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   }
 
   getServiceBlockColorClass(service: ServiceName) {
-    // console.log(service);
     switch (service) {
       case 'hls':
         if (this.selectedCamera.output.hls?.enable == 1 && this.selectedCamera.output.hls?.status == 1) {
@@ -470,7 +467,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     this.cameraGroups.find((g: any) => g.orgId === orgId).expanded = event;
   }
   onNodeClick(event: any, orgId: string) {
-    //   console.log('live', this.cameraGroups);
     const clickedElement = event.target;
     const clickedGroup = this.cameraGroups.find((g: any) => g.orgId === orgId);
     if (this.isElementHasClass(clickedElement, 'clr-treenode-content')
@@ -487,7 +483,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   }
   closeModalActive(e) {
     this.modalHls = false;
-    console.log(e);
   }
   async activateService(serviceName: ServiceName) {
     switch (serviceName) {
@@ -553,7 +548,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     }
   }
   async onActiveHls(cam: any) {
-    //  console.log(cam)
     if (cam.doc === '' || cam.restreamType == '') {
       this.toastr.info('Chưa nhập thông số để kích hoạt!');
       this.modalHls = true;
@@ -634,9 +628,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       case 'hls':
         try {
           let result = await this.api.deactivateHls(this.selectedCamera.cameraId);
-          // console.log('deactive: ' + result);
           let res = await this.refreshCamera(this.selectedCamera.cameraId);
-          // console.log('refresh: ' + res);
           this.toastr.success('Hủy kích hoạt dịch vụ HLS streaming thành công');
         } catch {
           this.toastr.error('Không hủy kích hoạt được dịch vụ HLS streaming', 'Lỗi');
@@ -686,11 +678,9 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     }
   }
   private refreshCamera(cameraId: string) {
-    //console.log(cameraId);
     return new Promise(async resolve => {
       try {
         const result = await this.api.getCameraById(cameraId);
-        // console.log(result);
         if (result.code === 1) {
           const newCamera = result.data;
           const group = this.cameraGroups.find((g: any) => g.orgId === newCamera.organizationIds[0]);
@@ -824,13 +814,10 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       tam = { restreamType: this.cameraForm.controls.RestreamTypeRtsp.value }
       this.onActiveRtsp(tam);
     }
-    // console.log(tam);
-    // this.TheResult.push(tam);
   }
   convertCameras(camera) {
     this.cameraName = [];
     let hlsRoot;
-    //  console.log(camera);
     try {
       camera.forEach(d => {
         let input: any = [];
@@ -876,8 +863,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         this.cameraName.push(tam);
 
       });
-      // this.cameraName.forEach(n=>)
-      // console.log('cam : ', this.cameraName);
     } catch (e) {
       this.ser.showError(e);
 
@@ -922,9 +907,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   }
   getCameraShow(item: any) {
     let profileIDToKeep = null;
-    //  console.log(item.input);
     item.input.forEach(t => {
-      // console.log(t)
       t.service = t.service.filter(d => {
         if (d.selected === true) {
           return true
@@ -932,15 +915,12 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         else
           return false
       });
-      //  console.log(ser)
       if (t.service.length > 0) {
         let check = false;
         t.output = t.output.filter(d => {
           const key = Object.keys(d);
           try {
-            //  console.log(d[`${key[0]}`]);
             if (d[`${key[0]}`].enable === 1) {
-              // console.log(d[`${key[0]}`].outputID)
               if (!check && d[`${key[0]}`].outputID == t.service[0].outputID) {
                 profileIDToKeep = t.profileID
                 check = true;
@@ -1026,7 +1006,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
                   }
               }
             } else {
-              //  console.log('zfffff', count, co)
               switch (f.dichvu) {
                 case 'file':
                   if (!co && count == 0) {

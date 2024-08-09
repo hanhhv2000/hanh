@@ -17,6 +17,13 @@
                     </select>
                     <clr-control-error *clrIfError="'required'">Chưa chọn HLS!</clr-control-error>
                 </clr-input-container>
+                <clr-toggle-container>
+                    <label for="resolute">Chọn nhiều độ phân giải</label>
+                    <clr-toggle-wrapper>
+                        <input type="checkbox" clrToggle name="resolute" formControlName="resolute"
+                            (change)="isResoluionChange();" [checked]='toggleResolute' />
+                    </clr-toggle-wrapper>
+                </clr-toggle-container>
             </div>
         </form>
     </div>
