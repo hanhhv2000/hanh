@@ -43,7 +43,6 @@ export class CameraComponent implements OnInit {
     private renderer: Renderer2) { }
 
   ngOnInit(): void {
-    console.log('Here')
     this.core = this.globalApp.coreVer;
     this.GetAll_Cameras();
     this.getOrg();
@@ -56,15 +55,12 @@ export class CameraComponent implements OnInit {
     try {
       const res = await this.api.getAll_Cameras();
       if (res.code == 1) {
-        // console.log('res----', res);
         let tam = []
         if (this.globalApp.coreVer == 2)
-          // let tam = res.data.filter(cam => cam.serverId == 'Corev2')
           tam = res.data;
         tam.forEach(d => {
           let input: any = [];
           d.profileList.forEach(iput => {
-
             input.push({
               cameraId: d.cameraId,
               rtsp: iput.RTSP,
@@ -100,7 +96,6 @@ export class CameraComponent implements OnInit {
           this.cameraName.push(tam);
 
         });
-        console.log('res----', this.cameraName);
       }
     } catch (e) {
       this.ser.showError(e);

@@ -31,8 +31,7 @@ export class FileComponent implements OnInit {
   resOutRtsp: any = [];
   bands: any = [];
   OptionsType: any = [{ id: 0, value: 'mp4' }];
-  // restreamHLS: any = [];
-  // restreamFILE: any = [];
+  toggleMotion: boolean = false;
   codecOutFILE: any = [];
   rateOutFile: any = [];
   sizeOutFile: any = [];
@@ -48,12 +47,15 @@ export class FileComponent implements OnInit {
       rateOutFile: ['', [Validators.required]],
       sizeOutFile: ['', [Validators.required]],
       typeOutFile: ['', [Validators.required]],
+      isMotion: ['', []]
     });
   }
 
   ngOnInit(): void {
-    this.getMeta();
-    this.GetInfo();
+    this.getMeta().then(ar => {
+      this.GetInfo();
+    });
+
 
   }
   GetInfo() {
@@ -67,13 +69,13 @@ export class FileComponent implements OnInit {
       this.shape = this.content.shape;
       this.signUpForm.controls.interval.setValue('300');
       this.signUpForm.controls.typeOutFile.setValue(0);
+      this.toggleMotion = false;
     } else {
 
       this.title = this.content.title;
       this.shapeTitle = this.content.shapeTitle;
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
-
       setTimeout(() => {
         this.signUpForm.controls.rateOutFile.setValue(this.rateOutFile.find(y => y.value == fi.rate).id);
         this.signUpForm.controls.sizeOutFile.setValue(this.sizeOutFile.find(y => y.value == fi.size).id);
@@ -81,6 +83,7 @@ export class FileComponent implements OnInit {
       this.signUpForm.controls.codecOutFILE.setValue(fi.codec == 'H264' ? 0 : 1);
       this.signUpForm.controls.interval.setValue(fi.interval);
       this.signUpForm.controls.typeOutFile.setValue((fi.type == 'mp4' || fi.type == 'MP4') ? 0 : '');
+      this.toggleMotion = fi.isMotion;
     }
   }
   async getMeta() {
@@ -116,7 +119,8 @@ export class FileComponent implements OnInit {
         interval: this.signUpForm.controls.interval.value > 0 ? parseInt(this.signUpForm.controls.interval.value) : 300,           // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
         rate: this.signUpForm.controls.rateOutFile.value,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
         size: this.signUpForm.controls.sizeOutFile.value,
-        type: this.signUpForm.controls.typeOutFile.value == 0 ? 'MP4' : '',                // loại file, tạm thời chưa có tác dụng, mặc định = "mp4"
+        type: this.signUpForm.controls.typeOutFile.value == 0 ? 'MP4' : '',
+        isMotion: this.toggleMotion              // loại file, tạm thời chưa có tác dụng, mặc định = "mp4"
       },
       outputId: this.content.data.outputId,
       outputNum: this.content.data.outputNum,
@@ -136,30 +140,20 @@ export class FileComponent implements OnInit {
     }
   }
   clearControls() {
-
     // this.signUpForm.controls.checkHLS.setValue(false);
     this.signUpForm.controls.codecOutFILE.setValue("")
     this.signUpForm.controls.interval.setValue('');
     this.signUpForm.controls.typeOutFile.setValue(0);
     this.signUpForm.controls.rateOutFile.setValue('');
     this.signUpForm.controls.sizeOutFile.setValue('')
-
-    // this.clearHls();
-    // this.signUpForm.controls.checkFILE.setValue(false);
-    // this.clearFile();
-
-    // // this.signUpForm.controls.checkMJPEG.setValue(false);
-    // // this.clearmjpeg();
-    // this.signUpForm.controls.checkRTSP.setValue(false);
-    // this.clearrtsp();
-    // this.signUpForm.controls.checkWebSocket.setValue(false);
-    // this.clearWeb();
-
   }
   clearHls() {
     this.signUpForm.controls.restreamHLS.setValue("");
     this.signUpForm.controls.codecOutHLS.setValue("")
     //  this.OptionsCodecOutHls = [];
+  }
+  isMotionChange() {
+    this.toggleMotion = !this.toggleMotion;
   }
 
 }
