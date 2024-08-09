@@ -37,6 +37,7 @@ export class CameraComponent implements OnInit {
   orgList: any = [];
   core: number;
   titleAction: string;
+  oldData: any = [];
   constructor(private auth: AuthService, private globalApp: AppConfigService,
     private ser: ShareDataService, private api: ApiService,
     private _clrDialogService: ClrDialogService,
@@ -54,12 +55,15 @@ export class CameraComponent implements OnInit {
 
   async GetAll_Cameras() {
     this.cameraName = [];
+    this.oldData = [];
     try {
       const res = await this.api.getAll_Cameras();
       if (res.code == 1) {
         let tam = []
         if (this.globalApp.coreVer == 2)
           tam = res.data;
+        this.oldData = res.data;
+        console.log('tam', tam)
         tam.forEach(d => {
           let input: any = [];
           d.profileList.forEach(iput => {
@@ -229,11 +233,11 @@ export class CameraComponent implements OnInit {
         groupCamera: this.groupCamera,
         server: this.server,
         org: this.orgList,
-        core: this.core
+        core: this.core,
+        oldData: this.oldData
       }
 
       this.openDialog(Camera2Component, tam);
-      // this.openDialog(CapnhatCameraComponent, tam);
     }
     else
       this.ser.showWarn('Chưa được cấp quyền cập nhật nhóm camera!');

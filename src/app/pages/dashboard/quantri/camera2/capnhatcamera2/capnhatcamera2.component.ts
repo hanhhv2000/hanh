@@ -12,6 +12,7 @@ import { WsComponent } from '../ws/ws.component';
 import { XacnhanComponent } from 'src/app/utilities/modal/xacnhan/xacnhan.component';
 import { RtmpComponent } from '../rtmp/rtmp.component';
 import { TimerComponent } from '../timer/timer.component';
+import * as _ from 'lodash';
 
 @Component({
   selector: 'app-capnhatcamera2',
@@ -245,7 +246,8 @@ export class Capnhatcamera2Component implements OnInit {
                 outputID: l.hls.outputID,
                 outputNum: l.hls.outputNum,
                 codec: l.hls.config.codec,
-                link: l.hls.link
+                link: l.hls.link,
+                isAdaptiveHLS: l.hls.config.isAdaptiveHLS
               });
             }
             break;
@@ -417,6 +419,16 @@ export class Capnhatcamera2Component implements OnInit {
         body.input[0].output.push(this.convertFormatToInsert(d, 'rtmp', this.content.data));
       })
     }
+
+    // let objBody = this.content.data;
+    // if (objBody.hasOwnProperty('cameraId'))
+    //   delete objBody['cameraId'];
+
+    // let newObj = JSON.stringify(this.sortObject(body.input[0]));
+    // let oldObj = JSON.stringify(this.sortObject(objBody));
+    // console.log(objBody, body.input[0]);
+    // console.log('so++++', _.isEqual(oldObj, newObj));
+
     const tamOutput = body.input[0].output.length > 0 ? true : false;
     const controls = this.signUpForm.controls;
     this.clrForm.markAsTouched();
@@ -427,9 +439,14 @@ export class Capnhatcamera2Component implements OnInit {
       this.ser.showInfo("Kiểm tra dữ liệu nhập, thông tin đầu vào, ra!");
       return false;
     } else {
-
+      // if (newObj === oldObj) {
+      //   this.ser.showInfo('Dữ liệu nhập không thay đổi');
+      //   this.modal = true;
+      //   return false;
+      // } else {
       this.dialogRef.close({ data: body });
       this.modal = false;
+      // }
     }
 
   }
@@ -477,8 +494,6 @@ export class Capnhatcamera2Component implements OnInit {
     }
   }
 
-
-
   onAdd(comp: any) {
     let tam = {
       title: 'Thêm mới',
@@ -498,7 +513,6 @@ export class Capnhatcamera2Component implements OnInit {
     let tam = {
       title: 'Cập nhật',
       data: item,
-      // prCode: this.pCode,
       btn_title: 'Lưu',
       shape: 'check',
       shapeTitle: 'update',
@@ -514,6 +528,7 @@ export class Capnhatcamera2Component implements OnInit {
     dialogRef.afterClosed().subscribe(result => {
       console.log('capnhat2 ', result);
       const tam = result.data;
+      // console.log('result==', result);
       if (tam) {
         switch (t) {
           case HlsComponent:
@@ -523,13 +538,15 @@ export class Capnhatcamera2Component implements OnInit {
                 enable: 1,
                 outputID: tam.outputID,
                 outputNum: this.serviceHLS.length,
-                codec: tam.config.codec,
-                link: tam.link
+                codec: tam.codec,
+                link: tam.link,
+                isAdaptiveHLS: tam.isAdaptiveHLS
               });
             else {
               this.serviceHLS.forEach(d => {
                 if (d.outputID == s.data.outputID && d.outputNum == s.data.outputNum) {
-                  d.codec = tam.config.codec;
+                  d.codec = tam.codec;
+                  d.isAdaptiveHLS = tam.isAdaptiveHLS
                 }
               })
             }
@@ -744,6 +761,7 @@ export class Capnhatcamera2Component implements OnInit {
             outputNum: arrService.outputNum,
             config: {
               codec: arrService.codec,
+              isAdaptiveHLS: arrService.isAdaptiveHLS
             },
             link: arrService.link
           }
@@ -997,5 +1015,12 @@ export class Capnhatcamera2Component implements OnInit {
       currentElement = this.getParentNode(currentElement)
     }
     return currentElement
+  }
+  sortObject(obj: any) {
+    return Object.keys(obj)
+      .sort().reduce((a, v) => {
+        a[v] = obj[v];
+        return a;
+      }, {});
   }
 }
