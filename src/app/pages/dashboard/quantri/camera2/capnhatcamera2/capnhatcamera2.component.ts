@@ -11,7 +11,10 @@ import { RtspComponent } from '../rtsp/rtsp.component';
 import { WsComponent } from '../ws/ws.component';
 import { XacnhanComponent } from 'src/app/utilities/modal/xacnhan/xacnhan.component';
 import { RtmpComponent } from '../rtmp/rtmp.component';
+<<<<<<< HEAD
 import { TimerComponent } from '../timer/timer.component';
+=======
+>>>>>>> f63ba3225bf48800a36bc2384049ea4c5bda7ff1
 import * as _ from 'lodash';
 
 @Component({
