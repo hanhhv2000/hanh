@@ -247,7 +247,6 @@ export class Camera2Component implements OnInit {
     }
   }
   selectedCamera(d: any) {
-    // console.log('cam ', d);
     this.clearControls();
     if (d.enabled_ptz == 1) {
       let config_ptz = JSON.parse(d.config_ptz);
@@ -273,12 +272,10 @@ export class Camera2Component implements OnInit {
     });
     this.streamCamera = this.showOutputNum(this.streamCamera);
     this.luongInputUpdate = [...this.streamCamera];
-    console.log("LuonginputUpdate", this.luongInputUpdate);
   }
   async submit() {
-    // let el_btn = this.verticalNavChildren.first.nativeElement;
-    let strPtz: any;
 
+    let strPtz: any;
     let chkPtz = this.signUpForm.controls.checkPtz.value;
     let addressPtz = this.signUpForm.controls.addressPtz.value;
     let portPtz = this.signUpForm.controls.portPtz.value;
@@ -299,10 +296,7 @@ export class Camera2Component implements OnInit {
         'enable': 1,
         'config': JSON.stringify(config)
       }
-      // console.log('strPtz', strPtz);
-      // strPtz = JSON.stringify(strPtz);
     }
-
 
     let lngVal = this.signUpForm.controls.kinhdo.value;
     let latVal = this.signUpForm.controls.vido.value;
@@ -351,10 +345,6 @@ export class Camera2Component implements OnInit {
       try {
         this.capnhatInfo = true;
 
-        console.log(
-          body,
-          // "dsaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-        );
         if (this.content.data.length === 0) {
           body.camBrand = this.signUpForm.controls.chungloai.value;
           if (this.luongInputUpdate.length > 0) {
@@ -380,8 +370,11 @@ export class Camera2Component implements OnInit {
                       size: o.file.config.size,
                       type: o.file.config.type,
                       outputNum: index + 1,
+                      isMotion: o.file.config.isMotion,
                     },
                   });
+                  // if (o.file.config.isMotion == undefined)
+                  //   delete tam['config'].isMotion;
                 }
                 if (o.rtsp?.enable == 1) {
                   tam.push({
@@ -421,7 +414,6 @@ export class Camera2Component implements OnInit {
                 output: tam,
               });
             });
-
             body.input = this.streamUpdate;
             res = await this.api.create_Camera(body);
             if (res.code == 1) {
@@ -440,10 +432,7 @@ export class Camera2Component implements OnInit {
         } else {
           body.brand = this.signUpForm.controls.chungloai.value;
 
-          console.log(
-            this.luongInputUpdate,
-            "luongUpdate---------------------------"
-          );
+
           this.luongInputUpdate.forEach((d, index) => {
             let arrTam = [];
             d.output.forEach((l, idx) => {
@@ -479,10 +468,7 @@ export class Camera2Component implements OnInit {
             };
             this.streamUpdate.push(temp);
           });
-          console.log(
-            "-------------------------------------",
-            this.streamUpdate
-          );
+
           body.profileList = this.streamUpdate;
           res = await this.api.updateCameraV2(body);
           if (res.code == 1) {
@@ -663,11 +649,10 @@ export class Camera2Component implements OnInit {
   onDelete(e) {
     if (this.chkVaitroQuyen("cam_delete")) {
       //let tam  = this.auth.userRoles;
-      this.openDialog(XacnhanComponent, "camera " + e.cameraId);
+      this.openDialog(XacnhanComponent, e);
     } else this.ser.showWarn("Không cấp quyền xóa camera: ");
   }
   openDialog(t: any, s: any) {
-    // console.log(t, s);
     if (s.type != null && s.type != "map") this.luongInputUpdate = [];
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe((result) => {
@@ -696,15 +681,11 @@ export class Camera2Component implements OnInit {
           case XacnhanComponent:
             if (tam) {
               this.luongInputUpdate = [...this.streamCamera];
-              this.luongInputUpdate = this.deleteInputStream(
-                s,
-                this.luongInputUpdate
-              );
+              this.luongInputUpdate = this.deleteInputStream(s, this.luongInputUpdate);
               const idx = this.streamCamera.findIndex(
                 (luong) => luong.note.num === s.note.num
               );
               if (idx > -1) this.streamCamera.splice(idx, 1);
-              //check button delete
               if (this.streamCamera.length > 1) {
                 this.isInputCannotBeRemoved = false;
               } else {
@@ -713,7 +694,6 @@ export class Camera2Component implements OnInit {
             }
             break;
           case CammeraChinhComponent:
-            // console.log(tam, "map-------------------------");
             let res =
               tam.address.residential == null
                 ? ""
@@ -808,7 +788,6 @@ export class Camera2Component implements OnInit {
   }
   showOutputNum(streamCamera: any) {
     let luongCam: any = streamCamera;
-    // console.log(luongCam);
     luongCam.forEach((d, index) => {
       const service = [];
       d.note.num = index + 1;

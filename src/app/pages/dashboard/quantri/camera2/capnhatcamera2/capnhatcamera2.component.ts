@@ -85,8 +85,9 @@ export class Capnhatcamera2Component implements OnInit {
   }
 
   ngOnInit(): void {
-    this.GetInfo();
-    this.getMeta();
+    this.getMeta().then(t => {
+      this.GetInfo();
+    });
   }
   GetInfo() {
     if (this.content.data.length === 0) {
@@ -94,7 +95,7 @@ export class Capnhatcamera2Component implements OnInit {
       this.shapeTitle = this.content.shapeTitle;
       this.btn_title = this.content.btn_title;
       this.shape = this.content.shape;
-      this.clearControls();
+      // this.clearControls();
     } else {
       this.arrData = this.content.data.output;
       this.title = this.content.title + ' camera';
@@ -207,7 +208,6 @@ export class Capnhatcamera2Component implements OnInit {
 
   }
   selectedCamera(d: any) {
-    this.clearControls();
     this.service_HLS = [];
     this.signUpForm.controls.rtsp.setValue(d.rtsp);
     this.signUpForm.controls.codecInput.setValue(d.codec == 'H264' ? 0 : 1);
@@ -245,7 +245,8 @@ export class Capnhatcamera2Component implements OnInit {
                 rate: this.rateOutFile.find(y => y.id == l.file.config.rate).value,// tam.config.rate,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
                 size: this.sizeOutFile.find(x => x.id == l.file.config.size).value,// tam.config.size,
                 type: l.file.config.type,
-                link: l.file.link
+                link: l.file.link,
+                isMotion: l.file.config.isMotion
               });
             }
 
@@ -328,9 +329,7 @@ export class Capnhatcamera2Component implements OnInit {
       })
       if (this.content.data.length > 0) {
         let h = this.serviceHLS.filter(v => v.outputID !== undefined);
-        // console.log('h--------', h)
         res = this.getItemDelete(h, 'hls');
-        // console.log('res----', res)
         if (Object.keys(res).length !== 0) {
           body.input[0].output.push(this.convertFormatToInsert(res, 'hls', this.content.data));
         }
@@ -391,7 +390,7 @@ export class Capnhatcamera2Component implements OnInit {
     }
     else {
       this.hlsDisable = false;
-      this.clearHls();
+      // this.clearHls();
     }
   }
   checkFILE() {
@@ -401,7 +400,7 @@ export class Capnhatcamera2Component implements OnInit {
     }
     else {
       this.fileDisable = false;
-      this.clearFile();
+      // this.clearFile();
     }
   }
   checkWebSocket() {
@@ -410,7 +409,7 @@ export class Capnhatcamera2Component implements OnInit {
     }
     else {
       this.webDisable = false;
-      this.clearWeb();
+      // this.clearWeb();
     }
   }
   checkRTSP() {
@@ -420,44 +419,11 @@ export class Capnhatcamera2Component implements OnInit {
     }
     else {
       this.rtspDisable = false;
-      this.clearrtsp();
+      // this.clearrtsp();
     }
   }
-  clearControls() {
-    this.clearrtsp();
-    this.clearWeb();
-  }
-  clearWeb() {
-    // this.signUpForm.controls.codecOutWeb.setValue("")
-  }
-  clearrtsp() {
-  }
-  clearPhu() {
-    // this.signUpForm.controls.rtspPhu.setValue("");
-    // this.signUpForm.controls.codecPhu.setValue("");
-    // this.signUpForm.controls.serverPhu.setValue("");
-    // this.signUpForm.controls.RestPhu.setValue("");
-    // this.signUpForm.controls.codec_Phu.setValue("");
-    // this.OptionsCodecOutPhu = [];
-  }
-  clearHls() {
-    // this.signUpForm.controls.restreamHLS.setValue("");
-    // this.signUpForm.controls.codecOutHLS.setValue("")
-    // //  this.OptionsCodecOutHls = [];
-  }
-  clearFile() {
-    // this.signUpForm.controls.restreamFILE.setValue("");
-    // this.signUpForm.controls.rateOutFile.setValue("");
-    // this.signUpForm.controls.sizeOutFile.setValue("");
-    // this.signUpForm.controls.codecOutFILE.setValue("");
-    // this.OptionsCodecOutFile = [];
-  }
-  clearPtz() {
-    // this.signUpForm.controls.addressPtz.setValue("");
-    // this.signUpForm.controls.portPtz.setValue("");
-    // this.signUpForm.controls.userPtz.setValue("");
-    // this.signUpForm.controls.passPtz.setValue("");
-  }
+
+
 
   onAdd(comp: any) {
     let tam = {
@@ -493,153 +459,165 @@ export class Capnhatcamera2Component implements OnInit {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(result => {
       const tam = result.data;
-      switch (t) {
-        case HlsComponent:
-          if (s.title == 'Thêm mới')
-            this.serviceHLS.push({
-              index: this.serviceHLS.length,
-              enable: 1,
-              outputID: tam.outputID,
-              outputNum: this.serviceHLS.length,
-              codec: tam.config.codec,
-              link: tam.link
-            });
-          else {
-            this.serviceHLS.forEach(d => {
-              if (d.outputID == s.data.outputID && d.outputNum == s.data.outputNum) {
-                d.codec = tam.config.codec;
-              }
-            })
-          }
-          this.getElement(this.verticalNavChildren.first.nativeElement);
-          break;
-        case FileComponent:
-          if (s.title == 'Thêm mới')
-            this.serviceFile.push({
-              index: this.serviceFile.length,
-              enable: 1,
-              outputID: tam.outputID,
-              outputNum: tam.outputNum,
-              codec: tam.config.codec,
-              interval: tam.config.interval,           // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
-              rate: this.rateOutFile.find(y => y.id == tam.config.rate).value,// tam.config.rate,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
-              size: this.sizeOutFile.find(x => x.id == tam.config.size).value,// tam.config.size,
-              type: tam.config.type,
-            });
-          else {
-            this.serviceFile.forEach(d => {
-              // if()
-              if (d.index == s.data.index) {
-                setTimeout(() => {
+      if (tam) {
+        switch (t) {
+          case HlsComponent:
+            if (s.title == 'Thêm mới')
+              this.serviceHLS.push({
+                index: this.serviceHLS.length,
+                enable: 1,
+                outputID: tam.outputID,
+                outputNum: this.serviceHLS.length,
+                codec: tam.config.codec,
+                link: tam.link
+              });
+            else {
+              this.serviceHLS.forEach(d => {
+                if (d.outputID == s.data.outputID && d.outputNum == s.data.outputNum) {
                   d.codec = tam.config.codec;
-                  d.interval = tam.config.interval;          // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
-                  d.rate = this.rateOutFile.find(y => y.id == tam.config.rate).value,// tam.config.rate,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
-                    d.size = this.sizeOutFile.find(x => x.id == tam.config.size).value,// tam.config.size,
-                    d.type = tam.config.type;
-                }, 300);
-              }
-            })
-          }
-          this.getElement(this.verticalNavChildren1.first.nativeElement);
-          break;
-        case RtspComponent:
-          if (s.title == 'Thêm mới')
-            this.serviceRtsp.push({
-              enable: 1,
-              index: this.serviceRtsp.length,
-              outputID: tam.outputID,
-              outputNum: tam.outputNum,
-              size: this.sizeOutFile.find(x => x.id == tam.config.size).value,//tam.config.size,
-              codec: tam.config.codec
-            });
-          else {
-            this.serviceRtsp.forEach(d => {
-              if (d.index == s.data.index) {
-                d.size = this.sizeOutFile.find(x => x.id == tam.config.size).value,//tam.config.size;
-                  d.codec = tam.config.codec
-              }
-            })
-          }
-          this.getElement(this.verticalNavChildren2.first.nativeElement);
-          break;
-        case WsComponent:
-          if (s.title == 'Thêm mới')
-            this.serviceWs.push({
-              enable: 1,
-              index: this.serviceWs.length,
-              outputID: tam.outputID,
-              outputNum: tam.outputNum,
-              codec: tam.config.codec,
-              size: this.sizeOutFile.find(x => x.id == tam.config.size).value,//tam.config.size
-            });
-          else {
-            this.serviceWs.forEach(d => {
-              if (d.index == s.data.index) {
-                d.codec = tam.config.codec;
-                d.size = this.sizeOutFile.find(x => x.id == tam.config.size).value//tam.config.size;
-              }
-            })
-          }
-          this.getElement(this.verticalNavChildren3.first.nativeElement);
-          break;
-        case RtmpComponent:
-          if (s.title == 'Thêm mới')
-            this.serviceRtmp.push({
-              enable: 1,
-              index: this.serviceWs.length,
-              outputID: tam.outputID,
-              outputNum: tam.outputNum,
-              codec: tam.config.codec,
-              size: this.sizeOutFile.find(x => x.id == tam.config.size).value,//tam.config.size
-            });
-          else {
-            this.serviceRtmp.forEach(d => {
-              if (d.index == s.data.index) {
-                d.codec = tam.config.codec;
-                d.size = this.sizeOutFile.find(x => x.id == tam.config.size).value//tam.config.size;
-              }
-            })
-          }
-          this.getElement(this.verticalNavChildren4.first.nativeElement);
-          break;
-        case XacnhanComponent:
-          if (tam)
-            switch (s.service) {
-              case 'hls':
-                let indexhls = s.data.index;
-                if (indexhls > -1) { // only splice array when item is found
-                  this.serviceHLS.splice(indexhls, 1);
                 }
-
-                break;
-              case 'file':
-                let indexfile = s.data.index;
-                if (indexfile > -1) { // only splice array when item is found
-                  this.serviceFile.splice(indexfile, 1); // 2nd parameter means remove one item only
-                }
-                break;
-              case 'rtsp':
-                let indexrtsp = s.data.index;
-                if (indexrtsp > -1) { // only splice array when item is found
-                  this.serviceRtsp.splice(indexrtsp, 1); // 2nd parameter means remove one item only
-                }
-                break;
-              case 'ws':
-                let indexws = s.data.index;
-                if (indexws > -1) { // only splice array when item is found
-                  this.serviceWs.splice(indexws, 1); // 2nd parameter means remove one item only
-                }
-                break;
-              case 'ws':
-                let indexrtmp = s.data.index;
-                if (indexrtmp > -1) { // only splice array when item is found
-                  this.serviceRtmp.splice(indexrtmp, 1); // 2nd parameter means remove one item only
-                }
-                break;
+              })
             }
-          break
-      }
+            this.getElement(this.verticalNavChildren.first.nativeElement);
+            break;
+          case FileComponent:
+            if (s.title == 'Thêm mới') {
+              let sFile = {
+                index: this.serviceFile.length,
+                enable: 1,
+                outputID: tam.outputID,
+                outputNum: tam.outputNum,
+                codec: tam.config.codec,
+                interval: tam.config.interval,           // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
+                rate: this.rateOutFile.find(y => y.id == tam.config.rate).value,// tam.config.rate,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
+                size: this.sizeOutFile.find(x => x.id == tam.config.size).value,// tam.config.size,
+                type: tam.config.type,
+                isMotion: tam.config.isMotion
+              };
+              if (!tam.config.isMotion)
+                delete sFile.isMotion
+              this.serviceFile.push(sFile);
+            }
 
+            else {
+              this.serviceFile.forEach(d => {
+                // if()
+                if (d.index == s.data.index) {
+                  setTimeout(() => {
+                    d.codec = tam.config.codec;
+                    d.interval = tam.config.interval;          // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
+                    d.rate = this.rateOutFile.find(y => y.id == tam.config.rate).value,// tam.config.rate,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
+                      d.size = this.sizeOutFile.find(x => x.id == tam.config.size).value,// tam.config.size,
+                      d.type = tam.config.type;
+                    if (tam.config.isMotion)
+                      d.isMotion = tam.config.isMotion
+                    else {
+                      if (d.isMotion)
+                        delete d.isMotion;
+                    }
+                  }, 300);
+                }
+              })
+            }
+            this.getElement(this.verticalNavChildren1.first.nativeElement);
+            break;
+          case RtspComponent:
+            if (s.title == 'Thêm mới')
+              this.serviceRtsp.push({
+                enable: 1,
+                index: this.serviceRtsp.length,
+                outputID: tam.outputID,
+                outputNum: tam.outputNum,
+                size: this.sizeOutFile.find(x => x.id == tam.config.size).value,//tam.config.size,
+                codec: tam.config.codec
+              });
+            else {
+              this.serviceRtsp.forEach(d => {
+                if (d.index == s.data.index) {
+                  d.size = this.sizeOutFile.find(x => x.id == tam.config.size).value,//tam.config.size;
+                    d.codec = tam.config.codec
+                }
+              })
+            }
+            this.getElement(this.verticalNavChildren2.first.nativeElement);
+            break;
+          case WsComponent:
+            if (s.title == 'Thêm mới')
+              this.serviceWs.push({
+                enable: 1,
+                index: this.serviceWs.length,
+                outputID: tam.outputID,
+                outputNum: tam.outputNum,
+                codec: tam.config.codec,
+                size: this.sizeOutFile.find(x => x.id == tam.config.size).value,//tam.config.size
+              });
+            else {
+              this.serviceWs.forEach(d => {
+                if (d.index == s.data.index) {
+                  d.codec = tam.config.codec;
+                  d.size = this.sizeOutFile.find(x => x.id == tam.config.size).value//tam.config.size;
+                }
+              })
+            }
+            this.getElement(this.verticalNavChildren3.first.nativeElement);
+            break;
+          case RtmpComponent:
+            if (s.title == 'Thêm mới')
+              this.serviceRtmp.push({
+                enable: 1,
+                index: this.serviceWs.length,
+                outputID: tam.outputID,
+                outputNum: tam.outputNum,
+                codec: tam.config.codec,
+                size: this.sizeOutFile.find(x => x.id == tam.config.size).value,//tam.config.size
+              });
+            else {
+              this.serviceRtmp.forEach(d => {
+                if (d.index == s.data.index) {
+                  d.codec = tam.config.codec;
+                  d.size = this.sizeOutFile.find(x => x.id == tam.config.size).value//tam.config.size;
+                }
+              })
+            }
+            this.getElement(this.verticalNavChildren4.first.nativeElement);
+            break;
+          case XacnhanComponent:
+            if (tam)
+              switch (s.service) {
+                case 'hls':
+                  let indexhls = s.data.index;
+                  if (indexhls > -1) { // only splice array when item is found
+                    this.serviceHLS.splice(indexhls, 1);
+                  }
+                  break;
+                case 'file':
+                  let indexfile = s.data.index;
+                  if (indexfile > -1) { // only splice array when item is found
+                    this.serviceFile.splice(indexfile, 1); // 2nd parameter means remove one item only
+                  }
+                  break;
+                case 'rtsp':
+                  let indexrtsp = s.data.index;
+                  if (indexrtsp > -1) { // only splice array when item is found
+                    this.serviceRtsp.splice(indexrtsp, 1); // 2nd parameter means remove one item only
+                  }
+                  break;
+                case 'ws':
+                  let indexws = s.data.index;
+                  if (indexws > -1) { // only splice array when item is found
+                    this.serviceWs.splice(indexws, 1); // 2nd parameter means remove one item only
+                  }
+                  break;
+                case 'rtmp':
+                  let indexrtmp = s.data.index;
+                  if (indexrtmp > -1) { // only splice array when item is found
+                    this.serviceRtmp.splice(indexrtmp, 1); // 2nd parameter means remove one item only
+                  }
+                  break;
+              }
+            break
+        }
+      }
     });
   }
   convertToComponent(com: string) {
@@ -693,13 +671,15 @@ export class Capnhatcamera2Component implements OnInit {
               rate: this.rateOutFile.find(x => x.value == arrService.rate).id,//arrService.rate,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
               size: this.sizeOutFile.find(y => y.value == arrService.size).id,// arrService.size,
               type: arrService.type,
+              isMotion: arrService.isMotion
             },
           }
         }
+        if (arrService['isMotion'] == undefined)
+          delete tam.file.config.isMotion;
 
         return tam
       case 'rtsp':
-        // if (loai != undefined) {
         tam = {
           rtsp: {
             enable: arrService.enable,
@@ -712,7 +692,6 @@ export class Capnhatcamera2Component implements OnInit {
             link: arrService.link
           }
         }
-
         return tam
       case 'ws':
         tam = {

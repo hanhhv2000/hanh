@@ -28,9 +28,29 @@ export class RouteGuardService implements CanActivate {
     console.log('Bắt link:', route.data.link)
     //clear current preset data if available
     try {
-      if (route.data.link.includes('display-cam'))
+
+      if (route.data.link.includes('display-cam')) {
         this.ser.currentPlayingPreset = null;
-      // console.log(route.data);
+        setTimeout(() => {
+          this.ser.transferData('Live', 'Live');
+        }, 100);
+      } else if (route.data.link.includes('playback')) {
+        setTimeout(() => {
+          this.ser.transferData('Playback', 'Playback');
+        }, 100);
+      } else if (route.data.link.includes('cut-pictures')) {
+        setTimeout(() => {
+          this.ser.transferData('cutVideo', 'cutVideo');
+        }, 100);
+      } else if (route.data.link.includes('bando')) {
+        setTimeout(() => {
+          this.ser.transferData('Bando', 'Bando');
+        }, 100);
+      } else if (route.data.link.includes('quantri')) {
+        setTimeout(() => {
+          this.ser.transferData('Admin', 'Admin');
+        }, 100);
+      }
 
     } catch (error) {
 

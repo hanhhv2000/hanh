@@ -40,7 +40,7 @@ export class PlaybackComponent implements OnInit {
   camList: any = [];
   idx: any;
   sharedData: share_layoutConfigCam = null;
-  private subscription: Subscription;
+  private subscription: Subscription[] = [];
   resize: resize_scr;
   sig: spiner_sig;
   lst: share_layoutConfigCam;
@@ -126,7 +126,7 @@ export class PlaybackComponent implements OnInit {
     this.EventBtnGroup();
     this.receiveCamDoubleClick();
     this.ser.transferData('playersStatus', '');
-    // this.ser.transferData('playback', true);
+    // this.ser.transferData('play_back', true);
   }
   refreshBtn() {
     if (this.elementBtn.children[0].shape === 'pause') {
@@ -140,9 +140,9 @@ export class PlaybackComponent implements OnInit {
     }
   }
   receiveCamDoubleClick() {
-    this.subscription = this.ser.subscribe('sendCamDoubleClick', d => {
+    this.subscription.push(this.ser.subscribe('sendCamDoubleClick', d => {
       this.chkEmptyLayout(JSON.parse(d));
-    })
+    }))
   }
   chkEmptyLayout(item: any) {
     for (let i = 0; i < this.pl.length; i++) {
@@ -237,7 +237,7 @@ export class PlaybackComponent implements OnInit {
     });
   }
   EventBtnGroup() {
-    this.subscription = this.ser.subscribe("eventBtnGroup", str => {
+    this.subscription.push(this.ser.subscribe("eventBtnGroup", str => {
       switch (str) {
         case 'Play':
           this.onPlay();
@@ -255,18 +255,15 @@ export class PlaybackComponent implements OnInit {
           this.onReverse();
           //  console.log('abc')
           break;
-        // default:
-        //   this.onClickTimeLine();
-        //   break
       }
-    })
+    }))
   }
   ReceiveData() {
-    this.subscription = this.ser.subscribe('Layout', msg => {
+    this.subscription.push(this.ser.subscribe('Layout', msg => {
       this.sharedData = msg
       this.onClearPreset();
       this.GridData(this.sharedData);
-    });
+    }));
   }
   onClearPreset() {
     this.playerConfig = [];
@@ -295,20 +292,18 @@ export class PlaybackComponent implements OnInit {
       this.playerConfig = Array(this.dashboard.length).fill('');
       this.pl = Array(this.dashboard.length).fill('');
     }
-    // this.playerConfig = datashare.playerConfig;
     this.changedOptions();
   }
   ReceivePreset() {
-    this.subscription = this.ser.subscribe("transferDataPreset", msg => {
-    });
+    this.subscription.push(this.ser.subscribe("transferDataPreset", msg => {
+    }));
   }
   GridResize() {
-    this.subscription = this.ser.subscribe('resizeSignalPlayBack', d => {
+    this.subscription.push(this.ser.subscribe('resizeSignalPlayBack', d => {
       setTimeout(() => {
         this.refresh_size();
       }, 200);
-      // }
-    })
+    }))
 
   }
   refresh_size() {
@@ -319,7 +314,6 @@ export class PlaybackComponent implements OnInit {
     this.changedOptions();
   }
   GridDefault() {
-    // this.ser.transferData('Playback', true);
     this.options.maxCols = 2;
     this.options.maxRows = 2;
     this.dashboard = [
@@ -331,8 +325,6 @@ export class PlaybackComponent implements OnInit {
     this.playerConfig = Array(this.dashboard.length).fill('');
     this.pl = Array(this.dashboard.length).fill('');
     this.modeHLS = Array(this.dashboard.length).fill('');
-    this.ser.transferData('Playback', true);
-
     setTimeout(() => {
       this.refresh_size();
     }, 200);
@@ -508,7 +500,7 @@ export class PlaybackComponent implements OnInit {
   }
   ngOnDestroy(): void {
     if (this.subscription) {
-      this.subscription.unsubscribe();
+      this.subscription.forEach(subscription => { subscription.unsubscribe() });
     }
   }
   onPlay(): void {
