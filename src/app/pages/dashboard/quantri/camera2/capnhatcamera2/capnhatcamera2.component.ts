@@ -788,7 +788,7 @@ export class Capnhatcamera2Component implements OnInit {
         }
         if (arrService['isMotion'] == undefined)
           delete tam.file.config.isMotion;
-
+        return tam;
       case 'timer':
         // if (loai != undefined) {
         console.log('capnhat2 arrService', arrService);
