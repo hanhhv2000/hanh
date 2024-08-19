@@ -49,7 +49,6 @@ export class CameraComponent implements OnInit {
     this.GetAll_Cameras();
     this.getOrg();
     this.getServer();
-    this.getListJob();
     this.titleAction = 'Thao tác';
   }
 
@@ -57,13 +56,13 @@ export class CameraComponent implements OnInit {
     this.cameraName = [];
     this.oldData = [];
     try {
+      await this.getListJob();
       const res = await this.api.getAll_Cameras();
       if (res.code == 1) {
         let tam = []
         if (this.globalApp.coreVer == 2)
           tam = res.data;
         this.oldData = res.data;
-        console.log('tam', tam)
         tam.forEach(d => {
           let input: any = [];
           d.profileList.forEach(iput => {
@@ -98,29 +97,32 @@ export class CameraComponent implements OnInit {
             enabled_ptz: d.enabled_ptz,
             config_ptz: d.config_ptz
           }
-          console.log('tam ', tam);
-
+          console.log('lstJob ', this.lstJob);
           var temp = [];
           this.lstJob.forEach(element => {
-            if (element.cameraId.includes(d.cameraId) && (element.status == 0 || element.status == 1)) {
+            if (element.cameraId.split('_')[0] == d.cameraId && (element.status == 0 || element.status == 1)) {
               temp.push(element);
             }
           });
           console.log('temp ', temp);
-          temp.forEach(element => {
-            console.log('element ', element);
-            console.log(element.cameraId.split('_')[1]-1);
-            console.log(tam.input[element.cameraId.split('_')[1]-1]);
-            tam.input[element.cameraId.split('_')[1]-1].output.push({
-              timer: {
-                "outputID":  JSON.parse(element.value).outputID ?? 1,
-                "outputNum": 1,
-                "enable": 1,
-                "config": JSON.parse(element.value).config,
-                "value": element
+
+          for(let i = 0;i<temp.length;i++){
+            const element = temp[i];
+            for(let j = 0;j<tam.input.length;j++){
+              if(tam.input[j].note.num == element.cameraId.split('_')[1]){
+                tam.input[j].output.push({
+                  timer: {
+                    "outputID":  JSON.parse(element.value).outputID ?? 1,
+                    "outputNum": 1,
+                    "enable": 1,
+                    "config": JSON.parse(element.value).config,
+                    "value": element
+                  }
+                });
               }
-            });
-          });
+            }
+          }
+         
 
           this.cameraName.push(tam);
 
@@ -210,6 +212,7 @@ export class CameraComponent implements OnInit {
     if (res.code == 1) {
       this.lstJob = res.data;
     }
+    console.log('this.lstJob function ', this.lstJob)
   }
   chkVaitroQuyen(q: string) {
     let str = this.auth.userRoles.find(x => x.permissionId === q);
@@ -294,13 +297,14 @@ export class CameraComponent implements OnInit {
       this.dialogResult = Result.data;
       if (t === Camera2Component) {
         if (this.dialogResult) {
-          this.getListJob()
           this.GetAll_Cameras();
 
         }
       } else if (t == XacnhanComponent) {
-        if (Result)
+        if (Result){
           this.deleteCam(s);
+          this.api.deleteJob(s.replace('camera ', '').split('_')[0])
+        }
       }
     });
   }

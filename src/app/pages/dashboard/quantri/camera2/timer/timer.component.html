@@ -51,15 +51,24 @@
                     </select>
                     <clr-control-error *clrIfError="'required'">&nbsp;Chưa chọn dạng file!</clr-control-error>
                 </clr-input-container>
+                <div class="clr-col-md-6">
                 <clr-input-container>
-                    <label for="timeStartFile">&nbsp;Bắt đầu</label>
-                    <input type="time" clrInput name="timeStartFile" formControlName="timeStartFile" step="60000">
-                </clr-input-container>
+                        <label for="timeStartFile">&nbsp;Bắt đầu(<span class="symbol"><clr-icon shape="star" size="6"
+                            class="is-solid"></clr-icon></span>)</label>
+                        <input type="time" clrInput name="timeStartFile" formControlName="timeStartFile" step="60000">
+                        <clr-control-error *clrIfError="'required'">&nbsp;Chưa chọn thời điểm bắt đầu!</clr-control-error>
+                        <clr-control-error *clrIfError="'less15Minutes'">Thời gian ghi file ít nhất 15 phút</clr-control-error>
+                    </clr-input-container>
+                </div>
+                <div class="clr-col-md-6">
                 <clr-input-container>
-                    <label for="timeEndFile">&nbsp;Kết thúc</label>
-                    <input type="time" clrInput name="timeEndFile" formControlName="timeEndFile" step="60000" min="timeStartFile">
-                    
-                </clr-input-container>
+                        <label for="timeEndFile">&nbsp;Kết thúc(<span class="symbol"><clr-icon shape="star" size="6"
+                            class="is-solid"></clr-icon></span>)</label>
+                        <input type="time" clrInput name="timeEndFile" formControlName="timeEndFile" step="60000" min="timeStartFile">
+                        <clr-control-error *clrIfError="'required'">&nbsp;Chưa chọn thời điểm kết thúc!</clr-control-error>
+                        <clr-control-error *clrIfError="'less15Minutes'">Thời gian ghi file ít nhất 15 phút</clr-control-error>
+                    </clr-input-container>
+                </div>
             </div>
         </form>
     </div>

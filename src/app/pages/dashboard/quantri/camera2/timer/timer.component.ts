@@ -1,15 +1,46 @@
 import { Component, OnInit, Inject, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
 import { ClrForm } from '@clr/angular';
 import { CLR_DIALOG_DATA, ClrDialogRef, ClrDialogService } from 'clr-dialog';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
+
+
+function checkTimeLess(): ValidatorFn {
+  return (control: FormControl) => {
+    if (!control || !control.parent) {
+      return null;
+    }
+    if (control.parent.get('timeStartFile').value !== "" && control.parent.get('timeEndFile').value !== "") {
+
+      const _startHour = control.parent.get('timeStartFile').value.split(':')[0];
+      const _startMinues = control.parent.get('timeStartFile').value.split(':')[1];
+      const _start = new Date(Date.now());
+      _start.setHours(_startHour);
+      _start.setMinutes(_startMinues);
+
+      const _endHour = control.parent.get('timeEndFile').value.split(':')[0];
+      const _endMinues = control.parent.get('timeEndFile').value.split(':')[1];
+      const _end = new Date(Date.now());
+      _end.setHours(_endHour);
+      _end.setMinutes(_endMinues);
+      const elapsed = Math.abs((_end.getTime() - _start.getTime()) / 1000 / 60);
+
+      if (elapsed >= 15) {
+        return null;
+      }
+    } else return null;
+    return { less15Minutes: true };
+  };
+}
 
 @Component({
   selector: 'app-file',
   templateUrl: './timer.component.html',
   styleUrls: ['./timer.component.css']
 })
+
+
 export class TimerComponent implements OnInit {
   @ViewChild(ClrForm, { static: false }) clrForm: ClrForm;
   modal: boolean = true;
@@ -48,8 +79,8 @@ export class TimerComponent implements OnInit {
       rateOutFile: ['', [Validators.required]],
       sizeOutFile: ['', [Validators.required]],
       typeOutFile: ['', [Validators.required]],
-      timeStartFile: ['', []],
-      timeEndFile: ['', []],
+      timeStartFile: ['', [Validators.required, checkTimeLess()]],
+      timeEndFile: ['', [Validators.required, checkTimeLess()]],
     });
   }
 

@@ -392,6 +392,7 @@ export class Capnhatcamera2Component implements OnInit {
     }
 
     if (this.serviceTimer.length > 0) {
+      console.log('capnhat2 this.serviceTimer', this.serviceTimer);
       this.serviceTimer.forEach(d => {
         body.input[0].output.push(this.convertFormatToInsert(d, 'timer', this.content.data));
       })
@@ -606,9 +607,18 @@ export class Capnhatcamera2Component implements OnInit {
                   rate: this.rateOutFile.find(y => y.id == tam.config.rate).value,// tam.config.rate,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
                   size: this.sizeOutFile.find(x => x.id == tam.config.size).value,// tam.config.size,
                   type: tam.config.type,
-                  timeStartFile: tam.config.timeStartFile,
-                  timeEndFile: tam.config.timeEndFile,
+                  timeStartFile: tam.config.timeStartFile  ?? '',
+                  timeEndFile: tam.config.timeEndFile  ?? '',
                 });
+                console.log('capnhat2 this.serviceRtsp', this.serviceRtsp);
+                if (this.serviceRtsp.length == 0) {
+                  this.serviceRtsp.push({
+                    "enable": 1,
+                    "index": 0,
+                    "size": "Copy",
+                    "codec": "H264"
+                  })
+                }
               else {
                 this.serviceTimer.forEach(d => {
                   // if()
@@ -619,24 +629,37 @@ export class Capnhatcamera2Component implements OnInit {
                       d.rate = this.rateOutFile.find(y => y.id == tam.config.rate).value,// tam.config.rate,             // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
                         d.size = this.sizeOutFile.find(x => x.id == tam.config.size).value,// tam.config.size,
                         d.type = tam.config.type;
-                      d.timeStartFile = tam.config.timeStartFile.value;
-                      d.timeEndFile = tam.config.timeEndFile.value;
+                      d.timeStartFile = tam.config.timeStartFile ?? '';
+                      d.timeEndFile = tam.config.timeEndFile  ?? '';
                     }, 300);
                   }
                 })
+                console.log('capnhat2 this.serviceRtsp', this.serviceRtsp);
+                if (this.serviceRtsp.length == 0) {
+                  this.serviceRtsp.push({
+                    "enable": 1,
+                    "index": 0,
+                    "size": "Copy",
+                    "codec": "H264"
+                  })
+                }
               }
               this.getElement(this.verticalNavChildren1.first.nativeElement);
               break;  
           case RtspComponent:
             if (s.title == 'Thêm mới')
-              this.serviceRtsp.push({
-                enable: 1,
-                index: this.serviceRtsp.length,
-                outputID: tam.outputID,
-                outputNum: tam.outputNum,
-                size: this.sizeOutFile.find(x => x.id == tam.config.size).value,//tam.config.size,
-                codec: tam.config.codec
-              });
+              {
+                this.serviceRtsp.push({
+                  enable: 1,
+                  index: this.serviceRtsp.length,
+                  outputID: tam.outputID,
+                  outputNum: tam.outputNum,
+                  size: this.sizeOutFile.find(x => x.id == tam.config.size).value,//tam.config.size,
+                  codec: tam.config.codec
+                });
+                console.log('capnhat2 this.serviceRtsp',this.serviceRtsp);
+              }
+              
             else {
               this.serviceRtsp.forEach(d => {
                 if (d.index == s.data.index) {
@@ -902,7 +925,7 @@ export class Capnhatcamera2Component implements OnInit {
             break;
           case 'timer':
             tam = {
-              file: {
+              timer: {
                 enable: 0,
                 outputID: output.outputID,
                 outputNum: output.outputNum,

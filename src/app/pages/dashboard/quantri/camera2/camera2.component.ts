@@ -280,6 +280,7 @@ export class Camera2Component implements OnInit {
     });
     this.streamCamera = this.showOutputNum(this.streamCamera);
     this.luongInputUpdate = [...this.streamCamera];
+    console.log('capnhat2 selectedCamera this.luongInputUpdate ', this.luongInputUpdate)
   }
   async submit() {
 
@@ -356,6 +357,7 @@ export class Camera2Component implements OnInit {
         if (this.content.data.length === 0) {
           body.camBrand = this.signUpForm.controls.chungloai.value;
           if (this.luongInputUpdate.length > 0) {
+            var _addJob = null;
             this.luongInputUpdate.forEach((d, idx) => {
               let tam = [];
               console.log('camera2 d',d);
@@ -401,7 +403,7 @@ export class Camera2Component implements OnInit {
                   //   },
                   // });
                   console.log('addJob1');
-                  this.api.addJob({
+                  _addJob = {
                     "id": 0,
                     "cameraId": this.signUpForm.controls.Ma.value + '_' + d.note.num + '_' + (index),
                     "value": JSON.stringify({config:{
@@ -415,7 +417,22 @@ export class Camera2Component implements OnInit {
                       timeEndFile: o.timer.config.timeEndFile,
                     }}),
                     "status": "1"
-                  });
+                  };
+                //   this.api.addJob({
+                //     "id": 0,
+                //     "cameraId": this.signUpForm.controls.Ma.value + '_' + d.note.num + '_' + (index),
+                //     "value": JSON.stringify({config:{
+                //       codec: o.timer.config.codec,
+                //       interval: o.timer.config.interval, // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
+                //       rate: o.timer.config.rate, // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
+                //       size: o.timer.config.size,
+                //       type: o.timer.config.type,
+                //       outputNum: index + 1,
+                //       timeStartFile: o.timer.config.timeStartFile,
+                //       timeEndFile: o.timer.config.timeEndFile,
+                //     }}),
+                //     "status": "1"
+                //   });
                 }
                 if (o.rtsp?.enable == 1) {
                   tam.push({
@@ -461,8 +478,13 @@ export class Camera2Component implements OnInit {
             res = await this.api.create_Camera(body);
             if (res.code == 1) {
               this.ser.showSuccess("Tạo mới camera thành công!");
+              if(_addJob !=null){
+                await this.api.addJob(_addJob);
+              }
               this.modal = false;
               this.dialogRef.close({ data: true });
+
+              
             } else {
               this.ser.showWarn("Tạo mới camera không thành công! " + res.msg);
               this.modal = true;
@@ -473,13 +495,15 @@ export class Camera2Component implements OnInit {
           }
           this.capnhatInfo = false;
         } else {
+          var _addJob = null;
           body.brand = this.signUpForm.controls.chungloai.value;
+          console.log('capnhat2 this.streamCamera', this.streamCamera);
+          console.log('capnhat2 this.luongInputUpdate', this.luongInputUpdate);
           this.luongInputUpdate.forEach((d, index) => {
             let arrTam = [];
-            this.api.deleteJob({
-              "cameraId": this.signUpForm.controls.Ma.value
-            })
+            console.log('capnhat2  d.output',  d.output);
             d.output.forEach((l, idx) => {
+              console.log('capnhat2 l ', l);
               const key = Object.keys(l);
               arrTam.push(key[0]);
               switch (key[0]) {
@@ -490,17 +514,17 @@ export class Camera2Component implements OnInit {
                   l.file.outputNum = 1;
                   break;
                 case "timer":
-                  if (l.timer.config.timeStartFile != null && l.timer.config.timeEndFile != null) {
-                    this.api.addJob({
-                      "id": 0,
-                      "cameraId": this.signUpForm.controls.Ma.value + '_' + d.note.num + '_' + 1,
-                      "value": JSON.stringify(l.timer),
-                      "status": "1"
-                    });
-                    
+                  if(l.timer.enable == '1'){
+                    if (l.timer.config.timeStartFile != null && l.timer.config.timeEndFile != null) {
+                      _addJob = {
+                          "id": 0,
+                          "cameraId": this.signUpForm.controls.Ma.value + '_' + d.note.num + '_' + 1,
+                          "value": JSON.stringify(l.timer),
+                          "status": "1"
+                        }
+                    }
+                    d.output.splice(idx,1);
                   }
-
-                  d.output.splice(idx,1);
                   break;
                 case "rtsp":
                   l.rtsp.outputNum = 1;
@@ -537,8 +561,21 @@ export class Camera2Component implements OnInit {
           res = await this.api.updateCameraV2(body);
           if (res.code == 1) {
             this.ser.showSuccess("Cập nhật camera thành công!");
+            // if (_addJob != null) {
+            //   this.api.deleteJob(this.signUpForm.controls.Ma.value).then(() => {
+            //     this.api.addJob(_addJob);
+            //   })
+            // } else {
+            //   this.api.deleteJob(this.signUpForm.controls.Ma.value);
+            // }
+            await this.api.deleteJob(this.signUpForm.controls.Ma.value);
+            console.log('capnhat2 _addJob ', _addJob);
+            if (_addJob != null) {
+              await this.api.addJob(_addJob);
+            }
             this.modal = false;
             this.dialogRef.close({ data: true });
+            
           } else {
             this.ser.showWarn("Cập nhật camera không thành công!" + res.msg);
             this.modal = true;
@@ -760,7 +797,7 @@ export class Camera2Component implements OnInit {
               }
             }
             this.luongInputUpdate = [...this.streamCamera];
-            // console.log('luong--', this.luongInputUpdate, tam);
+            console.log('luong--', this.luongInputUpdate, tam);
             break;
           case XacnhanComponent:
             if (tam) {
@@ -776,6 +813,8 @@ export class Camera2Component implements OnInit {
                 this.isInputCannotBeRemoved = true;
               }
             }
+            console.log('capnhat2 openDialog this.luongInputUpdate', this.luongInputUpdate)
+
             break;
           case CammeraChinhComponent:
             let res =
@@ -809,6 +848,7 @@ export class Camera2Component implements OnInit {
             );
             break;
         }
+        console.log('capnhat2 openDialog this.streamCamera', this.streamCamera)
         this.streamCamera.forEach((d, index) => {
           const service = [];
           d.note.num = index + 1;
@@ -827,6 +867,8 @@ export class Camera2Component implements OnInit {
               d.service.push({ numOut: idx + 1, dichvu: "ws" });
           });
         });
+        console.log('capnhat2 openDialog this.luongInputUpdate', this.luongInputUpdate)
+
       }
     });
   }
@@ -1001,6 +1043,7 @@ export class Camera2Component implements OnInit {
     return tam;
   }
   deleteInputStream(str: any, streamCamera: any) {
+    console.log("capnhat2 deleteInputStream streamCamera1", streamCamera)
     streamCamera.forEach((d, index) => {
       let arrTam = [];
       if (str.profileID === d.profileID) {
@@ -1009,9 +1052,11 @@ export class Camera2Component implements OnInit {
           if (e.file?.enable == 1) e.file.enable = 0;
           if (e.rtsp?.enable == 1) e.rtsp.enable = 0;
           if (e.rtmp?.enable == 1) e.rtmp.enable = 0;
+          if (e.timer?.enable == 1) e.timer.enable = 0;
         });
       }
     });
+    console.log("capnhat2 deleteInputStream streamCamera2", streamCamera)
 
     return streamCamera;
   }

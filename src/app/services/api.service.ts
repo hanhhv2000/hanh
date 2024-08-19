@@ -1723,9 +1723,9 @@ export class ApiService {
   }
 
   public async deleteJob(
-    job: any
+    cameraId: any
   ) {
-    const url = await this.generateUrlWithParams(this.jobUrls.commonById, job.cameraId);
+    const url = await this.generateUrlWithParams(this.jobUrls.commonById, cameraId);
     const result = await this.delete(url);
     return result.data;
   }
