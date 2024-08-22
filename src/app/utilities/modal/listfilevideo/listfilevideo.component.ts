@@ -89,7 +89,6 @@ export class ListfilevideoComponent implements OnInit {
         this.ser.showError('Lỗi load data cam - ' + Id + ': ' + err);   // this.FileCamList = null;
         resolve(true);
       }
-      // console.log('fileplayback', this.videoList)
       this.loading = false;
     });
   }
@@ -137,12 +136,13 @@ export class ListfilevideoComponent implements OnInit {
     this.refreshFileCamList(this.content.videoName, this.curr_Date_End, this.curr_Time_End, this.curr_Date_Start, this.curr_Time_Start);
   }
   ngAfterViewInit() {
+    let t: any;
     // this.box = this.TimePick.first.nativeElement();
     setTimeout(() => {
-      this.box = document.getElementsByTagName('cds-control-action');
-    }, 300);
+      t = document.getElementsByTagName('clr-modal');
+    }, 500);
 
-    // console.log(this.box);
+    console.log('time', t);
   }
 
 }

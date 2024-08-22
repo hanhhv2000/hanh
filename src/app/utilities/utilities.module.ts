@@ -14,9 +14,12 @@ import { SidebarNavComponent } from './sidebar-nav/sidebar-nav.component';
 import { LayoutComponent } from './modal/layout/layout.component';
 import { ClrDialogModule } from 'clr-dialog';
 import "@cds/core/icon/register.js"
+// import "@clr/icons";
 import "@cds/core/time/register.js";
 import "@cds/core/date/register.js";
-// import '@cds/core/icon/register.js';
+// import "@clr/core/date/register.js";
+// import "@clr/core/time/register.js";
+
 import {
   ClarityIcons, homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, replayOneIcon,
   userIcon, boltIcon, sadFaceIcon, bugIcon, shieldIcon, certificateIcon, folderIcon, starIcon, angleIcon,

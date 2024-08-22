@@ -1026,39 +1026,8 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
                   f.selected = false;
                   break;
               }
-
             }
 
-            // f.selected = false;
-            // if (state) {
-            //   if (f.dichvu == 'file') {
-            //     f.locked = true;
-            //   } else {
-            //     f.locked = false;
-            //     if (f.dichvu == 'hls' && count == 0) {
-            //       f.selected = true;
-            //       count++
-            //     } else if (f.dichvu == 'rtsp' && count == 0) {
-            //       f.selected = true;
-            //       count++
-            //     } else if (f.dichvu == 'rtmp' && count == 0) {
-            //       f.selected = true;
-            //       count++
-            //     }
-            //   }
-            // }
-            // else {
-            //   if (f.dichvu == 'file') {
-            //     f.locked = false;
-            //     if (count == 0) {
-            //       f.selected = true;
-            //       count++;
-            //     }
-            //   } else {
-            //     f.locked = true;
-            //     f.selected = false;
-            //   }
-            // }
           })
         })
       })

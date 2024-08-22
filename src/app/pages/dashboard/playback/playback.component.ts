@@ -419,6 +419,7 @@ export class PlaybackComponent implements OnInit {
                 start_time: this.FileCamList.start_time,
                 end_time: this.FileCamList.end_time
               };
+              // this.ser.transferData('playersStatus', this.dataPlayer);
               this.pl[index] = { 'videoID': item.cameraId, 'index': index, 'url_download': this.FileCamList.url_download_full, codec: dv.codec == undefined ? 'H264' : dv.codec };
             } else
               this.ser.showInfo("Layout đã có camera !");

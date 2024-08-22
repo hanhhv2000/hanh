@@ -36,14 +36,15 @@
 .date-time {
     display: flex;
     padding-top: 1rem;
+    color: white !important;
 }
 
-:host {
-    --cds-token-typography-secondary-color: #fff;
+:host ::ng-deep .date-time {
+    --color: #fff;
     --cds-token-color-neutral-700: #fff;
 }
 
-cds-control-message {
+*/ cds-control-message {
     color: white !important;
 }
 
@@ -51,8 +52,15 @@ cds-icon {
     --color: #fff !important;
 }
 
-input[type="time"] {
-    /* filter: invert(48%) sepia(13%) saturate(3207%) hue-rotate(130deg) brightness(95%) contrast(80%); */
-
+label::before {
     --color: #fff !important;
+}
+
+.private-host {
+    --color: #fff !important;
+}
+
+input[type=date] label::before {
+    border-color: red;
+    background-color: red;
 }
