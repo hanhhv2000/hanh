@@ -1115,5 +1115,18 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       this.ser.showInfo('Luồng ' + el.cameraId + ' đã ngừng kích hoạt rồi!');
     }
   }
+  getDuplicate(cam: any, s: string) {
+    let tam = cam.duplicate == true ? 1 : 0;
+    if (tam == 1)
+      return ColorClass.on;
+    else
+      return ColorClass.off;
+  }
+  onGetDouble(c: any) {
+    if (c.duplicate)
+      c.duplicate = false;
+    else
+      c.duplicate = true;
+  }
 
 }

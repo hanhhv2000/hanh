@@ -1,0 +1,58 @@
+@import "~@cds/core/global.min";
+
+.width--ccid {
+    width: 25% !important;
+    min-width: 25%;
+    font-size: 10px !important;
+
+}
+
+.width--video_id {
+    width: 35% !important;
+    min-width: 35%;
+    font-size: 10px !important;
+
+}
+
+.width--start_time {
+    width: 20% !important;
+    min-width: 20%;
+    font-size: 10px !important;
+
+}
+
+.width--end_time {
+    width: 20% !important;
+    min-width: 20%;
+    font-size: 10px !important;
+}
+
+/* .width--url_download {
+    width: 50% !important;
+    min-width: 50%;
+    font-size: 10px !important;
+} */
+
+.date-time {
+    display: flex;
+    padding-top: 1rem;
+}
+
+:host {
+    --cds-token-typography-secondary-color: #fff;
+    --cds-token-color-neutral-700: #fff;
+}
+
+cds-control-message {
+    color: white !important;
+}
+
+cds-icon {
+    --color: #fff !important;
+}
+
+input[type="time"] {
+    /* filter: invert(48%) sepia(13%) saturate(3207%) hue-rotate(130deg) brightness(95%) contrast(80%); */
+
+    --color: #fff !important;
+}

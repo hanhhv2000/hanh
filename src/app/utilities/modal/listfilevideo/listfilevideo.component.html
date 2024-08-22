@@ -1,0 +1,94 @@
+<clr-modal [(clrModalOpen)]="basic" [clrModalSize]="'lg'">
+    <div class="modal-title">
+        <span class="chu">
+            <cds-icon shape="grid-view" status="info">
+            </cds-icon>&nbsp;Chọn file Video
+        </span>
+    </div>
+    <div class="modal-body">
+        <form clrForm clrLayout="vertical" [formGroup]="fileForm">
+            <div class="date-time" #Time>
+                <cds-date style="--color:rgba(256,256,256,1) !important;" layout="vertical">
+                    <label>Date</label>
+                    <input type="date" [value]="date" (change)="setDateStart($event)" />
+                    <cds-control-message>chọn ngày bắt đầu</cds-control-message>
+                </cds-date>
+                <cds-time style="--color:rgba(256,256,256,1);" layout="vertical">
+                    <label>Time</label>
+                    <input type="time" [value]="time" (change)="setTimeStart($event)" />
+                    <cds-control-message>Chọn giờ bắt đầu</cds-control-message>
+                </cds-time>
+            </div>
+            <div class="date-time">
+                <cds-date style="--color:rgba(256,256,256,1);" layout="vertical">
+                    <label>Date</label>
+                    <input type="date" [value]="dateEnd" (change)="setDateEnd($event)" />
+                    <cds-control-message>chọn ngày kết thúc</cds-control-message>
+                </cds-date>
+                <cds-time style="--color:rgba(256,256,256,1);" layout="vertical">
+                    <label>Time</label>
+                    <input type="time" [value]="timeEnd" (change)="setTimeEnd($event)" />
+                    <cds-control-message>Chọn giờ kết thúc</cds-control-message>
+                </cds-time>
+            </div>
+
+        </form>
+        <clr-datagrid #clrVerticalNav [clrDgLoading]="loading" [clrDgSingleSelected]="singleSelected"
+            class="datagrid-compact" (clrDgSingleSelectedChange)="selectionChanged($event)">
+            <clr-dg-action-bar>
+                <div class="btn-group btn-outline-primary btn-lg">
+                    <button id="edit" class="btn btn-sm" (click)="getFile()" style="outline:none;">
+                        <cds-icon shape="plus-circle" status="info"></cds-icon>
+                        Liệt kê
+                    </button>
+                </div>
+            </clr-dg-action-bar>
+            <clr-dg-column class="width--url_download">
+                Video ID
+            </clr-dg-column>
+            <clr-dg-column [clrDgField]="'ccid'" class="width--ccid">
+                Mã camera
+            </clr-dg-column>
+            <clr-dg-column [clrDgField]="'start_time'" class="width--start_time">
+                thời gian bắt đầu
+            </clr-dg-column>
+            <clr-dg-column [clrDgField]="'end_time'" class="width--end_time">
+                thời gian kết thúc
+            </clr-dg-column>
+            <!-- <clr-dg-column class="width--url_download">
+                url_download
+            </clr-dg-column> -->
+
+            <clr-dg-placeholder>Không có dữ liệu !</clr-dg-placeholder>
+            <clr-dg-row *clrDgItems="let item of videoList" [clrDgItem]="item">
+                <!-- <clr-dg-action-overflow>
+                <button class="action-item" (click)="onEdit(item)" style="font-size:12px;color:azure">
+                    <cds-icon shape="note" status="info"></cds-icon>&nbsp;Sửa
+                </button>
+                <button class="action-item" (click)="onDelete(item)" style="font-size:12px;color:azure">
+                    <cds-icon shape="trash" status="danger"></cds-icon>&nbsp;Xóa
+                </button>
+            </clr-dg-action-overflow> -->
+                <clr-dg-cell class="width--video_id"> {{ item.video_id }} </clr-dg-cell>
+                <clr-dg-cell class="width--ccid"> {{ item.ccid }} </clr-dg-cell>
+                <clr-dg-cell class="width--start_time"> {{ item.start_time | date: 'dd/MM/yyyy HH:mm:ss' }}
+                </clr-dg-cell>
+                <clr-dg-cell class="width--end_time"> {{ item.end_time | date: 'dd/MM/yyyy HH:mm:ss'}} </clr-dg-cell>
+                <!-- <clr-dg-cell class="width--url_download"> {{ item.url_download }} </clr-dg-cell> -->
+            </clr-dg-row>
+            <clr-dg-footer>
+                <clr-dg-pagination #pagination [clrDgPageSize]="10">
+                    <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">dòng / trang</clr-dg-page-size>
+                    {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
+                    của {{pagination.totalItems}} dòng
+                </clr-dg-pagination>
+            </clr-dg-footer>
+        </clr-datagrid>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-outline" (click)="basic = false"><cds-icon
+                shape="times-circle"></cds-icon>&nbsp;Đóng</button>
+        <button type="button" class="btn btn-primary" (click)="onClose($event);" *ngIf="videoList.length >0"><cds-icon
+                shape="node"></cds-icon>&nbsp;Chọn</button>
+    </div>
+</clr-modal>

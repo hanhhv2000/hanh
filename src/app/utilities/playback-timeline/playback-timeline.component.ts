@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, Input, NgZone, OnInit, Output, QueryList, ViewChild, ViewChildren, ViewEncapsulation } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, NgZone, OnInit, Output, QueryList, SimpleChanges, ViewChild, ViewChildren, ViewEncapsulation } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import * as moment from 'moment';
 import { Subscription } from 'rxjs';
@@ -24,7 +24,9 @@ export class PlaybackTimelineComponent implements OnInit {
       startTime: 12
     };
   @Input() step: string;
+  @Input() frame: any;
   @Output('dataChange') dataChange = new EventEmitter<any>();
+  @Output('layoutNum') layoutNum = new EventEmitter<any>();
   clrLabelSize = 2;
   clrLayout = 'horizontal';
   defaultDate: any;
@@ -42,6 +44,9 @@ export class PlaybackTimelineComponent implements OnInit {
   TIME_DURATION = 1500;
   sig = '';
   unionForm: FormGroup;
+  camGrid: any = [];
+  khungHinh: number = 0;
+
   private subscription: Subscription;
   constructor(private fb: FormBuilder, private zone: NgZone, private sharedData: ShareDataService) {
     this.unionForm = this.fb.group({
@@ -53,20 +58,16 @@ export class PlaybackTimelineComponent implements OnInit {
   emitChangeValue() {
     this.dataChange.emit({
       currentTimePick: this.displayTimeLabel,
-      currentDatePick: this.currentDatePick
+      currentDatePick: this.currentDatePick,
+      khung: this.khungHinh
     });
   }
   refreshEmptyPlayer() {
     this.subscription = this.sharedData.subscribe('emptyPlayer', d => {
       this.sig = d;
-      // if (this.sig !== '')
-      //   this.TIME_DURATION = 10;
-      // console.log('xfdfg')
     })
   }
   timePickChange(e: any) {
-    // e.preventDefault();
-    // this.timeLineStatus = true;
     this.zone.run(() => {
       if (this.currentTimePick > 23.9) {
         this.goDate('next');
@@ -80,12 +81,6 @@ export class PlaybackTimelineComponent implements OnInit {
       this.emitChangeValue()
     });
     this.timeLineStatus = true;
-    //console.log(this.sig)
-    // if (this.sig !== '') {
-    //   this.TIME_DURATION = 10;
-    //   this.sig = '';
-    // } else
-    //   this.TIME_DURATION = 4000;
 
     setTimeout(() => {
       this.timeLineStatus = false;
@@ -94,21 +89,15 @@ export class PlaybackTimelineComponent implements OnInit {
     //setTimeout() { this.timeLineStatus = false; }, 2000);
   }
   datePickChange() {
-    // console.log(e);
     this.emitChangeValue()
   }
   ngOnInit(): void {
     let today = new Date();
     this.currentTimePick = today.getHours();// this.config.startTime;
     this.setTimeLabel();
-    // console.log(this.displayTimeLabel, this.currentDatePick)
-    // console.log(this.currentDatePick);
     this.getTimeFromplayback();
     this.defaultDate = moment(new Date()).format('YYYY-MM-DD');
     this.refreshEmptyPlayer();
-    // this.myForm = new FormGroup({
-    //   defaultDate: new FormControl(''),
-    // });
   }
   //ngAfterViewInit
   setTimeLabel() {
@@ -263,6 +252,24 @@ export class PlaybackTimelineComponent implements OnInit {
     }
   }
   clrDateChange(e) {
+  }
+  ngOnChanges(changes: SimpleChanges) {
+    // var tam: any = [];
+    for (const propName in changes) {
+      if (changes.hasOwnProperty(propName)) {
+        if (propName === 'frame') {
+          this.camGrid = changes[propName].currentValue;
+        }
+      }
+    }
 
+  }
+  selectFrame(e) {
+    this.khungHinh = e;
+    this.layoutNum.emit({
+      currentTimePick: this.displayTimeLabel,
+      currentDatePick: this.currentDatePick,
+      khung: this.khungHinh
+    });
   }
 }

@@ -30,7 +30,8 @@
     "test": "ng test",
     "lint": "ng lint",
     "e2e": "ng e2e",
-    "build:web": "ng build --prod --aot --output-hashing=all --output-path ./dist-web"
+    "build:web": "ng build --prod --aot --output-hashing=all --output-path ./dist-web",
+    "testng": "ng generate component /utilities/modal/listfilevideo"
   },
   "private": true,
   "dependencies": {

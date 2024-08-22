@@ -1,12 +1,5 @@
 <div class="range">
-  <!-- <div class="row">
-    <div class="col-md-4">
-      abc
-    </div>
-    <div class="col-md-4">
-      abc
-    </div>
-  </div> -->
+
   <table style="font-size: 10px; width:100%;">
     <tbody #tableBody style="width:100%;">
       <tr>
@@ -41,51 +34,23 @@
             <button class="btn" (click)="onForward();" title="Dịch chuyển thời gian video về sau : {{step}} giây">
               <cds-icon shape="angle-double" status="info" style="transform: rotate(90deg);" solid></cds-icon>
             </button>
-
           </div>
         </td>
-        <td style="width:13%;">
-
-        </td>
         <td style="width:30%;">
-
+          <clr-input-container>
+            <select clrInput (change)="selectFrame($event.target.value)" name="idCamera">
+              <option *ngFor="let item of camGrid" [value]="item.value"> {{item.text}}
+              </option>
+            </select>
+            <clr-control-error *clrIfError="'required'">Mã không để trống!</clr-control-error>
+          </clr-input-container>
         </td>
-
+        <td style="width:13%;">
+        </td>
       </tr>
-
     </tbody>
   </table>
-  <!-- <div fxLayout="row">
-    <clr-date-container>
-      <label>Date</label>
-      <input type="date" (clrDateChange)="datePickChange()" id="datePicker" [(ngModel)]='currentDatePick' clrDate />
-    </clr-date-container>
-    <clr-input-container>
-      <label>Thời gian</label>
-      <input clrInput id="time" />
-    </clr-input-container>
-    <clr-button-container>
-      <div class="btn-group btn-icon">
-        <button class="btn" (click)="onReverse();" title="Dịch chuyển thời gian video về trước : {{step}} giây">
-          <cds-icon shape="angle-double" status="info" solid style="transform: rotate(270deg);"></cds-icon>
-        </button>
-        <button class="btn" (click)="onPlay();" title="Xem các video">
-          <cds-icon shape="play" status="success" solid></cds-icon>
-        </button>
-        <button class="btn" (click)="onPause();" title="Dừng các video">
-          <cds-icon shape="pause" status="info" solid></cds-icon>
-        </button>
-        <button class="btn" (click)="onRemoveVideo();" title="Xóa các video">
-          <cds-icon shape="trash" status="danger" solid></cds-icon>
-        </button>
-        <button class="btn" (click)="onForward();" title="Dịch chuyển thời gian video về sau : {{step}} giây">
-          <cds-icon shape="angle-double" status="info" style="transform: rotate(90deg);" solid></cds-icon>
-        </button>
 
-      </div>
-    </clr-button-container>
-  </div> -->
-  <!-- <div class="clr-row" style="height: 65px;"> -->
   <div id="timeLineContainer">
     <span (click)="goDate('previous')" class="dateNavBtn">&#8249;</span>
 

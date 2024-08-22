@@ -16,8 +16,8 @@
           <div class="status-indicator" [ngClass]="getServiceColorClass(camera, 'file')" title="File recording"></div>
           <div class="status-indicator" [ngClass]="getServiceColorClass(camera, 'ws')" title="Web socket streaming">
           </div>
-          <div *ngIf="dup" class="status-indicator" [ngClass]="getServiceColorClass(camera, 'file')"
-            title="chọn trùng camera">
+          <div class="status-indicator" [ngClass]="getDuplicate(camera,'dupl')" (click)="onGetDouble(camera);"
+            title="chọn trùng camera" *ngIf="duplicated" style=" cursor: pointer;">
           </div>
           <div class="more-button">
             <clr-button-group #clrBtnGroup [clrMenuPosition]="'bottom-right'" class="btn-icon">

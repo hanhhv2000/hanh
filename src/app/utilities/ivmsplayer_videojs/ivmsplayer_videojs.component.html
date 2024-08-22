@@ -20,9 +20,17 @@
     <div [class]="config.videoID + '-player-placeholder'">
       <img src="../../../assets/imgs/nocam.gif" (error)="changeImgSource($event, 'assets/imgs/nocam.gif')" />
     </div>
-    <video crossorigin="anonymous" [hidden]="config.cutPicture || motionObj.motionDetection" (loadedmetadata)="videoDoneLoadingMeta()" (ended)="videoEnded()"
-      (pause)="videoPaused()" (playing)="videoIsPlaying()" (play)="videoStarted()" (error)="videoError()"
-      [id]="config.videoID" data-setup='{"controls": false, "autoplay": false, "preload": "metadata", "fluid": true}'>
+    <!-- -------------phần list video ---------------->
+    <div [class]="config.videoID + '-player-right-dichvu'" title="Chọn danh sách video" *ngIf="config.isPlayback">
+      <clr-icon shape="cog" class="is-solid" (click)="getListFileVideo()" style="color: white ;font-size: 16px;"
+        aria-placeholder="Chọn ngày giờ">
+      </clr-icon>
+    </div>
+    <!-- -----------phần list video -------------------->
+    <video crossorigin="anonymous" [hidden]="config.cutPicture || motionObj.motionDetection"
+      (loadedmetadata)="videoDoneLoadingMeta()" (ended)="videoEnded()" (pause)="videoPaused()"
+      (playing)="videoIsPlaying()" (play)="videoStarted()" (error)="videoError()" [id]="config.videoID"
+      data-setup='{"controls": false, "autoplay": false, "preload": "metadata", "fluid": true}'>
       <source [src]="config.url" [type]="srcType" />
       <p class="vjs-no-js">
         To view this video please enable JavaScript, and consider upgrading to a

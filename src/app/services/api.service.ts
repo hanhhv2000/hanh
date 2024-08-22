@@ -418,9 +418,9 @@ export class ApiService {
     const result = await this.delete(url, query);
     return result.data;
   }
-  public async getHashKey() {
+  public async getHashKey(serverId: string) {
     // const orgId = this.auth.userInfo.orgId;
-    const result = await this.get(this.cameraCore2Urls.getHashKey);
+    const result = await this.get(this.cameraCore2Urls.getHashKey + serverId);
     return result.data;
   }
   public async restartStream(cameraId: string) {
@@ -1740,7 +1740,7 @@ export class ApiService {
 
     return result.data;
   }
-  
+
   public async getListJob() {
     const url = await this.generateUrlWithParams(this.jobUrls.getAll);
     const result = await this.get(url);

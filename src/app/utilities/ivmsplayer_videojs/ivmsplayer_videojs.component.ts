@@ -11,6 +11,8 @@ import { AppConfigService } from '../../services/app-config.service';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 import { timestamp } from 'rxjs';
+import { ClrDialogService } from 'clr-dialog';
+import { FormBuilder, FormGroup } from '@angular/forms';
 
 @Component({
   selector: 'app-ivmsplayer-videojs',
@@ -154,6 +156,11 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   private stepPanTilt: number = 0.05;
   private isAbsolute: boolean = true;
   private stepZoom: number = 0.05;
+  fileForm: FormGroup;
+  FileCamList: any = [];
+  hourAdd_: number = 2;
+  data: any = [];
+  loading: boolean = false;
 
   //MOTION
   public motionObj = {
@@ -167,8 +174,13 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   }
   private lastMotionAlert = null
 
-  constructor(public appConfig: AppConfigService, private el: ElementRef, private zone: NgZone
-    , public host: ElementRef<HTMLElement>, private ser: ShareDataService, private api: ApiService,) {
+  constructor(private fb: FormBuilder, public appConfig: AppConfigService, private el: ElementRef, private zone: NgZone
+    , public host: ElementRef<HTMLElement>, private ser: ShareDataService, private api: ApiService,
+    private _clrDialogService: ClrDialogService) {
+    this.fileForm = this.fb.group({
+      ngay: ['', []],
+      gio: ['', []],
+    })
   }
 
   refreshPlayer() {
@@ -374,7 +386,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       height: 18px;  
       z-index: 9999;
       position: absolute;
-      top: 8%;
+      top: 9%;
       right: 5px;
       color: whitesmoke;
       cursor: pointer; 
@@ -2081,6 +2093,16 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         console.error(err);
       }
     }
+  }
+  getListFileVideo() {
+    this.dichVu.emit(this.config);
+  }
+  openDialog(t: any, s: any) {
+    const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
+    dialogRef.afterClosed().subscribe(result => {
+      console.log(result)
+
+    });
   }
 
 }
