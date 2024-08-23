@@ -13,6 +13,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SidebarNavComponent } from './sidebar-nav/sidebar-nav.component';
 import { LayoutComponent } from './modal/layout/layout.component';
 import { ClrDialogModule } from 'clr-dialog';
+import { disableNode } from './disablenode.component';
 import "@cds/core/icon/register.js"
 // import "@clr/icons";
 import "@cds/core/time/register.js";
@@ -53,6 +54,7 @@ import { SubviewComponent } from './subview/subview.component';
 import { LuongComponent } from './modal/luong/luong.component';
 import { ChitietComponent } from './modal/luong/chitiet/chitiet.component';
 import { ListfilevideoComponent } from './modal/listfilevideo/listfilevideo.component';
+// import { disableNode } from 'app/services/disablenode.component';
 // import { LuongComponent } from '../utilities/modal/luong/luong.component';
 // import { ClrIconModule } from '@clr/angular';
 
@@ -69,9 +71,10 @@ ClarityIcons.addIcons(homeIcon, angleIcon, successStandardIcon, infoStandardIcon
   declarations: [
     IvmsplayerComponent, HeaderComponent, FooterComponent, SidebarComponent, SidebarCamComponent,
     ConfirmComponent, SidebarNavComponent, ConfirmModalComponent, LayoutComponent, PresetComponent,
-    CameraTreeListComponent, ChildpresetComponent, SequenceComponent, ChildsequenceComponent, ListpresetComponent,
+    CameraTreeListComponent, ChildpresetComponent, SequenceComponent, ChildsequenceComponent, ListpresetComponent, disableNode,
     ChildlistpresetComponent, XacnhanComponent, SequenceAppComponent, SequenceAppChildComponent, IvmsplayerVideoJSComponent,
     SidebarplaybackComponent, PlaybackTimelineComponent, CameraActiveComponent, SubviewComponent, LuongComponent, ChitietComponent, ListfilevideoComponent],
+
   imports: [
     CommonModule, FlexLayoutModule, RouterModule, ClarityModule, ModalModule, FormsModule, ClrDialogModule
     , ReactiveFormsModule, GridsterModule
@@ -85,6 +88,7 @@ ClarityIcons.addIcons(homeIcon, angleIcon, successStandardIcon, infoStandardIcon
   providers: [],
   // providers: [{ provide: LOCALE_ID, useValue: 'en-GB' }],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
+
   // entryComponents: [SequenceComponent]
 })
 export class UtilitiesModule { }  

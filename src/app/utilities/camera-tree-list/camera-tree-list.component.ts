@@ -113,6 +113,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   dup: boolean = false;
   duplicated: boolean = false;
   cameraList: any = [];
+  dynamicBoolean: boolean = true;
 
 
   constructor(
@@ -348,6 +349,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     this.subscription.forEach(subscription => { subscription.unsubscribe() });
   }
   onDrag(event: any, camera: any) {
+    console.log('camera', camera, event)
     event.dataTransfer.setData('item', JSON.stringify(camera));
     event.dataTransfer.effectAllowed = 'copyMove';
   }

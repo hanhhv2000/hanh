@@ -43,6 +43,7 @@ import { AutofocusDirective } from './pages/autofocus.directive';
 import { PresetPopupComponent } from './pages/preset-popup/preset-popup.component';
 import { GridsterModule } from 'angular-gridster2';
 import { HomeComponent } from './home/home.component';
+// import { DisablenodeComponent } from './utilities/disablenode.component';
 
 // add the icons to the @cds/core ClarityIcons API
 // ClarityIcons.addIcons(
@@ -63,6 +64,7 @@ import { HomeComponent } from './home/home.component';
     AutofocusDirective,
     PresetPopupComponent,
     HomeComponent,
+    // DisablenodeComponent,
   ],
   imports: [
     BrowserModule,
@@ -95,4 +97,4 @@ import { HomeComponent } from './home/home.component';
   bootstrap: [AppComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
-export class AppModule {}
+export class AppModule { }
