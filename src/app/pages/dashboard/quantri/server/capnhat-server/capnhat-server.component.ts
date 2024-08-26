@@ -142,7 +142,9 @@ export class CapnhatServerComponent implements OnInit {
         Validators.max(65535),
         // passwordMatchValidator('password')
       ]],
-      portPtz: ['', []],
+      portPtz: ['', [
+        Validators.min(10),
+        Validators.max(65535),]],
       http: ['', []],
     });
     this.signUpForm.setValidators(this.compPort());
@@ -238,41 +240,35 @@ export class CapnhatServerComponent implements OnInit {
   }
   async setData() {
     let res: any;
-
     if (!this.ser.checkIfAllControlsAreValid(this.signUpForm)) {
       this.ser.showInfo("Vui lòng kiểm tra dữ liệu đã nhập !");
       this.modal = true;
       this.frm.markAsTouched();
       if (this.signUpForm.invalid) return;
     } else {
-      let serverId = this.signUpForm.controls.ma.value.toString().replaceAll(' ','');
+      let serverId = this.signUpForm.controls.ma.value.toString().replaceAll(' ', '');
       let serverName = this.signUpForm.controls.Ten.value.toString().trimEnd().trimStart();
       let serverDescription = this.signUpForm.controls.Mota.value.toString().trimEnd().trimStart();
-      let ipAddress = this.signUpForm.controls.IP.value.toString().replaceAll(' ','');
-      let domain = this.signUpForm.controls.http.value + this.signUpForm.controls.domain.value.toString().replaceAll(' ','');
-      let port = this.signUpForm.controls.port.value.toString().replaceAll(' ','');
-      let hlsPublicPort = this.signUpForm.controls.portHls.value.toString().replaceAll(' ','');
-      let videoPublicPort = this.signUpForm.controls.portVideo.value.toString().replaceAll(' ','');
-      let mjpegPublicPort = this.signUpForm.controls.portMjpeg.value.toString().replaceAll(' ','');
-      let wsStreamPublicPort = this.signUpForm.controls.portWs.value.toString().replaceAll(' ','');
+      let ipAddress = this.signUpForm.controls.IP.value.toString().replaceAll(' ', '');
+      let domain = this.signUpForm.controls.http.value + this.signUpForm.controls.domain.value.toString().replaceAll(' ', '');
+      let port = this.signUpForm.controls.port.value.toString().replaceAll(' ', '');
+      let hlsPublicPort = this.signUpForm.controls.portHls.value.toString().replaceAll(' ', '');
+      let videoPublicPort = this.signUpForm.controls.portVideo.value.toString().replaceAll(' ', '');
+      let mjpegPublicPort = this.signUpForm.controls.portMjpeg.value.toString().replaceAll(' ', '');
+      let wsStreamPublicPort = this.signUpForm.controls.portWs.value.toString().replaceAll(' ', '');
       let wsPtzPublicPort = this.signUpForm.controls.portPtz.value !== null ? this.signUpForm.controls.portPtz.value.toString() : '';
       let orgIds = this.getOrg(this.selected);
-      // console.log(serverId, serverName, serverDescription, ipAddress, domain
-      //   , port, hlsPublicPort, videoPublicPort, mjpegPublicPort, wsStreamPublicPort, wsPtzPublicPort, orgIds)
       try {
         if (this.title == 'Thêm mới server') {
           res = await this.api.createServers(serverId, serverName, serverDescription, ipAddress, domain
             , port, hlsPublicPort, videoPublicPort, mjpegPublicPort, wsStreamPublicPort, wsPtzPublicPort, orgIds);
-          console.log(res)
+          // console.log(res)
           if (res.code === 1) {
             this.ser.showSuccess('Thêm mới thành công!');
-            // this.modal = false;
-            // this.ser.transferData('InsertServer', 'true');
             this.dialogRef.close({ data: true });
           } else {
-            let msgElement = res?.msg? res.msg : 'Thêm mới không thành công!';
+            let msgElement = res?.msg ? res.msg : 'Thêm mới không thành công!';
             this.ser.showWarn(msgElement);
-            // this.TheResult.push('false');
             this.modal = true;
           }
         } else {
@@ -280,14 +276,10 @@ export class CapnhatServerComponent implements OnInit {
             , port, hlsPublicPort, videoPublicPort, mjpegPublicPort, wsStreamPublicPort, wsPtzPublicPort, orgIds);
           console.log(res)
           if (res.code === 1) {
-            // this.TheResult.push('true');
             this.ser.showSuccess('Cập nhật thành công!');
             this.dialogRef.close({ data: true });
-            // this.modal = false;
-            // this.ser.transferData('InsertServer', 'true');
           } else {
             this.ser.showWarn('Cập nhật không thành công!');
-            // this.TheResult.push('false');
             this.modal = true;
           }
         }
@@ -308,14 +300,6 @@ export class CapnhatServerComponent implements OnInit {
     }
     return orgId;
   }
-  private onchkData() {
-    let s: string = '';
-    if (this.selectedGroup.ma === '') {
-      s = 'Chưa nhập mã máy chủ';
-    }
-
-    return s;
-  }
   selectionChanged(e) {
     // console.log(e);
     this.orgSelected = [];
@@ -332,42 +316,162 @@ export class CapnhatServerComponent implements OnInit {
     // this.len = this.orgSelected.length;
   }
   public compPort(): ValidatorFn {
+
     return (group: FormGroup): ValidationErrors => {
-
+      let arrPort: any = [];
       const port = group.controls['port'];
+      if (port.value)
+        arrPort.push({ 'port': port.value });
       const hls = group.controls['portHls'];
+      if (hls.value)
+        arrPort.push({ 'hls': hls.value });
       const video = group.controls['portVideo'];
+      if (video.value)
+        arrPort.push({ 'video': video.value });
       const mjpeg = group.controls['portMjpeg'];
+      if (mjpeg.value)
+        arrPort.push({ 'mjpeg': mjpeg.value });
       const ws = group.controls['portWs'];
-      const domain = group.controls['domain'];
-      const http = group.controls['http'];
+      if (ws.value)
+        arrPort.push({ 'ws': ws.value });
+      const ptz = group.controls['portPtz'];
+      if (ptz.value)
+        arrPort.push({ 'ptz': ptz.value });
 
-      if (this.content.data.length === 0) {
-        if (this.domainPort.some(x => (x.domain == http.value + domain.value && x.port == port.value.toString())))
-          port.setErrors({ port: true });
-        else
-          port.setErrors(null);
-        if (this.hlsList.some((item) => item == hls.value.toString()))//hlsPublicPort == hls.value.toString())
-          hls.setErrors({ hlsport: true });
-        else
-          hls.setErrors(null);
-        if (this.videoList.some((item) => item == video.value.toString()))
-          video.setErrors({ videoport: true });
-        else
-          video.setErrors(null);
-        if (this.mjpegList.some((item) => item == mjpeg.value.toString()))
-          mjpeg.setErrors({ mjpegport: true });
-        else
-          mjpeg.setErrors(null);
-        if (this.wsList.some((item) => item == ws.value.toString()))
-          ws.setErrors({ wsport: true });
-        else {
-          ws.setErrors(null);
+
+      if (arrPort.length > 0) {
+        // console.log(arrPort)
+        if (port.value) {
+          let tam: any = arrPort;
+          delete tam['port']
+          if (tam.some((item) => item?.hls == port.value || item?.video == port.value || item?.mjpeg == port.value || item?.ws == port.value || item?.ptz == port.value))
+            port.setErrors({ port: true });
+          else {
+            if (port.value > 10 && port.value < 65535)
+              port.setErrors(null);
+          }
         }
+        if (hls.value) {
+          let tam: any = arrPort;
+          delete tam['hls']
+          if (tam.some((item) => item?.port === hls.value || item?.mjpeg == hls.value || item?.ws == hls.value || item?.ptz == hls.value))
+            hls.setErrors({ hlsport: true });
+          else {
+            if (hls.value > 10 && hls.value < 65535)
+              hls.setErrors(null);
+          }
+        }
+        if (video.value) {
+          let tam: any = arrPort;
+          delete tam['video']
+          if (tam.some((item) => item?.port === video.value || item?.mjpeg == video.value || item?.ws == video.value || item?.ptz == video.value))
+            video.setErrors({ videoport: true });
+          else
+            video.setErrors(null);
+        }
+        if (mjpeg.value) {
+          let tam: any = arrPort;
+          delete tam['mjpeg']
+          if (tam.some((item) => item?.port === mjpeg.value || item?.hls == mjpeg.value || item?.video == mjpeg.value || item?.ws == mjpeg.value || item?.ptz == mjpeg.value))
+            mjpeg.setErrors({ mjpegport: true });
+          else
+            mjpeg.setErrors(null);
+        }
+        if (ws.value) {
+          let tam: any = arrPort;
+          delete tam['ws']
+          if (tam.some((item) => item?.port === ws.value || item?.hls == ws.value || item?.video == ws.value || item?.mjpeg == ws.value || item?.ptz == ws.value))
+            ws.setErrors({ wsport: true });
+          else
+            ws.setErrors(null);
+        }
+        if (ptz.value) {
+          let tam: any = arrPort;
+          delete tam['ptz']
+          if (tam.some((item) => item?.port === ptz.value || item?.hls == ptz.value || item?.video == ptz.value || item?.mjpeg == ptz.value || item?.ws == ptz.value))
+            ptz.setErrors({ ptzport: true });
+          else
+            ptz.setErrors(null);
+        }
+
         return;
       } else
         group.setErrors(null);
-      // console.log(hls);
+      // if (hls.value !== '' || video.value !== '' || ws.value !== '' || port.value !== '' || mjpeg.value !== '' || video.value !== '') {
+      // if (ptz.value == hls.value || ptz.value == video.value || ptz.value == port.value || ptz.value == mjpeg.value || ws.value == ptz.value) {
+      //   ptz.setErrors({ ptzport: true });
+      // }  else{
+      //     if (ptz.value > 10 && ptz.value < 65535)
+      //   ptz.setErrors(null);
+      // }
+
+      // if (ws.value == hls.value || ws.value == video.value || ws.value == port.value || ws.value == mjpeg.value || ws.value == ptz.value) {
+      //   ws.setErrors({ wsport: true });
+      //   } else
+      //   {
+      //     if (ws.value > 10 && ws.value < 65535)
+      //       ws.setErrors(null);
+      //   }
+
+      // if (mjpeg.value == hls.value || mjpeg.value == video.value || mjpeg.value == port.value || mjpeg.value == ws.value || mjpeg.value == ptz.value) {
+      //   mjpeg.setErrors({ mjpegport: true });
+      // } else 
+      // {
+      //   if (mjpeg.value > 10 && mjpeg.value < 65535)
+      //     mjpeg.setErrors(null);
+      // }
+      // if (video.value == mjpeg.value || video.value == port.value || video.value == ws.value || video.value == ptz.value) {
+      //   video.setErrors({ videoport: true });
+      // } else
+      // {
+      //   if (video.value > 10 && video.value < 65535)
+      //     video.setErrors(null);
+      // }
+      // if (hls.value == mjpeg.value || hls.value == ws.value || hls.value == ptz.value || hls.value == port.value) {
+      //   hls.setErrors({ hlsport: true });
+      // } else 
+      // {
+      //   if (hls.value > 10 && hls.value < 65535)
+      //     hls.setErrors(null);
+      // }
+      // if (port.value == hls.value || port.value == video.value || ws.value == port.value || port.value == mjpeg.value || port.value == ptz.value) {
+      //   port.setErrors({ port: true });
+      // } else
+      // {
+      //   if (hls.value > 10 && hls.value < 65535)
+      //     hls.setErrors(null);
+      // }
+      // group.setErrors(null);
+      // } else
+      //   
+
+      // }
+
+      // if (this.content.data.length === 0) {
+      //   if (this.domainPort.some(x => (x.domain == http.value + domain.value && x.port == port.value.toString())))
+      //     port.setErrors({ port: true });
+      //   else
+      //     port.setErrors(null);
+      //   if (this.hlsList.some((item) => item == hls.value.toString()))
+      //     hls.setErrors({ hlsport: true });
+      //   else
+      //     hls.setErrors(null);
+      //   if (this.videoList.some((item) => item == video.value.toString()))
+      //     video.setErrors({ videoport: true });
+      //   else
+      //     video.setErrors(null);
+      //   if (this.mjpegList.some((item) => item == mjpeg.value.toString()))
+      //     mjpeg.setErrors({ mjpegport: true });
+      //   else
+      //     mjpeg.setErrors(null);
+      //   if (this.wsList.some((item) => item == ws.value.toString()))
+      //     ws.setErrors({ wsport: true });
+      //   else {
+      //     ws.setErrors(null);
+      //   }
+      // return;
+      // } else
+      //   group.setErrors(null);
     }
   }
   ngAfterViewInit() {

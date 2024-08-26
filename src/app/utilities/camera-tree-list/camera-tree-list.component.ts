@@ -668,9 +668,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     }
   }
   ondblClick(camera: any) {
-
     this.ser.transferData('sendCamDoubleClick', JSON.stringify(camera));
-
   }
   private isElementHasClass(element: any, className: string) {
     if (element) {

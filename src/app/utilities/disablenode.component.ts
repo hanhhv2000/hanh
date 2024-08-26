@@ -26,6 +26,8 @@ export class disableNode implements OnChanges, AfterViewInit {
     const checkboxWrapper = this.el.nativeElement.querySelector(
       ".clr-tree-node-content-container"
     );
+    const tam =
+      console.log('checkboxWrapper', checkboxWrapper)
     if (checkboxWrapper) {
       if (this.clrDisabled) {
         this.renderer.addClass(checkboxWrapper, "clr-form-control-disabled");
@@ -33,7 +35,7 @@ export class disableNode implements OnChanges, AfterViewInit {
         this.renderer.removeClass(checkboxWrapper, "clr-form-control-disabled");
       }
     }
-    // console.log('checkboxWrapper', checkboxWrapper)
+
     // const inputCheckbox = this.el.nativeElement.querySelector(".clr-checkbox");
     // if (inputCheckbox) {
     //   inputCheckbox.disabled = this.clrDisabled;

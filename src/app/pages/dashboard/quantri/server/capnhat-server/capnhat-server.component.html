@@ -64,7 +64,7 @@
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
                     <label>Port (<span class="symbol"><clr-icon shape="star" size="6"
-                        class="is-solid"></clr-icon></span>)</label>
+                                class="is-solid"></clr-icon></span>)</label>
                     <input clrInput formControlName="port" name="port" type="number" required />
                     <clr-control-error *clrIfError="'required'">Port không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'min'"> Port tối thiểu bằng 10 </clr-control-error>
@@ -73,47 +73,50 @@
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
                     <label>Port HLS (<span class="symbol"><clr-icon shape="star" size="6"
-                        class="is-solid"></clr-icon></span>)</label>
+                                class="is-solid"></clr-icon></span>)</label>
                     <input clrInput formControlName="portHls" name="portHls" type="number" required />
                     <clr-control-error *clrIfError="'required'">Port HLS không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'min'"> Port tối thiểu bằng 10 </clr-control-error>
                     <clr-control-error *clrIfError="'max'">Port tối đa bằng 65535 </clr-control-error>
-                    <clr-control-error *clrIfError="'hlsport'">Port HLS đã sử dụng! </clr-control-error>
+                    <clr-control-error *clrIfError="'hlsport'">Port đã sử dụng! </clr-control-error>
                 </clr-input-container>
             </div>
             <div class="clr-row" style="height: 65px;">
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
                     <label>Port video (<span class="symbol"><clr-icon shape="star" size="6"
-                        class="is-solid"></clr-icon></span>)</label>
+                                class="is-solid"></clr-icon></span>)</label>
                     <input clrInput formControlName="portVideo" name="portVideo" type="number" required />
                     <!-- <clr-control-helper>Nhập port video tối thiểu 2, tối đa 4 ký tự </clr-control-helper> -->
                     <clr-control-error *clrIfError="'required'">Port video không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'min'"> Port tối thiểu bằng 10 </clr-control-error>
                     <clr-control-error *clrIfError="'max'">Port tối đa bằng 65535 </clr-control-error>
-                    <clr-control-error *clrIfError="'videoport'">Port video đã sử dụng! </clr-control-error>
+                    <clr-control-error *clrIfError="'videoport'">Port đã sử dụng! </clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
                     <label>Port MJPEG (<span class="symbol"><clr-icon shape="star" size="6"
-                        class="is-solid"></clr-icon></span>)</label>
+                                class="is-solid"></clr-icon></span>)</label>
                     <input clrInput formControlName="portMjpeg" name="portMjpeg" type="number" required />
                     <!-- <clr-control-helper>Nhập port MJPEG tối thiểu 2, tối đa 4 ký tự </clr-control-helper> -->
                     <clr-control-error *clrIfError="'required'">Port mjpeg không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'min'"> Port tối thiểu bằng 10 </clr-control-error>
                     <clr-control-error *clrIfError="'max'">Port tối đa bằng 65535 </clr-control-error>
-                    <clr-control-error *clrIfError="'mjpegport'">Port MJPEG đã sử dụng! </clr-control-error>
+                    <clr-control-error *clrIfError="'mjpegport'">Port đã sử dụng! </clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
                     <label>Port WS (<span class="symbol"><clr-icon shape="star" size="6"
-                        class="is-solid"></clr-icon></span>)</label>
+                                class="is-solid"></clr-icon></span>)</label>
                     <input clrInput formControlName="portWs" name="portWs" type="number" required />
                     <clr-control-error *clrIfError="'required'">Port WebSocket không để trống!</clr-control-error>
                     <clr-control-error *clrIfError="'min'"> Port tối thiểu bằng 10 </clr-control-error>
                     <clr-control-error *clrIfError="'max'">Port tối đa bằng 65535 </clr-control-error>
-                    <clr-control-error *clrIfError="'wsport'">Port WS đã sử dụng! </clr-control-error>
+                    <clr-control-error *clrIfError="'wsport'">Port đã sử dụng! </clr-control-error>
                 </clr-input-container>
                 <clr-input-container class="clr-col-12 clr-col-lg-3">
                     <label>Port PTZ </label>
                     <input clrInput formControlName="portPtz" name="portPtz" type="number" />
+                    <clr-control-error *clrIfError="'min'"> Port tối thiểu bằng 10 </clr-control-error>
+                    <clr-control-error *clrIfError="'max'">Port tối đa bằng 65535 </clr-control-error>
+                    <clr-control-error *clrIfError="'ptzport'">Port đã sử dụng! </clr-control-error>
                 </clr-input-container>
             </div>
         </form>
