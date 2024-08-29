@@ -9,6 +9,7 @@ import { ToastrService } from 'ngx-toastr';
 import { AuthService } from 'src/app/services/auth.service';
 import { XacnhanComponent } from '../modal/xacnhan/xacnhan.component';
 import { ClrDialogService } from 'clr-dialog';
+import { PresetAppComponent } from '../modal/preset-app/preset-app.component';
 
 declare var window: any;
 @Component({
@@ -25,10 +26,11 @@ export class SidebarCamComponent implements OnInit {
   username: any = [];
   layout: any = [];
   tenLayout: string = '';
-  private subscription: Subscription = new Subscription();
+  private subscription: Subscription[] = [];
   ShareData: share_layoutConfigCam;
   dialogResult: string;
   box: any;
+  root: any = [];
 
   //th: spiner_sig;
   constructor(private api: ApiService, private ser: ShareDataService,
@@ -36,40 +38,42 @@ export class SidebarCamComponent implements OnInit {
     private auth: AuthService,
     private _clrDialogService: ClrDialogService) { }
   ngOnInit(): void {
-    // if (this.username.length === 0)
     this.refreshFavorite();
-
   }
-  openDialog(s: string) {
-    const dialogRef = this._clrDialogService.open(XacnhanComponent, { data: { content: s } });
+  openDialog(t: any, s: string) {
+    const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(result => {
       this.dialogResult = result.data;
+      console.log('KQ', this.dialogResult)
       if (this.dialogResult) {
-        this.del_record(this.tenLayout);
+        switch (t) {
+          case XacnhanComponent:
+            this.del_record(this.tenLayout);
+            break;
+          case PresetAppComponent:
+            this.ser.transferData('UpdateFavoriteLayout', this.dialogResult);
+            break;
+        }
       }
     });
   }
   ngAfterViewInit() {
-    this.subscription = this.ser.subscribe('UpdateFavoriteLayoutComplete', data => {
-      console.log('dataray', data)
+    this.subscription.push(this.ser.subscribe('UpdateFavoriteLayoutComplete', data => {
       if (data) {
         setTimeout(() => {
           this.refreshFavorite();
-        }, 500);
+        }, 300);
       }
-
-    })
+    }))
   }
   async refreshFavorite() {
-    this.username = [];
-    // return new Promise(async resolve => {
+    // this.username = [];
+    this.root = [];
     try {
       const res = await this.api.getAllFavorites();
-      console.log('favorite', res.data)
       if (res.code === 1) {
-        this.username =[];
+        this.username = [];
         res.data.forEach(d => {
-          // let tam = new share_layoutConfigCam();
           const tam = {
             Id: d.favoriteId,
             Name: d.favoriteName,
@@ -81,17 +85,19 @@ export class SidebarCamComponent implements OnInit {
           this.username.push(tam);
         })
         this.username.sort((a, b) => (a.Name.toUpperCase() > b.Name.toUpperCase()) ? 1 : ((b.Name.toUpperCase() > a.Name.toUpperCase()) ? -1 : 0));
-
-        // resolve(true);
-        // console.log('username', this.username)
+        this.root = [
+          {
+            name: "Danh sách favorite Preset",
+            expanded: true,
+            icon: 'folder',
+            files: this.username
+          }
+        ]
       }
     } catch (err) {
       this.ser.showError('Lỗi load data')
-
     }
-
-    // });
-
+    console.log('root', this.root)
   }
   checkisJson(str): boolean {
     let kq = true;
@@ -134,14 +140,8 @@ export class SidebarCamComponent implements OnInit {
         }
       }
     }, 20);
-
-
-    // else
-    //   console.log(e)
   }
-  // b.setAttribute('style', 'min-width:1.5rem; height:4vh;padding: 0px;border:transparent;');
   LayoutToCam(id: string, ten: string, el) {
-    // this.ser.transferData('statusT', false);
     let new_data = new share_layoutConfigCam();
     let layoutItem: any = this.username;
     for (let i = 0; i < layoutItem.length; i++) {
@@ -161,7 +161,7 @@ export class SidebarCamComponent implements OnInit {
 
     //Đang chọn play preset này, lưu lại
     this.ser.currentPlayingPreset = new_data;
-    console.log('Playing preset',this.ser.currentPlayingPreset)
+    console.log('Playing preset', this.ser.currentPlayingPreset)
   }
   onMouseDown(e: MouseEvent) {
     if (e.detail > 1) e.preventDefault();
@@ -179,76 +179,45 @@ export class SidebarCamComponent implements OnInit {
         c.setAttribute('title', 'Chọn...');
       }
     }
-    // }, 100);
-
-
   }
   ListOutHover(e, Id) {
-    // this.refreshbutton(e);
+
     let c = document.getElementById('ng_' + Id);
     c.style.visibility = 'hidden';
   }
-  openmodal(id) {
 
-
-  }
   updateLayout(ev: any) {
-    this.modalUpdate.open(ev);
+    console.log('ev', ev)
+    ev['title'] = 'Cập nhật preset';
+    ev['shapeTitle'] = 'wrench'
+    this.openDialog(PresetAppComponent, ev);
   }
   deletelayout(s: string) {
-    console.log('s', s)
-    this.openDialog('favorite layout : ' + s);
+    this.openDialog(XacnhanComponent, 'favorite layout : ' + s);
     this.tenLayout = s;
   }
-  onReceiceSignal(e: any) {
-    if (e) {
-      this.del_record(this.tenLayout);
-    }
-  }
-  showModal() {
-    // this.showIt = true;
-  }
-  closeModal(newName: string) {
-    // this.showIt = false;
-    // if (newName) this.name = newName;
-  }
-  modalHit(e) {
-    if (e) {
-      this.del_record(this.tenLayout);
-    }
-  }
-  onclick(Id) {
-    // if (this.ansModal)
-    // console.log(Id)
-  }
+
   receiveChildData(e) {
     if (e) {
       this.del_record(this.tenLayout);
     }
   }
   async del_record(LayoutName: string) {
-    // let tam: boolean = false;
     try {
       const res = await this.api.deleteFavorite(LayoutName);
       if (res.code === 1) {
         this.ser.showSuccess('Xóa thành công!');
         this.ser.transferData('DeleteFavoriteSuccess', true);
-        // this.username = [];
         setTimeout(() => {
           this.refreshFavorite();
         }, 200);
-
       }
       else
         this.ser.showWarn('Xóa không thành công!');
     }
     catch (err) {
-
-      this.toast.error('Lỗi :' + err, 'Lỗi', {
-        tapToDismiss: true
-      });
+      this.ser.showError('Lỗi :' + err);
     }
-
   }
   async save_layout(chuoi: any, ten: string) {
     //console.log(JSON.stringify(chuoi));
@@ -285,35 +254,22 @@ export class SidebarCamComponent implements OnInit {
     }
   }
   private async get_userData() {
-
-    // const { userId, name, phoneNumber, email, orgId, roleIds, birthday, status, } = this.auth.userInfo;
     try {
-      //  const username = this.auth.userInfo.userId;
       const res = await this.api.getUserByUsername(this.auth.userInfo.userId);
       if (res.code === 1) {
         this.auth.replaceUserDataInCache(res.data.userData);
-
       } else {
-        // this.auth.replaceUserDataInCache(, JSON.stringify(chuoi), status);
         this.toast.info('Không tải được user !', 'Thông báo', {
           tapToDismiss: true
         });
       }
-
     } catch (err) {
-      this.toast.error('Lỗi :' + err, 'Lỗi', {
-        tapToDismiss: true
-      });
+
     }
-    // receive(): any {
-    //   this.subscription = this.ser.currentDetail.subscribe(data => {
-    //     console.log(data);
-    //   })
   }
   ngOnDestroy() {
     if (this.subscription) {
-      // console.log(this.subscription)
-      this.subscription.unsubscribe();
+      this.subscription.forEach(subscription => { subscription.unsubscribe() });
     }
   }
 
@@ -323,4 +279,12 @@ export class SidebarCamComponent implements OnInit {
   Close(file) {
     this.ser.CloseApp(file);
   }
+  nodeExpandedChange(e, direct) {
+    // console.log(e, direct)
+    if (e) {
+      direct.icon = 'folder-open';
+    } else
+      direct.icon = 'folder';
+  }
+
 }

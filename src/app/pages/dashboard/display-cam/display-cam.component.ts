@@ -66,29 +66,29 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   interval;
   time = true;
   config;
-  buttons: Array<FloatingActionButton> = [
-    {
-      iconClass: 'ion-plus-round', // ion-social-github',
-      label: 'Thêm các preset camera',
-      onClick: function () {
-        window.display_cam_global_this.modalHit();
-      }
-    },
-    {
-      iconClass: 'ion-clipboard',
-      label: 'Quản lý các sequence camera',
-      onClick: function () {
-        window.display_cam_global_this.modalHitSequence();
-      }
-    },
-    {
-      iconClass: 'ion-loop',
-      label: 'Thực hiện tuần tự sequence camera',
-      onClick: function () {
-        window.display_cam_global_this.modalHitSequenceApp();
-      }
-    }
-  ];
+  buttons: Array<FloatingActionButton> = []
+  //   {
+  //     iconClass: 'ion-plus-round', // ion-social-github',
+  //     label: 'Thêm các preset camera',
+  //     onClick: function () {
+  //       window.display_cam_global_this.modalHit();
+  //     }
+  //   },
+  //   {
+  //     iconClass: 'ion-clipboard',
+  //     label: 'Quản lý các sequence camera',
+  //     onClick: function () {
+  //       window.display_cam_global_this.modalHitSequence();
+  //     }
+  //   },
+  //   {
+  //     iconClass: 'ion-loop',
+  //     label: 'Thực hiện tuần tự sequence camera',
+  //     onClick: function () {
+  //       window.display_cam_global_this.modalHitSequenceApp();
+  //     }
+  //   }
+  // ];
   constructor(
     private globalConfig: AppConfigService,
     private ser: ShareDataService,
@@ -101,15 +101,15 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     private linkMjpeg: GeneralService
   ) {
 
-    this.config = {
-      placment: 'br',
-      effect: 'mfb-zoomin',
-      label: 'Nút chính',
-      iconClass: 'ion-plus-round',
-      activeIconClass: 'ion-close-round',
-      toggle: 'hover',
-      buttons: this.buttons
-    };
+    // this.config = {
+    //   placment: 'br',
+    //   effect: 'mfb-zoomin',
+    //   label: 'Nút chính',
+    //   iconClass: 'ion-plus-round',
+    //   activeIconClass: 'ion-close-round',
+    //   toggle: 'hover',
+    //   buttons: this.buttons
+    // };
   }
   sharedData: share_layoutConfigCam;
   subscription: Subscription[] = [];
@@ -130,6 +130,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   opt: any = [];
   dichvu: string;
   modeluong: string;
+  spinnerVisible: boolean = false;
   options: GridsterConfig = {
     gridType: GridType.Fit,
     margin: 2,
@@ -175,26 +176,26 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     ]
   }
 
-  public modalHit(): void {
-    this.lst = new share_layoutConfigCam();
-    this.lst.Id = '';
-    this.lst.Name = '';
-    this.lst.dashboard = [];
-    this.lst.playerConfig = [];
-    this.modalfavList.open(this.lst);
+  // public modalHit(): void {
+  //   this.lst = new share_layoutConfigCam();
+  //   this.lst.Id = '';
+  //   this.lst.Name = '';
+  //   this.lst.dashboard = [];
+  //   this.lst.playerConfig = [];
+  //   this.modalfavList.open(this.lst);
 
-  }
-  public modalHitSequence(): void {
-    this.openDialog();
-  }
-  public modalHitSequenceApp(): void {
-    this.openDialogSequence();
-  }
+  // }
+  // public modalHitSequence(): void {
+  //   this.openDialog();
+  // }
+  // public modalHitSequenceApp(): void {
+  //   this.openDialogSequence();
+  // }
 
 
   ngOnInit() {
-    window.display_cam_global_this = this;
-    this.browserRefresh = browserRefresh;
+    // window.display_cam_global_this = this;
+    // this.browserRefresh = browserRefresh;
     // console.log('dis', this.browserRefresh)
   }
   ngAfterViewInit() {
@@ -231,33 +232,33 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       // console.log(this.dashboard, this.playerConfig)
     }, 400);
   }
-  openDialogchung() {
-    const dialogRef = this._clrDialogService.open(ConfirmComponent, { data: { content: 'abc' } });
-    // Handle the dialog result
-    dialogRef.afterClosed().subscribe(result => {
-      this.dialogResult = result;
-      //console.log(this.dialogResult);
-    });
-  }
-  openDialog() {
-    const dialogRef = this._clrDialogService.open(SequenceComponent, { data: { content: 'abc' } });
-    // Handle the dialog result
-    dialogRef.afterClosed().subscribe(result => {
-      this.dialogResult = result;
-      console.log('result', this.dialogResult);
-    });
-  }
-  openDialogSequence() {
-    const dialogRef = this._clrDialogService.open(SequenceAppComponent, { data: { content: 'true' } });
-    // Handle the dialog result
-    dialogRef.afterClosed().subscribe(result => {
-      this.dialogResult = result;
-      console.log(this.dialogResult);
-      // if (this.dialogResult) {
-      //   this.openDialogSequence();
-      // }
-    });
-  }
+  // openDialogchung() {
+  //   const dialogRef = this._clrDialogService.open(ConfirmComponent, { data: { content: 'abc' } });
+  //   // Handle the dialog result
+  //   dialogRef.afterClosed().subscribe(result => {
+  //     this.dialogResult = result;
+  //     //console.log(this.dialogResult);
+  //   });
+  // }
+  // openDialog() {
+  //   const dialogRef = this._clrDialogService.open(SequenceComponent, { data: { content: 'abc' } });
+  //   // Handle the dialog result
+  //   dialogRef.afterClosed().subscribe(result => {
+  //     this.dialogResult = result;
+  //     console.log('result', this.dialogResult);
+  //   });
+  // }
+  // openDialogSequence() {
+  //   const dialogRef = this._clrDialogService.open(SequenceAppComponent, { data: { content: 'true' } });
+  //   // Handle the dialog result
+  //   dialogRef.afterClosed().subscribe(result => {
+  //     this.dialogResult = result;
+  //     console.log(this.dialogResult);
+  //     // if (this.dialogResult) {
+  //     //   this.openDialogSequence();
+  //     // }
+  //   });
+  // }
   DeleteFavoriteLayout() {
     this.subscription.push(this.ser.subscribe("DeleteFavoriteSuccess", msg => {
       if (msg) {
@@ -269,16 +270,13 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     this.subscription.push(this.ser.subscribe("UpdateFavoriteLayout", msg => {
       if (msg !== null || msg !== undefined) {
         let data = msg;
-        if (data.Name !== '') {
-          this.saveFavorite(data);
-        }
-        else {
-          this.ser.showInfo('Tên layout không được để trống !')
-        }
+        console.log('Layout :', data);
+        this.saveFavorite(data);
       }
     }));
   }
   async saveFavorite(favoritelist: any) {
+    this.spinnerVisible = true;
     //  console.log('dataSave ', this.playerConfig);
     let isUpdate = false;
     let id = '';
@@ -309,15 +307,13 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         this.ser.showSuccess(str + 'thành công!');
         this.ser.transferData('UpdateFavoriteLayoutComplete', true);
       }
-      else
-        this.ser.showWarn(str + 'không thành công!');
+
     }
     catch (err) {
-      this.toast.error('Lỗi :' + err, 'Thông báo', {
-        tapToDismiss: true
-      });
+      this.ser.showError('Lỗi : ' + err);
+      this.spinnerVisible = false;
     }
-
+    this.spinnerVisible = false;
   }
   ReceiveData() {
     this.subscription.push(this.ser.subscribe('Layout', msg => {
@@ -1081,14 +1077,14 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     if (index > -1) {
       let tam = this.playerConfig[index];
 
-      const dialogRef = this._clrDialogService.open(QrCodeComponent, { data: { content: 'true', data:tam, url:tam.url } });
+      const dialogRef = this._clrDialogService.open(QrCodeComponent, { data: { content: 'true', data: tam, url: tam.url } });
       dialogRef.afterClosed().subscribe(result => {
         this.dialogResult = result;
         console.log(this.dialogResult);
-       
+
       });
     }
-  } 
+  }
 
   refreshBtnResize(cameraId): void {
     let t = cameraId + '-player-container';
@@ -1221,5 +1217,5 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     }
   }
 
-  
+
 }

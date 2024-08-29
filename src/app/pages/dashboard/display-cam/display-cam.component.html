@@ -1,55 +1,31 @@
 <gridster #grdCam [options]="options" (drop)="drop($event,this)" (dragover)="allow_Drop($event)">
+    <app-spinner [visible]="spinnerVisible"></app-spinner>
     <gridster-item [item]="item" *ngFor="let item of dashboard;let idx=index;" (mouseover)="ListOutHover(item.id)"
         (dragover)="allowDrop($event,idx)">
-
-        <!-- <ng-container *ngIf="isMode(option[idx],idx)">
-            <app-ivmsplayer-videojs *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
-                (fullScreen)="onfullScreen($event)">
-            </app-ivmsplayer-videojs>
-        </ng-container>
-        <ng-container *ngIf="!isMode(option[idx],idx)">
-            <app-ivmsplayer *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
-                (fullScreen)="onfullScreen($event)">
-            </app-ivmsplayer>
-        </ng-container> -->
-
         <app-ivmsplayer-videojs *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
             (fullScreen)="onfullScreen($event)">
         </app-ivmsplayer-videojs>
-        
         <ng-template #elseBlock>
             <div style="height: 100%;">
                 <img src="../../../../assets/imgs/nocam.gif" alt="Girl in a jacket" width="100%" height="100%">
             </div>
         </ng-template>
-
         <clr-icon shape="window-close" *ngIf="playerConfig[idx] !== ''" (click)="rmClick(idx)" size="22" title="Đóng"
             style="background:transparent; --color: white ; position: absolute; top: 5px; right: 5px; z-index: 1000;cursor: pointer;">
         </clr-icon>
-
         <clr-icon shape="qr-code" *ngIf="playerConfig[idx] !== ''" (click)="genQrCode(idx)" size="22" title="Chia sẻ"
             style="background:transparent; --color: white ; position: absolute; top: 30px; right: 5px; z-index: 1000;cursor: pointer;">
         </clr-icon>
-       
-
     </gridster-item>
 </gridster>
-
 <div [hidden]="time" class="clock-container clock2" (click)="stopTimer();"
     style="width:40px; height:40px;  font-family: fantasy; background:transparent; position: absolute; top: 0; right: 0; z-index: 1000;">
     <div class="time"> {{timeLeft}}</div>
 </div>
 <notifier-container></notifier-container>
 <!-- <app-layout #layoutModal (modalConfirmBtnHit)="layoutmodalHit($event)"></app-layout> -->
-<ng-floating-action-menu [placement]="config.placment" [effect]="config.effect" [label]="config.label"
+<!-- <ng-floating-action-menu [placement]="config.placment" [effect]="config.effect" [label]="config.label"
     [iconClass]="config.iconClass" [activeIconClass]="config.activeIconClass" [toggle]="config.toggle"
     [buttons]="buttons">
-</ng-floating-action-menu>
-<!-- <app-preset></app-preset> -->
-<!-- <app-sequence></app-sequence> -->
-<!-- <app-sequence-app></app-sequence-app> -->
-<app-confirm></app-confirm>
-
-
-<!-- </ng-template> -->
-<!-- </div> -->
+</ng-floating-action-menu> -->
+<!-- <app-confirm></app-confirm> -->

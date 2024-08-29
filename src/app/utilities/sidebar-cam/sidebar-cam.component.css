@@ -1,4 +1,4 @@
-.list {
+/* .list {
     margin: 0px;
     width: 100% !important;
     overflow-x: hidden;
@@ -6,17 +6,19 @@
 }
 
 ul {
-    /* margin-left: 0px; */
+    margin-left: 0px;
     margin: 5px 0px 5px 0px;
     padding-left: 10px;
+} */
+
+:host ::ng-deep .clr-treenode-children .clr-treenode-content:hover .status-wrapper {
+    visibility: visible;
 }
 
-/* .sidenav {
-    /* //position: fixed; */
-/* background-color: #172227;
-    width: inherit; 
-
-} */
+.more-button {
+    margin-right: .05rem;
+    margin-left: .05rem;
+}
 
 ul li {
     list-style: none;
@@ -28,86 +30,92 @@ ul li {
     width: auto;
 }
 
-.side_cam:hover {
+.camera-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 7.8rem;
+    cursor: pointer;
+}
+
+:host ::ng-deep .clr-treenode-children .clr-treenode-content:hover .camera-name {
+    width: 4.5rem;
+}
+
+/* .side_cam:hover {
     display: flex;
     flex-wrap: nowrap;
     width: auto;
     background: #33393d;
-}
+} */
 
-.flex-item-left {
+/* .flex-item-left {
     background-color: transparent;
     padding-top: 5px;
     margin-left: 20px;
-    /* font-size: 10px; */
+    font-size: 10px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     flex: 60%;
     margin-top: 5px;
-}
-
-/* .flex-item-left:hover {
-    
-    padding-top: 5px;
-    margin-left: 20px;
-   
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    flex: 60%;
-    margin-top: 5px;
-    background: #333333;
 } */
 
-.flex-item-right {
+
+/* .flex-item-right {
     background-color: transparent;
     margin-left: 0px;
-    /* font-size: 10px; */
-    /* min-width: 1.5rem !important; */
     width: auto;
-    flex: 20%;
-}
-
-/* .flex-item-right:hover {
-    background-color: #333333;
-    margin-left: 0px;
-     width: auto;
     flex: 20%;
 } */
 
-.flex-item-right_ {
-    background-color: transparent;
-    margin-left: 0px;
-    /* font-size: 10px; */
-    /* min-width: 1.5rem !important; */
-    width: auto;
-    flex: 20%;
+:host::ng-deep .btn-group {
+    outline: none !important;
+    border: none;
+    background: none;
+    box-shadow: none;
 }
 
-@media (max-width: 220px) {
+:host::ng-deep .btn {
+    -ms-text-size-adjust: 12px;
+}
+
+:host::ng-deep clr-button-group .btn-group-overflow>button {
+    outline: none !important;
+    max-width: 1.8rem;
+    max-height: 1.8rem;
+    border: none !important;
+    background-color: transparent !important;
+}
+
+/* .flex-item-right_ {
+    background-color: transparent;
+    margin-left: 0px;
+    width: auto;
+    flex: 20%;
+} */
+
+/* @media (max-width: 220px) {
 
     .flex-item-right,
     .flex-item-right_,
     .flex-item-left {
         flex: 100%;
     }
-}
+} */
 
 .background-highlight {
     background: #737373;
     border: 0px;
 }
 
-.btn {
+/* .btn {
     -ms-text-size-adjust: 12px;
-}
+} */
 
 
 
 button.btn.dropdown-toggle {
-    /* width: 25px !important;
-    height: 25px !important; */
     padding: 0px;
     --border: 0px;
     --border-color: transparent
@@ -146,4 +154,39 @@ span {
     box-shadow: 10px 10px black;
     background-color: #f0f3f5;
     color: #cccccc;
+}
+
+.service-block button {
+    /* border: 1px solid #16e8f0; */
+    border: 1px solid #6b6161;
+    color: var(--text-color);
+    margin: .2rem 0;
+    outline: none;
+    text-transform: none;
+    padding: 0px 3px 0px 3px;
+}
+
+.service-block button:active {
+    background-color: #1e2e35;
+    box-shadow: none;
+}
+
+.service-block button:focus {
+    outline: none;
+}
+
+.service-block button:hover {
+    background-color: #37474e;
+}
+
+.service-block.status-on button {
+    border: 1px solid #a0adbb;
+}
+
+.service-block.status-on button:active {
+    background-color: #50522e;
+}
+
+.service-block.status-on button:hover {
+    background-color: #696b47;
 }

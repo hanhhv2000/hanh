@@ -10,7 +10,7 @@
   </clr-vertical-nav-group>
   <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)" *ngIf="preset_">
     <clr-icon shape="heart" class="is-solid is-success" clrVerticalNavIcon></clr-icon>
-    Danh sách Preset người dùng
+    Quản lý Preset & Sequence
     <clr-vertical-nav-group-children *clrIfExpanded="false">
       <app-sidebar-cam [height]="sidebarGroupContentHeight"></app-sidebar-cam>
     </clr-vertical-nav-group-children>
@@ -77,45 +77,8 @@
             Nhật ký
           </a>
         </clr-tree-node>
-        <!-- <clr-tree-node>
-          <a class="nav-link nav-text" routerLink="/dashboard/quantri/tuyen-duong" routerLinkActive="active">
-            <clr-icon shape="application" class="is-solid is-info"></clr-icon> Tuyến đường
-          </a>
-        </clr-tree-node>
-        <clr-tree-node>
-          <a class="nav-link nav-text" routerLink="/dashboard/black-list-face" routerLinkActive="active">
-            <clr-icon shape="application" class="is-solid is-info"></clr-icon> Quản lý hồ sơ khuôn mặt
-          </a>
-<<<<<<< HEAD
-        </clr-tree-node> -->
-        <!-- <clr-tree-node>
-          <a class="nav-link nav-text" routerLink="/dashboard/bieudo" routerLinkActive="active">
-            <clr-icon shape="application" class="is-solid is-info"></clr-icon> Hệ thống
-          </a>
-=======
->>>>>>> 2dabf5b84163cc7141546973a50614a5106a2da2
-        </clr-tree-node> -->
       </clr-tree>
     </clr-vertical-nav-group-children>
   </clr-vertical-nav-group>
-  <!-- <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)" *ngIf="hethong">
-    <clr-icon shape="objects" class="is-solid is-success" clrVerticalNavIcon></clr-icon>
-    Danh mục hệ thống
-    <clr-vertical-nav-group-children>
-      <clr-tree>
-        <clr-tree-node>
-          <a class="nav-link nav-text" routerLink="/dashboard/quantri/administration-unit" routerLinkActive="active">
-            <clr-icon shape="host" class="is-solid is-info"></clr-icon>
-            Đơn vị hành chính
-          </a>
-        </clr-tree-node>
-        <clr-tree-node>
-          <a class="nav-link nav-text" routerLink="/dashboard/quantri/object-type" routerLinkActive="active">
-            <clr-icon shape="host" class="is-solid is-info"></clr-icon>
-            Loại đối tượng
-          </a>
-        </clr-tree-node>
-      </clr-tree>
-    </clr-vertical-nav-group-children>
-  </clr-vertical-nav-group> -->
+
 </clr-vertical-nav>

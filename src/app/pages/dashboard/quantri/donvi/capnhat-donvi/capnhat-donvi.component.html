@@ -27,7 +27,6 @@
                             <clr-control-error *clrIfError="'required'">Tên không để trống!</clr-control-error>
                             <clr-control-error *clrIfError="'maxlength'">Tối đa 45 ký tự </clr-control-error>
                         </clr-input-container>
-
                     </div>
                     <div class="clr-row">
                         <clr-input-container class="clr-col-12 clr-col-md-12">
@@ -36,7 +35,6 @@
                             <clr-control-error *clrIfError="'maxlength'">Tối đa 200 ký tự
                             </clr-control-error>
                         </clr-input-container>
-
                     </div>
                     <div class="clr-row">
                         <clr-input-container class="clr-col-12 clr-col-md-4">
@@ -78,45 +76,17 @@
                 <div class="card">
                     <div class="card-block">
                         <div id="map"></div>
-                        <!-- <div class="clr-form-control clr-form-control-disabled"
-                            style=" width:100%; position: absolute; bottom: 10px; left: 10px; z-index: 1000;cursor: pointer;">
-                            <div class="clr-control-container clr-control-inline">
-                                <clr-input-container class="clr-col-lg-2 clr-col-12"
-                                    style="margin-top: 0.1rem !important;">
-                                    <input type="text" id="lat" clrInput placeholder="lat" [(ngModel)]="lat_Map"
-                                        style="background:yellowgreen;font-size: 10px" />
-                                </clr-input-container>
-                                <clr-input-container class="clr-col-lg-2 clr-col-12"
-                                    style="margin-top: 0.1rem !important;">
-                                    <input type="text" id="lng" clrInput placeholder="long" [(ngModel)]="lng_Map"
-                                        style="background:yellowgreen; font-size: 10px;" />
-                                </clr-input-container>
-                                <button type="button" class="btn btn-primary btn-sm" (click)="onClickOK()">
-                                    <clr-icon shape="check"></clr-icon>&nbsp;OK
-                                </button>
-                            </div>
-                        </div> -->
-
                     </div>
-
                 </div>
             </div>
         </div>
-
-
     </div>
     <div class="modal-footer">
         <button type="button" class="btn btn-info btn-lg" clrDialogClose>
             <clr-icon shape="times-circle"></clr-icon>&nbsp;Đóng
         </button>
         <button type="button" class="btn btn-info btn-lg" (click)="setData()" [disabled]="donviForm.invalid">
-            <!-- <cds-icon shape="play" solid status="warning" solid></cds-icon>&nbsp;Chạy tuần tự -->
             <clr-icon [attr.shape]="shape" class="is-warning"></clr-icon>&nbsp;{{btn_title}}
         </button>
     </div>
-    <!-- <span class="spinner spinner-sm" *ngIf="spin">Loading...
-    </span> -->
-    <!-- <clr-spinner *ngIf="fetchingUserInformation" [clrOff]="spin">Loading data</clr-spinner> -->
 </clr-modal>
-
-<!-- <clr-spinner *ngIf="fetchingUserInformation" [clrOff]="spin">Loading data</clr-spinner> -->

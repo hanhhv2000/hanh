@@ -105,8 +105,8 @@ export class PlaybackComponent implements OnInit {
 
   constructor(
     private ser: ShareDataService,
-    private ccid: CamStatusManagerService,
-    private video: ShareDataService,
+    // private ccid: CamStatusManagerService,
+    // private video: ShareDataService,
     private apivideolist: ApiService,
     private renderer: Renderer2,
     private _clrDialogService: ClrDialogService,
@@ -207,7 +207,7 @@ export class PlaybackComponent implements OnInit {
         }
         resolve(true);
       } catch (err) {
-        this.ser.showError('Lỗi load data cam - ' + Id + ': ' + err);
+        console.log(err)
         resolve(true);
       }
     });
@@ -219,7 +219,6 @@ export class PlaybackComponent implements OnInit {
       this.linkVideoCam = '';
       try {
         const res = await this.apivideolist.getPlaybackLink(cameraId, videoId);
-        // console.log('file', res)
         if (res.data.length > 0) {
           this.linkVideoCam = res.data;
         }
@@ -229,8 +228,7 @@ export class PlaybackComponent implements OnInit {
         return true;
 
       } catch (err) {
-        this.ser.showError('Lỗi load data: ' + err);
-
+        console.log(err);
         resolve(true);
         return false;
       }
@@ -253,7 +251,6 @@ export class PlaybackComponent implements OnInit {
           break;
         case 'Reverse':
           this.onReverse();
-          //  console.log('abc')
           break;
       }
     }))
@@ -315,7 +312,6 @@ export class PlaybackComponent implements OnInit {
 
   }
   refresh_size() {
-    //  console.log(this.options.api);
     if (this.options.api) {
       this.options.api.resize();
     }
@@ -354,7 +350,6 @@ export class PlaybackComponent implements OnInit {
     }
   }
   isMode(index) {
-    console.log('checking mode', index, this.modeHLS)
     if (this.modeHLS[index] === 'H264')
       return true;
     else
@@ -437,25 +432,21 @@ export class PlaybackComponent implements OnInit {
     } catch (error) {
       console.log(error)
     }
-
-    // console.log(this.playerConfig, this.pl)
     this.spinnerVisible = false;
 
   }
   async getHashCode(cameraId: string, index: number, url: string, codec: string) {
     try {
       const res = await this.apivideolist.getHashKey(this.serverIdList[index]);
-      // console.log('file', res)
       if (res.data) {
         const url_t = url + res.data.data.coreData.extend_link;
-        // console.log('res', url_t);
         this.pl[index] = { 'videoID': cameraId, 'index': index, 'url_download': url_t, codec: codec == undefined ? 'H264' : codec };
       }
       else
         this.linkVideoCam = '';
 
     } catch (err) {
-      this.ser.showError('Lỗi load data: ' + err);
+      console.log(err)
     }
   }
   isNewItem(newItem, dup): boolean {
@@ -515,13 +506,10 @@ export class PlaybackComponent implements OnInit {
     ev.preventDefault();
     ev.dataTransfer.dropEffect = "copy"
     this.idx = '';
-    // console.log(index);
     this.idx = idx;
-    // console.log(idx)
   }
   allow_Drop(ev) {
     ev.preventDefault();
-    // console.log(idx)
   }
   ngOnDestroy(): void {
     if (this.subscription) {
@@ -625,8 +613,6 @@ export class PlaybackComponent implements OnInit {
       this.ser.showInfo("Camera chưa được thêm vào dashboard");
   }
   onPlayClick(date: number): void {
-    // console.log(new Date(date));
-    // this.canvasHeight = 60;
   }
   camToForwardReverse(listCam: any, d: any, option: string) {
     listCam.forEach(player => {
@@ -705,23 +691,19 @@ export class PlaybackComponent implements OnInit {
   onDragStart(): void {
   }
   async onFiredata(e) {
-    console.log('on Time Changed', e)
     this.currentDatePick = '';
     this.currentTimePick = ''
     this.currentDatePick = e.currentDatePick;
     this.currentTimePick = e.currentTimePick;
-    //  let c = Date.parse('1/1/1999')
     this.currDate = Date.parse(e.currentDatePick + ' ' + e.currentTimePick + ':00');
     this.endDate = Date.parse(e.currentDatePick + ' ' + '23:59:00');
 
     if (!this.isInKillingProcess) {
-      //  console.log('Xử lý')
       this.strAlarm = [];
       this.processNewData(e.khung);
 
     }
     else {
-      // console.log('Bỏ qua');
       this.isInKillingProcess = false;
     }
   }
@@ -729,13 +711,11 @@ export class PlaybackComponent implements OnInit {
     this.layoutNumber = parseInt(e.khung);
   }
   private async processNewData(layoutCam: number) {
-    //console.log('Tiếp nhận')
     let oldTimePick = '' + this.currentTimePick;
     let oldDatePick = '' + this.currentDatePick;
     let doneInitializing = 0
     this.isInKillingProcess = true;
     if (this.chkItemArrEmpty(this.playerConfig)) {
-      //  console.log('case1')
       let listOfPlayerToKill = [];
       this.listOfPlayersJS.forEach((player, index) => {
         if (layoutCam == 0) {
@@ -824,7 +804,6 @@ export class PlaybackComponent implements OnInit {
   }
   onShowAlarm() {
     if (this.strAlarm.length > 0) {
-      //  console.log(this.pl, this.strAlarm)
       if (this.countTheObjects(this.pl) === this.strAlarm.length) {
         this.strAlarm.sort((a, b) => a.index - b.index);
         let result = this.strAlarm.map(a => a.videoID).toString(); // chuyển sang array
@@ -849,27 +828,20 @@ export class PlaybackComponent implements OnInit {
   }
   onClickTimeLine() {
     if (this.chkItemArrEmpty(this.playerConfig)) {
-      //  console.log(this.playerConfig, this.chkItemArrEmpty(this.playerConfig));
       this.timeLineBlock = true;
       this.pl = Array.from(this.playerConfig);
       let listOfPlayerToKill = []
       this.listOfPlayers.forEach(player => {
         listOfPlayerToKill.push(player.killPlayer());
-        // console.log(player);
       });
-      //  console.log(listOfPlayerToKill);
       if (listOfPlayerToKill.length > 0)
         Promise.all(listOfPlayerToKill).then(res => {
-          // Bắt đầu thay player mới
           this.playerConfig.forEach((d, idx) => {
-            // console.log(d);
             this.rmClick(idx);
             if ((d !== null || d !== '') && d.videoID !== undefined) {
               this.getVideoFileChange(d.videoID, idx);
-            } //else
-            // console.log('abcd');
+            }
           })
-
         })
       if (this.timeLineBlock)
         this.timeLineBlock = !this.timeLineBlock;
@@ -927,7 +899,6 @@ export class PlaybackComponent implements OnInit {
   getCompareTwoTimes(time1: any, time2: any): number {
     let t1 = time1.split(":");
     var t2 = time2.split(":");
-    // console.log(time1, time2, t1, t2)
     let toTalSeconds1 = parseInt(t1[0]) * 3600 + parseInt(t1[1]) * 60;
     let toTalSeconds2 = parseInt(t2[0]) * 3600 + parseInt(t2[1]) * 60;
     if (toTalSeconds1 === toTalSeconds2)
@@ -940,7 +911,6 @@ export class PlaybackComponent implements OnInit {
   getCompareTwoTimesStepTime(time1: any, time2: any): number {
     let t1 = time1.split(":");
     var t2 = time2.split(":");
-    // console.log(time1, time2, t1, t2)
     let toTalSeconds1 = parseInt(t1[0]) * 3600 + parseInt(t1[1]) * 60;
     let toTalSeconds2 = parseInt(t2[0]) * 3600 + parseInt(t2[1]) * 60;
     if (toTalSeconds1 === toTalSeconds2)
@@ -952,8 +922,6 @@ export class PlaybackComponent implements OnInit {
   }
   getTimesToNumber(time1: any, step: number): number {
     let t1 = time1.split(":");
-    // var t2 = time2.split(":");
-    //console.log(time1, t1)
     return parseInt(t1[0]) * 3600 + (parseInt(t1[1]) + step) * 60;
 
   }
@@ -963,12 +931,10 @@ export class PlaybackComponent implements OnInit {
   getDateWithowTimeFromDate(n: number): number {
     let tam = new Date(n);
     let t = new Date(tam.getFullYear(), tam.getMonth(), tam.getDate());
-    // console.log(this.formatDate(t), Date.parse(this.formatDate(t)), this.currentDatePick, Date.parse(this.currentDatePick));
     return Date.parse(this.formatDate(t));
 
   }
   rmClick(index) {
-    // console.log(this.playerConfig);
     if (index > -1) {
       this.playerConfig[index] = '';
       this.pl[index] = '';
@@ -978,16 +944,12 @@ export class PlaybackComponent implements OnInit {
 
   }
   genQrCode(index) {
-    console.log('genQrCode ', index);
-
     if (index > -1) {
       let tam = this.playerConfig[index];
 
       const dialogRef = this._clrDialogService.open(QrCodeComponent, { data: { content: 'true', data: tam, url: tam.url } });
       dialogRef.afterClosed().subscribe(result => {
         this.dialogResult = result;
-        console.log(this.dialogResult);
-
       });
     }
 
@@ -998,7 +960,6 @@ export class PlaybackComponent implements OnInit {
       if (arr[i] !== '')
         return true;
     }
-    // console.log(arr)
     return false;
 
   }
@@ -1010,8 +971,6 @@ export class PlaybackComponent implements OnInit {
       let tam = this.box.getElementsByClassName(t)[0];
       let tam1 = this.box.getElementsByClassName(cameraId + '-player-zoom-btns');
       let tam2 = this.box.getElementsByClassName(cameraId + '-player-codec-txt');
-      // console.log(tam2);
-      //  console.log(tam, tam1, tam2);
       if (tam !== undefined) {
         if (tam.offsetHeight <= 105) {
           tam1[0].setAttribute('style', 'height:60%; width:20px; top:33%');
@@ -1040,12 +999,9 @@ export class PlaybackComponent implements OnInit {
     }, 400);
   }
   onfullScreen(e: any) {
-    //console.log(e);
     this.refreshBtnResize(e.id);
-    // this.ser.transferData('onToggleResize', e.status);
   }
   async ondownloadVideo(e: any) {
-    // console.log('e', e, this.pl)
     let obj = this.pl.find(o => o.videoID === e);
     const link = this.renderer.createElement('a');
     link.setAttribute('target', '_blank');
@@ -1066,8 +1022,7 @@ export class PlaybackComponent implements OnInit {
       })
       uniqueArray = arrTime.filter(function (item, pos, self) {
         return self.indexOf(item) == pos;
-      }); // remove duplicate
-      console.log('time', uniqueArray);
+      });
     }
 
     this.ser.transferData('arrPlayerTime', uniqueArray);
@@ -1076,7 +1031,6 @@ export class PlaybackComponent implements OnInit {
     this.listOfPlayers.forEach(player => {
       this.playerConfig.forEach(d => {
         if (player['config'].videoID === d.videoID) {
-          // console.log(player.config.videoID, player.getPlayerStatus());
         }
       })
     });

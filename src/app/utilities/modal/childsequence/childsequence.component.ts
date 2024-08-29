@@ -16,9 +16,8 @@ import { XacnhanComponent } from '../xacnhan/xacnhan.component';
 export class ChildsequenceComponent implements OnInit {
   @Input() item: any = [];
   @Output() messageChanged = new EventEmitter<any>();
-  @ViewChild(ListpresetComponent) modalPreset: ListpresetComponent;
+  // @ViewChild(ListpresetComponent) modalPreset: ListpresetComponent;
   @ViewChild(XacnhanComponent) modalXacnhan: XacnhanComponent;
-
 
   sequencename: any = [];
   name: any = '';
@@ -30,32 +29,17 @@ export class ChildsequenceComponent implements OnInit {
     { name: 'Sửa', width: '10' },
     { name: 'Tên', width: '65' },
     { name: 'Số lượng Cam', width: '15' },
-    // { name: 'Name', width: '20' },
-    // { name: 'Description', width: '45' }
   ];
   constructor(private toast: ToastrService, private api: ApiService, private _clrDialogService: ClrDialogService) { }
 
   ngOnInit(): void {
     this.refresh_sequence();
+  }
 
-  }
-  openDialog(s: string) {
-    const dialogRef = this._clrDialogService.open(XacnhanComponent, { data: { content: s } });
-    // Handle the dialog result
-    dialogRef.afterClosed().subscribe(result => {
-      this.dialogResult = result.data;
-      // console.log(this.dialogResult);
-      if (this.dialogResult) {
-        this.ondeleteSequence(this.seqId);
-      }
-    });
-  }
   async refresh_sequence() {
-    //this.sequencename = [];
     const res = await this.api.getAllSequences();
-    // console.log(res);
     this.sequencename = res['data'];
-
+    console.log('res', res)
   }
   selectionChanged(value: any) {
     // console.log(value);
@@ -65,7 +49,7 @@ export class ChildsequenceComponent implements OnInit {
     //console.log(e);
     let tam = 'sequence : ' + e.sequenceName;
     this.seqId = e.sequenceId;
-    this.openDialog(tam);
+    this.openDialog(XacnhanComponent, tam);
   };
   onMsgChange(item: any) {
     if (item) {
@@ -74,7 +58,7 @@ export class ChildsequenceComponent implements OnInit {
   }
   onEdit(e) {
     // console.log(e);
-    let tam: Preset = {
+    let tam = {
       title: 'Cập nhật sequence',
       data: e,
       time: e['time'],
@@ -83,10 +67,11 @@ export class ChildsequenceComponent implements OnInit {
       shapeTitle: 'wrench'
     }
     this.preset = tam;
-    this.modalPreset.open(this.preset);
+    // this.modalPreset.open(this.preset);
+    this.openDialog(ListpresetComponent, tam)
   }
   onAdd() {
-    let tam: Preset = {
+    let tam = {
       title: 'Thêm mới sequence',
       data: [],
       time: 0,
@@ -95,7 +80,8 @@ export class ChildsequenceComponent implements OnInit {
       shapeTitle: 'plus-circle'
     }
     this.preset = tam;
-    this.modalPreset.open(this.preset);
+    this.openDialog(ListpresetComponent, tam)
+    // this.modalPreset.open(this.preset);
   }
   onReceiceSignal(e: any) {
     if (e) {
@@ -126,6 +112,20 @@ export class ChildsequenceComponent implements OnInit {
   //     console.log('msg:', us);
   //   })
   // }
+  openDialog(t: any, s: any) {
+    const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
+    dialogRef.afterClosed().subscribe(result => {
+      this.dialogResult = result.data;
+      if (this.dialogResult) {
+        switch (t) {
+          case XacnhanComponent:
+            this.ondeleteSequence(this.seqId);
+            break;
+        }
+
+      }
+    });
+  }
 
 
 }

@@ -16,8 +16,10 @@ export class ChildlistpresetComponent implements OnInit {
   name: any = '';
   selected: any = [];
   presetId: any = [];
+  loading: boolean = false;
+
   constructor(private auth: AuthService, private api: ApiService) {
-    //  this.messageChanged = new EventEmitter<any>();
+
   }
 
   ngOnInit(): void {
@@ -25,10 +27,11 @@ export class ChildlistpresetComponent implements OnInit {
   }
   ngAfterViewInit() {
     this.messageChanged.next(this.selected);
-    // console.log(this.selected);
   }
   async refreshFavorite() {
+    this.loading = true;
     this.username = [];
+
     const res = await this.api.getAllFavorites();
     console.log(res);
     if (res.data !== undefined) {
@@ -43,23 +46,18 @@ export class ChildlistpresetComponent implements OnInit {
         this.username.push(tam);
       }
       this.username.sort((a, b) => (a.Name > b.Name) ? 1 : ((b.Name > a.Name) ? -1 : 0));
-
     }
 
-    console.log('item', this.item);
-    if (this.item !== '') {
+    // console.log('item', this.item);
+    if (this.item) {
       let tam = this.item['data'].favoriteList;
       this.username.forEach((el, idx) => {
-        //   console.log(el);
         if (tam.includes(el.Id)) {
-          //let idx = this.username.indexOf(el.Id);
           this.selected.push(this.username[idx]);
-          // console.log(idx);
-
         }
       })
-      console.log(this.selected, tam);
     }
+    this.loading = false;
 
   }
   refresh_userInfor() {
@@ -79,7 +77,6 @@ export class ChildlistpresetComponent implements OnInit {
     value.forEach(el => {
       this.presetId.push(el.Id);
     });
-    //  console.log(this.presetId);
     this.messageChanged.next(this.presetId);
   }
   ngOnChanges(changes: SimpleChanges) {

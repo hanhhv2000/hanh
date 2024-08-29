@@ -54,6 +54,8 @@ import { SubviewComponent } from './subview/subview.component';
 import { LuongComponent } from './modal/luong/luong.component';
 import { ChitietComponent } from './modal/luong/chitiet/chitiet.component';
 import { ListfilevideoComponent } from './modal/listfilevideo/listfilevideo.component';
+import { SidebarPresetComponent } from './sidebar-preset/sidebar-preset.component';
+import { PresetAppComponent } from './modal/preset-app/preset-app.component';
 // import { disableNode } from 'app/services/disablenode.component';
 // import { LuongComponent } from '../utilities/modal/luong/luong.component';
 // import { ClrIconModule } from '@clr/angular';
@@ -73,7 +75,7 @@ ClarityIcons.addIcons(homeIcon, angleIcon, successStandardIcon, infoStandardIcon
     ConfirmComponent, SidebarNavComponent, ConfirmModalComponent, LayoutComponent, PresetComponent,
     CameraTreeListComponent, ChildpresetComponent, SequenceComponent, ChildsequenceComponent, ListpresetComponent, disableNode,
     ChildlistpresetComponent, XacnhanComponent, SequenceAppComponent, SequenceAppChildComponent, IvmsplayerVideoJSComponent,
-    SidebarplaybackComponent, PlaybackTimelineComponent, CameraActiveComponent, SubviewComponent, LuongComponent, ChitietComponent, ListfilevideoComponent],
+    SidebarplaybackComponent, PlaybackTimelineComponent, CameraActiveComponent, SubviewComponent, LuongComponent, ChitietComponent, ListfilevideoComponent, SidebarPresetComponent, PresetAppComponent],
 
   imports: [
     CommonModule, FlexLayoutModule, RouterModule, ClarityModule, ModalModule, FormsModule, ClrDialogModule

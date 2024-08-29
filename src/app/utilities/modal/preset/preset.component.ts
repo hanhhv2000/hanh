@@ -1,9 +1,10 @@
 import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { ClrWizard } from '@clr/angular';
+import { ApiService } from 'app/services/api.service';
 import { ToastrService } from 'ngx-toastr';
 import { Observable, Subject, Subscription } from 'rxjs';
 import { AutofocusDirective } from 'src/app/pages/autofocus.directive';
-import { ConfirmOptions, Preset, User } from 'src/app/pages/share-data';
+import { ConfirmOptions, Preset, share_layoutConfigCam, User } from 'src/app/pages/share-data';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { AuthService } from 'src/app/services/auth.service';
 import { DialogService } from 'src/app/services/dialog.service';
@@ -33,15 +34,19 @@ export class PresetComponent implements OnInit {
   item: any = [];
   name: any;
   subscription: Subscription;
+  // selected: any = [];
+  presetId: any = [];
+  loading: boolean = false;
 
-  options$: Observable<ConfirmOptions>;
+  // options$: Observable<ConfirmOptions>;
 
   constructor(private dialogService: DialogService,
     private auth: AuthService,
     private loaddata: ShareDataService,
     private toast: ToastrService,
-    private ser: ShareDataService) {
-    this.options$ = this.dialogService.options$;
+    private ser: ShareDataService,
+    private api: ApiService) {
+    // this.options$ = this.dialogService.options$;
   }
   // constructor() { }
 
@@ -50,23 +55,33 @@ export class PresetComponent implements OnInit {
     // this.subscription = this.ser.subscribe("transferStopPreset", () => {
 
     // });
+    this.refreshFavorite();
   }
-  title = 'Cấu hình Preset';
-  chuoi = 'Preset sẽ được cấu hình'
-  show = false;
-  selected = [];
-  user: User;
-  prt: Preset;
-  message = '';
-  open(user: User) {
-    this.comic = 'tttttttttttttttttttt';
-    this.user = Object.create(user); // clone the user (we don't want to modify the original in the dialog)
-    setTimeout(() => {
-      if (this.autofocus) {
-        this.autofocus.setFocus();
+
+  async refreshFavorite() {
+    this.loading = true;
+    this.username = [];
+
+    const res = await this.api.getAllFavorites();
+    console.log(res);
+    if (res.data !== undefined) {
+      for (let i = 0; i < res['data'].length; i++) {
+        let tam = new share_layoutConfigCam();
+        tam.Id = res['data'][i].favoriteId;
+        tam.Name = res['data'][i].favoriteName;
+        tam.cols = res['data'][i].maxCols;
+        tam.rows = res['data'][i].maxRows;
+        tam.dashboard = JSON.parse(res['data'][i].dashboard);
+        tam.playerConfig = JSON.parse(res['data'][i].playerConfig);
+        this.username.push(tam);
       }
-    }, 0.1);
+      this.username.sort((a, b) => (a.Name > b.Name) ? 1 : ((b.Name > a.Name) ? -1 : 0));
+    }
+
+    this.loading = false;
+
   }
+
   refresh_userInfor() {
     this.username = [];
     let data: any = this.auth.userInfo.userData;
@@ -84,7 +99,7 @@ export class PresetComponent implements OnInit {
 
   }
   getdata() {
-    console.log(this.name);
+    // console.log(this.name);
     // console.log(this.item);
     if (this.name === undefined || this.name === null || this.item.length === 0) {
       this.toast.info('Chưa nhập thời gian hoặc chưa chọn Layout!');

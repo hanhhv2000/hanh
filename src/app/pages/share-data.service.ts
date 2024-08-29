@@ -157,9 +157,6 @@ export class ShareDataService {
   checkIfAllControlsAreValid(form: FormGroup) {
     let check = true
     Object.keys(form.controls).forEach(key => {
-      // debugger;
-      console.log(key)
-      console.log(form.controls[key].invalid)
       if (form.controls[key].invalid)
         check = false
     });

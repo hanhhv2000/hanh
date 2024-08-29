@@ -5,8 +5,8 @@
       <clr-icon shape="folder" class="is-solid is-warning" *ngIf="!group.expanded"></clr-icon>
       <clr-icon shape="folder-open" class="is-solid is-warning" *ngIf="group.expanded"></clr-icon>
       <div>{{ group.orgId }}</div>
-      <clr-tree-node [clrDisabled]="true" (dblclick)="ondblClick(camera)" *ngFor="let camera of group.cameras"
-        draggable="true" (dragstart)="onDrag($event, camera)">
+      <clr-tree-node (dblclick)="ondblClick(camera)" *ngFor="let camera of group.cameras" draggable="true"
+        (dragstart)="onDrag($event, camera)" (clrSelected)="false">
         <clr-icon shape="star" class="is-solid" [ngStyle]="{ color: onChange(camera.cameraId) }"></clr-icon>
         <clr-icon shape="video-camera" [ngClass]="getHlsColorClass(camera)"></clr-icon>
         <div class="camera-name" [title]="camera.cameraId">
@@ -39,6 +39,7 @@
     </clr-tree-node>
   </clr-tree>
 </div>
+<app-spinner [visible]="spinnerVisible"></app-spinner>
 
 <cds-modal size="lg" *ngIf="cameraModalVisible" (closeChange)="closeModal()">
   <cds-modal-header>

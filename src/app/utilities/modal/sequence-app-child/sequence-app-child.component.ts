@@ -11,7 +11,7 @@ import { SequenceComponent } from '../sequence/sequence.component';
 export class SequenceAppChildComponent implements OnInit {
   @Input() item: any = [];
   @Output() messageChanged = new EventEmitter<any>();
-  @ViewChild(SequenceComponent) modalSeq: SequenceComponent;
+  // @ViewChild(SequenceComponent) modalSeq: SequenceComponent;
   sequencename: any = [];
   name: any = '';
   singleSelected: any = [];
@@ -33,7 +33,7 @@ export class SequenceAppChildComponent implements OnInit {
     this.messageChanged.next(value);
   }
   onAdd() {
-    this.modalSeq.open();
+    // this.modalSeq.open();
   }
 
 }

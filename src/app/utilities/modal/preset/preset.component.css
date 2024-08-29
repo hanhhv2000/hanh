@@ -94,3 +94,7 @@ clr-input-container {
 .btn>cds-icon {
     color: aliceblue;
 }
+
+button {
+    outline: none;
+}

@@ -1,16 +1,12 @@
 import { Component, ElementRef, Input, OnDestroy, OnInit, QueryList, SimpleChanges, ViewChildren } from '@angular/core';
-// import { ClrDialogService } from 'clr-dialog/lib/clr-dialog.service';
 import { ToastrService } from 'ngx-toastr';
 import { ICameraInfo } from 'src/app/interfaces/camera-info';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 import { CamStatusManagerService } from 'src/app/services/cam-status-manager.service';
-//import { CameraActiveComponent } from '../modal/camera-active/camera-active.component';
 import { AuthService } from 'src/app/services/auth.service';
-//import { ClrDialogService } from 'clr-dialog';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Subscription } from 'rxjs';
-import { NavigationExtras, Router } from '@angular/router';
 import { AppConfigService } from 'src/app/services/app-config.service';
 import { ClrDialogService } from 'clr-dialog';
 import { LuongComponent } from '../modal/luong/luong.component';
@@ -107,14 +103,13 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   cameraOnboard: any = [];
   isOn: boolean = false;
   cameraName: any = [];
-  // displayCam: boolean = false;
   currentLive: boolean;
   changeDetected: boolean = false;
   dup: boolean = false;
   duplicated: boolean = false;
   cameraList: any = [];
   dynamicBoolean: boolean = true;
-
+  spinnerVisible: boolean = false;
 
   constructor(
     private toastr: ToastrService,
@@ -125,42 +120,27 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
 
     private auth: AuthService,
     private fb: FormBuilder,
-    // private router: Router,
     private _clrDialogService: ClrDialogService,
   ) {
     this.cameraForm = this.fb.group({
-      restreamHLS: ['', []],
-      codecOutHLS: ['', []],
-      restreamFILE: ['', []],
-      codecOutFILE: ['', []],
-      // interval: ['', [Validators.required, Validators.maxLength(45),]],
-      rateOutFile: ['', []],
-      sizeOutFile: ['', []],
-      sizeOutMjpeg: ['', []],
-      RestreamTypeRtsp: ['', []],
-      // checkRTSP: ['', []],
-      resOutRtsp: ['', []],
-      // checkWebSocket: ['', []],
-      codecOutWeb: ['', []],
+      // restreamHLS: ['', []],
+      // codecOutHLS: ['', []],
+      // restreamFILE: ['', []],
+      // codecOutFILE: ['', []],
+      //   rateOutFile: ['', []],
+      // sizeOutFile: ['', []],
+      // sizeOutMjpeg: ['', []],
+      // RestreamTypeRtsp: ['', []],
+      //     resOutRtsp: ['', []],
+      //   codecOutWeb: ['', []],
     });
 
   }
 
   async ngOnInit() {
-    // let t :any =[];
     this.getMeta();
-    // this.getAllCamera();
-    // this.getdoc();
   }
-  ngDoCheck() {
-    if (this.live) {
-      this.currentLive = true;
-      return true;
-    } else {
-      this.currentLive = false;
-      return false
-    }
-  }
+
   getdoc() {
     setTimeout(() => {
       const btnGrp = document.getElementsByTagName('CLR-BUTTON-GROUP');
@@ -175,12 +155,12 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     }, 500);
   }
   async getAllCamera() {
+
     this.cameraGroups = [];
     const result = await this.api.getAll_Cameras();
     if (result.code === 1) {
       let tam = []
       if (this.globalApp.coreVer == 2)
-        // let tam = result.data.filter(cam => cam.serverId == 'Corev2');
         tam = result.data;
       let cameras: any = []; //= result.data;
       this.convertCameras(tam);
@@ -195,6 +175,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         });
       });
     }
+
   }
   checkIsPlayer(item: any) {
     let arrTam: any = [];
@@ -212,6 +193,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     return arrTam;
   }
   ngAfterViewInit() {
+    this.spinnerVisible = true;
     this.subscription.push(this.ser.subscribe('statusT', d => {
       this.isOn = d;
     }))
@@ -231,11 +213,10 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
               }
             })
           })
-
         }
       }, 200);
     });
-    console.log('live==', this.live)
+    // console.log('live==', this.live)
 
     if (this.live == 'Live') {
       this.getAllCamera().then(a => {
@@ -254,33 +235,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         this.duplicated = false;
       })
     }
-    // this.subscription.push(this.ser.subscribe('play_back', d => {
-    //   console.log('play_back==', d)
-    //   if (d) {
-    //     setTimeout(() => {
-    //       this.getCamToState(this.cameraGroups, false);
-    //     }, 500);
-    //     this.duplicated = true;
-    //     // xemlai.unsubscribe();
-    //   }
-    // }))
-    // this.subscription.push(this.ser.subscribe('live', d => {
-    //   if (d) {
-    //     setTimeout(() => {
-    //       this.getCamToState(this.cameraGroups, true);
-    //     }, 500);
-    //     this.duplicated = false;
-    //     // tructiep.unsubscribe();
-    //   }
-    // }))
-    // this.subscription.push(this.ser.subscribe('cut_Video', d => {
-    //   if (d) {
-    //     setTimeout(() => {
-    //       this.getCamToState(this.cameraGroups, true);
-    //     }, 500);
-    //     this.duplicated = false;
-    //   }
-    // }))
+
     this.subscription.push(this.ser.subscribe('Playback', d => {
       if (this.live == undefined) {
         this.getAllCamera().then(a => {
@@ -317,6 +272,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         }, 300);
       this.duplicated = false;
     }));
+    this.spinnerVisible = false;
   }
   onClickButton(btn) {
     setTimeout(() => {
@@ -329,7 +285,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       }
     }, 10);
   }
-  // b.setAttribute('
   onChange(tenCamera: any) {
     let tam = [];
     if (this.cameraOnboard.length === 0)
@@ -349,7 +304,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     this.subscription.forEach(subscription => { subscription.unsubscribe() });
   }
   onDrag(event: any, camera: any) {
-    console.log('camera', camera, event)
     event.dataTransfer.setData('item', JSON.stringify(camera));
     event.dataTransfer.effectAllowed = 'copyMove';
   }
@@ -400,9 +354,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       case '5': return HlsColorClass.down;
       default: return HlsColorClass.off;
     }
-    // } else
-    //   return HlsColorClass.off
-
   }
   getServiceColorClass(camera: any, type: string) {
     let tam: any;
@@ -426,7 +377,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       return ColorClass.off;
 
   }
-
   getServiceBlockColorClass(service: ServiceName) {
     switch (service) {
       case 'hls':
@@ -451,8 +401,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
           return ServiceBlockColorClass.on;
         } else
           return ServiceBlockColorClass.off;
-
-
     }
   }
   showCameraModal(camera: any) {
@@ -941,12 +889,10 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         t.service[0].selected = true;
     })
     item.input = item.input.filter(m => m.profileID === profileIDToKeep)
-    // if (!tam)
-    //   item.input.service[0].selected = true;
     return item;
   }
   getCamToState(luong: any, state: boolean) {
-    console.log('status:', state, luong);
+    // console.log('status:', state, luong);
     luong.forEach(c => {
       c.cameras.forEach(item => {
         let count: number = 0;
