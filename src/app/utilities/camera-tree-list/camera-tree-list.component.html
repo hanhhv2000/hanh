@@ -5,8 +5,8 @@
       <clr-icon shape="folder" class="is-solid is-warning" *ngIf="!group.expanded"></clr-icon>
       <clr-icon shape="folder-open" class="is-solid is-warning" *ngIf="group.expanded"></clr-icon>
       <div>{{ group.orgId }}</div>
-      <clr-tree-node (dblclick)="ondblClick(camera)" *ngFor="let camera of group.cameras" draggable="true"
-        (dragstart)="onDrag($event, camera)" (clrSelected)="false">
+      <clr-tree-node (dblclick)="ondblClick(camera)" *ngFor="let camera of group.cameras" [attr.draggable]="eventDragg"
+        [ngStyle]="{cursor:getClassCamera(camera)}" (dragstart)="onDrag($event, camera)" [clrDisabled]="eventDisable">
         <clr-icon shape="star" class="is-solid" [ngStyle]="{ color: onChange(camera.cameraId) }"></clr-icon>
         <clr-icon shape="video-camera" [ngClass]="getHlsColorClass(camera)"></clr-icon>
         <div class="camera-name" [title]="camera.cameraId">
@@ -14,11 +14,11 @@
         </div>
         <div class="status-wrapper">
           <div class="status-indicator" [ngClass]="getServiceColorClass(camera, 'file')" title="File recording"></div>
-          <div class="status-indicator" [ngClass]="getServiceColorClass(camera, 'ws')" title="Web socket streaming">
+          <div class="status-indicator" [ngClass]="getServiceColorClass(camera, 'hls')" title="HLS">
           </div>
-          <div class="status-indicator" [ngClass]="getDuplicate(camera,'dupl')" (click)="onGetDouble(camera);"
+          <!-- <div class="status-indicator" [ngClass]="getDuplicate(camera,'dupl')" (click)="onGetDouble(camera);"
             title="chọn trùng camera" *ngIf="duplicated" style=" cursor: pointer;">
-          </div>
+          </div> -->
           <div class="more-button">
             <clr-button-group #clrBtnGroup [clrMenuPosition]="'bottom-right'" class="btn-icon">
               <clr-button class="btn" [clrInMenu]="true" (click)="showCameraModal(camera)">
@@ -32,6 +32,12 @@
               <clr-button class="btn" [clrInMenu]="true" (click)="onStopStream(camera)">
                 <cds-icon shape="window-close" status="warning"></cds-icon>&nbsp; Ngừng kích hoạt
               </clr-button>
+              <clr-button class="btn" [clrInMenu]="true" (click)="onGetDouble(camera)" *ngIf="duplicated">
+                <clr-icon [attr.shape]="iconDuplicate" [ngClass]="getFileColorClass(camera)"></clr-icon>&nbsp;Chọn trùng
+                camera
+                trùng camera
+              </clr-button>
+
             </clr-button-group>
           </div>
         </div>

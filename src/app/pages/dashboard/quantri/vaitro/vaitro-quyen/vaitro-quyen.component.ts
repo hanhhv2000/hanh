@@ -29,7 +29,7 @@ export class VaitroQuyenComponent implements OnInit {
   roles: any = [];
   roleToId: any;
   subscription: Subscription;
-  loading: boolean = true;
+  loading: boolean = false;
 
   constructor(private auth: AuthService, private ser: ShareDataService,
     private api: ApiService,
@@ -59,11 +59,13 @@ export class VaitroQuyenComponent implements OnInit {
     })
   }
   async refreshRoles() {
+    this.loading = true;
     const res = await this.api.getAllRolesPermissions();
     if (res.code == 1) {
       this.allUserRole = res.data;
       this.data = this.onCreateArr(this.allUserRole);
     }
+    this.loading = false;
   }
   async refreshGetRoleId(RoleId: string) {
     try {
@@ -77,9 +79,11 @@ export class VaitroQuyenComponent implements OnInit {
     }
   }
   loadData() {
+
     this.data = this.onCreateArr(this.userRole);
   }
   onCreateArr(myarr: any) {
+
     let arrTam: any = [];
     let r = myarr.map(p => p.roleId);
     let unq = [...new Set(r)];
@@ -199,7 +203,7 @@ export class VaitroQuyenComponent implements OnInit {
     });
   }
   refresh_Role() {
-    // this.loading = true;
+    this.loading = true;
     if (this.chkVaitroQuyen('get_all_roles_pers')) {
       this.refreshRoles();
     } else

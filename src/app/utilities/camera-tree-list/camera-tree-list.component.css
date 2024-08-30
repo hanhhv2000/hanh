@@ -16,6 +16,8 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   width: 7.2rem;
+  /* cursor: not-allowed; */
+  /* pointer-events: none */
 }
 
 :host ::ng-deep .clr-treenode-children .clr-treenode-content:hover .camera-name {

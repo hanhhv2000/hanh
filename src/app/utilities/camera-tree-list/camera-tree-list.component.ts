@@ -29,6 +29,12 @@ enum HlsColorClass {
   retrying = 'retrying is-solid',
   down = 'down is-solid',
 }
+enum FileColorClass {
+  on = 'is-solid is-warning',
+  off = '',
+  // retrying = 'retrying is-solid',
+  // down = 'down is-solid',
+}
 // const linkHLS = 'http://10.70.123.100:87';
 const RUNSTATUS = [
   {
@@ -110,6 +116,10 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   cameraList: any = [];
   dynamicBoolean: boolean = true;
   spinnerVisible: boolean = false;
+  eventDragg: boolean = false;
+  eventDisable: boolean = false;
+  iconDuplicate: string = 'shield';
+  choncam: string = 'Không chọn'
 
   constructor(
     private toastr: ToastrService,
@@ -155,7 +165,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     }, 500);
   }
   async getAllCamera() {
-
     this.cameraGroups = [];
     const result = await this.api.getAll_Cameras();
     if (result.code === 1) {
@@ -216,7 +225,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         }
       }, 200);
     });
-    // console.log('live==', this.live)
+    console.log('live==', this.live)
 
     if (this.live == 'Live') {
       this.getAllCamera().then(a => {
@@ -355,6 +364,45 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       default: return HlsColorClass.off;
     }
   }
+  getClassCamera(cam: any): string {
+    let tam = '';
+    cam.input.forEach(d => {
+      switch (this.live) {
+        case undefined:
+        case 'Live':
+        case 'cutVideo':
+          if (d.output.length == 1 && d.service[0].dichvu == 'file') {
+            this.eventDragg = false;
+            this.eventDisable = true;
+            tam = "not-allowed;"
+
+          }
+          else {
+            // console.log(cam.cameraId, this.eventDragg, this.eventDisable)
+            this.eventDragg = true;
+            this.eventDisable = false;
+            console.log(cam.cameraId, this.eventDragg, this.eventDisable)
+            tam = 'pointer;'
+          }
+          break;
+        case 'Playback':
+          if (d.output.length == 1 && (d.service[0].dichvu == 'hls' || d.service[0].dichvu == 'ws' || d.service[0].dichvu == 'rtsp')) {
+            this.eventDragg = false;
+            this.eventDisable = true;
+            console.log(cam.cameraId, this.eventDragg, this.eventDisable)
+            tam = "not-allowed;"
+          }
+          else {
+            this.eventDragg = true;
+            this.eventDisable = false;
+            tam = 'pointer;'
+          }
+          break;
+      }
+    })
+
+    return tam;
+  }
   getServiceColorClass(camera: any, type: string) {
     let tam: any;
     tam = camera.input[0].service.filter(d => {
@@ -367,9 +415,9 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
 
     let service: number;
     if (tam.length > 0)
-      service = (tam[0].dichvu == 'file' || tam[0].dichvu == 'ws') ? 1 : 0;
+      service = (tam[0].dichvu == 'file' || tam[0].dichvu == 'hls') ? 1 : 0;
 
-    let sta = camera.run_status == undefined ? '' : camera.run_status;
+    // let sta = camera.run_status == undefined ? '' : camera.run_status;
 
     if (service == 1)
       return ColorClass.on;
@@ -1038,10 +1086,21 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       return ColorClass.off;
   }
   onGetDouble(c: any) {
-    if (c.duplicate)
-      c.duplicate = false;
+    c.duplicate = !c.duplicate
+    if (c.duplicate) {
+      this.iconDuplicate = 'shield-check';
+      // this.choncam = 'Chọn';
+    }
+    else {
+      c.iconDuplicate = 'shield';
+      // this.choncam = 'Không chọn';
+    }
+  }
+  getFileColorClass(chk: any) {
+    if (chk.duplicate)
+      return FileColorClass.on;
     else
-      c.duplicate = true;
+      return FileColorClass.off;
   }
 
 }
