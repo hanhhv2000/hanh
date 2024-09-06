@@ -47,7 +47,7 @@ export class PlaybackTimelineComponent implements OnInit {
   camGrid: any = [];
   khungHinh: number = 0;
 
-  private subscription: Subscription;
+  private subscription: Subscription[] = [];
   constructor(private fb: FormBuilder, private zone: NgZone, private sharedData: ShareDataService) {
     this.unionForm = this.fb.group({
       datePicker: ['', []],
@@ -63,9 +63,9 @@ export class PlaybackTimelineComponent implements OnInit {
     });
   }
   refreshEmptyPlayer() {
-    this.subscription = this.sharedData.subscribe('emptyPlayer', d => {
+    this.subscription.push(this.sharedData.subscribe('emptyPlayer', d => {
       this.sig = d;
-    })
+    }))
   }
   timePickChange(e: any) {
     this.zone.run(() => {
@@ -103,48 +103,9 @@ export class PlaybackTimelineComponent implements OnInit {
   setTimeLabel() {
     this.displayTimeLabel = this.splitNumber(this.currentTimePick)[0] + ':' + (this.splitNumber(this.currentTimePick)[1] * 10 * 60 / 10 < 10 ? '0' + this.splitNumber(this.currentTimePick)[1] * 10 * 60 / 10 : this.splitNumber(this.currentTimePick)[1] * 10 * 60 / 10)
   }
-  // onTimelineHover() {
-  //   let container = document.getElementsByClassName("content-area")[0] as HTMLElement;
-  //   container.style.overflowY = 'hidden'
-  // }
-  // onTimelineHoverOut() {
-  //   let container = document.getElementsByClassName("content-area")[0] as HTMLElement;
-  //   container.style.overflowY = 'auto'
-  // }
+
   slideOnWheel(e) {
-
     e.preventDefault();
-
-    // console.log(e)
-    // let self = this;
-    // if (this.config.isScrollable) {
-    //   if (e.deltaY < 0) {
-    //     self.zone.run(() => {
-    //       let res = parseFloat((self.currentTimePick + 0.1).toFixed(1))
-    //       //   console.log(res)
-    //       if (res <= 23.9)
-    //         self.currentTimePick = res
-    //       else {
-    //         self.goDate('next');
-    //         self.currentTimePick = 0;
-    //       }
-    //       self.setTimeLabel()
-    //       self.emitChangeValue()
-    //     });
-    //   } else {
-    //     self.zone.run(() => {
-    //       let res = parseFloat((self.currentTimePick - 0.1).toFixed(1))
-    //       if (res >= 0)
-    //         self.currentTimePick = res
-    //       else {
-    //         self.goDate('previous');
-    //         self.currentTimePick = 23.9;
-    //       }
-    //       self.setTimeLabel()
-    //       self.emitChangeValue()
-    //     });
-    //   }
-    // }
   }
   ngAfterViewInit() {
     let today = new Date();
@@ -158,11 +119,11 @@ export class PlaybackTimelineComponent implements OnInit {
   }
   getTimeFromplayback() {
     //Hàm dùng tô màu các khung giờ có file ghi.
-    this.subscription = this.sharedData.subscribe('arrPlayerTime', d => {
+    this.subscription.push(this.sharedData.subscribe('arrPlayerTime', d => {
       let arr = [];
-      for (let i = 0; i < 24; i++) {
-        this.timeline.push(i);
-      }
+      // for (let i = 0; i < 24; i++) {
+      //   this.timeline.push(i);
+      // }
       if (d.length > 0) {
         d.forEach(e => {
           setTimeout(() => {
@@ -172,8 +133,7 @@ export class PlaybackTimelineComponent implements OnInit {
         })
       }
       arr = this.timeline.filter(x => !d.includes(x));
-      // } else
-      //   arr = this.timeline;
+
       arr.forEach(m => {
         setTimeout(() => {
           let el = this.ele.getElementsByClassName('N' + m);
@@ -182,7 +142,7 @@ export class PlaybackTimelineComponent implements OnInit {
             el[0].removeAttribute('style');
         }, 100);
       })
-    })
+    }))
   }
   splitNumber(num) {
     num = ("" + num).match(/^(-?[0-9]+)([,.][0-9]+)?/) || [];
@@ -247,9 +207,9 @@ export class PlaybackTimelineComponent implements OnInit {
     this.sharedData.transferData("eventBtnGroup", "TimeLine");
   }
   ngOnDestroy(): void {
-    if (this.subscription) {
-      this.subscription.unsubscribe();
-    }
+    // if (this.subscription) {
+    this.subscription.forEach(subscription => subscription.unsubscribe());
+    // }
   }
   clrDateChange(e) {
   }

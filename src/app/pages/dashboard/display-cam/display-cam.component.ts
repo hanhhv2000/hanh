@@ -232,33 +232,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       // console.log(this.dashboard, this.playerConfig)
     }, 400);
   }
-  // openDialogchung() {
-  //   const dialogRef = this._clrDialogService.open(ConfirmComponent, { data: { content: 'abc' } });
-  //   // Handle the dialog result
-  //   dialogRef.afterClosed().subscribe(result => {
-  //     this.dialogResult = result;
-  //     //console.log(this.dialogResult);
-  //   });
-  // }
-  // openDialog() {
-  //   const dialogRef = this._clrDialogService.open(SequenceComponent, { data: { content: 'abc' } });
-  //   // Handle the dialog result
-  //   dialogRef.afterClosed().subscribe(result => {
-  //     this.dialogResult = result;
-  //     console.log('result', this.dialogResult);
-  //   });
-  // }
-  // openDialogSequence() {
-  //   const dialogRef = this._clrDialogService.open(SequenceAppComponent, { data: { content: 'true' } });
-  //   // Handle the dialog result
-  //   dialogRef.afterClosed().subscribe(result => {
-  //     this.dialogResult = result;
-  //     console.log(this.dialogResult);
-  //     // if (this.dialogResult) {
-  //     //   this.openDialogSequence();
-  //     // }
-  //   });
-  // }
+
   DeleteFavoriteLayout() {
     this.subscription.push(this.ser.subscribe("DeleteFavoriteSuccess", msg => {
       if (msg) {
@@ -372,7 +346,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     this.interval = setInterval(() => {
       if (this.timeLeft > 1) {
         this.timeLeft--;
-      } else { //       this.timeLeft == 0
+      } else {
         if (i < preset.length) {
           this.timeLeft = parseInt(time);
           this.onClearPreset();

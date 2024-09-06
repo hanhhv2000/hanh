@@ -30,7 +30,7 @@ export class LoginComponent implements AfterViewInit, OnInit {
   @ViewChild('txtPassword') passwordInputElement: ElementRef;
   @ViewChild('txtOtp') otpInputElement: ElementRef;
   @ViewChild('txtResetOtp') reset_otpInputElement: ElementRef;
-  reset_otp=''
+  reset_otp = ''
   appTitle: string;
   customerName: string;
   username: string;
@@ -125,7 +125,7 @@ export class LoginComponent implements AfterViewInit, OnInit {
     this.showSpinner();
     try {
       const res = await this.api.login(this.username, this.password);
-      console.log(res)
+      // console.log(res)
       this.hideSpinner();
       if (res.code === 1) {
         this.ser.showSuccess('Mã xác thực OTP đã được gửi đến số điện thoại của bạn.');
@@ -186,14 +186,14 @@ export class LoginComponent implements AfterViewInit, OnInit {
   setLoginCounter() {
     this.loginCounter += 1;
     let Counter = {}
-    const tam = (this.appConfig.isPersistentData?localStorage:sessionStorage).getItem(CACHE_LOGIN_COUNTER);
+    const tam = (this.appConfig.isPersistentData ? localStorage : sessionStorage).getItem(CACHE_LOGIN_COUNTER);
     const sTime = JSON.parse(tam);
     if (sTime != null) {
       Counter = {
         startTime: this.startTimeLogin.toString(),
         counter: this.loginCounter.toString()
       };
-      (this.appConfig.isPersistentData?localStorage:sessionStorage).setItem(CACHE_LOGIN_COUNTER, JSON.stringify(Counter));
+      (this.appConfig.isPersistentData ? localStorage : sessionStorage).setItem(CACHE_LOGIN_COUNTER, JSON.stringify(Counter));
     }
     else {
       this.startTimeLogin = moment(new Date());
@@ -222,7 +222,7 @@ export class LoginComponent implements AfterViewInit, OnInit {
         this.time = true;
         this.btnLogin = false;
         this.loginCounter = 0;
-        (this.appConfig.isPersistentData?localStorage:sessionStorage).clear();
+        (this.appConfig.isPersistentData ? localStorage : sessionStorage).clear();
       }
     }, 1000);
   }
@@ -285,7 +285,7 @@ export class LoginComponent implements AfterViewInit, OnInit {
     this.showSpinner();
 
     try {
-      const res = await this.api.verifyResetPassOtp(this.username, this.reset_otp,'reset-password');
+      const res = await this.api.verifyResetPassOtp(this.username, this.reset_otp, 'reset-password');
 
       this.hideSpinner();
 
@@ -407,7 +407,7 @@ export class LoginComponent implements AfterViewInit, OnInit {
   async updateUserInfo() {
 
     let tmpUserData = this.auth.userInfo.userData;
-    tmpUserData['acceptCutomer']=true;
+    tmpUserData['acceptCutomer'] = true;
 
     let res: any;
     let user: string = this.auth.userInfo.userId;
@@ -471,13 +471,11 @@ export class LoginComponent implements AfterViewInit, OnInit {
     }
   }
 
-  goBack()
-  {
-    this.showOtp=false;
+  goBack() {
+    this.showOtp = false;
   }
-  goBackFromResetOTP()
-  {
-    this.showResetPassOTP=false;
-    this.showResetPass=false;
+  goBackFromResetOTP() {
+    this.showResetPassOTP = false;
+    this.showResetPass = false;
   }
 }

@@ -375,13 +375,10 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
             this.eventDragg = false;
             this.eventDisable = true;
             tam = "not-allowed;"
-
           }
           else {
-            // console.log(cam.cameraId, this.eventDragg, this.eventDisable)
             this.eventDragg = true;
             this.eventDisable = false;
-            console.log(cam.cameraId, this.eventDragg, this.eventDisable)
             tam = 'pointer;'
           }
           break;
@@ -389,7 +386,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
           if (d.output.length == 1 && (d.service[0].dichvu == 'hls' || d.service[0].dichvu == 'ws' || d.service[0].dichvu == 'rtsp')) {
             this.eventDragg = false;
             this.eventDisable = true;
-            console.log(cam.cameraId, this.eventDragg, this.eventDisable)
             tam = "not-allowed;"
           }
           else {
