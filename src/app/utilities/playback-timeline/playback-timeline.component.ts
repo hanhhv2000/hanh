@@ -29,11 +29,9 @@ export class PlaybackTimelineComponent implements OnInit {
   @Output('layoutNum') layoutNum = new EventEmitter<any>();
   clrLabelSize = 2;
   clrLayout = 'horizontal';
-  defaultDate: any;
   myForm: FormGroup;
-  slider
+  currentMin = 0;
   currentTimePick = 0
-  // currentDatePick = moment().format('DD/MM/YYYY');
   currentDatePick = moment().format('YYYY-MM-DD');
   placeholder: string
   displayTimeLabel = ''
@@ -93,24 +91,25 @@ export class PlaybackTimelineComponent implements OnInit {
   }
   ngOnInit(): void {
     let today = new Date();
-    this.currentTimePick = today.getHours();// this.config.startTime;
+    this.currentMin = today.getMinutes();
+    let phut = Math.floor(this.currentMin / 6);
+    this.currentTimePick = today.getHours() + phut / 10;
     this.setTimeLabel();
     this.getTimeFromplayback();
-    this.defaultDate = moment(new Date()).format('YYYY-MM-DD');
     this.refreshEmptyPlayer();
+    console.log('time', this.currentTimePick, phut)
   }
   //ngAfterViewInit
   setTimeLabel() {
     this.displayTimeLabel = this.splitNumber(this.currentTimePick)[0] + ':' + (this.splitNumber(this.currentTimePick)[1] * 10 * 60 / 10 < 10 ? '0' + this.splitNumber(this.currentTimePick)[1] * 10 * 60 / 10 : this.splitNumber(this.currentTimePick)[1] * 10 * 60 / 10)
+    // this.displayTimeLabel = this.splitNumber(this.currentHour)[0] + ':' + (this.splitNumber(this.currentMin)[0] < 10 ? '0' + this.splitNumber(this.currentMin)[0] : this.splitNumber(this.currentMin)[0])
+
   }
 
   slideOnWheel(e) {
     e.preventDefault();
   }
   ngAfterViewInit() {
-    let today = new Date();
-    this.currentTimePick = today.getHours();//this.config.startTime;
-    this.slider = document.getElementById('timeLine') as HTMLInputElement;
     this.ele = this.tick.first.nativeElement;
     setTimeout(() => {
       this.emitChangeValue();
@@ -121,9 +120,6 @@ export class PlaybackTimelineComponent implements OnInit {
     //Hàm dùng tô màu các khung giờ có file ghi.
     this.subscription.push(this.sharedData.subscribe('arrPlayerTime', d => {
       let arr = [];
-      // for (let i = 0; i < 24; i++) {
-      //   this.timeline.push(i);
-      // }
       if (d.length > 0) {
         d.forEach(e => {
           setTimeout(() => {
@@ -207,9 +203,7 @@ export class PlaybackTimelineComponent implements OnInit {
     this.sharedData.transferData("eventBtnGroup", "TimeLine");
   }
   ngOnDestroy(): void {
-    // if (this.subscription) {
     this.subscription.forEach(subscription => subscription.unsubscribe());
-    // }
   }
   clrDateChange(e) {
   }
@@ -231,5 +225,16 @@ export class PlaybackTimelineComponent implements OnInit {
       currentDatePick: this.currentDatePick,
       khung: this.khungHinh
     });
+    this.clearTimeLine();
+  }
+  clearTimeLine() {
+    for (let i = 0; i <= 23; i++) {
+      let el = this.ele.getElementsByClassName('N' + i);
+      setTimeout(() => {
+        let tam = el[0].hasAttribute('style');
+        if (tam)
+          el[0].removeAttribute('style');
+      }, 100);
+    }
   }
 }

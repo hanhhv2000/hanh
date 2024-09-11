@@ -38,7 +38,7 @@ export class PlaybackComponent implements OnInit {
   rb_value: number;
   downloadingFile: boolean = true;
   sig_resize: resize_scr;
-  camList: any = [];
+  arrInterval: any = [];
   idx: any;
   sharedData: share_layoutConfigCam = null;
   private subscription: Subscription[] = [];
@@ -82,6 +82,7 @@ export class PlaybackComponent implements OnInit {
   uniqueArray: any = [];
   arrCacheFileVideo: any = [];
   arrTemp: any = [];
+
 
   options: GridsterConfig = {
     gridType: GridType.Fit,
@@ -168,14 +169,14 @@ export class PlaybackComponent implements OnInit {
     this.FileCamList = [];
     let res: any = [];
     let arrKetQua: any = [];
+    console.log('tt', currentTime);
     return new Promise(async resolve => {
       try {
-        let endTime_ = this.addTimesToDay(new Date(this.currentDatePick + ' ' + this.currentTimePick + ':' + '00'), HOURS_ADD);
-        let startTime_ = this.addTimesToDay(new Date(this.currentDatePick + ' ' + this.currentTimePick + ':' + '00'), - HOURS_ADD);
+        let endTime_ = this.addTimesToDay(new Date(this.currentDatePick + ' ' + currentTime + ':' + '00'), addHours);
+        let startTime_ = this.addTimesToDay(new Date(this.currentDatePick + ' ' + currentTime + ':' + '00'), - addHours);
 
         if (this.arrTemp[idx] == '') {
           res = await this.apivideolist.searchVideo(Id, null, null, startTime_, endTime_);
-          console.log('res', this.arrTemp, res.data, idx);
           if (res.code === 1 && res.data.length > 0) {
             arrKetQua = this.getVideoPlay(res.data, Id);
             this.arrTemp[idx] = arrKetQua[0];
@@ -184,19 +185,14 @@ export class PlaybackComponent implements OnInit {
         else {
           let tam = localStorage.getItem(CACHE_CAM_LIST);
           let dCam = JSON.parse(tam);
-          console.log('dCam', tam, dCam)
           if (tam !== null) {
             res['data'] = dCam[idx]; // chỉ lấy list có cam =id
-            console.log('res[data]', res.data, idx);
             arrKetQua = this.getVideoPlay(res.data, Id);
           } else
             arrKetQua = [];
-          // } else
-          //   arrKetQua = [];
-          console.log('KQ', arrKetQua);
+
           if (arrKetQua.length == 0) {
             res = await this.apivideolist.searchVideo(Id, null, null, startTime_, endTime_);
-            console.log('res1', res, startTime_, endTime_)
             if (res.code === 1 && res.data.length > 0) {
               arrKetQua = this.getVideoPlay(res.data, Id);
             }
@@ -209,8 +205,6 @@ export class PlaybackComponent implements OnInit {
           this.processListCamera(res.data, Id, idx);
         } else
           this.arrTemp[idx] = '';
-
-        console.log('res----', this.arrTemp, arrKetQua);
         // }
         resolve(true);
       } catch (err) {
@@ -253,6 +247,11 @@ export class PlaybackComponent implements OnInit {
       } else {
         arrResult = [];
       }
+    } else if (so1 < 3600000 && (so2 > 3600000 || Number.isNaN(so2))) {
+      arrResult = data.filter(d => d.start_time === idxBefore);
+    } else if ((so1 > 3600000 || Number.isNaN(so1)) && so2 < 3600000) {
+      arrResult = data.filter(d => d.start_time === idxAfter);
+
     } else
       arrResult = [];
     return arrResult;
@@ -406,6 +405,7 @@ export class PlaybackComponent implements OnInit {
     this.serverIdList = Array(this.dashboard.length).fill('');
     this.arrCacheFileVideo = Array(this.dashboard.length).fill('');
     this.arrTemp = Array(this.dashboard.length).fill('');
+    this.arrInterval = Array(this.dashboard.length).fill(false);
     for (let i = 0; i <= this.dashboard.length; i++) {
       if (i == 0) {
         this.arrCamList.push({ value: i, text: '---Tất cả---' });
@@ -992,6 +992,7 @@ export class PlaybackComponent implements OnInit {
       this.arrCacheFileVideo[index] = '';
       this.arrTemp[index] = '';
       this.removeFileVideoCache(index);
+      this.arrInterval[index] = false;
     }
 
   }
@@ -1064,7 +1065,6 @@ export class PlaybackComponent implements OnInit {
     //}
   }
   private convertDateToHours(data: any, tam: any, id: string, idx: number) {
-    console.log('layout : ', this.layoutNumber, idx)
     let arrTime = [];
     this.uniqueArray = [];
     if (data.length > 0) {
@@ -1080,8 +1080,10 @@ export class PlaybackComponent implements OnInit {
     if (this.layoutNumber === idx + 1 && this.layoutNumber > 0) {
       this.ser.transferData('arrPlayerTime', this.uniqueArray);
     }
-    if (this.arrTemp[idx] !== '')
+    if (this.arrTemp[idx] !== '' && this.arrInterval[idx] == false) {
       this.initTimeInterval(this.uniqueArray, id, idx);
+
+    }
 
   }
   initTimeInterval(arr_Hours: any, Id: string, idx: number) {
@@ -1093,14 +1095,13 @@ export class PlaybackComponent implements OnInit {
         tam.push(i);
       }
     }
-    // let i: number = 0;
     this.timeLeft = tam.length;
-    console.log('mảng', arr_Hours, tam);
     this.intervalTimer = setInterval(() => {
       if (this.timeLeft > 0) {
         this.timeLine = true;
         this.getFileVideoBackend(tam[this.timeLeft - 1], Id, idx);
         this.timeLeft--;
+
       }
       else {
         this.timeLine = false;
@@ -1108,13 +1109,10 @@ export class PlaybackComponent implements OnInit {
         return;
       }
     }, 2000);
+    this.arrInterval[idx] = true;
   }
   getFileVideoBackend(hrs: number, id: string, idx: number) {
-    //  let t: any = [];
-    console.log('interval', hrs.toString(), id);
     this.getFileVideoList(id, (hrs + 1).toString(), hrs.toString(), idx);
-    // this.refreshFileCamList(id, idx, (hrs - 1).toString(), 1);
-
   }
   testStatus() {
     this.listOfPlayers.forEach(player => {
@@ -1147,7 +1145,6 @@ export class PlaybackComponent implements OnInit {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        console.log('result', result)
         this.getChangeVideoFile(result.index, s, result.data);
       }
 
@@ -1178,20 +1175,14 @@ export class PlaybackComponent implements OnInit {
     return new Date(time).setHours(time.getHours() + hourAdd);
   }
   public getFileVideoList(Id: string, currentTimeEnd: string, currentTimeStart: string, idx: number) {
-    let videoList = [];
     return new Promise(async resolve => {
       try {
-        // this.loading = true;
         let endTime_ = this.addTimesToDay(new Date(this.currentDatePick + ' ' + currentTimeEnd + ':' + '00'), 0);
         let startTime_ = this.addTimesToDay(new Date(this.currentDatePick + ' ' + currentTimeStart + ':' + '00'), - 0);
         const res = await this.apivideolist.searchVideo(Id, null, null, startTime_, endTime_);
-        console.log('Tìm kiếm videos', res)
         if (res.code === 1 && res.data.length > 0) {
-          videoList = res.data;
           this.processListCamera(res.data, Id, idx);
         }
-        // else
-        //   return;
         resolve(true);
       } catch (err) {
         this.ser.showError('Lỗi load data cam - ' + Id + ': ' + err);   // this.FileCamList = null;
