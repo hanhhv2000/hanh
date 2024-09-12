@@ -202,7 +202,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     return arrTam;
   }
   ngAfterViewInit() {
-    this.spinnerVisible = true;
+    // this.spinnerVisible = true;
     this.subscription.push(this.ser.subscribe('statusT', d => {
       this.isOn = d;
     }))
@@ -225,63 +225,63 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         }
       }, 200);
     });
-    console.log('live==', this.live)
+    // console.log('live==', this.live)
 
-    if (this.live == 'Live') {
-      this.getAllCamera().then(a => {
-        this.getCamToState(this.cameraGroups, true);
-        this.duplicated = false;
-      })
-    }
-    else if (this.live == 'Playback') {
-      this.getAllCamera().then(a => {
-        this.getCamToState(this.cameraGroups, false);
-        this.duplicated = true;
-      })
-    } else if (this.live == 'cutVideo') {
-      this.getAllCamera().then(a => {
-        this.getCamToState(this.cameraGroups, true);
-        this.duplicated = false;
-      })
-    }
+    // if (this.live == 'Live') {
+    //   this.getAllCamera().then(a => {
+    //     this.getCamToState(this.cameraGroups, true);
+    //     this.duplicated = false;
+    //   })
+    // }
+    // else if (this.live == 'Playback') {
+    //   this.getAllCamera().then(a => {
+    //     this.getCamToState(this.cameraGroups, false);
+    //     this.duplicated = true;
+    //   })
+    // } else if (this.live == 'cutVideo') {
+    //   this.getAllCamera().then(a => {
+    //     this.getCamToState(this.cameraGroups, true);
+    //     this.duplicated = false;
+    //   })
+    // }
 
-    this.subscription.push(this.ser.subscribe('Playback', d => {
-      if (this.live == undefined) {
-        this.getAllCamera().then(a => {
-          this.getCamToState(this.cameraGroups, false);
-        })
-      } else
-        setTimeout(() => {
-          this.getCamToState(this.cameraGroups, false);
-        }, 300);
+    // this.subscription.push(this.ser.subscribe('Playback', d => {
+    //   if (this.live == undefined) {
+    //     this.getAllCamera().then(a => {
+    //       this.getCamToState(this.cameraGroups, false);
+    //     })
+    //   } else
+    //     setTimeout(() => {
+    //       this.getCamToState(this.cameraGroups, false);
+    //     }, 300);
 
-      this.duplicated = true;
-    }))
-    this.subscription.push(this.ser.subscribe('Live', d => {
-      if (this.live == undefined) {
-        this.getAllCamera().then(a => {
-          this.getCamToState(this.cameraGroups, true);
-        })
-      }
-      else
-        setTimeout(() => {
-          this.getCamToState(this.cameraGroups, true);
-        }, 300);
+    //   this.duplicated = true;
+    // }))
+    // this.subscription.push(this.ser.subscribe('Live', d => {
+    //   if (this.live == undefined) {
+    //     this.getAllCamera().then(a => {
+    //       this.getCamToState(this.cameraGroups, true);
+    //     })
+    //   }
+    //   else
+    //     setTimeout(() => {
+    //       this.getCamToState(this.cameraGroups, true);
+    //     }, 300);
 
-      this.duplicated = false;
-    }));
-    this.subscription.push(this.ser.subscribe('cutVideo', d => {
-      if (this.live == undefined) {
-        this.getAllCamera().then(a => {
-          this.getCamToState(this.cameraGroups, true);
-        })
-      } else
-        setTimeout(() => {
-          this.getCamToState(this.cameraGroups, true);
-        }, 300);
-      this.duplicated = false;
-    }));
-    this.spinnerVisible = false;
+    //   this.duplicated = false;
+    // }));
+    // this.subscription.push(this.ser.subscribe('cutVideo', d => {
+    //   if (this.live == undefined) {
+    //     this.getAllCamera().then(a => {
+    //       this.getCamToState(this.cameraGroups, true);
+    //     })
+    //   } else
+    //     setTimeout(() => {
+    //       this.getCamToState(this.cameraGroups, true);
+    //     }, 300);
+    //   this.duplicated = false;
+    // }));
+    // this.spinnerVisible = false;
   }
   onClickButton(btn) {
     setTimeout(() => {
@@ -725,7 +725,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   onclickrestreamFILE(e) {
     this.codecOutFile = e.target.value == 0 ? this.tamCodecOutPhu.filter(d => d.id == '0') : this.tamCodecOutPhu.filter(d => d.id == '1' || d.id == '2');
   }
-  onchangeCodecHLS(e) { }
   chkVaitroQuyen(q: string) {
     let str = this.auth.userRoles.find(x => x.permissionId === q);
     if (str)
@@ -1024,9 +1023,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     })
     return luong;
   }
-  resetStatusSevice() {
 
-  }
   filterCamera(cam: any) {
     cam.forEach(d => {
       d.profileList.forEach(e => {
@@ -1097,6 +1094,54 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       return FileColorClass.on;
     else
       return FileColorClass.off;
+  }
+  ngOnChanges(changes: SimpleChanges) {
+    console.log('change', changes);
+    for (const propName in changes) {
+      if (changes.hasOwnProperty(propName)) {
+        if (propName === 'live') {
+          console.log('change', changes[propName].currentValue);
+          switch (changes[propName].currentValue) {
+            case 'Live':
+              if (changes[propName].previousValue == undefined) {
+                this.getAllCamera().then(a => {
+                  this.getCamToState(this.cameraGroups, true);
+                })
+              }
+              else
+                setTimeout(() => {
+                  this.getCamToState(this.cameraGroups, true);
+                }, 300);
+              this.duplicated = false;
+              break;
+            case 'Playback':
+              if (changes[propName].previousValue == undefined) {
+                this.getAllCamera().then(a => {
+                  this.getCamToState(this.cameraGroups, false);
+                })
+              } else
+                setTimeout(() => {
+                  this.getCamToState(this.cameraGroups, false);
+                }, 300);
+              this.duplicated = true;
+              break;
+            case 'cutVideo':
+              if (changes[propName].previousValue == undefined) {
+                this.getAllCamera().then(a => {
+                  this.getCamToState(this.cameraGroups, true);
+                })
+              } else
+                setTimeout(() => {
+                  this.getCamToState(this.cameraGroups, true);
+                }, 300);
+              this.duplicated = false;
+              break;
+
+          }
+        }
+      }
+    }
+
   }
 
 }

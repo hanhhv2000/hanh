@@ -42,7 +42,7 @@
         [speed]="speed" (playClick)="onPlayClick($event)"> [ngClass]="{'timelineBlock': timeLineBlock === true}"
     </ngx-video-timeline> -->
     <app-playback-timeline #playBack (dataChange)="onFiredata($event)" [step]="STEP_TIME"
-        (layoutNum)="getlayoutNum($event)" [frame]="arrCamList"></app-playback-timeline>
+        (layoutNum)="getlayoutNum($event)" [frame]="arrCamList" [timeLineStatus]="timeLine"></app-playback-timeline>
 </div>
 
 <notifier-container></notifier-container>

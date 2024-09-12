@@ -169,12 +169,13 @@ export class PlaybackComponent implements OnInit {
     this.FileCamList = [];
     let res: any = [];
     let arrKetQua: any = [];
-    console.log('tt', currentTime);
+    let timeChoose = currentTime.split(':')[0];
+    let t_Sau = (parseInt(timeChoose) + 1) < 10 ? '0' + (parseInt(timeChoose) + 1).toString() + ':00' : (parseInt(timeChoose) + 1).toString() + ':00';
+    let t_Truoc = timeChoose + ':00';
     return new Promise(async resolve => {
       try {
-        let endTime_ = this.addTimesToDay(new Date(this.currentDatePick + ' ' + currentTime + ':' + '00'), addHours);
-        let startTime_ = this.addTimesToDay(new Date(this.currentDatePick + ' ' + currentTime + ':' + '00'), - addHours);
-
+        let endTime_ = this.addTimesToDay(new Date(this.currentDatePick + ' ' + t_Sau + ':00'), addHours);
+        let startTime_ = this.addTimesToDay(new Date(this.currentDatePick + ' ' + t_Truoc + ':00'), - addHours);
         if (this.arrTemp[idx] == '') {
           res = await this.apivideolist.searchVideo(Id, null, null, startTime_, endTime_);
           if (res.code === 1 && res.data.length > 0) {
@@ -190,7 +191,6 @@ export class PlaybackComponent implements OnInit {
             arrKetQua = this.getVideoPlay(res.data, Id);
           } else
             arrKetQua = [];
-
           if (arrKetQua.length == 0) {
             res = await this.apivideolist.searchVideo(Id, null, null, startTime_, endTime_);
             if (res.code === 1 && res.data.length > 0) {
@@ -230,7 +230,6 @@ export class PlaybackComponent implements OnInit {
     let idxAfter = s[idx + 1];
     let so1 = Math.abs(t - idxBefore);
     let so2 = Math.abs(idxAfter - t);
-    console.log('so', so1, so2)
     if (so1 < 3600000 && so2 < 3600000) {
       let num1 = Math.abs(idx - idxBefore);
       let num2 = Math.abs(idxAfter - idx);
@@ -470,7 +469,7 @@ export class PlaybackComponent implements OnInit {
           dv_codec_playback = out['file'].config.codec;
       });
       if (this.isNewItem(item, dup)) {
-        await this.refreshFileCamList(Id, index, this.currentTimePick, HOURS_ADD);
+        await this.refreshFileCamList(Id, index, this.currentTimePick, 0);
         if (typeof this.FileCamList !== undefined && this.FileCamList !== null && this.FileCamList.video_id !== undefined) {
           await this.refreshFileVideoList(Id, this.FileCamList.video_id);
           if (this.linkVideoCam !== '') {
@@ -541,42 +540,40 @@ export class PlaybackComponent implements OnInit {
   }
   private async getVideoFileChange(cam: any, index: number) {
     this.indexSpin[index] = true;
-    // this.spinnerVisible = true;
     this.getConfigCamera(cam, index);
 
   }
   private async getConfigCamera(cam: any, index: number) {
-    {
-      this.playerConfig[index] = '';
-      await this.refreshFileCamList(cam.videoID, index, this.currentTimePick, HOURS_ADD);
-      if (this.FileCamList.length !== 0) {
-        await this.refreshFileVideoList(cam.videoID, this.FileCamList.video_id);
-        if (this.linkVideoCam !== '') {
-          this.playerConfig[index] = {
-            url: this.linkVideoCam, //this.arrLiveStreams[this.idx], //          //api/cameras/status?orgId=superorg
-            videoID: cam.videoID + '_' + index,      //api/cameras/all?orgId=superorg
-            videoName: cam.videoID,    //api/cameras/all?orgId=superorg
-            isPlayback: true,  //false
-            autoPlay: true,    //false
-            autoRestart: true, //false
-            service: 'FILE',      //hls
-            isPTZ: false,
-            codec: cam.codec,
-            start_time: this.FileCamList.start_time,
-            end_time: this.FileCamList.end_time
-          };
-          this.pl[index] = { 'videoID': cam.videoID, 'index': index, 'url_download': this.FileCamList.url_download_full, 'codec': cam.codec };
-        }
-        this.getHashCode(cam.videoID, index, this.FileCamList.url_download_full, cam.codec);
+    this.playerConfig[index] = '';
+    await this.refreshFileCamList(cam.videoID, index, this.currentTimePick, 0);
+    if (this.FileCamList.length !== 0) {
+      await this.refreshFileVideoList(cam.videoID, this.FileCamList.video_id);
+      if (this.linkVideoCam !== '') {
+        this.playerConfig[index] = {
+          url: this.linkVideoCam, //this.arrLiveStreams[this.idx], //          //api/cameras/status?orgId=superorg
+          videoID: cam.videoID + '_' + index,      //api/cameras/all?orgId=superorg
+          videoName: cam.videoID,    //api/cameras/all?orgId=superorg
+          isPlayback: true,  //false
+          autoPlay: true,    //false
+          autoRestart: true, //false
+          service: 'FILE',      //hls
+          isPTZ: false,
+          codec: cam.codec,
+          start_time: this.FileCamList.start_time,
+          end_time: this.FileCamList.end_time
+        };
+        this.pl[index] = { 'videoID': cam.videoID, 'index': index, 'url_download': this.FileCamList.url_download_full, 'codec': cam.codec };
       }
-      else {
-        let tam = { 'videoID': cam.videoID, 'index': index };
-        this.strAlarm.push(tam);
-        this.ser.showInfo('Camera không có file camera: ' + cam.videoID)
-      }
-      // this.spinnerVisible = false;
-      this.indexSpin[index] = false;
+      this.getHashCode(cam.videoID, index, this.FileCamList.url_download_full, cam.codec);
     }
+    else {
+      let tam = { 'videoID': cam.videoID, 'index': index };
+      this.strAlarm.push(tam);
+      this.ser.showInfo('Camera không có file camera: ' + cam.videoID)
+    }
+    // this.spinnerVisible = false;
+    this.indexSpin[index] = false;
+    // }
   }
   allowDrop(ev, idx) {
     ev.preventDefault();
@@ -771,9 +768,8 @@ export class PlaybackComponent implements OnInit {
     this.currentTimePick = ''
     this.currentDatePick = e.currentDatePick;
     this.currentTimePick = e.currentTimePick;
-    this.currDate = Date.parse(e.currentDatePick + ' ' + e.currentTimePick + ':00');
-    this.endDate = Date.parse(e.currentDatePick + ' ' + '23:59:00');
-
+    // this.currDate = Date.parse(e.currentDatePick + ' ' + e.currentTimePick + ':00');
+    // this.endDate = Date.parse(e.currentDatePick + ' ' + '23:59:00');
     if (!this.isInKillingProcess) {
       this.strAlarm = [];
       this.processNewData(e.khung);
@@ -1082,9 +1078,7 @@ export class PlaybackComponent implements OnInit {
     }
     if (this.arrTemp[idx] !== '' && this.arrInterval[idx] == false) {
       this.initTimeInterval(this.uniqueArray, id, idx);
-
     }
-
   }
   initTimeInterval(arr_Hours: any, Id: string, idx: number) {
     clearInterval(this.intervalTimer);
@@ -1108,7 +1102,7 @@ export class PlaybackComponent implements OnInit {
         clearInterval(this.intervalTimer);
         return;
       }
-    }, 2000);
+    }, 1500);
     this.arrInterval[idx] = true;
   }
   getFileVideoBackend(hrs: number, id: string, idx: number) {

@@ -25,6 +25,7 @@ export class PlaybackTimelineComponent implements OnInit {
     };
   @Input() step: string;
   @Input() frame: any;
+  @Input() timeLineStatus: boolean = false;
   @Output('dataChange') dataChange = new EventEmitter<any>();
   @Output('layoutNum') layoutNum = new EventEmitter<any>();
   clrLabelSize = 2;
@@ -38,7 +39,7 @@ export class PlaybackTimelineComponent implements OnInit {
   date: Date;
   ele: any;
   timeline = [];
-  timeLineStatus = false;
+  // timeLineStatus = false;
   TIME_DURATION = 1500;
   sig = '';
   unionForm: FormGroup;
@@ -66,25 +67,26 @@ export class PlaybackTimelineComponent implements OnInit {
     }))
   }
   timePickChange(e: any) {
-    this.zone.run(() => {
-      if (this.currentTimePick > 23.9) {
-        this.goDate('next');
-        this.currentTimePick = 0;
-      }
-      else if (this.currentTimePick < 0) {
-        this.goDate('previous');
-        this.currentTimePick = 23.9;
-      }
-      this.setTimeLabel()
-      this.emitChangeValue()
-    });
-    this.timeLineStatus = true;
 
-    setTimeout(() => {
-      this.timeLineStatus = false;
-    }, this.TIME_DURATION);
-    //this.sig = '';
-    //setTimeout() { this.timeLineStatus = false; }, 2000);
+    this.zone.run(() => {
+      if (this.timeLineStatus) {
+        this.sharedData.showInfo('Vui lòng chờ load dữ liệu...');
+        return;
+      }
+      else {
+        if (this.currentTimePick > 23.9) {
+          this.goDate('next');
+          this.currentTimePick = 0;
+        }
+        else if (this.currentTimePick < 0) {
+          this.goDate('previous');
+          this.currentTimePick = 23.9;
+        }
+        this.setTimeLabel();
+        this.emitChangeValue();
+      }
+    });
+
   }
   datePickChange() {
     this.emitChangeValue()
@@ -93,17 +95,14 @@ export class PlaybackTimelineComponent implements OnInit {
     let today = new Date();
     this.currentMin = today.getMinutes();
     let phut = Math.floor(this.currentMin / 6);
-    this.currentTimePick = today.getHours() + phut / 10;
+    this.currentTimePick = today.getHours() + (phut - 5) / 10;
     this.setTimeLabel();
     this.getTimeFromplayback();
     this.refreshEmptyPlayer();
-    console.log('time', this.currentTimePick, phut)
   }
   //ngAfterViewInit
   setTimeLabel() {
     this.displayTimeLabel = this.splitNumber(this.currentTimePick)[0] + ':' + (this.splitNumber(this.currentTimePick)[1] * 10 * 60 / 10 < 10 ? '0' + this.splitNumber(this.currentTimePick)[1] * 10 * 60 / 10 : this.splitNumber(this.currentTimePick)[1] * 10 * 60 / 10)
-    // this.displayTimeLabel = this.splitNumber(this.currentHour)[0] + ':' + (this.splitNumber(this.currentMin)[0] < 10 ? '0' + this.splitNumber(this.currentMin)[0] : this.splitNumber(this.currentMin)[0])
-
   }
 
   slideOnWheel(e) {
