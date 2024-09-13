@@ -111,9 +111,11 @@ export class VaitroUserComponent implements OnInit {
       this.userForm.controls.email.setValue(this.content.data.email);
       this.userForm.controls.tinhtrang.setValue(this.content.data.status);
       this.tinhtrang = this.content.data.status ? 'Mở' : 'Khóa';
-      this.refresh_Org().then(ax => {
-        this.userForm.controls.selectedDonvi.setValue(this.content.data.orgId);
-      });
+      // this.refresh_Org().then(ax => {
+      //   this.userForm.controls.selectedDonvi.setValue(this.content.data.orgId);
+      // });
+      this.userForm.controls.selectedDonvi.setValue(this.content.data.orgId);
+
       if (this.content.data.roleId.length > 0) {
         this.content.data.roleId.forEach(r => {
           this.selectVaitroUser.push({ roleId: r.roleId, roleDescription: r.roleDescription.replace(/^\s+/g, '') })
