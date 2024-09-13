@@ -21,11 +21,11 @@
       <img src="../../../assets/imgs/nocam.gif" (error)="changeImgSource($event, 'assets/imgs/nocam.gif')" />
     </div>
     <!-- -------------phần list video ---------------->
-    <div [class]="config.videoID + '-player-right-dichvu'" title="Chọn danh sách video" *ngIf="config.isPlayback">
+    <!-- <div [class]="config.videoID + '-player-right-dichvu'" title="Chọn danh sách video" *ngIf="config.isPlayback">
       <clr-icon shape="cog" class="is-solid" (click)="getListFileVideo()" style="color: white ;font-size: 16px;"
         aria-placeholder="Chọn ngày giờ">
       </clr-icon>
-    </div>
+    </div> -->
     <!-- -----------phần list video -------------------->
     <video crossorigin="anonymous" [hidden]="config.cutPicture || motionObj.motionDetection"
       (loadedmetadata)="videoDoneLoadingMeta()" (ended)="videoEnded()" (pause)="videoPaused()"

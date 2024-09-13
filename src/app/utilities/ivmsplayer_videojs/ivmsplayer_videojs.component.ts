@@ -22,7 +22,6 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 export class IvmsplayerVideoJSComponent implements OnInit {
   @Output('downloadVideo') downloadVideo = new EventEmitter<any>();
   @Output('fullScreen') fullScreen = new EventEmitter<any>();
-  @Output('dichVu') dichVu = new EventEmitter<any>();
   @Output('stream') stream = new EventEmitter<any>();
   @Output('motion-alert') motionAlert = new EventEmitter<any>();
 
@@ -42,14 +41,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     cutPicture: boolean,
     configPtz: any
   };
-  // @Input() mode: string;
-  // @Input() modeLuong: any;
-  // @Input() kieu: any;
-  // @Input() kieuLuong: boolean;
-  // statusModel: any = [];
-  // statusLuong: any = [];
-  // kieuDichVu: any = [];
-  // lenArrSub: number;
+
   option: number;
   //LIBRAY SETUP
   private canvas
@@ -381,36 +373,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       white-space: nowrap;
       z-index: 3
     }  
-  .${this.config.videoID}-player-right-dichvu{
-      width: 18px ;
-      height: 18px;  
-      z-index: 9999;
-      position: absolute;
-      top: 9%;
-      right: 5px;
-      color: whitesmoke;
-      cursor: pointer; 
-      color_fill: #000;
-      font-size:1em;
-  }  
-
-  .${this.config.videoID}-player:hover .${this.config.videoID}-player-right-dichvu 
-     {
-        height: auto;
-        color:yellow;
-        right: 5px;
-        transition: all 0.2s ease-out;
-      
-    }
-    .${this.config.videoID}-player-right-dichvu-main {
-        top: 10px;
-        width: 300px;
-        margin: auto;
-        height: 100%;
-        display: flex;
-        justify-content: space-between;
-        transition: all 0.2s ease-in 5s;
-    }
+ 
     .${this.config.videoID}-player-right-luong{
       width: 18px ;
       height: 18px;  
@@ -1131,6 +1094,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     console.log('fullscreen click')
     this.fullscreen ? this.exitFullscreen() : this.launchIntoFullscreen()
     this.fullscreen = !this.fullscreen;
+    this.fullScreen.emit(this.fullscreen);
     setTimeout(() => {
       console.log('reset')
       this.resetZoom()
@@ -1552,81 +1516,14 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     else {
       this.isPTZShown = true;
       this.ptzControlGroup.style.visibility = "visible";
-      // const divPtz = this.divPtzChildren.first.nativeElement;
-      //   console.log('divPtz', this.ptzControlGroupRight);
-      // this.ptzControlGroupLeft.style.width = '20%';
-      // this.ptzControlGroupLeft.style.height = '100%';
-      // this.ptzControlGroupRight.style.width = '20%';
-      // setTimeout(() => {
-      //   const clrRow = divPtz.getElementsByClassName(this.config.videoID + '-ptz-controls-left');
-      //   console.log('clrRow', clrRow);
-      //   if (clrRow.length > 0) {
-      //     for (let i = 0; i < clrRow.length; i++) {
-      //       //     const btn0 = clrRow[i].firstElementChild.getElementsByTagName("BUTTON")[0];
-      //       //     const dBtn0 = btn0.getElementsByTagName("cds-icon")[0];
-      //       // const b = window.getComputedStyle(clrRow[i]);
-      //       clrRow[i].setAttribute("style", "width:20%;");
-      //       const b = clrRow[i].getAttribute('style');
-      //       // console.log('b', clrRow, b);
-      //     }
-      //   }
-      // }, 300);
+
     }
   }
   onDownloadVideo() {
     this.downloadVideo.emit(`${this.config.videoID}`);
   }
 
-  // changeMode() {
-  //   let tam: any;
-  //   // console.log('statusModel:', this.option, e.target.value);
-  //   // let status = this.onMode(this.mode);
-  //   // console.log('statusModel:', status);
-  //   switch (this.statusModel) {
-  //     case '1':
-  //       tam = 'rtsp';
-  //       break;
-  //     case '2':
-  //       tam = 'mjpeg';
-  //       break;
-  //     case '3':
-  //       tam = 'ws';
-  //       break;
-  //     default:
-  //       tam = 'hls'
-  //   }
-  //   // console.log('tam:', tam);
-  //   this.dichVu.emit(tam);
-  // }
-  // changeStream() {
-  // let tam: any;
-  // switch (this.statusLuong) {
-  //   case 0:
-  //     tam = 'chinh';
-  //     break;
-  //   case 1:
-  //     tam = 'phu';
-  //     break;
-  // }
-  //   let tam: any;
-  //   // console.log(this.statusLuong);
-  //   switch (this.statusLuong) {
-  //     case 0:
-  //       tam = 'chinh';
-  //       this.kieu.mjpeg = this.kieuDichVu.mjpeg;
-  //       this.kieu.rtsp = this.kieuDichVu.rtsp;
-  //       break;
-  //     case 1:
-  //       tam = 'phu';
-  //       this.kieu.rtsp = false;
-  //       this.kieu.mjpeg = false;
-  //       this.statusModel = 0;
-  //       break;
-  //   }
-  //   //   console.log(tam);
-  //   this.stream.emit(tam);
-  //   // this.stream.emit(tam);
-  // }
+
   videoFrameUpdate() {
     let tam
     if (this.config.service.toLowerCase() == 'hls')
@@ -2072,7 +1969,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
                 self.motionAlert.emit({
                   timestamp: self.lastMotionAlert
                 })
-                console.log(self.lastMotionAlert)
+                console.log(self.lastMotionAlert);
               }
             }
           }
@@ -2094,15 +1991,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       }
     }
   }
-  getListFileVideo() {
-    this.dichVu.emit(this.config);
-  }
-  openDialog(t: any, s: any) {
-    const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
-    dialogRef.afterClosed().subscribe(result => {
-      console.log(result)
 
-    });
-  }
 
 }

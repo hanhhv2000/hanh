@@ -210,11 +210,11 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     if (this.interval) {
       this.stopTimer();
     }
-    // this.ser.transferData('live', true);
     this.box = this.grdCam.first.nativeElement;
   }
   refreshFullScreen() {
     this.subscription.push(this.ser.subscribe('fullScreen', d => {
+      console.log('fullScreen', d)
       setTimeout(() => {
         this.refreshBtnResize(d);
         this.listOfPlayersJS.forEach(player => {
@@ -224,13 +224,14 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     }))
   }
   onfullScreen(e: any) {
+    console.log('e', e)
     setTimeout(() => {
       this.refreshBtnResize(e.id);
       this.listOfPlayersJS.forEach(player => {
         player.resetZoom();
       })
       // console.log(this.dashboard, this.playerConfig)
-    }, 400);
+    }, 1000);
   }
 
   DeleteFavoriteLayout() {
@@ -1068,7 +1069,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       tam1 = this.box.getElementsByClassName(cameraId + '-player-zoom-btns');
       tam2 = this.box.getElementsByClassName(cameraId + '-player-codec-txt');
       // console.log(tam.offsetHeight);
-      // console.log(tam1, tam.offsetHeight);
+      console.log(tam1, tam.offsetHeight);
       if (tam.offsetHeight <= 105) {
         tam1[0].setAttribute('style', 'height:60%; width:20px; top:30%');
         tam2[0].setAttribute('style', 'top: 20%; font-size: 0.8em;');

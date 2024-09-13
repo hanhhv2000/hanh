@@ -1096,7 +1096,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       return FileColorClass.off;
   }
   ngOnChanges(changes: SimpleChanges) {
-    console.log('change', changes);
+    // console.log('change', changes);
     for (const propName in changes) {
       if (changes.hasOwnProperty(propName)) {
         if (propName === 'live') {

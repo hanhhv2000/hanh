@@ -125,7 +125,6 @@ export class PlaybackComponent implements OnInit {
 
   }
   ngAfterViewInit() {
-    // this.refresh_size();
     this.ReceiveData();
     this.GridDefault();
     this.GridResize();
@@ -133,7 +132,6 @@ export class PlaybackComponent implements OnInit {
     this.receiveCamDoubleClick();
     this.ser.transferData('playersStatus', '');
     localStorage.removeItem(CACHE_CAM_LIST);
-    // this.ser.transferData('play_back', true);
   }
   refreshBtn() {
     if (this.elementBtn.children[0].shape === 'pause') {
@@ -203,8 +201,10 @@ export class PlaybackComponent implements OnInit {
         if (arrKetQua.length > 0) {
           this.FileCamList = arrKetQua[0];
           this.processListCamera(res.data, Id, idx);
-        } else
+        } else {
           this.arrTemp[idx] = '';
+          this.processListCamera(res.data, Id, idx);
+        }
         // }
         resolve(true);
       } catch (err) {
@@ -257,31 +257,33 @@ export class PlaybackComponent implements OnInit {
   }
   private processListCamera(lst: any, id: string, idx: number) {
     // let tArray = [];
-    let mang = [];
-    let result = [];
-    let tam = localStorage.getItem(CACHE_CAM_LIST);
-    if (tam == null) {
-      this.arrCacheFileVideo[idx] = lst;
-      localStorage.setItem(CACHE_CAM_LIST, JSON.stringify(this.arrCacheFileVideo));
-    }
-    else {
-      mang = JSON.parse(tam);
-      let t = mang[idx];
-      var u: any;
-      if (t) {
-        u = t.filter(d => d.ccid === this.arrTemp[idx].ccid);
-        result = u.concat(lst);
-        this.arrCacheFileVideo[idx] = result.reduce((unique, o) => {
-          if (!unique.some(obj => obj.video_id === o.video_id && obj.ccid === o.ccid)) {
-            unique.push(o);
-          }
-          return unique;
-        }, []);
-      } else
+    if (lst.length > 0) {
+      let mang = [];
+      let result = [];
+      let tam = localStorage.getItem(CACHE_CAM_LIST);
+      if (tam == null) {
         this.arrCacheFileVideo[idx] = lst;
-      localStorage.setItem(CACHE_CAM_LIST, JSON.stringify(this.arrCacheFileVideo));
+        localStorage.setItem(CACHE_CAM_LIST, JSON.stringify(this.arrCacheFileVideo));
+      }
+      else {
+        mang = JSON.parse(tam);
+        let t = mang[idx];
+        var u: any;
+        if (t) {
+          u = t.filter(d => d.ccid === this.arrTemp[idx].ccid);
+          result = u.concat(lst);
+          this.arrCacheFileVideo[idx] = result.reduce((unique, o) => {
+            if (!unique.some(obj => obj.video_id === o.video_id && obj.ccid === o.ccid)) {
+              unique.push(o);
+            }
+            return unique;
+          }, []);
+        } else
+          this.arrCacheFileVideo[idx] = lst;
+        localStorage.setItem(CACHE_CAM_LIST, JSON.stringify(this.arrCacheFileVideo));
+      }
     }
-    this.convertDateToHours(this.arrCacheFileVideo[idx], tam, id, idx);
+    this.convertDateToHours(this.arrCacheFileVideo[idx], id, idx);
   }
 
   public refreshFileVideoList(cameraId: string, videoId: string) {
@@ -1060,7 +1062,7 @@ export class PlaybackComponent implements OnInit {
     link.remove();
     //}
   }
-  private convertDateToHours(data: any, tam: any, id: string, idx: number) {
+  private convertDateToHours(data: any, id: string, idx: number) {
     let arrTime = [];
     this.uniqueArray = [];
     if (data.length > 0) {
@@ -1076,7 +1078,7 @@ export class PlaybackComponent implements OnInit {
     if (this.layoutNumber === idx + 1 && this.layoutNumber > 0) {
       this.ser.transferData('arrPlayerTime', this.uniqueArray);
     }
-    if (this.arrTemp[idx] !== '' && this.arrInterval[idx] == false) {
+    if (this.arrInterval[idx] == false) {
       this.initTimeInterval(this.uniqueArray, id, idx);
     }
   }
@@ -1095,7 +1097,7 @@ export class PlaybackComponent implements OnInit {
         this.timeLine = true;
         this.getFileVideoBackend(tam[this.timeLeft - 1], Id, idx);
         this.timeLeft--;
-
+        console.log(tam[this.timeLeft - 1]);
       }
       else {
         this.timeLine = false;
@@ -1131,9 +1133,6 @@ export class PlaybackComponent implements OnInit {
         // })
       })
     }
-  }
-  onGetVideo(e: any) {
-    this.openDialog(ListfilevideoComponent, e);
   }
   openDialog(t: any, s: any) {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
@@ -1194,5 +1193,8 @@ export class PlaybackComponent implements OnInit {
 
     }
 
+  }
+  getListFileVideo(idx: number) {
+    this.openDialog(ListfilevideoComponent, this.playerConfig[idx]);
   }
 }
