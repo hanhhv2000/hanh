@@ -1059,7 +1059,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   }
   private launchIntoFullscreen() {
     let container = document.querySelector(`.${this.config.videoID}-player-container`);
-
+    this.fullScreen.emit({ id: `${this.config.videoID}`, status: true });
     if (container.requestFullscreen) {
       container.requestFullscreen();
     } else if ((container as any).mozRequestFullScreen) {
@@ -1074,6 +1074,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       this.ptzControlGroupLeft.style.height = '100%';
       this.ptzControlGroupRight.style.width = '20%';
     }
+    // this.fullScreen.emit(this.fullscreen);
   }
   private exitFullscreen() {
     let self = <any>document;
@@ -1089,12 +1090,12 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       this.ptzControlGroupLeft.style.height = '100%';
       this.ptzControlGroupRight.style.width = '20%';
     }
+    this.fullScreen.emit({ id: `${this.config.videoID}`, status: true });
   }
   toggleFullscreen() {
-    console.log('fullscreen click')
     this.fullscreen ? this.exitFullscreen() : this.launchIntoFullscreen()
     this.fullscreen = !this.fullscreen;
-    this.fullScreen.emit(this.fullscreen);
+
     setTimeout(() => {
       console.log('reset')
       this.resetZoom()

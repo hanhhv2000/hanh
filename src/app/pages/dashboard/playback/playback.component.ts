@@ -132,6 +132,7 @@ export class PlaybackComponent implements OnInit {
     this.receiveCamDoubleClick();
     this.ser.transferData('playersStatus', '');
     localStorage.removeItem(CACHE_CAM_LIST);
+
   }
   refreshBtn() {
     if (this.elementBtn.children[0].shape === 'pause') {
@@ -160,8 +161,11 @@ export class PlaybackComponent implements OnInit {
   }
   checkAndAddPlayer(item, index, d, dup) {
     this.modeHLS[index] = d.codec;
-    this.addItem(item, index, d, dup);
-    this.refreshBtnResize(item.cameraId);
+    this.addItem(item, index, d, dup).then(t => {
+      this.refreshBtnResize(item.cameraId, index);
+    });
+
+    // this.refreshBtnResize(item.cameraId);
   }
   public refreshFileCamList(Id: string, idx: number, currentTime: string, addHours: number) {
     this.FileCamList = [];
@@ -342,6 +346,7 @@ export class PlaybackComponent implements OnInit {
 
   }
   GridData(datashare: share_layoutConfigCam) {
+    // console.log('datashare', datashare);
     this.playerConfig = [];
     this.arrCamList = [];
     this.options.maxCols = datashare.cols;
@@ -361,7 +366,11 @@ export class PlaybackComponent implements OnInit {
     else {
       this.playerConfig = Array(this.dashboard.length).fill('');
       this.pl = Array(this.dashboard.length).fill('');
+      this.indexSpin = Array(this.dashboard.length).fill('');
       this.serverIdList = Array(this.dashboard.length).fill('');
+      this.arrCacheFileVideo = Array(this.dashboard.length).fill('');
+      this.arrTemp = Array(this.dashboard.length).fill('');
+      this.arrInterval = Array(this.dashboard.length).fill(false);
       for (let i = 0; i <= this.dashboard.length; i++) {
         if (i == 0) {
           this.arrCamList.push({ value: i, text: '---Tất cả---' });
@@ -430,7 +439,6 @@ export class PlaybackComponent implements OnInit {
     else
       return false;
   }
-
   drop(ev, target) {
     ev.preventDefault();
     let item = JSON.parse(ev.dataTransfer.getData("item"));
@@ -841,7 +849,7 @@ export class PlaybackComponent implements OnInit {
         // this.onProcessChangePlayer(res, d.videoID, idx);
         this.onShowAlarm();
         if (this.FileCamList !== null)
-          this.refreshBtnResize(this.pl[layoutCam - 1].videoID);
+          this.refreshBtnResize(this.pl[layoutCam - 1].videoID, layoutCam - 1);
         doneInitializing--
         if (doneInitializing == 0) {
           setTimeout(() => {
@@ -861,7 +869,7 @@ export class PlaybackComponent implements OnInit {
             // this.onProcessChangePlayer(res, d.videoID, idx);
             this.onShowAlarm();
             if (this.FileCamList !== null)
-              this.refreshBtnResize(d.videoID);
+              this.refreshBtnResize(d.videoID, idx);
             doneInitializing--
             if (doneInitializing == 0) {
               setTimeout(() => {
@@ -1014,43 +1022,60 @@ export class PlaybackComponent implements OnInit {
     return false;
 
   }
-  public async refreshBtnResize(cameraId) {
-    let t = cameraId + '-player';
-    // let tam, tam1, tam2: any;
+  public async refreshBtnResize(cameraId: string, idx) {
+    let camId = cameraId + '_' + idx;
+    let t = camId + '-player';
     this.box = this.grdCam.first.nativeElement;
     setTimeout(() => {
       let tam = this.box.getElementsByClassName(t)[0];
-      let tam1 = this.box.getElementsByClassName(cameraId + '-player-zoom-btns');
-      let tam2 = this.box.getElementsByClassName(cameraId + '-player-codec-txt');
+      let tam1 = this.box.getElementsByClassName(camId + '-player-zoom-btns');
+      let tam2 = this.box.getElementsByClassName(camId + '-player-codec-txt');
+      let motion = this.box.getElementsByClassName(camId + '-player-motionBtn');
+      // console.log('box', cameraId, tam);
       if (tam !== undefined) {
-        if (tam.offsetHeight <= 105) {
-          tam1[0].setAttribute('style', 'height:60%; width:20px; top:33%');
+        // console.log('height', tam.offsetHeight);
+        if (tam.offsetHeight < 81) {
+          tam1[0].setAttribute('style', 'height:40%; width:20px; top:20%');
           tam2[0].setAttribute('style', 'top: 20%; font-size: 0.8em;');
+          motion[0].setAttribute('style', 'height:15px; width:15px; top:53% ;padding-top: 5px;padding-bottom: 5px;');
+        } else if (tam.offsetHeight < 98 && tam.offsetHeight >= 81) {
+          tam1[0].setAttribute('style', 'height:40%; width:20px; top:28%');
+          tam2[0].setAttribute('style', 'top: 20%; font-size: 0.8em;');
+          motion[0].setAttribute('style', 'height:20px; width:20px; top:76% ;padding-top: 5px;padding-bottom: 5px;');
+        } else if (tam.offsetHeight < 105 && tam.offsetHeight >= 98) {
+          tam1[0].setAttribute('style', 'height:45%; width:20px; top:30%');
+          tam2[0].setAttribute('style', 'top: 20%; font-size: 0.8em;');
+          motion[0].setAttribute('style', 'height:20px; width:20px; top:75% ;padding-top: 5px;padding-bottom: 5px;');
         } else if (tam.offsetHeight < 174 && tam.offsetHeight >= 105) {
-          tam1[0].setAttribute('style', 'height:50%; width:20px; top:30%');
+          tam1[0].setAttribute('style', 'height:30%; width:20px; top:30%');
           tam2[0].setAttribute('style', 'top: 18%; font-size: 0.9em;');
+          motion[0].setAttribute('style', 'height:23px; width:23px; top:72% ;padding-top: 5px;padding-bottom: 5px;');
         } else if (tam.offsetHeight < 262 && tam.offsetHeight >= 174) {
-          tam1[0].setAttribute('style', 'height:35%; width:25px; top:20%');
+          tam1[0].setAttribute('style', 'height:24%; width:23px; top:20%');
           tam2[0].setAttribute('style', 'top: 12%; font-size: 1em;');
+          motion[0].setAttribute('style', 'height:22px; width:22px; top:48%; padding-top: 5px;padding-bottom: 5px;');
         } else if (tam.offsetHeight < 349 && tam.offsetHeight >= 262) {
-          tam1[0].setAttribute('style', 'height:25%; width:25px; top: 18%');
+          tam1[0].setAttribute('style', 'height:22%; width:25px; top: 18%');
           tam2[0].setAttribute('style', 'top: 10%;');
+          motion[0].setAttribute('style', 'height:25px; width:25px; top:45%;padding-top: 5px;padding-bottom: 5px; ');
         } else if (tam.offsetHeight < 525 && tam.offsetHeight >= 349) {
-          tam1[0].setAttribute('style', 'height:18%; width:25px; top:15%');
+          tam1[0].setAttribute('style', 'height:16%; width:25px; top:15%');
           tam2[0].setAttribute('style', 'top:8%');
+          motion[0].setAttribute('style', 'height:25px; width:25px; top:35% ;padding-top: 5px;padding-bottom: 5px;');
         } else if (tam.offsetHeight < 650 && tam.offsetHeight >= 525) {
-          tam1[0].setAttribute('style', 'height:15%; width:25px; top:10%');
+          tam1[0].setAttribute('style', 'height:13%; width:25px; top:15%');
           tam2[0].setAttribute('style', 'top:6%');
-        }
-        else if (tam.offsetHeight >= 650) {
+          motion[0].setAttribute('style', 'height:25px; width:25px; top:30% ;padding-top: 5px;padding-bottom: 5px;');
+        } else if (tam.offsetHeight >= 650) {
           tam1[0].setAttribute('style', 'height:9%; width:25px; top:9%');
           tam2[0].setAttribute('style', 'top:5%;');
+          motion[0].setAttribute('style', 'height:25px; width:25px; top:20% ;padding-top: 5px;padding-bottom: 5px;');
         }
       }
-    }, 400);
+    }, 100);
   }
   onfullScreen(e: any) {
-    this.refreshBtnResize(e.id);
+    this.refreshBtnResize(e.id.split('_')[0], e.id.split('_')[1]);
   }
   async ondownloadVideo(e: any) {
     let obj = this.pl.find(o => o.videoID === e);

@@ -1048,7 +1048,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
 
   genQrCode(index) {
     console.log('genQrCode ', index);
-
     if (index > -1) {
       let tam = this.playerConfig[index];
 
@@ -1056,7 +1055,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       dialogRef.afterClosed().subscribe(result => {
         this.dialogResult = result;
         console.log(this.dialogResult);
-
       });
     }
   }
