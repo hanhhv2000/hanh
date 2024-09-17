@@ -664,7 +664,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.ser.showInfo('Đang chạy tuần tự, để thực hiện việc này vui lòng tắt chạy tuần tự !');
     } else {
       var item = JSON.parse(ev.dataTransfer.getData("item"));
-      console.log('An item has been dropped', item)
+      // console.log('An item has been dropped', item)
       const t = this.selectedService(item);
       // console.log(t)
       if (t.e !== undefined)
@@ -690,16 +690,17 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     return { a: a, b: b, c: c, e: e == undefined ? e : e[0] };
   }
   addCameraId(item, index, d) {
+    console.log(item, d)
     this.option[index] = d.e.dichvu;
     if (d.e.dichvu == 'hls')
       this.modeHLS[index] = this.checkMode('hls', d.e);
     else
       this.modeHLS[index] = d.e.dichvu;
-    if (this.locdataH264(d) == 2) {
-      this.ser.showInfo('Chuẩn luồng video này không play được trên Web!');
-    }
-    else
-      this.addItem(item, index, d.e.dichvu, d.e);
+    // if (this.locdataH264(d) == 2) {
+    //   this.ser.showInfo('Chuẩn luồng video này không play được trên Web!');
+    // }
+    // else
+    this.addItem(item, index, d.e.dichvu, d.e);
   }
   locdataH264(d) {
     let tam: number = 0;
