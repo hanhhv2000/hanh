@@ -46,19 +46,13 @@ export class SidebarComponent implements OnInit {
 
   constructor(private ser: ShareDataService, private api: ApiService, private toast: ToastrService,
     private shared: ShareDataService, private auth: AuthService) { }
-  // camUrl = this.api.APIUrl;
   ShareData: share_layoutConfigCam;
   subscription: Subscription;
-
-  //camUrl = this.apiservice.APIUrl;
-
   style: string = '';
   async ngOnInit() {
-
     this.refreshLayout();
-    this.refreshConfig();
-    this.refreshCam();
-
+    // this.refreshConfig();
+    // this.refreshCam();
     this.subscription = this.ser.currentDetail.subscribe(message => this.ShareData = message);
   }
   public async refreshLayout() {
@@ -82,7 +76,6 @@ export class SidebarComponent implements OnInit {
 
   async refreshCam() {
     this.transferData = await this.getcam_config(this.configList.data);
-
   }
   public getcam_config(api1: any): any {
 
@@ -91,8 +84,6 @@ export class SidebarComponent implements OnInit {
         url: '', videoID: '', videoName: '', isPlayback: false, autoPlay: false, autoRestart: false, service: 'hls',      //hls
         isPTZ: false
       }
-      //  if (api1[i].cameraDescription === 'P1_BV ND1') continue;
-
       if (api1[i].output.hls.link !== "") {
         this.Cam_Config.url = api1[i].output.hls.link;
         this.Cam_Config.videoID = api1[i].cameraId;
@@ -103,14 +94,10 @@ export class SidebarComponent implements OnInit {
     }
     if (this.camConfig.length > 0) {
       this.trans_sig_pin(true);
-      // console.log(this.camConfig)
     }
-    // console.log(this.camConfig);
     return this.camConfig;
   }
   private async get_userData() {
-
-    // const { userId, name, phoneNumber, email, orgId, roleIds, birthday, status, } = this.auth.userInfo;
     try {
       //  const username = this.auth.userInfo.userId;
       const res = await this.api.getUserByUsername(this.auth.userInfo.userId);
@@ -129,19 +116,10 @@ export class SidebarComponent implements OnInit {
         tapToDismiss: true
       });
     }
-    // receive(): any {
-    //   this.subscription = this.ser.currentDetail.subscribe(data => {
-    //     console.log(data);
-    //   })
+
   }
   ngAfterViewInit() {
     // console.log(this.shared.userInfo);
-
-  }
-
-  changeSelected(data, event): void {
-    console.log(data);
-    console.log(event);
   }
 
   get_opt_grid(file: string): any {
@@ -155,15 +133,11 @@ export class SidebarComponent implements OnInit {
     }
   }
   openFile(ten: string, fileName: string, ele) {
-    console.log('chọn layout')
     //Chọn play một sample layout mới, xóa current preset nếu có
     this.ser.currentPlayingPreset = null
-
-    
     let new_data = new share_layoutConfigCam();
     let tam_playCof: any = [];
     let t: number = 0;
-
     this.objLayout = this.get_opt_grid(fileName);
     if (this.objLayout['dashboard'].length <= this.transferData.length) {
       t = this.objLayout['dashboard'].length;
@@ -174,7 +148,6 @@ export class SidebarComponent implements OnInit {
     for (let i = 0; i < t; i++) {
       tam_playCof.push(this.transferData[i]);
     }
-
     new_data.cols = this.objLayout['maxCols'];
     new_data.rows = this.objLayout['maxRows'];
     new_data.dashboard = this.objLayout['dashboard'];
@@ -233,7 +206,7 @@ export class SidebarComponent implements OnInit {
   async save_layout(newUserData: any) {
     try {
       const { userId, name, phoneNumber, email, orgId, roleIds, birthday, status, } = this.auth.userInfo;
-      const res = await this.api.createOrUpdateUser(userId, name, phoneNumber, email, orgId, roleIds, birthday, JSON.stringify(newUserData), status,0);
+      const res = await this.api.createOrUpdateUser(userId, name, phoneNumber, email, orgId, roleIds, birthday, JSON.stringify(newUserData), status, 0);
       if (res.code === 1) {
         this.auth.replaceUserDataInCache(newUserData);
         this.toast.success('Tạo Layout mới thành công!', 'Thông báo', {

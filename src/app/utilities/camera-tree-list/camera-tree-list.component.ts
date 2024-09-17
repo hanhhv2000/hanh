@@ -935,7 +935,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     return item;
   }
   getCamToState(luong: any, state: boolean) {
-    // console.log('status:', state, luong);
+    console.log('status:', state, luong);
     luong.forEach(c => {
       c.cameras.forEach(item => {
         let count: number = 0;
@@ -971,6 +971,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
                     f.locked = false;
                     f.selected = false;
                   }
+                  break;
                 case 'ws':
                   if (!co && count == 0) {
                     f.locked = false;
@@ -982,6 +983,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
                     f.locked = false;
                     f.selected = false;
                   }
+                  break;
                 case 'rtmp':
                   if (!co && count == 0) {
                     f.locked = false;
@@ -993,6 +995,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
                     f.locked = false;
                     f.selected = false;
                   }
+                  break;
               }
             } else {
               switch (f.dichvu) {
@@ -1096,11 +1099,10 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       return FileColorClass.off;
   }
   ngOnChanges(changes: SimpleChanges) {
-    console.log('change', changes);
     for (const propName in changes) {
       if (changes.hasOwnProperty(propName)) {
         if (propName === 'live') {
-          console.log('change', changes[propName].currentValue);
+          // console.log('change', changes[propName].currentValue);
           switch (changes[propName].currentValue) {
             case 'Live':
               if (changes[propName].previousValue == undefined) {

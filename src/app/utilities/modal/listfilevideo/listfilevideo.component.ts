@@ -54,7 +54,7 @@ export class ListfilevideoComponent implements OnInit {
     this.date = y + '-' + mon + '-' + da;
     this.timeEnd = hourEnd + ':' + min;
     this.dateEnd = y + '-' + mon + '-' + da;
-
+    console.log('this.content', this.content);
   }
   month2digits(month): string {
     return (month < 10 ? '0' : '') + month;

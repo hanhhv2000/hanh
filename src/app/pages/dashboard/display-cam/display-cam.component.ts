@@ -176,30 +176,11 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     ]
   }
 
-  // public modalHit(): void {
-  //   this.lst = new share_layoutConfigCam();
-  //   this.lst.Id = '';
-  //   this.lst.Name = '';
-  //   this.lst.dashboard = [];
-  //   this.lst.playerConfig = [];
-  //   this.modalfavList.open(this.lst);
-
-  // }
-  // public modalHitSequence(): void {
-  //   this.openDialog();
-  // }
-  // public modalHitSequenceApp(): void {
-  //   this.openDialogSequence();
-  // }
-
 
   ngOnInit() {
-    // window.display_cam_global_this = this;
-    // this.browserRefresh = browserRefresh;
-    // console.log('dis', this.browserRefresh)
+
   }
   ngAfterViewInit() {
-    // console.log('Current route:,');
     this.ReceiveData();
     this.ReceivePreset();
     this.GridDefault();
@@ -210,27 +191,11 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     if (this.interval) {
       this.stopTimer();
     }
-    // this.ser.transferData('live', true);
     this.box = this.grdCam.first.nativeElement;
   }
-  refreshFullScreen() {
-    this.subscription.push(this.ser.subscribe('fullScreen', d => {
-      setTimeout(() => {
-        this.refreshBtnResize(d);
-        this.listOfPlayersJS.forEach(player => {
-          player.resetZoom();
-        })
-      }, 400);
-    }))
-  }
+
   onfullScreen(e: any) {
-    setTimeout(() => {
-      this.refreshBtnResize(e.id);
-      this.listOfPlayersJS.forEach(player => {
-        player.resetZoom();
-      })
-      // console.log(this.dashboard, this.playerConfig)
-    }, 400);
+    this.refreshBtnResize(e.id);
   }
 
   DeleteFavoriteLayout() {
@@ -244,14 +209,12 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     this.subscription.push(this.ser.subscribe("UpdateFavoriteLayout", msg => {
       if (msg !== null || msg !== undefined) {
         let data = msg;
-        console.log('Layout :', data);
         this.saveFavorite(data);
       }
     }));
   }
   async saveFavorite(favoritelist: any) {
     this.spinnerVisible = true;
-    //  console.log('dataSave ', this.playerConfig);
     let isUpdate = false;
     let id = '';
     let str = '';
@@ -262,7 +225,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     else {
       id = favoritelist.Id;
       str = 'Cập nhật Preset ';
-      console.log('Case update favorite', favoritelist)
       isUpdate = true;
     }
     try {
@@ -276,7 +238,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       else
         //Đổi tên
         res = await this.api.createUpdateFavorite(id, favoritelist.Name, JSON.stringify(favoritelist.dashboard), JSON.stringify(favoritelist.playerConfig), favoritelist.cols, favoritelist.rows, 1);
-      //  console.log(res);
       if (res.code === 1) {
         this.ser.showSuccess(str + 'thành công!');
         this.ser.transferData('UpdateFavoriteLayoutComplete', true);
@@ -292,7 +253,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   ReceiveData() {
     this.subscription.push(this.ser.subscribe('Layout', msg => {
       this.sharedData = msg;
-      //   console.log('shared', this.sharedData);
       if (this.interval) {
         this.toast.info('Đang chạy tuần tự, để thực hiện việc này vui lòng tắt chạy tuần tự !', 'Thông báo', {
           tapToDismiss: true
@@ -306,7 +266,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   ReceivePreset() {
     this.subscription.push(this.ser.subscribe("transferDataPreset", msg => {
-      console.log('msg', msg);
       if (this.interval) {
         this.toast.info('Đang chạy tuần tự, vui lòng tắt thao tác này !', 'Thông báo', {
           tapToDismiss: true
@@ -374,7 +333,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     clearInterval(this.interval);
   }
   onCustomConfirm() {
-    // console.log('abc')
     this.dialog.confirm({
       title: 'Delete item',
       content: 'Are you sure you want to delete this <b>item</b>? The operation cannot be reverted',
@@ -385,7 +343,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   GridResize() {
     this.subscription.push(this.ser.subscribe('resizeSignalLive', d => {
-      console.log(d);
       if (d) {
         setTimeout(() => {
           this.refresh_size();
@@ -426,14 +383,12 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   GridData(datashare: share_layoutConfigCam) {
     this.playerConfig = [];
-    //  console.log('data', datashare);
     let tam;
     return new Promise((resolve, reject) => {
       try {
         this.options.maxCols = datashare.cols;
         this.options.maxRows = datashare.rows;
         this.dashboard = Array.from(datashare.dashboard);
-        //  console.log(datashare)
         for (let i = 0; i < this.dashboard.length; i++) {
           if (!('id' in this.dashboard[i]))
             this.dashboard[i].id = i;
@@ -444,7 +399,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         this.changedOptions();
         for (let j = 0; j < datashare.playerConfig.length; j++) {
           if (datashare.playerConfig[j] !== '') {
-            // console.log(datashare.playerConfig[j].videoID);
             this.getCameraById(datashare.playerConfig[j].videoID).then(data => {
               this.option[j] = datashare.playerConfig[j].isTrueOut.dichvu;
               let resultCheck = datashare.playerConfig[j].isTrueOut.dichvu;// == 'HLS' ? 'hls' : datashare.playerConfig[j].service//this.checkLiveLink(data);
@@ -465,28 +419,26 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
                   })
                 })
               })
-              //    console.log(tam);
               if (tam && data[0].run_status == '2') {
                 this.playerConfig[j] = datashare.playerConfig[j];
               }
             })
-            setTimeout(() => {
-              this.refreshBtnResize(datashare.playerConfig[j].videoID);
-            }, 500);
+
+            this.refreshBtnResize(datashare.playerConfig[j].videoID);
+
           }
         }
         resolve(true);
       } catch (error) {
         console.log(error);
         reject(false);
-        // resolve(true);
+
       }
     })
   }
   async getCameraById(Id: string) {
     try {
       const res = await this.api.getCameraBy_Id(Id)
-      // console.log('res', res);
       if (res.code === 1) {
         return this.cameraArr = res.data;
       }
@@ -502,7 +454,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       if (arr[i] !== '')
         return true;
     }
-    // console.log(arr)
     return false;
 
   }
@@ -519,10 +470,8 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     this.dashboard = [];
     this.playerConfig = [];
     this.changedOptions();
-    // console.log(this.ccid.listOfCurrentCCID, this.ccid.queueOfRestartingCCID);
   }
   onShowPreset(datashare: share_layoutConfigCam) {
-
     this.playerConfig = [];
     let tam;
     this.options.maxCols = datashare.cols;
@@ -557,9 +506,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         }
 
       })
-      setTimeout(() => {
-        this.refreshBtnResize(datashare.playerConfig[j].videoID);
-      }, 400);
+      this.refreshBtnResize(datashare.playerConfig[j].videoID);
     }
 
     this.changedOptions();
@@ -570,15 +517,11 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   open_dialog() {
     this.modal.open(this.user);
-    //  console.log(this.user);
   }
   saveLayout(ten: string): any {
     let infor: any = this.auth.userInfo.userData;  //: userInformation = new userInformation;
     let cam: any = this.sharedData;
-    let d: any;
     let tam: boolean = false;
-    // console.log(cam);
-    // this.data.push(this.sharedData.layoutConfigCam);
 
     if (cam.Id !== '') {
       if (infor['data'] !== undefined) {
@@ -594,9 +537,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
           cam.Id = cam.Id + '_' + ten;
           const obj = Object.assign({}, cam); // convert arr to obj
           infor['data'].push(obj);
-          // d = JSON.stringify(infor);
           this.save_layout(infor);
-          //console.log(obj);
         }
         else {
           this.toast.info('Layout đã có trong danh sách', 'Thông báo', {
@@ -604,13 +545,11 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
           })
         }
       } else {
-        //  console.log(prev_userData);
         infor = { "data": this.data };
         this.save_layout(infor);
       }
     } else {
       this.toast.info('Chưa chọn Camera Layout ! ', 'Thông báo', {
-        // timeOut: 3000,
         tapToDismiss: true
       })
     }
@@ -620,7 +559,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     try {
       const { userId, name, phoneNumber, email, orgId, roleIds, birthday, status, } = this.auth.userInfo;
       const res = await this.api.createOrUpdateUser(userId, name, phoneNumber, email, orgId, roleIds, birthday, JSON.stringify(newUserData), status);
-      //  console.log(res.code, res.msg);
       if (res.code === 1) {
         this.auth.replaceUserDataInCache(newUserData);
         this.toast.success('Tạo Layout mới thành công!', 'Thông báo', {
@@ -673,7 +611,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   result(event: any) {
     this.data = event.value;
-    // console.log(this.data);
   }
   checkValues(values: number) {
     if (this.playerConfig.length > values)
@@ -727,7 +664,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.ser.showInfo('Đang chạy tuần tự, để thực hiện việc này vui lòng tắt chạy tuần tự !');
     } else {
       var item = JSON.parse(ev.dataTransfer.getData("item"));
-      console.log('An item has been dropped', item)
+      // console.log('An item has been dropped', item)
       const t = this.selectedService(item);
       // console.log(t)
       if (t.e !== undefined)
@@ -753,16 +690,17 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     return { a: a, b: b, c: c, e: e == undefined ? e : e[0] };
   }
   addCameraId(item, index, d) {
+    console.log(item, d)
     this.option[index] = d.e.dichvu;
     if (d.e.dichvu == 'hls')
       this.modeHLS[index] = this.checkMode('hls', d.e);
     else
       this.modeHLS[index] = d.e.dichvu;
-    if (this.locdataH264(d) == 2) {
-      this.ser.showInfo('Chuẩn luồng video này không play được trên Web!');
-    }
-    else
-      this.addItem(item, index, d.e.dichvu, d.e);
+    // if (this.locdataH264(d) == 2) {
+    //   this.ser.showInfo('Chuẩn luồng video này không play được trên Web!');
+    // }
+    // else
+    this.addItem(item, index, d.e.dichvu, d.e);
   }
   locdataH264(d) {
     let tam: number = 0;
@@ -839,11 +777,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   isWs(idx: any) {
     return this.model[idx].ws;
   }
-  isServiceAvailable(service, idx) {
-    //  console.log(this.dataPlayer, idx)
-    return true
-    // return this.dataPlayer[idx].ouput[service].enable;
-  }
+
   addItem(item, index, model, s: any) {
     let optionsCam = this.chonLuong(item, index, model, s);
     if (optionsCam.infor == '') {
@@ -1047,7 +981,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
 
   genQrCode(index) {
     console.log('genQrCode ', index);
-
     if (index > -1) {
       let tam = this.playerConfig[index];
 
@@ -1055,44 +988,55 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       dialogRef.afterClosed().subscribe(result => {
         this.dialogResult = result;
         console.log(this.dialogResult);
-
       });
     }
   }
 
-  refreshBtnResize(cameraId): void {
-    let t = cameraId + '-player-container';
-    let tam, tam1, tam2: any;
+  refreshBtnResize(cameraId: string): void {
+    let t = cameraId + '-player';
     setTimeout(() => {
-      tam = this.box.getElementsByClassName(t)[0];
-      tam1 = this.box.getElementsByClassName(cameraId + '-player-zoom-btns');
-      tam2 = this.box.getElementsByClassName(cameraId + '-player-codec-txt');
-      // console.log(tam.offsetHeight);
-      // console.log(tam1, tam.offsetHeight);
-      if (tam.offsetHeight <= 105) {
-        tam1[0].setAttribute('style', 'height:60%; width:20px; top:30%');
+      let tam = this.box.getElementsByClassName(t)[0];
+      let tam1 = this.box.getElementsByClassName(cameraId + '-player-zoom-btns');
+      let tam2 = this.box.getElementsByClassName(cameraId + '-player-codec-txt');
+      let motion = this.box.getElementsByClassName(cameraId + '-player-motionBtn');
+      if (tam.offsetHeight < 81) {
+        tam1[0].setAttribute('style', 'height:40%; width:20px; top:20%');
         tam2[0].setAttribute('style', 'top: 20%; font-size: 0.8em;');
-      } else if (tam.offsetHeight < 212 && tam.offsetHeight >= 105) {
-        tam1[0].setAttribute('style', 'height:50%; width:20px; top:30%');
+        motion[0].setAttribute('style', 'height:15px; width:15px; top:53% ;padding-top: 5px;padding-bottom: 5px;');
+      } else if (tam.offsetHeight < 98 && tam.offsetHeight >= 81) {
+        tam1[0].setAttribute('style', 'height:40%; width:20px; top:28%');
+        tam2[0].setAttribute('style', 'top: 20%; font-size: 0.8em;');
+        motion[0].setAttribute('style', 'height:20px; width:20px; top:76% ;padding-top: 5px;padding-bottom: 5px;');
+      } else if (tam.offsetHeight < 105 && tam.offsetHeight >= 98) {
+        tam1[0].setAttribute('style', 'height:45%; width:20px; top:30%');
+        tam2[0].setAttribute('style', 'top: 20%; font-size: 0.8em;');
+        motion[0].setAttribute('style', 'height:20px; width:20px; top:75% ;padding-top: 5px;padding-bottom: 5px;');
+      } else if (tam.offsetHeight < 174 && tam.offsetHeight >= 105) {
+        tam1[0].setAttribute('style', 'height:30%; width:20px; top:30%');
         tam2[0].setAttribute('style', 'top: 18%; font-size: 0.9em;');
-      } else if (tam.offsetHeight < 320 && tam.offsetHeight >= 212) {
-        tam1[0].setAttribute('style', 'height:35%; width:25px; top:20%');
+        motion[0].setAttribute('style', 'height:23px; width:23px; top:72% ;padding-top: 5px;padding-bottom: 5px;');
+      } else if (tam.offsetHeight < 262 && tam.offsetHeight >= 174) {
+        tam1[0].setAttribute('style', 'height:24%; width:23px; top:20%');
         tam2[0].setAttribute('style', 'top: 12%; font-size: 1em;');
-      } else if (tam.offsetHeight < 430 && tam.offsetHeight >= 320) {
-        tam1[0].setAttribute('style', 'height:18%; width:25px; top: 15% ');
-        tam2[0].setAttribute('style', 'top: 8%;');
-      } else if (tam.offsetHeight < 641 && tam.offsetHeight >= 430) {
-        tam1[0].setAttribute('style', 'height:15%; width:25px; top:10%');
+        motion[0].setAttribute('style', 'height:22px; width:22px; top:48%; padding-top: 5px;padding-bottom: 5px;');
+      } else if (tam.offsetHeight < 349 && tam.offsetHeight >= 262) {
+        tam1[0].setAttribute('style', 'height:22%; width:25px; top: 18%');
+        tam2[0].setAttribute('style', 'top: 10%;');
+        motion[0].setAttribute('style', 'height:25px; width:25px; top:45%;padding-top: 5px;padding-bottom: 5px; ');
+      } else if (tam.offsetHeight < 525 && tam.offsetHeight >= 349) {
+        tam1[0].setAttribute('style', 'height:16%; width:25px; top:15%');
+        tam2[0].setAttribute('style', 'top:8%');
+        motion[0].setAttribute('style', 'height:25px; width:25px; top:35% ;padding-top: 5px;padding-bottom: 5px;');
+      } else if (tam.offsetHeight < 650 && tam.offsetHeight >= 525) {
+        tam1[0].setAttribute('style', 'height:13%; width:25px; top:15%');
         tam2[0].setAttribute('style', 'top:6%');
-      } else if (tam.offsetHeight < 650 && tam.offsetHeight >= 641) {
-        tam1[0].setAttribute('style', 'height:10%; width:25px; top:10%');
-        tam2[0].setAttribute('style', 'top:6%');
-      }
-      else if (tam.offsetHeight >= 650) {
+        motion[0].setAttribute('style', 'height:25px; width:25px; top:30% ;padding-top: 5px;padding-bottom: 5px;');
+      } else if (tam.offsetHeight >= 650) {
         tam1[0].setAttribute('style', 'height:9%; width:25px; top:9%');
         tam2[0].setAttribute('style', 'top:5%;');
+        motion[0].setAttribute('style', 'height:25px; width:25px; top:20% ;padding-top: 5px;padding-bottom: 5px;');
       }
-    }, 500);
+    }, 100);
   }
   stopVideoPlayer() {
     if (this.chkItemArrEmpty(this.playerConfig)) {
@@ -1122,7 +1066,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
 
   onEventLuong(e, id) {
-    //console.log(e, id);
     switch (e) {
       case 'chinh':
         this.modeluong = '0';
@@ -1149,27 +1092,18 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
 
   onEventDichVu(e, id) {
-    console.log(e)
     switch (e) {
       case 'rtsp':
         // this.dichvu = '1';
         this.runPlayerMode('rtsp', id, this.dataPlayer[id]);
         break;
       case 'mjpeg':
-        // setTimeout(() => {
-        //  this.dichvu = '2';
-        //console.log(this.dataPlayer)
         this.runPlayerMode('mjpeg', id, this.dataPlayer[id]);
-        // }, 400);
         break;
       case 'ws':
-        //   this.dichvu = '3';
-        //  setTimeout(() => {
         this.runPlayerMode('ws', id, this.dataPlayer[id]);
-        // }, 400);
         break;
       case 'hls':
-        //  this.dichvu = '0';
         this.runPlayerMode('hls', id, this.dataPlayer[id]);
         break;
     }

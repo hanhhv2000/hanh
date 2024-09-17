@@ -3,8 +3,7 @@
     <gridster [options]="options" (drop)="drop($event,this)" (dragover)="allow_Drop($event)">
         <gridster-item [item]="item" *ngFor="let item of dashboard;let idx=index;" (dragover)="allowDrop($event,idx)">
             <app-ivmsplayer-videojs *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
-                (fullScreen)="onfullScreen($event)" (downloadVideo)="ondownloadVideo($event)"
-                (dichVu)="onGetVideo($event)">
+                (fullScreen)="onfullScreen($event)" (downloadVideo)="ondownloadVideo($event)">
             </app-ivmsplayer-videojs>
             <ng-template #elseBlock>
                 <div style="height: 100%;width:100%;display: flex;align-items: center; justify-content: center; ">
@@ -26,12 +25,18 @@
                     {{pl[idx].videoID}}
                 </div>
             </ng-template>
-            <cds-icon shape="window-close" solid *ngIf="playerConfig[idx] !== ''" (click)="rmClick(idx)" size="md"
-                style="background:transparent; --color: white ; position: absolute; top: 0; right: 0; z-index: 1000;cursor: pointer; ">
-            </cds-icon>
+            <clr-icon shape="window-close" class="is-solid" *ngIf="playerConfig[idx] !== ''" (click)="rmClick(idx)"
+                size="22"
+                style="background:transparent; --color: white ; position: absolute; top: 3px; right: 5px; z-index: 1000;cursor: pointer; ">
+            </clr-icon>
+            <clr-icon shape="cog" class="is-solid" *ngIf="playerConfig[idx] !== ''" (click)="getListFileVideo(idx)"
+                size="18"
+                style="background:transparent; --color: white ; position: absolute; top: 25px; right: 5px; z-index: 1000;cursor: pointer; ">
+            </clr-icon>
+
             <clr-icon shape="qr-code" *ngIf="playerConfig[idx] !== ''" (click)="genQrCode(idx)" size="22"
                 title="Chia sẻ"
-                style="background:transparent; --color: white ; position: absolute; top: 40px; right: 5px; z-index: 1000;cursor: pointer;">
+                style="background:transparent; --color: white ; position: absolute; top: 45px; right: 5px; z-index: 1000;cursor: pointer;">
             </clr-icon>
         </gridster-item>
     </gridster>
