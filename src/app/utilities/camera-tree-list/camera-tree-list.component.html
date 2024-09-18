@@ -7,18 +7,17 @@
       <div>{{ group.orgId }}</div>
       <clr-tree-node (dblclick)="ondblClick(camera)" *ngFor="let camera of group.cameras" [attr.draggable]="eventDragg"
         [ngStyle]="{cursor:getClassCamera(camera)}" (dragstart)="onDrag($event, camera)" [clrDisabled]="eventDisable">
-        <clr-icon shape="star" class="is-solid" [ngStyle]="{ color: onChange(camera.cameraId) }"></clr-icon>
+        <clr-icon shape="star" size="10" class="is-solid" [ngStyle]="{ color: onChange(camera.cameraId) }"></clr-icon>
         <clr-icon shape="video-camera" [ngClass]="getHlsColorClass(camera)"></clr-icon>
         <div class="camera-name" [title]="camera.cameraId">
           {{ camera.cameraId }}
         </div>
         <div class="status-wrapper">
-          <div class="status-indicator" [ngClass]="getServiceColorClass(camera, 'file')" title="File recording"></div>
+          <div class="status-indicator" [ngClass]="getServiceColorClass(camera, 'file')" title="FILE"></div>
           <div class="status-indicator" [ngClass]="getServiceColorClass(camera, 'hls')" title="HLS">
           </div>
-          <!-- <div class="status-indicator" [ngClass]="getDuplicate(camera,'dupl')" (click)="onGetDouble(camera);"
-            title="chọn trùng camera" *ngIf="duplicated" style=" cursor: pointer;">
-          </div> -->
+          <div class="status-indicator" [ngClass]="getServiceColorClass(camera, 'rtmp')" title="RTMP">
+          </div>
           <div class="more-button">
             <clr-button-group #clrBtnGroup [clrMenuPosition]="'bottom-right'" class="btn-icon">
               <clr-button class="btn" [clrInMenu]="true" (click)="showCameraModal(camera)">
