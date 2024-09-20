@@ -18,7 +18,7 @@ import { AppConfigService } from 'src/app/services/app-config.service';
 export class CutPicturesComponent implements OnInit {
   @ViewChildren('grdCam', { read: ElementRef }) grdCam!: QueryList<ElementRef>;
   @ViewChildren(IvmsplayerVideoJSComponent) listOfPlayersJS: QueryList<IvmsplayerVideoJSComponent>;
-  @ViewChildren(IvmsplayerComponent) listOfPlayers: QueryList<IvmsplayerComponent>;
+  // @ViewChildren(IvmsplayerComponent) listOfPlayers: QueryList<IvmsplayerComponent>;
   @ViewChildren(SubviewComponent) listOfSubView: QueryList<SubviewComponent>;
   dashboard: Array<GridsterItem>;
   subscription: Subscription[] = [];
@@ -79,8 +79,6 @@ export class CutPicturesComponent implements OnInit {
 
   ngOnInit(): void {
     this.refreshLayout();
-    // this.ser.transferData('cutVideo', true);
-
   }
   public async refreshLayout() {
     this.dashboardList = [];
@@ -154,7 +152,6 @@ export class CutPicturesComponent implements OnInit {
     // this.changedOptions();
   }
   addCameraId(playerConfig, dataCamera, dv) {
-
     if (playerConfig.length > 0) {
       let j = this.indexArr;
       let resultCheck = dv.dichvu;// this.checkLiveLink(dataCamera);
@@ -163,11 +160,7 @@ export class CutPicturesComponent implements OnInit {
         this.modeHLS[j] = this.checkMode('hls', dataCamera, dv);
       else
         this.modeHLS[j] = resultCheck;
-      if (this.locdataH264(dv) == 2) {
-        this.ser.showInfo('Chuẩn luồng video này không play được trên Web!');
-      }
-      else
-        this.addItem(dataCamera, this.indexArr, resultCheck, dv);
+      this.addItem(dataCamera, this.indexArr, resultCheck, dv);
     }
   }
   isMode(m: any, index) {
@@ -233,7 +226,7 @@ export class CutPicturesComponent implements OnInit {
         tam1[0].setAttribute('style', 'height:9%; width:25px; top:9%');
         //  tam2[0].setAttribute('style', 'top:5%;');
       }
-    }, 400);
+    }, 100);
   }
   refreshBtnResize(cameraId): void {
     let t = cameraId + '-player-container';
@@ -344,18 +337,15 @@ export class CutPicturesComponent implements OnInit {
     this.box = this.grdCam.first.nativeElement;
     setTimeout(() => {
       this.mainLayout();
-    }, 200);
-    // this.ser.transferData('cut_Video', true);
+    }, 500);
 
   }
   mainLayout() {
     this.maxList = [];
-    let max;
+    let max: number;
     setTimeout(() => {
-      let tam = this.box.getElementsByTagName('gridster-item');
-      for (let i = 0; i < tam.length; ++i) {
-        this.maxList.push(tam[i].offsetHeight);
-      }
+      let temp: any = Array.from(this.box.getElementsByTagName('gridster-item'));
+      this.maxList = temp.map((d: any) => d.offsetHeight);
     }, 500);
     setTimeout(() => {
       max = Math.max(...this.maxList);
@@ -380,7 +370,6 @@ export class CutPicturesComponent implements OnInit {
 
   addItemAll(item, d, index, dv: any) {
     this.option[index] = d;
-
     if (d === 'hls')
       this.modeHLS[index] = this.checkMode('hls', item, dv);
     else
@@ -412,37 +401,52 @@ export class CutPicturesComponent implements OnInit {
   addItem(item, index, model, s: any) {
     let url_link: string = '';
     let codec: string = '';
+    let service: string = '';
     let luongCamera: string = '';
+    // if (model == 'hls' && s.codec == 'H264') {
     if (item.run_status == '2') {
+      // url_link = this.appConfig.link + s.link;
+      // codec = s.codec;
       switch (model) {
         case 'hls':
-          url_link = this.appConfig.link + s.link;
-          codec = s.codec;
+          if (s.codec == 'H264') {
+            url_link = this.appConfig.link + s.link;
+            codec = s.codec;
+            service = s.dichvu;
+          } else {
+            url_link = this.appConfig.link + s.link;
+            codec = s.codec;
+            service = 'webm';
+          }
           break;
         case 'rtsp':
           url_link = s.link;
-          codec = s.codec;
+          codec = 'H265';
+          service = 'webm';
+
           break;
         case 'rtmp':
           url_link = s.link;
-          codec = '';
+          codec = 'H265';
+          service = s.dichvu;
+
           break;
         case 'ws':
           url_link = s.link;
-          codec = '';
+          codec = s.codec;
+          service = 'mjpeg';
           break;
       }
       // if (this.isNewItem(item) === true) {
       if (this.playerConfig[index] === '') {
         this.playerConfig[index] = {
           url: url_link,
-          // url: 'https://filesamples.com/samples/video/webm/sample_1280x720.webm',
           videoID: item.cameraId,      //api/cameras/all?orgId=superorg
           videoName: item.cameraId,    //api/cameras/all?orgId=superorg
           isPlayback: false,  //false
           autoPlay: true,    //false
           autoRestart: false, //false
-          service: this.option[index] ? this.option[index].toUpperCase() : '',      //hls
+          service: service.toUpperCase(),// this.option[index] ? this.option[index].toUpperCase() : '',      //hls
           isPTZ: false,
           codec: codec,
           restream: luongCamera,
@@ -453,13 +457,17 @@ export class CutPicturesComponent implements OnInit {
         }, 100);
         //if()
         this.arrSub = this.playerConfig.slice();
+        console.log('arrSub', this.arrSub);
+        this.dataPlayer[index] = item;
         this.ser.transferData('playersStatus', this.dataPlayer);
         this.ser.transferData('statusT', true);
       } else
         this.ser.showInfo("Layout đã có camera !");
     }
     else
-      this.ser.showInfo('Luồng chưa tốt!')
+      this.ser.showInfo('Luồng chưa tốt!');
+    // } else
+    //   this.ser.showInfo('Luồng không hợp lệ với tính năng này');
   }
 
   onfullScreen(e: any) {
@@ -469,9 +477,9 @@ export class CutPicturesComponent implements OnInit {
   rmClick(index) {
     if (index > -1) {
       this.playerConfig[index] = '';
-      this.dataPlayer[index] = '';
       this.model[index] = '';
       this.statusModel[index] = '';
+      this.dataPlayer.splice(index, 1);
       this.ser.transferData('playersStatus', this.dataPlayer);
     }
   }
@@ -491,10 +499,10 @@ export class CutPicturesComponent implements OnInit {
       this.listOfPlayersJS.forEach(player => {
         player.clearRec(e.idx);
       });
-    else
-      this.listOfPlayers.forEach(player => {
-        player.clearRec(e.idx);
-      })
+    // else
+    //   this.listOfPlayers.forEach(player => {
+    //     player.clearRec(e.idx);
+    //   })
   }
   removePlayer() {
     if (this.playerConfig[this.indexArr].codec === 'H264') {
@@ -502,10 +510,10 @@ export class CutPicturesComponent implements OnInit {
         player.killPlayer();
       });
     }
-    else {
-      this.listOfPlayers.forEach(player => {
-        player.killPlayer();
-      })
-    }
+    // else {
+    //   this.listOfPlayers.forEach(player => {
+    //     player.killPlayer();
+    //   })
+    // }
   }
 }

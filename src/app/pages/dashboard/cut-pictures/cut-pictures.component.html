@@ -1,6 +1,6 @@
 <gridster #grdCam [options]="options" (drop)="drop($event,this)" (dragover)="allow_Drop($event)">
     <gridster-item [item]="item" *ngFor="let item of dashboard;let idx=index;">
-        <ng-container *ngIf="isMode(option[indexArr],indexArr)">
+        <ng-container>
             <app-subview
                 *ngIf="idx!=indexArr && checkIfPlayerDisplayed && listOfPlayersJS._results[0]?.currentRecList[idx>=indexArr?idx-1:idx]!=null"
                 [config]="{
@@ -8,25 +8,25 @@
             videoID: listOfPlayersJS._results[0].config.videoID}" (cutVideo)="onCutVideo($event)">
             </app-subview>
         </ng-container>
-        <ng-container *ngIf="!isMode(option[indexArr],indexArr)">
+        <!-- <ng-container *ngIf="!isMode(option[indexArr],indexArr)">
             <app-subview
                 *ngIf="idx!=indexArr && checkIfPlayerDisplayed && listOfPlayers._results[0]?.currentRecList[idx>=indexArr?idx-1:idx]!=null"
                 [config]="{
                 index: idx>=indexArr?idx-1:idx,
                 videoID: listOfPlayers._results[0].config.videoID}" (cutVideo)="onCutVideo($event)">
             </app-subview>
-        </ng-container>
+        </ng-container> -->
         <ng-container *ngIf="idx==indexArr">
-            <ng-container *ngIf="isMode(option[idx],idx)">
+            <ng-container>
                 <app-ivmsplayer-videojs *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
                     (fullScreen)="onfullScreen($event)" [arrSub]="arrSub">
                 </app-ivmsplayer-videojs>
             </ng-container>
-            <ng-container *ngIf="!isMode(option[idx],idx)">
+            <!-- <ng-container *ngIf="!isMode(option[idx],idx)">
                 <app-ivmsplayer *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
                     (fullScreen)="onfullScreen($event)" [arrSub]="arrSub">
                 </app-ivmsplayer>
-            </ng-container>
+            </ng-container> -->
             <ng-template #elseBlock>
                 <div style="height: 100%;">
                     <img src="../../../../assets/imgs/nocam.gif" alt="Girl in a jacket" width="100%" height="100%">

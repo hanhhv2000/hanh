@@ -190,7 +190,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       this.portPtz = this.config.configPtz.port;
       // this.isPTZShown = true;
     }
-
   }
   setDefaultInput() {
     // console.log('OriginalConfig', this.config)
@@ -207,13 +206,17 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     if (this.config.cutPicture == null)
       this.config.cutPicture = false;
     //if playback hls 265 or live hls 265, convert to webm
-    if (this.config.service.toLowerCase() == 'file' || this.config.service.toLowerCase() == 'webm') {
+    if ((this.config.service.toLowerCase() == 'file' && this.config.codec.toLowerCase() == 'h265') || this.config.service.toLowerCase() == 'ws' || this.config.service.toLowerCase() == 'rtsp' || this.config.service.toLowerCase() == 'rtmp') {
+      // this.config.service = 'hls';
+      // if (this.config.codec.toLowerCase() == 'h265') {
+      this.isPlayback265 = true;
+      this.srcType = 'video/webm'
+      this.config.url = `http://127.0.0.1:1111/webm_stream/${this.config.videoID}/@@@${this.config.url}`
+      // }
+
+    }
+    if (this.config.service.toLowerCase() == 'file' && this.config.codec.toLowerCase() == 'h264') {
       this.config.service = 'hls';
-      if (this.config.codec.toLowerCase() == 'h265') {
-        this.isPlayback265 = true;
-        this.srcType = 'video/webm'
-        this.config.url = `http://127.0.0.1:1111/webm_stream/${this.config.videoID}/@@@${this.config.url}`
-      }
     }
     console.log('Config----', this.config)
   }
@@ -798,7 +801,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         panOnlyWhenZoomed: true,
         contain: "outside"
       })
-    console.log(this.config.service.toLowerCase())
+    // console.log(this.config.service.toLowerCase())
 
     if (this.config.service.toLowerCase() != 'hls' || this.isPlayback265) {
       console.log('dùng video.js')
@@ -943,7 +946,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         this.togglePlay();
       }, randomNumber * 1000);
     }
-    //  console.log(this.arrSub)
+    // console.log(this.arrSub)
     // this.lenArrSub = this.arrSub.length - 1;
     if (this.arrSub.length > 0) {
       for (let i = 0; i < this.arrSub.length - 1; ++i) {
@@ -952,7 +955,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     }
 
   }
-
   //PLAYER FUNCTIONS
   setSpeed(e, rate) {
     // console.log(rate)
@@ -1228,8 +1230,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
 
     if (self.frameCheckTimeout != null)
       clearTimeout(self.frameCheckTimeout)
-
-
     self.zone.run(() => {
       self.statusTxt = self.statusConfig.running.text
       self.changeStatusIconColor('running')
@@ -1523,8 +1523,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   onDownloadVideo() {
     this.downloadVideo.emit(`${this.config.videoID}`);
   }
-
-
   videoFrameUpdate() {
     let tam
     if (this.config.service.toLowerCase() == 'hls')
@@ -1553,7 +1551,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       video = this.html5Video
     else
       video = <any>document.getElementById(this.config.videoID + '_html5_api')
-    // console.log(video);
+    console.log('video', video);
     this.canvas_display.width = video.videoWidth;
     this.canvas_display.height = video.videoHeight;
     this.resizeCanvasToDisplaySize(this.canvas_display);
@@ -1575,8 +1573,8 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     // this.canvasOverlayCTX2.font = "bold 20px verdana, sans-serif";
     // this.canvasOverlayCTX2.fillStyle = "#00F000";
     this.canvasOverlayCTX2.strokeStyle = "#00F000";
-    this.canvasOverlayCTX2.fillStyle = "#00F000";
-    this.canvasOverlayCTX2.font = "bold 20px verdana, sans-serif";
+    this.canvasOverlayCTX2.fillStyle = "#ff9900";
+    this.canvasOverlayCTX2.font = "bold 20px verdana, sans-serif,Arial";
     // this.canvasOverlayCTX2.font = "9px sans-serif";
     this.canvasOverlayCTX2.textAlign = 'left';
     this.canvasOverlayCTX2.setLineDash([6]);
@@ -1591,7 +1589,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         e.preventDefault();
         e.stopPropagation();
         // save the starting x/y of the rectangle  
-        let canvasOverlayMouse = this.getMousePos(this.canvas_overlay2, e)
+        let canvasOverlayMouse = this.getMousePos(this.canvas_overlay2, e);
         this.startX = canvasOverlayMouse.x;
         this.startY = canvasOverlayMouse.y;
         // set a flag indicating the drag has begun
@@ -1618,12 +1616,10 @@ export class IvmsplayerVideoJSComponent implements OnInit {
             x: this.prevStartX, y: this.prevStartY, width: this.prevWidth, height: this.prevHeight,
             // gl_x: this.gl_prevStartX, gl_y: this.gl_prevStartY, gl_width: this.gl_prevWidth, gl_height: this.gl_prevHeight,
           }
-          // console.log(this.currentRecList);
           for (let i = 0; i < this.currentRecList.length; ++i) {
             if (this.currentRecList[i] === null) {
               this.currentRecList[i] = t;
-              // this.canvasCTX2.scale(1, 1);
-              this.canvasOverlayCTX2.fillText(i + 1, this.prevStartX + 5, this.prevStartY + 2);
+              this.canvasOverlayCTX2.fillText(i + 1, this.prevStartX + 5, this.prevStartY - 2);
               // this.canvasCTX2.filter = 'none';
               tam = { id: this.config.videoID + '-subview-' + i, idx: i }
               setTimeout(() => {
@@ -1646,8 +1642,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   canvasOnMouseMove(e) {
     if (this.config.cutPicture) {
       if (!this.html5Video.paused) {
-        // console.log('mousemove')
-
         e.preventDefault();
         e.stopPropagation();
         // if we're not dragging, just return
@@ -1655,7 +1649,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
           return;
         }
         // get the current mouse position
-        let canvasMouse = this.getMousePos(this.canvas_overlay1, e)
+        let canvasMouse = this.getMousePos(this.canvas_overlay1, e);
 
         // console.log(canvasMouse, glMouse)
         let mouseX = canvasMouse.x;
@@ -1715,7 +1709,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       if (this.currentRecList[i] !== null) {
         let rec = this.currentRecList[i];
         this.canvasOverlayCTX2.strokeRect(rec.x, rec.y, rec.width, rec.height);
-        this.canvasOverlayCTX2.fillText((i + 1) + '', rec.x + 5, rec.y + 2);
+        this.canvasOverlayCTX2.fillText((i + 1) + '', rec.x + 5, rec.y - 2);
       }
     }
   }
@@ -1753,8 +1747,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     const displayHeight = canvas.clientHeight;
 
     // Check if the canvas is not the same size.
-    const needResize = canvas.width !== displayWidth ||
-      canvas.height !== displayHeight;
+    const needResize = canvas.width !== displayWidth || canvas.height !== displayHeight;
 
     if (needResize) {
       // Make the canvas the same size

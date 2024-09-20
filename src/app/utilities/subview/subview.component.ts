@@ -135,8 +135,8 @@ export class SubviewComponent implements OnInit {
         var doc = this.getSVGDocument();
         var rect = doc.querySelector("g"); // suppose our image contains a <rect>
         rect.setAttribute("fill", self.appConfig.primaryColor);
-        svg.width=self.controlIconSize;
-        svg.height=self.controlIconSize;
+        svg.width = self.controlIconSize;
+        svg.height = self.controlIconSize;
       });
     } catch (error) {
 
@@ -147,6 +147,7 @@ export class SubviewComponent implements OnInit {
       `${this.config.videoID}-subview-${this.config.index}-record-btn-svg`,
       `${this.config.videoID}-subview-${this.config.index}-snapshot-btn-svg`
     ]
+    console.log('listOfSVG', listOfSVG)
     for (let i = 0; i < listOfSVG.length; ++i) {
       this.coloringSVG(listOfSVG[i])
     }
@@ -161,8 +162,8 @@ export class SubviewComponent implements OnInit {
     // console.log(this.config);
     this.recordBtn = document.querySelector(`.${this.config.videoID}-subview-${this.config.index}-record-btn`);
     this.snapshotBtn = document.querySelector(`.${this.config.videoID}-subview-${this.config.index}-snapshot-btn`);
-    console.log('rec',this.recordBtn)
-    console.log('snap',this.snapshotBtn)
+    // console.log('rec', this.recordBtn)
+    // console.log('snap', this.snapshotBtn)
   }
   adjustCanvas() {
     this.canvas.style.height = '100%';
@@ -181,109 +182,105 @@ export class SubviewComponent implements OnInit {
       this.panzoom.reset();
   }
   rmClick(camId, index) {
-    //   console.log(camId, index);
     this.cutVideo.emit({ id: camId, idx: index });
   }
   snapshotTakingFromRecord() {
-      this.snapshotBtn.classList.add(`${this.config.videoID}-subview-${this.config.index}-snapshot-btn-shake`);
-      console.log('Taking SnapShot ------------------------------');
-      let videoStream = this.canvas.captureStream(24);
-      let mediaRecorder = new MediaRecorder(videoStream);
-      let self = this;
-      let recordedChunk = [];
-      mediaRecorder.ondataavailable = function (e) {
-        recordedChunk.push(e.data);
-      };
+    this.snapshotBtn.classList.add(`${this.config.videoID}-subview-${this.config.index}-snapshot-btn-shake`);
+    console.log('Taking SnapShot ------------------------------');
+    let videoStream = this.canvas.captureStream(24);
+    let mediaRecorder = new MediaRecorder(videoStream);
+    let self = this;
+    let recordedChunk = [];
+    mediaRecorder.ondataavailable = function (e) {
+      recordedChunk.push(e.data);
+    };
 
-      mediaRecorder.onstop = function (e) {
-        let video = document.createElement("video") as HTMLVideoElement;
-        video.autoplay = false;
-        video.loop = false;
-        video.setAttribute('style', 'display: none;');
-        video.addEventListener("loadeddata", function () {
-          // Let's wait another 100ms just in case?
-          setTimeout(function () {
-            // Create a canvas element, this is what user sees.
-            let canvas = document.createElement("canvas") as HTMLCanvasElement;
-            // Set it to same dimensions as video.
-            canvas.width = video.videoWidth;
-            canvas.height = video.videoHeight;
+    mediaRecorder.onstop = function (e) {
+      let video = document.createElement("video") as HTMLVideoElement;
+      video.autoplay = false;
+      video.loop = false;
+      video.setAttribute('style', 'display: none;');
+      video.addEventListener("loadeddata", function () {
+        // Let's wait another 100ms just in case?
+        setTimeout(function () {
+          // Create a canvas element, this is what user sees.
+          let canvas = document.createElement("canvas") as HTMLCanvasElement;
+          // Set it to same dimensions as video.
+          canvas.width = video.videoWidth;
+          canvas.height = video.videoHeight;
 
-            // Get the drawing context for canvas.
-            var ctx = canvas.getContext("2d");
+          // Get the drawing context for canvas.
+          var ctx = canvas.getContext("2d");
 
-            // Draw the current frame of video onto canvas.
-            ctx.drawImage(video, 0, 0);
-            canvas.toBlob((blob) => {
-              let a = document.createElement("a") as HTMLAnchorElement;
-              a.setAttribute('style', 'display: none;');
-              a.href = URL.createObjectURL(blob);
-              a.download = new Date().toLocaleTimeString();
-              a.click();
-              window.URL.revokeObjectURL(videoURL);
-              a.remove();
-            });
+          // Draw the current frame of video onto canvas.
+          ctx.drawImage(video, 0, 0);
+          canvas.toBlob((blob) => {
+            let a = document.createElement("a") as HTMLAnchorElement;
+            a.setAttribute('style', 'display: none;');
+            a.href = URL.createObjectURL(blob);
+            a.download = new Date().toLocaleTimeString();
+            a.click();
+            window.URL.revokeObjectURL(videoURL);
+            a.remove();
           });
-        }, false);
+        });
+      }, false);
 
-        let blob = new Blob(recordedChunk, { 'type': 'video/mp4' });
-        let videoURL = URL.createObjectURL(blob);
-        video.src = videoURL;
-        recordedChunk = [];
+      let blob = new Blob(recordedChunk, { 'type': 'video/mp4' });
+      let videoURL = URL.createObjectURL(blob);
+      video.src = videoURL;
+      recordedChunk = [];
+    };
+    mediaRecorder.start();
+    setTimeout(() => {
+      mediaRecorder.stop();
+      this.snapshotBtn.classList.remove(`${this.config.videoID}-subview-${this.config.index}-snapshot-btn-shake`);
+    }, 500);
+  }
+
+  recordPlayback() {
+    if (!this.isRecording) {
+      this.isRecording = true;
+      let startTime
+      this.recordBtn.classList.add(`${this.config.videoID}-subview-${this.config.index}-record-btn-blink`);
+      this.videoStream = this.canvas.captureStream(30);
+      this.mediaRecorder = new MediaRecorder(this.videoStream);
+      let self = this;
+      this.recordedChunk = [];
+      this.mediaRecorder.ondataavailable = function (e) {
+        self.recordedChunk.push(e.data);
       };
-      mediaRecorder.start();
-      setTimeout(() => {
-        mediaRecorder.stop();
-        this.snapshotBtn.classList.remove(`${this.config.videoID}-subview-${this.config.index}-snapshot-btn-shake`);
-      }, 500);
+
+      this.mediaRecorder.onstop = function (e) {
+        let duration = Date.now() - startTime;
+
+        let a = document.createElement("a") as HTMLAnchorElement;
+        document.body.appendChild(a);
+        a.setAttribute('style', 'display: none;');
+
+        let blobHasNoTime = new Blob(self.recordedChunk, { 'type': 'video/webm' });
+
+        fixWebmDuration(blobHasNoTime, duration, { logger: false })
+          .then(function (fixedBlob) {
+            let videoURL = URL.createObjectURL(fixedBlob);
+            a.href = videoURL;
+            a.download = new Date().toLocaleTimeString();
+            a.click();
+            window.URL.revokeObjectURL(videoURL);
+            self.recordedChunk = [];
+          });
+      };
+      this.mediaRecorder.start();
+      startTime = Date.now();
     }
-  
-    recordPlayback() {
-      if (!this.isRecording) {
-        this.isRecording = true;
-        let startTime
-  
-        this.recordBtn.classList.add(`${this.config.videoID}-subview-${this.config.index}-record-btn-blink`);
-  
-        this.videoStream = this.canvas.captureStream(30);
-        this.mediaRecorder = new MediaRecorder(this.videoStream);
-  
-        let self = this;
-        this.recordedChunk = [];
-        this.mediaRecorder.ondataavailable = function (e) {
-          self.recordedChunk.push(e.data);
-        };
-  
-        this.mediaRecorder.onstop = function (e) {
-          let duration = Date.now() - startTime;
-  
-          let a = document.createElement("a") as HTMLAnchorElement;
-          document.body.appendChild(a);
-          a.setAttribute('style', 'display: none;');
-  
-          let blobHasNoTime = new Blob(self.recordedChunk, { 'type': 'video/webm' });
-  
-          fixWebmDuration(blobHasNoTime, duration, { logger: false })
-            .then(function (fixedBlob) {
-              let videoURL = URL.createObjectURL(fixedBlob);
-              a.href = videoURL;
-              a.download = new Date().toLocaleTimeString();
-              a.click();
-              window.URL.revokeObjectURL(videoURL);
-              self.recordedChunk = [];
-            });
-        };
-        this.mediaRecorder.start();
-        startTime = Date.now();
+    else {
+      if (this.mediaRecorder != null) {
+        this.mediaRecorder.stop();
+        this.mediaRecorder = null;
+        this.videoStream = null;
       }
-      else {
-        if (this.mediaRecorder != null) {
-          this.mediaRecorder.stop();
-          this.mediaRecorder = null;
-          this.videoStream = null;
-        }
-        this.isRecording = false;
-        this.recordBtn.classList.remove(`${this.config.videoID}-subview-${this.config.index}-record-btn-blink`)
-      }
+      this.isRecording = false;
+      this.recordBtn.classList.remove(`${this.config.videoID}-subview-${this.config.index}-record-btn-blink`)
     }
+  }
 }

@@ -202,6 +202,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       this.isOn = d;
     }))
     this.subscription.push(this.ser.subscribe('playersStatus', d => {
+      console.log('d', d)
       this.cameraOnboard = d;
     }))
 

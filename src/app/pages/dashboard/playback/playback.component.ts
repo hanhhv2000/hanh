@@ -82,6 +82,7 @@ export class PlaybackComponent implements OnInit {
   uniqueArray: any = [];
   arrCacheFileVideo: any = [];
   arrTemp: any = [];
+  dataPlayer: any = [];
 
 
   options: GridsterConfig = {
@@ -497,7 +498,8 @@ export class PlaybackComponent implements OnInit {
                 start_time: this.FileCamList.start_time,
                 end_time: this.FileCamList.end_time
               };
-              this.ser.transferData('playersStatus', this.playerConfig);
+              this.dataPlayer[index] = item
+              this.ser.transferData('playersStatus', this.dataPlayer);
               this.pl[index] = { 'videoID': item.cameraId, 'index': index, 'url_download': this.FileCamList.url_download_full, codec: dv.codec == undefined ? 'H264' : dv.codec };
               // this.initTimeInterval(this.uniqueArray, item.cameraId, index);
             } else
@@ -999,6 +1001,8 @@ export class PlaybackComponent implements OnInit {
       this.arrTemp[index] = '';
       this.removeFileVideoCache(index);
       this.arrInterval[index] = false;
+      this.dataPlayer.splice(index, 1);
+      this.ser.transferData('playersStatus', this.dataPlayer);
     }
 
   }

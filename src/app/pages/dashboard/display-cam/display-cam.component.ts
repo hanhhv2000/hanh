@@ -359,9 +359,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   GridDefault() {
     if (this.interval) {
-      this.toast.info('Đang chạy tuần tự, để thực hiện việc này vui lòng tắt chạy tuần tự !', 'Thông báo', {
-        tapToDismiss: true
-      });
+      this.ser.showInfo('Đang chạy tuần tự, để thực hiện việc này vui lòng tắt chạy tuần tự !');
     } else {
       this.options.maxCols = 2;
       this.options.maxRows = 2;
@@ -375,7 +373,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.playerConfig = Array(this.dashboard.length).fill('');
       this.option = Array(this.dashboard.length).fill('');
       this.modeHLS = Array(this.dashboard.length).fill('');
-      // this.ser.transferData('Live', true);
+
       this.ser.transferData('loadDisplaycam', true);
       this.changedOptions();
       this.ser.transferData('statusT', false);
@@ -784,7 +782,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       if (this.isNewItem(item)) {
         if (this.playerConfig[index] === '') {
           this.playerConfig[index] = this.inputConfigCamera(item, optionsCam, s);
-          // console.log('++++++++', this.playerConfig)
           this.dataPlayer[index] = item;
           this.ser.transferData('playersStatus', this.dataPlayer);
 
@@ -842,7 +839,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     };
   }
   chonLuong(item, index, model, s: any) {
-    console.log('Kiểm tra luồng ', item);
+    // console.log('Kiểm tra luồng ', item);
     let url_link: string = '';
     let codec: string = '';
     let luongCamera: string = '';
@@ -857,25 +854,20 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
             service = s.dichvu;
           }
           else {
-            //In HLS265 case, use webm
             url_link = this.globalConfig.link + s.link;
             codec = s.codec;
-            service = 'webm';
+            service = s.dichvu;
           }
         }
         else {
           infor = " Luồng hls không tốt !";
         }
-        //  }
         break;
       case 'rtsp':
         if (item.run_status === '2') {
-          // url_link = s.link;
-          // codec = s.codec;
-          this.sendLink(item.cameraId, s.link);
-          url_link = this.linkMjpeg.getSendMjpegLink(item.cameraId, s.link);
-          codec = s.codec;
-          service = 'mjpeg';
+          url_link = s.link;
+          codec = 'H265';
+          service = s.dichvu;
         }
         else {
           infor = " Luồng rtsp chưa tốt!";
@@ -883,10 +875,9 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         break;
       case 'rtmp':
         if (item.run_status === '2') {
-          this.sendLink(item.cameraId, s.link);
-          url_link = this.linkMjpeg.getSendMjpegLink(item.cameraId, s.link);
-          codec = s.codec;
-          service = 'mjpeg';
+          url_link = s.link;
+          codec = 'H265';
+          service = s.dichvu;
         }
         else
           infor = " Luồng rtmp chưa tốt!";
@@ -896,7 +887,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         if (item.run_status === '2') {
           url_link = this.linkMjpeg.getSendMjpegLink(item.cameraId, s.link);
           codec = s.codec;
-          service = 'mjpeg';
+          service = s.dichvu;
         }
         else
           infor = " Luồng ws chưa tốt!";
@@ -954,7 +945,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.ccid.queueOfRestartingCCID[index] = '';
       this.playerConfig[index] = '';
       this.option[index] = '';
-      this.dataPlayer[index] = '';
+      this.dataPlayer.splice(index, 1);
       this.ser.transferData('playersStatus', this.dataPlayer);
     }
 
@@ -1091,7 +1082,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.addCameraId(data, idx, s);
     }, 200);
   }
-
   onEventDichVu(e, id) {
     switch (e) {
       case 'rtsp':
