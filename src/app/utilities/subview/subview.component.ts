@@ -181,7 +181,8 @@ export class SubviewComponent implements OnInit {
     if (this.panzoom != null)
       this.panzoom.reset();
   }
-  rmClick(camId, index) {
+  rmClick(camId: string, index: number) {
+    console.log('camId', camId)
     this.cutVideo.emit({ id: camId, idx: index });
   }
   snapshotTakingFromRecord() {
