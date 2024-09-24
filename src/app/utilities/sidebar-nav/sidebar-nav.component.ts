@@ -107,6 +107,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
         this.refresh_navbar();
       }, 100);
       this.loadLive = d;
+      this.collapsed = true;
     }))
   }
 
@@ -126,7 +127,6 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
   refresh_navbar() {
     this.sidebarExpandedGroupCount = 0;
     const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
-    // const clr = clrVerticalNav.getElementsByClassName('nav-group-content')
     const clrVerticalNavGroups = clrVerticalNav.getElementsByTagName('clr-vertical-nav-group');
     const groupHeaderHeight = clrVerticalNav.getElementsByClassName('nav-group-content')[0].offsetHeight;
     const navToggleButtons = clrVerticalNav.getElementsByClassName('nav-trigger');
@@ -149,6 +149,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
   refresh_btn() {
     const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
     const tam = clrVerticalNav.getElementsByTagName("BUTTON")[0];
+    console.log('tam', tam);
     tam.addEventListener('click', this.on_click.bind(this));
   }
 
@@ -156,8 +157,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     this.ser.transferData('resizeSignal', sig);
   }
   on_click(e: any) {
-    // console.log(e.target.className);
-    //  setTimeout(() => {
+    console.log('e', e);
     if (this.prst)
       this.ser.transferData('resizeSignalLive', true);
     else

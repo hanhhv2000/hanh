@@ -91,7 +91,7 @@ export class CutPicturesComponent implements OnInit {
       }
     }
     catch (err) {
-      this.ser.showError('Lỗi load data: ' + err);
+      console.log('Lỗi :' + err)
     }
   }
   receiveCamera() {
@@ -124,32 +124,26 @@ export class CutPicturesComponent implements OnInit {
     })
   }
   GridDefault(lst: any) {
-    this.playerConfig = [];
     let cols = lst.maxCols ? lst.maxCols : lst.cols;
     let rows = lst.maxRows ? lst.maxRows : lst.rows;
     this.options.maxCols = cols;
     this.options.maxRows = rows;
-    this.dashboard = Array.from(lst.dashboard);
+    this.dashboard = lst.dashboard;
     for (let i = 0; i < this.dashboard.length; i++) {
       if (!('id' in this.dashboard[i]))
         this.dashboard[i].id = i;
     }
+
     this.playerConfig = Array(lst.dashboard.length).fill('');
     this.option = Array(this.dashboard.length).fill('');
     this.modeHLS = Array(this.dashboard.length).fill('');
-
-    // }
     this.changedOptions();
-    // this.ser.transferData('Live', true);
-    setTimeout(() => {
-      this.refresh_size();
-    }, 200);
+    this.refresh_size();
   }
   refresh_size() {
     if (this.options.api) {
       this.options.api.resize();
     }
-    // this.changedOptions();
   }
   addCameraId(playerConfig, dataCamera, dv) {
     if (playerConfig.length > 0) {
@@ -197,12 +191,13 @@ export class CutPicturesComponent implements OnInit {
   refreshBtnSub(cameraId, index): void {
     let tam, tam1: any;
     let idx = index < this.indexArr ? index : index + 1;
+    let temp: any = Array.from(this.box);
     setTimeout(() => {
-      tam = this.box.getElementsByTagName('gridster-item')[idx];
+      tam = temp[idx];
       let tam2 = tam.getElementsByTagName('div')[0];
       if (tam2.offsetHeight < tam.offsetHeight)
         tam2.setAttribute('style', 'height:' + tam.offsetHeight);
-      tam1 = this.box.getElementsByClassName(cameraId + '-player-zoom-btns');
+      tam1 = tam.getElementsByClassName(cameraId + '-player-zoom-btns');
       if (tam.offsetHeight <= 105) {
         tam1[0].setAttribute('style', 'height:60%; width:20px; top:30%');
         //   tam2[0].setAttribute('style', 'top: 20%; font-size: 0.8em;');
@@ -334,37 +329,31 @@ export class CutPicturesComponent implements OnInit {
     this.receiveCamera();
     this.receiveRecVideo();
     this.gridSelect();
-    this.box = this.grdCam.first.nativeElement;
     setTimeout(() => {
       this.mainLayout();
-    }, 500);
+    }, 600);
 
   }
   mainLayout() {
+    this.box = document.getElementsByTagName('gridster-item');
     this.maxList = [];
     let max: number;
-    setTimeout(() => {
-      let temp: any = Array.from(this.box.getElementsByTagName('gridster-item'));
-      this.maxList = temp.map((d: any) => d.offsetHeight);
-    }, 500);
-    setTimeout(() => {
-      max = Math.max(...this.maxList);
-      this.indexArr = this.maxList.indexOf(max);
-    }, 500);
+    let temp: any = Array.from(this.box);
+    this.maxList = temp.map((d: any) => d.clientHeight);
+    max = Math.max(...this.maxList);
+    this.indexArr = this.maxList.indexOf(max);
   }
 
   gridSelect() {
     this.subscription.push(this.ser.subscribe('Layout', msg => {
-      this.onClearPreset();
       this.GridDefault(msg);
-      this.mainLayout();
+      setTimeout(() => {
+        this.mainLayout();
+      }, 600);
     }))
   }
   onClearPreset() {
-    this.options.maxCols = 0;
-    this.options.maxRows = 0;
     this.dashboard = [];
-    this.playerConfig = [];
     this.changedOptions();
   }
 
@@ -403,10 +392,8 @@ export class CutPicturesComponent implements OnInit {
     let codec: string = '';
     let service: string = '';
     let luongCamera: string = '';
-    // if (model == 'hls' && s.codec == 'H264') {
+
     if (item.run_status == '2') {
-      // url_link = this.appConfig.link + s.link;
-      // codec = s.codec;
       switch (model) {
         case 'hls':
           if (s.codec == 'H264') {
@@ -416,28 +403,25 @@ export class CutPicturesComponent implements OnInit {
           } else {
             url_link = this.appConfig.link + s.link;
             codec = s.codec;
-            service = 'webm';
+            service = s.dichvu;
           }
           break;
         case 'rtsp':
           url_link = s.link;
           codec = 'H265';
-          service = 'webm';
-
+          service = s.dichvu;
           break;
         case 'rtmp':
           url_link = s.link;
           codec = 'H265';
           service = s.dichvu;
-
           break;
         case 'ws':
           url_link = s.link;
           codec = s.codec;
-          service = 'mjpeg';
+          service = s.dichvu;
           break;
       }
-      // if (this.isNewItem(item) === true) {
       if (this.playerConfig[index] === '') {
         this.playerConfig[index] = {
           url: url_link,
@@ -452,12 +436,9 @@ export class CutPicturesComponent implements OnInit {
           restream: luongCamera,
           cutPicture: true
         };
-        setTimeout(() => {
-          this.checkIfPlayerDisplayed = true;
-        }, 100);
-        //if()
+        this.checkIfPlayerDisplayed = true;
         this.arrSub = this.playerConfig.slice();
-        console.log('arrSub', this.arrSub);
+
         this.dataPlayer[index] = item;
         this.ser.transferData('playersStatus', this.dataPlayer);
         this.ser.transferData('statusT', true);
@@ -466,8 +447,6 @@ export class CutPicturesComponent implements OnInit {
     }
     else
       this.ser.showInfo('Luồng chưa tốt!');
-    // } else
-    //   this.ser.showInfo('Luồng không hợp lệ với tính năng này');
   }
 
   onfullScreen(e: any) {
@@ -481,6 +460,8 @@ export class CutPicturesComponent implements OnInit {
       this.statusModel[index] = '';
       this.dataPlayer.splice(index, 1);
       this.ser.transferData('playersStatus', this.dataPlayer);
+      this.arrSub.slice(index);
+
     }
   }
   onEventLuong(e, id) {
@@ -495,25 +476,10 @@ export class CutPicturesComponent implements OnInit {
   }
 
   onCutVideo(e) {
-    if (this.playerConfig[this.indexArr].codec == 'H264')
-      this.listOfPlayersJS.forEach(player => {
-        player.clearRec(e.idx);
-      });
-    // else
-    //   this.listOfPlayers.forEach(player => {
-    //     player.clearRec(e.idx);
-    //   })
+    // if (this.playerConfig[this.indexArr].codec == 'H264')
+    this.listOfPlayersJS.forEach(player => {
+      player.clearRec(e.idx);
+    });
   }
-  removePlayer() {
-    if (this.playerConfig[this.indexArr].codec === 'H264') {
-      this.listOfPlayersJS.forEach(player => {
-        player.killPlayer();
-      });
-    }
-    // else {
-    //   this.listOfPlayers.forEach(player => {
-    //     player.killPlayer();
-    //   })
-    // }
-  }
+
 }

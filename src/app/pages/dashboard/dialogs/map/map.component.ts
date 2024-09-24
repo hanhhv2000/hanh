@@ -69,34 +69,29 @@ export class MapComponent implements OnInit {
     this.GridDefault();
     const tam = this.selectedService(temp);
     this.addCameraId(temp, 0, tam);
-    this.ten = temp.cameraDescription;
+    this.ten = temp.cameraId;
     this.address = temp.address;
-    this.services = temp.serviceId;
+    this.services = tam.e.dichvu.toUpperCase();
     this.brand = temp.brand;
     this.title = 'Camera ' + temp.cameraId;
+
   }
   GridDefault() {
-    //console.log('abc')
     this.options.maxCols = 1;
     this.options.maxRows = 1;
     this.dashboard = [
       { cols: 1, rows: 1, y: 0, x: 0, id: 0 },
 
     ];
-
     this.playerConfig = Array(this.dashboard.length).fill('');
     this.model = Array(this.dashboard.length).fill('');
     this.dataPlayer = Array(this.dashboard.length).fill('');
     this.option = Array(this.dashboard.length).fill('');
     this.modeHLS = Array(this.dashboard.length).fill('');
     this.luong = Array(this.dashboard.length).fill('');
-    // this.opt = Array(this.dashboard.length).fill('');
     this.statusLuong = Array(this.dashboard.length).fill('');
-    //'' this.ser.transferData('Live', true);
     this.changedOptions();
-    //  this.ser.transferData('statusT', false);
-    // console.log(this.dashboard)
-    // }
+
   }
   changedOptions() {
     if (this.options.api) {
@@ -107,8 +102,6 @@ export class MapComponent implements OnInit {
     this.box = this.grdCam.first.nativeElement;
   }
   addItemAll(item, d, index, s: any) {
-    // this.dataPlayer[index] = item;
-    // this.checkModel(item, index);
     setTimeout(() => {
       this.addItem(item, index, d, s);
     }, 100);
@@ -129,14 +122,9 @@ export class MapComponent implements OnInit {
       this.modeHLS[index] = this.checkMode(d, item);
     else
       this.modeHLS[index] = d.e.dichvu;
-    if (this.locdataH264(d.e) == 2) {
-      this.ser.showInfo('Chuẩn luồng video này không play được trên Web!');
-    }
-    else
-      // this.addItem(item, index, d.e.dichvu, d.e);
-      setTimeout(() => {
-        this.addItem(item, index, d.e.dichvu, d);
-      }, 100);
+    setTimeout(() => {
+      this.addItem(item, index, d.e.dichvu, d);
+    }, 100);
 
     //   this.addItemAll(item, this.option[index], index, d);
     setTimeout(() => {
@@ -149,16 +137,17 @@ export class MapComponent implements OnInit {
     let b: number;
     let c: string;
     let e: any;
+    // let er: boolean = true;
     s.input.forEach((d, idx) => {
       a = d.service.findIndex(s => s.selected === true && s.locked == false);
-
       if (a > -1) {
         b = idx;
         c = d.service[idx].dichvu;
         e = d.service.filter(s => s.selected === true && s.locked == false);
       }
+
     })
-    return { a: a, b: b, c: c, e: e[0] };
+    return { a: a, b: b, c: c, e: e == undefined ? undefined : e[0] };
   }
   locdataH264(d) {
     let tam: number = 0;
@@ -174,30 +163,32 @@ export class MapComponent implements OnInit {
     return tam
   }
   chonLuong(item, index, model, s: any) {
-    // console.log('cam marker ------------------------------',item, s.e.link)
     let url_link: string = '';
     let codec: string = '';
+    let service: string = '';
     let luongCamera: string = '';
     let infor: string = '';
     if (item.run_status == '2') {
-
       switch (model) {
         case 'hls':
-          // url_link = this.linkHLS.link + s.e.link;
           url_link = item.serverInfo.Domain + ':' + item.serverInfo.HLSPort + s.e.link
           codec = s.e.codec;
+          service = s.dichvu;
           break;
         case 'rtsp':
           url_link = s.e.link;
-          codec = s.e.codec;
+          codec = 'H265';
+          service = s.dichvu;
           break;
         case 'rtmp':
           url_link = s.e.link;
-          codec = s.e.codec;;
+          codec = 'H265';
+          service = s.dichvu;
           break;
         case 'ws':
           url_link = s.e.link;
           codec = s.e.codec;
+          service = s.dichvu;
           break;
       }
     }
@@ -221,7 +212,6 @@ export class MapComponent implements OnInit {
     return isNew;
   }
   onEventLuong(e, id) {
-
     switch (e) {
       case 'chinh':
         this.modeluong = '0';
@@ -338,6 +328,9 @@ export class MapComponent implements OnInit {
       // this.dichvu = '0';
       this.ser.transferData('playersStatus', this.dataPlayer);
     }
+  }
+  onfullScreen(e: any) {
+    this.refreshBtnResize(e.id);
   }
   ngOnDestroy() {
     console.log('map clear');

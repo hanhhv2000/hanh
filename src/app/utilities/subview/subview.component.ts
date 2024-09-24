@@ -29,7 +29,6 @@ export class SubviewComponent implements OnInit {
   controlIconSize = '15px'
   constructor(private el: ElementRef, public appConfig: AppConfigService) { }
   ngOnInit(): void {
-    // console.log(this.config)
     this.style = `
     .${this.config.videoID}-subview-${this.config.index}-player-number{
       z-index: 9999;
@@ -147,7 +146,6 @@ export class SubviewComponent implements OnInit {
       `${this.config.videoID}-subview-${this.config.index}-record-btn-svg`,
       `${this.config.videoID}-subview-${this.config.index}-snapshot-btn-svg`
     ]
-    console.log('listOfSVG', listOfSVG)
     for (let i = 0; i < listOfSVG.length; ++i) {
       this.coloringSVG(listOfSVG[i])
     }
@@ -159,11 +157,9 @@ export class SubviewComponent implements OnInit {
       contain: "outside"
     })
     this.resetZoom();
-    // console.log(this.config);
     this.recordBtn = document.querySelector(`.${this.config.videoID}-subview-${this.config.index}-record-btn`);
     this.snapshotBtn = document.querySelector(`.${this.config.videoID}-subview-${this.config.index}-snapshot-btn`);
-    // console.log('rec', this.recordBtn)
-    // console.log('snap', this.snapshotBtn)
+
   }
   adjustCanvas() {
     this.canvas.style.height = '100%';
@@ -182,12 +178,10 @@ export class SubviewComponent implements OnInit {
       this.panzoom.reset();
   }
   rmClick(camId: string, index: number) {
-    console.log('camId', camId)
     this.cutVideo.emit({ id: camId, idx: index });
   }
   snapshotTakingFromRecord() {
     this.snapshotBtn.classList.add(`${this.config.videoID}-subview-${this.config.index}-snapshot-btn-shake`);
-    console.log('Taking SnapShot ------------------------------');
     let videoStream = this.canvas.captureStream(24);
     let mediaRecorder = new MediaRecorder(videoStream);
     let self = this;

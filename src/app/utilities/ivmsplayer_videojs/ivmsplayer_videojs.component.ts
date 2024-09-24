@@ -192,7 +192,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     }
   }
   setDefaultInput() {
-    // console.log('OriginalConfig', this.config)
     if (this.config.autoPlay == null)
       this.config.autoPlay = false;
     // if (this.config.autoRestart == null)
@@ -1524,12 +1523,11 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     this.downloadVideo.emit(`${this.config.videoID}`);
   }
   videoFrameUpdate() {
-    let tam
+    let tam: any;
     if (this.config.service.toLowerCase() == 'hls')
       tam = this.html5Video
     else
       tam = document.getElementById(this.config.videoID + '_html5_api');
-    // console.log('Frame Updated:' + tam)
     if (tam !== null) {
       this.canvasDisplaylayCTX.drawImage(
         tam,
@@ -1546,20 +1544,18 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     }
   }
   initCanvasDisplay() {
-    let video
+    let video: any;
     if (this.config.service.toLowerCase() == 'hls')
       video = this.html5Video
     else
       video = <any>document.getElementById(this.config.videoID + '_html5_api')
-    console.log('video', video);
+
     this.canvas_display.width = video.videoWidth;
     this.canvas_display.height = video.videoHeight;
     this.resizeCanvasToDisplaySize(this.canvas_display);
-    // console.log(this.canvas_display.width);
     this.canvas_overlay1.width = this.canvas_display.videoWidth;
     this.canvas_overlay1.height = this.canvas_display.videoHeight;
     this.resizeCanvasToDisplaySize(this.canvas_overlay1);
-    // console.log(this.canvas_overlay1);
     this.canvas_overlay2.width = this.canvas_display.videoWidth;
     this.canvas_overlay2.height = this.canvas_display.videoHeight;
     this.resizeCanvasToDisplaySize(this.canvas_overlay2);
@@ -1570,8 +1566,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     this.canvasOverlayCTX1.setLineDash([6]);
     this.canvasOverlayCTX1.lineWidth = 4;
 
-    // this.canvasOverlayCTX2.font = "bold 20px verdana, sans-serif";
-    // this.canvasOverlayCTX2.fillStyle = "#00F000";
     this.canvasOverlayCTX2.strokeStyle = "#00F000";
     this.canvasOverlayCTX2.fillStyle = "#ff9900";
     this.canvasOverlayCTX2.font = "bold 20px verdana, sans-serif,Arial";
@@ -1585,7 +1579,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   canvasOnMouseDown(e) {
     if (this.config.cutPicture) {
       if (!this.html5Video.paused && this.chkItemOfArrNull(this.currentRecList)) {
-        // console.log('mousedown')
         e.preventDefault();
         e.stopPropagation();
         // save the starting x/y of the rectangle  
@@ -1594,8 +1587,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         this.startY = canvasOverlayMouse.y;
         // set a flag indicating the drag has begun
         this.isDown = true;
-        // console.log('canvasOverlayMouse: ', canvasOverlayMouse)    }
-        // }
       } else
         this.ser.showInfo('Đã cắt đủ layer!');
     }
@@ -1603,7 +1594,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   canvasOnMouseUp(e) {
     if (this.config.cutPicture) {
       if (!this.html5Video.paused) {
-        // console.log('mouseup')
         e.preventDefault();
         e.stopPropagation();
         // the drag is over, clear the dragging flag
@@ -1628,10 +1618,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
               return false;
             }
           }
-          // this.currentRecList.push({
-          //   x: this.prevStartX, y: this.prevStartY, width: this.prevWidth, height: this.prevHeight
-          // })
-          // this.canvasOverlayCTX2.fillText(this.currentRecList.length, this.prevStartX + 5, this.prevStartY + 5);
+
         } catch (error) {
           console.log(error)
         }
@@ -1651,7 +1638,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         // get the current mouse position
         let canvasMouse = this.getMousePos(this.canvas_overlay1, e);
 
-        // console.log(canvasMouse, glMouse)
         let mouseX = canvasMouse.x;
         let mouseY = canvasMouse.y;
 
@@ -1659,7 +1645,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         // on starting vs current mouse position
         let width = mouseX - this.startX;
         let height = mouseY - this.startY;
-        //  console.log(width, height);
         // clear the canvas
         this.canvasOverlayCTX1.clearRect(0, 0, this.canvas_overlay1.width, this.canvas_overlay1.height);
         // draw a new rect from the start position 
@@ -1677,8 +1662,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   canvasOnMouseOut(e) {
     if (this.config.cutPicture) {
       if (!this.html5Video.paused) {
-        // console.log('mouseout')
-
         e.preventDefault();
         e.stopPropagation();
         // the drag is over, clear the dragging flag
@@ -1720,7 +1703,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         for (let i = 0; i < this.currentRecList.length; ++i) {
           if (this.currentRecList[i] !== null) {
             let rec = this.currentRecList[i];
-            // console.log(rec)
             let cropWidth = rec.width
             let cropHeight = rec.height
             subview = <any>document.getElementById(this.config.videoID + '-subview-' + i);
@@ -1742,7 +1724,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   }
   resizeCanvasToDisplaySize(canvas) {
     // Lookup the size the browser is displaying the canvas in CSS pixels.
-    //  console.log(canvas);
     const displayWidth = canvas.clientWidth;
     const displayHeight = canvas.clientHeight;
 
@@ -1762,26 +1743,25 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       if (arr[i] === null)
         return true;
     }
-    // console.log(arr)
     return false;
   }
-  ngOnChanges(changes: SimpleChanges) {
-    for (let property in changes) {
-      if (property === 'mode') {
-        console.log('Previous:', changes[property].previousValue);
-        console.log('Current:', changes[property].currentValue);
-        console.log('FirstChange:', changes[property].firstChange);
-        // this.checked = changes[property].currentValue == 'mở' ? true : false;
-        // let tam = changes[property].currentValue;
-        // console.log('Previous:', tam);
-        // if (this.setRole.length > 0)
-        //   setTimeout(() => {
-        //     this.setcheckedTable(this.setRole);
-        //   }, 200);
+  // ngOnChanges(changes: SimpleChanges) {
+  //   for (let property in changes) {
+  //     if (property === 'mode') {
+  //       console.log('Previous:', changes[property].previousValue);
+  //       console.log('Current:', changes[property].currentValue);
+  //       console.log('FirstChange:', changes[property].firstChange);
+  //       // this.checked = changes[property].currentValue == 'mở' ? true : false;
+  //       // let tam = changes[property].currentValue;
+  //       // console.log('Previous:', tam);
+  //       // if (this.setRole.length > 0)
+  //       //   setTimeout(() => {
+  //       //     this.setcheckedTable(this.setRole);
+  //       //   }, 200);
 
-      }
-    }
-  }
+  //     }
+  //   }
+  // }
   onMode(mode) {
     switch (mode) {
       case '1': return 1;
@@ -1795,7 +1775,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
 
   async getTestConnect() {
     const res = await this.api.getTest_Connection(this.addPtz, this.userPtz, this.passPtz, this.portPtz.toString());
-    console.log('r', res)
     if (res.code == 1) {
       return true
     }
@@ -1803,7 +1782,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       return false;
   }
   getMoveUpPtz() {
-    // console.log('Up');
     if (this.getTestConnect()) {
       this.move(0, this.stepPanTilt, 0, 'UP');
     } else
@@ -1824,7 +1802,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
 
   }
   getMoveDownPtz() {
-    // console.log('Down');
     if (this.getTestConnect()) {
       this.move(0, -this.stepPanTilt, 0, 'DOWN');
     } else
@@ -1832,22 +1809,18 @@ export class IvmsplayerVideoJSComponent implements OnInit {
 
   }
   async getMoveHomePtz() {
-    // console.log('Home')
     const res = await this.api.getMoveHomePtz(this.addPtz, this.userPtz, this.passPtz, this.portPtz.toString());
     if (res.code !== 1)
       this.ser.showWarn('camera không xoay được! Vui lòng kiểm tra chương trình!');
   }
   async move(x: number, y: number, z: number, opt: string) {
     return new Promise(async resolve => {
-      // console.log(resolve)
       const resStatus = await this.api.getStatusPtz(this.addPtz, this.userPtz, this.passPtz, this.portPtz.toString());
-      //  console.log('res', resStatus);
       if (resStatus.code == 1) {
         let tam = resStatus.data.ptzstatus.position;
         let newX = tam.x + x;
         let newY = tam.y + y;
         let newZ = tam.zoom + z;
-        console.log(newX, newY, newZ, opt);
         switch (opt) {
           case 'UP':
             if (newX >= 1) {
@@ -1886,7 +1859,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
             }
             break;
         }
-        // console.log(resStatus.data.ptzstatus, newZ)
         const res = await this.api.getMovePtz(this.addPtz, this.userPtz, this.passPtz, this.portPtz.toString(), newX, newY, newZ, this.isAbsolute);
         if (res.code !== 1)
           this.ser.showWarn('Lỗi! Vui lòng kiểm tra chương trình!')
@@ -1894,14 +1866,12 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     })
   }
   getZoomIn() {
-    // console.log('IN')
     if (this.getTestConnect()) {
       this.move(0, 0, this.stepZoom, 'IN');
     } else
       this.ser.showWarn('lỗi, không phóng lớn được');
   }
   getZoomOut() {
-    //  console.log('OUT')
     if (this.getTestConnect()) {
       this.move(0, 0, -this.stepZoom, 'OUT');
     } else
@@ -1924,7 +1894,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     if (motionObj.motionDetection) {
       try {
         if (!html5Video.paused && !html5Video.ended) {
-          // console.log(html5Video)
           motionObj.mcap.read(motionObj.msrc);
           cv.cvtColor(motionObj.msrc, motionObj.mgray, cv.COLOR_RGBA2GRAY);
           cv.GaussianBlur(motionObj.mgray, motionObj.mgray, new cv.Size(21, 21), 0, 0, cv.BORDER_DEFAULT);
@@ -1950,7 +1919,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
 
           // If motion is detected, trigger the notification
           if (motionDetected) {
-            // console.log('Motion detected!');
             if (self.lastMotionAlert == null) {
               self.lastMotionAlert = moment().valueOf();
             }

@@ -5,6 +5,7 @@ gridster {
     overflow-x: hidden;
     overflow-y: hidden;
     background-color: #1d1c1c;
+    height: 100%;
 }
 
 gridster-item {
@@ -32,7 +33,7 @@ gridster-item {
 div.card-block {
     background-color: rgb(2, 25, 37);
     /* width: 500px; */
-    height: 380px;
+    height: 100%;
     overflow-x: hidden;
     overflow-y: hidden;
     text-align: justify;
@@ -58,4 +59,9 @@ button {
 .modal-header,
 .modal-header--accessible {
     padding-bottom: 0rem !important;
+}
+
+div.modal-footer {
+    justify-content: left;
+    padding: 0.8rem 0 0;
 }

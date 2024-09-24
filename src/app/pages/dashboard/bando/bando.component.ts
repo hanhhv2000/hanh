@@ -151,15 +151,10 @@ export class BandoComponent implements OnInit {
       this.orgList = res.data;
       let temp: any = this.orgList
       let test = temp.find((c: any) => c.orgId === this.auth.userInfo.orgId);
-      // if (InOrg.length)
-      //   this.dataOrg = this.getDataTree(temp, "");
-      // else
-      // this.dataOrg = this.getDataTree(temp, "superOrg");
       this.dataOrg = this.getDataTree(temp, test.parentCode);
     }
 
   }
-
   async getAllCam() {
     try {
       const res = await this.api.getAllCameras(false);
@@ -239,15 +234,23 @@ export class BandoComponent implements OnInit {
     }
   }
   showPopup(e) {
-    let tam = {
-      title: 'camera',
-      data: e,
-      // prCode: this.pCode,
-      btn_title: 'Lưu',
-      shape: 'check',
-      shapeTitle: 'world'
-    }
-    this.openDialog(MapComponent, tam);
+    e.input.forEach((d, idx) => {
+      let a = d.service.findIndex(s => s.selected === true && s.locked == false && s.dichvu !== 'file');
+      if (a > -1) {
+        let tam = {
+          title: 'camera',
+          data: e,
+          btn_title: 'Lưu',
+          shape: 'check',
+          shapeTitle: 'world'
+        }
+        this.openDialog(MapComponent, tam);
+      }
+      else {
+        this.ser.showInfo('Luồng không phát trực tiếp được');
+      }
+    })
+
   }
   checkIsPlayer(item: any) {
     let arrTam: any = [];
