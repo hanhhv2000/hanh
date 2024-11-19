@@ -45,12 +45,19 @@
         Quản trị
       </span>
     </a>
-    <a href="http://10.70.39.41:81"
-      class="nav-link nav-text" routerLinkActive="active">
+    <!-- <a href="http://10.70.39.41:81/app/dashboard&10_70_123_6" target="_blank" class="nav-link nav-text" routerLinkActive="active" >
       <clr-icon shape="film-strip" class="is-solid" style="color: #3ef456;"></clr-icon>
-      <span style="float:right ; margin-left: 15px;">
-        Tầm Xa
-      </span>
+        <span style="float:right ; margin-left: 15px;">
+          Tầm Xa
+        </span>
+    
+    </a> -->
+
+    <a  class="nav-link nav-text" routerLinkActive="active" (click)="handleTamXa()">
+      <clr-icon shape="film-strip" class="is-solid" style="color: #3ef456;"></clr-icon>
+        <span style="float:right ; margin-left: 15px;">
+          Tầm Xa
+        </span>
     </a>
     <!-- <a routerLink="/dashboard/playvideo" class="nav-link nav-text" routerLinkActive="active">
       <clr-icon shape="administrator" class="is-solid" style="color: #3ef456;"></clr-icon>

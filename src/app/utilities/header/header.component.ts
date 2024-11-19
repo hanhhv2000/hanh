@@ -9,6 +9,7 @@ import { ApiService } from 'src/app/services/api.service';
 import { AuthService } from 'src/app/services/auth.service';
 import { XacnhanComponent } from '../modal/xacnhan/xacnhan.component';
 import { GeneralService } from 'app/services/general.service';
+import { LinkTamxaComponent } from '../link-tamxa/link-tamxa.component';
 //declare var loadSFdata: Function;
 @Component({
   selector: 'app-header',
@@ -118,6 +119,23 @@ export class HeaderComponent implements OnInit {
         this.logMeOut();
       }
     });
+  }
+
+
+  handleTamXa(){
+    // window.open('http://10.70.39.41:81');
+
+    let tua = 'Điều khoản khách hàng';
+      const tamData: any = [];
+      let tam = {
+        title: tua,
+        data: tamData,
+        btn_title: 'Lưu',
+        shape: 'check',
+        shapeTitle: 'world',
+        isReview: true
+      }
+      this.openDialogDieuKhoan(LinkTamxaComponent, tam);
   }
 
   async updateUserInfo() {

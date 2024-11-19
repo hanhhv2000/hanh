@@ -1,6 +1,6 @@
 {
   "ManifestComments": [],
-  "name": "nw-angular",
+  "name": "ivms",
   "version": "1.3.0",
   "main": "http://localhost:8964",
   "node-remote": "http://localhost:8964",
@@ -10,7 +10,7 @@
     "height": 600,
     "min_width": 700,
     "min_height": 500,
-    "icon": "assets/icon.png",
+    "icon": "assets/neon3.png",
     "title": "IVMS"
   },
   "webkit": {
@@ -106,7 +106,7 @@
     "karma-coverage-istanbul-reporter": "^3.0.3",
     "karma-jasmine": "^4.0.1",
     "karma-jasmine-html-reporter": "^1.7.0",
-    "nw": "^0.18.7",
+    "nw": "^0.93.0",
     "nwjs-builder-phoenix": "^1.15.0",
     "nwjs-types": "^1.0.0",
     "protractor": "^7.0.0",
@@ -117,7 +117,7 @@
   },
   "chromium-args": "--enable-spell-checking --child-clean-exit --enable-webgl --ignore-gpu-blacklist --disable-pinch --max-active-webgl-contexts=32 --enable-experimental-web-platform-features --memory-pressure-off --explicitly-allowed-ports=87",
   "build": {
-    "nwVersion": "0.18.7",
+    "nwVersion": "0.93.0",
     "nwFlavor": "sdk",
     "packed": false,
     "files": [
@@ -150,14 +150,14 @@
       "node-remote": ""
     },
     "win": {
-      "icon": "assets/icon-256.ico"
+      "icon": "assets/favicon.ico"
     },
     "mac": {
       "icon": "assets/icon.icns"
     },
     "nsis": {
-      "icon": "assets/icon-256.ico",
-      "unIcon": "assets/icon.ico",
+      "icon": "assets/favicon.ico",
+      "unIcon": "assets/favicon.ico",
       "languages": [
         "English"
       ],

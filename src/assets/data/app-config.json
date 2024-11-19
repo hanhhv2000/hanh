@@ -1,5 +1,5 @@
 {
-  "apiEndPoint": "http://10.70.123.123:7085/api",
+  "apiEndPoint": "http://10.70.123.6:8085/api",
   "ptzWsEndpoint": "ws://10.70.123.6:9082",
   "cameraStatusWsEndpoint": [
     "http://10.70.123.6:8770"
