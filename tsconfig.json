@@ -11,7 +11,21 @@
     "module": "esnext",
     "moduleResolution": "node",
     "importHelpers": true,
-    "target": "ES2015",
+    
+    // UPDATE: Dùng ES2020 là điểm ngọt (Sweet spot) cho Angular 12 + Node 16
+    // Nó hỗ trợ async/await, BigInt, Optional Chaining (?.) native cực nhanh.
+    // Bạn có thể thử đổi thành "ES2021" nếu build không lỗi, nhưng ES2020 là an toàn nhất.
+    "target": "ES2020",
+    
+    // UPDATE: Thêm types cho NW.js và Node
+    "types": [
+      "node",
+      "nwjs-types"
+    ],
+    
+    // UPDATE: Bỏ qua check lỗi thư viện (quan trọng cho dự án cũ)
+    "skipLibCheck": true,
+
     "typeRoots": [
       "node_modules/@types"
     ],
@@ -29,7 +43,8 @@
     "lib": [
       "es2018",
       "dom",
-      "es2021"
+      // Giữ nguyên ES2021 ở đây để code được các hàm mới như replaceAll
+      "es2021" 
     ]
   }
 }

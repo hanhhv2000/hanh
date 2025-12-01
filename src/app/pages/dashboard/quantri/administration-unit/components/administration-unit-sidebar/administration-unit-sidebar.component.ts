@@ -212,8 +212,8 @@ export class AdministrationUnitSidebarComponent implements OnInit {
       unitName: get(data, 'pathWithType', ''),
       unitLevel: get(data, 'type', ''),
       coordinates: get(data, 'coordinates', []),
-      active: get(data, 'status', true),
-      showDataAtManageScreen: get(data, 'isView', true),
+      active: !!get(data, 'status', true),
+      showDataAtManageScreen: !!get(data, 'isView', true)
     };
   }
 }

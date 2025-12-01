@@ -1,8 +1,8 @@
 {
-  "apiEndPoint": "http://10.70.123.6:8085/api",
-  "ptzWsEndpoint": "ws://10.70.123.6:9082",
+  "apiEndPoint": "http://10.70.39.68:8086/api",
+  "ptzWsEndpoint": "ws://10.70.39.68:8880",
   "cameraStatusWsEndpoint": [
-    "http://10.70.123.6:8770"
+    "http://10.70.39.68:8770"
   ],
   "enableRestartHlsOnScheduler": false,
   "appTitle": "iVMS",
