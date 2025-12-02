@@ -2,7 +2,10 @@
 
 # compiled output
 /dist-web
+/dist-ng
 /dist
+/deploy
+/deploy_test
 /tmp
 /out-tsc
 # Only exists if Bazel was run
