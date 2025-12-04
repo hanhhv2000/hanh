@@ -5,7 +5,7 @@
 /dist-ng
 /dist
 /deploy
-/deploy_test
+/deploy_src
 /tmp
 /out-tsc
 # Only exists if Bazel was run
