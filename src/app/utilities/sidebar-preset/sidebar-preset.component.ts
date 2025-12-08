@@ -61,7 +61,7 @@ export class SidebarPresetComponent implements OnInit {
   ngOnInit(): void {
   }
   openFile(directoryName: any, file: any) {
-    console.log('fasfas', directoryName, file);
+    // console.log('fasfas', directoryName, file);
     this.rootDirectory.forEach(r => {
       r.files.forEach(d => {
         d.active = false;

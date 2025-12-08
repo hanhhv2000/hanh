@@ -1,10 +1,14 @@
 :host ::ng-deep .clr-vertical-nav .nav-content {
   overflow-y: hidden;
   padding-top: 0;
+ 
 }
 
+/* :host ::ng-deep .clr-vertical-nav{
+  background-color: #1e1e2f;
+} */
 clr-vertical-nav-group-children {
-  background-color: #0f171c;
+  /* background-color: #0f171c; */
   overflow-x: hidden;
   overflow-y: auto;
   /* z-index: -1; */
@@ -34,10 +38,10 @@ a.nav-link>clr-icon {
   display: none;
 }
 
-.nav-link.active {
+/* .nav-link.active {
   background-color: #333a3e;
 }
 
 .nav-link:hover {
   background-color: #292f32;
-}
+} */

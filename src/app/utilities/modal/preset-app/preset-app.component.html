@@ -1,4 +1,4 @@
-<clr-modal [clrModalOpen]="true" [clrModalSize]="'sm'">
+<clr-modal [clrModalOpen]="isModalOpen" [clrModalSize]="'sm'">
     <div class="modal-title">
         <span class="chu">
             <cds-icon shape="{{shapeTitle}}" size="sm" status="info"></cds-icon>&nbsp;{{title}}
@@ -18,7 +18,7 @@
         </form>
     </div>
     <div class="modal-footer">
-        <button id="edit" class="btn btn-info btn-sm" clrDialogClose>
+        <button id="edit" class="btn btn-info btn-sm" (click)="closeModal()">
             <clr-icon shape="vmw-app"></clr-icon>
             Bỏ qua
         </button>
@@ -27,3 +27,4 @@
         </button>
     </div>
 </clr-modal>
+

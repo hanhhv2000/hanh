@@ -11,4 +11,13 @@ export interface IUserInfo {
   userData?: any;
   status?: string;
   rememberMe?: boolean;
+  username: string;
+  fullName: string;
+  department: string;
+  customerName: string;
+  isAdmin: boolean,
+  isSuperAdmin: boolean,
+  cameraIds: string[];
+  unit:string;
+  refreshToken?:string
 }

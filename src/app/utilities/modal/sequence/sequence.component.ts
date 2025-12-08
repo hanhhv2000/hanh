@@ -15,13 +15,15 @@ import { Preset } from 'app/pages/share-data';
 })
 export class SequenceComponent implements OnInit {
   @ViewChild(AutofocusDirective) autofocus: AutofocusDirective;
+  @ViewChild('appListPreset') appListPreset!: ListpresetComponent;
+  @ViewChild('appXacnhan') appXacnhan!: ListpresetComponent;
   basic = false;
   seq = null;
   title = 'Thông tin Sequence';
   username: any = [];
   item: any = [];
   name: any;
-  modal: boolean = true;
+  modal: boolean = false;
   content: string;
   subscription: Subscription;
   sequencename: any = [];
@@ -30,21 +32,29 @@ export class SequenceComponent implements OnInit {
   loading: boolean = false;
 
   constructor(private load: ShareDataService,
-    @Inject(CLR_DIALOG_DATA) public data,
-    public dialogRef: ClrDialogRef<SequenceComponent>,
     private api: ApiService,
     private _clrDialogService: ClrDialogService) {
-    this.content = data.content;
+    // this.content = data.content;
   }
   ngOnInit(): void {
     this.refresh_sequence();
   }
+  showModalSequence() {
+    this.modal = true;
+  }
+  closeModalSequence() {
+    this.modal = false;
+  }
+  onCloseX(){
+    this.modal = false;
+  }
+  
   async refresh_sequence() {
     this.loading = true
     const res = await this.api.getAllSequences();
     this.sequencename = res['data'];
     this.loading = false;
-
+    console.log('seq',res)
   }
   onEdit(e) {
     // console.log(e);
@@ -57,8 +67,8 @@ export class SequenceComponent implements OnInit {
       shapeTitle: 'wrench'
     }
     this.preset = tam;
-    // this.modalPreset.open(this.preset);
-    this.openDialog(ListpresetComponent, tam)
+    this.appListPreset.open(tam);
+    // this.openDialog(ListpresetComponent, tam)
   }
   onAdd() {
     let tam = {
@@ -70,18 +80,19 @@ export class SequenceComponent implements OnInit {
       shapeTitle: 'plus-circle'
     }
     this.preset = tam;
-    this.openDialog(ListpresetComponent, tam)
+    this.appListPreset.open(tam);
   }
   onDelete(e) {
-    let tam = 'sequence : ' + e.sequenceName;
-    this.seqId = e.sequenceId;
-    this.openDialog(XacnhanComponent, tam);
+    let tam = {name:  e.sequenceName,id:e.sequenceId };
+    // this.seqId = e.sequenceId;
+    this.appXacnhan.open(tam);
+    // this.openDialog(XacnhanComponent, tam);
   };
-  async ondeleteSequence(Id: string) {
+  async ondeleteSequence(Id: string,Name:string) {
     try {
       const res = await this.api.deleteSequence(Id);
       if (res.code === 1) {
-        this.load.showSuccess('Xóa thành công !')
+        this.load.showSuccess('Xóa thành công sequence :'+Name+' !')
         this.refresh_sequence();
       }
     } catch (err) {
@@ -91,24 +102,20 @@ export class SequenceComponent implements OnInit {
   selectionChanged(value: any) {
 
   }
-
   onMessageChange(item: any) {
     this.item = [];
     this.item = item;
   }
-  openDialog(t: any, s: any) {
-    const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
-    dialogRef.afterClosed().subscribe(result => {
-      if (result.data) {
-        switch (t) {
-          case XacnhanComponent:
-            this.ondeleteSequence(this.seqId);
-            break;
-          case ListpresetComponent:
-            this.refresh_sequence();
-            break;
-        }
-      }
-    });
+  handleData(data){
+    console.log('data',data)
+    if(data)
+    this.refresh_sequence();
   }
+  conFirmDelete(data){
+    console.log('xác nhận',data);
+    if(data){
+      this.ondeleteSequence(data.id,data.name);
+    }
+  }
+  
 }

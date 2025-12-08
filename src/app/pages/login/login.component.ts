@@ -50,7 +50,7 @@ export class LoginComponent implements AfterViewInit, OnInit {
   time = true;
   startTimeLogin: any;
   ErrorShowNote: boolean = false;
-  subscription: Subscription;
+  subscription: Subscription[] = [];
   title: string;
 
   constructor(
@@ -63,12 +63,12 @@ export class LoginComponent implements AfterViewInit, OnInit {
     private ser: ShareDataService,
     private _clrDialogService: ClrDialogService,
   ) {
-    this.subscription = router.events.subscribe((event) => {
+    this.subscription.push(router.events.subscribe((event) => {
       if (event instanceof NavigationStart) {
         browserRefresh = !router.navigated;
         console.log('br', browserRefresh)
       }
-    });
+    }));
   }
 
   ngOnInit(): void {
@@ -81,10 +81,7 @@ export class LoginComponent implements AfterViewInit, OnInit {
       this.appTitle = this.appConfig.appTitle;
       this.customerName = this.appConfig.customerName;
       this.username = environment.username;
-      // this.password = environment.password;
-      // this.otp = environment.otp;
 
-      // Log user out of last session b/c of NOT remember me
       if (this.auth.tokenToLogout && this.auth.userToLogout) {
         try {
           this.api.logout(this.auth.userToLogout, this.auth.tokenToLogout);
@@ -107,7 +104,6 @@ export class LoginComponent implements AfterViewInit, OnInit {
   }
 
   public async login() {
-    //   console.log('password:', this.password);
     if (this.username.trim() === undefined || this.username.trim() === '') {
       this.ser.showSuccess('Chưa nhập tên đăng nhập.');
       setTimeout(() => {
@@ -124,16 +120,19 @@ export class LoginComponent implements AfterViewInit, OnInit {
     }
     this.showSpinner();
     try {
-      const res = await this.api.login(this.username, this.password);
-      // console.log(res)
+      const res = await this.api.login_aicam(this.username, this.password);
+       console.log(res)
       this.hideSpinner();
-      if (res.code === 1) {
-        this.ser.showSuccess('Mã xác thực OTP đã được gửi đến số điện thoại của bạn.');
-        this.showOtp = true;
+      if (res.data.status === 'OK') {
+        // this.ser.showSuccess('Mã xác thực OTP đã được gửi đến số điện thoại của bạn.');
+        // this.showOtp = true;
         setTimeout(() => {
           this.otpInputElement.nativeElement.focus();
         }, 0);
         this.ErrorShowNote = false;
+        this.auth.saveUserSessionToCache(res.data, this.rememberMe);
+        this.chkUserData();
+        this.cam_status_manager.startSocket(res.data.token);
       } else {
         this.password = '';
         this.ErrorShowNote = true;
@@ -166,13 +165,11 @@ export class LoginComponent implements AfterViewInit, OnInit {
     this.showSpinner();
     try {
       const res = await this.api.verifyOtp(this.username, this.otp);
-      //  console.log(res.data);
       this.hideSpinner();
       if (res.code === 1) {
 
-        this.auth.saveUserSessionToCache(res.data, this.rememberMe);
+        this.auth.saveUserSessionToCache(res, this.rememberMe);
         this.chkUserData();
-        // this.router.navigate(['dashboard/display-cam']);
         this.cam_status_manager.startSocket(res.data.token);
       } else {
         this.ser.showError('Xác thực OTP không thành công.');
@@ -333,6 +330,8 @@ export class LoginComponent implements AfterViewInit, OnInit {
     CACHE_USER_INFO
   }
 
+
+
   // private showSuccess(text: string) {
   //   this.toastr.success(text, 'Thông báo', { positionClass: 'toast-bottom-left' });
   // }
@@ -349,7 +348,10 @@ export class LoginComponent implements AfterViewInit, OnInit {
       clearInterval(this.intervalTimer);
       this.btnLogin = false;
     }
-    this.subscription.unsubscribe();
+    if (this.subscription) {
+      this.subscription.forEach(subscription => { subscription.unsubscribe() });
+    }
+    // this.subscription.unsubscribe();
   }
   compareTime(sTime: any) {
     // let startTime = moment(new Date());
@@ -371,7 +373,7 @@ export class LoginComponent implements AfterViewInit, OnInit {
       const tam = result.data;
       console.log('tam', tam);
       if (tam) {
-        this.updateUserInfo();
+        // this.updateUserInfo();
         this.router.navigate(['dashboard/display-cam']);
         // this.cam_status_manager.startSocket(res.data.token);
       }
@@ -427,7 +429,7 @@ export class LoginComponent implements AfterViewInit, OnInit {
       res = await this.api.createOrUpdateUser(user, ten, sodt, email, donvi, vaitro, ngaysinh, userData, tinhtrang, 0);
       console.log(res)
       if (res.code === 1) {
-        this.updateInfoCache();
+        // this.updateInfoCache();
         this.ser.showSuccess('Khách hàng đã đồng ý với các điều khoản!');
       }
     }
@@ -436,40 +438,39 @@ export class LoginComponent implements AfterViewInit, OnInit {
       this.ser.showError('Lỗi: ' + er);
     }
   }
-  async updateInfoCache() {
-    try {
-      const res = await this.api.getUserByUsername(this.auth.userInfo.userId);
-      //  console.log(res)
-      if (res.code === 1) {
-        // console.log('Get latest user info, updating cache...');
-        const {
-          username: userId,
-          email,
-          name,
-          phoneNumber,
-          orgId,
-          birthday,
-          // roleIds,
-          userData,
-          status
-        } = res.data.userInfo;
+  // async updateInfoCache() {
+  //   try {
+  //     const res = await this.api.getUserByUsername(this.auth.userInfo.userId);
+  //     //  console.log(res)
+  //     if (res.code === 1) {
+  //       // console.log('Get latest user info, updating cache...');
+  //       const {
+  //         username: userId,
+  //         email,
+  //         name,
+  //         phoneNumber,
+  //         orgId,
+  //         birthday,
+  //         userData,
+  //         status
+  //       } = res.data.userInfo;
 
-        this.auth.updateUserInfoInCache({
-          userId,
-          email,
-          name,
-          phoneNumber,
-          orgId,
-          birthday,
-          //  roleIds,
-          userData,
-          status,
-        }, res.data.rolePermissions);
-      }
-    } catch (e) {
-      this.ser.showError(e);
-    }
-  }
+  //       this.auth.updateUserInfoInCache({
+  //         userId,
+  //         email,
+  //         name,
+  //         phoneNumber,
+  //         orgId,
+  //         birthday,
+  //         //  roleIds,
+  //         userData,
+  //         status,
+  //       }, res.data.rolePermissions);
+  //     }
+  //   } catch (e) {
+  //     this.ser.showError(e);
+  //   }
+  // }
 
   goBack() {
     this.showOtp = false;

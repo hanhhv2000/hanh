@@ -11,19 +11,19 @@ import { CLR_DIALOG_DATA, ClrDialogRef } from 'clr-dialog';
 })
 export class PresetAppComponent implements OnInit {
   content: any;
-  title = 'Cập nhật đơn vị';
-  shapeTitle: string;
+  title = '';
+  shapeTitle: string ='';
   btn_title: string;
   shape: string;
   status: string;
   ten: string;
   presetForm: FormGroup;
-  // data:any;
+  isModalOpen:boolean = false;
 
-  constructor(@Inject(CLR_DIALOG_DATA) public data, private fb: FormBuilder,
-    public dialogRef: ClrDialogRef<PresetAppComponent>,
-    private ser: ShareDataService) {
-    this.content = data.content;
+   data:any;
+
+  constructor( private fb: FormBuilder, private ser: ShareDataService) {
+    // this.content = data.content;
     this.presetForm = this.fb.group({
       ten: ['', [
         Validators.required,
@@ -34,27 +34,42 @@ export class PresetAppComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.loadData();
+    // this.loadData();
+    this.isModalOpen = false;
   }
-  loadData() {
-    if (this.content.Id === '') {
-      this.title = this.content.title;
-      this.shapeTitle = this.content.shapeTitle;
+  openModal(title: string, data: any) {
+    this.title = title;
+    // this.shapeTitle = "plus-circle";
+    this.data = data;
+    this.isModalOpen = true;
+
+    // console.log('data',data);
+  if (this.data.Id === '') {
+      // this.title = this.data.title;
+      this.shapeTitle = this.data.shapeTitle;
     } else {
-      this.title = this.content.title;
-      this.shapeTitle = this.content.shapeTitle;
-      this.presetForm.controls.ten.setValue(this.content.Name);
-    }
+      this.title = this.data.title;
+      this.shapeTitle = this.data.shapeTitle;
+      this.presetForm.controls.ten.setValue(this.data.Name);
+
   }
+}
+
+  closeModal() {
+    this.isModalOpen = false;
+  }
+  
   onUpdateCreate() {
     let tenpreset = this.presetForm.controls.ten.value;
     let favlist = new share_layoutConfigCam();
-    favlist.Id = this.content.Id == '' ? '' : this.ser.replaceSpace(this.content.Id);//.replaceAll(' ', '');
+    favlist.Id = this.data.Id == '' ? '' : this.ser.replaceSpace(this.data.Id);//.replaceAll(' ', '');
     favlist.Name = tenpreset.toString().trimStart().trimEnd();
-    favlist.dashboard = this.content.dashboard;
-    favlist.playerConfig = this.content.playerConfig;
-    favlist.cols = this.content.cols;
-    favlist.rows = this.content.rows;
-    this.dialogRef.close({ data: favlist });
+    favlist.dashboard = this.data.dashboard;
+    favlist.playerConfig = this.data.playerConfig;
+    favlist.cols = this.data.cols;
+    favlist.rows = this.data.rows;
+    this.ser.transferData('UpdateFavoriteLayout', favlist);
+    this.isModalOpen = false;
+    // this.dialogRef.close({ data: favlist });
   }
 }

@@ -27,7 +27,7 @@
       </clr-icon>
     </div> -->
     <!-- -----------phần list video -------------------->
-    <video crossorigin="anonymous" [hidden]="config.cutPicture || motionObj.motionDetection"
+    <video *ngIf="isVideoVisible" crossorigin="anonymous" [hidden]="config.cutPicture || motionObj.motionDetection"
       (loadedmetadata)="videoDoneLoadingMeta()" (ended)="videoEnded()" (pause)="videoPaused()"
       (playing)="videoIsPlaying()" (play)="videoStarted()" (error)="videoError()" [id]="config.videoID"
       data-setup='{"controls": false, "autoplay": false, "preload": "metadata", "fluid": true}'>

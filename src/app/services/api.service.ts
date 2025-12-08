@@ -11,10 +11,25 @@ import { Workbook } from 'exceljs';
 import * as fs from 'file-saver';
 
 
+declare function calcMD5(msg: string): void;
 
 const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
 const EXCEL_EXTENSION = '.xlsx';
 const DEFAULT_REQUEST_TIMEOUT = 40000; // 20 seconds
+// var HOST_PORT =  globalConfig.apiEndPoint
+// globalConfig.
+// var PORT_API = "6868";
+// PORT_API = (PORT_API != "null" && PORT_API != "") ? ":" + PORT_API : "";
+// var LINK = '10.70.110.112';
+// var HOST_API_ADMIN = "http" + "://" + LINK + PORT_API + "/admin/api";
+// var HOST_API_TRAFFIC = "http" + "://" + LINK + PORT_API + "/traffic/api";
+// var HOST_API_TRAFFIC_WARNING = "http" + "://" + LINK + ":" + "5050";
+// var HOST_API_FACE = "http" + "://" + LINK + PORT_API + "/face/api";
+// var HOST_UPLOAD_FACE = "http" + "://" + LINK + PORT_API + "/face/uploads/";
+// var HOST_API_FACE_WARNING = "http" + "://" + LINK + ":" + "5050";
+// var HOST_API_VMS = "http" + "://" + LINK + PORT_API + "/vms/api";
+// var HOST_API_ACCOUNT = "http" + "://" + LINK + PORT_API + "/account/api";
+// var HOST_ACCOUNT = "http" + "://" + LINK + PORT_API + "/account";
 
 @Injectable({
   providedIn: 'root'
@@ -24,6 +39,12 @@ export class ApiService {
   mapUrl = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&';
   linkUrl = 'http://127.0.0.1:1111/send_mjpeg/{1}/@@@';
 
+  HOST_PORT = this.globalConfig.apiEndPoint;
+  
+  HOST_ACCOUNT_AUTH = this.HOST_PORT + "/account/auth";
+  HOST_API_ADMIN = this.HOST_PORT + "/admin/api";
+  HOST_API_VMS = this.HOST_PORT + "/vms/api";
+// ====================================================================
   private authUrls = {
     login: '/auth/login',
     logout: '/auth/logout',
@@ -144,14 +165,6 @@ export class ApiService {
     assignPermissionsToRole: '/auth/role/{1}/permissions',
     removePermissionFromRole: '/auth/role/{1}/permission/{2}',
   };
-  // private orgUrls = {
-  //   common: '/auth/organizations',
-  //   commonById: '/auth/organization/{1}',
-  //   getAll: '/auth/organizations',
-  //   // getAllWithPermissions: '/auth/roles/permissions',
-  //   // assignPermissionsToRole: '/auth/role/{1}/permissions',
-  //   // removePermissionFromRole: '/auth/role/{1}/permission/{2}',
-  // };
 
   private sequenceUrls = {
     common: '/sequence',
@@ -200,11 +213,30 @@ export class ApiService {
     getById: '/log/{1}',
   };
 
+  private Urls_login_aicam = {
+    getLogin: this.HOST_ACCOUNT_AUTH + '/login',
+    getLogout: this.HOST_ACCOUNT_AUTH + '/logout',
+  };
+   private cameraUrls_aicam = {
+    commonTree: this.HOST_API_ADMIN + '/camera/getTree?show_demo=true&group=0,2',
+    commonById: this.HOST_API_ADMIN + '/camera/{1}',
+    getAll: this.HOST_API_ADMIN + '/camera/all?limit=1001',
+    getStatus: '/cameras/status',
+  };
+  private videoUrls_aicam = {
+    commonByParam: this.HOST_API_VMS + '/vms-search-by-date',
+    commonById: this.HOST_API_VMS + '/camera/{1}',
+    getAllWithoutServicesStatus: '/cameras/all',
+    getStatus: '/cameras/status',
+  };
+
+// =================================================================================
   constructor(
     private appConfig: AppConfigService,
     private auth: AuthService,
     private ser: ShareDataService,
-    private router: Router
+    private router: Router,
+    private globalConfig: AppConfigService
   ) {
     this.axiosCaller = axios.create({
       baseURL: this.appConfig.apiEndPoint,
@@ -217,6 +249,137 @@ export class ApiService {
     //console.log('aa',this.axiosCaller)
   }
 
+  // ---------------------------------------- AUTH_AICAM APIS ----------------------------------------
+
+  public async login_aicam(username: string, password: string) {
+    console.log('+++++',username,password)
+     const data = {
+      username,
+      password: calcMD5(password),
+    };
+    const result = await this.post(this.Urls_login_aicam.getLogin, data,'');
+    return result;
+  }
+
+  public async verifyOtp_aicam(username: string, otp: string) {
+    const data = {
+      username,
+      otp,
+    };
+    const result = await this.post(this.authUrls.verifyOtp, data, '');
+    return result.data;
+  }
+
+  public async verifyResetPassOtp_aicam(username: string, otp: string, type: string) {
+    const data = {
+      username,
+      otp,
+      type
+    };
+    const result = await this.post(this.authUrls.verifyOtp, data, '');
+    return result.data;
+  }
+
+  public async logout_aicam(username: string, token: string = null) {
+    let result;
+
+    if (token) {
+    } else {
+      result = await this.post(this.authUrls.logout, { username });
+    }
+
+    return result.data;
+  }
+
+  public async resetPassword_aicam(username: string) {
+    const url = this.generateUrlWithParams(this.authUrls.resetPassword, username);
+    const result = await this.post(url, null, '');
+
+    return result.data;
+  }
+
+  public async verifyResetPassword_aicam(username: string, otp: string) {
+    const url = this.generateUrlWithParams(this.authUrls.resetPassword, username);
+    const result = await this.post(url, null, '');
+
+    return result.data;
+  }
+
+// ---------------------------------------- CAMERA_AICAM APIS ----------------------------------------
+public async getAllCameras_aicam() {
+    // const query = {
+    //   orgId: this.auth.userInfo.orgId,
+    //   tree: asTree ? 1 : undefined,
+    // };
+    // console.log('----------------------------------------------------HERE',this.cameraUrls_aicam.commonTree)
+    let result = await this.get(this.cameraUrls_aicam.commonTree, '');
+    //  console.log('----------------------------------------------------',result)
+    return result.data;
+  }
+
+public async getAllCameras_aicams() {
+    // const query = {
+    //   orgId: this.auth.userInfo.orgId,
+    //   tree: asTree ? 1 : undefined,
+    // };
+    // console.log('----------------------------------------------------HERE',this.cameraUrls_aicam.commonTree)
+    let result = await this.get(this.cameraUrls_aicam.getAll, '');
+    //  console.log('----------------------------------------------------',result)
+    return result.data;
+  }  
+
+  /**
+   * @deprecated Use getAllCameras instead.
+   * @returns Response body.
+   */
+  public async getAllCamerasWithoutServicesStatus_aicam() {
+    const query = {
+      orgId: this.auth.userInfo.orgId,
+    };
+    const result = await this.get(this.cameraUrls.getAllWithoutServicesStatus, query);
+    return result.data;
+  }
+
+  /**
+   * @deprecated Use getAllCameras instead.
+   * @returns Response body.
+   */
+  public async getStatusOfAllCameras_aicam() {
+    const query = {
+      orgId: this.auth.userInfo.orgId,
+    };
+    const result = await this.get(this.cameraUrls.getStatus, query);
+
+    return result.data;
+  }
+
+  public async getCameraById_aicam(cameraId: string) {
+    const url = this.generateUrlWithParams(this.cameraUrls_aicam.commonById, cameraId);
+    const result = await this.get(url);
+    return result.data;
+  }
+
+// ---------------------------------------- VMS_AICAM APIS ----------------------------------------
+
+public async getVideoByParam(camera_id: string,start_date:number,end_date:number ) {
+  const query = {
+      camera_id: camera_id,
+      toTimeTimeStamp: start_date,
+      fromTimeTimeStamp :end_date
+    };
+    //  const url = this.generateUrlWithParams(this.videoUrls_aicam.commonByParam, query);
+    const result = await this.get(this.videoUrls_aicam.commonByParam, query);
+    return result.data;
+  }
+  public async getVideoByParamId(camera_id: string) {
+  // const data = {
+  //     camera_id: camera_id,
+  //    };
+    // const url = this.generateUrlWithParams(this.videoUrls_aicam.commonByParam, data);
+    const result = await this.get(this.videoUrls_aicam.commonById, camera_id);
+    console.log('result', result);
+    return result;
+  }
   // ---------------------------------------- AUTH APIS ----------------------------------------
 
   public async login(username: string, password: string) {
@@ -1303,6 +1466,7 @@ export class ApiService {
   //   return `http://localhost:1111/get_mjpeg/${ccid}`
   // }
 
+
   /************************************************************************************************
    *                                          PRIVATE REGION
    ************************************************************************************************/
@@ -1744,8 +1908,6 @@ export class ApiService {
   public async getListJob() {
     const url = await this.generateUrlWithParams(this.jobUrls.getAll);
     const result = await this.get(url);
-
     return result.data;
   }
-
 }

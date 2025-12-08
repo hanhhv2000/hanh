@@ -14,7 +14,7 @@ import { CLR_DIALOG_DATA, ClrDialogRef } from 'clr-dialog';
 })
 export class ListpresetComponent implements OnInit {
   @ViewChild(AutofocusDirective) autofocus: AutofocusDirective;
-
+ @Output() dataFromListPreset: EventEmitter<string> = new EventEmitter<string>();
   lst = null;
   username: any = [];
   item: string[];
@@ -42,10 +42,9 @@ export class ListpresetComponent implements OnInit {
     private api: ApiService,
     private cvTen: ShareDataService,
     private fb: FormBuilder,
-    @Inject(CLR_DIALOG_DATA) public data,
-    public dialogRef: ClrDialogRef<ListpresetComponent>
+  
   ) {
-    this.content = data.content;
+    // this.content = data.content;
     this.seqForm = this.fb.group({
       ten: ['', [
         Validators.required,
@@ -63,13 +62,15 @@ export class ListpresetComponent implements OnInit {
     })
   }
   ngOnInit(): void {
-    setTimeout(() => {
-      this.modalseq = true;
-      this.open(this.content);
-    }, 200);
-    this.open(this.content);
+    // setTimeout(() => {
+    //   // this.modalseq = true;
+    //   // this.open(this.content);
+    // }, 200);
+    // this.open(this.content);
   }
   open(prt: any) {
+    console.log('listPreset',prt)
+    this.modalseq = true;
     this.lst = true;
     this.title = prt.title;
     this.btn_title = prt.btn_title;
@@ -93,22 +94,26 @@ export class ListpresetComponent implements OnInit {
       }
     }, 0.1);
   }
+  onClose(){
+     this.modalseq = false;
+  }
 
   async savedataSequence() {
     if (this.item.length > 0) {
       let str = '';
-      if (this.content.data.length === 0)
+      if (this.items === '')
         str = this.cvTen.convertViToEn(this.seqForm.controls.ten.value, false);
       else
-        str = this.content.data.sequenceId
+        str = this.items.data.sequenceId
       try {
         str = this.cvTen.replaceSpace(str.toString());//.replaceAll(' ','');
         let ten = this.seqForm.controls.ten.value.toString().trimEnd().trimStart();
         let note = this.seqForm.controls.note.value.trimEnd().trimStart();
         const res = await this.api.createUpdateSequence(str, ten, '', note, parseInt(this.seqForm.controls.time.value), this.item);
         if (res.code === 1) {
-          this.cvTen.showSuccess(this.content.title + ' thành công !');
-          this.dialogRef.close({ data: true });
+           this.cvTen.showSuccess(this.items === ''? 'Thêm mới thành công!' : 'cập nhật thành công !');
+          this.modalseq = false;
+           this.dataFromListPreset.emit(res.data);
         }
       }
       catch (err) {

@@ -20,7 +20,7 @@ export class CamStatusManagerService {
 
   startSocket(token) {
     let self = this;
-    console.log(this.appConfigServ.cameraStatusWsEndpoint)
+    // console.log(this.appConfigServ.cameraStatusWsEndpoint)
     this.appConfigServ.cameraStatusWsEndpoint.forEach(url => {
       setTimeout(() => {
         window.socket_worker.postMessage({
@@ -41,12 +41,12 @@ export class CamStatusManagerService {
     //   })
     // }, 1000);
     window.socket_worker.onmessage = function (event) {
-      console.log('socket msg', event.data)
-      switch (event.data.action) {
+      console.log('socket msg', event)
+      switch (event) {
         case 'response':
-          // console.log('--------------------------------', self.socketSystemInfo)
+           console.log('--------------------------------', event.data)
 
-          if (event.data.data.service == 'CAMERA_STATUS') {
+          if (event.data.data.service == 'SYNC-CAMERA-STATUS') {
             self.socketEventWithNoFilter.next(event.data);
           }
           else if (event.data.data.service == 'SYSTEM') {
@@ -54,7 +54,7 @@ export class CamStatusManagerService {
               ip: event.data.data.key,
               info: event.data.data.value.systemInfo
             })
-
+          }
             // let foundServer = null
             // for (let i = 0; i < this.systemInfo.length; ++i) {
             //   if (this.systemInfo[i].ip == event.data.key) {
@@ -69,7 +69,7 @@ export class CamStatusManagerService {
             //       ip: event.data.key,
             //       info: event.data.value.systemInfo
             //     })
-          }
+          // }
           break;
         case 'close':
           console.log('Socket has been closed');
@@ -88,7 +88,7 @@ export class CamStatusManagerService {
           }
           break;
         case 'connect':
-          console.log('Socket Connected with ID: ' + event.data.data);
+          // console.log('Socket Connected with ID: ' + event.data.data);
           self.socketStatus = 1;
           self.queuingOperation();
           break;

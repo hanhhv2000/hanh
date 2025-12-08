@@ -37,6 +37,7 @@ export class PresetComponent implements OnInit {
   // selected: any = [];
   presetId: any = [];
   loading: boolean = false;
+  openModal: boolean = false;
 
   // options$: Observable<ConfirmOptions>;
 
@@ -46,24 +47,21 @@ export class PresetComponent implements OnInit {
     private toast: ToastrService,
     private ser: ShareDataService,
     private api: ApiService) {
-    // this.options$ = this.dialogService.options$;
   }
-  // constructor() { }
 
   ngOnInit(): void {
-    //this.refresh_userInfor();
-    // this.subscription = this.ser.subscribe("transferStopPreset", () => {
-
-    // });
     this.refreshFavorite();
   }
 
+  open_Modal() {
+    this.openModal = true;
+  }
   async refreshFavorite() {
     this.loading = true;
     this.username = [];
 
     const res = await this.api.getAllFavorites();
-    console.log(res);
+    console.log('preset', res);
     if (res.data !== undefined) {
       for (let i = 0; i < res['data'].length; i++) {
         let tam = new share_layoutConfigCam();
@@ -176,5 +174,7 @@ export class PresetComponent implements OnInit {
   //     this.wizard.next();
   //   });
   // }
-
+closeModal() {
+    this.openModal = false; // đóng modal
+  }
 }

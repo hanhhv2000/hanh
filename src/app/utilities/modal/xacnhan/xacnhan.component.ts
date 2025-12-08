@@ -10,37 +10,41 @@ import { Subscription } from 'rxjs';
 })
 export class XacnhanComponent implements OnInit {
   @Output() msgChanged = new EventEmitter<any>();
+   @Output() dataFromXacNhanXoa = new EventEmitter<any>();
   list = null;
-  // username: any = [];
-  //item: any = [];
-  //name: any;
+  deleteConfirm:boolean=false;
   modalContent: string;
   // subscription: Subscription;
   content: string;
   isRevertAgreement = null
-  constructor(@Inject(CLR_DIALOG_DATA) public data, public dialogRef: ClrDialogRef<XacnhanComponent>) {
-    this.content = (typeof data.content === 'string' || data.content instanceof String) ? data.content : '';
+  constructor() {
+    // this.content = (typeof data.content === 'string' || data.content instanceof String) ? data.content : '';
     // console.log('du lieu xoa', data)
-    if(this.content =='' && data.content.service==null)
-    this.isRevertAgreement = data.content;
+    // if(this.content =='' && data.content.service==null)
+    // this.isRevertAgreement = data.content;
     // console.log('dialog Xóa Content', this.content);
-    this.modalContent = `Xác nhận xóa ${this.content}?`
+    // this.modalContent = `Xác nhận xóa ${this.content}?`
   }
 
   ngOnInit(): void {
 
   }
   open(ev: any) {
-    this.list = 'tttttttttttttttttttt';
-    this.modalContent = 'Chắc chắn xóa ?'
+    // console.log('ev',ev)
+    this.list = ev;
+    this.deleteConfirm = true;
+    this.modalContent = 'Chắc chắn xóa ' + this.list.name + ' ?'
   }
   onDelete() {
     this.msgChanged.emit(true);
     this.list = null;
   }
   setData() {
-    this.dialogRef.close({ data: true });
-    this.list = null;
+     this.dataFromXacNhanXoa.emit(this.list);
+     this.deleteConfirm = false;
+  }
+  onClose(){
+    this.deleteConfirm = false;
   }
 
 }

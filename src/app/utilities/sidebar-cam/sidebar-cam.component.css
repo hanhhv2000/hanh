@@ -42,32 +42,6 @@ ul li {
     width: 4.5rem;
 }
 
-/* .side_cam:hover {
-    display: flex;
-    flex-wrap: nowrap;
-    width: auto;
-    background: #33393d;
-} */
-
-/* .flex-item-left {
-    background-color: transparent;
-    padding-top: 5px;
-    margin-left: 20px;
-    font-size: 10px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    flex: 60%;
-    margin-top: 5px;
-} */
-
-
-/* .flex-item-right {
-    background-color: transparent;
-    margin-left: 0px;
-    width: auto;
-    flex: 20%;
-} */
 
 :host::ng-deep .btn-group {
     outline: none !important;
@@ -88,21 +62,6 @@ ul li {
     background-color: transparent !important;
 }
 
-/* .flex-item-right_ {
-    background-color: transparent;
-    margin-left: 0px;
-    width: auto;
-    flex: 20%;
-} */
-
-/* @media (max-width: 220px) {
-
-    .flex-item-right,
-    .flex-item-right_,
-    .flex-item-left {
-        flex: 100%;
-    }
-} */
 
 .background-highlight {
     background: #737373;
@@ -189,4 +148,7 @@ span {
 
 .service-block.status-on button:hover {
     background-color: #696b47;
+}
+.pointer {
+  cursor: pointer;
 }

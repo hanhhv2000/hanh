@@ -118,7 +118,8 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   private defaultRefreshPlayerTime = 3600;
   listOfSVG: string[];
   isPlayback265 = false;
-  srcType = 'video/mp4'
+  srcType = 'video/mp4'//"application/vnd.apple.mpegurl";;
+  isVideoVisible = true;
   //PLAYER WRAPPER
   timeoutForReDrawing = null
   //Wrapper for motion
@@ -179,7 +180,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     console.log('Player has run over ' + this.defaultRefreshPlayerTime)
     setTimeout(() => {
       this.togglePlay();
-    }, 3000);
+    }, 1000);
   }
   ngOnInit(): void {
     this.setDefaultInput();
@@ -544,14 +545,11 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       cursor: pointer;
     }
     .${this.config.videoID}-ptz-controls-right-top>img {      
-      
       height: 20px;  
       margin-right: 20px;
       cursor: pointer;
-
-     }
+    }
      .${this.config.videoID}-ptz-controls-right-top>img:active {      
-      
       height: 20px;  
       margin-right: 20px;
       cursor: pointer;
@@ -774,7 +772,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       this.panzoom.zoomOut()
   }
   resetZoom() {
-    // console.log('reset zoom')
     try {
       this.panzoom.reset();
     } catch (error) {
@@ -943,7 +940,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       let randomNumber = Math.floor(Math.random() * 5) + 1;
       setTimeout(() => {
         this.togglePlay();
-      }, randomNumber * 1000);
+      }, randomNumber * 300);
     }
     // console.log(this.arrSub)
     // this.lenArrSub = this.arrSub.length - 1;
@@ -1096,7 +1093,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   toggleFullscreen() {
     this.fullscreen ? this.exitFullscreen() : this.launchIntoFullscreen()
     this.fullscreen = !this.fullscreen;
-
     setTimeout(() => {
       console.log('reset')
       this.resetZoom()
@@ -1287,15 +1283,18 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   }
   killPlayer() {
     return new Promise((resolve, reject) => {
-      console.log('Kill player chủ động');
+      console.log('Kill player chủ động',this.html5Video);
       try {
         this.pauseVideo();
-        // this.canvas.dispose();
+        this.html5Video.src ='';
+        // this.html5Video.removeAttribute('src');
+        this.html5Video.load();
+        // this.html5Video.parentNode?.removeChild(this.html5Video);
+        // this.html5Video.remove();
         resolve(true)
       } catch (error) {
         console.log(error);
         reject(false);
-        // resolve(true);
       }
     })
 
@@ -1343,6 +1342,10 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     }
 
   };
+  stopAndRemoveVideo() {
+   this.isVideoVisible = false; // Angular sẽ xoá thẻ video khỏi DOM
+   this.killPlayer();
+}
 
   private createStyle(style: string): void {
     const styleElement = document.createElement('style');
@@ -1520,7 +1523,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     }
   }
   onDownloadVideo() {
-    this.downloadVideo.emit(`${this.config.videoID}`);
+    this.downloadVideo.emit(`${this.config.videoName}`);
   }
   videoFrameUpdate() {
     let tam: any;

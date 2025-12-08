@@ -1,0 +1,128 @@
+[
+  {
+    "name": "Layout Templates",
+    "icon": "folder",
+    "expanded": true,
+    "files": [
+      {
+        "name": "1 + 4 Screens",
+        "icon": "folder",
+        "expanded": false,
+        "files": [
+          { "icon": "calendar", "name": "In The Middle", "style": "mid_1_4", "active": false },
+          { "icon": "calendar", "name": "On The Left", "style": "left_1_4", "active": false },
+          { "icon": "calendar", "name": "On The Right", "style": "right_1_4", "active": false }
+        ]
+      },
+      {
+        "name": "1 + 5 Screens",
+        "icon": "folder",
+        "expanded": false,
+        "files": [
+          { "icon": "calendar", "name": "Bottom Left Corner", "style": "botleft_1_5", "active": false },
+          { "icon": "calendar", "name": "Bottom Right Corner", "style": "botright_1_5", "active": false },
+          { "icon": "calendar", "name": "Top Left Corner", "style": "topleft_1_5", "active": false },
+          { "icon": "calendar", "name": "Top Right Corner", "style": "topright_1_5", "active": false }
+        ]
+      },
+      {
+        "name": "1 + 7 Screens",
+        "icon": "folder",
+        "expanded": false,
+        "files": [
+          { "icon": "calendar", "name": "Bottom Left Corner", "style": "bot_left_conner", "active": false },
+          { "icon": "calendar", "name": "Bottom Right Corner", "style": "bot_right_conner", "active": false },
+          { "icon": "calendar", "name": "Top Left Corner", "style": "top_left_conner", "active": false },
+          { "icon": "calendar", "name": "Top Right Corner", "style": "top_right_conner", "active": false }
+        ]
+      },
+
+      {
+        "name": "1 + 8 Screens",
+        "icon": "folder",
+        "expanded": false,
+        "files": [
+          { "icon": "calendar", "name": "Bottom", "style": "bot_1_8", "active": false },
+          { "icon": "calendar", "name": "Top", "style": "top_1_8", "active": false }
+        ]
+      },
+
+      {
+        "name": "1 + 12 Screens",
+        "icon": "folder",
+        "expanded": false,
+        "files": [
+          { "icon": "calendar", "name": "Bottom Left", "style": "bottom_left_1_12", "active": false },
+          { "icon": "calendar", "name": "Bottom Right", "style": "bottom_right_1_12", "active": false },
+          { "icon": "calendar", "name": "In Center", "style": "center_1_12", "active": false },
+          { "icon": "calendar", "name": "Top Left", "style": "top_left_1_12", "active": false },
+          { "icon": "calendar", "name": "Top Right", "style": "top_right_1_12", "active": false }
+        ]
+      },
+
+      {
+        "name": "1 Column of Screens",
+        "icon": "folder",
+        "expanded": false,
+        "files": [
+          { "icon": "calendar", "name": "2 Screens", "style": "2_Screens_Col", "active": false },
+          { "icon": "calendar", "name": "3 Screens", "style": "3_Screens_Col", "active": false },
+          { "icon": "calendar", "name": "4 Screens", "style": "4_Screens_Col", "active": false },
+          { "icon": "calendar", "name": "5 Screens", "style": "5_Screens_Col", "active": false },
+          { "icon": "calendar", "name": "6 Screens", "style": "6_Screens_Col", "active": false },
+          { "icon": "calendar", "name": "7 Screens", "style": "7_Screens_Col", "active": false }
+        ]
+      },
+
+      {
+        "name": "1 Row of Screens",
+        "icon": "folder",
+        "expanded": false,
+        "files": [
+          { "icon": "calendar", "name": "2 Screens", "style": "2_Screens_Row", "active": false },
+          { "icon": "calendar", "name": "3 Screens", "style": "3_Screens_Row", "active": false },
+          { "icon": "calendar", "name": "4 Screens", "style": "4_Screens_Row", "active": false },
+          { "icon": "calendar", "name": "5 Screens", "style": "5_Screens_Row", "active": false },
+          { "icon": "calendar", "name": "6 Screens", "style": "6_Screens_Row", "active": false },
+          { "icon": "calendar", "name": "7 Screens", "style": "7_Screens_Row", "active": false },
+          { "icon": "calendar", "name": "8 Screens", "style": "8_Screens_Row", "active": false },
+          { "icon": "calendar", "name": "9 Screens", "style": "9_Screens_Row", "active": false },
+          { "icon": "calendar", "name": "10 Screens", "style": "10_Screens_Row", "active": false }
+        ]
+      },
+
+      {
+        "name": "2 + 8 Screens",
+        "icon": "folder",
+        "expanded": false,
+        "files": [
+          { "icon": "calendar", "name": "Bottom", "style": "Bottom_2_8", "active": false },
+          { "icon": "calendar", "name": "Left", "style": "Left_2_8", "active": false },
+          { "icon": "calendar", "name": "Right", "style": "Right_2_8", "active": false },
+          { "icon": "calendar", "name": "Top", "style": "Top_2_8", "active": false }
+        ]
+      },
+
+      {
+        "name": "Equal size screens",
+        "icon": "folder",
+        "expanded": false,
+        "files": [
+          { "icon": "calendar", "name": "1 Sreen", "style": "1_Screen", "active": false },
+          { "icon": "calendar", "name": "2 x 2 Screens", "style": "2_2_Screens", "active": false },
+          { "icon": "calendar", "name": "3 x 3 Screens", "style": "3_3_Screens", "active": false },
+          { "icon": "calendar", "name": "3 x 4 Screens", "style": "3_4_Screens", "active": false },
+          { "icon": "calendar", "name": "4 x 3 Screens", "style": "4_3_Screens", "active": false },
+          { "icon": "calendar", "name": "4 x 4 Screens", "style": "4_4_Screens", "active": false },
+          { "icon": "calendar", "name": "4 x 6 Screens", "style": "4_6_Screens", "active": false },
+          { "icon": "calendar", "name": "5 x 5 Screens", "style": "5_5_Screens", "active": false },
+          { "icon": "calendar", "name": "6 x 4 Screens", "style": "6_4_Screens", "active": false },
+          { "icon": "calendar", "name": "6 x 6 Screens", "style": "6_6_Screens", "active": false },
+          { "icon": "calendar", "name": "6 x 8 Screens", "style": "6_8_Screens", "active": false },
+          { "icon": "calendar", "name": "6 x 9 Screens", "style": "6_9_Screens", "active": false },
+          { "icon": "calendar", "name": "7 x 7 Screens", "style": "7_7_Screens", "active": false }
+        ]
+      }
+    ]
+  }
+]

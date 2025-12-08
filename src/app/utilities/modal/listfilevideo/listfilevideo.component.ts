@@ -1,8 +1,10 @@
 import { Component, ElementRef, Inject, OnInit, QueryList, ViewChildren } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { PlaybackComponent } from 'app/pages/dashboard/playback/playback.component';
 import { ShareDataService } from 'app/pages/share-data.service';
 import { ApiService } from 'app/services/api.service';
 import { CLR_DIALOG_DATA, ClrDialogRef } from 'clr-dialog';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-listfilevideo',
@@ -18,8 +20,8 @@ export class ListfilevideoComponent implements OnInit {
   content: any;
   FileCamList: any;
   hourAdd_: number = 0;
-  currentDatePick: string = '2024-07-29';
-  currentTimePick: string = '13:00';
+  // currentDatePick: string = '2024-07-29';
+  // currentTimePick: string = '13:00';
   singleSelected: any;
   time: string = '';
   date: string = '';
@@ -30,10 +32,13 @@ export class ListfilevideoComponent implements OnInit {
   curr_Date_End: string = '';
   curr_Time_End: string = '';
   box: any;
+  subscription:Subscription[]=[];
+  camGrid : any =[];
+  khungHinh : number =1;
 
 
   constructor(@Inject(CLR_DIALOG_DATA) public data, private ser: ShareDataService, private fb: FormBuilder,
-    private apivideolist: ApiService, public dialogRef: ClrDialogRef<ListfilevideoComponent>) {
+    private apivideolist: ApiService, public dialogRef: ClrDialogRef<PlaybackComponent>) {
     this.content = data.content;
     this.fileForm = this.fb.group({
       donviCha: ['', [
@@ -55,6 +60,8 @@ export class ListfilevideoComponent implements OnInit {
     this.timeEnd = hourEnd + ':' + min;
     this.dateEnd = y + '-' + mon + '-' + da;
     console.log('this.content', this.content);
+    this.camGrid =[...this.content[1]];
+    // this.camGrid = this.camGrid.splice(0,1);
   }
   month2digits(month): string {
     return (month < 10 ? '0' : '') + month;
@@ -102,11 +109,17 @@ export class ListfilevideoComponent implements OnInit {
   }
   onClose(el: any) {
     if (this.FileCamList) {
-      let tam = this.content.videoID.split('_');
-      this.dialogRef.close({ data: this.FileCamList, index: tam[1] });
+      // let tam = this.content.videoID.split('_');
+      let tam = this.khungHinh -1;
+      this.dialogRef.close({ data: this.FileCamList, index: tam });
+      // this.dialogRef.close({ data: this.FileCamList, index: tam[1] });
       this.basic = false;
     } else
       this.ser.showInfo('Chưa chọn video');
+  }
+  onChange(e:any){
+    this.khungHinh =e.target.value;
+    console.log(e.target.value);
   }
   setTimeStart(e: any) {
     console.log(e.target.value);
@@ -133,7 +146,8 @@ export class ListfilevideoComponent implements OnInit {
       this.curr_Date_Start = this.date;
     if (this.curr_Time_Start == '')
       this.curr_Time_Start = this.time;
-    this.refreshFileCamList(this.content.videoName, this.curr_Date_End, this.curr_Time_End, this.curr_Date_Start, this.curr_Time_Start);
+    this.refreshFileCamList(this.content[0].cameraId , this.curr_Date_End, this.curr_Time_End, this.curr_Date_Start, this.curr_Time_Start);
+    // this.refreshFileCamList(this.content.videoName, this.curr_Date_End, this.curr_Time_End, this.curr_Date_Start, this.curr_Time_Start);
   }
   ngAfterViewInit() {
     let t: any;
@@ -142,7 +156,16 @@ export class ListfilevideoComponent implements OnInit {
       t = document.getElementsByTagName('clr-modal');
     }, 500);
 
-    console.log('time', t);
+    // console.log('time', t);
+    // this.subscription.push(this.ser.subscribe('getLayoutCamera', d => {
+    //   // console.log(d);
+      
+    //   this.camGrid =[...d];
+    //   console.log('abc',this.camGrid);
+    // }))
+  }
+  ngOnDestroy(): void {
+    this.subscription.forEach(subscription => { subscription.unsubscribe() });
   }
 
 }
