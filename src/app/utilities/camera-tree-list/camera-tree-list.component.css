@@ -290,7 +290,7 @@ select.clr-select {
 }
 
 :host::ng-deep div.clr-treenode-content {
-  padding-left: 10px !important;
+  padding-left: 0px !important;
 }
 
 :host::ng-deep .btn-group {
@@ -326,3 +326,24 @@ div.dropdown-menu {
 :host::ng-deep .dropdown-menu .clr-button-group-menu .clr-popover-content .ng-star-inserted {
   font-size: small;
 }
+.camera-text {
+  display: inline-block;
+  max-width: 150px;       
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+  
+}
+
+.camera-item{
+display: flex;
+  align-items: center;
+  cursor: grab;
+}
+.camera-item:active {
+  cursor: grabbing;
+}
+/* :host ::ng-deep .clr-treenode-content {
+  padding-left: 0px !important;
+} */

@@ -1,11 +1,10 @@
-<clr-modal [clrModalOpen]="true" [clrModalClosable]="false">
+<clr-modal [clrModalOpen]="openModal" [clrModalClosable]="false">
     <div class="modal-title">
         <span class="chu">
             <cds-icon shape="shuffle" size="sm" status="info"></cds-icon>&nbsp;Thông tin Preset
         </span>
     </div>
     <div class="modal-body">
-
         <clr-datagrid [clrDgLoading]="loading" class="datagrid-compact">
             <clr-dg-column [clrDgField]="'Name'">Tên</clr-dg-column>
             <clr-dg-column [clrDgField]="'playerConfig.length'">Số lượng Camera</clr-dg-column>
@@ -24,11 +23,13 @@
         </clr-datagrid>
     </div>
     <div class="modal-footer">
-        <button type="button" class="btn btn-info btn-lg" clrDialogClose>
+        <button type="button" class="btn btn-info btn-sm" (click)="closeModal()">
             <clr-icon shape="times-circle" class="is-info"></clr-icon>&nbsp;Đóng
         </button>
     </div>
 </clr-modal>
+
+
 
 
 <!-- <clr-modal [(clrModalOpen)]="show">

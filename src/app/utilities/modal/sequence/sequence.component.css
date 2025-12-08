@@ -43,3 +43,10 @@ div.modal-header {
 span>cds-icon {
     fill: aliceblue;
 }
+/* .close { display: none; } */
+clr-modal .modal-header .close {
+  display: none !important;
+}
+clr-modal .modal-header {
+  display: none;
+}

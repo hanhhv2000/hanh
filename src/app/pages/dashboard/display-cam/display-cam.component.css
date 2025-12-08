@@ -13,12 +13,28 @@ gridster {
   background-color: #1d1c1c;
 }
 
-gridster-item {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.gridster-item {
+  border: 1px solid rgba(0, 0, 0, 0.1); /* viền nhẹ nhàng */
+  border-radius: 4px;                    /* bo góc mềm mại */
+  box-shadow: 0 0 3px rgba(0,0,0,0.05);  /* shadow nhẹ, cảm giác “nổi” */
+  box-sizing: border-box;
+  transition: all 0.2s ease-in-out;      /* mượt khi resize/move */
+  transform: translateZ(0);              /* bật GPU rendering */
+  backface-visibility: hidden;           /* giảm răng cưa khi drag/resize */
+  background-color: #fff;                /* màu nền slot */
+}
+
+/* Hiệu ứng hover nhẹ */
+.gridster-item:hover {
+  border-color: rgba(0,0,0,0.2);
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+/* Khi drag/resize */
+.gridster-item.dragging,
+.gridster-item.resizing {
+  border-color: rgba(0,0,0,0.25);
+  box-shadow: 0 0 8px rgba(0,0,0,0.15);
 }
 
 .ion-close-round {
@@ -295,7 +311,7 @@ a.tooltip:hover span {
 }
 
 .clock-container {
-  font-size: 20px;
+  font-size: 18px;
   /*line-height:25px;*/
   color: white;
   height: 100%;
@@ -305,11 +321,11 @@ a.tooltip:hover span {
 
 .clock,
 .clock2 {
-  top: 50%;
+  top: 0%;
   background-color: #3c434c;
   width: 50%;
   height: 100%;
-  margin-top: 5px;
+  margin-top: 8px;
   padding: 0px;
 }
 
@@ -317,10 +333,10 @@ a.tooltip:hover span {
 .clock2 div {
   display: inline-block;
   background-color: #b2bdcd;
-  width: 25%;
+  width: 50%;
   height: 100%;
   text-align: center;
-  margin-top: 8px;
+  margin-top: 5px;
 }
 
 .clock2 {
@@ -330,8 +346,9 @@ a.tooltip:hover span {
 .time {
   width: 100% !important;
   border-radius: 50% !important;
-  padding-top: 9px;
+  padding-top: 0px;
   color: #0e161b;
+  cursor: pointer;
 }
 
 clr-radio-wrapper>input[type="radio"] {

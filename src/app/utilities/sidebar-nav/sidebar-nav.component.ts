@@ -50,6 +50,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
   }
   playback() {
     this.subscription.push(this.ser.subscribe('Playback', d => {
+      // console.log('dd',d);
       this.loadLive = d;
       this.preset_ = false;
       this.layout_ = true;
@@ -149,7 +150,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
   refresh_btn() {
     const clrVerticalNav = this.verticalNavChildren.first.nativeElement;
     const tam = clrVerticalNav.getElementsByTagName("BUTTON")[0];
-    console.log('tam', tam);
+    // console.log('tam', tam);
     tam.addEventListener('click', this.on_click.bind(this));
   }
 
@@ -157,7 +158,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     this.ser.transferData('resizeSignal', sig);
   }
   on_click(e: any) {
-    console.log('e', e);
+    // console.log('e', this.prst);
     if (this.prst)
       this.ser.transferData('resizeSignalLive', true);
     else
@@ -169,12 +170,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     let node = document.getElementsByClassName('navbar')[0];
     let nod = document.getElementsByClassName('preset')[0];
 
-    // let treenode = document.getElementsByClassName(e.target.className);
-    // this.type = treenode[0].getAttribute('aria-expanded');
-    //  console.log(this.type);
-    // if (this.type === 'true') {
-    //tam.className = 'myClass';
-    if (nod.classList.contains('preset')) {
+      if (nod.classList.contains('preset')) {
       nod.classList.remove('preset');
       nod.classList.add('navbar');
       this.trans_sig_button(true);
@@ -190,11 +186,8 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
         node.classList.remove('navbar');
         node.classList.add('preset');
       }
-      // node.removeAttribute('navbar');
+       }
     }
-    //  this.change_node();
-
-  }
   ngOnDestroy() {
     if (this.subscription) {
       this.subscription.forEach(subscription => { subscription.unsubscribe() });

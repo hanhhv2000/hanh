@@ -1,18 +1,16 @@
-<header class="header-7">
+<header class="header-5">
   <div class="branding">
     <a routerLink="/dashboard/display-cam" class="nav-link">
-      <img src="./../../../assets/imgs/Neon.png" alt="My Happy SVG"
-        style="display: block; margin: auto; height: 85%;" />
-
+      <img src="./../../../assets/imgs/Neon.png" alt="My Happy SVG" style="display: block;  height: 55%;" />
+      <span class="chu"> &nbsp;Hệ thống quản lý video-camera thông minh
+      </span>
     </a>
   </div>
   <div class="header-nav">
-    <!-- <cds-icon shape="atom" size="xs" solid direction="left"></cds-icon> -->
-    <a *ngIf="general.checkIfHasMenuAccess('/dashboard/display-cam')" routerLink="/dashboard/display-cam"
+    <!-- <a *ngIf="general.checkIfHasMenuAccess('/dashboard/display-cam')" routerLink="/dashboard/display-cam"
       class="nav-link nav-text" routerLinkActive="active">
       <clr-icon shape="tablet" class="is-solid" style="color: #3ef456;"></clr-icon>
-      <!-- <clr-icon shape="tablet" class="is-solid is-warning" *ngIf="!active"></clr-icon> -->
-      <span style="float:right ; margin-left: 15px;">
+         <span style="float:right ; margin-left: 15px;">
         Trực tiếp
       </span>
     </a>
@@ -25,7 +23,7 @@
     </a>
     <a *ngIf="general.checkIfHasMenuAccess('/dashboard/cut-pictures')" routerLink="/dashboard/cut-pictures"
       class="nav-link nav-text" routerLinkActive="active">
-      <!-- <clr-icon shape="asterisk" class="is-solid" style="color: #3ef456;"></clr-icon> -->
+      
       <clr-icon shape="video-gallery" class="is-solid" style="color: #3ef456;"></clr-icon>
       <span style="float:right ; margin-left: 15px;">&nbsp;&nbsp;
         Tạo nhiều video
@@ -45,35 +43,60 @@
         Quản trị
       </span>
     </a>
-    <!-- <a href="http://10.70.39.41:81/app/dashboard&10_70_123_6" target="_blank" class="nav-link nav-text" routerLinkActive="active" >
+    <a href="http://10.70.39.41:81" class="nav-link nav-text" routerLinkActive="active">
       <clr-icon shape="film-strip" class="is-solid" style="color: #3ef456;"></clr-icon>
-        <span style="float:right ; margin-left: 15px;">
-          Tầm Xa
-        </span>
-    
-    </a> -->
-
-    <a  class="nav-link nav-text" routerLinkActive="active" (click)="handleTamXa()">
-      <clr-icon shape="film-strip" class="is-solid" style="color: #3ef456;"></clr-icon>
-        <span style="float:right ; margin-left: 15px;">
-          Tầm Xa
-        </span>
-    </a>
-    <!-- <a routerLink="/dashboard/playvideo" class="nav-link nav-text" routerLinkActive="active">
-      <clr-icon shape="administrator" class="is-solid" style="color: #3ef456;"></clr-icon>
       <span style="float:right ; margin-left: 15px;">
-        Video
+        Tầm Xa
       </span>
     </a> -->
 
   </div>
   <div #resizeBtn class="header-actions">
-    <div class="btn-group btn-icon">
-      <button class="btn" (click)="onResize();" title="Phóng lớn">
-        <clr-icon shape="resize" class="is-solid"></clr-icon>
+    <clr-dropdown [clrCloseMenuOnItemClick]="clrCloseMenuOnItemClick">
+      <button class="nav-icon-text" clrDropdownTrigger><clr-icon shape="vmw-app" class="is-solid"></clr-icon>
+        &nbsp;{{titleOption}}
+        <cds-icon shape="angle" direction="down"></cds-icon>
       </button>
-
-    </div>
+      <clr-dropdown-menu clrPosition="bottom-left" *clrIfOpen="Open">
+        <clr-dropdown>
+          <button clrDropdownTrigger><clr-icon shape="container-volume" class="is-solid"></clr-icon>&nbsp;Khai
+            Thác</button>
+          <clr-dropdown-menu clrPosition="left-top">
+            <button clrDropdownItem (click)="play()" *ngIf="general.checkIfHasMenuAccess('/dashboard/display-cam')">
+              <clr-icon shape="video-camera" class="is-solid"></clr-icon>
+              Trực tiếp
+            </button>
+            <div class="dropdown-divider" role="separator" aria-hidden="true"></div>
+            <!-- <clr-dropdown> -->
+            <button clrDropdownItem (click)="playBack();"
+              *ngIf="general.checkIfHasMenuAccess('/dashboard/playback')"><clr-icon shape="replay-all"
+                class="is-solid"></clr-icon>&nbsp;Xem lại</button>
+            <div class="dropdown-divider" role="separator" aria-hidden="true"></div>
+            <!-- <clr-dropdown-menu clrPosition="left-top"> -->
+            <button clrDropdownItem (click)="taoNhieuVideo();"
+              *ngIf="general.checkIfHasMenuAccess('/dashboard/cut-pictures')"><clr-icon shape="video-gallery"
+                class="is-solid"></clr-icon>&nbsp;Tạo nhiều video</button>
+            <div class="dropdown-divider" role="separator" aria-hidden="true"></div>
+            <!-- </clr-dropdown-menu> -->
+            <button clrDropdownItem (click)="banDo();"
+              *ngIf="general.checkIfHasMenuAccess('/dashboard/bando')"><clr-icon shape="world"
+                class="is-solid"></clr-icon>&nbsp;Bản
+              đồ</button>
+            <!-- </clr-dropdown> -->
+          </clr-dropdown-menu>
+        </clr-dropdown>
+        <div class="dropdown-divider" role="separator" aria-hidden="true"></div>
+        <clr-dropdown clrCloseMenuOnItemClick="false">
+          <button clrDropdownItem (click)="quanTri();"
+            *ngIf="general.checkIfHasMenuAccess('/dashboard/quantri/donvi')"><clr-icon shape="administrator"
+              class="is-solid"></clr-icon>&nbsp;Quản trị</button>
+        </clr-dropdown>
+        <div class="dropdown-divider" role="separator" aria-hidden="true"></div>
+        <button clrDropdownItem (click)="onResize();" title="Phóng lớn"><clr-icon shape="resize" class="is-solid"
+            size="16"></clr-icon>&nbsp;{{titleBtn}}</button>
+      </clr-dropdown-menu>
+    </clr-dropdown>
+    <clr-icon shape="minus" style="transform: rotate(90deg);width: 36px; height: 36px;opacity: 0.4;"></clr-icon>
     <clr-dropdown>
       <button class="nav-icon-text" clrDropdownTrigger aria-label="toggle user menu">
         <clr-icon shape="user" size="24"></clr-icon>

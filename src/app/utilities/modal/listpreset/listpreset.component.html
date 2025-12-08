@@ -54,11 +54,12 @@
     </cds-modal-actions>
 </cds-modal> -->
 
-<clr-modal [clrModalOpen]="modalseq" [clrModalSize]="'lg'">
+<clr-modal [clrModalOpen]="modalseq" [clrModalSize]="'lg'" [clrModalClosable]="false">
     <div class="modal-title">
         <span class="chu">
             <cds-icon shape="{{shapeTitle}}" size="sm" status="info"></cds-icon>&nbsp;{{title}}
         </span>
+        <button class="close" (click)="onClose()">&times;</button>
     </div>
     <div class="modal-body">
         <form class="clr-form" [formGroup]="seqForm">
@@ -99,7 +100,7 @@
         <app-childlistpreset (messageChanged)="onMessageChange($event)" [item]="items"></app-childlistpreset>
     </div>
     <div class="modal-footer">
-        <button id="edit" class="btn btn-info btn-sm" clrDialogClose>
+        <button id="edit" class="btn btn-info btn-sm" (click)="onClose();">
             <clr-icon shape="vmw-app"></clr-icon>
             Bỏ qua
         </button>

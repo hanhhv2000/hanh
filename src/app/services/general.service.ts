@@ -31,13 +31,13 @@ export class GeneralService {
   }
 
   checkIfHasMenuAccess(path) {
-    let menuList = this.auth.userRoles.filter(e => e.assetType == 'menu');
-    // console.log('menu', menuList);
-    let check = false;
-    menuList.forEach(menu => {
-      if (menu.api === path)
-        check = true;
-    });
+    // let menuList = this.auth.userRoles.filter(e => e.assetType == 'menu');
+    // // console.log('menu', menuList);
+    // let check = false;
+    // menuList.forEach(menu => {
+    //   if (menu.api === path)
+    //     check = true;
+    // });
     // console.log('Quyền Menu: ' + path + " " + check)
     // return check;
     return true

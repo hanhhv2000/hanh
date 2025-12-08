@@ -5,6 +5,8 @@ import { Config_Cam, ShareData, share_layoutConfigCam, spiner_sig, userInformati
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 import { AuthService } from 'src/app/services/auth.service';
+import layoutData from 'src/assets/layout-tree.json';
+import detailLayoutData from 'src/assets/detail-layout.json';
 
 @Component({
   selector: 'app-sidebar',
@@ -41,28 +43,40 @@ export class SidebarComponent implements OnInit {
     service: 'hls',      //hls
     isPTZ: false
   }
-
   camConfig: any = [];
-
   constructor(private ser: ShareDataService, private api: ApiService, private toast: ToastrService,
-    private shared: ShareDataService, private auth: AuthService) { }
+    private shared: ShareDataService, private auth: AuthService) {
+       console.log("CONSTRUCTOR CALLED");
+     }
   ShareData: share_layoutConfigCam;
   subscription: Subscription;
   style: string = '';
   async ngOnInit() {
-    this.refreshLayout();
+     console.log("ngOnInit CALLED");
+     setTimeout(() => {
+        // this.refreshLayout();
+        this.camList = layoutData;
+         console.log('res',this.camList);
+        this.dashboardList = detailLayoutData;
+     }, 400);
+  
+      // this.camList = layoutData;
+     
     // this.refreshConfig();
     // this.refreshCam();
-    this.subscription = this.ser.currentDetail.subscribe(message => this.ShareData = message);
+    // this.subscription = this.ser.currentDetail.subscribe(message => this.ShareData = message);
   }
   public async refreshLayout() {
+     console.log("refreshLayout START");
     try {
       const res = await this.api.getAllMeta();
       if (res.code == 1 && res.data.length > 0) {
-        this.camList = JSON.parse(res.data[1].metaValue);
-        this.dashboardList = JSON.parse(res.data[0].metaValue);
+        // this.camList = JSON.parse(res.data[1].metaValue);
+        this.dashboardList =  JSON.parse(res.data[0].metaValue);
         this.trans_sig_pin(true);
       }
+      console.log('data',res.data);
+      console.log('dashboard',this.dashboardList);
     }
     catch (err) {
       this.toast.error('Lỗi load data: ' + err, 'Lỗi', {
@@ -133,6 +147,7 @@ export class SidebarComponent implements OnInit {
     }
   }
   openFile(ten: string, fileName: string, ele) {
+    console.log('ten', ten, fileName);
     //Chọn play một sample layout mới, xóa current preset nếu có
     this.ser.currentPlayingPreset = null
     let new_data = new share_layoutConfigCam();

@@ -4,12 +4,15 @@ import { share_layoutConfigCam, spiner_sig, userInformation } from 'src/app/page
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 import { Subscription } from 'rxjs';
-import { ConfirmModalComponent } from '../confirm-modal/confirm-modal.component';
+// import { ConfirmModalComponent } from '../confirm-modal/confirm-modal.component';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from 'src/app/services/auth.service';
-import { XacnhanComponent } from '../modal/xacnhan/xacnhan.component';
-import { ClrDialogService } from 'clr-dialog';
+// import { XacnhanComponent } from '../modal/xacnhan/xacnhan.component';
+// import { ClrDialogService } from 'clr-dialog';
 import { PresetAppComponent } from '../modal/preset-app/preset-app.component';
+import { SequenceComponent } from '../modal/sequence/sequence.component';
+import { SequenceAppComponent } from '../modal/sequence-app/sequence-app.component';
+import { PresetComponent } from '../modal/preset/preset.component';
 
 declare var window: any;
 @Component({
@@ -19,10 +22,14 @@ declare var window: any;
 })
 export class SidebarCamComponent implements OnInit {
   @Input() height: number;
-  @ViewChild('confirmModal') modal: ConfirmModalComponent;
-  @ViewChild(XacnhanComponent) modalconfirm: XacnhanComponent;
-  @ViewChild(ConfirmComponent) modalUpdate: ConfirmComponent;
-  @ViewChildren('grdCam', { read: ElementRef }) grdCam!: QueryList<ElementRef>;
+  // @ViewChild('confirmModal') modal: ConfirmModalComponent;
+  // @ViewChild(XacnhanComponent) modalconfirm: XacnhanComponent;
+  // @ViewChild(ConfirmComponent) modalUpdate: ConfirmComponent;
+  // @ViewChildren('grdCam', { read: ElementRef }) grdCam!: QueryList<ElementRef>;
+  @ViewChild('presetModal') presetModal!: PresetAppComponent;
+  @ViewChild('presetModalList') presetModalList!: PresetComponent;
+  @ViewChild('sequence') sequence!: SequenceComponent;
+   @ViewChild('sequenceAppRun') sequenceAppRun!: SequenceAppComponent;
   username: any = [];
   layout: any = [];
   tenLayout: string = '';
@@ -31,32 +38,75 @@ export class SidebarCamComponent implements OnInit {
   dialogResult: string;
   box: any;
   root: any = [];
+  lst: any = [];
+  isModalOpen = false;
+
+  title = '';
+  shapeTitle = '';
+
+  presetData: any = {};
+  rootDirectory: any[] = [
+    {
+      name: "Quản lý Preset",
+      icon: "folder",
+      expanded: false,
+      files: [
+        {
+          icon: "calendar",
+          name: "Thêm Preset",
+          active: false
+        },
+        {
+          icon: "line-chart",
+          name: "Thông tin Preset",
+          active: false
+        },
+      ]
+    },
+    {
+      name: "Quản lý Sequence",
+      icon: "folder",
+      expanded: false,
+      files: [
+        {
+          icon: "line-chart",
+          name: "Thông tin Sequence",
+          active: false
+        },
+        {
+          icon: "dashboard",
+          name: "Thực hiện Sequence",
+          active: false
+        },
+      ]
+    },
+
+  ];
 
   //th: spiner_sig;
   constructor(private api: ApiService, private ser: ShareDataService,
     private toast: ToastrService,
-    private auth: AuthService,
-    private _clrDialogService: ClrDialogService) { }
+    private auth: AuthService) { }
   ngOnInit(): void {
     this.refreshFavorite();
   }
-  openDialog(t: any, s: string) {
-    const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
-    dialogRef.afterClosed().subscribe(result => {
-      this.dialogResult = result.data;
-      console.log('KQ', this.dialogResult)
-      if (this.dialogResult) {
-        switch (t) {
-          case XacnhanComponent:
-            this.del_record(this.tenLayout);
-            break;
-          case PresetAppComponent:
-            this.ser.transferData('UpdateFavoriteLayout', this.dialogResult);
-            break;
-        }
-      }
-    });
-  }
+  // openDialog(t: any, s: string) {
+  //   const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
+  //   dialogRef.afterClosed().subscribe(result => {
+  //     this.dialogResult = result.data;
+  //     console.log('KQ', this.dialogResult)
+  //     if (this.dialogResult) {
+  //       switch (t) {
+  //         case XacnhanComponent:
+  //           this.del_record(this.tenLayout);
+  //           break;
+  //         case PresetAppComponent:
+  //           this.ser.transferData('UpdateFavoriteLayout', this.dialogResult);
+  //           break;
+  //       }
+  //     }
+  //   });
+  // }
   ngAfterViewInit() {
     this.subscription.push(this.ser.subscribe('UpdateFavoriteLayoutComplete', data => {
       if (data) {
@@ -68,7 +118,7 @@ export class SidebarCamComponent implements OnInit {
   }
   async refreshFavorite() {
     // this.username = [];
-    this.root = [];
+    // this.root = [];
     try {
       const res = await this.api.getAllFavorites();
       if (res.code === 1) {
@@ -85,19 +135,27 @@ export class SidebarCamComponent implements OnInit {
           this.username.push(tam);
         })
         this.username.sort((a, b) => (a.Name.toUpperCase() > b.Name.toUpperCase()) ? 1 : ((b.Name.toUpperCase() > a.Name.toUpperCase()) ? -1 : 0));
-        this.root = [
-          {
-            name: "Danh sách favorite Preset",
-            expanded: true,
-            icon: 'folder',
-            files: this.username
+        let presetDir = this.rootDirectory.find(dir => dir.name === "Quản lý Preset");
+        if (presetDir) {
+          if (!presetDir.files) presetDir.files = [];
+          const existing = presetDir.files.find(f => f.name === "Danh sách Preset");
+          if (existing) {
+            existing.files = this.username;
+          } else {
+            presetDir.files.push({
+              name: "Danh sách Preset",
+              expanded: true,
+              icon: 'folder',
+              files: this.username
+            });
           }
-        ]
+        }
       }
+
     } catch (err) {
-      this.ser.showError('Lỗi load data')
+      this.ser.showWarn('Lỗi load data')
     }
-    console.log('root', this.root)
+
   }
   checkisJson(str): boolean {
     let kq = true;
@@ -167,6 +225,7 @@ export class SidebarCamComponent implements OnInit {
     if (e.detail > 1) e.preventDefault();
   }
   ListOnHover(e, Id) {
+    // console.log('ListOnHover', e, Id);
     let c = document.getElementById('ng_' + Id);
     c.style.visibility = 'visible';
     const btnGrp = document.getElementsByTagName('CLR-BUTTON-GROUP');
@@ -185,15 +244,16 @@ export class SidebarCamComponent implements OnInit {
     let c = document.getElementById('ng_' + Id);
     c.style.visibility = 'hidden';
   }
-
   updateLayout(ev: any) {
     console.log('ev', ev)
     ev['title'] = 'Cập nhật preset';
-    ev['shapeTitle'] = 'wrench'
-    this.openDialog(PresetAppComponent, ev);
+    ev['shapeTitle'] = 'wrench';
+    this.presetModal.openModal(ev['title'], ev);
+    // this.openDialog(PresetAppComponent, ev);
+
   }
   deletelayout(s: string) {
-    this.openDialog(XacnhanComponent, 'favorite layout : ' + s);
+    // this.openDialog(XacnhanComponent, 'favorite layout : ' + s);
     this.tenLayout = s;
   }
 
@@ -280,11 +340,52 @@ export class SidebarCamComponent implements OnInit {
     this.ser.CloseApp(file);
   }
   nodeExpandedChange(e, direct) {
-    // console.log(e, direct)
     if (e) {
       direct.icon = 'folder-open';
     } else
       direct.icon = 'folder';
+  }
+  nodeExpandedChange_(e, direct) {
+    if (e) {
+      direct.icon = 'folder-open';
+    } else
+      direct.icon = 'folder';
+  }
+  openFilePreset(directoryName: any, file: any) {
+    console.log('file', file)
+    this.rootDirectory.forEach(r => {
+      r.files.forEach(d => {
+        d.active = false;
+      })
+    })
+    file.active = true;
+    switch (file.name) {
+      case 'Thêm Preset':
+        this.lst = new share_layoutConfigCam();
+        let tam = {
+          Id: '',
+          Name: '',
+          dashboard: [],
+          playerConfig: [],
+          title: 'Thêm preset',
+          shapeTitle: 'plus-circle',
+        }
+        this.presetModal.openModal(tam.title, tam);
+        break;
+
+      case 'Thông tin Preset':
+        this.presetModalList.open_Modal();
+        break;
+      case 'Thông tin Sequence':
+        this.sequence.showModalSequence();
+        break;
+      case 'Thực hiện Sequence':
+        this.sequenceAppRun.open();
+        //   this.openDialog(SequenceAppComponent, 'abc');
+        break;
+
+    }
+
   }
 
 }

@@ -1,16 +1,16 @@
-<div class="tree-wrapper" [ngStyle]="{ 'height.px': height }">
+<!-- <div class="tree-wrapper" [ngStyle]="{ 'height.px': height }">
   <clr-tree>
     <clr-tree-node *ngFor="let group of cameraGroups" [(clrExpanded)]="group.expanded"
-      (clrExpandedChange)="nodeExpandedChange($event, group.orgId)" (click)="onNodeClick($event, group.orgId)">
+      (clrExpandedChange)="nodeExpandedChange($event, group)" (click)="onNodeClick($event, group)">
       <clr-icon shape="folder" class="is-solid is-warning" *ngIf="!group.expanded"></clr-icon>
       <clr-icon shape="folder-open" class="is-solid is-warning" *ngIf="group.expanded"></clr-icon>
-      <div>{{ group.orgId }}</div>
-      <clr-tree-node (dblclick)="ondblClick(camera)" *ngFor="let camera of group.cameras" [attr.draggable]="eventDragg"
+      <div>{{ group.label }}</div>
+      <clr-tree-node (dblclick)="ondblClick(camera)" *ngFor="let camera of group.camera" [attr.draggable]="eventDragg"
         [ngStyle]="{cursor:getClassCamera(camera)}" (dragstart)="onDrag($event, camera)" [clrDisabled]="eventDisable">
-        <clr-icon shape="star" size="10" class="is-solid" [ngStyle]="{ color: onChange(camera.cameraId) }"></clr-icon>
+        <clr-icon shape="star" size="10" class="is-solid" [ngStyle]="{ color: onChange(camera.id) }"></clr-icon>
         <clr-icon shape="video-camera" [ngClass]="getHlsColorClass(camera)"></clr-icon>
-        <div class="camera-name" [title]="camera.cameraId">
-          {{ camera.cameraId }}
+        <div class="camera-name" [title]="camera.id">
+          {{ camera.id }}
         </div>
         <div class="status-wrapper">
           <div class="status-indicator" [ngClass]="getServiceColorClass(camera, 'file')" title="FILE"></div>
@@ -36,11 +36,104 @@
                 camera
                 trùng camera
               </clr-button>
-
+               <clr-button class="btn" [clrInMenu]="true" (click)="getListFileVideo(camera)" >
+                <clr-icon [attr.shape]="iconDuplicate" [ngClass]="getFileColorClass(camera)"></clr-icon>&nbsp;Lấy DS Video 
+               </clr-button> 
             </clr-button-group>
           </div>
         </div>
       </clr-tree-node>
+    </clr-tree-node>
+  </clr-tree>
+</div> -->
+<!-- <div class="tree-wrapper" [ngStyle]="{'height.px': height }">
+  <clr-tree>
+    <ng-container *ngFor="let node of cameraGroups">
+      <ng-container *ngTemplateOutlet="recursiveTree; context:{$implicit: node}"></ng-container>
+    </ng-container>
+  </clr-tree>
+
+
+  <ng-template #recursiveTree let-node>
+    <clr-tree-node [(clrExpanded)]="node.expanded"
+                   (clrExpandedChange)="nodeExpandedChange($event, node)"
+                   (click)="onNodeClick($event, node)">
+
+
+      <ng-container *ngIf="node.nodeType !== 'camera'">
+        <clr-icon shape="folder" class="is-solid is-warning" *ngIf="!node.expanded"></clr-icon>
+        <clr-icon shape="folder-open" class="is-solid is-warning" *ngIf="node.expanded"></clr-icon>
+        <div>{{node.label}}</div>
+      </ng-container>
+
+  
+      <ng-container *ngIf="node.nodeType === 'camera'">
+        <clr-icon shape="star" size="10" class="is-solid" >
+        </clr-icon>
+        <clr-icon shape="video-camera"></clr-icon>
+        <div class="camera-name" [title]="node.camera.id">
+          {{ node.camera?.label || node.label}}
+        </div>
+
+        <div class="status-wrapper">
+           <div class="status-indicator" [ngClass]="getServiceColorClass(node.camera, 'file')" title="FILE"></div>
+          <div class="status-indicator" [ngClass]="getServiceColorClass(node.camera, 'hls')" title="HLS"></div>
+          <div class="status-indicator" [ngClass]="getServiceColorClass(node.camera, 'rtmp')" title="RTMP"></div> 
+       <div class="more-button">
+            <clr-button-group [clrMenuPosition]="'bottom-right'" class="btn-icon">
+
+              <clr-button class="btn" [clrInMenu]="true" (click)="showCameraModal(node.camera)">
+                <cds-icon shape="note" status="info"></cds-icon> Chọn luồng
+              </clr-button>
+
+              <clr-button class="btn" [clrInMenu]="true" (click)="onResetStream(node.camera)">
+                <cds-icon shape="replay-one" status="warning"></cds-icon> Kích hoạt
+              </clr-button>
+
+              <clr-button class="btn" [clrInMenu]="true" (click)="onStopStream(node.camera)">
+                <cds-icon shape="window-close" status="warning"></cds-icon> Ngừng kích hoạt
+              </clr-button>
+
+              <clr-button *ngIf="duplicated" class="btn" [clrInMenu]="true" (click)="onGetDouble(node.camera)">
+                <clr-icon [attr.shape]="iconDuplicate" [ngClass]="getFileColorClass(node.camera)"></clr-icon> Chọn trùng
+              </clr-button>
+            </clr-button-group>
+          </div> 
+        </div>
+      </ng-container>
+
+      <ng-container *ngIf="node.children?.length">
+        <ng-container
+          *ngFor="let child of node.children"
+          [ngTemplateOutlet]="recursiveTree"
+          [ngTemplateOutletContext]="{ $implicit: child }">
+        </ng-container>
+      </ng-container>
+    </clr-tree-node>
+  </ng-template>
+
+</div> -->
+<div class="tree-wrapper" [ngStyle]="{'height.px': height }">
+  <clr-tree>
+    <clr-tree-node *clrRecursiveFor="let node of cameraGroups; getChildren: getChildren" [(clrExpanded)]="node.expanded"
+      (clrExpandedChange)="nodeExpandedChange($event, node)" (click)="onNodeClick($event, node)">
+      <ng-container *ngIf="node.nodeType !== 'func'">
+      <ng-container *ngIf="node.nodeType == 'area'">
+        <clr-icon shape="folder" class="is-solid is-warning" *ngIf="!node.expanded"></clr-icon>
+        <clr-icon shape="folder-open" class="is-solid is-warning" *ngIf="node.expanded"></clr-icon>
+        {{ node.label }}
+      </ng-container>
+      <ng-container *ngIf="node.nodeType === 'camera'">
+        <div class="camera-item" draggable="true" (dragstart)="onDragStart($event, node.camera)"
+          (dragend)="onDragEnd($event)">
+          <clr-icon shape="video-camera" [ngClass]="getHlsColorClass(node.camera)"></clr-icon>
+          <span class="camera-text" [title]="node.camera.label">
+            {{ node.camera.label }}
+          </span>
+        </div>
+      </ng-container>
+      </ng-container>
+
     </clr-tree-node>
   </clr-tree>
 </div>

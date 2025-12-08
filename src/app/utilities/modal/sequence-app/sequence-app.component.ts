@@ -20,27 +20,20 @@ export class SequenceAppComponent implements OnInit {
   sequenceName: string;
   content: string;
   Signal: string;
-  constructor(private api: ApiService, private loaddata: ShareDataService,
-    private toast: ToastrService,
-    @Inject(CLR_DIALOG_DATA) public data,
-    public dialogRef: ClrDialogRef<SequenceAppComponent>) {
-    this.content = data.content;
-    // if (this.content) {
-    //   this.getdata();
-    // }
+  seqApp:boolean = false;
+  constructor(private api: ApiService, private loaddata: ShareDataService ) {   
   }
 
   ngOnInit(): void {
-    this.refreshFavorite();
+    
   }
   open() {
-    this.seq = 't';
-
+    this.seqApp = true;
+    this.refreshFavorite();
   }
   async refreshFavorite() {
     this.preset = [];
     const res = await this.api.getAllFavorites();
-    // console.log(res);
     if (res.code === 1) {
       for (let i = 0; i < res['data'].length; i++) {
         let tam = new share_layoutConfigCam();
@@ -52,10 +45,7 @@ export class SequenceAppComponent implements OnInit {
         tam.playerConfig = JSON.parse(res['data'][i].playerConfig);
         this.preset.push(tam);
       }
-
     }
-
-
   }
   getdata() {
     this.sequenceApp = [];
@@ -80,14 +70,13 @@ export class SequenceAppComponent implements OnInit {
     return item
   }
   onMessageChange(e: any) {
-    // console.log(e);
     if (e) {
       this.sequenceList = e.favoriteList;
       this.time = e.time;
       this.sequenceName = e.sequenceName;
-      // console.log(this.sequenceName);
-    }
-    // console.log(this.sequenceName);
-
+     }
+ }
+  onClose(){
+     this.seqApp = false;
   }
 }

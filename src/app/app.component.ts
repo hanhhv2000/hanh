@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 
@@ -32,7 +32,8 @@ export class AppComponent implements OnInit {
     private appConfig: AppConfigService,
     private auth: AuthService,
     private ser: ShareDataService,
-    private cam_status_manager: CamStatusManagerService
+    private cam_status_manager: CamStatusManagerService,
+    // private elementRef: ElementRef
   ) { }
 
   async ngOnInit() {
@@ -55,55 +56,56 @@ export class AppComponent implements OnInit {
 
     // Last session still valid, get latest user info and save to cache
     if (this.auth.userInfo) {
-      try {
-        const res = await this.api.getUserByUsername(this.auth.userInfo.userId);
-        console.log(res)
-        if (res.code === 1) {
-          console.log('Get latest user info, updating cache...');
-          const {
-            username: userId,
-            email,
-            name,
-            phoneNumber,
-            orgId,
-            birthday,
-            // roleIds,
-            userData,
-            status
-          } = res.data.userInfo;
+      // try {
+      //   const res = await this.api.getUserByUsername(this.auth.userInfo.userId);
+      //   console.log(res)
+      //   if (res.code === 1) {
+      //     console.log('Get latest user info, updating cache...');
+      //     const {
+      //       username: userId,
+      //       email,
+      //       name,
+      //       phoneNumber,
+      //       orgId,
+      //       birthday,
+      //       // roleIds,
+      //       userData,
+      //       status
+      //     } = res.data.userInfo;
 
-          this.auth.updateUserInfoInCache({
-            userId,
-            email,
-            name,
-            phoneNumber,
-            orgId,
-            birthday,
-            //  roleIds,
-            userData,
-            status,
-          }, res.data.rolePermissions);
-          this.cam_status_manager.startSocket(this.auth.userInfo.token);
+      //     this.auth.updateUserInfoInCache({
+      //       userId,
+      //       email,
+      //       name,
+      //       phoneNumber,
+      //       orgId,
+      //       birthday,
+      //       //  roleIds,
+      //       userData,
+      //       status,
+      //     }, res.data.rolePermissions);
+      //     this.cam_status_manager.startSocket(this.auth.userInfo.token);
 
-        } else { // Fail to get user info, logout for sure
-          try {
-            console.log('Fail to get user info, force logout last session');
-            await this.api.logout(this.auth.userInfo.userId, this.auth.userInfo.token);
-          } catch (err) {
-            console.log(JSON.stringify(err));
-          } finally {
-            this.auth.clearCache();
-          }
-        }
-      } catch (e) {
-        if (e.response.status === 403) { // Token expired by server
-          this.auth.clearCache();
-        } else {
-          throw e;
-        }
-      }
+      //   } else { // Fail to get user info, logout for sure
+      //     try {
+      //       console.log('Fail to get user info, force logout last session');
+      //       await this.api.logout(this.auth.userInfo.userId, this.auth.userInfo.token);
+      //     } catch (err) {
+      //       console.log(JSON.stringify(err));
+      //     } finally {
+      //       this.auth.clearCache();
+      //     }
+      //   }
+      // } catch (e) {
+      //   if (e.response.status === 403) { // Token expired by server
+      //     this.auth.clearCache();
+      //   } else {
+      //     throw e;
+      //   }
+      // }
+      this.cam_status_manager.startSocket(this.auth.userInfo.token);
     }
-    // this.cam_status_manager.startSocket();
+    // this.cam_status_manager.startSocket(this.auth.userInfo.token);
     this.router.initialNavigation();
   }
   // emitChangeValue(d) {
@@ -119,5 +121,8 @@ export class AppComponent implements OnInit {
   //   let ele = document.getElementsByClassName('btn')[0].children;
   //   console.log(ele)
   // }
-
+//   ngAfterViewInit() {
+//     this.elementRef.nativeElement.ownerDocument
+//         .body.style.backgroundColor ='blue';
+// }
 }

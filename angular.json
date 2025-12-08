@@ -26,13 +26,15 @@
               "./node_modules/@clr/ui/clr-ui-dark.min.css",
               "./node_modules/ngx-toastr/toastr.css",
               "./node_modules/select2/dist/css/select2.min.css",
-              "src/styles.css"
+              "./src/styles.css"
             ],
             "scripts": [
+              "src/assets/md5.js",
               "./node_modules/jquery/dist/jquery.js",
               "./node_modules/select2/dist/js/select2.min.js",
               "./node_modules/@webcomponents/webcomponentsjs/custom-elements-es5-adapter.js",
               "./node_modules/@webcomponents/webcomponentsjs/webcomponents-bundle.js"
+              
             ]
           },
           "configurations": {
@@ -129,7 +131,6 @@
   },
   "defaultProject": "nw-angular",
   "cli": {
-    "analytics": false,
     "defaultCollection": "@angular-eslint/schematics"
   }
 }

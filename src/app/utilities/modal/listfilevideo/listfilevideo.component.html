@@ -2,7 +2,7 @@
     <div class="modal-title">
         <span class="chu">
             <cds-icon shape="grid-view" status="info">
-            </cds-icon>&nbsp;Chọn file Video
+            </cds-icon>&nbsp;File video camera
         </span>
     </div>
     <div class="modal-body">
@@ -11,14 +11,13 @@
                 <div class="clr-col-lg-6 clr-col-6">
                     <div class="date-time">
                         <cds-date style="--color:rgba(256,256,256,1) !important;" layout="vertical">
-                            <label><span style="color:#57c8ea; font-size: 10px;">Ngày bắt
-                                    đầu</span></label>
+                            <label>Ngày bắt đầu</label>
                             <input type="date" [value]="date" (change)="setDateStart($event)" />
                             <cds-control-message>Chọn ngày bắt
                                 đầu</cds-control-message>
                         </cds-date>
                         <cds-time style="--color:rgba(256,256,256,1);" layout="vertical">
-                            <label><span style="color: #57c8ea;font-size: 10px;">Giờ bắt đầu</span></label>
+                            <label>Giờ bắt đầu</label>
                             <input type="time" [value]="time" (change)="setTimeStart($event)" />
                             <cds-control-message>Chọn giờ bắt đầu</cds-control-message>
                         </cds-time>
@@ -27,14 +26,12 @@
                 <div class="clr-col-lg-6 clr-col-6">
                     <div class="date-time">
                         <cds-date style="--color:rgba(256,256,256,1);" layout="vertical">
-                            <label><span style="color: #57c8ea; font-size: 10px;">Ngày kết
-                                    thúc</span></label>
+                            <label>Ngày kết thúc</label>
                             <input type="date" [value]="dateEnd" (change)="setDateEnd($event)" />
                             <cds-control-message>Chọn ngày kết thúc</cds-control-message>
                         </cds-date>
                         <cds-time style="--color:rgba(256,256,256,1);" layout="vertical">
-                            <label><span style="color: #57c8ea; font-size: 10px;">Giờ kết
-                                    thúc</span></label>
+                            <label>Giờ kết thúc</label>
                             <input type="time" [value]="timeEnd" (change)="setTimeEnd($event)" />
                             <cds-control-message>Chọn giờ kết thúc</cds-control-message>
                         </cds-time>
@@ -45,12 +42,28 @@
         <clr-datagrid #clrVerticalNav [clrDgLoading]="loading" [clrDgSingleSelected]="singleSelected"
             class="datagrid-compact" (clrDgSingleSelectedChange)="selectionChanged($event)">
             <clr-dg-action-bar>
-                <div class="btn-group btn-outline-primary btn-lg">
-                    <button id="edit" class="btn btn-sm" (click)="getFile()" style="outline:none;">
-                        <cds-icon shape="plus-circle" status="info"></cds-icon>
-                        Liệt kê
-                    </button>
-                </div>
+                <div class="clr-row">
+                    <div class="clr-col-12 clr-col-md-2">
+                        <button id="edit" class="btn btn-sm btn-inverse" (click)="getFile()" style="outline:none;">
+                            <cds-icon shape="plus-circle" status="info"></cds-icon>
+                            Liệt kê
+                        </button>
+                    </div>
+                    <div class="clr-col-12 clr-col-md-2">
+                        <clr-select-container>
+                            <label>Chọn khung hình</label>
+                            <select clrSelect name="options" (change)="onChange($event)">
+                                <option *ngFor="let item of camGrid" [value]="item.value"> {{item.text}}
+                                </option>
+                            </select>
+                            <clr-control-error *clrIfError="'required'">Mã không để trống!</clr-control-error>
+                        </clr-select-container>
+                    </div>
+                    <div class="clr-col-12 clr-col-md-4">&nbsp;
+                    </div>
+                    <div class="clr-col-12 clr-col-md-4">&nbsp;
+                    </div>
+                </div>    
             </clr-dg-action-bar>
             <clr-dg-column class="width--url_download">
                 Tên Video
@@ -64,16 +77,13 @@
             <clr-dg-column [clrDgField]="'end_time'" class="width--end_time">
                 Thời gian kết thúc
             </clr-dg-column>
-
             <clr-dg-placeholder>Không có dữ liệu !</clr-dg-placeholder>
             <clr-dg-row *clrDgItems="let item of videoList" [clrDgItem]="item">
-
                 <clr-dg-cell class="width--video_id"> {{ item.name }} </clr-dg-cell>
                 <clr-dg-cell class="width--ccid"> {{ item.ccid }} </clr-dg-cell>
                 <clr-dg-cell class="width--start_time"> {{ item.start_time | date: 'dd/MM/yyyy HH:mm:ss' }}
                 </clr-dg-cell>
                 <clr-dg-cell class="width--end_time"> {{ item.end_time | date: 'dd/MM/yyyy HH:mm:ss'}} </clr-dg-cell>
-                <!-- <clr-dg-cell class="width--url_download"> {{ item.url_download }} </clr-dg-cell> -->
             </clr-dg-row>
             <clr-dg-footer>
                 <clr-dg-pagination #pagination [clrDgPageSize]="10">
@@ -85,9 +95,10 @@
         </clr-datagrid>
     </div>
     <div class="modal-footer">
-        <button type="button" class="btn btn-outline btn-sm" (click)="basic = false"><cds-icon
+
+        <button type="button" class="btn btn-inverse btn-sm" (click)="basic = false"><cds-icon
                 shape="times-circle"></cds-icon>&nbsp;Đóng</button>
-        <button type="button" class="btn btn-primary btn-sm" (click)="onClose($event);"
+        <button type="button" class="btn btn-inverse btn-sm" (click)="onClose($event);"
             *ngIf="videoList.length >0"><cds-icon shape="node"></cds-icon>&nbsp;Chọn</button>
     </div>
 </clr-modal>
