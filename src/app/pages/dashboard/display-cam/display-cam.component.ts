@@ -748,7 +748,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     // if (optionsCam.infor == '') {
       if (this.isNewItem(item)) {
         if (this.playerConfig[index] === '') {
-          this.playerConfig[index] = this.inputConfigCamera(item );
+          this.playerConfig[index] = this.inputConfigCamera(item,index);
           this.dataPlayer[index] = item;
           this.ser.transferData('playersStatus', this.dataPlayer);
           if (this.ser.currentPlayingPreset != null) {
@@ -776,16 +776,11 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     this.ser.transferData('UpdateFavoriteLayout', favlist);
   }
 
-  inputConfigCamera(item) {
-    // console.log('inputConfigCamera:----', item, optionsCam, s);
-    // let temp;
-    // if (item.enabled_ptz == 1) {
-    //   let config_ptz = JSON.parse(item.config_ptz);
-    //   temp = config_ptz.params
-    // }
+  inputConfigCamera(item,index) {
+    
     return {
       url: item.live_stream_hls_ivms,
-      videoID: 'cam_'+ item._id,      //api/cameras/all?orgId=superorg
+      videoID: 'cam_'+ item._id +'_'+ index,      //api/cameras/all?orgId=superorg
       videoName: item.name,    //api/cameras/all?orgId=superorg
       isPlayback: false,  //false
       autoPlay: true,    //false
@@ -904,8 +899,9 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       let tam = this.playerConfig[index];
       this.ccid.listOfCurrentCCID.splice(this.ccid.listOfCurrentCCID.indexOf(tam), 1);
       this.ccid.queueOfRestartingCCID[index] = '';
-      this.playerConfig[index] = '';
+      
       this.stopliveCamera(index);
+      this.playerConfig[index] = '';
       this.option[index] = '';
       this.dataPlayer.splice(index, 1);
       this.ser.transferData('playersStatus', this.playerConfig);
@@ -930,8 +926,8 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   stopliveCamera(index: number) {
     if (this.listOfPlayersJS.length > 0) {
-      // console.log(this.listOfPlayersJS);
-      this.listOfPlayersJS.forEach(player => {
+        this.listOfPlayersJS.forEach(player => {
+          console.log('destroy',player['config'].videoID,this.playerConfig[index].videoID)
         if (player['config'].videoID == this.playerConfig[index].videoID) {
           player.stopAndRemoveVideo();
         }

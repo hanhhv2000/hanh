@@ -40,11 +40,11 @@ export class ApiService {
   linkUrl = 'http://127.0.0.1:1111/send_mjpeg/{1}/@@@';
 
   HOST_PORT = this.globalConfig.apiEndPoint;
-  
+
   HOST_ACCOUNT_AUTH = this.HOST_PORT + "/account/auth";
   HOST_API_ADMIN = this.HOST_PORT + "/admin/api";
   HOST_API_VMS = this.HOST_PORT + "/vms/api";
-// ====================================================================
+  // ====================================================================
   private authUrls = {
     login: '/auth/login',
     logout: '/auth/logout',
@@ -217,7 +217,7 @@ export class ApiService {
     getLogin: this.HOST_ACCOUNT_AUTH + '/login',
     getLogout: this.HOST_ACCOUNT_AUTH + '/logout',
   };
-   private cameraUrls_aicam = {
+  private cameraUrls_aicam = {
     commonTree: this.HOST_API_ADMIN + '/camera/getTree?show_demo=true&group=0,2',
     commonById: this.HOST_API_ADMIN + '/camera/{1}',
     getAll: this.HOST_API_ADMIN + '/camera/all?limit=1001',
@@ -226,11 +226,12 @@ export class ApiService {
   private videoUrls_aicam = {
     commonByParam: this.HOST_API_VMS + '/vms-search-by-date',
     commonById: this.HOST_API_VMS + '/camera/{1}',
-    getAllWithoutServicesStatus: '/cameras/all',
-    getStatus: '/cameras/status',
+    getVideo: this.HOST_API_VMS + "/playback_link/{1}",
+    getStatus: this.HOST_API_VMS + "/playback_link/status/{1}",
+    getVideoDownload: this.HOST_API_VMS + "/vms/search?group=2",
   };
 
-// =================================================================================
+  // =================================================================================
   constructor(
     private appConfig: AppConfigService,
     private auth: AuthService,
@@ -252,12 +253,11 @@ export class ApiService {
   // ---------------------------------------- AUTH_AICAM APIS ----------------------------------------
 
   public async login_aicam(username: string, password: string) {
-    console.log('+++++',username,password)
-     const data = {
+    const data = {
       username,
       password: calcMD5(password),
     };
-    const result = await this.post(this.Urls_login_aicam.getLogin, data,'');
+    const result = await this.post(this.Urls_login_aicam.getLogin, data, '');
     return result;
   }
 
@@ -305,8 +305,8 @@ export class ApiService {
     return result.data;
   }
 
-// ---------------------------------------- CAMERA_AICAM APIS ----------------------------------------
-public async getAllCameras_aicam() {
+  // ---------------------------------------- CAMERA_AICAM APIS ----------------------------------------
+  public async getAllCameras_aicam() {
     // const query = {
     //   orgId: this.auth.userInfo.orgId,
     //   tree: asTree ? 1 : undefined,
@@ -317,7 +317,7 @@ public async getAllCameras_aicam() {
     return result.data;
   }
 
-public async getAllCameras_aicams() {
+  public async getAllCameras_aicams() {
     // const query = {
     //   orgId: this.auth.userInfo.orgId,
     //   tree: asTree ? 1 : undefined,
@@ -326,7 +326,7 @@ public async getAllCameras_aicams() {
     let result = await this.get(this.cameraUrls_aicam.getAll, '');
     //  console.log('----------------------------------------------------',result)
     return result.data;
-  }  
+  }
 
   /**
    * @deprecated Use getAllCameras instead.
@@ -359,27 +359,59 @@ public async getAllCameras_aicams() {
     return result.data;
   }
 
-// ---------------------------------------- VMS_AICAM APIS ----------------------------------------
+  // ---------------------------------------- VMS_AICAM APIS ----------------------------------------
 
-public async getVideoByParam(camera_id: string,start_date:number,end_date:number ) {
-  const query = {
+  public async getVideoByParam(camera_id: string, start_date: number, end_date: number) {
+    const query = {
       camera_id: camera_id,
       toTimeTimeStamp: start_date,
-      fromTimeTimeStamp :end_date
+      fromTimeTimeStamp: end_date
     };
     //  const url = this.generateUrlWithParams(this.videoUrls_aicam.commonByParam, query);
     const result = await this.get(this.videoUrls_aicam.commonByParam, query);
+    // console.log('result', result);
     return result.data;
   }
   public async getVideoByParamId(camera_id: string) {
-  // const data = {
-  //     camera_id: camera_id,
-  //    };
-    // const url = this.generateUrlWithParams(this.videoUrls_aicam.commonByParam, data);
-    const result = await this.get(this.videoUrls_aicam.commonById, camera_id);
-    console.log('result', result);
-    return result;
+    const query = {
+      camera_id: camera_id,
+    }
+    const result = await this.get(this.videoUrls_aicam.commonByParam, query);
+    // console.log('result', result);
+    return result.data;
   }
+
+  public async getVideoToMediaServer(id: string, media_server_id: string, stream_name: string) {
+    const query = {
+      media_server_id: media_server_id,
+      stream_name: stream_name,
+    }
+    const url = this.generateUrlWithParams(this.videoUrls_aicam.getVideo, id);
+    const result = await this.get(url, query);
+    return result.data;
+  }
+
+  public async getStatusVideo(id: string, media_server_id: string) {
+    const query = {
+      media_server_id: media_server_id,
+    }
+    const url = this.generateUrlWithParams(this.videoUrls_aicam.getStatus, id);
+    const result = await this.get(url, query);
+    return result.data;
+  }
+  public async getVideoDownload(camera_name: string, start_date: number, end_date: number) {
+    const query = {
+      camera_name: camera_name,
+      start_date: start_date,
+      end_date: end_date
+    }
+    const url = this.generateUrlWithQuery(this.videoUrls_aicam.getVideoDownload, query);
+    const result = await this.get(url);
+    console.log('result', result);
+    return result.data;
+  }
+
+
   // ---------------------------------------- AUTH APIS ----------------------------------------
 
   public async login(username: string, password: string) {
@@ -1817,6 +1849,14 @@ public async getVideoByParam(camera_id: string,start_date:number,end_date:number
 
     return result.data;
   }
+  private generateUrlWithQuery(url: string, query: any): string {
+  if (!query) return url;
+
+  const queryString = new URLSearchParams(query).toString();
+  const joinChar = url.includes('?') ? '&' : '?';
+
+  return `${url}${joinChar}${queryString}`;
+}
 
   // public async registerFace(image: any) {
   //   try {

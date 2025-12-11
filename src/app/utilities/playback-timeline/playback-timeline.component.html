@@ -37,13 +37,13 @@
           </div>
         </td>
         <td style="width:30%;">
-          <clr-input-container>
-            <select clrInput (change)="selectFrame($event.target.value)" name="idCamera">
+          <clr-select-container>
+            <select clrSelect (change)="selectFrame($event.target.value)" name="idCamera">
               <option *ngFor="let item of camGrid" [value]="item.value"> {{item.text}}
               </option>
             </select>
             <clr-control-error *clrIfError="'required'">Mã không để trống!</clr-control-error>
-          </clr-input-container>
+          </clr-select-container>
         </td>
         <td style="width:13%;">
         </td>
