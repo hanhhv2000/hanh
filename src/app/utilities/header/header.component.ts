@@ -47,44 +47,48 @@ export class HeaderComponent implements OnInit {
       }
     })
     this.clrCloseMenuOnItemClick = true;
+
   }
 
   ngAfterViewInit() {
-    setTimeout(() => {
-      this.attShape = document.getElementsByClassName('nav-icon-text')[0].children;
-      // this.attTitle = document.getElementsByClassName('nav-icon-text')[0];
-      this.attShape[0].setAttribute('shape', 'video-camera');
-      this.titleOption = " Trực tiếp ";
-    }, 400);
-    this.resizeBtn_ = this.resizeBtnChildren.first.nativeElement;
-    this.resizeBtn_Groups = this.resizeBtn_.getElementsByTagName('clr-dropdown')[0];
-    this.resizeBtn_Groups.addEventListener('click', this.onClickOpen.bind(this));
+    // setTimeout(() => {
+    //   this.attShape = document.getElementsByClassName('nav-icon-text')[0].children;
+    //   // this.attTitle = document.getElementsByClassName('nav-icon-text')[0];
+    //   this.attShape[0].setAttribute('shape', 'video-camera');
+    //   this.titleOption = " Trực tiếp ";
+    // }, 400);
+    // this.resizeBtn_ = this.resizeBtnChildren.first.nativeElement;
+    // this.resizeBtn_Groups = this.resizeBtn_.getElementsByTagName('clr-dropdown')[0];
+    // console.log('group', this.resizeBtn_Groups)
+    // this.resizeBtn_Groups.addEventListener('click', this.onClickOpen.bind(this));
     // const ar =     btnresize.getAttribute('aria-expanded');
     // console.log(ar);
   }
   onClickOpen(e) {
     // console.log('e', e);
-    const btnresize = this.resizeBtn_Groups.getElementsByClassName('nav-icon-text dropdown-toggle')[0];
-    const ar = btnresize.getAttribute('aria-expanded');
-    if (ar == 'true') {
-       this.btnsize = this.resizeBtn_Groups.getElementsByTagName('clr-dropdown-menu')[0];
-      const btnP = this.btnsize.getElementsByTagName('button')[6];
-      const clrIcon = btnP.getElementsByTagName('clr-icon')[0];
-      if (this.attShape[0].getAttribute('shape') === 'resize') {
-        clrIcon.setAttribute('shape', 'resize');
-        btnP.setAttribute('title', this.titleOption);
-        this.titleBtn =this.titleOption;
-      } else if(this.attShape[0].getAttribute('shape') === 'shrink'){
-        clrIcon.setAttribute('shape', 'shrink');
-        btnP.setAttribute('title', this.titleOption);
-        this.titleBtn =this.titleOption;
-      }
-      else {
-        clrIcon.setAttribute('shape', 'resize');
-        btnP.setAttribute('title', ' Phóng lớn ');
-        this.titleBtn =' Phóng lớn ';
-      }
-    } 
+    // const btnresize = this.resizeBtn_Groups.getElementsByClassName('nav-icon-text dropdown-toggle')[0];
+    // const ar = btnresize.getAttribute('aria-expanded');
+    // if (ar == 'true') {
+    //   this.btnsize = this.resizeBtn_Groups.getElementsByTagName('clr-dropdown-menu')[0];
+    //   console.log('group1', this.btnsize)
+    //   const btnP = this.btnsize.getElementsByTagName('button');
+    //   console.log('group2', btnP)
+      // const clrIcon = btnP.getElementsByTagName('clr-icon')[0];
+      // if (this.attShape[0].getAttribute('shape') === 'resize') {
+      //   clrIcon.setAttribute('shape', 'resize');
+      //   btnP.setAttribute('title', this.titleOption);
+      //   this.titleBtn = this.titleOption;
+      // } else if (this.attShape[0].getAttribute('shape') === 'shrink') {
+      //   clrIcon.setAttribute('shape', 'shrink');
+      //   btnP.setAttribute('title', this.titleOption);
+      //   this.titleBtn = this.titleOption;
+      // }
+      // else {
+      //   clrIcon.setAttribute('shape', 'resize');
+      //   btnP.setAttribute('title', ' Phóng lớn ');
+      //   this.titleBtn = ' Phóng lớn ';
+      // }
+    // }
   }
 
   public async logMeOut() {
@@ -109,7 +113,7 @@ export class HeaderComponent implements OnInit {
       this.attShape[0].setAttribute('shape', 'shrink');
       this.titleOption = " Thu nhỏ ";
     }
-      }
+  }
   ontoggleResize() {
     if (this.attShape[0].getAttribute('shape') === 'resize') {
       this.attShape[0].setAttribute('shape', 'shrink')
@@ -151,7 +155,7 @@ export class HeaderComponent implements OnInit {
     const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
     dialogRef.afterClosed().subscribe(result => {
       const tam = result.data;
-      // console.log('tam', tam);
+      console.log('tam', tam);
       if (tam) {
         this.updateUserInfo();
         this.logMeOut();
@@ -187,24 +191,10 @@ export class HeaderComponent implements OnInit {
     this.titleOption = " Trực tiếp ";
   }
   playBack() {
+   
     this.router.navigate(['/dashboard/playback']);
     this.attShape[0].setAttribute('shape', 'replay-all');
     this.titleOption = " Xem lại ";
   }
-  taoNhieuVideo() {
-    this.router.navigate(['/dashboard/cut-pictures']);
-    this.attShape[0].setAttribute('shape', 'video-gallery');
-    this.titleOption = " Tạo nhiều video ";
-  }
-  banDo() {
-    this.router.navigate(['/dashboard/bando']);
-    this.attShape[0].setAttribute('shape', 'world');
-    this.titleOption = " Bản đồ ";
-  }
-  quanTri() {
-    this.router.navigate(['/dashboard/quantri/donvi']);
-    this.attShape[0].setAttribute('shape', 'administrator');
-    this.titleOption = " Quản trị ";
-
-  }
+  
 }

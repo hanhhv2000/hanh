@@ -1,5 +1,6 @@
 <div #grdCamera class="grid-height">
     <!-- <app-spinner [visible]="spinnerVisible"></app-spinner> -->
+     <!-- <p>{{browserRefresh ?"Refresh":"noneRefresh"}} </p> -->
     <gridster [options]="options" (drop)="drop($event,this)" (dragover)="allow_Drop($event)">
         <gridster-item [item]="item" *ngFor="let item of dashboard;let idx=index;" (dragover)="allowDrop($event,idx)">
             <app-ivmsplayer-videojs *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
@@ -7,8 +8,8 @@
             </app-ivmsplayer-videojs>
             <ng-template #elseBlock>
                 <div style="height: 100%;width:100%;display: flex;align-items: center; justify-content: center; ">
-                    <img src="../../../../assets/imgs/nocam.gif" alt="Girl in a jacket"
-                        style="height: 100%; width: calc(100% - 80px); border: none;">
+                    <img src="../../../../assets/imgs/nen.jpg" alt="Girl in a jacket"
+                        style="height: 100%; width: 100%; border: none;">
                     <div *ngIf="(playerConfig[idx] == '' || pl[idx] !== '') && indexSpin[idx]"
                         style="position: absolute;z-index: 1001; " class="content-area centered-content-area">
                         <clr-spinner>
@@ -34,12 +35,13 @@
                 style="background:transparent; --color: white ; position: absolute; top: 25px; right: 5px; z-index: 1000;cursor: pointer; ">
             </clr-icon>
 
-            <clr-icon shape="qr-code" *ngIf="playerConfig[idx] !== ''" (click)="genQrCode(idx)" size="22"
+            <!-- <clr-icon shape="qr-code" *ngIf="playerConfig[idx] !== ''" (click)="genQrCode(idx)" size="22"
                 title="Chia sẻ"
                 style="background:transparent; --color: white ; position: absolute; top: 45px; right: 5px; z-index: 1000;cursor: pointer;">
-            </clr-icon>
+            </clr-icon> -->
         </gridster-item>
     </gridster>
+   
 </div>
 <div fxLayout="row" fxLayoutAlign="start center" class="canvas-box">
     <!-- <ngx-video-timeline class="canvas" [playTime]="playTime" [isPlayClick]="isPlayClick" [videoCells]="videoCells"

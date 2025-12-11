@@ -1,6 +1,6 @@
-import { Component, ElementRef, Input, OnInit, QueryList, Renderer2, ViewChild, ViewChildren } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, QueryList, Renderer2, SimpleChanges, ViewChild, ViewChildren } from '@angular/core';
 import { GridsterConfig, GridsterItem, GridType } from 'angular-gridster2';
-import { Subscription } from 'rxjs';
+import { Observable, Subscription } from 'rxjs';
 import { resize_scr, share_layoutConfigCam, spiner_sig } from '../../share-data';
 import { ShareDataService } from '../../share-data.service';
 import { ApiService } from 'src/app/services/api.service';
@@ -10,9 +10,14 @@ import { IvmsplayerVideoJSComponent } from 'src/app/utilities/ivmsplayer_videojs
 import { QrCodeComponent } from '../dialogs/qr-code/qr-code.component';
 import { ClrDialogService } from 'clr-dialog';
 import { ListfilevideoComponent } from 'app/utilities/modal/listfilevideo/listfilevideo.component';
+import { HttpClient, HttpEvent, HttpEventType } from '@angular/common/http';
+import { GeneralService } from 'app/services/general.service';
+import { NavigationStart, Router } from '@angular/router';
+import { browserRefresh } from 'app/pages/login/login.component';
+import { Toast } from 'ngx-toastr';
 const CACHE_CAM_LIST: string = 'list_cam';
 const HOURS_ADD: number = 1;
-
+// export let pageReloading = false;
 @Component({
   selector: 'app-playback',
   templateUrl: './playback.component.html',
@@ -41,7 +46,7 @@ export class PlaybackComponent implements OnInit {
   arrInterval: any = [];
   idx: any;
   sharedData: share_layoutConfigCam = null;
-  private subscription: Subscription[] = [];
+  subscription: Subscription[] = [];
   resize: resize_scr;
   dialogResult: any;
   sig: spiner_sig;
@@ -83,6 +88,11 @@ export class PlaybackComponent implements OnInit {
   arrCacheFileVideo: any = [];
   arrTemp: any = [];
   dataPlayer: any = [];
+  public browserRefresh: boolean;
+  cameraVideoList: any = [];
+  cameraList: any = [];
+
+
 
 
   options: GridsterConfig = {
@@ -112,7 +122,11 @@ export class PlaybackComponent implements OnInit {
     private ser: ShareDataService,
     private apivideolist: ApiService,
     private renderer: Renderer2,
-    private _clrDialogService: ClrDialogService,
+    // private _clrDialogService: ClrDialogService,
+    private http: HttpClient,
+    private fileService: GeneralService,
+    // private downloadService GeneralService
+    // private router: Router
   ) {
     this.speed = 1;
     this.isPlayClick = false;
@@ -121,18 +135,33 @@ export class PlaybackComponent implements OnInit {
     this.endTimeThreshold = new Date(new Date().getTime() + (3 * 3600 * 1000));
     this.playTime = new Date();
     this.bgColor = 'white';
+
+    //   this.subscription.push(router.events.subscribe((event) => {
+    //     if (event instanceof NavigationStart) {
+    //       pageReloading = !router.navigated;
+    //       console.log(pageReloading);
+    //     }
+    // }));
   }
   ngOnInit() {
-
+    // this.browserRefresh = !browserRefresh;
+    // console.log("browserRefresh", this.browserRefresh);
+    // if(this.browserRefresh ){
+    //   this.GridDefault();
+    // }
   }
   ngAfterViewInit() {
     this.ReceiveData();
-    this.GridDefault();
+    // this.GridDefault();
     this.GridResize();
     this.EventBtnGroup();
     this.receiveCamDoubleClick();
     this.ser.transferData('playersStatus', '');
     localStorage.removeItem(CACHE_CAM_LIST);
+    this.subscription.push(this.ser.subscribe('Playback', d => {
+      console.log('d', d);
+      this.GridDefault();
+    }))
 
   }
   refreshBtn() {
@@ -153,20 +182,12 @@ export class PlaybackComponent implements OnInit {
   }
   chkEmptyLayout(item: any) {
     for (let i = 0; i < this.pl.length; i++) {
-      //  this.pl.every((d, idx) => {
-      // if (this.pl[i] === '') {
-      //   this.checkAndAddPlayer(item, i, d);
-      //   break;
-      // }
+
     }
   }
   checkAndAddPlayer(item, index, d, dup) {
     this.modeHLS[index] = d.codec;
-    this.addItem(item, index, d, dup).then(t => {
-      this.refreshBtnResize(item.cameraId, index);
-    });
 
-    // this.refreshBtnResize(item.cameraId);
   }
   public refreshFileCamList(Id: string, idx: number, currentTime: string, addHours: number) {
     this.FileCamList = [];
@@ -386,7 +407,7 @@ export class PlaybackComponent implements OnInit {
     }));
   }
   GridResize() {
-    this.subscription.push(this.ser.subscribe('resizeSignalPlayBack', d => {
+    this.subscription.push(this.ser.subscribe('resizeSignalLive', d => {
       setTimeout(() => {
         this.refresh_size();
       }, 200);
@@ -417,12 +438,16 @@ export class PlaybackComponent implements OnInit {
     this.arrCacheFileVideo = Array(this.dashboard.length).fill('');
     this.arrTemp = Array(this.dashboard.length).fill('');
     this.arrInterval = Array(this.dashboard.length).fill(false);
+    this.cameraList = Array(this.dashboard.length).fill('');
+    this.cameraVideoList = Array(this.dashboard.length).fill('');
     for (let i = 0; i <= this.dashboard.length; i++) {
       if (i == 0) {
         this.arrCamList.push({ value: i, text: '---Tất cả---' });
       } else
         this.arrCamList.push({ value: i, text: 'Khung ' + i });
     }
+
+    this.ser.transferData('getLayoutCamera', this.arrCamList);
     setTimeout(() => {
       this.refresh_size();
     }, 200);
@@ -443,16 +468,75 @@ export class PlaybackComponent implements OnInit {
   drop(ev, target) {
     ev.preventDefault();
     let item = JSON.parse(ev.dataTransfer.getData("item"));
+    console.log('item', item)
     this.serverIdList[target.idx] = item.serverId;
-    let dup = item.duplicate;
-    const t = this.selectedService(item);
-    if (t.e !== undefined) {
-      item = item.input[t.b];
-      this.checkAndAddPlayer(item, target.idx, t.e, dup);
-    } else
-      this.ser.showWarn('Camera chưa ghi file!');
+    this.indexSpin[target.idx] = true;
+    this.getCameraById(item._id).then(data => {
+      this.cameraList[target.idx] = data;
+      this.listVideoByCamera(data, null, target.idx);
+    });
 
   }
+  async getCameraById(Id: string) {
+    try {
+      const res = await this.apivideolist.getCameraById_aicam(Id)
+      if (res.status === 'OK') {
+        return res.data;
+      }
+    }
+    catch (err) {
+      console.log(err);
+
+    }
+  }
+
+  async listVideoByCamera(data_camera: any, date_current: string, idx: number) {
+    if (date_current == null || date_current == '') {
+      const res = await this.apivideolist.getVideoByParamId(data_camera._id);
+      if (res.status == 'OK') {
+        this.cameraVideoList[idx] = res;
+        this.getDataVideo(res, data_camera, idx);
+      } else {
+        this.ser.showWarn('Không lấy được dữ liệu video! ')
+      }
+    }
+  }
+  getDataVideo(obj: any, camera: any, idx: number) {
+    const fixedTime = this.currentTimePick.padStart(5, '0');
+    const fromTimeTimeStamp = new Date(`${this.currentDatePick}T${fixedTime}`).getTime();
+    const toTimeTimeStamp = fromTimeTimeStamp - (5 * 60 * 1000);
+    let extend_link = obj.extend_link;
+    const temp = this.filterByOverlap(obj.data, camera.stream_name, toTimeTimeStamp, fromTimeTimeStamp);
+     if (temp.length > 0) {
+      this.arrTemp[idx] = temp[0];
+      this.getShowVideo(temp[0], extend_link, camera.name, idx, temp[0].start_date, temp[0].end_date);
+    } else {
+      this.indexSpin[idx] = false;
+      this.ser.showInfo('Không lấy được file video!');
+     }
+
+  }
+  filterByOverlap(data: any[], stream_name, from: number, to: number) {
+    return data.filter(item => {
+      return item.end_date >= from && item.start_date <= to && item.stream_name == stream_name;
+    });
+  }
+  async getShowVideo(data, link_ext: string, name: string, idx: number, start: number, end: number) {
+    const url = data.video_url + link_ext;
+    const id = new URL(url).searchParams.get('id');
+    const res = await this.apivideolist.getVideoToMediaServer(id, data.media_server_id, data.stream_name);
+    if (res.status == "OK") {
+      let video_hls = res.data;
+      const rest = await this.apivideolist.getStatusVideo(id, data.media_server_id);
+      if (rest.status == 'OK') {
+        this.addItem(id, video_hls, idx, 'HLS', name, start, end);
+      } else
+        this.ser.showInfo('Video không lấy được!');
+    } else
+      this.ser.showInfo('Trạng thái video không tốt');
+
+  }
+
   selectedService(s: any) {
     let a: number;
     let b: number;
@@ -469,55 +553,38 @@ export class PlaybackComponent implements OnInit {
 
     return { a: a, b: b, c: c, e: e == undefined ? e : e[0] };
   }
-  async addItem(item, index, dv, dup) {
-    this.indexSpin[index] = true;
-    // this.spinnerVisible = true;
+  async addItem(id, link, index, dv, name, s, e) {
     try {
-      let Id = item.cameraId;
-      let dv_codec_playback = null;
-      item.output.forEach(out => {
-        if (out['file'] != null && out['file'].enable == 1)
-          dv_codec_playback = out['file'].config.codec;
-      });
-      if (this.isNewItem(item, dup)) {
-        await this.refreshFileCamList(Id, index, this.currentTimePick, 0);
-        if (typeof this.FileCamList !== undefined && this.FileCamList !== null && this.FileCamList.video_id !== undefined) {
-          await this.refreshFileVideoList(Id, this.FileCamList.video_id);
-          if (this.linkVideoCam !== '') {
-            if (this.playerConfig[index] === '') {
-              this.playerConfig[index] = {
-                url: this.linkVideoCam, //this.arrLiveStreams[this.idx], //          //api/cameras/status?orgId=superorg
-                videoID: item.cameraId + '_' + index,      //api/cameras/all?orgId=superorg
-                videoName: item.cameraId,    //api/cameras/all?orgId=superorg
-                isPlayback: true,  //false
-                autoPlay: true,    //false
-                autoRestart: true, //false
-                service: 'FILE',      //hls
-                isPTZ: false,
-                codec: dv_codec_playback != null ? dv_codec_playback : dv.codec,// == undefined ? 'H264' : item.output.file.config.codec,
-                start_time: this.FileCamList.start_time,
-                end_time: this.FileCamList.end_time
-              };
-              this.dataPlayer[index] = item
-              this.ser.transferData('playersStatus', this.dataPlayer);
-              this.pl[index] = { 'videoID': item.cameraId, 'index': index, 'url_download': this.FileCamList.url_download_full, codec: dv.codec == undefined ? 'H264' : dv.codec };
-              // this.initTimeInterval(this.uniqueArray, item.cameraId, index);
-            } else
-              this.ser.showInfo("Layout đã có camera !");
-
-            this.getHashCode(Id, index, this.FileCamList.url_download_full, dv.codec);
-          }
-        }
-        else {
-          this.ser.showInfo('Không có file của camera: ' + item.cameraId);
-        }
-      } else {
+      if (this.isNewItem(id)) {
+        if (this.playerConfig[index] === '') {
+          this.playerConfig[index] = {
+            url: link, //this.arrLiveStreams[this.idx], //          //api/cameras/status?orgId=superorg
+            videoID: 'video_' + id + '_' + index,      //api/cameras/all?orgId=superorg
+            videoName: name,    //api/cameras/all?orgId=superorg
+            isPlayback: true,  //false
+            autoPlay: true,    //false
+            autoRestart: true, //false
+            service: 'FILE',      //hls
+            isPTZ: false,
+            codec: 'H264',// == undefined ? 'H264' : item.output.file.config.codec,
+            start_time: s,
+            end_time: e
+          };
+          this.dataPlayer[index] = this.playerConfig[index]
+          this.ser.transferData('playersStatus', this.dataPlayer);
+          this.pl[index] = { 'videoID': id, 'index': index, 'url_download': link, codec: 'H264', 'videoName': name, 'start': s, 'end': e };
+          this.modeHLS[index] = 'H264';
+        } else
+          this.ser.showInfo("Layout đã có camera !");
+      } else
         this.ser.showInfo("Camera đã được thêm vào dashboard");
-      }
+      this.indexSpin[index] = false;
+
     } catch (error) {
-      console.log(error)
+      console.log(error);
+      this.indexSpin[index] = false;
     }
-    this.indexSpin[index] = false;
+
 
   }
   async getHashCode(cameraId: string, index: number, url: string, codec: string) {
@@ -534,55 +601,59 @@ export class PlaybackComponent implements OnInit {
       console.log(err)
     }
   }
-  isNewItem(newItem, dup): boolean {
+  isNewItem(newItem): boolean {
     let isNew = true;
-    if (!dup) {
-      if (this.chkItemArrEmpty(this.playerConfig)) {
-        this.playerConfig.forEach((item: any) => {
-          if (isNew == true && item.videoName == newItem.cameraId) {
+    if (this.chkItemArrEmpty(this.playerConfig)) {
+      this.playerConfig.forEach((item: any) => {
+        if (item) {
+          if (isNew == true && this.cutStrId(item.videoID) == newItem) {
             isNew = false;
           }
-        });
-      }
-    } else {
-      if (this.chkItemArrEmpty(this.playerConfig)) {
-      }
+        }
+      });
+
     }
     return isNew;
   }
+  cutStrId(str: string) {
+    return str.split("_")[1];
+  }
   private async getVideoFileChange(cam: any, index: number) {
     this.indexSpin[index] = true;
-    this.getConfigCamera(cam, index);
-
-  }
+    this.playerConfig[index] = '';
+    setTimeout(() => {
+      this.getDataVideo(this.cameraVideoList[index], this.cameraList[index], index);
+    }, 200);
+   }
   private async getConfigCamera(cam: any, index: number) {
     this.playerConfig[index] = '';
-    await this.refreshFileCamList(cam.videoID, index, this.currentTimePick, 0);
-    if (this.FileCamList.length !== 0) {
-      await this.refreshFileVideoList(cam.videoID, this.FileCamList.video_id);
-      if (this.linkVideoCam !== '') {
-        this.playerConfig[index] = {
-          url: this.linkVideoCam, //this.arrLiveStreams[this.idx], //          //api/cameras/status?orgId=superorg
-          videoID: cam.videoID + '_' + index,      //api/cameras/all?orgId=superorg
-          videoName: cam.videoID,    //api/cameras/all?orgId=superorg
-          isPlayback: true,  //false
-          autoPlay: true,    //false
-          autoRestart: true, //false
-          service: 'FILE',      //hls
-          isPTZ: false,
-          codec: cam.codec,
-          start_time: this.FileCamList.start_time,
-          end_time: this.FileCamList.end_time
-        };
-        this.pl[index] = { 'videoID': cam.videoID, 'index': index, 'url_download': this.FileCamList.url_download_full, 'codec': cam.codec };
-      }
-      this.getHashCode(cam.videoID, index, this.FileCamList.url_download_full, cam.codec);
-    }
-    else {
-      let tam = { 'videoID': cam.videoID, 'index': index };
-      this.strAlarm.push(tam);
-      this.ser.showInfo('Camera không có file camera: ' + cam.videoID)
-    }
+    // await this.refreshFileCamList(cam.videoID, index, this.currentTimePick, 0);
+    // if (this.FileCamList.length !== 0) {
+    //   await this.refreshFileVideoList(cam.videoID, this.FileCamList.video_id);
+    // if (this.linkVideoCam !== '') {
+    this.playerConfig[index] = {
+      url: cam.url_download, //this.arrLiveStreams[this.idx], //          //api/cameras/status?orgId=superorg
+      videoID: 'video_' + cam.videoID + '_' + index,      //api/cameras/all?orgId=superorg
+      videoName: cam.videoName,    //api/cameras/all?orgId=superorg
+      isPlayback: true,  //false
+      autoPlay: true,    //false
+      autoRestart: true, //false
+      service: 'FILE',      //hls
+      isPTZ: false,
+      codec: cam.codec,
+      start_time: cam.start,
+      end_time: cam.end
+    };
+    this.pl[index] = { 'videoID': cam.videoID, 'index': index, 'url_download': cam.url_download, 'codec': cam.codec, 'videoName': cam.videoName, 'start': cam.start, 'end': cam.end };
+    this.modeHLS[index] = cam.codec;
+    // }
+    // this.getHashCode(cam.videoID, index, this.FileCamList.url_download_full, cam.codec);
+    // }
+    // else {
+    //   let tam = { 'videoID': cam.videoID, 'index': index };
+    //   this.strAlarm.push(tam);
+    //   this.ser.showInfo('Camera không có file camera: ' + cam.videoID)
+    // }
     // this.spinnerVisible = false;
     this.indexSpin[index] = false;
     // }
@@ -780,8 +851,6 @@ export class PlaybackComponent implements OnInit {
     this.currentTimePick = ''
     this.currentDatePick = e.currentDatePick;
     this.currentTimePick = e.currentTimePick;
-    // this.currDate = Date.parse(e.currentDatePick + ' ' + e.currentTimePick + ':00');
-    // this.endDate = Date.parse(e.currentDatePick + ' ' + '23:59:00');
     if (!this.isInKillingProcess) {
       this.strAlarm = [];
       this.processNewData(e.khung);
@@ -790,6 +859,10 @@ export class PlaybackComponent implements OnInit {
     else {
       this.isInKillingProcess = false;
     }
+  }
+  toTimestamp(dateTimeStr: string): number {
+    const iso = dateTimeStr.replace(" ", "T");
+    return new Date(iso).getTime();
   }
   async getlayoutNum(e) {
     this.layoutNumber = parseInt(e.khung);
@@ -810,6 +883,7 @@ export class PlaybackComponent implements OnInit {
               listOfPlayerToKill.push(player.killPlayer());
           }
         }
+
       });
       if (listOfPlayerToKill.length > 0) {
         Promise.all(listOfPlayerToKill).then(async tes => {
@@ -850,8 +924,8 @@ export class PlaybackComponent implements OnInit {
       this.getVideoFileChange(this.pl[layoutCam - 1], layoutCam - 1).then(res => {
         // this.onProcessChangePlayer(res, d.videoID, idx);
         this.onShowAlarm();
-        if (this.FileCamList !== null)
-          this.refreshBtnResize(this.pl[layoutCam - 1].videoID, layoutCam - 1);
+        // if (this.FileCamList !== null)
+        //   this.refreshBtnResize(this.pl[layoutCam - 1].videoID, layoutCam - 1);
         doneInitializing--
         if (doneInitializing == 0) {
           setTimeout(() => {
@@ -870,8 +944,8 @@ export class PlaybackComponent implements OnInit {
           this.getVideoFileChange(d, idx).then(res => {
             // this.onProcessChangePlayer(res, d.videoID, idx);
             this.onShowAlarm();
-            if (this.FileCamList !== null)
-              this.refreshBtnResize(d.videoID, idx);
+            // if (this.FileCamList !== null)
+            //   this.refreshBtnResize(d.videoID, idx);
             doneInitializing--
             if (doneInitializing == 0) {
               setTimeout(() => {
@@ -999,35 +1073,32 @@ export class PlaybackComponent implements OnInit {
       this.serverIdList[index] = '';
       this.arrCacheFileVideo[index] = '';
       this.arrTemp[index] = '';
-      this.removeFileVideoCache(index);
+      // this.removeFileVideoCache(index);
       this.arrInterval[index] = false;
       this.dataPlayer.splice(index, 1);
       this.ser.transferData('playersStatus', this.dataPlayer);
     }
 
   }
-  genQrCode(index) {
-    if (index > -1) {
-      let tam = this.playerConfig[index];
+  // genQrCode(index) {
+  //   if (index > -1) {
+  //     let tam = this.playerConfig[index];
 
-      const dialogRef = this._clrDialogService.open(QrCodeComponent, { data: { content: 'true', data: tam, url: tam.url } });
-      dialogRef.afterClosed().subscribe(result => {
-        this.dialogResult = result;
-      });
-    }
-
-
-  }
+  //     const dialogRef = this._clrDialogService.open(QrCodeComponent, { data: { content: 'true', data: tam, url: tam.url } });
+  //     dialogRef.afterClosed().subscribe(result => {
+  //       this.dialogResult = result;
+  //     });
+  //   }
+  // }
   chkItemArrEmpty(arr): boolean {
     for (let i = 0; i < arr.length; i++) {
       if (arr[i] !== '')
         return true;
     }
     return false;
-
   }
   public async refreshBtnResize(cameraId: string, idx) {
-    let camId = cameraId + '_' + idx;
+    let camId = 'video_' + cameraId + '_' + idx;
     let t = camId + '-player';
     this.box = this.grdCam.first.nativeElement;
     setTimeout(() => {
@@ -1035,9 +1106,8 @@ export class PlaybackComponent implements OnInit {
       let tam1 = this.box.getElementsByClassName(camId + '-player-zoom-btns');
       let tam2 = this.box.getElementsByClassName(camId + '-player-codec-txt');
       let motion = this.box.getElementsByClassName(camId + '-player-motionBtn');
-      // console.log('box', cameraId, tam);
+
       if (tam !== undefined) {
-        // console.log('height', tam.offsetHeight);
         if (tam.offsetHeight < 81) {
           tam1[0].setAttribute('style', 'height:40%; width:20px; top:20%');
           tam2[0].setAttribute('style', 'top: 20%; font-size: 0.8em;');
@@ -1082,14 +1152,67 @@ export class PlaybackComponent implements OnInit {
     this.refreshBtnResize(e.id.split('_')[0], e.id.split('_')[1]);
   }
   async ondownloadVideo(e: any) {
-    let obj = this.pl.find(o => o.videoID === e);
-    const link = this.renderer.createElement('a');
-    link.setAttribute('target', '_blank');
-    link.setAttribute('href', obj.url_download);
-    link.setAttribute('download', e + '.mp4');
-    link.click();
-    link.remove();
-    //}
+    this.getVideoDownloadUrl(e.videoName, e.start_time, e.end_time).then(data => {
+      const links = data.video_url + data.token;
+      this.downloadMP4(links, data.stream_name, data.start_date, data.end_date);
+    })
+  }
+
+  downloadMP4(url: string, cameraName: string, startDate: number, endDate: number) {
+    const fileName = cameraName + "-" + this.formatDateTimeVN(startDate) + "-" + this.formatDateTimeVN(endDate) + ".mp4"
+    // this.isLoading = true;
+    this.ser.showSuccess('Đang tải file: ' + cameraName);
+    this.fileService.downloadFileMP4(url).subscribe({
+      next: (event: any) => {
+        if (event.type === HttpEventType.DownloadProgress) {
+          if (event.total) {
+            // this.progress = Math.round((event.loaded / event.total) * 100);
+          }
+        }
+
+        if (event.type === HttpEventType.Response) {
+          const blob = new Blob([event.body], { type: 'video/mp4' });
+          const downloadUrl = window.URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = downloadUrl;
+          a.download = fileName;
+          a.click();
+          // this.isLoading = false;
+          // this.progress = 0;
+        }
+      },
+      error: () => {
+        this.ser.showError('Tải xuống không thành công');
+        // this.isLoading = false;
+        // this.progress = 0;
+      }
+    });
+  }
+
+  async getVideoDownloadUrl(name: string, startTime: number, endTime: number) {
+    const res = await this.apivideolist.getVideoDownload(name, startTime, endTime);
+    return res.data[0];
+  }
+
+  public downloadExcel(data): void {
+    const url: string = '[api endpoint here ]';
+    this.http.post(url, data.body, { responseType: 'blob' })
+      .subscribe((response: Blob) => saveAs(response, data.fileName + '.mp4'));
+  }
+  formatDateTimeVN(d: number) {
+    var date = new Date(d);
+    var year = date.getFullYear(),
+      month = date.getMonth() + 1, // months are zero indexed
+      day = date.getDate(),
+      hour = date.getHours(),
+      minute = date.getMinutes(),
+      second = date.getSeconds(),
+      hourFormatted = hour % 12 || 12, // hour returned in 24 hour format
+      minuteFormatted = minute < 10 ? "0" + minute : minute,
+      morning = hour < 12 ? " AM" : " PM";
+
+    return day + "/" + month + "/" + year + " " + hour + ":" + minuteFormatted + ":" +
+      second;
   }
   private convertDateToHours(data: any, id: string, idx: number) {
     let arrTime = [];
@@ -1126,7 +1249,6 @@ export class PlaybackComponent implements OnInit {
         this.timeLine = true;
         this.getFileVideoBackend(tam[this.timeLeft - 1], Id, idx);
         this.timeLeft--;
-        console.log(tam[this.timeLeft - 1]);
       }
       else {
         this.timeLine = false;
@@ -1163,15 +1285,7 @@ export class PlaybackComponent implements OnInit {
       })
     }
   }
-  openDialog(t: any, s: any) {
-    const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
-    dialogRef.afterClosed().subscribe(result => {
-      if (result) {
-        this.getChangeVideoFile(result.index, s, result.data);
-      }
-
-    });
-  }
+  
   async getChangeVideoFile(index: number, cam: any, videoList: any) {
     this.playerConfig[index] = '';
     await this.refreshFileVideoList(cam.videoName, videoList.video_id);
@@ -1224,6 +1338,11 @@ export class PlaybackComponent implements OnInit {
 
   }
   getListFileVideo(idx: number) {
-    this.openDialog(ListfilevideoComponent, this.playerConfig[idx]);
+    // this.openDialog(ListfilevideoComponent, this.playerConfig[idx]);
   }
+  
 }
+function saveAs(response: Blob, arg1: string): void {
+  throw new Error('Function not implemented.');
+}
+

@@ -116,8 +116,7 @@ export class PlaybackTimelineComponent implements OnInit {
 
   }
   getTimeFromplayback() {
-    //Hàm dùng tô màu các khung giờ có file ghi.
-    this.subscription.push(this.sharedData.subscribe('arrPlayerTime', d => {
+     this.subscription.push(this.sharedData.subscribe('arrPlayerTime', d => {
       let arr = [];
       if (d.length > 0) {
         d.forEach(e => {
@@ -218,6 +217,7 @@ export class PlaybackTimelineComponent implements OnInit {
 
   }
   selectFrame(e) {
+    console.log('Khung', e);
     this.khungHinh = e;
     this.layoutNum.emit({
       currentTimePick: this.displayTimeLabel,

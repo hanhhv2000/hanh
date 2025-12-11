@@ -179,7 +179,6 @@ async getAllCameras(){
   if (res.status === 'OK') {
     this.CameraList_ = res.data;
   }
-   console.log('resCam', this.CameraList_);
 }
 
   async getAllCamera(sta: boolean) {
@@ -188,23 +187,8 @@ async getAllCameras(){
     // console.log('res', res);
     if (res.status === 'OK') {
       this.cameraGroups = this.convertToTree(res.data);
-     
-      this.cameraGroups = this.mapStatusToTree([...this.cameraGroups])
-      // getChildren = (item: any) => item.children;
-      // this.getChildren(this.cameraGroups.)
-      //   let cameras: any = this.convertCameras(result.data, status);
-      //   const organizationIds = [...new Set(cameras.map((c: any) => c.organizationIds).flat(Infinity))];
-      //   organizationIds.sort();
-      //   organizationIds.forEach((orgId: string) => {
-      //     const camerasInOrg = cameras.filter((c: any) => c.organizationIds.includes(orgId));
-      //     this.cameraGroups.push({
-      //       orgId,
-      //       cameras: camerasInOrg,
-      //       expanded: false,
-      //     });
-      //   });
-       console.log('resdata',  this.cameraGroups);
-    }
+       this.cameraGroups = this.mapStatusToTree([...this.cameraGroups])
+     }
   }
   getChildren(item: any) {
     return item.children;
@@ -343,11 +327,6 @@ async getAllCameras(){
 
   }
   getHlsColorClass(data: any) {
-   
-    // const ids = this.CameraList_.map(item => item.id);
-    // this.getCameraById(camera.id).then(data=>{
-  //  console.log('camera', camera);
-    // if (camera.status == 2) {
     let sta = data.status == undefined ? '' : data.status;
     switch (sta) {
       case 'START': 
@@ -364,23 +343,18 @@ mapStatusToTree(nodes: any[]): any[] {
   const statusMap = new Map(
     this.CameraList_.map(s => [s._id, s.running_status])
   );
-// console.log('CameraList_', statusMap)
   const loop = (list: any[]): any[] => {
     return list.map(node => {
-      // console.log('node', node)
-      if (node.nodeType === 'camera') {
+       if (node.nodeType === 'camera') {
         const camId = node.camera.id || node.camera._id;
         node.camera = {
           ...node.camera,
           status: statusMap.get(camId) || 'unknown'
         };
-        // console.log('nodecamera', node.camera)
       }
-
       if (node.children?.length) {
         node.children = loop(node.children);
       }
-
       return node;
     });
   };
@@ -482,25 +456,15 @@ mapStatusToTree(nodes: any[]): any[] {
   nodeExpandedChange(event: any, node:any) {
     // this.cameraGroups.find((g: any) => g.orgId === orgId).expanded = event;
     // node.expanded = event;
-    console.log(event,node);
+
   }
   onNodeClick(event: MouseEvent, node:any) {
     event.stopPropagation();
-    // const clickedElement = event.target;
-    // const clickedGroup = this.cameraGroups.find((g: any) => g.orgId === orgId);
-    // if (this.isElementHasClass(clickedElement, 'clr-treenode-content')
-    //   && this.isElementHasClass(clickedElement.previousElementSibling, 'clr-treenode-caret')) {
-    //   clickedGroup.expanded = !clickedGroup.expanded;
-    // } else if (this.isElementHasClass(clickedElement.parentElement, 'clr-treenode-content')
-    //   && this.isElementHasClass(clickedElement.parentElement.previousElementSibling, 'clr-treenode-caret')) {
-    //   clickedGroup.expanded = !clickedGroup.expanded;
-    // }
+    
  if (node.nodeType === 'camera') {
     console.log('Camera selected:', node.id);
-    // logic chọn camera của bạn
-  } else {
-    // chọn vùng
-  }
+    
+  } 
 
   }
   closeModal() {
@@ -958,7 +922,6 @@ mapStatusToTree(nodes: any[]): any[] {
               else
                 return false;
             }
-
           } catch (error) {
             console.log('filter ', error)
             return false;
@@ -1219,53 +1182,12 @@ mapStatusToTree(nodes: any[]): any[] {
     else
       return FileColorClass.off;
   }
-  // ngOnChanges(changes: SimpleChanges) {
-  //   for (const propName in changes) {
-  //     // console.log('p',propName);
-  //     if (changes.hasOwnProperty(propName)) {
-  //       if (propName === 'live') {
-  //         switch (changes[propName].currentValue) {
-  //           case 'Live':
-  //             if (changes[propName].previousValue == undefined) {
-  //               this.getAllCamera(true)
-  //             }
-  //             else
-  //               setTimeout(() => {
-  //                 this.getCamToState(this.cameraGroups, true);
-  //               }, 300);
-  //             this.duplicated = false;
-  //             break;
-  //           case 'Playback':
-  //             if (changes[propName].previousValue == undefined) {
-  //               this.getAllCamera(false);
-  //             } else
-  //               setTimeout(() => {
-  //                 this.getCamToState(this.cameraGroups, false);
-  //               }, 300);
-  //             this.duplicated = true;
-  //             break;
-  //           case 'cutVideo':
-  //             if (changes[propName].previousValue == undefined) {
-  //               this.getAllCamera(true);
-  //             } else
-  //               setTimeout(() => {
-  //                 this.getCamToState(this.cameraGroups, true);
-  //               }, 300);
-  //             this.duplicated = false;
-  //             break;
-
-  //         }
-  //       }
-  //     }
-  //   }
-
-  // }
+  
   getListFileVideo(cam: any) {
     var arrTemp = [];
     arrTemp.push(cam);
     arrTemp.push(this.arrListCam);
-    // this.openDialog(ListfilevideoComponent, arrTemp);
-    console.log(arrTemp);
+  
   }
   async getCameraById(Id: string) {
     try {

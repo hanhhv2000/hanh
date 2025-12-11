@@ -2,6 +2,8 @@ import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { AppConfigService } from './app-config.service';
 import { AuthService } from './auth.service';
+import { Observable } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +12,7 @@ export class GeneralService {
   isLogin = false;
   userData
   APIUrl = 'http://10.70.123.100:8086/api/';
-  constructor(private router: Router, private globalConfig: AppConfigService, private auth: AuthService) { }
+  constructor(private http: HttpClient,private router: Router, private globalConfig: AppConfigService, private auth: AuthService) { }
   token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySUQiOiJzdXBlcjEiLCJpYXQiOjE2NTMzNzY4MzcsImV4cCI6MTY4NDkzNDQzN30.TXGAHAbf02oua-RkQ8B0BYZlLbbxxdr22FQl5M5yu_8';
   logout() {
     this.isLogin = false;
@@ -42,5 +44,14 @@ export class GeneralService {
     // return check;
     return true
   }
-
+  downloadFile(url: string): Observable<Blob> {
+    return this.http.get(url, { responseType: 'blob' });
+  }
+  downloadFileMP4(url: string): Observable<any> {
+    return this.http.get(url, {
+      responseType: 'blob',
+      observe: 'events',
+      reportProgress: true
+    });
+  }
 }
