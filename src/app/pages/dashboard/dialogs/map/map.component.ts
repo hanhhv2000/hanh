@@ -1,7 +1,7 @@
 import { Component, OnInit, Inject, ViewChildren, ElementRef, QueryList } from '@angular/core';
 import { GlobalStateService } from '@cds/core/internal';
 import { GridType, GridsterConfig, GridsterItem } from 'angular-gridster2';
-import { CLR_DIALOG_DATA, ClrDialogRef } from 'clr-dialog';
+// import { CLR_DIALOG_DATA, ClrDialogRef } from 'clr-dialog';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { AppConfigService } from 'src/app/services/app-config.service';
 
@@ -57,10 +57,10 @@ export class MapComponent implements OnInit {
     maxRows: this.row,
     // compactType: 'none'
   };
-  constructor(@Inject(CLR_DIALOG_DATA) public data, public dialogRef: ClrDialogRef<MapComponent>,
+  constructor(
     private ser: ShareDataService,
     private linkHLS: AppConfigService) {
-    this.content = data.content;
+    // this.content = data.content;
   }
 
   ngOnInit(): void {

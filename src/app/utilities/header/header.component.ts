@@ -1,6 +1,6 @@
 import { Component, ElementRef, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { Router } from '@angular/router';
-import { ClrDialogService } from 'clr-dialog';
+// import { ClrDialogService } from 'clr-dialog';
 import { Subscription } from 'rxjs';
 import { DieukhoanComponent } from 'src/app/pages/dashboard/dialogs/dieukhoan/dieukhoan.component';
 import { ShareDataService } from 'src/app/pages/share-data.service';
@@ -31,7 +31,7 @@ export class HeaderComponent implements OnInit {
   titleBtn: string = ' Phóng lớn ';
   private subscription: Subscription;
   constructor(
-    private _clrDialogService: ClrDialogService,
+    
     private router: Router,
     private api: ApiService,
     private auth: AuthService,
@@ -40,7 +40,7 @@ export class HeaderComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    this.username = this.auth.userInfo.userId;
+    this.username = this.auth.userInfo.username;
     this.subscription = this.ser.subscribe('onToggleResize', d => {
       if (!d) {
         this.ontoggleResize();
@@ -51,44 +51,20 @@ export class HeaderComponent implements OnInit {
   }
 
   ngAfterViewInit() {
-    // setTimeout(() => {
-    //   this.attShape = document.getElementsByClassName('nav-icon-text')[0].children;
-    //   // this.attTitle = document.getElementsByClassName('nav-icon-text')[0];
-    //   this.attShape[0].setAttribute('shape', 'video-camera');
-    //   this.titleOption = " Trực tiếp ";
-    // }, 400);
-    // this.resizeBtn_ = this.resizeBtnChildren.first.nativeElement;
-    // this.resizeBtn_Groups = this.resizeBtn_.getElementsByTagName('clr-dropdown')[0];
-    // console.log('group', this.resizeBtn_Groups)
-    // this.resizeBtn_Groups.addEventListener('click', this.onClickOpen.bind(this));
-    // const ar =     btnresize.getAttribute('aria-expanded');
-    // console.log(ar);
+    setTimeout(() => {
+      this.attShape = document.getElementsByClassName('nav-icon-text')[0].children;
+      // this.attTitle = document.getElementsByClassName('nav-icon-text')[0];
+      this.attShape[0].setAttribute('shape', 'video-camera');
+      this.titleOption = " Trực tiếp ";
+    }, 400);
+    this.resizeBtn_ = this.resizeBtnChildren.first.nativeElement;
+    this.resizeBtn_Groups = this.resizeBtn_.getElementsByTagName('clr-dropdown')[0];
+    console.log('group', this.resizeBtn_Groups)
+    this.resizeBtn_Groups.addEventListener('click', this.onClickOpen.bind(this));
+    
   }
   onClickOpen(e) {
-    // console.log('e', e);
-    // const btnresize = this.resizeBtn_Groups.getElementsByClassName('nav-icon-text dropdown-toggle')[0];
-    // const ar = btnresize.getAttribute('aria-expanded');
-    // if (ar == 'true') {
-    //   this.btnsize = this.resizeBtn_Groups.getElementsByTagName('clr-dropdown-menu')[0];
-    //   console.log('group1', this.btnsize)
-    //   const btnP = this.btnsize.getElementsByTagName('button');
-    //   console.log('group2', btnP)
-      // const clrIcon = btnP.getElementsByTagName('clr-icon')[0];
-      // if (this.attShape[0].getAttribute('shape') === 'resize') {
-      //   clrIcon.setAttribute('shape', 'resize');
-      //   btnP.setAttribute('title', this.titleOption);
-      //   this.titleBtn = this.titleOption;
-      // } else if (this.attShape[0].getAttribute('shape') === 'shrink') {
-      //   clrIcon.setAttribute('shape', 'shrink');
-      //   btnP.setAttribute('title', this.titleOption);
-      //   this.titleBtn = this.titleOption;
-      // }
-      // else {
-      //   clrIcon.setAttribute('shape', 'resize');
-      //   btnP.setAttribute('title', ' Phóng lớn ');
-      //   this.titleBtn = ' Phóng lớn ';
-      // }
-    // }
+    
   }
 
   public async logMeOut() {
@@ -137,31 +113,31 @@ export class HeaderComponent implements OnInit {
       shapeTitle: 'world',
       isReview: true
     }
-    this.openDialogDieuKhoan(DieukhoanComponent, tam);
+    // this.openDialogDieuKhoan(DieukhoanComponent, tam);
   }
-  openDialogDieuKhoan(t: any, s: any) {
-    const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
-    dialogRef.afterClosed().subscribe(result => {
-      const tam = result.data;
-      console.log('tam', tam);
-      if (tam) {
-        //User đồng ý hủy bỏ agreement
-        //Mở dialog xác nhận confirm thêm lần nữa
-        this.openDialogXacNhan(XacnhanComponent, { isRevertAgreement: true })
-      }
-    });
-  }
-  openDialogXacNhan(t: any, s: any) {
-    const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
-    dialogRef.afterClosed().subscribe(result => {
-      const tam = result.data;
-      console.log('tam', tam);
-      if (tam) {
-        this.updateUserInfo();
-        this.logMeOut();
-      }
-    });
-  }
+  // openDialogDieuKhoan(t: any, s: any) {
+  //   const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
+  //   dialogRef.afterClosed().subscribe(result => {
+  //     const tam = result.data;
+  //     console.log('tam', tam);
+  //     if (tam) {
+  //       //User đồng ý hủy bỏ agreement
+  //       //Mở dialog xác nhận confirm thêm lần nữa
+  //       this.openDialogXacNhan(XacnhanComponent, { isRevertAgreement: true })
+  //     }
+  //   });
+  // }
+  // openDialogXacNhan(t: any, s: any) {
+  //   const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
+  //   dialogRef.afterClosed().subscribe(result => {
+  //     const tam = result.data;
+  //     console.log('tam', tam);
+  //     if (tam) {
+  //       this.updateUserInfo();
+  //       this.logMeOut();
+  //     }
+  //   });
+  // }
 
   async updateUserInfo() {
     let res: any;
@@ -191,10 +167,14 @@ export class HeaderComponent implements OnInit {
     this.titleOption = " Trực tiếp ";
   }
   playBack() {
-   
-    this.router.navigate(['/dashboard/playback']);
+      this.router.navigate(['/dashboard/playback']);
     this.attShape[0].setAttribute('shape', 'replay-all');
     this.titleOption = " Xem lại ";
+  }
+   onPreset() {
+     this.router.navigate(['/dashboard/presets']);
+    this.attShape[0].setAttribute('shape', 'video-gallery');
+    this.titleOption = " Preset ";
   }
   
 }

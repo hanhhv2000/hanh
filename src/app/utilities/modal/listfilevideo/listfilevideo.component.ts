@@ -3,7 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { PlaybackComponent } from 'app/pages/dashboard/playback/playback.component';
 import { ShareDataService } from 'app/pages/share-data.service';
 import { ApiService } from 'app/services/api.service';
-import { CLR_DIALOG_DATA, ClrDialogRef } from 'clr-dialog';
+// import { CLR_DIALOG_DATA, ClrDialogRef } from 'clr-dialog';
 import { Subscription } from 'rxjs';
 
 @Component({
@@ -37,9 +37,9 @@ export class ListfilevideoComponent implements OnInit {
   khungHinh : number =1;
 
 
-  constructor(@Inject(CLR_DIALOG_DATA) public data, private ser: ShareDataService, private fb: FormBuilder,
-    private apivideolist: ApiService, public dialogRef: ClrDialogRef<PlaybackComponent>) {
-    this.content = data.content;
+  constructor( private ser: ShareDataService, private fb: FormBuilder,
+    private apivideolist: ApiService,) {
+    // this.content = data.content;
     this.fileForm = this.fb.group({
       donviCha: ['', [
         Validators.required,
@@ -111,7 +111,7 @@ export class ListfilevideoComponent implements OnInit {
     if (this.FileCamList) {
       // let tam = this.content.videoID.split('_');
       let tam = this.khungHinh -1;
-      this.dialogRef.close({ data: this.FileCamList, index: tam });
+      // this.dialogRef.close({ data: this.FileCamList, index: tam });
       // this.dialogRef.close({ data: this.FileCamList, index: tam[1] });
       this.basic = false;
     } else

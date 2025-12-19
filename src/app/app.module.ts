@@ -14,7 +14,7 @@ import { AppComponent } from './app.component';
 import { LoginComponent } from './pages/login/login.component';
 import { SharedModule } from './shared/shared.module';
 import { UtilitiesModule } from './utilities/utilities.module';
-import { ModalModule } from 'angular-custom-modal';
+// import { ModalModule } from 'angular-custom-modal';
 import { AppConfigService } from './services/app-config.service';
 // import '@cds/core/icon/register.js';
 
@@ -43,6 +43,7 @@ import { AutofocusDirective } from './pages/autofocus.directive';
 import { PresetPopupComponent } from './pages/preset-popup/preset-popup.component';
 import { GridsterModule } from 'angular-gridster2';
 import { HomeComponent } from './home/home.component';
+// import { PresetsComponent } from './dashboard/presets/presets.component';
 // import { DisablenodeComponent } from './utilities/disablenode.component';
 
 // add the icons to the @cds/core ClarityIcons API
@@ -64,6 +65,7 @@ import { HomeComponent } from './home/home.component';
     AutofocusDirective,
     PresetPopupComponent,
     HomeComponent,
+    // PresetsComponent,
     // DisablenodeComponent,
   ],
   imports: [
@@ -82,7 +84,7 @@ import { HomeComponent } from './home/home.component';
       positionClass: 'toast-top-right',
       preventDuplicates: true,
     }),
-    ModalModule,
+    // ModalModule,
   ],
   providers: [
     {

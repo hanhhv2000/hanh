@@ -10,7 +10,7 @@ import { AuthService } from 'src/app/services/auth.service';
 import { environment } from 'src/environments/environment';
 import { Subscription } from 'rxjs';
 import { ShareDataService } from '../share-data.service';
-import { ClrDialogService } from 'clr-dialog';
+// import { ClrDialogService } from 'clr-dialog';
 import { DieukhoanComponent } from '../dashboard/dialogs/dieukhoan/dieukhoan.component';
 export let browserRefresh = false;
 const CACHE_LOGIN_COUNTER = 'login_Counter';
@@ -59,21 +59,18 @@ export class LoginComponent implements AfterViewInit, OnInit {
     private appConfig: AppConfigService,
     private auth: AuthService,
     private cam_status_manager: CamStatusManagerService,
-    // private toastr: ToastrService,
-    private ser: ShareDataService,
-    private _clrDialogService: ClrDialogService,
+     private ser: ShareDataService,
   ) {
     this.subscription.push(router.events.subscribe((event) => {
       if (event instanceof NavigationStart) {
         browserRefresh = !router.navigated;
-        console.log('br', browserRefresh)
+        // console.log('br', browserRefresh)
       }
     }));
   }
 
   ngOnInit(): void {
     console.log('Login component init');
-
     if (this.auth.userInfo) {
       console.log('User session still valid, navigating to dashboard...');
       this.router.navigate(['dashboard/display-cam']);
@@ -124,11 +121,6 @@ export class LoginComponent implements AfterViewInit, OnInit {
        console.log(res)
       this.hideSpinner();
       if (res.data.status === 'OK') {
-        // this.ser.showSuccess('Mã xác thực OTP đã được gửi đến số điện thoại của bạn.');
-        // this.showOtp = true;
-        setTimeout(() => {
-          this.otpInputElement.nativeElement.focus();
-        }, 0);
         this.ErrorShowNote = false;
         this.auth.saveUserSessionToCache(res.data, this.rememberMe);
         this.chkUserData();
@@ -366,26 +358,26 @@ export class LoginComponent implements AfterViewInit, OnInit {
     return kq;
   }
 
-  openDialog(t: any, s: any) {
-    // this.luongInputUpdate = [];
-    const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
-    dialogRef.afterClosed().subscribe(result => {
-      const tam = result.data;
-      console.log('tam', tam);
-      if (tam) {
-        // this.updateUserInfo();
-        this.router.navigate(['dashboard/display-cam']);
-        // this.cam_status_manager.startSocket(res.data.token);
-      }
-      else {
-        this.auth.clearCache();
-        this.router.navigate(['login']);
-        this.showOtp = false;
-        this.password = '';
-      }
+  // openDialog(t: any, s: any) {
+  //   // this.luongInputUpdate = [];
+  //   const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
+  //   dialogRef.afterClosed().subscribe(result => {
+  //     const tam = result.data;
+  //     console.log('tam', tam);
+  //     if (tam) {
+  //       // this.updateUserInfo();
+  //       this.router.navigate(['dashboard/display-cam']);
+  //       // this.cam_status_manager.startSocket(res.data.token);
+  //     }
+  //     else {
+  //       this.auth.clearCache();
+  //       this.router.navigate(['login']);
+  //       this.showOtp = false;
+  //       this.password = '';
+  //     }
 
-    });
-  }
+  //   });
+  // }
   onShowDieuKhoan() {
     // if (this.chkVaitroQuyen('cam_create')) {
     let tua = 'Điều khoản khách hàng';
@@ -397,10 +389,10 @@ export class LoginComponent implements AfterViewInit, OnInit {
       shape: 'check',
       shapeTitle: 'world'
     }
-    this.openDialog(DieukhoanComponent, tam);
+    // this.openDialog(DieukhoanComponent, tam);
   }
   async chkUserData() {
-    if (this.auth.userInfo.userData?.acceptCutomer) {
+    if (this.auth.userInfo.username) {
       this.router.navigate(['dashboard/display-cam']);
     } else {
       this.onShowDieuKhoan();

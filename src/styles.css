@@ -14,6 +14,7 @@ body {
   font-family: Roboto, "Helvetica Neue", sans-serif;
   font-size: 0.6rem;
   margin: 0;
+  background-color: #1e1e2f !important;
 }
 
 .modal-dialog {
@@ -68,7 +69,7 @@ body {
  * Override Clarity-Core's styles
  **************************************************************************************/
 
-cds-modal {
+clr-modal {
   --background: #21333b;
   --border-color: #253941;
   --cds-alias-object-interaction-color: var(--text-color);
@@ -77,14 +78,14 @@ cds-modal {
   font-size: inherit;
 }
 
-cds-modal-header,
-cds-modal-content,
-cds-modal-actions {
+clr-modal-header,
+clr-modal-content,
+clr-modal-actions {
   color: var(--text-color);
   font-size: inherit;
 }
 
-cds-modal cds-modal-header .chu {
+clr-modal clr-modal-header .chu {
   font-size: 0.8rem;
   letter-spacing: 0.05rem;
   text-shadow: 1px 1px 2px #aeaeb1;
@@ -92,7 +93,7 @@ cds-modal cds-modal-header .chu {
   word-spacing: 0.2rem;
 }
 
-cds-modal-actions {
+clr-modal-actions {
   padding-top: 1.2rem;
   text-transform: uppercase;
 }
@@ -370,23 +371,12 @@ scrollbar[orient="vertical"] {
   margin-left: 10px;
 }
 
-select {
-  display: block;
-  box-sizing: border-box;
-  box-shadow: 0 1px 0 1px rgba(0, 0, 0, 0.04);
-  -moz-appearance: none;
-  -webkit-appearance: none;
-  appearance: none;
-  color: #e3e3e3;
-  padding-right: 20px !important;
-  background: #1e1e2f url(./assets/imgs/arrow-up-select.png) no-repeat 100% 50% !important;
-}
 
 select option {
   font-weight: normal;
   background: #494b69;
   color: #e3e3e3;
-}
+} 
 
 form hr {
   margin-top: 0;
@@ -549,4 +539,13 @@ hr {
   .dropdown-multiselect--active
   .dropdown-multiselect__caret {
   transform: rotateZ(180deg) !important;
+}
+
+.gridster-item {
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 4px;
+  box-shadow: 0 0 2px rgba(0,0,0,0.1);
+  box-sizing: border-box;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }

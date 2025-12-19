@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { ClrDialogService } from 'clr-dialog';
+// import { ClrDialogService } from 'clr-dialog';
 import { ToastrService } from 'ngx-toastr';
 import { Preset, User } from 'src/app/pages/share-data';
 import { ApiService } from 'src/app/services/api.service';
@@ -30,7 +30,7 @@ export class ChildsequenceComponent implements OnInit {
     { name: 'Tên', width: '65' },
     { name: 'Số lượng Cam', width: '15' },
   ];
-  constructor(private toast: ToastrService, private api: ApiService, private _clrDialogService: ClrDialogService) { }
+  constructor(private toast: ToastrService, private api: ApiService) { }
 
   ngOnInit(): void {
     this.refresh_sequence();
@@ -38,9 +38,8 @@ export class ChildsequenceComponent implements OnInit {
 
   async refresh_sequence() {
     const res = await this.api.getAllSequences();
-    this.sequencename = res['data'];
-    console.log('res', res)
-  }
+    console.log('res.data',res);
+   }
   selectionChanged(value: any) {
     // console.log(value);
     this.messageChanged.next(value);
@@ -49,7 +48,7 @@ export class ChildsequenceComponent implements OnInit {
     //console.log(e);
     let tam = 'sequence : ' + e.sequenceName;
     this.seqId = e.sequenceId;
-    this.openDialog(XacnhanComponent, tam);
+    // this.openDialog(XacnhanComponent, tam);
   };
   onMsgChange(item: any) {
     if (item) {
@@ -68,7 +67,6 @@ export class ChildsequenceComponent implements OnInit {
     }
     this.preset = tam;
     // this.modalPreset.open(this.preset);
-    this.openDialog(ListpresetComponent, tam)
   }
   onAdd() {
     let tam = {
@@ -80,7 +78,7 @@ export class ChildsequenceComponent implements OnInit {
       shapeTitle: 'plus-circle'
     }
     this.preset = tam;
-    this.openDialog(ListpresetComponent, tam)
+    // this.openDialog(ListpresetComponent, tam)
     // this.modalPreset.open(this.preset);
   }
   onReceiceSignal(e: any) {
@@ -112,20 +110,20 @@ export class ChildsequenceComponent implements OnInit {
   //     console.log('msg:', us);
   //   })
   // }
-  openDialog(t: any, s: any) {
-    const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
-    dialogRef.afterClosed().subscribe(result => {
-      this.dialogResult = result.data;
-      if (this.dialogResult) {
-        switch (t) {
-          case XacnhanComponent:
-            this.ondeleteSequence(this.seqId);
-            break;
-        }
+  // openDialog(t: any, s: any) {
+  //   const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
+  //   dialogRef.afterClosed().subscribe(result => {
+  //     this.dialogResult = result.data;
+  //     if (this.dialogResult) {
+  //       switch (t) {
+  //         case XacnhanComponent:
+  //           this.ondeleteSequence(this.seqId);
+  //           break;
+  //       }
 
-      }
-    });
-  }
+  //     }
+  //   });
+  // }
 
 
 }

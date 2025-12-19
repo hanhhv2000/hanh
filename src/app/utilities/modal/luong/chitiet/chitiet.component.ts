@@ -1,6 +1,6 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { CLR_DIALOG_DATA, ClrDialogRef, ClrDialogService } from 'clr-dialog';
+// import { CLR_DIALOG_DATA, ClrDialogRef, ClrDialogService } from 'clr-dialog';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 
@@ -53,9 +53,9 @@ export class ChitietComponent implements OnInit {
   singleSelected: any = [];
 
 
-  constructor(@Inject(CLR_DIALOG_DATA) public data, private fb: FormBuilder, private _clrDialogService: ClrDialogService,
-    public dialogRef: ClrDialogRef<ChitietComponent>, private api: ApiService, private ser: ShareDataService) {
-    this.content = data.content;
+  constructor( private fb: FormBuilder, 
+     private api: ApiService, private ser: ShareDataService) {
+    // this.content = data.content;
     this.signUpForm = this.fb.group({
       rtsp: ['', [
         Validators.required,

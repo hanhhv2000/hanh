@@ -1,7 +1,7 @@
 import { Component, Inject, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ClrForm } from '@clr/angular';
-import { CLR_DIALOG_DATA, ClrDialogRef } from 'clr-dialog';
+// import { CLR_DIALOG_DATA, ClrDialogRef } from 'clr-dialog';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import axios from 'axios';
 declare var window
@@ -19,8 +19,8 @@ export class DieukhoanComponent implements OnInit {
   description: string;
   selected: boolean = false;
   signUpForm: FormGroup;
-  constructor(@Inject(CLR_DIALOG_DATA) public data, public dialogRef: ClrDialogRef<DieukhoanComponent>, private fb: FormBuilder, private ser: ShareDataService) {
-    this.content = data.content;
+  constructor(private fb: FormBuilder, private ser: ShareDataService) {
+    // this.content = data.content;
     this.signUpForm = this.fb.group({
       chk: ['', [Validators.required]],
     });
@@ -43,14 +43,14 @@ export class DieukhoanComponent implements OnInit {
       this.ser.showInfo("Chưa chọn đồng ý điều khoản!");
       return false;
     } else {
-      this.dialogRef.close({ data: true });
+      // this.dialogRef.close({ data: true });
       this.modal = false;
     }
     // this.dialogRef.close({ data: false });
     // this.modal = false;
   }
   btnNotOK_Click() {
-    this.dialogRef.close({ data: false });
+    // this.dialogRef.close({ data: false });
     this.modal = false;
   }
   onChangeCheck() {
@@ -59,7 +59,7 @@ export class DieukhoanComponent implements OnInit {
     console.log(this.signUpForm.controls.chk.value);
   }
   revertAgreement_Click() {
-    this.dialogRef.close({ data: true });
+    // this.dialogRef.close({ data: true });
     this.modal = false;
   }
 

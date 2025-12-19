@@ -61,11 +61,7 @@ export class AuthService {
   public saveUserSessionToCache(data: any, rememberMe: boolean) {
     console.log('data', data)
     const { token, refreshToken, user } = data;
-
-    // Giải mã JWT token nếu cần kiểm tra exp
     const decoded: any = jwt_decode(token);
-
-    // Map lại dữ liệu user từ API mới
     this.userInfo = {
       userId: user._id,
       username: user.account_name,
@@ -82,8 +78,6 @@ export class AuthService {
       tokenExp: decoded.exp,
       rememberMe,
     };
-
-    // Lưu vào cache/localStorage
     this.setCache();
   }
   /**
@@ -159,10 +153,11 @@ export class AuthService {
     (this.globalConfig.isPersistentData ? localStorage : sessionStorage).removeItem(CACHE_ITEM_ROLEPERMISSION);
   }
 
-  private loadUserSessionFromCache() {
+  public loadUserSessionFromCache() {
     const cachedUserInfo = (this.globalConfig.isPersistentData ? localStorage : sessionStorage).getItem(CACHE_ITEM_NAME);
     const cachedRolesInfo = (this.globalConfig.isPersistentData ? localStorage : sessionStorage).getItem(CACHE_ITEM_ROLEPERMISSION);
     this.userRoles = JSON.parse(cachedRolesInfo);
+    console.log(cachedUserInfo);
     if (cachedUserInfo) {
       try {
         this.userInfo = JSON.parse(cachedUserInfo);

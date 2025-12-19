@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { CLR_DIALOG_DATA } from 'clr-dialog';
+// import { CLR_DIALOG_DATA } from 'clr-dialog';
 declare var QRCode: any;
 
 
@@ -13,9 +13,9 @@ export class QrCodeComponent implements OnInit {
   content: any;
 
 
-  constructor(@Inject(CLR_DIALOG_DATA) public data) {
-    console.log('data ', data);
-    this.content = data;
+  constructor() {
+    // console.log('data ', data);
+    // this.content = data;
   }
 
   ngOnInit(): void {

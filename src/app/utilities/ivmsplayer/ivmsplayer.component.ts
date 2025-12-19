@@ -1,4 +1,4 @@
-/// <reference types="@types/dom-mediacapture-record" />
+
 
 import { Component, ElementRef, Input, OnInit, NgZone, Output, EventEmitter, SimpleChanges } from '@angular/core';
 import { setupCanvas } from '../../../assets/web-gl-render.js';
@@ -1537,6 +1537,7 @@ export class IvmsplayerComponent implements OnInit {
       this.recordBtn.classList.add(`${this.config.videoID}-record-btn-blink`);
 
       this.videoStream = this.canvas.captureStream(30);
+      if (this.videoStream) {
       this.mediaRecorder = new MediaRecorder(this.videoStream);
 
       let self = this;
@@ -1544,6 +1545,7 @@ export class IvmsplayerComponent implements OnInit {
       this.mediaRecorder.ondataavailable = function (e) {
         self.recordedChunk.push(e.data);
       };
+    }
 
       this.mediaRecorder.onstop = function (e) {
         let duration = Date.now() - startTime;
@@ -1552,7 +1554,7 @@ export class IvmsplayerComponent implements OnInit {
         document.body.appendChild(a);
         a.setAttribute('style', 'display: none;');
 
-        let blobHasNoTime = new Blob(self.recordedChunk, { 'type': 'video/webm' });
+        let blobHasNoTime = new Blob(this.recordedChunk, { 'type': 'video/webm' });
 
         fixWebmDuration(blobHasNoTime, duration, { logger: false })
           .then(function (fixedBlob) {
@@ -1561,7 +1563,7 @@ export class IvmsplayerComponent implements OnInit {
             a.download = new Date().toLocaleTimeString();
             a.click();
             window.URL.revokeObjectURL(videoURL);
-            self.recordedChunk = [];
+            this.recordedChunk = [];
           });
       };
       this.mediaRecorder.start();

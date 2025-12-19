@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject, ElementRef, QueryList, ViewChildren, Renderer2 } from '@angular/core';
-import { CLR_DIALOG_DATA, ClrDialogRef, ClrDialogService } from 'clr-dialog';
+// import { CLR_DIALOG_DATA, ClrDialogRef, ClrDialogService } from 'clr-dialog';
 import { ChitietComponent } from './chitiet/chitiet.component';
 import { ApiService } from 'src/app/services/api.service';
 import { CameraTreeListComponent } from '../../camera-tree-list/camera-tree-list.component';
@@ -26,13 +26,13 @@ export class LuongComponent implements OnInit {
   singleSelected: any = [];
   singleSelectedIN: any = []
   RecordingResolutions: any = [];
-  constructor(@Inject(CLR_DIALOG_DATA) public data,
-    public dialogRef: ClrDialogRef<LuongComponent>,
-    private _clrDialogService: ClrDialogService,
+  constructor(
+    // public dialogRef: ClrDialogRef<LuongComponent>,
+    // private _clrDialogService: ClrDialogService,
     private elementRef: ElementRef,
     private renderer: Renderer2,
     private api: ApiService) {
-    this.content = data.content;
+    // this.content = data.content;
   }
 
   ngOnInit(): void {
@@ -70,18 +70,18 @@ export class LuongComponent implements OnInit {
       shape: 'check',
       shapeTitle: 'update',
     }
-    this.openDialog(ChitietComponent, tam);
+    // this.openDialog(ChitietComponent, tam);
   }
-  openDialog(t: any, s: any) {
-    const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
-    dialogRef.afterClosed().subscribe(result => {
-      const tam = result.data;
-    });
-  }
+  // openDialog(t: any, s: any) {
+  //   const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
+  //   dialogRef.afterClosed().subscribe(result => {
+  //     const tam = result.data;
+  //   });
+  // }
   submit() {
     if (this.streamCamera.length > 0) {
       this.modal = false;
-      this.dialogRef.close({ data: this.streamCamera })
+      // this.dialogRef.close({ data: this.streamCamera })
     }
   }
   selectedCamera(d: any) {

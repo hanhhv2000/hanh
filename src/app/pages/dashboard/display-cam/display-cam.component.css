@@ -306,8 +306,9 @@ a.tooltip:hover span {
   left: 65%;
   top: 65%;
   z-index: 1;
-  margin: -75px 0 0 -75px;
-  /* background-color: darkgrey; */
+  /* margin: -75px 0 0 -75px; */
+ width: 30px;    /* nhỏ lại */
+  height: 30px;
 }
 
 .clock-container {

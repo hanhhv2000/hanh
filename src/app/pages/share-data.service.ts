@@ -3,9 +3,10 @@ import { FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import * as dayjs from 'dayjs';
 import { ToastrService } from 'ngx-toastr';
-import { BehaviorSubject, filter, map, Subject, Subscription } from 'rxjs';
+import { BehaviorSubject,  Subject, Subscription } from 'rxjs';
 import { change_icon, dTimeVideo, fileCamList, resize_scr, ShareData, share_layoutConfigCam, spiner_sig, userInformation, video } from '../pages/share-data';
 import { AppConfigService } from '../services/app-config.service';
+import { map, filter } from 'rxjs/operators';
 // dayjs.extend(utc);
 // dayjs.extend(timezone);
 interface MessageInfor {

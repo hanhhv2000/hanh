@@ -1,11 +1,8 @@
-/* .header-7{
-  background-color: #1e1e2f !important;
-} */
+
 header .header-nav .nav-link {
-  line-height: 3rem;
+  line-height: 2.5rem;
   padding-bottom: 0;
   padding-top: 0;
-  /* background-color: #1e1e2f; */
 }
 
 header .header-nav .nav-link:last-of-type {
@@ -16,13 +13,6 @@ header .header-nav .nav-link:last-of-type::after {
   display: none;
 }
 
-/* header .header-nav .nav-link.active {
-  background-color:  #33383e;
-}
-
-header .header-nav .nav-link:hover {
-  background-color: #292f32;
-} */
 
 header .header-actions .nav-icon-text .nav-text {
   margin-left: .2rem;
@@ -42,9 +32,6 @@ header .header-actions .dropdown-menu .dropdown-item {
 
 .btn {
   outline: none;
-  /* border: solid 1px cadetblue;
-  margin-top: 0.2vh; */
- 
 }
 
 a clr-icon {
@@ -54,15 +41,9 @@ a clr-icon {
   font: 12px bolder Georgia, serif;
   font-size: 12px;
   text-transform: uppercase;
-  /*margin-top: 5px;*/
   word-spacing: 3px;
   letter-spacing: 1px;
   color: white;
-  /* color: darkcyan; */
   text-shadow: 1px 1px 2px #aeaeb1;
   margin-top: 0px;
-  /*text-shadow: 0px 0px 1px #003cb3;*/
 }
-/* .nav-link {
-  object-fit: cover;
-} */

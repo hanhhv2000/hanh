@@ -30,18 +30,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/0.4.2/leaflet.draw.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.freedraw/2.0.1/leaflet-freedraw.web.js"></script>
 
-  <!-- <link rel="stylesheet" href="https://unpkg.com/clarity-icons/clarity-icons.min.css">
-  <link rel="stylesheet" href="https://unpkg.com/@clr/ui/clr-ui-dark.min.css" /> -->
-  <!-- <link rel="stylesheet" href="../node_modules/@clr/ui/clr-ui.min.css">
-  <link rel="stylesheet" href="../node_modules/@clr/icons/clr-icons.min.css">
-  <script src="../node_modules/@webcomponents/webcomponentsjs/custom-elements-es5-adapter.js"></script>
-  <script src="../node_modules/@webcomponents/webcomponentsjs/webcomponents-bundle.js"></script>
-  <script src="../node_modules/@clr/icons/clr-icons.min.js"></script> -->
-  <!-- <script src="https://unpkg.com/@webcomponents/webcomponentsjs/custom-elements-es5-adapter.js"></script>
-  <script src="https://unpkg.com/@webcomponents/custom-elements/custom-elements.min.js"></script>
-  <script src="https://unpkg.com/clarity-icons/clarity-icons.min.js"></script> -->
-
-
+  
   <!--CLARITY ICONS STYLE-->
   <link rel="stylesheet" href="assets/clr-icons.min.css">
   <!--CLARITY ICONS DEPENDENCY: CUSTOM ELEMENTS POLYFILL-->
@@ -119,13 +108,11 @@
       // console.log('afsdfs')
     }
   </script>
-
 </head>
-
-<body cds-text="body">
+<!-- <body cds-theme="light"> -->
+<body  cds-text="body">
   <app-root></app-root>
   <!-- <app-root (dataResize)='onOffFullScreen($event);'></app-root> -->
-
   <script>
     if (typeof (Worker) !== "undefined") {
       if (typeof (w) == "undefined") {
@@ -136,5 +123,4 @@
     }
   </script>
 </body>
-
 </html>

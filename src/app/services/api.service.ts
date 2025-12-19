@@ -230,6 +230,20 @@ export class ApiService {
     getStatus: this.HOST_API_VMS + "/playback_link/status/{1}",
     getVideoDownload: this.HOST_API_VMS + "/vms/search?group=2",
   };
+  private presetUrls_aicam = {
+    getAllPreset: this.HOST_API_ADMIN + '/presets',
+    commonById: this.HOST_API_ADMIN + '/preset',
+    addPreset: this.HOST_API_ADMIN + "/preset/add",
+    deletePreset: this.HOST_API_ADMIN + "/preset/delete",
+    updatePreset: this.HOST_API_ADMIN + "/preset/update",
+  };
+  private sequenceUrls_aicam = {
+    getAllSequence: this.HOST_API_ADMIN + '/sequences',
+    commonById: this.HOST_API_ADMIN + '/sequence',
+    addSequence: this.HOST_API_ADMIN + "/sequence/add",
+    deleteSequence: this.HOST_API_ADMIN + "/sequence/delete",
+    updateSequence: this.HOST_API_ADMIN + "/sequence/update",
+  };
 
   // =================================================================================
   constructor(
@@ -356,6 +370,7 @@ export class ApiService {
   public async getCameraById_aicam(cameraId: string) {
     const url = this.generateUrlWithParams(this.cameraUrls_aicam.commonById, cameraId);
     const result = await this.get(url);
+    // console.log(result);
     return result.data;
   }
 
@@ -409,6 +424,128 @@ export class ApiService {
     const result = await this.get(url);
     console.log('result', result);
     return result.data;
+  }
+  // ------------------------------------------------------------------------------------------
+public async getAllPreset(page: number, limit: number) {
+    const query = {
+      page: page,
+      limit: limit,
+     };
+    //  const url = this.generateUrlWithParams(this.videoUrls_aicam.commonByParam, query);
+    const result = await this.get(this.presetUrls_aicam.getAllPreset, query);
+    console.log('result', result);
+    return result.data;
+  }
+
+public async createPreset(
+    presetName: string,
+    dashboard: Array<any>,
+    playerConfig: Array<any>,
+    mCols: number,
+    mRows: number,
+  ) {
+    const data = {
+      presetName,
+    dashboard,
+      playerConfig,
+      mCols,
+      mRows,
+     };
+    const result = await this.post(this.presetUrls_aicam.addPreset, data);
+     return result.data;
+  }
+  public async deletePreset(id: string) {
+    const query = {
+     _id :id
+     };
+    //  const url = this.generateUrlWithParams(this.videoUrls_aicam.commonByParam, query);
+    const result = await this.delete(this.presetUrls_aicam.deletePreset, query);
+    console.log('result', result,id);
+    return result;
+  }
+  public async updatePreset(
+    id :string,
+    presetName: string,
+    dashboard: Array<any>,
+    playerConfig: Array<any>,
+    mCols: number,
+    mRows: number,
+  ) {
+    const data = {
+      presetName,
+      dashboard,
+      playerConfig,
+      mCols,
+      mRows,
+     };
+    //   const query = {
+    //  _id :id
+    //  };
+     const url = this.generateUrlWithParams(this.presetUrls_aicam.updatePreset, '');
+    //  console.log('data',url)
+    const result = await this.post(url + '?_id='+id, data);
+    // console.log('data',result)
+    return result.data;
+  }
+//========================================================================================
+  public async getAllSequence(page: number, limit: number) {
+    const query = {
+      page: page,
+      limit: limit,
+     };
+    //  const url = this.generateUrlWithParams(this.videoUrls_aicam.commonByParam, query);
+    const result = await this.get(this.sequenceUrls_aicam.getAllSequence, query);
+    console.log('result', result);
+    return result.data;
+  }
+
+public async createSequence(
+    sequenceName: string,
+    presetList: Array<any>,
+    time: number,
+    note: string,
+  ) {
+    const data = {
+      sequenceName,
+      presetList,
+      time,
+      note,
+     };
+    const result = await this.post(this.sequenceUrls_aicam.addSequence, data);
+     return result.data;
+  }
+  public async deleteSequence(id: string) {
+    const query = {
+     _id :id
+     };
+    //  const url = this.generateUrlWithParams(this.videoUrls_aicam.commonByParam, query);
+    const result = await this.delete(this.sequenceUrls_aicam.deleteSequence, query);
+    console.log('result', result,id);
+    return result;
+  }
+  public async updateSequence(
+    id:string,
+    sequenceName: string,
+    presetList: Array<any>,
+    time: number,
+    note: string,
+  ) {
+    const data = {
+      sequenceName,
+      presetList,
+      time,
+      note,
+      replace: true
+     };
+    //  const query = id? {_id:id } : null;
+      const query = {
+     id :id
+     };
+     const url = this.generateUrlWithParams(this.sequenceUrls_aicam.updateSequence, data);
+      console.log('data',url)
+    const result = await this.post(url + '?_id='+ id, data);
+    console.log('data',result)
+    return result;
   }
 
 
@@ -1245,16 +1382,15 @@ export class ApiService {
 
   public async getAllSequences() {
     const result = await this.get(this.sequenceUrls.getAll);
-
-    return result.data;
+    return result;
   }
 
-  public async deleteSequence(sequenceId: string) {
-    const url = this.generateUrlWithParams(this.sequenceUrls.commonById, sequenceId);
-    const result = await this.delete(url);
+  // public async deleteSequence(sequenceId: string) {
+  //   const url = this.generateUrlWithParams(this.sequenceUrls.commonById, sequenceId);
+  //   const result = await this.delete(url);
 
-    return result.data;
-  }
+  //   return result.data;
+  // }
   // ---------------------------------------- SERVER APIS ----------------------------------------
 
   public async getAllServers() {
