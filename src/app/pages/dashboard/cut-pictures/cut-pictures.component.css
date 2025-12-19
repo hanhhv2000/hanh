@@ -2,8 +2,6 @@ gridster {
     min-height: 100%;
     min-width: 100%;
     overflow: hidden;
-    /* text-align: center; */
-    /* position: relative; */
     background-color: #f8f4f4;
 }
 

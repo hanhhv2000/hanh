@@ -66,10 +66,10 @@ select.clr-select {
     background-color: cadetblue;
 }
 
-:host::ng-deep option {
+/* :host::ng-deep option {
     color: rgb(240, 231, 231) !important;
     background-color: #21333b !important;
-}
+} */
 
 /* :host::ng-deep clr-checkbox-container>.clr-control-container {
     margin-top: 5px;
@@ -112,7 +112,7 @@ input[type=text] {
     max-height: none;
 }
 
-.clr-form-control-disabled,
+/* .clr-form-control-disabled,
 .clr-form-control-disabled .clr-control-label,
 .clr-form-control-disabled label,
 .clr-form-control,
@@ -121,7 +121,7 @@ input[type=text] {
     color: var(--text-color);
     font-weight: lighter;
     font-size: 11px;
-}
+} */
 
 :host::ng-deep span.chu {
     /* font: 16px bolder Georgia, serif; */

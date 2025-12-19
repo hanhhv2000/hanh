@@ -23,8 +23,9 @@ export class SequenceAppChildComponent implements OnInit {
     this.refresh_sequence();
   }
   async refresh_sequence() {
-    const res = await this.api.getAllSequences();
-    // console.log(res)
+    const res = await this.api.getAllSequence(1,50);
+    console.log(res)
+    if(res.status=='OK')
     this.sequencename = res.data;
 
   }

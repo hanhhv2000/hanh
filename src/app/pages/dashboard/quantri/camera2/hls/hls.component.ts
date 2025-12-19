@@ -23,6 +23,7 @@ export class HlsComponent implements OnInit {
   title: string;
   shapeTitle: string;
   toggleResolute: boolean = false;
+  statusHLS: string = 'Không';
   constructor(@Inject(CLR_DIALOG_DATA) public data, private fb: FormBuilder,
     private ser: ShareDataService,
     private api: ApiService,
@@ -139,6 +140,8 @@ export class HlsComponent implements OnInit {
   }
   isResoluionChange() {
     this.toggleResolute = !this.toggleResolute;
+    // this.toggleHLS = !this.toggleHLS;
+    this.statusHLS = this.toggleResolute == true ? 'Có' : 'Không';
   }
   sortObject(obj: any) {
     return Object.keys(obj)

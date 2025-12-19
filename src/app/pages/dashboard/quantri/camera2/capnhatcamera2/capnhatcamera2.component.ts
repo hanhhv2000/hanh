@@ -421,15 +421,6 @@ export class Capnhatcamera2Component implements OnInit {
       })
     }
 
-    // let objBody = this.content.data;
-    // if (objBody.hasOwnProperty('cameraId'))
-    //   delete objBody['cameraId'];
-
-    // let newObj = JSON.stringify(this.sortObject(body.input[0]));
-    // let oldObj = JSON.stringify(this.sortObject(objBody));
-    // console.log(objBody, body.input[0]);
-    // console.log('so++++', _.isEqual(oldObj, newObj));
-
     const tamOutput = body.input[0].output.length > 0 ? true : false;
     const controls = this.signUpForm.controls;
     this.clrForm.markAsTouched();
@@ -454,8 +445,7 @@ export class Capnhatcamera2Component implements OnInit {
   getColorClass() {
 
   }
-  onCapquyen() { }
-
+  
   checkHLS() {
     if (this.signUpForm.controls.checkHLS.value == true) {
       this.hlsDisable = true;

@@ -7,11 +7,9 @@
     </div>
     <div class="modal-body">
         <form clrForm [formGroup]="signUpForm" clrLayout="vertical">
-            <!-- <fieldset class="scheduler-border">
-                <legend class="scheduler-border">Thông tin cơ bản</legend> -->
             <div class="clr-row" style="height: 65px;">
                 <clr-input-container class="clr-col-12 clr-col-md-2">
-                    <label *ngIf="true">Mã camera</label>
+                    <label *ngIf="true" class="label-inverse">Mã camera</label>
                     <input clrInput type="text" formControlName="Ma" name="Ma" />
                     <!-- <clr-control-helper>Nhập mã server từ 3 đến 12 ký tự</clr-control-helper> -->
                     <clr-control-error *clrIfError="'required'">Mã không để trống!</clr-control-error>

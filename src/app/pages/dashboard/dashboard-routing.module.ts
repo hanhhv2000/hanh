@@ -4,11 +4,9 @@ import { RouterModule, Routes } from '@angular/router';
 import { RouteGuardService } from 'src/app/services/route-guard.service';
 import { DashboardComponent } from './dashboard.component';
 import { DisplayCamComponent } from './display-cam/display-cam.component';
-// import { DonviComponent } from './quantri/donvi/donvi.component';
 import { PlaybackComponent } from './playback/playback.component';
-
-import { ProfileManageDataBodyComponent } from './profile-manage/components/profile-manage-data/profile-manage-data-body/profile-manage-data-body.component';
-
+import { PresetsComponent } from './presets/presets.component';
+// import { ProfileManageDataBodyComponent } from './profile-manage/components/profile-manage-data/profile-manage-data-body/profile-manage-data-body.component';
 
 const routes: Routes = [
   {
@@ -31,12 +29,11 @@ const routes: Routes = [
       
       {
         canActivate: [RouteGuardService],
-        path: 'black-list-face',
-        data: { link: '/dashboard/black-list-face' },
-        component: ProfileManageDataBodyComponent,
+        path: 'presets',
+        data: { link: '/dashboard/presets' },
+        component: PresetsComponent,
       },
     
-
     ],
   },
 ];

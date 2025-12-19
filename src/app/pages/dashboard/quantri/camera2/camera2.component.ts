@@ -184,7 +184,7 @@ export class Camera2Component implements OnInit {
   GetInfo() {
     this.orgList = this.content.org;
     this.Server = this.content.server;
-    
+
     if (this.content.data.length === 0) {
       this.title = this.content.title;
       this.shapeTitle = this.content.shapeTitle;
@@ -232,7 +232,7 @@ export class Camera2Component implements OnInit {
   async getMeta() {
     try {
       const res = await this.api.getAllMeta();
-      
+
 
       this.meta = res.data;
       let tam = [];
@@ -252,9 +252,6 @@ export class Camera2Component implements OnInit {
     }
   }
   selectedCamera(d: any) {
-    
-    console.log('cam ', d);
-
     this.clearControls();
     if (d.enabled_ptz == 1) {
       let config_ptz = JSON.parse(d.config_ptz);
@@ -360,7 +357,7 @@ export class Camera2Component implements OnInit {
             var _addJob = null;
             this.luongInputUpdate.forEach((d, idx) => {
               let tam = [];
-              console.log('camera2 d',d);
+              console.log('camera2 d', d);
               d.output.forEach((o, index) => {
                 if (o.hls?.enable == 1) {
                   tam.push({
@@ -406,33 +403,35 @@ export class Camera2Component implements OnInit {
                   _addJob = {
                     "id": 0,
                     "cameraId": this.signUpForm.controls.Ma.value + '_' + d.note.num + '_' + (index),
-                    "value": JSON.stringify({config:{
-                      codec: o.timer.config.codec,
-                      interval: o.timer.config.interval, // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
-                      rate: o.timer.config.rate, // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
-                      size: o.timer.config.size,
-                      type: o.timer.config.type,
-                      outputNum: index + 1,
-                      timeStartFile: o.timer.config.timeStartFile,
-                      timeEndFile: o.timer.config.timeEndFile,
-                    }}),
+                    "value": JSON.stringify({
+                      config: {
+                        codec: o.timer.config.codec,
+                        interval: o.timer.config.interval, // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
+                        rate: o.timer.config.rate, // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
+                        size: o.timer.config.size,
+                        type: o.timer.config.type,
+                        outputNum: index + 1,
+                        timeStartFile: o.timer.config.timeStartFile,
+                        timeEndFile: o.timer.config.timeEndFile,
+                      }
+                    }),
                     "status": "1"
                   };
-                //   this.api.addJob({
-                //     "id": 0,
-                //     "cameraId": this.signUpForm.controls.Ma.value + '_' + d.note.num + '_' + (index),
-                //     "value": JSON.stringify({config:{
-                //       codec: o.timer.config.codec,
-                //       interval: o.timer.config.interval, // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
-                //       rate: o.timer.config.rate, // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
-                //       size: o.timer.config.size,
-                //       type: o.timer.config.type,
-                //       outputNum: index + 1,
-                //       timeStartFile: o.timer.config.timeStartFile,
-                //       timeEndFile: o.timer.config.timeEndFile,
-                //     }}),
-                //     "status": "1"
-                //   });
+                  //   this.api.addJob({
+                  //     "id": 0,
+                  //     "cameraId": this.signUpForm.controls.Ma.value + '_' + d.note.num + '_' + (index),
+                  //     "value": JSON.stringify({config:{
+                  //       codec: o.timer.config.codec,
+                  //       interval: o.timer.config.interval, // số giây mỗi file, tạm thời chưa có tác dụng, mặc định 300
+                  //       rate: o.timer.config.rate, // số khung hình mỗi giây (fps): ['', '5', '10', '15', '20', '25', '30'], chuỗi rỗng là giống như luồng gốc. Postman: Get meta by id "RecordingFPSs"
+                  //       size: o.timer.config.size,
+                  //       type: o.timer.config.type,
+                  //       outputNum: index + 1,
+                  //       timeStartFile: o.timer.config.timeStartFile,
+                  //       timeEndFile: o.timer.config.timeEndFile,
+                  //     }}),
+                  //     "status": "1"
+                  //   });
                 }
                 if (o.rtsp?.enable == 1) {
                   tam.push({
@@ -473,18 +472,18 @@ export class Camera2Component implements OnInit {
               });
             });
             body.input = this.streamUpdate;
-            console.log('body ',body);
-            
+            console.log('body ', body);
+
             res = await this.api.create_Camera(body);
             if (res.code == 1) {
               this.ser.showSuccess("Tạo mới camera thành công!");
-              if(_addJob !=null){
+              if (_addJob != null) {
                 await this.api.addJob(_addJob);
               }
               this.modal = false;
               this.dialogRef.close({ data: true });
 
-              
+
             } else {
               this.ser.showWarn("Tạo mới camera không thành công! " + res.msg);
               this.modal = true;
@@ -501,7 +500,7 @@ export class Camera2Component implements OnInit {
           console.log('capnhat2 this.luongInputUpdate', this.luongInputUpdate);
           this.luongInputUpdate.forEach((d, index) => {
             let arrTam = [];
-            console.log('capnhat2  d.output',  d.output);
+            console.log('capnhat2  d.output', d.output);
             d.output.forEach((l, idx) => {
               console.log('capnhat2 l ', l);
               const key = Object.keys(l);
@@ -514,16 +513,16 @@ export class Camera2Component implements OnInit {
                   l.file.outputNum = 1;
                   break;
                 case "timer":
-                  if(l.timer.enable == '1'){
+                  if (l.timer.enable == '1') {
                     if (l.timer.config.timeStartFile != null && l.timer.config.timeEndFile != null) {
                       _addJob = {
-                          "id": 0,
-                          "cameraId": this.signUpForm.controls.Ma.value + '_' + d.note.num + '_' + 1,
-                          "value": JSON.stringify(l.timer),
-                          "status": "1"
-                        }
+                        "id": 0,
+                        "cameraId": this.signUpForm.controls.Ma.value + '_' + d.note.num + '_' + 1,
+                        "value": JSON.stringify(l.timer),
+                        "status": "1"
+                      }
                     }
-                    d.output.splice(idx,1);
+                    d.output.splice(idx, 1);
                   }
                   break;
                 case "rtsp":
@@ -554,7 +553,7 @@ export class Camera2Component implements OnInit {
             "-------------------------------------",
             this.streamUpdate
           );
-          
+
           body.profileList = this.streamUpdate;
           console.log('body Update', body)
           let kq: boolean = this.checkChangeUpdate(this.content.oldData, body);
@@ -575,7 +574,7 @@ export class Camera2Component implements OnInit {
             }
             this.modal = false;
             this.dialogRef.close({ data: true });
-            
+
           } else {
             this.ser.showWarn("Cập nhật camera không thành công!" + res.msg);
             this.modal = true;
@@ -647,7 +646,7 @@ export class Camera2Component implements OnInit {
                 },
               },
             });
-            break;  
+            break;
           case "rtsp":
             tam.push({
               rtsp: {

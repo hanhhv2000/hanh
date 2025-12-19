@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { LinkTamxaComponent } from './link-tamxa.component';
+import { PresetsComponent } from './presets.component';
 
-describe('LinkTamxaComponent', () => {
-  let component: LinkTamxaComponent;
-  let fixture: ComponentFixture<LinkTamxaComponent>;
+describe('PresetsComponent', () => {
+  let component: PresetsComponent;
+  let fixture: ComponentFixture<PresetsComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ LinkTamxaComponent ]
+      declarations: [ PresetsComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(LinkTamxaComponent);
+    fixture = TestBed.createComponent(PresetsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

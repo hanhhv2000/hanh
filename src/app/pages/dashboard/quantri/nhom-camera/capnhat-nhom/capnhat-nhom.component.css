@@ -38,9 +38,18 @@ clr-input-container {
 :host::ng-deep div.modal-header--accessible {
     padding: 0 0 0rem !important;
 }
+input.clr-input {
+    max-width: 100%;
+    width: 100% !important;
+    font-size: 0.55rem !important;
+}
+:host::ng-deep select.clr-input {
+    max-width: 100%;
+    width: 100% !important;
+    font-size: 0.55rem !important; 
+}
 
-
-.clr-form-control-disabled,
+/* .clr-form-control-disabled,
 .clr-form-control-disabled .clr-control-label,
 .clr-form-control-disabled label,
 .clr-form-control,
@@ -49,7 +58,7 @@ clr-input-container {
     color: var(--text-color);
     font-weight: lighter;
     font-size: 11px;
-}
+} */
 
 :host::ng-deep span.chu {
     /* font: 16px bolder Georgia, serif; */

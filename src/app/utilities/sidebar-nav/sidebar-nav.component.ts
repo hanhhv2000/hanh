@@ -32,7 +32,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
   sidebarGroupContentHeight: number;
   layout_: boolean = true;
   cam: boolean = true;
-  preset_: boolean = true;
+  preset_: boolean = false;
   hethong: boolean = false;
   bando: boolean = true;
   loadLive: any;
@@ -54,7 +54,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
       this.loadLive = d;
       this.preset_ = false;
       this.layout_ = true;
-      this.hethong = false;
+      // this.hethong = false;
       this.cam = true;
       setTimeout(() => {
         this.refresh_navbar();
@@ -64,61 +64,59 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
   live() {
     this.subscription.push(this.ser.subscribe('Live', d => {
       this.loadLive = d;
-      this.preset_ = true;
+      this.preset_ = false;
       this.layout_ = true;
       this.cam = true;
-      this.hethong = false;
+      // this.hethong = false;
       setTimeout(() => {
         this.refresh_navbar();
       }, 100);
     }))
 
   }
-  Admin() {
-    this.subscription.push(this.ser.subscribe('Admin', d => {
-      this.hethong = true;
-      this.preset_ = false;
-      this.layout_ = false;
-      this.cam = false;
+  // Admin() {
+  //   this.subscription.push(this.ser.subscribe('Admin', d => {
+  //     this.hethong = true;
+  //     this.preset_ = false;
+  //     this.layout_ = false;
+  //     this.cam = false;
+  //     this.loadLive = d;
+  //     setTimeout(() => {
+  //       this.refresh_navbar();
+  //     }, 100);
+  //   }));
+  // }
+  presets() {
+    this.subscription.push(this.ser.subscribe('Presets', d => {
       this.loadLive = d;
-      setTimeout(() => {
-        this.refresh_navbar();
-      }, 100);
-    }));
-  }
-  cutVideo() {
-    this.subscription.push(this.ser.subscribe('cutVideo', d => {
-      this.preset_ = false;
-      this.layout_ = true;
-      this.cam = true;
-      this.hethong = false;
-      this.loadLive = d;
-      setTimeout(() => {
-        this.refresh_navbar();
-      }, 100);
-    }));
-  }
-  Bando() {
-    this.subscription.push(this.ser.subscribe('Bando', d => {
       this.preset_ = true;
       this.layout_ = true;
-      this.cam = false;
-      this.hethong = false;
+      this.cam = true;
+      // this.hethong = false;
       setTimeout(() => {
         this.refresh_navbar();
       }, 100);
-      this.loadLive = d;
-      this.collapsed = true;
     }))
   }
+  // Bando() {
+  //   this.subscription.push(this.ser.subscribe('Bando', d => {
+  //     this.preset_ = true;
+  //     this.layout_ = true;
+  //     this.cam = false;
+  //     this.hethong = false;
+  //     setTimeout(() => {
+  //       this.refresh_navbar();
+  //     }, 100);
+  //     this.loadLive = d;
+  //     this.collapsed = true;
+  //   }))
+  // }
 
   ngAfterViewInit() {
     this.refresh_navbar();
     this.playback();
     this.live();
-    this.Admin();
-    this.cutVideo();
-    this.Bando();
+    this.presets();
     this.refresh_btn();
     this.subscription.push(this.ser.subscribe("transferTimer", msg => {
       this.collapsed = msg

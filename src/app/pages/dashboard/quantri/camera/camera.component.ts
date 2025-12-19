@@ -38,6 +38,7 @@ export class CameraComponent implements OnInit {
   core: number;
   titleAction: string;
   oldData: any = [];
+  rows: any[] = [];
   constructor(private auth: AuthService, private globalApp: AppConfigService,
     private ser: ShareDataService, private api: ApiService,
     private _clrDialogService: ClrDialogService,
@@ -46,19 +47,24 @@ export class CameraComponent implements OnInit {
 
   ngOnInit(): void {
     this.core = this.globalApp.coreVer;
-    this.GetAll_Cameras();
     this.getOrg();
     this.getServer();
+    this.GetAll_Cameras();
+   
     this.titleAction = 'Thao tác';
   }
 
   async GetAll_Cameras() {
+    this.loading = true;
     this.cameraName = [];
     this.oldData = [];
     try {
-      await this.getListJob();
+       await this.getListJob();
       const res = await this.api.getAll_Cameras();
-      if (res.code == 1) {
+      console.log('res', res);
+      this.rows = res.data;
+      if (res.code == 1 && res.data.length>0) {
+         this.loading = false;
         let tam = []
         if (this.globalApp.coreVer == 2)
           tam = res.data;
@@ -105,14 +111,13 @@ export class CameraComponent implements OnInit {
             }
           });
           console.log('temp ', temp);
-
-          for(let i = 0;i<temp.length;i++){
+          for (let i = 0; i < temp.length; i++) {
             const element = temp[i];
-            for(let j = 0;j<tam.input.length;j++){
-              if(tam.input[j].note.num == element.cameraId.split('_')[1]){
+            for (let j = 0; j < tam.input.length; j++) {
+              if (tam.input[j].note.num == element.cameraId.split('_')[1]) {
                 tam.input[j].output.push({
                   timer: {
-                    "outputID":  JSON.parse(element.value).outputID ?? 1,
+                    "outputID": JSON.parse(element.value).outputID ?? 1,
                     "outputNum": 1,
                     "enable": 1,
                     "config": JSON.parse(element.value).config,
@@ -122,17 +127,17 @@ export class CameraComponent implements OnInit {
               }
             }
           }
-         
-
           this.cameraName.push(tam);
-
         });
       }
+      else
+      this.loading = false;
     } catch (e) {
+      console.log('Lỗi',e)
       this.ser.showError(e);
       this.loading = false;
     }
-    this.loading = false;
+   
   }
   async GetGroupCameraName() {
     if (this.chkVaitroQuyen('camgroup_getall')) {
@@ -206,13 +211,14 @@ export class CameraComponent implements OnInit {
       this.server = res.data;
     }
   }
-  async getListJob() {
+  private  async getListJob() {
     this.lstJob = [];
     const res = await this.api.getListJob();
-    if (res.code == 1) {
+    if (res.code == 1 && res.data) {
       this.lstJob = res.data;
-    }
-    console.log('this.lstJob function ', this.lstJob)
+    }else
+    return;
+    console.log('this.lstJob function ', res);
   }
   chkVaitroQuyen(q: string) {
     let str = this.auth.userRoles.find(x => x.permissionId === q);
@@ -224,9 +230,6 @@ export class CameraComponent implements OnInit {
 
   onEdit(e) {
     if (this.chkVaitroQuyen('cam_update')) {
-
-      
-      
       let tam = {
         title: 'Cập nhật camera',
         data: e,
@@ -301,7 +304,7 @@ export class CameraComponent implements OnInit {
 
         }
       } else if (t == XacnhanComponent) {
-        if (Result){
+        if (Result) {
           this.deleteCam(s);
           this.api.deleteJob(s.replace('camera ', '').split('_')[0])
         }

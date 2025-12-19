@@ -8,7 +8,7 @@
     <div class="modal-body">
         <form clrForm [formGroup]="signUpForm" clrLayout="vertical">
             <div class="clr-row" *ngIf="rtmp">
-                <clr-input-container>
+                <clr-input-container class="clr-col-12 clr-col-md-12">
                     <label for="codecOutWeb">&nbsp;Codec(<span class="symbol"><clr-icon shape="star" size="6"
                                 class="is-solid"></clr-icon></span>)</label>
                     <select clrInput name="codecOutWeb" formControlName="codecOutWeb">
@@ -19,7 +19,7 @@
                 </clr-input-container>
             </div>
             <div class="clr-row">
-                <clr-input-container>
+                <clr-input-container class="clr-col-12 clr-col-md-12">
                     <label for="sizeOutWs">&nbsp;Size(<span class="symbol"><clr-icon shape="star" size="6"
                                 class="is-solid"></clr-icon></span>)</label>
                     <select clrInput name="sizeOutWs" formControlName="sizeOutWs">
@@ -32,10 +32,10 @@
         </form>
     </div>
     <div class="modal-footer">
-        <button type="button" class="btn btn-info btn-lg" clrDialogClose>
+        <button type="button" class="btn btn-inverse btn-sm" clrDialogClose>
             <clr-icon shape="times-circle"></clr-icon>&nbsp;Đóng
         </button>
-        <button type="button" class="btn btn-info btn-lg" (click)="submit()">
+        <button type="button" class="btn btn-inverse btn-sm" (click)="submit()">
             <clr-icon [attr.shape]="shape" class="is-warning"></clr-icon>&nbsp;{{btn_title}}
         </button>
     </div>

@@ -18,7 +18,7 @@
                 </div>
             </clr-dg-action-bar>
             <clr-dg-column [clrDgField]="'sequenceName'" class="width--ten">Tên</clr-dg-column>
-            <clr-dg-column [clrDgField]="'favoriteList.length'" class="width--time">Số preset</clr-dg-column>
+            <clr-dg-column [clrDgField]="'presetList.length'" class="width--time">Số preset</clr-dg-column>
             <clr-dg-column [clrDgField]="'time'" class="width--time">Thời gian</clr-dg-column>
             <clr-dg-column [clrDgField]="'note'" class="width--note">Ghi chú</clr-dg-column>
             <clr-dg-placeholder>Không tìm thấy dữ liệu Sequence !</clr-dg-placeholder>
@@ -32,7 +32,7 @@
                     </button>
                 </clr-dg-action-overflow>
                 <clr-dg-cell class="width--ten">{{item.sequenceName}}</clr-dg-cell>
-                <clr-dg-cell class="width--preset">{{item.favoriteList.length}}</clr-dg-cell>
+                <clr-dg-cell class="width--preset">{{item.presetList.length}}</clr-dg-cell>
                 <clr-dg-cell class="width--time">{{item.time}}</clr-dg-cell>
                 <clr-dg-cell class="width--note">{{item.note}}</clr-dg-cell>
             </clr-dg-row>
@@ -52,4 +52,4 @@
     </div>
 </clr-modal>
 <app-listpreset #appListPreset (dataFromListPreset)="handleData($event)"></app-listpreset>
-<app-xacnhan #appXacnhan (dataFromXacNhanXoa)="conFirmDelete($event);"></app-xacnhan>
+<app-xacnhan #appXacnhan (XacNhanXoa)="conFirmDelete($event);"></app-xacnhan>

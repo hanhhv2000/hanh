@@ -9,9 +9,9 @@
         <div class="limit-height">
             <clr-datagrid #clrVerticalNav [clrDgLoading]="loading">
                 <clr-dg-action-bar>
-                    <div class="btn-group btn-outline-primary btn-lg">
-                        <button id="edit" class="btn" (click)="onAdd()" style="outline:none;">
-                            <clr-icon shape="plus-circle" class="is-highlight"></clr-icon>
+                    <div >
+                        <button id="edit" class="btn btn-inverse btn-sm" (click)="onAdd()" style="outline:none;">
+                            <clr-icon shape="plus-circle" ></clr-icon>
                             Thêm
                         </button>
                     </div>
@@ -38,7 +38,7 @@
                 <clr-dg-column class="width--ngaytao">
                     Ngày tạo
                 </clr-dg-column>
-                <clr-dg-placeholder>Không tìm thấy dữ liệu !</clr-dg-placeholder>
+                <clr-dg-placeholder *ngIf="!loading && rows.length === 0">Không tìm thấy dữ liệu !</clr-dg-placeholder>
                 <clr-dg-row *clrDgItems="let item of cameraName" [clrDgItem]="item">
                     <clr-dg-action-overflow [clrDgActionOverflowButtonLabel]="titleAction">
                         <button class="action-item" (click)="onEdit(item)" style="font-size:12px;color:azure">

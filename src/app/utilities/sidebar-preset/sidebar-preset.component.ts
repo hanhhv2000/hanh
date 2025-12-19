@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ConfirmComponent } from '../confirm/confirm.component';
 import { share_layoutConfigCam } from 'app/pages/share-data';
-import { ClrDialogService } from 'clr-dialog';
+// import { ClrDialogService } from 'clr-dialog';
 import { SequenceComponent } from '../modal/sequence/sequence.component';
 import { PresetAppComponent } from '../modal/preset-app/preset-app.component';
 import { ShareDataService } from 'app/pages/share-data.service';
@@ -20,7 +20,7 @@ export class SidebarPresetComponent implements OnInit {
   lst: share_layoutConfigCam;
   title: string;
   shapeTitle: string
-  constructor(private _clrDialogService: ClrDialogService, private sharedData: ShareDataService) { }
+  constructor(private sharedData: ShareDataService) { }
   rootDirectory: any[] = [
     {
       name: "Quản lý Preset",
@@ -79,37 +79,37 @@ export class SidebarPresetComponent implements OnInit {
           title: 'Thêm preset',
           shapeTitle: 'plus-circle',
         }
-        this.openDialog(PresetAppComponent, tam);
+        // this.openDialog(PresetAppComponent, tam);
         break;
       case 'Thông tin Sequence':
-        this.openDialog(SequenceComponent, 'abc');
+        // this.openDialog(SequenceComponent, 'abc');
         break;
       case 'Thực hiện Sequence':
-        this.openDialog(SequenceAppComponent, 'abc');
+        // this.openDialog(SequenceAppComponent, 'abc');
         break;
       case 'Thông tin Preset':
-        this.openDialog(PresetComponent, 'abc');
+        // this.openDialog(PresetComponent, 'abc');
         break;
     }
 
   }
-  openDialog(t: any, data: any) {
-    const dialogRef = this._clrDialogService.open(t, { data: { content: data } });
-    dialogRef.afterClosed().subscribe(result => {
-      if (result) {
-        switch (t) {
-          case PresetAppComponent:
-            this.sharedData.transferData('UpdateFavoriteLayout', result.data);
-            break;
-          case SequenceComponent:
-            break;
-        }
+  // openDialog(t: any, data: any) {
+  //   const dialogRef = this._clrDialogService.open(t, { data: { content: data } });
+  //   dialogRef.afterClosed().subscribe(result => {
+  //     if (result) {
+  //       switch (t) {
+  //         case PresetAppComponent:
+  //           this.sharedData.transferData('UpdateFavoriteLayout', result.data);
+  //           break;
+  //         case SequenceComponent:
+  //           break;
+  //       }
 
 
-      }
+  //     }
 
-    });
-  }
+  //   });
+  // }
   nodeExpandedChange(e, direct) {
     // console.log(e, direct)
     if (e) {

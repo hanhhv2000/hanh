@@ -5,7 +5,7 @@ import { Preset, User } from 'src/app/pages/share-data';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { CLR_DIALOG_DATA, ClrDialogRef } from 'clr-dialog';
+// import { CLR_DIALOG_DATA, ClrDialogRef } from 'clr-dialog';
 
 @Component({
   selector: 'app-listpreset',
@@ -93,6 +93,7 @@ export class ListpresetComponent implements OnInit {
         this.autofocus.setFocus();
       }
     }, 0.1);
+      // console.log('this.items',this.items)
   }
   onClose(){
      this.modalseq = false;
@@ -104,13 +105,16 @@ export class ListpresetComponent implements OnInit {
       if (this.items === '')
         str = this.cvTen.convertViToEn(this.seqForm.controls.ten.value, false);
       else
-        str = this.items.data.sequenceId
+        str = this.items.data._id
+      console.log('this.items.data._id',this.items.data);
       try {
-        str = this.cvTen.replaceSpace(str.toString());//.replaceAll(' ','');
+        // str = this.cvTen.replaceSpace(str.toString());//.replaceAll(' ','');
         let ten = this.seqForm.controls.ten.value.toString().trimEnd().trimStart();
         let note = this.seqForm.controls.note.value.trimEnd().trimStart();
-        const res = await this.api.createUpdateSequence(str, ten, '', note, parseInt(this.seqForm.controls.time.value), this.item);
-        if (res.code === 1) {
+
+        const res = this.items === ''? await this.api.createSequence(ten, this.item, parseInt(this.seqForm.controls.time.value), note):
+          await this.api.updateSequence(str,ten, this.item, parseInt(this.seqForm.controls.time.value),note);
+        if (res.status === 'OK') {
            this.cvTen.showSuccess(this.items === ''? 'Thêm mới thành công!' : 'cập nhật thành công !');
           this.modalseq = false;
            this.dataFromListPreset.emit(res.data);
@@ -128,7 +132,7 @@ export class ListpresetComponent implements OnInit {
   }
 
   onMessageChange(item: any) {
-
+console.log('itempresetchoose',item);
     this.item = [];
     this.item = item;
   }

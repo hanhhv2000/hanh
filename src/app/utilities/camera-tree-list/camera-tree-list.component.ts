@@ -8,7 +8,7 @@ import { AuthService } from 'src/app/services/auth.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { AppConfigService } from 'src/app/services/app-config.service';
-import { ClrDialogService } from 'clr-dialog';
+// import { ClrDialogService } from 'clr-dialog';
 import { LuongComponent } from '../modal/luong/luong.component';
 import { ListfilevideoComponent } from '../modal/listfilevideo/listfilevideo.component';
 import { ITreeNodeModel } from 'app/interfaces/treenodemodel';
@@ -76,7 +76,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   @ViewChildren('clrBtnGroup', { read: ElementRef }) clrBtnGroup!: QueryList<ElementRef>;
   @Input() height: number;
   @Input() live: any;
- @Input() cameraGroups: any[] = [];
+  @Input() cameraGroups: any[] = [];
   // cameraGroups: any = [];
   // cameraGroups: ITreeNodeModel[] = [];
   cameraModalVisible = false;
@@ -124,8 +124,8 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   iconDuplicate: string = 'shield';
   choncam: string = 'Không chọn'
   arrListCam: any = [];
-  treeData: any=[];
-  CameraList_:any=[];
+  treeData: any = [];
+  CameraList_: any = [];
 
   constructor(
     private toastr: ToastrService,
@@ -135,7 +135,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     // private globalApp: AppConfigService,
     private auth: AuthService,
     private fb: FormBuilder,
-    ) {
+  ) {
     this.cameraForm = this.fb.group({
       // restreamHLS: ['', []],
       // codecOutHLS: ['', []],
@@ -157,29 +157,17 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       this.getAllCamera(true);
     }, 200);
     this.getAllCameras();
-    
+
   }
 
-  // getdoc() {
-  //   setTimeout(() => {
-  //     const btnGrp = document.getElementsByTagName('CLR-BUTTON-GROUP');
-  //     if (btnGrp.length > 0) {
-  //       for (let i = 0; i < btnGrp.length; i++) {
-  //         const b = btnGrp[i].firstElementChild.getElementsByTagName("BUTTON")[0];
-  //         const c = b.getElementsByTagName("cds-icon")[0];
-  //         c.setAttribute('title', 'Chọn, kích hoạt luồng');
-  //         b.addEventListener('click', this.onClickButton.bind(this));
-  //       }
-  //     }
-  //   }, 500);
-  // }
-async getAllCameras(){
-  const res = await this.api.getAllCameras_aicams();
- 
-  if (res.status === 'OK') {
-    this.CameraList_ = res.data;
+  
+  async getAllCameras() {
+    const res = await this.api.getAllCameras_aicams();
+
+    if (res.status === 'OK') {
+      this.CameraList_ = res.data;
+    }
   }
-}
 
   async getAllCamera(sta: boolean) {
     this.cameraGroups = [];
@@ -187,12 +175,12 @@ async getAllCameras(){
     // console.log('res', res);
     if (res.status === 'OK') {
       this.cameraGroups = this.convertToTree(res.data);
-       this.cameraGroups = this.mapStatusToTree([...this.cameraGroups])
-     }
+      this.cameraGroups = this.mapStatusToTree([...this.cameraGroups])
+    }
   }
   getChildren(item: any) {
     return item.children;
-}
+  }
   checkIsPlayer(item: any) {
     let arrTam: any = [];
     if (item.length > 0) {
@@ -235,7 +223,7 @@ async getAllCameras(){
 
     }))
     this.cameraStatus.socketEventWithNoFilter.subscribe((x: any) => {
-      console.log('socketSatus',x);
+      console.log('socketSatus', x);
       setTimeout(() => {
         const tam = JSON.stringify(x.data);
         const streamT = JSON.parse(tam);
@@ -287,9 +275,9 @@ async getAllCameras(){
     event.dataTransfer.effectAllowed = 'copyMove';
     // event.dataTransfer!.effectAllowed = 'move';
   }
- onDragEnd(event: DragEvent) {
-  console.log('Drag ended');
-}
+  onDragEnd(event: DragEvent) {
+    console.log('Drag ended');
+  }
   async getMeta() {
     try {
       const res = await this.api.getAllMeta();
@@ -329,39 +317,39 @@ async getAllCameras(){
   getHlsColorClass(data: any) {
     let sta = data.status == undefined ? '' : data.status;
     switch (sta) {
-      case 'START': 
-      case 'ON': 
+      case 'START':
+      case 'ON':
       case 'READY': return HlsColorClass.on;
       case 'RETRY': return HlsColorClass.retrying;
       case 'STOP': return HlsColorClass.off;
       case 'OFFLINE': return HlsColorClass.down;
       default: return HlsColorClass.off;
     }
-      // })
+    // })
   }
-mapStatusToTree(nodes: any[]): any[] {
-  const statusMap = new Map(
-    this.CameraList_.map(s => [s._id, s.running_status])
-  );
-  const loop = (list: any[]): any[] => {
-    return list.map(node => {
-       if (node.nodeType === 'camera') {
-        const camId = node.camera.id || node.camera._id;
-        node.camera = {
-          ...node.camera,
-          status: statusMap.get(camId) || 'unknown'
-        };
-      }
-      if (node.children?.length) {
-        node.children = loop(node.children);
-      }
-      return node;
-    });
-  };
+  mapStatusToTree(nodes: any[]): any[] {
+    const statusMap = new Map(
+      this.CameraList_.map(s => [s._id, s.running_status])
+    );
+    const loop = (list: any[]): any[] => {
+      return list.map(node => {
+        if (node.nodeType === 'camera') {
+          const camId = node.camera.id || node.camera._id;
+          node.camera = {
+            ...node.camera,
+            status: statusMap.get(camId) || 'unknown'
+          };
+        }
+        if (node.children?.length) {
+          node.children = loop(node.children);
+        }
+        return node;
+      });
+    };
 
-  // PHẢI return
-  return loop(nodes);
-}
+    // PHẢI return
+    return loop(nodes);
+  }
   getClassCamera(cam: any): string {
     let tam = '';
     cam.input.forEach(d => {
@@ -453,18 +441,18 @@ mapStatusToTree(nodes: any[]): any[] {
     }
     // this.openDialog(LuongComponent, tam);
   }
-  nodeExpandedChange(event: any, node:any) {
+  nodeExpandedChange(event: any, node: any) {
     // this.cameraGroups.find((g: any) => g.orgId === orgId).expanded = event;
     // node.expanded = event;
 
   }
-  onNodeClick(event: MouseEvent, node:any) {
+  onNodeClick(event: MouseEvent, node: any) {
     event.stopPropagation();
-    
- if (node.nodeType === 'camera') {
-    console.log('Camera selected:', node.id);
-    
-  } 
+
+    if (node.nodeType === 'camera') {
+      console.log('Camera selected:', node.id);
+
+    }
 
   }
   closeModal() {
@@ -1182,18 +1170,18 @@ mapStatusToTree(nodes: any[]): any[] {
     else
       return FileColorClass.off;
   }
-  
+
   getListFileVideo(cam: any) {
     var arrTemp = [];
     arrTemp.push(cam);
     arrTemp.push(this.arrListCam);
-  
+
   }
   async getCameraById(Id: string) {
     try {
       const res = await this.api.getCameraById_aicam(Id)
       if (res.status === 'OK') {
-          return res.data;
+        return res.data;
       }
     }
     catch (err) {

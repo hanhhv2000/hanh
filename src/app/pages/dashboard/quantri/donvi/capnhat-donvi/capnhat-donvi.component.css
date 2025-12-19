@@ -14,11 +14,13 @@
 input.clr-input {
     max-width: 100%;
     width: 100% !important;
+    font-size: 0.55rem !important;
 }
 
 :host::ng-deep .clr-control-container {
     max-width: 100% !important;
     width: 100% !important;
+    font-size: 0.55rem !important;
 }
 
 :host::ng-deep select.clr-input {
@@ -29,6 +31,7 @@ input.clr-input {
 :host::ng-deep clr-input-container {
     max-width: 100% !important;
     width: 100% !important;
+    font-size: 0.55rem !important;
 }
 
 :host::ng-deep div.modal-header--accessible {
@@ -46,17 +49,13 @@ span.symbol {
 .clr-toggle-wrapper {
     max-height: none;
 }
-
-.clr-form-control-disabled,
-.clr-form-control-disabled .clr-control-label,
-.clr-form-control-disabled label,
-.clr-form-control,
-.clr-form-control .clr-control-label,
-.clr-form-control label {
-    color: var(--text-color);
-    font-weight: lighter;
-    font-size: 11px;
+:host::ng-deep select.clr-input {
+    max-width: 100%;
+    width: 100% !important;
+    font-size: 0.55rem !important;
 }
+
+
 
 :host::ng-deep span.chu {
     /* font: 16px bolder Georgia, serif; */
@@ -76,10 +75,10 @@ div.modal-header {
     padding-bottom: 0rem !important;
 }
 
-:host::ng-deep option {
+/* :host::ng-deep option {
     color: rgb(240, 231, 231) !important;
     background-color: #21333b !important;
-}
+} */
 
 /* *:focus {
     outline: none !important;

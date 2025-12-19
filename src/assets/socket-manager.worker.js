@@ -5,7 +5,7 @@ var wsURL = [];
 self.importScripts('socket.io.js')
 
 self.addEventListener('message', ({ data }) => {
-  console.log("Worker received:", data);
+  // console.log("Worker received:", data);
   // postMessage('Get message from main thread to start socket')
   // postMessage('Get message from main thread to start socket with token ' + data.token)
   switch (data.action) {

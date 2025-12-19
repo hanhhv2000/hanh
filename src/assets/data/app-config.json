@@ -1,7 +1,7 @@
 {
-  "apiEndPoint": "http://10.195.9.200:6868",
+  "apiEndPoint": "http://10.70.110.112:6868",
   "ptzWsEndpoint": "ws://14.160.231.254:9082",
-  "cameraStatusWsEndpoint": ["http://10.195.9.200:5050"],
+  "cameraStatusWsEndpoint": ["http://10.70.110.112:5050"],
   "enableRestartHlsOnScheduler": false,
   "appTitle": "iVMS",
   "customerName": "VNPT IT2",
@@ -12,4 +12,4 @@
   "linkHLS": "",
   "isPersistentData": true,
   "isCheckFirstTimeChangePass": false
-}
+} 

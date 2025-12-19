@@ -329,9 +329,18 @@ export class CutPicturesComponent implements OnInit {
     this.receiveCamera();
     this.receiveRecVideo();
     this.gridSelect();
+    this.GridResize();
     setTimeout(() => {
       this.mainLayout();
     }, 600);
+
+  }
+  GridResize() {
+    this.subscription.push(this.ser.subscribe('resizeSignalLive', d => {
+      setTimeout(() => {
+        this.refresh_size();
+      }, 200);
+    }))
 
   }
   mainLayout() {

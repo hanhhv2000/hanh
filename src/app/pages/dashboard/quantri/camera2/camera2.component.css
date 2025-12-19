@@ -2,11 +2,11 @@
     --text-color: rgb(131, 222, 250);
 }
 
-input.clr-input {
+/* input.clr-input {
     max-width: 100%;
     width: 100% !important;
 
-}
+} */
 
 
 .clr-form-control {
@@ -45,20 +45,12 @@ button {
 }
 
 select.clr-select {
-    border-radius: .2rem;
-    /* padding: .2rem; */
-    /* width: 8rem !important; */
+    border-radius: .1rem;
     max-width: 100%;
     width: 100% !important;
-    /* color: var(--text-color); */
 }
 
-/* input.clr-input#ten {
-    background-color: #37474e;
-    border-radius: .2rem;
-    padding: .8rem;
-    width: 18rem;
-} */
+
 :host::ng-deep .cdk-overlay-pane {
     /* Do you changes here */
     min-width: 200px;
@@ -66,20 +58,15 @@ select.clr-select {
     background-color: cadetblue;
 }
 
-:host::ng-deep option {
-    color: rgb(240, 231, 231) !important;
-    background-color: #21333b !important;
-}
 
-/* :host::ng-deep clr-checkbox-container>.clr-control-container {
-    margin-top: 5px;
-    outline: none;
-} */
 
 :host::ng-deep clr-input-container,
 clr-password-container {
     margin-top: 0.1rem !important;
 }
+/* :host::ng-deep .datagrid-placeholder-content{
+    font-size:9pt !important ;
+} */
 
 /* input.clr-input#email,
 input.clr-input#sodt,
@@ -112,7 +99,7 @@ input[type=text] {
     max-height: none;
 }
 
-.clr-form-control-disabled,
+/* .clr-form-control-disabled,
 .clr-form-control-disabled .clr-control-label,
 .clr-form-control-disabled label,
 .clr-form-control,
@@ -121,7 +108,7 @@ input[type=text] {
     color: var(--text-color);
     font-weight: lighter;
     font-size: 11px;
-}
+} */
 
 :host::ng-deep span.chu {
     /* font: 16px bolder Georgia, serif; */
@@ -188,20 +175,6 @@ span.symbol {
     padding: 0 !important;
 }
 
-/* ::ng-deep .modal-dialog {
-    height: 100% !important;
-    width: 100% !important;
-}
-
-::ng-deep .modal-content-wrapper {
-    height: 100%;
-    width: 100%;
-}
-
-::ng-deep .modal-content {
-    height: 100%;
-    width: 100%;
-} */
 .width--cameraId {
     font-size: 0.55rem !important;
     width: 8rem;

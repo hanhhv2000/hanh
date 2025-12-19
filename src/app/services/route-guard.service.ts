@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot, UrlTree } from '@angular/router';
 import { Observable } from 'rxjs';
-
 import { AuthService } from './auth.service';
 import { ShareDataService } from '../pages/share-data.service';
 import { AppConfigService } from './app-config.service';
@@ -25,7 +24,7 @@ export class RouteGuardService implements CanActivate {
     state: RouterStateSnapshot
   ): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 
-    console.log('Bắt link:', route.data.link)
+    // console.log('Bắt link:', route.data.link)
     //clear current preset data if available
     try {
 
@@ -38,19 +37,11 @@ export class RouteGuardService implements CanActivate {
         setTimeout(() => {
           this.ser.transferData('Playback', 'Playback');
         }, 100);
-      } else if (route.data.link.includes('cut-pictures')) {
+      }else if (route.data.link.includes('presets')) {
         setTimeout(() => {
-          this.ser.transferData('cutVideo', 'cutVideo');
+          this.ser.transferData('Presets', 'Presets');
         }, 100);
-      } else if (route.data.link.includes('bando')) {
-        setTimeout(() => {
-          this.ser.transferData('Bando', 'Bando');
-        }, 100);
-      } else if (route.data.link.includes('quantri')) {
-        setTimeout(() => {
-          this.ser.transferData('Admin', 'Admin');
-        }, 100);
-      }
+        }
 
     } catch (error) {
 
@@ -80,17 +71,7 @@ export class RouteGuardService implements CanActivate {
       }
 
       return true;
-      // if (Object.keys(route.data).length === 0) {
-      //   return true;
-      // } else {
-      //   console.log(route.data.link)
-      //   if (this.auth.checkIfUserHasRightToThisRoute(route.data.link)) {
-      //     return true;
-      //   } else {
-      //     this.router.navigate(['home']);
-      //     return false;
-      //   }
-      // }
+     
     }
   }
 }

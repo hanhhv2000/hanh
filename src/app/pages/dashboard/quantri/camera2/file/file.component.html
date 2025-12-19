@@ -1,4 +1,4 @@
-<clr-modal [clrModalOpen]="modal" [clrModalSize]="'sm'">
+<clr-modal [clrModalOpen]="modal" [clrModalSize]="'md'">
     <div class="modal-title">
         <span class="chu">
             <clr-icon [attr.shape]="shapeTitle" status="info" class="is-warning">
@@ -6,9 +6,9 @@
         </span>
     </div>
     <div class="modal-body">
-        <form clrForm [formGroup]="signUpForm" clrLayout="vertical">
+        <form clrForm [formGroup]="signUpForm" clrLayout="vertical" >
             <div class="clr-row">
-                <clr-input-container>
+                <clr-input-container class="clr-col-12 clr-col-md-12">
                     <label for="codecOutFILE">&nbsp;Codec(<span class="symbol"><clr-icon shape="star" size="6"
                                 class="is-solid"></clr-icon></span>)</label>
                     <select clrInput name="codecOutFILE" formControlName="codecOutFILE">
@@ -17,14 +17,17 @@
                     </select>
                     <clr-control-error *clrIfError="'required'">&nbsp;Chưa chọn HLS!</clr-control-error>
                 </clr-input-container>
-
-                <clr-input-container>
+            </div>
+            <div class="clr-row">
+                <clr-input-container class="clr-col-12 clr-col-md-12">
                     <label>&nbsp;Interval</label>
                     <input clrInput formControlName="interval" name="interval" type="number" />
                     <clr-control-error *clrIfError="'maxlength'">&nbsp;chọn số quá lớn
                     </clr-control-error>
                 </clr-input-container>
-                <clr-input-container>
+            </div>
+            <div class="clr-row">
+                <clr-input-container class="clr-col-12 clr-col-md-12">
                     <label for="rateOutFile">&nbsp;Rate(<span class="symbol"><clr-icon shape="star" size="6"
                                 class="is-solid"></clr-icon></span>)</label>
                     <select clrInput name="rateOutFile" formControlName="rateOutFile">
@@ -33,7 +36,9 @@
                     </select>
                     <clr-control-error *clrIfError="'required'">&nbsp;Chưa chọn khung hình!</clr-control-error>
                 </clr-input-container>
-                <clr-input-container>
+            </div>
+            <div class="clr-row">
+                <clr-input-container class="clr-col-12 clr-col-md-12">
                     <label for="sizeOutFile">&nbsp;Size(<span class="symbol"><clr-icon shape="star" size="6"
                                 class="is-solid"></clr-icon></span>)</label>
                     <select clrInput name="sizeOutFile" formControlName="sizeOutFile">
@@ -42,7 +47,9 @@
                     </select>
                     <clr-control-error *clrIfError="'required'">&nbsp;Chưa chọn độ phân dải!</clr-control-error>
                 </clr-input-container>
-                <clr-input-container>
+            </div>
+            <div class="clr-row">
+                <clr-input-container class="clr-col-12 clr-col-md-12">
                     <label for="typeOutFile">&nbsp;Type(<span class="symbol"><clr-icon shape="star" size="6"
                                 class="is-solid"></clr-icon></span>)</label>
                     <select clrInput name="typeOutFile" formControlName="typeOutFile">
@@ -51,22 +58,25 @@
                     </select>
                     <clr-control-error *clrIfError="'required'">&nbsp;Chưa chọn dạng file!</clr-control-error>
                 </clr-input-container>
-                <clr-toggle-container>
+            </div>
+            <div class="clr-row">
+                <clr-toggle-container class="clr-col-12 clr-col-md-12">
                     <label for="isMotion">Cử động</label>
                     <clr-toggle-wrapper>
                         <input type="checkbox" clrToggle name="isMotion" formControlName="isMotion"
                             (change)="isMotionChange();" [checked]='toggleMotion' />
-                        <!-- <label>{{status}}</label> -->
+                        <label>{{statusFile}}</label>
                     </clr-toggle-wrapper>
                 </clr-toggle-container>
             </div>
+
         </form>
     </div>
     <div class="modal-footer">
-        <button type="button" class="btn btn-info btn-lg" clrDialogClose>
+        <button type="button" class="btn btn-inverse btn-sm" clrDialogClose>
             <clr-icon shape="times-circle"></clr-icon>&nbsp;Đóng
         </button>
-        <button type="button" class="btn btn-info btn-lg" (click)="submit()">
+        <button type="button" class="btn btn-inverse btn-sm" (click)="submit()">
             <clr-icon [attr.shape]="shape" class="is-warning"></clr-icon>&nbsp;{{btn_title}}
         </button>
     </div>

@@ -87,13 +87,9 @@ export class TimerComponent implements OnInit {
   ngOnInit(): void {
     this.getMeta();
     this.GetInfo();
-
-    
+ 
 
   }
-
-
-  
   
   GetInfo() {
     console.log(this.content);
@@ -188,17 +184,7 @@ export class TimerComponent implements OnInit {
     this.signUpForm.controls.rateOutFile.setValue('');
     this.signUpForm.controls.sizeOutFile.setValue('')
 
-    // this.clearHls();
-    // this.signUpForm.controls.checkFILE.setValue(false);
-    // this.clearFile();
-
-    // // this.signUpForm.controls.checkMJPEG.setValue(false);
-    // // this.clearmjpeg();
-    // this.signUpForm.controls.checkRTSP.setValue(false);
-    // this.clearrtsp();
-    // this.signUpForm.controls.checkWebSocket.setValue(false);
-    // this.clearWeb();
-
+   
   }
   clearHls() {
     this.signUpForm.controls.restreamHLS.setValue("");

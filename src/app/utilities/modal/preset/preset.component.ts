@@ -8,7 +8,7 @@ import { ConfirmOptions, Preset, share_layoutConfigCam, User } from 'src/app/pag
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { AuthService } from 'src/app/services/auth.service';
 import { DialogService } from 'src/app/services/dialog.service';
-//import { Wizard } from 'clarity-angular';
+
 interface PresetOptions {
   time?: any;
   preset?: any;
@@ -24,22 +24,18 @@ export class PresetComponent implements OnInit {
     cancelText: 'Cancel',
     acceptType: 'primary',
   };
-
   @ViewChild(AutofocusDirective) autofocus: AutofocusDirective;
   @Output() onOK: EventEmitter<User> = new EventEmitter<User>();
-  // private optionsSubject$: Subject<ConfirmOptions> = new Subject<ConfirmOptions>();
-  // options$: Observable<ConfirmOptions> = this.optionsSubject$.asObservable();
+  
   comic = null;
   username: any = [];
   item: any = [];
   name: any;
-  subscription: Subscription;
+   private subscription: Subscription[] = [];
   // selected: any = [];
   presetId: any = [];
   loading: boolean = false;
   openModal: boolean = false;
-
-  // options$: Observable<ConfirmOptions>;
 
   constructor(private dialogService: DialogService,
     private auth: AuthService,
@@ -59,47 +55,40 @@ export class PresetComponent implements OnInit {
   async refreshFavorite() {
     this.loading = true;
     this.username = [];
-
-    const res = await this.api.getAllFavorites();
-    console.log('preset', res);
-    if (res.data !== undefined) {
-      for (let i = 0; i < res['data'].length; i++) {
+    try{
+    const res = await this.api.getAllPreset(1, 50);
+     if (res.status == 'OK') {
+      for (let i = 0; i < res.data.length; i++) {
         let tam = new share_layoutConfigCam();
-        tam.Id = res['data'][i].favoriteId;
-        tam.Name = res['data'][i].favoriteName;
-        tam.cols = res['data'][i].maxCols;
-        tam.rows = res['data'][i].maxRows;
-        tam.dashboard = JSON.parse(res['data'][i].dashboard);
-        tam.playerConfig = JSON.parse(res['data'][i].playerConfig);
+        tam.Id = res['data'][i]._id;
+        tam.Name = res['data'][i].presetName;
+        tam.cols = res['data'][i].mCols;
+        tam.rows = res['data'][i].mRows;
+        tam.dashboard = res['data'][i].dashboard;
+        tam.playerConfig = res['data'][i].playerConfig;
         this.username.push(tam);
       }
       this.username.sort((a, b) => (a.Name > b.Name) ? 1 : ((b.Name > a.Name) ? -1 : 0));
     }
-
     this.loading = false;
-
+  }catch(er){
+      console.log('Lỗi :',er );
+      this.loading = false;
   }
 
+  }
   refresh_userInfor() {
     this.username = [];
     let data: any = this.auth.userInfo.userData;
-    //console.log(data.userData);
     if (data['data'] !== undefined) {
       for (let i = 0; i < data['data'].length; i++) {
         this.username.push(data['data'][i]);
       }
     }
     this.username.sort((a, b) => (a.Name > b.Name) ? 1 : ((b.Name > a.Name) ? -1 : 0));
-    // console.log(this.username);
-    // setTimeout(() => {
-    //   this.refreshbutton();
-    // }, 200);
-
-  }
+   }
   getdata() {
-    // console.log(this.name);
-    // console.log(this.item);
-    if (this.name === undefined || this.name === null || this.item.length === 0) {
+        if (this.name === undefined || this.name === null || this.item.length === 0) {
       this.toast.info('Chưa nhập thời gian hoặc chưa chọn Layout!');
       this.comic = 'a';
     }
@@ -122,22 +111,10 @@ export class PresetComponent implements OnInit {
     this.item = item;
     console.log(this.item);
   }
-  // close() {
-  //   this.show = false;
-  // }
-
-  // onKeyPress(event) {
-  //   if (event.keyCode === 13) {
-  //     this.onOK.emit(this.user);
-  //   }
-  // }
-
-  // onSubmit() {
-  //   this.onOK.emit(this.user);
-  // }
-  // deleteOrder() {
-
-  // }
+   onClose(){
+     this.openModal = false;
+  }
+  
   getAcceptClass(acceptType: string): string {
     const classMap = {
       primary: 'btn-primary',
@@ -155,26 +132,17 @@ export class PresetComponent implements OnInit {
   stepTwoYes: boolean = false;
   stepTwoNo: boolean = false;
   _open: boolean = false;
-
-  // open() {
-  //   this._open = !this.open;
-  // }
-
-  // doCustomClick(buttonType: string): void {
-  //   if (buttonType === 'custom-next') {
-  //     console.log('yes')
-  //     this.stepTwoYes = true;
-  //     this.stepTwoNo = false;
-  //   } else {
-  //     console.log('no')
-  //     this.stepTwoYes = false;
-  //     this.stepTwoNo = true;
-  //   }
-  //   setTimeout(() => {
-  //     this.wizard.next();
-  //   });
-  // }
+  
 closeModal() {
     this.openModal = false; // đóng modal
+  }
+   ngAfterViewInit() {
+    this.subscription.push(this.ser.subscribe('UpdatePresetLayoutComplete', data => {
+      if (data) {
+        setTimeout(() => {
+          this.refreshFavorite();
+        }, 300);
+      }
+    }))
   }
 }

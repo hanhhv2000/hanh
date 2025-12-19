@@ -5,6 +5,7 @@
 input.clr-input {
     max-width: 100%;
     width: 100% !important;
+    font-size: 0.55rem !important;
 }
 
 :host::ng-deep .clr-control-container {
@@ -33,15 +34,6 @@ select.clr-select {
     width: 15rem;
    
 } */
-:host::ng-deep option {
-    color: rgb(240, 231, 231) !important;
-    background-color: #21333b !important;
-}
-
-/* :host::ng-deep clr-checkbox-container>.clr-control-container {
-    margin-top: 5px;
-    outline: none;
-} */
 
 :host::ng-deep clr-input-container {
     margin-top: 0.1rem !important;
@@ -60,27 +52,7 @@ select.clr-select {
     width: 100%;
 }
 
-/* .clr-form-compact .clr-form-control>.clr-control-label {
-    min-width: 3rem;
-    width: 4.5rem;
-}
 
-.clr-input-wrapper,
-.clr-select-wrapper,
-.clr-toggle-wrapper {
-    max-height: none;
-} */
-
-.clr-form-control-disabled,
-.clr-form-control-disabled .clr-control-label,
-.clr-form-control-disabled label,
-.clr-form-control,
-.clr-form-control .clr-control-label,
-.clr-form-control label {
-    color: var(--text-color);
-    font-weight: lighter;
-    font-size: 11px;
-}
 
 :host::ng-deep span.chu {
     /* font: 16px bolder Georgia, serif; */
@@ -100,15 +72,6 @@ div.modal-header {
     padding-bottom: 0rem !important;
 }
 
-/* *:focus {
-    outline: none !important;
-    text-transform: none;
-    width: 5rem;
-    border: 0 !important;
-    -webkit-tap-highlight-color: rgba(255, 255, 255, 0) !important;
-    -webkit-focus-ring-color: rgba(255, 255, 255, 0) !important;
-    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0) !important;
-} */
 
 button {
     outline: none;

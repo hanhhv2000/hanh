@@ -1,7 +1,7 @@
 input.clr-input {
-
     max-width: 100%;
     width: 100% !important;
+    font-size: 0.55rem !important;
 }
 
 :host::ng-deep {
@@ -20,9 +20,9 @@ span.symbol {
 }
 
 :host::ng-deep select.clr-input {
-
     max-width: 100%;
     width: 100% !important;
+    font-size: 0.55rem !important;
 
 }
 
@@ -36,10 +36,10 @@ span.symbol {
     /* border-radius: .2rem; */
 }
 
-:host::ng-deep option {
+/* :host::ng-deep option {
     color: rgb(240, 231, 231) !important;
     background-color: #21333b !important;
-}
+} */
 
 :host::ng-deep .cdk-overlay-pane {
     /* Do you changes here */
@@ -52,25 +52,7 @@ span.symbol {
     margin-top: 0.2rem !important;
 }
 
-/* input.clr-toggle {
-    background-color: #37474e;
-    border-radius: .2rem;
-    padding: .8rem;
-    width: var(--switch-width);
-    height: var(--switch-height);
-} */
 
-/* select.clr-select {
-    border-radius: .2rem;
-    padding: .8rem;
-    width: 15rem;
-    color: var(--text-color);
-}
-
-.clr-form-compact .clr-form-control>.clr-control-label {
-    min-width: 3rem;
-    width: 4.5rem;
-} */
 :host::ng-deep div.modal-header--accessible {
     padding: 0 0 0rem !important;
 }
@@ -81,16 +63,7 @@ span.symbol {
     max-height: none;
 }
 
-.clr-form-control-disabled,
-.clr-form-control-disabled .clr-control-label,
-.clr-form-control-disabled label,
-.clr-form-control,
-.clr-form-control .clr-control-label,
-.clr-form-control label {
-    color: var(--text-color);
-    font-weight: lighter;
-    font-size: 11px;
-}
+
 
 :host::ng-deep span.chu {
     /* font: 16px bolder Georgia, serif; */
@@ -117,15 +90,6 @@ div.modal-header {
     overflow-y: none;
 }
 
-/* *:focus {
-    outline: none !important;
-    text-transform: none;
-    width: 5rem;
-    border: 0 !important;
-    -webkit-tap-highlight-color: rgba(255, 255, 255, 0) !important;
-    -webkit-focus-ring-color: rgba(255, 255, 255, 0) !important;
-    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0) !important;
-} */
 
 button {
     outline: none;

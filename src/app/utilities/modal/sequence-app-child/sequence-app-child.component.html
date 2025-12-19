@@ -7,7 +7,7 @@
     <clr-dg-placeholder>Không tìm thấy dữ liệu Sequence !</clr-dg-placeholder>
     <clr-dg-row *clrDgItems="let item of sequencename" [clrDgItem]="item">
         <clr-dg-cell class="width--ten">{{item.sequenceName}}</clr-dg-cell>
-        <clr-dg-cell class="width--preset">{{item.favoriteList.length}}</clr-dg-cell>
+        <clr-dg-cell class="width--preset">{{item.presetList.length}}</clr-dg-cell>
         <clr-dg-cell class="width--time">{{item.time}}</clr-dg-cell>
         <clr-dg-cell class="width--note">{{item.note}}</clr-dg-cell>
     </clr-dg-row>

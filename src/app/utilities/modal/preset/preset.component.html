@@ -3,6 +3,7 @@
         <span class="chu">
             <cds-icon shape="shuffle" size="sm" status="info"></cds-icon>&nbsp;Thông tin Preset
         </span>
+        <button class="close" (click)="onClose()">&times;</button>
     </div>
     <div class="modal-body">
         <clr-datagrid [clrDgLoading]="loading" class="datagrid-compact">

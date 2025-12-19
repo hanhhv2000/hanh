@@ -97,7 +97,7 @@
                 <clr-button [clrInMenu]="true" (click)="updateLayout(file)">
                   <cds-icon shape="note" status="info"></cds-icon> Sửa
                 </clr-button>
-                <clr-button [clrInMenu]="true" (click)="deletelayout(file.Id)">
+                <clr-button [clrInMenu]="true" (click)="deletelayout(file)">
                   <cds-icon shape="trash" status="danger"></cds-icon> Xóa
                 </clr-button>
               </clr-button-group>
@@ -112,6 +112,7 @@
 <app-preset #presetModalList></app-preset>
 <app-sequence #sequence></app-sequence>
 <app-sequence-app #sequenceAppRun></app-sequence-app>
+<app-xacnhan #xacnhanApp (XacNhanXoa)="onDeleteConfirm($event)"></app-xacnhan>
 
 
 

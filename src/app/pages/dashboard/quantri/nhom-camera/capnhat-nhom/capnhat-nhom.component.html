@@ -7,12 +7,7 @@
     </div>
     <div class="modal-body">
         <form clrForm [formGroup]="signUpForm" clrLayout="vertical">
-            <!-- <div class="clr-row" *ngIf="false"> 
-                <clr-input-container class="clr-col-12 clr-col-md-4">
-                    <input clrInput type="text" formControlName="id" name="id" />
-                </clr-input-container>
-            </div> -->
-            <div class="clr-row">
+              <div class="clr-row">
                 <clr-input-container class="clr-col-12 clr-col-md-4">
                     <label>Tên nhóm (<span class="symbol"><clr-icon shape="star" size="6"
                                 class="is-solid"></clr-icon></span>)</label>
@@ -32,10 +27,10 @@
         </form>
     </div>
     <div class="modal-footer">
-        <button type="button" class="btn btn-info btn-lg" clrDialogClose>
+        <button type="button" class="btn btn-inverse btn-sm" clrDialogClose>
             <cds-icon shape="times-circle"></cds-icon>&nbsp;Đóng
         </button>
-        <button type="button" class="btn btn-info btn-lg" (click)="setData()">
+        <button type="button" class="btn btn-inverse btn-sm" (click)="setData()">
             <cds-icon shape="{{shape}}" status="warning" solid></cds-icon>&nbsp;{{btn_title}}
         </button>
     </div>

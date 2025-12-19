@@ -28,7 +28,7 @@
     </div> -->
     <!-- -----------phần list video -------------------->
     <video *ngIf="isVideoVisible" crossorigin="anonymous" [hidden]="config.cutPicture || motionObj.motionDetection"
-      (loadedmetadata)="videoDoneLoadingMeta($event)" (ended)="videoEnded()" (pause)="videoPaused()"
+      (loadedmetadata)="videoDoneLoadingMeta($event)" (ended)="videoEnded()" (timeupdate)="onTimeUpdate($event)"
       (playing)="videoIsPlaying()" (play)="videoStarted()" (error)="videoError()" [id]="config.videoID"
       data-setup='{"controls": false, "autoplay": false, "preload": "metadata", "fluid": true}'>
       <source [src]="config.url" [type]="srcType" />

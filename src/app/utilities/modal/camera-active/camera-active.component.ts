@@ -1,6 +1,6 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { CLR_DIALOG_DATA } from 'clr-dialog';
+// import { CLR_DIALOG_DATA } from 'clr-dialog';
 import { ApiService } from 'src/app/services/api.service';
 
 @Component({
@@ -38,8 +38,8 @@ export class CameraActiveComponent implements OnInit {
   tamCodecOutPhu: any = [{ id: 0, value: 'None' }];
   mode: string;
 
-  constructor(@Inject(CLR_DIALOG_DATA) public data, private fb: FormBuilder, private api: ApiService) {
-    this.content = data.content;
+  constructor( private fb: FormBuilder, private api: ApiService) {
+    // this.content = data.content;
     this.cameraForm = this.fb.group({
       restreamHLS: ['', []],
       codecOutHLS: ['', []],
@@ -161,10 +161,10 @@ export class CameraActiveComponent implements OnInit {
   }
   setData() {
     let tam = {
-      recordType: this.cameraForm.controls.restreamFILE.value, codec: this.cameraForm.controls.codecOutFILE.value == 1 ? 'H264' : 2 ? 'H265' : '',
+      recordType: this.cameraForm.controls.restreamFILE.value, codec: this.cameraForm.controls.codecOutFILE.value == 1 ? 'H264' : this.cameraForm.controls.codecOutFILE.value ==2 ? 'H265' : '',
       rate: this.cameraForm.controls.rateOutFile.value, size: this.cameraForm.controls.sizeOutFile.value
     }
-    console.log(tam);
+    // console.log(tam);
     this.TheResult.push(tam);
   }
   onclickrestreamHLS(e) {

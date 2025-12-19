@@ -35,6 +35,8 @@ export class FileComponent implements OnInit {
   codecOutFILE: any = [];
   rateOutFile: any = [];
   sizeOutFile: any = [];
+  statusFile: string = 'Không';
+
   constructor(@Inject(CLR_DIALOG_DATA) public data, private fb: FormBuilder,
     // @ViewChild(ClrForm, { static: false }) clrForm: ClrForm,
     private ser: ShareDataService,
@@ -154,6 +156,7 @@ export class FileComponent implements OnInit {
   }
   isMotionChange() {
     this.toggleMotion = !this.toggleMotion;
+    this.statusFile = this.toggleMotion == true ? 'Có' : 'Không';
   }
 
 }

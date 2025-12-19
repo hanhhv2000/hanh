@@ -1,7 +1,7 @@
 input.clr-input {
-
     max-width: 100%;
     width: 100% !important;
+    font-size: 0.55rem !important;
 }
 
 :host::ng-deep {
@@ -17,11 +17,13 @@ span.symbol {
 :host::ng-deep .clr-control-container {
     max-width: 100% !important;
     width: 100% !important;
+    font-size: 0.55rem !important;
 }
 
 :host::ng-deep select.clr-input {
     max-width: 100%;
     width: 100% !important;
+    font-size: 0.55rem !important;
 }
 
 :host::ng-deep clr-input-container {
@@ -42,30 +44,7 @@ span.symbol {
 } */
 
 
-/* .clr-input-wrapper, */
-/* .clr-select-wrapper, */
-/* .clr-toggle-wrapper {
-    max-height: none;
-} */
-.clr-form-control-disabled,
-.clr-form-control-disabled .clr-control-label,
-.clr-form-control-disabled label,
-.clr-form-control,
-.clr-form-control .clr-control-label,
-.clr-form-control label {
-    color: var(--text-color);
-    font-weight: lighter;
-    font-size: 11px;
-}
 
-/* .clr-form-control-disabled,
-.clr-form-control-disabled .clr-control-label,
-.clr-form-control-disabled label,
-.clr-form-control,
-.clr-form-control .clr-control-label,
-.clr-form-control label {
-    color: var(--text-color);
-} */
 
 :host::ng-deep span.chu {
     /* font: 16px bolder Georgia, serif; */
@@ -99,27 +78,7 @@ button {
     outline: none;
 }
 
-/* .clr-input-wrapper.status-off button {
-    background-color: transparent !important;
-}
 
-.clr-input-wrapper.status-on button {
-   
-    background-color: rgb(99, 100, 97) !important;
-}
-
-.clr-input-wrapper.status-on button:active {
-    background-color: #bdbe9b !important;
-}
-
-.clr-input-wrapper.status-on button:hover {
-    background-color: #999b79 !important;
-} */
-
-:host::ng-deep option {
-    color: rgb(240, 231, 231) !important;
-    background-color: #21333b !important;
-}
 
 :host::ng-deep .cdk-overlay-pane {
     /* Do you changes here */

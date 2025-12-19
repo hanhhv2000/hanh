@@ -6,11 +6,11 @@
             </span>
         </div>
         <div class="limit-height">
-            <clr-datagrid #clrVerticalNav [clrDgLoading]="loading">
+            <clr-datagrid #clrVerticalNav [clrDgLoading]="loading" class="griddonvi">
                 <clr-dg-action-bar>
-                    <div class="btn-group btn-outline-primary btn-lg">
-                        <button id="edit" class="btn" (click)="onAdd()" style="outline:none;">
-                            <cds-icon shape="plus-circle" status="info"></cds-icon>
+                    <div >
+                        <button id="edit" class="btn btn-sm btn-inverse" (click)="onAdd()" style="outline:none;">
+                            <cds-icon shape="plus-circle" ></cds-icon>
                             Thêm
                         </button>
                     </div>
@@ -21,7 +21,7 @@
                 <clr-dg-column class="width--addr">Địa chỉ</clr-dg-column>
                 <clr-dg-column class="width--kinhdo">Kinh độ</clr-dg-column>
                 <clr-dg-column class="width--vido">Vĩ độ</clr-dg-column>
-                <clr-dg-column class="width--tus">Trạng thái
+                <clr-dg-column class="width--stat">Trạng thái
                     <clr-dg-filter [clrDgFilter]="status">
                         <clr-checkbox-wrapper>
                             <input type="checkbox" clrCheckbox value="true" name="options"
@@ -37,12 +37,12 @@
                 </clr-dg-column>
                 <clr-dg-column class="width--createdOn">Ngày tạo</clr-dg-column>
                 <clr-dg-placeholder>Không tìm thấy dữ liệu đơn vị !</clr-dg-placeholder>
-                <clr-dg-row *clrDgItems="let item of orgName" [clrDgItem]="item">
-                    <clr-dg-action-overflow>
-                        <button class="action-item" (click)="onEdit(item)" style="font-size:12px;color:azure">
+                <clr-dg-row *clrDgItems="let item of orgName" [clrDgItem]="item" >
+                    <clr-dg-action-overflow class="rowitem">
+                        <button class="action-item" (click)="onEdit(item)" style="font-size:12px;color:azure" >
                             <cds-icon shape="note" status="info"></cds-icon>&nbsp;Sửa
                         </button>
-                        <button class="action-item" (click)="onDelete(item)" style="font-size:12px;color:azure">
+                        <button class="action-item" (click)="onDelete(item)" style="font-size:12px;color:azure" >
                             <cds-icon shape="trash" status="danger"></cds-icon>&nbsp;Xóa
                         </button>
                     </clr-dg-action-overflow>
@@ -52,7 +52,7 @@
                     <clr-dg-cell class="width--addr">{{item.address}}</clr-dg-cell>
                     <clr-dg-cell class="width--kinhdo">{{item.lng}}</clr-dg-cell>
                     <clr-dg-cell class="width--vido">{{item.lat}}</clr-dg-cell>
-                    <clr-dg-cell class="width--status" style="text-align: center;">
+                    <clr-dg-cell class="width--status" >
                         <!-- <input type="checkbox" name="options" clrCheckbox [(ngModel)]="item.status"
                             class='switch notoggle' disabled /> -->
                         <cds-icon *ngIf="item.status" shape="check"></cds-icon>
@@ -60,7 +60,7 @@
                     </clr-dg-cell>
                     <clr-dg-cell class="width--createdOn">{{item.createdOn}}</clr-dg-cell>
                 </clr-dg-row>
-                <clr-dg-footer>
+                <clr-dg-footer class="rowitem">
                     <clr-dg-pagination #pagination [clrDgPageSize]="10">
                         <clr-dg-page-size [clrPageSizeOptions]="[1,3,5,10,20]">dòng / trang</clr-dg-page-size>
                         {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
