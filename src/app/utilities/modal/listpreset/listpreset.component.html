@@ -97,7 +97,9 @@
                 </div>
             </div>
         </form>
-        <app-childlistpreset (messageChanged)="onMessageChange($event)" [itemPreset]="items"></app-childlistpreset>
+        <!-- <app-childlistpreset (messageChanged)="onMessageChange($event)" [itemPreset]="items"></app-childlistpreset> -->
+        <app-childlistpreset (messageChanged)="onMessageChange($event)" [selectedPresets]="selectedPresetList">
+        </app-childlistpreset>
     </div>
     <div class="modal-footer">
         <button id="edit" class="btn btn-info btn-sm" (click)="onClose();">
