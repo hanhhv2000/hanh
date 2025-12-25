@@ -487,7 +487,7 @@ export class ApiService {
     // console.log('data',result)
     return result.data;
   }
-  //========================================================================================
+  //==========================================Sequence==============================================
   public async getAllSequence(page: number, limit: number) {
     const query = {
       page: page,
@@ -514,15 +514,7 @@ export class ApiService {
     const result = await this.post(this.sequenceUrls_aicam.addSequence, data);
     return result.data;
   }
-  // public async deleteSequence(id: string) {
-  //   const query = {
-  //     _id: id
-  //   };
-  //   //  const url = this.generateUrlWithParams(this.videoUrls_aicam.commonByParam, query);
-  //   const result = await this.delete(this.sequenceUrls_aicam.deleteSequence, query);
-  //   console.log('result', result, id);
-  //   return result;
-  // }
+
   public async deleteSequence(id: string) {
     const url = `${this.sequenceUrls_aicam.deleteSequence}?_id=${id}`;
 
@@ -542,30 +534,7 @@ export class ApiService {
       throw error;
     }
   }
-  // public async updateSequence(
-  //   id:string,
-  //   sequenceName: string,
-  //   presetList: Array<any>,
-  //   time: number,
-  //   note: string,
-  // ) {
-  //   const data = {
-  //     sequenceName,
-  //     presetList,
-  //     time,
-  //     note,
-  //     replace: true
-  //    };
-  //   //  const query = id? {_id:id } : null;
-  //     const query = {
-  //    id :id
-  //    };
-  //    const url = this.generateUrlWithParams(this.sequenceUrls_aicam.updateSequence, data);
-  //     console.log('data',url)
-  //   const result = await this.post(url + '?_id='+ id, data);
-  //   console.log('data',result)
-  //   return result;
-  // }
+  
   public async updateSequence(
     id: string,
     sequenceName: string,
@@ -574,7 +543,7 @@ export class ApiService {
     note: string,
   ) {
     const data = {
-      _id: id,                    // ← Quan trọng: truyền _id vào body
+      _id: id,                    
       sequenceName,
       presetList,
       time,

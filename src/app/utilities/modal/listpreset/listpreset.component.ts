@@ -69,33 +69,7 @@ export class ListpresetComponent implements OnInit {
     // }, 200);
     // this.open(this.content);
   }
-  // open(prt: any) {
-  //   console.log('listPreset', prt)
-  //   this.modalseq = true;
-  //   this.lst = true;
-  //   this.title = prt.title;
-  //   this.btn_title = prt.btn_title;
-  //   this.shape = prt.shape;
-  //   this.shapeTitle = prt.shapeTitle;
-  //   if (prt.data.length !== 0) {
-  //     this.items = prt;
-  //     this.seqForm.controls.ten.setValue(prt.data.sequenceName);
-  //     this.seqForm.controls.time.setValue(prt.time);
-  //     this.seqForm.controls.note.setValue(prt.data.note);
-  //   }
-  //   else {
-  //     this.seqForm.controls.time.setValue(10);
-  //     this.seqForm.controls.ten.setValue('');
-  //     this.items = '';
-  //     this.seqForm.controls.note.setValue('');
-  //   }
-  //   setTimeout(() => {
-  //     if (this.autofocus) {
-  //       this.autofocus.setFocus();
-  //     }
-  //   }, 0.1);
-  //   // console.log('this.items',this.items)
-  // }
+
   open(prt: any) {
     console.log('listPreset open:', prt);
     this.modalseq = true;
@@ -132,39 +106,6 @@ export class ListpresetComponent implements OnInit {
     this.modalseq = false;
   }
 
-  // async savedataSequence() {
-  //   if (this.item.length > 0) {
-  //     let str = '';
-  //     if (this.items === '')
-  //       str = this.cvTen.convertViToEn(this.seqForm.controls.ten.value, false);
-  //     else
-  //       str = this.items.data._id
-  //     console.log('this.items.data._id', this.items.data);
-  //     try {
-  //       // str = this.cvTen.replaceSpace(str.toString());//.replaceAll(' ','');
-  //       let ten = this.seqForm.controls.ten.value.toString().trimEnd().trimStart();
-  //       let note = this.seqForm.controls.note.value.trimEnd().trimStart();
-
-  //       const res = this.items === '' ? await this.api.createSequence(ten, this.item, parseInt(this.seqForm.controls.time.value), note) :
-  //         await this.api.updateSequence(str, ten, this.item, parseInt(this.seqForm.controls.time.value), note);
-  //       if (res.status === 'OK') {
-  //         this.cvTen.showSuccess(this.items === '' ? 'Thêm mới thành công!' : 'cập nhật thành công !');
-  //         this.modalseq = false;
-  //         console.log('res.data===========', res.data);
-  //         this.dataFromListPreset.emit(res.data);
-  //       }
-  //     }
-  //     catch (err) {
-  //       this.cvTen.showError('Lỗi :' + err);
-  //       this.lst = null;
-  //       this.modalseq = true;
-  //     }
-  //   } else {
-  //     this.cvTen.showInfo('Chưa chọn Preset');
-  //     this.modalseq = true;
-  //   }
-  // }
-
   async savedataSequence() {
     if (this.item.length === 0) {
       this.cvTen.showInfo('Vui lòng chọn ít nhất một Preset');
@@ -186,7 +127,7 @@ export class ListpresetComponent implements OnInit {
         // Thêm mới
         res = await this.api.createSequence(ten, this.item, time, note);
       } else {
-        // Cập nhật - BÂY GIỜ DÙNG METHOD ĐÃ FIX
+        // Cập nhật
         res = await this.api.updateSequence(
           this.items.data._id,
           ten,
@@ -195,8 +136,6 @@ export class ListpresetComponent implements OnInit {
           note
         );
       }
-
-      // Thành công (cả thêm và sửa) - cấu trúc res giống nhau
       this.cvTen.showSuccess(this.items === '' ? 'Thêm mới thành công!' : 'Cập nhật thành công!');
       this.modalseq = false;
       this.dataFromListPreset.emit(true);
