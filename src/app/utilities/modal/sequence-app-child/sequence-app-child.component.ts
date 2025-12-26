@@ -1,7 +1,9 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { ShareDataService } from 'app/pages/share-data.service';
+import { Subscription } from 'rxjs';
 import { Preset } from 'src/app/pages/share-data';
 import { ApiService } from 'src/app/services/api.service';
-import { SequenceComponent } from '../sequence/sequence.component';
+// import { SequenceComponent } from '../sequence/sequence.component';
 
 @Component({
   selector: 'app-sequence-app-child',
@@ -17,24 +19,35 @@ export class SequenceAppChildComponent implements OnInit {
   singleSelected: any = [];
   preset: Preset;
   seqId: string;
-  constructor(private api: ApiService) { }
+  subscription: Subscription[] = [];
+  constructor(private api: ApiService, private ser: ShareDataService) { }
 
   ngOnInit(): void {
     this.refresh_sequence();
-  }
-  async refresh_sequence() {
-    const res = await this.api.getAllSequence(1,50);
-    console.log(res)
-    if(res.status=='OK')
-    this.sequencename = res.data;
 
   }
+  ngAfterViewInit() {
+    this.subscription.push(this.ser.subscribe('datasequence', msg => {
+      if (msg)
+        this.refresh_sequence();
+    }))
+  }
+  async refresh_sequence() {
+    const res = await this.api.getAllSequence(1, 50);
+    // console.log('res', res);
+    if (res.status == 'OK')
+      this.sequencename = res.data;
+  }
   selectionChanged(value: any) {
-    // console.log(value);
     this.messageChanged.next(value);
   }
-  onAdd() {
-    // this.modalSeq.open();
+   ngOnDestroy() {
+    try {
+      if (this.subscription) {
+        this.subscription.forEach(subscription => { subscription.unsubscribe() });
+      }
+    } catch (error) {
+    }
   }
 
 }

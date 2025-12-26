@@ -1,15 +1,15 @@
 import { Component, ElementRef, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { Router } from '@angular/router';
-// import { ClrDialogService } from 'clr-dialog';
 import { Subscription } from 'rxjs';
-import { DieukhoanComponent } from 'src/app/pages/dashboard/dialogs/dieukhoan/dieukhoan.component';
 import { ShareDataService } from 'src/app/pages/share-data.service';
-
 import { ApiService } from 'src/app/services/api.service';
 import { AuthService } from 'src/app/services/auth.service';
-import { XacnhanComponent } from '../modal/xacnhan/xacnhan.component';
+// import { XacnhanComponent } from '../modal/xacnhan/xacnhan.component';
 import { GeneralService } from 'app/services/general.service';
-import { forEach } from 'lodash';
+// import { DieukhoankhachhangComponent } from 'app/shared/components/dieukhoankhachhang/dieukhoankhachhang.component';
+import { DieukhoanComponent } from 'app/shared/components/dieukhoan/dieukhoan.component';
+import { XacnhanComponent } from 'app/shared/components/xacnhan/xacnhan.component';
+// import { forEach } from 'lodash';
 //declare var loadSFdata: Function;
 @Component({
   selector: 'app-header',
@@ -18,8 +18,12 @@ import { forEach } from 'lodash';
 })
 export class HeaderComponent implements OnInit {
   @ViewChildren('resizeBtn', { read: ElementRef }) resizeBtnChildren!: QueryList<ElementRef>;
+  @ViewChild('xacnhanApp') xacnhanApp!: XacnhanComponent;
+  // @ViewChild('dkkh') dkkh!: DieukhoankhachhangComponent;
+  @ViewChild('dkApp') dkApp!: DieukhoanComponent;
+  // @ViewChild(DieukhoanComponent)dieukhoan!: DieukhoanComponent;
+  // @ViewChild(DieukhoankhachhangComponent)dieukhoan!: DieukhoankhachhangComponent;
   username: string;
-  //  @ViewChild('div') button: ElementRef;
   attShape: any;
   attTitle: any;
   titleOption: string = " Chức năng ";
@@ -31,12 +35,12 @@ export class HeaderComponent implements OnInit {
   titleBtn: string = ' Phóng lớn ';
   private subscription: Subscription;
   constructor(
-    
     private router: Router,
     private api: ApiService,
     private auth: AuthService,
     private ser: ShareDataService,
-    public general: GeneralService
+    public general: GeneralService,
+    // private dieuKhoanService: DieuKhoanService
   ) { }
 
   ngOnInit() {
@@ -49,30 +53,50 @@ export class HeaderComponent implements OnInit {
     this.clrCloseMenuOnItemClick = true;
 
   }
+  // openDK() {
+  //   this.xacnhanApp.open('tam');
+  // }
+  onXacNhanHuy(e) {
+    console.log(e);
+    if (e) {
+      const tam = { Name: e }
+      this.xacnhanApp.open(tam);
+    }
+  }
 
   ngAfterViewInit() {
+    const currentUrl = this.router.url;
+    console.log('currentUrl', currentUrl)
     setTimeout(() => {
       this.attShape = document.getElementsByClassName('nav-icon-text')[0].children;
-      // this.attTitle = document.getElementsByClassName('nav-icon-text')[0];
-      this.attShape[0].setAttribute('shape', 'video-camera');
-      this.titleOption = " Trực tiếp ";
+      if (currentUrl.includes('presets')) {
+        this.attShape[0].setAttribute('shape', 'video-gallery');
+        this.titleOption = " Preset ";
+      } else if (currentUrl.includes('playback')) {
+        this.attShape[0].setAttribute('shape', 'replay-all');
+        this.titleOption = " Xem lại ";
+      } else if (currentUrl.includes('display-cam')) {
+        this.attShape[0].setAttribute('shape', 'video-camera');
+        this.titleOption = " Trực tiếp ";
+      }
     }, 400);
     this.resizeBtn_ = this.resizeBtnChildren.first.nativeElement;
     this.resizeBtn_Groups = this.resizeBtn_.getElementsByTagName('clr-dropdown')[0];
-    console.log('group', this.resizeBtn_Groups)
     this.resizeBtn_Groups.addEventListener('click', this.onClickOpen.bind(this));
-    
   }
   onClickOpen(e) {
-    
   }
 
   public async logMeOut() {
     console.log('Logout clicked');
+    const id = this.auth.userInfo.userId;
     try {
-      await this.api.logout(this.username, this.auth.userInfo.token);
+      const res = await this.api.logout_aicam(id);
+      if (res.status == 'OK')
+        this.ser.showSuccess('Logout thành công !');
+      // console.log('reslogout', res);
     } catch (err) {
-      console.log(JSON.stringify(err));
+      // console.log(JSON.stringify(err));
     } finally {
       this.auth.clearCache();
       this.router.navigate(['login']);
@@ -113,31 +137,12 @@ export class HeaderComponent implements OnInit {
       shapeTitle: 'world',
       isReview: true
     }
-    // this.openDialogDieuKhoan(DieukhoanComponent, tam);
+    this.dkApp?.open(tam);
+
   }
-  // openDialogDieuKhoan(t: any, s: any) {
-  //   const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
-  //   dialogRef.afterClosed().subscribe(result => {
-  //     const tam = result.data;
-  //     console.log('tam', tam);
-  //     if (tam) {
-  //       //User đồng ý hủy bỏ agreement
-  //       //Mở dialog xác nhận confirm thêm lần nữa
-  //       this.openDialogXacNhan(XacnhanComponent, { isRevertAgreement: true })
-  //     }
-  //   });
-  // }
-  // openDialogXacNhan(t: any, s: any) {
-  //   const dialogRef = this._clrDialogService.open(t, { data: { content: s } });
-  //   dialogRef.afterClosed().subscribe(result => {
-  //     const tam = result.data;
-  //     console.log('tam', tam);
-  //     if (tam) {
-  //       this.updateUserInfo();
-  //       this.logMeOut();
-  //     }
-  //   });
-  // }
+  onDeleteConfirm(e) {
+    console.log(e);
+  }
 
   async updateUserInfo() {
     let res: any;
@@ -167,14 +172,14 @@ export class HeaderComponent implements OnInit {
     this.titleOption = " Trực tiếp ";
   }
   playBack() {
-      this.router.navigate(['/dashboard/playback']);
+    this.router.navigate(['/dashboard/playback']);
     this.attShape[0].setAttribute('shape', 'replay-all');
     this.titleOption = " Xem lại ";
   }
-   onPreset() {
-     this.router.navigate(['/dashboard/presets']);
+  onPreset() {
+    this.router.navigate(['/dashboard/presets']);
     this.attShape[0].setAttribute('shape', 'video-gallery');
     this.titleOption = " Preset ";
   }
-  
+
 }

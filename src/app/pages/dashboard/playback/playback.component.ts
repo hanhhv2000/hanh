@@ -1,6 +1,6 @@
-import { Component, ElementRef, Input, OnInit, QueryList, Renderer2, SimpleChanges, ViewChild, ViewChildren } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, QueryList,  ViewChild, ViewChildren } from '@angular/core';
 import { GridsterConfig, GridsterItem, GridType } from 'angular-gridster2';
-import { Observable, Subscription } from 'rxjs';
+import { Subscription } from 'rxjs';
 import { resize_scr, share_layoutConfigCam, spiner_sig } from '../../share-data';
 import { ShareDataService } from '../../share-data.service';
 import { ApiService } from 'src/app/services/api.service';
@@ -8,13 +8,9 @@ import { IvmsplayerComponent } from 'src/app/utilities/ivmsplayer/ivmsplayer.com
 import { PlaybackTimelineComponent } from 'src/app/utilities/playback-timeline/playback-timeline.component';
 import { IvmsplayerVideoJSComponent } from 'src/app/utilities/ivmsplayer_videojs/ivmsplayer_videojs.component';
 import { QrCodeComponent } from '../dialogs/qr-code/qr-code.component';
-// import { ClrDialogService } from 'clr-dialog';
-import { ListfilevideoComponent } from 'app/utilities/modal/listfilevideo/listfilevideo.component';
 import { HttpClient, HttpEvent, HttpEventType } from '@angular/common/http';
 import { GeneralService } from 'app/services/general.service';
-import { NavigationStart, Router } from '@angular/router';
-import { browserRefresh } from 'app/pages/login/login.component';
-import { Toast } from 'ngx-toastr';
+
 const CACHE_CAM_LIST: string = 'list_cam';
 const HOURS_ADD: number = 1;
 // export let pageReloading = false;
@@ -91,10 +87,6 @@ export class PlaybackComponent implements OnInit {
   public browserRefresh: boolean;
   cameraVideoList: any = [];
   cameraList: any = [];
-
-
-
-
   options: GridsterConfig = {
     gridType: GridType.Fit,
     margin: 2,
@@ -121,7 +113,6 @@ export class PlaybackComponent implements OnInit {
   constructor(
     private ser: ShareDataService,
     private apivideolist: ApiService,
-    // private renderer: Renderer2,
     private http: HttpClient,
     private fileService: GeneralService,
 
@@ -146,8 +137,7 @@ export class PlaybackComponent implements OnInit {
     this.ser.transferData('playersStatus', '');
     localStorage.removeItem(CACHE_CAM_LIST);
     this.subscription.push(this.ser.subscribe('Playback', d => {
-      // console.log('d', d);
-      this.GridDefault();
+       this.GridDefault();
     }))
 
   }
@@ -169,7 +159,6 @@ export class PlaybackComponent implements OnInit {
   }
   chkEmptyLayout(item: any) {
     for (let i = 0; i < this.pl.length; i++) {
-
     }
   }
   checkAndAddPlayer(item, index, d, dup) {
@@ -455,7 +444,7 @@ export class PlaybackComponent implements OnInit {
   drop(ev, target) {
     ev.preventDefault();
     let item = JSON.parse(ev.dataTransfer.getData("item"));
-    console.log('item', item)
+    console.log('item', item,target.idx)
     this.serverIdList[target.idx] = item.serverId;
     this.indexSpin[target.idx] = true;
     this.getCameraById(item._id).then(data => {
@@ -812,6 +801,7 @@ export class PlaybackComponent implements OnInit {
     return new Date(iso).getTime();
   }
   async getlayoutNum(e) {
+    console.log('khung:',e.khung);
     this.layoutNumber = parseInt(e.khung);
   }
   private async processNewData(layoutCam: number) {
@@ -1117,7 +1107,6 @@ export class PlaybackComponent implements OnInit {
 
   downloadMP4(url: string, cameraName: string, startDate: number, endDate: number) {
     const fileName = cameraName + "-" + this.formatDateTimeVN(startDate) + "-" + this.formatDateTimeVN(endDate) + ".mp4"
-    // this.isLoading = true;
     this.ser.showSuccess('Đang tải file: ' + cameraName);
     this.fileService.downloadFileMP4(url).subscribe({
       next: (event: any) => {

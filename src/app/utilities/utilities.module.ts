@@ -8,12 +8,11 @@ import { FooterComponent } from './footer/footer.component';
 import { SidebarComponent } from './sidebar/sidebar.component';
 import { ClarityModule  } from '@clr/angular';
 import { ConfirmComponent } from './confirm/confirm.component';
-// import { ModalModule } from 'angular-custom-modal';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SidebarNavComponent } from './sidebar-nav/sidebar-nav.component';
 import { LayoutComponent } from './modal/layout/layout.component';
-
 import { disableNode } from './disablenode.component';
+
 
 import {
   ClarityIcons, homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, replayOneIcon,
@@ -33,7 +32,7 @@ import { SequenceComponent } from './modal/sequence/sequence.component';
 import { ChildsequenceComponent } from './modal/childsequence/childsequence.component';
 import { ListpresetComponent } from './modal/listpreset/listpreset.component';
 import { ChildlistpresetComponent } from './modal/childlistpreset/childlistpreset.component';
-import { XacnhanComponent } from './modal/xacnhan/xacnhan.component';
+// import { XacnhanComponent } from './modal/xacnhan/xacnhan.component';
 import { SequenceAppComponent } from './modal/sequence-app/sequence-app.component';
 import { SequenceAppChildComponent } from './modal/sequence-app-child/sequence-app-child.component';
 import { IvmsplayerVideoJSComponent } from './ivmsplayer_videojs/ivmsplayer_videojs.component';
@@ -47,6 +46,7 @@ import { ChitietComponent } from './modal/luong/chitiet/chitiet.component';
 import { ListfilevideoComponent } from './modal/listfilevideo/listfilevideo.component';
 import { SidebarPresetComponent } from './sidebar-preset/sidebar-preset.component';
 import { PresetAppComponent } from './modal/preset-app/preset-app.component';
+import { SharedModule } from 'app/shared/shared.module';
 
 ClarityIcons.addIcons(homeIcon, angleIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, userIcon, boltIcon, replayOneIcon,
   fileIcon, rewindIcon, plusCircleIcon, videoCameraIcon, plusIcon, vmwAppIcon, playIcon, storageIcon, starIcon,
@@ -59,12 +59,12 @@ ClarityIcons.addIcons(homeIcon, angleIcon, successStandardIcon, infoStandardIcon
     IvmsplayerComponent, HeaderComponent, FooterComponent, SidebarComponent, SidebarCamComponent,
     ConfirmComponent, SidebarNavComponent, ConfirmModalComponent, LayoutComponent, PresetComponent,
     CameraTreeListComponent, ChildpresetComponent, SequenceComponent, ChildsequenceComponent, ListpresetComponent, disableNode,
-    ChildlistpresetComponent, XacnhanComponent, SequenceAppComponent, SequenceAppChildComponent, IvmsplayerVideoJSComponent,
+    ChildlistpresetComponent,  SequenceAppComponent, SequenceAppChildComponent, IvmsplayerVideoJSComponent,
     SidebarplaybackComponent, PlaybackTimelineComponent, CameraActiveComponent, SubviewComponent, LuongComponent, ChitietComponent, ListfilevideoComponent, SidebarPresetComponent, PresetAppComponent],
 
   imports: [
     CommonModule, FlexLayoutModule, RouterModule, ClarityModule, FormsModule
-    , ReactiveFormsModule, GridsterModule
+    , ReactiveFormsModule, GridsterModule,SharedModule
     //  CoreModule
   ],
   exports: [

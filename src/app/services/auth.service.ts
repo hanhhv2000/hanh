@@ -26,42 +26,12 @@ export class AuthService {
    * @param data {any} This is an object, NOT STRING: { token, userInfo, rolePermission }
    * @param rememberMe {boolean}
    */
-  // public saveUserSessionToCache(data: any, rememberMe: boolean) {
-  //   const { token, userInfo, rolePermission } = data;
-  //   const decodedToken: any = jwt_decode(token);
-  //   const {
-  //     userId,
-  //     email,
-  //     name,
-  //     phoneNumber,
-  //     orgId,
-  //     userData,
-  //     birthday,
-  //     status,
-  //   } = userInfo;
 
-  //   this.userInfo = {
-  //     userId,
-  //     email,
-  //     name,
-  //     phoneNumber,
-  //     orgId,
-  //     birthday,
-  //     token,
-  //     tokenExp: decodedToken.exp,
-  //     // roleIds: [...new Set<string>(rolePermission.map((rp: any) => rp.roleId))],
-  //     userData,
-  //     status,
-  //     rememberMe,
-  //   };
-  //   this.userRoles = rolePermission.slice();
-
-  //   this.setCache();
-  // }
   public saveUserSessionToCache(data: any, rememberMe: boolean) {
-    console.log('data', data)
+
     const { token, refreshToken, user } = data;
     const decoded: any = jwt_decode(token);
+
     this.userInfo = {
       userId: user._id,
       username: user.account_name,
@@ -77,6 +47,7 @@ export class AuthService {
       refreshToken,
       tokenExp: decoded.exp,
       rememberMe,
+      userData: {}
     };
     this.setCache();
   }
@@ -95,24 +66,7 @@ export class AuthService {
    */
 
   public updateUserInfoInCache(newUserInfo: IUserInfo, RolePerInfo: any) {
-    // this.userInfo = {
-    //   userId: this.userInfo.userId,
-    //   email: newUserInfo.email,
-    //   name: newUserInfo.name,
-    //   phoneNumber: newUserInfo.phoneNumber,
-    //   orgId: newUserInfo.orgId,
-    //   birthday: newUserInfo.birthday,
-    //   token: this.userInfo.token,
-    //   tokenExp: this.userInfo.tokenExp,
-    //   userData: newUserInfo.userData,
-    //   status: newUserInfo.status,
-
-    //   rememberMe: this.userInfo.rememberMe,
-    // };
-    // this.userRoles = [];
-    // this.userRoles = RolePerInfo.slice();
-    // this.setCache();
-
+    
     this.userInfo = {
       userId: this.userInfo.userId,                // Giữ nguyên ID cũ
       username: newUserInfo.username,          // Update tên đăng nhập
@@ -122,28 +76,24 @@ export class AuthService {
       customerName: newUserInfo.customerName,     // Update khách hàng
       isAdmin: newUserInfo.isAdmin,
       isSuperAdmin: newUserInfo.isSuperAdmin,
-      // adminUnitId: newUserInfo.admin_unit_id,
       cameraIds: newUserInfo.cameraIds,
-      // menu: newUserInfo.menu,
       refreshToken: newUserInfo.refreshToken,
       unit: newUserInfo.unit,
-
-      // ⚠ Giữ token cũ nguyên
       token: this.userInfo.token,
       tokenExp: this.userInfo.tokenExp,
-
-      rememberMe: this.userInfo.rememberMe
+      rememberMe: this.userInfo.rememberMe,
+      userData:newUserInfo.userData
 
     }
     this.setCache();
-  // /**
-  // * @param newRolePerInfo
-  // */
-  // public updateRolePermissionInfoInCache(RolePerInfo :any) {
-  //   this.userRoles = RolePerInfo.slice();
+    // /**
+    // * @param newRolePerInfo
+    // */
+    // public updateRolePermissionInfoInCache(RolePerInfo :any) {
+    //   this.userRoles = RolePerInfo.slice();
 
-  //   this.setCache();
-  //   //console.log(this.userRoles, newRolePerInfo);
+    //   this.setCache();
+    //   //console.log(this.userRoles, newRolePerInfo);
   }
 
   public clearCache() {
@@ -156,17 +106,16 @@ export class AuthService {
   public loadUserSessionFromCache() {
     const cachedUserInfo = (this.globalConfig.isPersistentData ? localStorage : sessionStorage).getItem(CACHE_ITEM_NAME);
     const cachedRolesInfo = (this.globalConfig.isPersistentData ? localStorage : sessionStorage).getItem(CACHE_ITEM_ROLEPERMISSION);
-    this.userRoles = JSON.parse(cachedRolesInfo);
-    console.log(cachedUserInfo);
+
     if (cachedUserInfo) {
       try {
         this.userInfo = JSON.parse(cachedUserInfo);
         const tokenExp = this.userInfo.tokenExp || 0;
-        const tokenIsExpired = dayjs(tokenExp * 1000).isBefore(dayjs());
-
+        const tokenIsExpired = dayjs.unix(tokenExp).isBefore(dayjs());
+        // console.log('tokenIsExpired', tokenIsExpired, dayjs(), dayjs.unix(tokenExp));
         if (tokenIsExpired) {
           this.clearCache();
-        } else if (this.userInfo.rememberMe === false) { // I didn't want to be remembered
+        } else if (this.userInfo.rememberMe === false) {
           this.tokenToLogout = this.userInfo.token;
           this.userToLogout = this.userInfo.userId;
           this.clearCache();

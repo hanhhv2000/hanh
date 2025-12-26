@@ -13,6 +13,7 @@ interface PresetOptions {
   time?: any;
   preset?: any;
 }
+const CACHE_ITEM_NAME = 'userInfo';
 @Component({
   selector: 'app-preset',
   templateUrl: './preset.component.html',
@@ -36,6 +37,7 @@ export class PresetComponent implements OnInit {
   presetId: any = [];
   loading: boolean = false;
   openModal: boolean = false;
+  userInfo:any=[];
 
   constructor(private dialogService: DialogService,
     private auth: AuthService,
@@ -46,6 +48,9 @@ export class PresetComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    const cachedUserInfo = localStorage.getItem(CACHE_ITEM_NAME);
+    this.userInfo = JSON.parse(cachedUserInfo);
+    console.log(this.userInfo );
     this.refreshFavorite();
   }
 
@@ -56,7 +61,7 @@ export class PresetComponent implements OnInit {
     this.loading = true;
     this.username = [];
     try{
-    const res = await this.api.getAllPreset(1, 50);
+    const res = await this.api.getPresetFromUserId(this.userInfo.userId);
      if (res.status == 'OK') {
       for (let i = 0; i < res.data.length; i++) {
         let tam = new share_layoutConfigCam();

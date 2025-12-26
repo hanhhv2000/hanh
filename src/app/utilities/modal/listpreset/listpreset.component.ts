@@ -1,11 +1,10 @@
-import { Component, EventEmitter, Inject, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter,  OnInit, Output, ViewChild } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { AutofocusDirective } from 'src/app/pages/autofocus.directive';
 import { Preset, User } from 'src/app/pages/share-data';
 import { ShareDataService } from 'src/app/pages/share-data.service';
 import { ApiService } from 'src/app/services/api.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-// import { CLR_DIALOG_DATA, ClrDialogRef } from 'clr-dialog';
 
 @Component({
   selector: 'app-listpreset',
@@ -31,7 +30,7 @@ export class ListpresetComponent implements OnInit {
   selected = [];
   prt: Preset;
   message = '';
-  items: any;
+  items: any=[];
   shapeTitle: string;
   note: string;
   seqForm: FormGroup;
@@ -44,8 +43,7 @@ export class ListpresetComponent implements OnInit {
     private fb: FormBuilder,
   
   ) {
-    // this.content = data.content;
-    this.seqForm = this.fb.group({
+     this.seqForm = this.fb.group({
       ten: ['', [
         Validators.required,
         Validators.minLength(5),
@@ -62,14 +60,8 @@ export class ListpresetComponent implements OnInit {
     })
   }
   ngOnInit(): void {
-    // setTimeout(() => {
-    //   // this.modalseq = true;
-    //   // this.open(this.content);
-    // }, 200);
-    // this.open(this.content);
-  }
+    }
   open(prt: any) {
-    console.log('listPreset',prt)
     this.modalseq = true;
     this.lst = true;
     this.title = prt.title;
@@ -85,7 +77,7 @@ export class ListpresetComponent implements OnInit {
     else {
       this.seqForm.controls.time.setValue(10);
       this.seqForm.controls.ten.setValue('');
-      this.items = '';
+      this.items = [];
       this.seqForm.controls.note.setValue('');
     }
     setTimeout(() => {
@@ -93,26 +85,21 @@ export class ListpresetComponent implements OnInit {
         this.autofocus.setFocus();
       }
     }, 0.1);
-      // console.log('this.items',this.items)
-  }
+   }
   onClose(){
      this.modalseq = false;
   }
-
   async savedataSequence() {
     if (this.item.length > 0) {
       let str = '';
-      if (this.items === '')
+      if (this.items.length === 0)
         str = this.cvTen.convertViToEn(this.seqForm.controls.ten.value, false);
       else
         str = this.items.data._id
-      console.log('this.items.data._id',this.items.data);
       try {
-        // str = this.cvTen.replaceSpace(str.toString());//.replaceAll(' ','');
         let ten = this.seqForm.controls.ten.value.toString().trimEnd().trimStart();
         let note = this.seqForm.controls.note.value.trimEnd().trimStart();
-
-        const res = this.items === ''? await this.api.createSequence(ten, this.item, parseInt(this.seqForm.controls.time.value), note):
+        const res = this.items.length === 0? await this.api.createSequence(ten, this.item, parseInt(this.seqForm.controls.time.value), note):
           await this.api.updateSequence(str,ten, this.item, parseInt(this.seqForm.controls.time.value),note);
         if (res.status === 'OK') {
            this.cvTen.showSuccess(this.items === ''? 'Thêm mới thành công!' : 'cập nhật thành công !');
@@ -132,7 +119,6 @@ export class ListpresetComponent implements OnInit {
   }
 
   onMessageChange(item: any) {
-console.log('itempresetchoose',item);
     this.item = [];
     this.item = item;
   }

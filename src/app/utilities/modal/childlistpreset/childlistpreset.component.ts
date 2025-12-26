@@ -3,7 +3,7 @@ import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@
 import { share_layoutConfigCam } from 'src/app/pages/share-data';
 import { ApiService } from 'src/app/services/api.service';
 import { AuthService } from 'src/app/services/auth.service';
-
+const CACHE_ITEM_NAME = 'userInfo';
 @Component({
   selector: 'app-childlistpreset',
   templateUrl: './childlistpreset.component.html',
@@ -17,35 +17,22 @@ export class ChildlistpresetComponent implements OnInit {
   selected: any = [];
   presetId: any = [];
   loading: boolean = false;
+  userInfo:any=[];
 
-  constructor(private auth: AuthService, private api: ApiService) {
-
-  }
+  constructor(private auth: AuthService, private api: ApiService) { }
 
   ngOnInit(): void {
+     const cachedUserInfo = localStorage.getItem(CACHE_ITEM_NAME);
+    this.userInfo = JSON.parse(cachedUserInfo);
     this.refreshFavorite();
   }
   ngAfterViewInit() {
     this.messageChanged.next(this.selected);
-    setTimeout(() => {
-      console.log('item', this.itemPreset);
-      if (this.itemPreset) {
-        let tam = this.itemPreset['data']._id;
-        this.username.forEach((el, idx) => {
-          if (tam.includes(el.Id)) {
-            this.selected.push(this.username[idx]);
-          }
-        })
-      }
-    }, 1500);
-
-
   }
+
   async refreshFavorite() {
-    this.loading = true;
     this.username = [];
-    const res = await this.api.getAllPreset(1, 50);
-    console.log(res);
+    const res = await this.api.getPresetFromUserId(this.userInfo.userId);
     if (res.status == 'OK') {
       for (let i = 0; i < res.data.length; i++) {
         let tam = new share_layoutConfigCam();
@@ -59,16 +46,11 @@ export class ChildlistpresetComponent implements OnInit {
       }
       this.username.sort((a, b) => (a.Name > b.Name) ? 1 : ((b.Name > a.Name) ? -1 : 0));
     }
-
-
-
-    this.loading = false;
-
+     return this.username;
   }
   refresh_userInfor() {
     this.username = [];
     let data: any = this.auth.userInfo.userData;
-    //console.log(data.userData);
     if (data['data'] !== undefined) {
       for (let i = 0; i < data['data'].length; i++) {
         this.username.push(data['data'][i]);
@@ -77,7 +59,6 @@ export class ChildlistpresetComponent implements OnInit {
     }
   }
   selectionChanged(value: any) {
-    // console.log(value.Id);
     this.presetId = [];
     value.forEach(el => {
       this.presetId.push(el.Id);
@@ -88,23 +69,20 @@ export class ChildlistpresetComponent implements OnInit {
     for (const propName in changes) {
       if (changes.hasOwnProperty(propName)) {
         if (propName == 'itemPreset' && changes[propName].currentValue) {
-        const temp =changes[propName].currentValue;
-          console.log('propName', changes[propName].currentValue);
-          // console.log('item', this.itemPreset);
-          // if (this.itemPreset) {
-            let tam = temp.data.presetList;
-            this.username.forEach((el, idx) => {
+          const temp = changes[propName].currentValue;
+          if (temp.length == 0) {
+            this.selected = [];
+            return;
+          };
+          let tam = temp.data.presetList;
+          this.refreshFavorite().then(d => {
+            d.forEach((el, idx) => {
               if (tam.includes(el.Id)) {
                 this.selected.push(this.username[idx]);
               }
             })
-          // }
-          //   this.getCamToState(this.cameraGroups, this.live)
-          // }, 300);
+          })
         }
-
-
-        // console.log(propName);
       }
     }
   }

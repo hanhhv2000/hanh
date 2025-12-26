@@ -71,12 +71,12 @@
 
   </form>
 </div>
-
 <app-spinner [visible]="spinnerVisible"></app-spinner>
 <div [hidden]="time" class="clock-container clock2"
   style="width:40px; height:40px;  font-family: fantasy; background:transparent; position: absolute; top: 0; left: 0; z-index: 1000;">
   <div class="time"> {{timeLeft}}</div>
 </div>
+<app-dieukhoan #dieukhoanApp (dieukhoanOK)="onOK($event)"></app-dieukhoan>
 <!-- <clr-alert clrAlertType="danger" aria-live="assertive" [ngStyle]="{visibility: 'visible'}">
   <clr-alert-item>
     <span class="alert-text">

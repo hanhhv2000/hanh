@@ -1,3 +1,4 @@
+<!-- <div> -->
 <header class="header-5">
   <div class="branding">
     <a routerLink="/dashboard/display-cam" class="nav-link">
@@ -6,8 +7,7 @@
       </span>
     </a>
   </div>
-  <div class="header-nav">
-   
+  <div class="header-nav">  
   </div>
   <div #resizeBtn class="header-actions">
     <clr-dropdown [clrCloseMenuOnItemClick]="clrCloseMenuOnItemClick">
@@ -36,14 +36,14 @@
         <clr-icon shape="caret down" size="16"></clr-icon>
       </button>
       <clr-dropdown-menu *clrIfOpen clrPosition="bottom-right">
-        <a href="javascript://" (click)="onShowDieuKhoan()" clrDropdownItem>
+        <a href="javascript://" (click)="onShowDieuKhoan();" clrDropdownItem>
           <clr-icon shape="list"></clr-icon>
           Điều khoản sử dụng
         </a>
-        <a routerLink="/dashboard/quantri/change-password" clrDropdownItem>
+        <!-- <a routerLink="/dashboard/change-password" clrDropdownItem>
           <clr-icon shape="key" class="is-solid" size="12"></clr-icon>
           Đổi mật khẩu
-        </a>
+        </a> -->
         <a href="javascript://" (click)="logMeOut()" clrDropdownItem>
           <clr-icon shape="logout"></clr-icon>
           Đăng xuất
@@ -52,3 +52,8 @@
     </clr-dropdown>
   </div>
 </header>
+<!-- </div> -->
+<app-dieukhoan #dkApp (xacnhan)="onXacNhanHuy($event)"></app-dieukhoan>
+<!-- <app-dieukhoankhachhang #dkkh (khachhang)="onKhachHang();"></app-dieukhoankhachhang> -->
+<!-- <app-xacnhan #xacnhanApp (XacNhanXoa)="onDeleteConfirm($event)"></app-xacnhan> -->
+<!-- <button (click)="openDK()">Điều khoản</button> -->

@@ -312,12 +312,22 @@ a.tooltip:hover span {
 }
 
 .clock-container {
+  /* font-size: 18px;
+  line-height:25px;
+  color: white;
+  height: 100%;
+  font-weight: 500; */
+  /* border-radius: 50%; */
+display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
   font-size: 18px;
-  /*line-height:25px;*/
   color: white;
   height: 100%;
   font-weight: 500;
-  /* border-radius: 50%; */
+
 }
 
 .clock,
@@ -332,12 +342,15 @@ a.tooltip:hover span {
 
 .clock div,
 .clock2 div {
-  display: inline-block;
+  /* display: inline-block;
   background-color: #b2bdcd;
   width: 50%;
   height: 100%;
   text-align: center;
-  margin-top: 5px;
+  margin-top: 5px; */
+   display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .clock2 {
@@ -345,11 +358,22 @@ a.tooltip:hover span {
 }
 
 .time {
-  width: 100% !important;
+  /* width: 100% !important;
   border-radius: 50% !important;
   padding-top: 5px;
   color: #0e161b;
+  cursor: pointer; */
+ min-width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #b2bdcd;
+  color: #0e161b;
   cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
 }
 
 clr-radio-wrapper>input[type="radio"] {
