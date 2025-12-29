@@ -519,22 +519,32 @@ export class ApiService {
     const url = `${this.sequenceUrls_aicam.deleteSequence}?_id=${id}`;
 
     try {
-      // Dùng axiosCaller.delete trực tiếp để kiểm soát response tốt hơn
       const axiosResponse = await this.axiosCaller.delete(url, this.getBearerHeader());
 
-      // Kiểm tra response từ backend
       if (axiosResponse.data && axiosResponse.data.status === 'OK') {
-        return axiosResponse.data;  // Trả về cấu trúc giống create/update: { status: 'OK', ... }
+        return axiosResponse.data;
       } else {
         throw new Error(axiosResponse.data?.message || 'Xóa Sequence thất bại');
       }
     } catch (error: any) {
       console.error('Lỗi deleteSequence:', error);
-      // Ném lỗi ra để component trên bắt và showError
-      throw error;
+
+      // Chuyển mọi lỗi thành một Error có message tổng quát, không lộ chi tiết hệ thống
+      let userMessage = 'Xóa Sequence thất bại';
+
+      // Nếu lỗi bắt được là do backend trả về (ví dụ throw ở trên)
+      if (error?.message && !error.response) {
+        userMessage = error.message;
+      }
+      // Nếu là lỗi từ Axios (có response)
+      else if (error?.response?.data?.message) {
+        userMessage = error.response.data.message;
+      }
+
+      throw new Error(userMessage);
     }
   }
-  
+
   public async updateSequence(
     id: string,
     sequenceName: string,
@@ -543,7 +553,7 @@ export class ApiService {
     note: string,
   ) {
     const data = {
-      _id: id,                    
+      _id: id,
       sequenceName,
       presetList,
       time,
@@ -551,23 +561,30 @@ export class ApiService {
       replace: true
     };
 
-    // URL đúng: /admin/api/sequence/update?_id=...
     const url = `${this.sequenceUrls_aicam.updateSequence}?_id=${id}`;
 
     try {
-      // Gọi POST giống như backend đang xử lý
       const axiosResponse = await this.axiosCaller.post(url, data, this.getBearerHeader());
 
-      // Xử lý response giống các method khác: trả về axiosResponse.data
-      // Backend trả { status: 'OK', data: {...} } hoặc tương tự
       if (axiosResponse.data && axiosResponse.data.status === 'OK') {
-        return axiosResponse.data;  // Giữ nguyên cấu trúc như createSequence
+        return axiosResponse.data;
       } else {
         throw new Error(axiosResponse.data?.message || 'Cập nhật Sequence thất bại');
       }
     } catch (error: any) {
       console.error('Lỗi updateSequence:', error);
-      throw error; // Để component trên bắt và show lỗi
+
+      // Message tổng quát dành cho UI
+      let userMessage = 'Cập nhật Sequence thất bại';
+
+      // Ưu tiên lấy message từ backend nếu có
+      if (error?.message && !error.response) {
+        userMessage = error.message;
+      } else if (error?.response?.data?.message) {
+        userMessage = error.response.data.message;
+      }
+
+      throw new Error(userMessage);
     }
   }
 
