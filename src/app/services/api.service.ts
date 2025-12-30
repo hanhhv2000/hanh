@@ -429,19 +429,13 @@ export class ApiService {
     const query = {
       page: page,
       limit: limit,
-<<<<<<< HEAD
-     };
-    
-=======
     };
     //  const url = this.generateUrlWithParams(this.videoUrls_aicam.commonByParam, query);
->>>>>>> dev
     const result = await this.get(this.presetUrls_aicam.getAllPreset, query);
     console.log('result', result);
     return result.data;
   }
 
-<<<<<<< HEAD
   public async getPresetFromUserId(userId:string) {
     const query = {
       userId:userId
@@ -476,36 +470,33 @@ public async createPreset(
      const result = await this.delete(this.presetUrls_aicam.deletePreset, query);
     return result.data;
   }
-  public async updatePreset(
-    id :string,
-=======
-  public async createPreset(
->>>>>>> dev
-    presetName: string,
-    dashboard: Array<any>,
-    playerConfig: Array<any>,
-    mCols: number,
-    mRows: number,
-  ) {
-    const data = {
-      presetName,
-      dashboard,
-      playerConfig,
-      mCols,
-      mRows,
-    };
-    const result = await this.post(this.presetUrls_aicam.addPreset, data);
-    return result.data;
-  }
-  public async deletePreset(id: string) {
-    const query = {
-      _id: id
-    };
-    //  const url = this.generateUrlWithParams(this.videoUrls_aicam.commonByParam, query);
-    const result = await this.delete(this.presetUrls_aicam.deletePreset, query);
-    console.log('result', result, id);
-    return result;
-  }
+  // public async updatePreset(
+  //   id :string,
+  //   presetName: string,
+  //   dashboard: Array<any>,
+  //   playerConfig: Array<any>,
+  //   mCols: number,
+  //   mRows: number,
+  // ) {
+  //   const data = {
+  //     presetName,
+  //     dashboard,
+  //     playerConfig,
+  //     mCols,
+  //     mRows,
+  //   };
+  //   const result = await this.post(this.presetUrls_aicam.addPreset, data);
+  //   return result.data;
+  // }
+  // public async deletePreset(id: string) {
+  //   const query = {
+  //     _id: id
+  //   };
+  //   //  const url = this.generateUrlWithParams(this.videoUrls_aicam.commonByParam, query);
+  //   const result = await this.delete(this.presetUrls_aicam.deletePreset, query);
+  //   console.log('result', result, id);
+  //   return result;
+  // }
   public async updatePreset(
     id: string,
     presetName: string,
@@ -521,13 +512,8 @@ public async createPreset(
       mCols,
       mRows,
     };
-    //   const query = {
-    //  _id :id
-    //  };
-    const url = this.generateUrlWithParams(this.presetUrls_aicam.updatePreset, '');
-    //  console.log('data',url)
-    const result = await this.post(url + '?_id=' + id, data);
-    // console.log('data',result)
+        const url = this.generateUrlWithParams(this.presetUrls_aicam.updatePreset, '');
+     const result = await this.post(url + '?_id=' + id, data);
     return result.data;
   }
   //==========================================Sequence==============================================
@@ -559,15 +545,6 @@ public async createPreset(
   }
 
   public async deleteSequence(id: string) {
-<<<<<<< HEAD
-    const query = {
-     _id :id
-     };
-    //  const url = this.generateUrlWithParams(this.videoUrls_aicam.commonByParam, query);
-    const result = await this.delete(this.sequenceUrls_aicam.deleteSequence, query);
-    // console.log('result', result,id);
-    return result.data;
-=======
     const url = `${this.sequenceUrls_aicam.deleteSequence}?_id=${id}`;
 
     try {
@@ -595,7 +572,6 @@ public async createPreset(
 
       throw new Error(userMessage);
     }
->>>>>>> dev
   }
 
   public async updateSequence(
@@ -612,16 +588,7 @@ public async createPreset(
       time,
       note,
       replace: true
-<<<<<<< HEAD
-     };
-     
-     const url = `${this.sequenceUrls_aicam.updateSequence}?_id=${encodeURIComponent(id)}`;
-      const result = await this.post(url , data);
-    return result?.data;
-  }
-=======
     };
->>>>>>> dev
 
     const url = `${this.sequenceUrls_aicam.updateSequence}?_id=${id}`;
 
