@@ -13,7 +13,8 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 })
 export class ListpresetComponent implements OnInit {
   @ViewChild(AutofocusDirective) autofocus: AutofocusDirective;
- @Output() dataFromListPreset: EventEmitter<string> = new EventEmitter<string>();
+  @Output() dataFromListPreset: EventEmitter<any> = new EventEmitter<any>();
+  selectedPresetList: string[] = [];  // Danh sách ID Preset đã chọn (dùng để truyền cho child)
   lst = null;
   username: any = [];
   item: string[];
@@ -41,7 +42,7 @@ export class ListpresetComponent implements OnInit {
     private api: ApiService,
     private cvTen: ShareDataService,
     private fb: FormBuilder,
-  
+
   ) {
      this.seqForm = this.fb.group({
       ten: ['', [
@@ -60,16 +61,31 @@ export class ListpresetComponent implements OnInit {
     })
   }
   ngOnInit(): void {
+<<<<<<< HEAD
     }
   open(prt: any) {
+=======
+    // setTimeout(() => {
+    //   // this.modalseq = true;
+    //   // this.open(this.content);
+    // }, 200);
+    // this.open(this.content);
+  }
+
+  open(prt: any) {
+    console.log('listPreset open:', prt);
+>>>>>>> dev
     this.modalseq = true;
     this.lst = true;
     this.title = prt.title;
     this.btn_title = prt.btn_title;
     this.shape = prt.shape;
     this.shapeTitle = prt.shapeTitle;
-    if (prt.data.length !== 0) {
+
+    if (prt.data && prt.data._id) {
+      // Trường hợp SỬA
       this.items = prt;
+<<<<<<< HEAD
       this.seqForm.controls.ten.setValue(prt.data.sequenceName);
       this.seqForm.controls.time.setValue(prt.time);
       this.seqForm.controls.note.setValue(prt.data.note);
@@ -79,8 +95,26 @@ export class ListpresetComponent implements OnInit {
       this.seqForm.controls.ten.setValue('');
       this.items = [];
       this.seqForm.controls.note.setValue('');
+=======
+      this.seqForm.patchValue({
+        ten: prt.data.sequenceName || '',
+        time: prt.time || 10,
+        note: prt.data.note || ''
+      });
+
+      // TRUYỀN ĐÚNG presetList HIỆN TẠI vào child để mark selected
+      this.selectedPresetList = prt.data.presetList || [];  // ← Thêm biến này
+    } else {
+      // Trường hợp THÊM MỚI
+      this.seqForm.reset();
+      this.seqForm.patchValue({ time: 10 });
+      this.items = '';
+      this.selectedPresetList = [];  // Reset selected
+>>>>>>> dev
     }
+
     setTimeout(() => {
+<<<<<<< HEAD
       if (this.autofocus) {
         this.autofocus.setFocus();
       }
@@ -88,8 +122,16 @@ export class ListpresetComponent implements OnInit {
    }
   onClose(){
      this.modalseq = false;
+=======
+      if (this.autofocus) this.autofocus.setFocus();
+    }, 100);
+  }
+  onClose() {
+    this.modalseq = false;
+>>>>>>> dev
   }
   async savedataSequence() {
+<<<<<<< HEAD
     if (this.item.length > 0) {
       let str = '';
       if (this.items.length === 0)
@@ -106,19 +148,52 @@ export class ListpresetComponent implements OnInit {
           this.modalseq = false;
            this.dataFromListPreset.emit(res.data);
         }
+=======
+    if (this.item.length === 0) {
+      this.cvTen.showInfo('Vui lòng chọn ít nhất một Preset');
+      return;
+    }
+
+    if (this.seqForm.invalid) {
+      return;
+    }
+
+    const ten = this.seqForm.controls['ten'].value.toString().trim();
+    const note = this.seqForm.controls['note'].value?.toString().trim() || '';
+    const time = parseInt(this.seqForm.controls['time'].value, 10);
+
+    try {
+      let res: any;
+
+      if (this.items === '' || !this.items.data?._id) {
+        // Thêm mới
+        res = await this.api.createSequence(ten, this.item, time, note);
+      } else {
+        // Cập nhật
+        res = await this.api.updateSequence(
+          this.items.data._id,
+          ten,
+          this.item,
+          time,
+          note
+        );
+>>>>>>> dev
       }
-      catch (err) {
-        this.cvTen.showError('Lỗi :' + err);
-        this.lst = null;
-        this.modalseq = true;
-      }
-    } else {
-      this.cvTen.showInfo('Chưa chọn Preset');
-      this.modalseq = true;
+      this.cvTen.showSuccess(this.items === '' ? 'Thêm mới thành công!' : 'Cập nhật thành công!');
+      this.modalseq = false;
+      this.dataFromListPreset.emit(true);
+
+    } catch (err: any) {
+      console.error('Lỗi lưu Sequence:', err);
+      this.cvTen.showError('Lỗi lưu Sequence: ' + (err.message || JSON.stringify(err)));
     }
   }
 
   onMessageChange(item: any) {
+<<<<<<< HEAD
+=======
+    console.log('itempresetchoose', item);
+>>>>>>> dev
     this.item = [];
     this.item = item;
   }

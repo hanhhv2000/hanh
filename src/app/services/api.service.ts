@@ -425,17 +425,23 @@ export class ApiService {
     return result.data;
   }
   // ------------------------------------------------------------------------------------------
-public async getAllPreset(page: number, limit: number) {
+  public async getAllPreset(page: number, limit: number) {
     const query = {
       page: page,
       limit: limit,
+<<<<<<< HEAD
      };
     
+=======
+    };
+    //  const url = this.generateUrlWithParams(this.videoUrls_aicam.commonByParam, query);
+>>>>>>> dev
     const result = await this.get(this.presetUrls_aicam.getAllPreset, query);
     console.log('result', result);
     return result.data;
   }
 
+<<<<<<< HEAD
   public async getPresetFromUserId(userId:string) {
     const query = {
       userId:userId
@@ -472,6 +478,9 @@ public async createPreset(
   }
   public async updatePreset(
     id :string,
+=======
+  public async createPreset(
+>>>>>>> dev
     presetName: string,
     dashboard: Array<any>,
     playerConfig: Array<any>,
@@ -484,29 +493,56 @@ public async createPreset(
       playerConfig,
       mCols,
       mRows,
-     };
+    };
+    const result = await this.post(this.presetUrls_aicam.addPreset, data);
+    return result.data;
+  }
+  public async deletePreset(id: string) {
+    const query = {
+      _id: id
+    };
+    //  const url = this.generateUrlWithParams(this.videoUrls_aicam.commonByParam, query);
+    const result = await this.delete(this.presetUrls_aicam.deletePreset, query);
+    console.log('result', result, id);
+    return result;
+  }
+  public async updatePreset(
+    id: string,
+    presetName: string,
+    dashboard: Array<any>,
+    playerConfig: Array<any>,
+    mCols: number,
+    mRows: number,
+  ) {
+    const data = {
+      presetName,
+      dashboard,
+      playerConfig,
+      mCols,
+      mRows,
+    };
     //   const query = {
     //  _id :id
     //  };
-     const url = this.generateUrlWithParams(this.presetUrls_aicam.updatePreset, '');
+    const url = this.generateUrlWithParams(this.presetUrls_aicam.updatePreset, '');
     //  console.log('data',url)
-    const result = await this.post(url + '?_id='+id, data);
+    const result = await this.post(url + '?_id=' + id, data);
     // console.log('data',result)
     return result.data;
   }
-//========================================================================================
+  //==========================================Sequence==============================================
   public async getAllSequence(page: number, limit: number) {
     const query = {
       page: page,
       limit: limit,
-     };
+    };
     //  const url = this.generateUrlWithParams(this.videoUrls_aicam.commonByParam, query);
     const result = await this.get(this.sequenceUrls_aicam.getAllSequence, query);
     // console.log('result', result);
     return result.data;
   }
 
-public async createSequence(
+  public async createSequence(
     sequenceName: string,
     presetList: Array<any>,
     time: number,
@@ -517,11 +553,13 @@ public async createSequence(
       presetList,
       time,
       note,
-     };
+    };
     const result = await this.post(this.sequenceUrls_aicam.addSequence, data);
-     return result.data;
+    return result.data;
   }
+
   public async deleteSequence(id: string) {
+<<<<<<< HEAD
     const query = {
      _id :id
      };
@@ -529,27 +567,88 @@ public async createSequence(
     const result = await this.delete(this.sequenceUrls_aicam.deleteSequence, query);
     // console.log('result', result,id);
     return result.data;
+=======
+    const url = `${this.sequenceUrls_aicam.deleteSequence}?_id=${id}`;
+
+    try {
+      const axiosResponse = await this.axiosCaller.delete(url, this.getBearerHeader());
+
+      if (axiosResponse.data && axiosResponse.data.status === 'OK') {
+        return axiosResponse.data;
+      } else {
+        throw new Error(axiosResponse.data?.message || 'Xóa Sequence thất bại');
+      }
+    } catch (error: any) {
+      console.error('Lỗi deleteSequence:', error);
+
+      // Chuyển mọi lỗi thành một Error có message tổng quát, không lộ chi tiết hệ thống
+      let userMessage = 'Xóa Sequence thất bại';
+
+      // Nếu lỗi bắt được là do backend trả về (ví dụ throw ở trên)
+      if (error?.message && !error.response) {
+        userMessage = error.message;
+      }
+      // Nếu là lỗi từ Axios (có response)
+      else if (error?.response?.data?.message) {
+        userMessage = error.response.data.message;
+      }
+
+      throw new Error(userMessage);
+    }
+>>>>>>> dev
   }
+
   public async updateSequence(
-    id:string,
+    id: string,
     sequenceName: string,
     presetList: any[],
     time: number,
     note?: string,
   ) {
     const data = {
+      _id: id,
       sequenceName,
       presetList,
       time,
       note,
       replace: true
+<<<<<<< HEAD
      };
      
      const url = `${this.sequenceUrls_aicam.updateSequence}?_id=${encodeURIComponent(id)}`;
       const result = await this.post(url , data);
     return result?.data;
   }
+=======
+    };
+>>>>>>> dev
 
+    const url = `${this.sequenceUrls_aicam.updateSequence}?_id=${id}`;
+
+    try {
+      const axiosResponse = await this.axiosCaller.post(url, data, this.getBearerHeader());
+
+      if (axiosResponse.data && axiosResponse.data.status === 'OK') {
+        return axiosResponse.data;
+      } else {
+        throw new Error(axiosResponse.data?.message || 'Cập nhật Sequence thất bại');
+      }
+    } catch (error: any) {
+      console.error('Lỗi updateSequence:', error);
+
+      // Message tổng quát dành cho UI
+      let userMessage = 'Cập nhật Sequence thất bại';
+
+      // Ưu tiên lấy message từ backend nếu có
+      if (error?.message && !error.response) {
+        userMessage = error.message;
+      } else if (error?.response?.data?.message) {
+        userMessage = error.response.data.message;
+      }
+
+      throw new Error(userMessage);
+    }
+  }
 
   // ---------------------------------------- AUTH APIS ----------------------------------------
 
@@ -1988,13 +2087,13 @@ public async createSequence(
     return result.data;
   }
   private generateUrlWithQuery(url: string, query: any): string {
-  if (!query) return url;
+    if (!query) return url;
 
-  const queryString = new URLSearchParams(query).toString();
-  const joinChar = url.includes('?') ? '&' : '?';
+    const queryString = new URLSearchParams(query).toString();
+    const joinChar = url.includes('?') ? '&' : '?';
 
-  return `${url}${joinChar}${queryString}`;
-}
+    return `${url}${joinChar}${queryString}`;
+  }
 
   // public async registerFace(image: any) {
   //   try {
