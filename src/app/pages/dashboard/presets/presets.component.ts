@@ -111,7 +111,6 @@ export class PresetsComponent implements OnInit {
     }));
   }
   async saveFavorite(prst: any) {
-    console.log('favoritelist', prst)
     this.spinnerVisible = true;
     let isUpdate = false;
     let id = '';
@@ -132,8 +131,7 @@ export class PresetsComponent implements OnInit {
         res = await this.api.updatePreset(id, prst.Name, this.dashboard, this.playerConfig, prst.cols, prst.rows);
 
       }
-      console.log('res.data', res)
-      if (res.status === 'OK') {
+       if (res.status === 'OK') {
         this.ser.showSuccess(str + 'thành công!');
         this.ser.transferData('UpdatePresetLayoutComplete', true);
       }
@@ -157,7 +155,6 @@ export class PresetsComponent implements OnInit {
   }
   ReceivePreset() {
     this.subscription.push(this.ser.subscribe("transferDataPreset", msg => {
-      console.log(msg)
       if (this.interval) {
         this.ser.showInfo('Đang chạy tuần tự, vui lòng tắt thao tác này !');
       } else {
@@ -208,7 +205,6 @@ export class PresetsComponent implements OnInit {
     }, 1000);
   }
   stopTimer() {
-    // console.log('aaaaaaaa',this.playerConfig)
     this.removeAllCamera();
     clearInterval(this.interval);
     this.interval = false;
@@ -301,8 +297,7 @@ export class PresetsComponent implements OnInit {
       this.ser.showInfo('Đang chạy tuần tự, để thực hiện việc này vui lòng tắt chạy tuần tự !');
     } else {
       var item = JSON.parse(ev.dataTransfer?.getData("item"));
-      console.log('item', item, target.idx);
-      this.getCameraById(item._id).then(data => {
+       this.getCameraById(item._id).then(data => {
         this.addItem(data, target.idx, 'hls', { link: data.live_stream_hls_ivms })
       });
 
@@ -315,8 +310,7 @@ export class PresetsComponent implements OnInit {
         this.dataPlayer[index] = item;
         this.ser.transferData('playersStatus', this.dataPlayer);
         if (this.ser.currentPlayingPreset != null) {
-          console.log('một cam mới thêm vào preset đang chạy', this.ser.currentPlayingPreset)
-          this.autoSavePreset();
+           this.autoSavePreset();
         }
       } else
         this.ser.showInfo("Layout đã có camera !");
@@ -487,7 +481,6 @@ export class PresetsComponent implements OnInit {
     let t = 'cam_' + temp + '_' + index + '-player';
     setTimeout(() => {
       let tam = this.box.getElementsByClassName(t)[0];
-      // console.log('refreshBtnResize',t,tam)
       let tam1 = this.box.getElementsByClassName(cameraId + '-player-zoom-btns');
       let tam2 = this.box.getElementsByClassName(cameraId + '-player-codec-txt');
       let motion = this.box.getElementsByClassName(cameraId + '-player-motionBtn');

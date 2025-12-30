@@ -86,14 +86,7 @@ export class AuthService {
 
     }
     this.setCache();
-    // /**
-    // * @param newRolePerInfo
-    // */
-    // public updateRolePermissionInfoInCache(RolePerInfo :any) {
-    //   this.userRoles = RolePerInfo.slice();
-
-    //   this.setCache();
-    //   //console.log(this.userRoles, newRolePerInfo);
+    
   }
 
   public clearCache() {
@@ -112,8 +105,7 @@ export class AuthService {
         this.userInfo = JSON.parse(cachedUserInfo);
         const tokenExp = this.userInfo.tokenExp || 0;
         const tokenIsExpired = dayjs.unix(tokenExp).isBefore(dayjs());
-        // console.log('tokenIsExpired', tokenIsExpired, dayjs(), dayjs.unix(tokenExp));
-        if (tokenIsExpired) {
+          if (tokenIsExpired) {
           this.clearCache();
         } else if (this.userInfo.rememberMe === false) {
           this.tokenToLogout = this.userInfo.token;

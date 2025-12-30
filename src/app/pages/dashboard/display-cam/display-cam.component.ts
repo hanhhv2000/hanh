@@ -414,7 +414,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     try {
       const res = await this.api.getCameraById_aicam(Id)
       if (res.status === 'OK') {
-        console.log('camera', res.data);
         return this.cameraArr = res.data;
       }
 
@@ -600,7 +599,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   runPlayerMode(s: string, idx, data) {
     this.rmClick(idx);
-    // console.log('data', data)
     setTimeout(() => {
       this.addCameraId(data, idx, s);
     }, 200);
@@ -627,18 +625,14 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
 
   }
   drop(ev: DragEvent, target) {
-    console.log('item', ev);
     ev.preventDefault();
     if (this.interval) {
       this.ser.showInfo('Đang chạy tuần tự, để thực hiện việc này vui lòng tắt chạy tuần tự !');
     } else {
       var item = JSON.parse(ev.dataTransfer?.getData("item"));
-      console.log('item', item);
-
-      this.getCameraById(item._id).then(data => {
+       this.getCameraById(item._id).then(data => {
         this.addItem(data, target.idx, 'hls', { link: data.live_stream_hls_ivms })
       });
-
     }
   }
   selectedService(s: any) {

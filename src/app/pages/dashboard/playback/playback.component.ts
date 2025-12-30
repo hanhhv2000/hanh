@@ -199,7 +199,6 @@ export class PlaybackComponent implements OnInit {
           }
           this.arrTemp[idx] = arrKetQua[0];
         }
-        //Nếu file duy nhất tìm được nằm trong khoảng chênh lệch nhỏ hơn timestep (phút) quy định, thì tính là có file
         if (arrKetQua.length > 0) {
           this.FileCamList = arrKetQua[0];
           this.processListCamera(res.data, Id, idx);
@@ -344,7 +343,6 @@ export class PlaybackComponent implements OnInit {
 
   }
   GridData(datashare: share_layoutConfigCam) {
-    // console.log('datashare', datashare);
     this.playerConfig = [];
     this.arrCamList = [];
     this.options.maxCols = datashare.cols;
@@ -444,7 +442,6 @@ export class PlaybackComponent implements OnInit {
   drop(ev, target) {
     ev.preventDefault();
     let item = JSON.parse(ev.dataTransfer.getData("item"));
-    console.log('item', item,target.idx)
     this.serverIdList[target.idx] = item.serverId;
     this.indexSpin[target.idx] = true;
     this.getCameraById(item._id).then(data => {
@@ -483,8 +480,7 @@ export class PlaybackComponent implements OnInit {
     let extend_link = obj.extend_link;
     const temp = this.filterByOverlap(obj.data, camera.stream_name, toTimeTimeStamp, fromTimeTimeStamp);
     if (temp.length > 0) {
-      console.log('temp', temp);
-      this.arrTemp[idx] = temp[0];
+        this.arrTemp[idx] = temp[0];
       this.getShowVideo(temp[0], extend_link, camera.name, idx, temp[0].start_date, temp[0].end_date);
     } else {
       this.indexSpin[idx] = false;
@@ -801,7 +797,6 @@ export class PlaybackComponent implements OnInit {
     return new Date(iso).getTime();
   }
   async getlayoutNum(e) {
-    console.log('khung:',e.khung);
     this.layoutNumber = parseInt(e.khung);
   }
   private async processNewData(layoutCam: number) {
@@ -1020,8 +1015,7 @@ export class PlaybackComponent implements OnInit {
   stopliveCamera(index: number) {
     if (this.listOfPlayersJS.length > 0) {
       this.listOfPlayersJS.forEach(player => {
-        // console.log('destroy',player['config'].videoID,this.playerConfig[index].videoID)
-        if (player['config'].videoID == this.playerConfig[index].videoID) {
+         if (player['config'].videoID == this.playerConfig[index].videoID) {
           player.stopAndRemoveVideo();
         }
       })

@@ -1,13 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ConfirmComponent } from '../confirm/confirm.component';
 import { share_layoutConfigCam } from 'app/pages/share-data';
-// import { ClrDialogService } from 'clr-dialog';
-import { SequenceComponent } from '../modal/sequence/sequence.component';
-import { PresetAppComponent } from '../modal/preset-app/preset-app.component';
 import { ShareDataService } from 'app/pages/share-data.service';
-import { SequenceAppComponent } from '../modal/sequence-app/sequence-app.component';
-import { ChildlistpresetComponent } from '../modal/childlistpreset/childlistpreset.component';
-import { PresetComponent } from '../modal/preset/preset.component';
 
 
 @Component({
@@ -93,23 +87,7 @@ export class SidebarPresetComponent implements OnInit {
     }
 
   }
-  // openDialog(t: any, data: any) {
-  //   const dialogRef = this._clrDialogService.open(t, { data: { content: data } });
-  //   dialogRef.afterClosed().subscribe(result => {
-  //     if (result) {
-  //       switch (t) {
-  //         case PresetAppComponent:
-  //           this.sharedData.transferData('UpdateFavoriteLayout', result.data);
-  //           break;
-  //         case SequenceComponent:
-  //           break;
-  //       }
-
-
-  //     }
-
-  //   });
-  // }
+  
   nodeExpandedChange(e, direct) {
     // console.log(e, direct)
     if (e) {

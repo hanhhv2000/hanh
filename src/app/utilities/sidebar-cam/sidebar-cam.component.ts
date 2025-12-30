@@ -37,10 +37,10 @@ export class SidebarCamComponent implements OnInit {
   root: any = [];
   lst: any = [];
   isModalOpen = false;
-userInfo:any=[];
+  userInfo: any = [];
   title = '';
   shapeTitle = '';
-
+  refreshList: boolean = false;
   presetData: any = {};
   rootDirectory: any[] = [
     {
@@ -80,21 +80,18 @@ userInfo:any=[];
 
   ];
 
-  //th: spiner_sig;
   constructor(private api: ApiService,
     private ser: ShareDataService,
-    // private toast: ToastrService,
     private auth: AuthService) { }
   ngOnInit(): void {
     const cachedUserInfo = localStorage.getItem(CACHE_ITEM_NAME);
     this.userInfo = JSON.parse(cachedUserInfo);
-     setTimeout(() => {
-          this.refreshFavorite();
-        }, 300);
+    setTimeout(() => {
+      this.refreshFavorite();
+    }, 300);
   }
-  
+
   ngAfterViewInit() {
-    console.log('test',this.presetModal)
     this.subscription.push(this.ser.subscribe('UpdatePresetLayoutComplete', data => {
       if (data) {
         setTimeout(() => {
@@ -197,7 +194,7 @@ userInfo:any=[];
         break;
       }
     }
-     this.ser.transferData('Layout', new_data);
+    this.ser.transferData('Layout', new_data);
     this.ser.transferData('playersStatus', '');
     this.ser.currentPlayingPreset = new_data;
   }
@@ -205,7 +202,7 @@ userInfo:any=[];
     if (e.detail > 1) e.preventDefault();
   }
   ListOnHover(e, Id) {
-     // let c = document.getElementById('ng_' + Id);
+    // let c = document.getElementById('ng_' + Id);
     // c.style.visibility = 'visible';
     // const btnGrp = document.getElementsByTagName('CLR-BUTTON-GROUP');
     // if (btnGrp.length > 0) {
@@ -227,25 +224,25 @@ userInfo:any=[];
     ev['title'] = 'Cập nhật preset';
     ev['shapeTitle'] = 'wrench';
     this.presetModal.openModal(ev['title'], ev);
-   }
+  }
   deletelayout(s: string) {
     this.tenLayout = s;
     this.xacnhanApp.open(s);
   }
-  onDeleteConfirm(e:any){
-     this.deletePreset(e.Id,e.Name);
+  onDeleteConfirm(e: any) {
+    this.deletePreset(e.Id, e.Name);
   }
- async deletePreset(Id:string, Name:string){
-  try{
-    const res = await this.api.deletePreset(Id);
-    if(res.status =='OK'){
-      this.ser.showSuccess('Đã xoá preset : '+Name+' thành công!' );
-      this.refreshFavorite();
+  async deletePreset(Id: string, Name: string) {
+    try {
+      const res = await this.api.deletePreset(Id);
+      if (res.status == 'OK') {
+        this.ser.showSuccess('Đã xoá preset : ' + Name + ' thành công!');
+        this.refreshFavorite();
+        this.refreshList = true;
+      }
+    } catch (e) {
+      this.ser.showError(e.response.data?.message);
     }
-  }catch(e){
-    this.ser.showError(e.response.data?.message);
-    // console.log(e.response.data)
-  }
   }
 
   receiveChildData(e) {
@@ -286,7 +283,7 @@ userInfo:any=[];
         this.ser.showInfo('Không xóa được layout !');
       }
     } catch (err) {
-        this.ser.showError('Lỗi xóa Layout :' + err);
+      this.ser.showError('Lỗi xóa Layout :' + err);
     }
   }
   private async get_userData() {
@@ -353,7 +350,6 @@ userInfo:any=[];
         break;
       case 'Thực hiện Sequence':
         this.sequenceAppRun.open();
-        //   this.openDialog(SequenceAppComponent, 'abc');
         break;
 
     }

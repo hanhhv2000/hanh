@@ -62,7 +62,6 @@ export class LoginComponent implements AfterViewInit, OnInit {
     this.subscription.push(router.events.subscribe((event) => {
       if (event instanceof NavigationStart) {
         browserRefresh = !router.navigated;
-        // console.log('br', browserRefresh)
       }
     }));
   }
@@ -70,8 +69,7 @@ export class LoginComponent implements AfterViewInit, OnInit {
   ngOnInit(): void {
     console.log('Login component init');
     if (this.auth.userInfo) {
-      console.log('User session still valid, navigating to dashboard...');
-      this.router.navigate(['dashboard/display-cam']);
+         this.router.navigate(['dashboard/display-cam']);
     } else {
       this.appTitle = this.appConfig.appTitle;
       this.customerName = this.appConfig.customerName;
@@ -142,7 +140,6 @@ export class LoginComponent implements AfterViewInit, OnInit {
   }
 
   public async verifyOtp() {
-    // console.log(this.otp);
     if (this.otp === '' || this.otp == undefined) {
       this.ser.showWarn('Chưa nhập mã OTP!');
       setTimeout(() => {
@@ -328,9 +325,7 @@ export class LoginComponent implements AfterViewInit, OnInit {
     let kq: boolean = false;
     let currentTime = moment(new Date());
     let timeS = sTime.add(5, 'minutes');
-    // console.log('timeS : ', timeS, currentTime);
     if (timeS.isAfter(currentTime)) {
-      //  console.log('abc:', true);
       kq = true;
     }
     return kq;
@@ -374,8 +369,7 @@ export class LoginComponent implements AfterViewInit, OnInit {
     this.showResetPass = false;
   }
   onOK(e) {
-    console.log(e);
-    if (e) {
+     if (e) {
       this.updateUserInfo();
       this.router.navigate(['dashboard/display-cam']);
     }
