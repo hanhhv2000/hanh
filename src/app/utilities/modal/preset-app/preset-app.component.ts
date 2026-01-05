@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { share_layoutConfigCam } from 'app/pages/share-data';
 import { ShareDataService } from 'app/pages/share-data.service';
@@ -23,7 +23,7 @@ export class PresetAppComponent implements OnInit {
   data: any;
 
   constructor(private fb: FormBuilder, private ser: ShareDataService) {
-    // this.content = data.content;
+
     this.presetForm = this.fb.group({
       ten: ['', [
         Validators.required,
@@ -46,7 +46,6 @@ export class PresetAppComponent implements OnInit {
       this.title = this.data.title;
       this.shapeTitle = this.data.shapeTitle;
       this.presetForm.controls.ten.setValue(this.data.Name);
-
     }
   }
 
@@ -65,8 +64,7 @@ export class PresetAppComponent implements OnInit {
     favlist.rows = this.data.rows;
     this.ser.transferData('UpdatePresetLayout', favlist);
     this.isModalOpen = false;
-    // this.dialogRef.close({ data: favlist });
-  }
+   }
   onClose() {
     this.isModalOpen = false;
   }

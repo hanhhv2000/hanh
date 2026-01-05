@@ -1,10 +1,14 @@
-import { Component, Inject, OnInit, ViewChild } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ClrForm } from '@clr/angular';
-// import { CLR_DIALOG_DATA, ClrDialogRef } from 'clr-dialog';
+// import { XacnhanComponent } from 'app/utilities/modal/xacnhan/xacnhan.component';
 import { ShareDataService } from 'src/app/pages/share-data.service';
-import axios from 'axios';
+import { XacnhanComponent } from '../xacnhan/xacnhan.component';
+import { Router } from '@angular/router';
+import { AuthService } from 'app/services/auth.service';
+// import axios from 'axios';
 declare var window
+const CACHE_USER_INFO = 'userInfo';
 @Component({
   selector: 'app-dieukhoan',
   templateUrl: './dieukhoan.component.html',
@@ -12,56 +16,63 @@ declare var window
 })
 export class DieukhoanComponent implements OnInit {
   @ViewChild(ClrForm, { static: false }) clrForm: ClrForm;
-  modal: boolean = true;
+  @ViewChild('xacnhanApp') xacnhanApp!: XacnhanComponent;
+  @Output() xacnhan = new EventEmitter<any>();
+  @Output() dieukhoanOK = new EventEmitter<any>();
+
+  modal: boolean = false;
   ten: string;
   title: string;
-  content: any;
+  isReview: boolean = false;
   description: string;
   selected: boolean = false;
   signUpForm: FormGroup;
-  constructor(private fb: FormBuilder, private ser: ShareDataService) {
-    // this.content = data.content;
+  constructor(private fb: FormBuilder, private ser: ShareDataService, private router: Router, private cache: AuthService) {
     this.signUpForm = this.fb.group({
-      chk: ['', [Validators.required]],
+      chk: [false, [Validators.requiredTrue]],
     });
   }
 
   ngOnInit(): void {
-    this.title = 'Điều khoản khách hàng';
-    const temp = this.content;
-    console.log('temp', temp);
-    // console.log('dsf', this.content.data);
     this.description = "abc";
   }
+  public open(tam: any) {
+    this.modal = true;
+    if (tam) {
+      this.title = tam.title;
+      this.isReview = tam.isReview;
+    }
+  }
   submit() {
-    console.log(this.signUpForm.controls.chk.value);
-    const controls = this.signUpForm.controls;
     this.clrForm.markAsTouched();
-    console.log(controls.status);
-    if (this.signUpForm.controls.chk.value == undefined || !this.signUpForm.controls.chk.value) {
+    if (!this.signUpForm.valid) {
       this.modal = true;
       this.ser.showInfo("Chưa chọn đồng ý điều khoản!");
-      return false;
+      return;
     } else {
-      // this.dialogRef.close({ data: true });
+      this.dieukhoanOK.emit(true);
       this.modal = false;
     }
-    // this.dialogRef.close({ data: false });
-    // this.modal = false;
   }
   btnNotOK_Click() {
-    // this.dialogRef.close({ data: false });
-    this.modal = false;
+    this.dieukhoanOK.emit(false);
+     this.modal = false;
   }
   onChangeCheck() {
-    // if( this.selected)
     this.selected = !this.selected;
-    console.log(this.signUpForm.controls.chk.value);
   }
   revertAgreement_Click() {
-    // this.dialogRef.close({ data: true });
-    this.modal = false;
+    const tam = { Name: this.title }
+    this.xacnhanApp.open(tam);
+
   }
+  onDeleteConfirm(e) {
+    console.log(e);
+    this.isReview = true;
+    this.modal = false;
+    this.cache.clearCache()
+    this.router.navigate(['/login']);
+  };
 
   dieuKhoan = `
   <p><strong>ĐIỀU KHOẢN SỬ DỤNG DỊCH VỤ AICAM</strong>&nbsp;(sau đ&acirc;y gọi tắt l&agrave; &ldquo;<strong>Điều Khoản Sử Dụng Dịch Vụ</strong>&rdquo;) n&agrave;y quy định c&aacute;c quyền v&agrave; nghĩa vụ của Người Sử Dụng với tư c&aacute;ch l&agrave; Kh&aacute;ch H&agrave;ng, khi sử dụng Dịch Vụ do VNPT cung cấp. &nbsp;</p>

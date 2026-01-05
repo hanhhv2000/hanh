@@ -285,19 +285,26 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       transition: all 0.1s; 
     }
     .${this.config.videoID}-player-container {
-      padding: 0px;
+      position: relative;
       width: 100%;
       height: 100%;
-      margin: auto;
+      overflow: hidden; 
     }    
     .${this.config.videoID}-player {
+      position: absolute;
+      inset: 0;              
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+      box-shadow: 0px 10px 0px -3px rgba(0, 0, 0, 0.2);
+    }
+      .${this.config.videoID}-player-container video {
       width: 100%;
       height: 100%;
-      box-shadow: 0px 10px 0px -3px rgba(0, 0, 0, 0.2);
-      position: relative;
-      overflow: hidden;
-      background: #000000;
-    }
+      object-fit: cover;
+      display: block;
+     }
     .${this.config.videoID}-player-placeholder{
       width:100%;
       height:100%;
@@ -928,7 +935,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         this.currentRecList[i] = null;
       }
     }
-    console.log('***********', this.config)
   }
   removeHlsEvents() {
     if (!this.canvas) return;
@@ -937,7 +943,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     this.canvas.off(Hls.Events.ERROR);
   }
   destroyHls() {
-
     if (!this.config.isPlayback) {
       try {
         if (this.canvas && this.canvas instanceof Hls) {
@@ -1233,7 +1238,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   }
 
   videoDoneLoadingMeta(e) {
-    console.log('Meta', e.target.duration);
+    // console.log('Meta', e.target.duration);
   }
   videoError() {
     setTimeout(() => {
@@ -1242,7 +1247,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   }
   playVideo() {
     if (this.config.service.toLowerCase() === 'hls') {
-      console.log('hls', this.config.service)
+      // console.log('hls', this.config.service)
       if (this.html5Video.paused) {
         if (this.config.isPlayback) {
           if (this.currentTime > 0) {
@@ -1264,7 +1269,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       }
     }
     else {
-      console.log('notHLS');
+      // console.log('notHLS');
       if (this.canvas.paused()) {
         if (this.config.isPlayback) {
           if (this.currentTime > 0) {

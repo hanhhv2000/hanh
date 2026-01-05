@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { ClrWizard } from '@clr/angular';
 import { ApiService } from 'app/services/api.service';
 import { ToastrService } from 'ngx-toastr';
@@ -13,6 +13,7 @@ interface PresetOptions {
   time?: any;
   preset?: any;
 }
+const CACHE_ITEM_NAME = 'userInfo';
 @Component({
   selector: 'app-preset',
   templateUrl: './preset.component.html',
@@ -25,17 +26,18 @@ export class PresetComponent implements OnInit {
     acceptType: 'primary',
   };
   @ViewChild(AutofocusDirective) autofocus: AutofocusDirective;
-  @Output() onOK: EventEmitter<User> = new EventEmitter<User>();
+   @Input() itemRefresh: boolean ;
+  // @Output() onOK: EventEmitter<User> = new EventEmitter<User>();
   
   comic = null;
   username: any = [];
   item: any = [];
   name: any;
    private subscription: Subscription[] = [];
-  // selected: any = [];
   presetId: any = [];
   loading: boolean = false;
   openModal: boolean = false;
+  userInfo:any=[];
 
   constructor(private dialogService: DialogService,
     private auth: AuthService,
@@ -46,6 +48,8 @@ export class PresetComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    const cachedUserInfo = localStorage.getItem(CACHE_ITEM_NAME);
+    this.userInfo = JSON.parse(cachedUserInfo);
     this.refreshFavorite();
   }
 
@@ -56,7 +60,7 @@ export class PresetComponent implements OnInit {
     this.loading = true;
     this.username = [];
     try{
-    const res = await this.api.getAllPreset(1, 50);
+    const res = await this.api.getPresetFromUserId(this.userInfo.userId);
      if (res.status == 'OK') {
       for (let i = 0; i < res.data.length; i++) {
         let tam = new share_layoutConfigCam();
@@ -134,7 +138,7 @@ export class PresetComponent implements OnInit {
   _open: boolean = false;
   
 closeModal() {
-    this.openModal = false; // đóng modal
+    this.openModal = false; 
   }
    ngAfterViewInit() {
     this.subscription.push(this.ser.subscribe('UpdatePresetLayoutComplete', data => {
@@ -145,4 +149,16 @@ closeModal() {
       }
     }))
   }
+  ngOnChanges(changes: SimpleChanges) {
+      for (const propName in changes) {
+        if (changes.hasOwnProperty(propName)) {
+          if (propName == 'itemRefresh' && changes[propName].currentValue) {
+            const temp = changes[propName].currentValue;
+            if (temp) {
+               this.refreshFavorite();
+                };
+           }
+        }
+      }
+    }
 }

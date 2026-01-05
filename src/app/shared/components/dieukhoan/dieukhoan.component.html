@@ -1,0 +1,48 @@
+<clr-modal [clrModalOpen]="modal" [clrModalSize]="'lg'" [clrModalClosable]="false">
+    <div class="modal-title">
+        <clr-icon shape="list"></clr-icon>
+        &nbsp;<span class="chu">{{title}}
+        </span>
+    </div>
+    <div class="modal-body">
+        <div class="card">
+            <div class="card-header">
+                ĐIỀU KHOẢN SỬ DỤNG DỊCH VỤ HỆTHỐNG AI CAMERA GIÁM SÁT AN NINH VÀ GIAO THÔNG(gọi tắt là Hệ thống AICAM)
+            </div>
+            <div class="card-block" style="overflow-y: auto;">
+                <div [innerHTML]="dieuKhoan"> </div>
+                <!-- <a [href]="dieukhoanFileURL" download="dieukhoan.pdf">
+                &dArr; Tải xuống chính sách bảo vệ dữ liệu cá nhân</a> -->
+            </div>
+            <div *ngIf="!isReview" class="card-footer">
+                <form clrForm [formGroup]="signUpForm" clrLayout="vertical">
+                    <clr-checkbox-container clrInline>
+                        <clr-checkbox-wrapper>
+                            <input type="checkbox" clrCheckbox name="chk" formControlName="chk" />
+                            <label>Tôi đã đọc và đồng ý với các điều khoản trên</label>
+                        </clr-checkbox-wrapper>
+                        <clr-control-error *clrIfError="'required'">Để tiếp tục, tích vào nút trên </clr-control-error>
+                    </clr-checkbox-container>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div *ngIf="!isReview" class="modal-footer">
+        <button type="button" class="btn btn-info btn-lg" (click)="btnNotOK_Click()">
+            &nbsp;Không đồng ý
+        </button>
+        <button type="button" class="btn btn-info btn-lg" (click)="submit()">
+            &nbsp;Đồng ý
+        </button>
+    </div>
+
+    <div *ngIf="isReview" class="modal-footer">
+        <button type="button" class="btn btn-info btn-lg" (click)="revertAgreement_Click()">
+            &nbsp;Hủy bỏ Đồng Ý Điều Khoản
+        </button>
+        <button type="button" class="btn btn-info btn-lg" (click)="btnNotOK_Click()">
+            Đóng
+        </button>
+    </div>
+</clr-modal>
+<app-xacnhan #xacnhanApp (XacNhanXoa)="onDeleteConfirm($event)"></app-xacnhan>

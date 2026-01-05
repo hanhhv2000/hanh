@@ -3,7 +3,7 @@
   "ptzWsEndpoint": "ws://14.160.231.254:9082",
   "cameraStatusWsEndpoint": ["http://10.70.110.112:5050"],
   "enableRestartHlsOnScheduler": false,
-  "appTitle": "iVMS",
+  "appTitle": "iVMS-IC",
   "customerName": "VNPT IT2",
   "primaryColor": "#FF6347",
   "isProd": true,

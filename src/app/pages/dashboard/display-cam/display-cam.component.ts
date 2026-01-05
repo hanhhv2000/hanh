@@ -1,12 +1,10 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { GridsterConfig, GridsterItem, GridType } from 'angular-gridster2';
-// import '@cds/core/icon/register.js';
 import { ApiService } from 'src/app/services/api.service';
 import { Subscription } from 'rxjs';
 import { Config_Cam, resize_scr, share_layoutConfigCam, spiner_sig, User } from '../../share-data';
 import { ShareDataService } from '../../share-data.service';
 import { ToastrService } from 'ngx-toastr';
-// import { FloatingActionButton } from 'ng-floating-action-menu';
 import { LayoutComponent } from 'src/app/utilities/modal/layout/layout.component';
 import { AuthService } from 'src/app/services/auth.service';
 import { DialogService } from 'src/app/services/dialog.service';
@@ -15,7 +13,6 @@ import { SequenceComponent } from 'src/app/utilities/modal/sequence/sequence.com
 import { SequenceAppComponent } from 'src/app/utilities/modal/sequence-app/sequence-app.component';
 import { ConfirmComponent } from 'src/app/utilities/confirm/confirm.component';
 import { IvmsplayerComponent } from 'src/app/utilities/ivmsplayer/ivmsplayer.component';
-// import { ClrDialogService } from 'clr-dialog';
 import { IvmsplayerVideoJSComponent } from 'src/app/utilities/ivmsplayer_videojs/ivmsplayer_videojs.component';
 import { AppConfigService } from 'src/app/services/app-config.service';
 import { browserRefresh } from '../../login/login.component';
@@ -220,13 +217,14 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       if (res.code === 1) {
         this.ser.showSuccess(str + 'thành công!');
         this.ser.transferData('UpdateFavoriteLayoutComplete', true);
+        this.spinnerVisible = false;
       }
     }
     catch (err) {
       this.ser.showError('Lỗi : ' + err);
       this.spinnerVisible = false;
     }
-    this.spinnerVisible = false;
+    
   }
   ReceiveData() {
     this.subscription.push(this.ser.subscribe('Layout', msg => {
@@ -416,7 +414,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     try {
       const res = await this.api.getCameraById_aicam(Id)
       if (res.status === 'OK') {
-        console.log('camera', res.data);
         return this.cameraArr = res.data;
       }
 
@@ -439,9 +436,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     })
   }
   onClearPreset() {
-
-    this.ccid.listOfCurrentCCID = [];
-    this.ccid.queueOfRestartingCCID = [];
     this.options.maxCols = 0;
     this.options.maxRows = 0;
     this.dashboard = [];
@@ -605,7 +599,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   runPlayerMode(s: string, idx, data) {
     this.rmClick(idx);
-    // console.log('data', data)
     setTimeout(() => {
       this.addCameraId(data, idx, s);
     }, 200);
@@ -632,18 +625,14 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
 
   }
   drop(ev: DragEvent, target) {
-    console.log('item', ev);
     ev.preventDefault();
     if (this.interval) {
       this.ser.showInfo('Đang chạy tuần tự, để thực hiện việc này vui lòng tắt chạy tuần tự !');
     } else {
       var item = JSON.parse(ev.dataTransfer?.getData("item"));
-      console.log('item', item);
-
-      this.getCameraById(item._id).then(data => {
+       this.getCameraById(item._id).then(data => {
         this.addItem(data, target.idx, 'hls', { link: data.live_stream_hls_ivms })
       });
-
     }
   }
   selectedService(s: any) {
@@ -937,7 +926,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     }
     // this.listOfPlayersJS.length = 0;
   }
-
 
   refreshBtnResize(cameraId: string): void {
     let t = 'cam_' + cameraId + '-player';

@@ -6,6 +6,8 @@ import { DashboardComponent } from './dashboard.component';
 import { DisplayCamComponent } from './display-cam/display-cam.component';
 import { PlaybackComponent } from './playback/playback.component';
 import { PresetsComponent } from './presets/presets.component';
+import { ChangePasswordComponent } from './change-password/change-password.component';
+// import { DieukhoanComponent } from './dialogs/dieukhoan/dieukhoan.component';
 // import { ProfileManageDataBodyComponent } from './profile-manage/components/profile-manage-data/profile-manage-data-body/profile-manage-data-body.component';
 
 const routes: Routes = [
@@ -33,7 +35,18 @@ const routes: Routes = [
         data: { link: '/dashboard/presets' },
         component: PresetsComponent,
       },
-    
+      {
+        canActivate: [RouteGuardService],
+        path: 'change-password',
+        data: { link: '/dashboard/change-password' },
+        component: ChangePasswordComponent,
+      },
+    // {
+    //     canActivate: [RouteGuardService],
+    //     path: 'dieukhoan',
+    //     data: { link: '/dashboard/dialogs/dieukhoan' },
+    //     component: DieukhoanComponent,
+    //   },
     ],
   },
 ];

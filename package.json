@@ -119,7 +119,6 @@
     "packed": true,
     "files": [
       "dist-ng/**/*",
-      "assets/**/*",
       "package.json"
     ],
     "excludes": [

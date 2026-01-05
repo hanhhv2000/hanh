@@ -5,8 +5,9 @@ import { Preset, User } from 'src/app/pages/share-data';
 import { ApiService } from 'src/app/services/api.service';
 //import { AuthService } from 'src/app/services/auth.service';
 import { ListpresetComponent } from '../listpreset/listpreset.component';
+import { XacnhanComponent } from 'app/shared/components/xacnhan/xacnhan.component';
 //import { PresetComponent } from '../preset/preset.component';
-import { XacnhanComponent } from '../xacnhan/xacnhan.component';
+// import { XacnhanComponent } from '../xacnhan/xacnhan.component';
 
 @Component({
   selector: 'app-childsequence',

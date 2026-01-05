@@ -33,9 +33,7 @@ export class SequenceComponent implements OnInit {
 
   constructor(private load: ShareDataService,
     private api: ApiService,
-  ) {
-    // this.content = data.content;
-  }
+  ) { }
   ngOnInit(): void {
     this.refresh_sequence();
   }
@@ -57,15 +55,12 @@ export class SequenceComponent implements OnInit {
         this.sequencename = res.data;
         this.loading = false;
       }
-
-      console.log('seq', res)
     } catch (er) {
       console.log('Lỗi :', er);
       this.loading = false;
     }
   }
   onEdit(e) {
-    // console.log(e);
     let tam = {
       title: 'Cập nhật sequence',
       data: e,
@@ -76,7 +71,6 @@ export class SequenceComponent implements OnInit {
     }
     this.preset = tam;
     this.appListPreset.open(tam);
-    // this.openDialog(ListpresetComponent, tam)
   }
   onAdd() {
     let tam = {
@@ -97,7 +91,6 @@ export class SequenceComponent implements OnInit {
   async ondeleteSequence(Id: string, Name: string) {
     try {
       const res = await this.api.deleteSequence(Id);
-      console.log('sequence',res)
       if (res?.status === 'OK') {
         this.load.showSuccess('Xóa thành công sequence :' + Name + ' !')
         this.refresh_sequence();
@@ -107,19 +100,20 @@ export class SequenceComponent implements OnInit {
     }
   }
   selectionChanged(value: any) {
-
   }
   onMessageChange(item: any) {
     this.item = [];
     this.item = item;
   }
   handleData(data) {
-    console.log('data', data)
-    if (data)
+     if (data){
       this.refresh_sequence();
+      this.load.transferData('datasequence',true);
+    }
+
+
   }
   conFirmDelete(data) {
-    console.log('xác nhận', data);
     if (data) {
       this.ondeleteSequence(data.Id, data.Name);
     }

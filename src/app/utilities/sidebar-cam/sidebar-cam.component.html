@@ -91,9 +91,9 @@
           <div class="status-wrapper">
             <div class="more-button">
               <clr-button-group [clrMenuPosition]="'bottom-right'" class="btn-icon">
-                <clr-button [clrInMenu]="true" (click)="Popup(file)">
+                <!-- <clr-button [clrInMenu]="true" (click)="Popup(file)">
                   <cds-icon shape="application" status="info"></cds-icon> Mở rộng
-                </clr-button>
+                </clr-button> -->
                 <clr-button [clrInMenu]="true" (click)="updateLayout(file)">
                   <cds-icon shape="note" status="info"></cds-icon> Sửa
                 </clr-button>
@@ -109,7 +109,7 @@
   </clr-tree>
 </div>
 <app-preset-app #presetModal></app-preset-app>
-<app-preset #presetModalList></app-preset>
+<app-preset #presetModalList [itemRefresh]="refreshList"></app-preset>
 <app-sequence #sequence></app-sequence>
 <app-sequence-app #sequenceAppRun></app-sequence-app>
 <app-xacnhan #xacnhanApp (XacNhanXoa)="onDeleteConfirm($event)"></app-xacnhan>

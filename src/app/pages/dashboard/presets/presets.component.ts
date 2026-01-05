@@ -15,8 +15,6 @@ const CACHE_ITEM_NAME = 'userInfo';
   styleUrls: ['./presets.component.css']
 })
 export class PresetsComponent implements OnInit {
-  //  @ViewChild(SequenceComponent) modalSeq: SequenceComponent;
-  //   @ViewChild(SequenceAppComponent) modalSeqApp: SequenceAppComponent;
   @ViewChildren(IvmsplayerComponent) listOfPlayers: QueryList<IvmsplayerComponent>;
   @ViewChildren(IvmsplayerVideoJSComponent) listOfPlayersJS: QueryList<IvmsplayerVideoJSComponent>;
   @ViewChildren('grdCam', { read: ElementRef }) grdCam!: QueryList<ElementRef>;
@@ -41,6 +39,7 @@ export class PresetsComponent implements OnInit {
   cameraArr: any = [];
   timer = '';
   timeLeft: number;
+  NamePreset:string;
   interval;
   time = true;
   config;
@@ -77,7 +76,6 @@ export class PresetsComponent implements OnInit {
   ngOnInit(): void {
     const cachedUserInfo = localStorage.getItem(CACHE_ITEM_NAME);
     this.userInfo = JSON.parse(cachedUserInfo);
-    // console.log('aaaaaa', this.userInfo)
   }
   ngAfterViewInit() {
     this.ReceiveData();
@@ -113,7 +111,6 @@ export class PresetsComponent implements OnInit {
     }));
   }
   async saveFavorite(prst: any) {
-    console.log('favoritelist', prst)
     this.spinnerVisible = true;
     let isUpdate = false;
     let id = '';
@@ -134,8 +131,7 @@ export class PresetsComponent implements OnInit {
         res = await this.api.updatePreset(id, prst.Name, this.dashboard, this.playerConfig, prst.cols, prst.rows);
 
       }
-      console.log('res.data', res)
-      if (res.status === 'OK') {
+       if (res.status === 'OK') {
         this.ser.showSuccess(str + 'thành công!');
         this.ser.transferData('UpdatePresetLayoutComplete', true);
       }
@@ -153,7 +149,6 @@ export class PresetsComponent implements OnInit {
         this.ser.showInfo('Đang chạy tuần tự, để thực hiện việc này vui lòng tắt chạy tuần tự !');
       } else {
         this.onClearPreset();
-
         this.GridData(this.sharedData);
       }
     }));
@@ -210,7 +205,6 @@ export class PresetsComponent implements OnInit {
     }, 1000);
   }
   stopTimer() {
-    // console.log('aaaaaaaa',this.playerConfig)
     this.removeAllCamera();
     clearInterval(this.interval);
     this.interval = false;
@@ -257,13 +251,11 @@ export class PresetsComponent implements OnInit {
       this.playerConfig = Array(this.dashboard.length).fill('');
       this.option = Array(this.dashboard.length).fill('');
       this.modeHLS = Array(this.dashboard.length).fill('');
-      // this.ser.transferData('loadDisplaycam', true);
       this.changedOptions();
       this.ser.transferData('statusT', false);
     }
   }
   GridData(datashare: share_layoutConfigCam) {
-    // console.log('datashare', datashare);
     this.playerConfig = [];
     let tam;
     return new Promise((resolve, reject) => {
@@ -282,13 +274,12 @@ export class PresetsComponent implements OnInit {
         for (let j = 0; j < datashare.playerConfig.length; j++) {
           if (datashare.playerConfig[j] !== '') {
             this.getCameraById(datashare.playerConfig[j].videoID).then(data => {
-              console.log('dataplayer', data)
               this.addItem(data, j, 'hls', { link: data.live_stream_hls_ivms })
             })
-            setTimeout(() => {
-              // this.refreshBtnResize(datashare.playerConfig[j].videoID,j+1);
+            // setTimeout(() => {
+            //   // this.refreshBtnResize(datashare.playerConfig[j].videoID,j+1);
 
-            }, 200);
+            // }, 200);
 
           }
         }
@@ -306,8 +297,7 @@ export class PresetsComponent implements OnInit {
       this.ser.showInfo('Đang chạy tuần tự, để thực hiện việc này vui lòng tắt chạy tuần tự !');
     } else {
       var item = JSON.parse(ev.dataTransfer?.getData("item"));
-      console.log('item', item, target.idx);
-      this.getCameraById(item._id).then(data => {
+       this.getCameraById(item._id).then(data => {
         this.addItem(data, target.idx, 'hls', { link: data.live_stream_hls_ivms })
       });
 
@@ -320,8 +310,7 @@ export class PresetsComponent implements OnInit {
         this.dataPlayer[index] = item;
         this.ser.transferData('playersStatus', this.dataPlayer);
         if (this.ser.currentPlayingPreset != null) {
-          console.log('một cam mới thêm vào preset đang chạy', this.ser.currentPlayingPreset)
-          this.autoSavePreset();
+           this.autoSavePreset();
         }
       } else
         this.ser.showInfo("Layout đã có camera !");
@@ -396,11 +385,9 @@ export class PresetsComponent implements OnInit {
 
   }
   async getCameraById(Id: string) {
-    // console.log('Id', Id)
-    try {
+   try {
       const IdCam = this.getIdCamera(Id);
       const res = await this.api.getCameraById_aicam(IdCam);
-      // console.log('camera', res.data);
       if (res.status === 'OK') {
         return this.cameraArr = res.data;
       }
@@ -417,20 +404,13 @@ export class PresetsComponent implements OnInit {
   }
 
   rmClick(index) {
-    // console.log('rm player from layout');
     if (index > -1) {
-      let tam = this.playerConfig[index];
-      // this.ccid.listOfCurrentCCID.splice(this.ccid.listOfCurrentCCID.indexOf(tam), 1);
-      // this.ccid.queueOfRestartingCCID[index] = '';
-
       this.stopliveCamera(index);
       this.playerConfig[index] = '';
       this.option[index] = '';
       this.dataPlayer.splice(index, 1);
       this.ser.transferData('playersStatus', this.playerConfig);
     }
-
-    //kiểm tra xem có đang chạy preset nào ko, có thì auto update
     if (this.ser.currentPlayingPreset != null) {
       try {
         this.api.createUpdateFavorite(this.ser.currentPlayingPreset.Id, this.ser.currentPlayingPreset.Name, JSON.stringify(this.dashboard), JSON.stringify(this.playerConfig), this.options.maxCols, this.options.maxRows, 1)
@@ -474,7 +454,7 @@ export class PresetsComponent implements OnInit {
   }
   onShowPreset(datashare: share_layoutConfigCam) {
     this.playerConfig = [];
-    let tam;
+    this.NamePreset = datashare.Name;
     this.options.maxCols = datashare.cols;
     this.options.maxRows = datashare.rows;
     this.dashboard = datashare.dashboard;
@@ -483,8 +463,9 @@ export class PresetsComponent implements OnInit {
     this.option = Array(this.dashboard.length).fill('');
     for (let j = 0; j < datashare.playerConfig.length; j++) {
       this.getCameraById(datashare.playerConfig[j].videoID).then(data => {
-        this.addItem(data, j, 'hls', { link: data.live_stream_hls_ivms })
-
+        setTimeout(() => {
+           this.addItem(data, j, 'hls', { link: data.live_stream_hls_ivms});
+          }, 300);
       })
       // this.refreshBtnResize(datashare.playerConfig[j].videoID, j);
     }
@@ -500,7 +481,6 @@ export class PresetsComponent implements OnInit {
     let t = 'cam_' + temp + '_' + index + '-player';
     setTimeout(() => {
       let tam = this.box.getElementsByClassName(t)[0];
-      // console.log('refreshBtnResize',t,tam)
       let tam1 = this.box.getElementsByClassName(cameraId + '-player-zoom-btns');
       let tam2 = this.box.getElementsByClassName(cameraId + '-player-codec-txt');
       let motion = this.box.getElementsByClassName(cameraId + '-player-motionBtn');
@@ -576,6 +556,14 @@ export class PresetsComponent implements OnInit {
     }
     return false;
 
+  }
+   ngOnDestroy() {
+    try {
+      if (this.subscription) {
+        this.subscription.forEach(subscription => { subscription.unsubscribe() });
+      }
+    } catch (error) {
+    }
   }
 
 }

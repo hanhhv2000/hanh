@@ -152,7 +152,7 @@
           </div>
 
           <div (click)="snapshotTaking()" [class]="config.videoID + '-snapshot-btn'" title="Chụp hình">
-            <object [id]="config.videoID + '-snapshot-btn-svg'" data="../../../assets/imgs/video_snapshot.svg"
+            <object [id]="config.videoID + '-snapshot-btn-svg'" data="assets/imgs/video_snapshot.svg"
               type="image/svg+xml" style="pointer-events: none;">
               <img src="assets/imgs/video_snapshot.svg" />
             </object>
@@ -160,7 +160,7 @@
 
           <div (click)="onDownloadVideo()" *ngIf="config.isPlayback" [class]="config.videoID + '-download-btn'"
             title="Tải file">
-            <object [id]="config.videoID + '-download-btn-svg'" data="../../../assets/imgs/video_download.svg"
+            <object [id]="config.videoID + '-download-btn-svg'" data="assets/imgs/video_download.svg"
               type="image/svg+xml" style="pointer-events: none;">
               <img src="assets/imgs/video_download.svg" />
             </object>

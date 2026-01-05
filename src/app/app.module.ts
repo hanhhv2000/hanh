@@ -43,6 +43,7 @@ import { AutofocusDirective } from './pages/autofocus.directive';
 import { PresetPopupComponent } from './pages/preset-popup/preset-popup.component';
 import { GridsterModule } from 'angular-gridster2';
 import { HomeComponent } from './home/home.component';
+// import { DieukhoankhachhangComponent } from './dashboard/dieukhoankhachhang/dieukhoankhachhang.component';
 // import { PresetsComponent } from './dashboard/presets/presets.component';
 // import { DisablenodeComponent } from './utilities/disablenode.component';
 
@@ -65,6 +66,7 @@ import { HomeComponent } from './home/home.component';
     AutofocusDirective,
     PresetPopupComponent,
     HomeComponent,
+    // DieukhoankhachhangComponent,
     // PresetsComponent,
     // DisablenodeComponent,
   ],

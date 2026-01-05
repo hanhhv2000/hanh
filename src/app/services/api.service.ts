@@ -231,6 +231,7 @@ export class ApiService {
     getVideoDownload: this.HOST_API_VMS + "/vms/search?group=2",
   };
   private presetUrls_aicam = {
+    getPresetFromUserId: this.HOST_API_ADMIN + '/presets',
     getAllPreset: this.HOST_API_ADMIN + '/presets',
     commonById: this.HOST_API_ADMIN + '/preset',
     addPreset: this.HOST_API_ADMIN + "/preset/add",
@@ -272,7 +273,7 @@ export class ApiService {
       password: calcMD5(password),
     };
     const result = await this.post(this.Urls_login_aicam.getLogin, data, '');
-    return result;
+    return result?.data;
   }
 
   public async verifyOtp_aicam(username: string, otp: string) {
@@ -294,15 +295,13 @@ export class ApiService {
     return result.data;
   }
 
-  public async logout_aicam(username: string, token: string = null) {
-    let result;
-
-    if (token) {
-    } else {
-      result = await this.post(this.authUrls.logout, { username });
+  public async logout_aicam(id: string, ip: string = null) {
+    let data ={
+      _id: id,
+      ip:this.HOST_PORT
     }
-
-    return result.data;
+     const result = await this.post(this.Urls_login_aicam.getLogout, data);
+     return result.data;
   }
 
   public async resetPassword_aicam(username: string) {
@@ -437,7 +436,17 @@ export class ApiService {
     return result.data;
   }
 
-  public async createPreset(
+  public async getPresetFromUserId(userId:string) {
+    const query = {
+      userId:userId
+     };
+    
+    const result = await this.get(this.presetUrls_aicam.getPresetFromUserId, query);
+    // console.log('result', result);
+    return result.data;
+  }
+
+public async createPreset(
     presetName: string,
     dashboard: Array<any>,
     playerConfig: Array<any>,
@@ -446,23 +455,48 @@ export class ApiService {
   ) {
     const data = {
       presetName,
-      dashboard,
+    dashboard,
       playerConfig,
       mCols,
       mRows,
-    };
+     };
     const result = await this.post(this.presetUrls_aicam.addPreset, data);
-    return result.data;
+     return result.data;
   }
   public async deletePreset(id: string) {
     const query = {
-      _id: id
-    };
-    //  const url = this.generateUrlWithParams(this.videoUrls_aicam.commonByParam, query);
-    const result = await this.delete(this.presetUrls_aicam.deletePreset, query);
-    console.log('result', result, id);
-    return result;
+     _id :id
+     };
+     const result = await this.delete(this.presetUrls_aicam.deletePreset, query);
+    return result.data;
   }
+  // public async updatePreset(
+  //   id :string,
+  //   presetName: string,
+  //   dashboard: Array<any>,
+  //   playerConfig: Array<any>,
+  //   mCols: number,
+  //   mRows: number,
+  // ) {
+  //   const data = {
+  //     presetName,
+  //     dashboard,
+  //     playerConfig,
+  //     mCols,
+  //     mRows,
+  //   };
+  //   const result = await this.post(this.presetUrls_aicam.addPreset, data);
+  //   return result.data;
+  // }
+  // public async deletePreset(id: string) {
+  //   const query = {
+  //     _id: id
+  //   };
+  //   //  const url = this.generateUrlWithParams(this.videoUrls_aicam.commonByParam, query);
+  //   const result = await this.delete(this.presetUrls_aicam.deletePreset, query);
+  //   console.log('result', result, id);
+  //   return result;
+  // }
   public async updatePreset(
     id: string,
     presetName: string,
@@ -478,13 +512,8 @@ export class ApiService {
       mCols,
       mRows,
     };
-    //   const query = {
-    //  _id :id
-    //  };
-    const url = this.generateUrlWithParams(this.presetUrls_aicam.updatePreset, '');
-    //  console.log('data',url)
-    const result = await this.post(url + '?_id=' + id, data);
-    // console.log('data',result)
+        const url = this.generateUrlWithParams(this.presetUrls_aicam.updatePreset, '');
+     const result = await this.post(url + '?_id=' + id, data);
     return result.data;
   }
   //==========================================Sequence==============================================
@@ -495,7 +524,7 @@ export class ApiService {
     };
     //  const url = this.generateUrlWithParams(this.videoUrls_aicam.commonByParam, query);
     const result = await this.get(this.sequenceUrls_aicam.getAllSequence, query);
-    console.log('result', result);
+    // console.log('result', result);
     return result.data;
   }
 
@@ -548,9 +577,9 @@ export class ApiService {
   public async updateSequence(
     id: string,
     sequenceName: string,
-    presetList: Array<any>,
+    presetList: any[],
     time: number,
-    note: string,
+    note?: string,
   ) {
     const data = {
       _id: id,
