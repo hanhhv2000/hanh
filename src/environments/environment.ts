@@ -4,8 +4,8 @@
 
 export const environment = {
   production: false,
-  username: 'super1',
-  password: 'Vnpt@12345',
+  username: 'admin',
+  password: 'Vnpt@fwi3sBE6n!^^G4sVEBz&',
   otp: 'super',
 };
 

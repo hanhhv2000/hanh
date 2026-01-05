@@ -1,84 +1,205 @@
 <clr-vertical-nav #clrVerticalNav [clrVerticalNavCollapsible]="true" [(clrVerticalNavCollapsed)]="collapsed"
   (window:resize)="onWindowResize($event)">
   <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)" *ngIf="layout_">
-    <clr-icon shape="grid-view" class="is-solid is-success" clrVerticalNavIcon></clr-icon>
+    <cds-icon shape="grid-view" solid  status="success"></cds-icon>&nbsp;
     Danh sách Layout thông thường
-    <!-- Normal -->
+   
     <clr-vertical-nav-group-children *clrIfExpanded="false">
       <app-sidebar [height]="sidebarGroupContentHeight"></app-sidebar>
     </clr-vertical-nav-group-children>
   </clr-vertical-nav-group>
   <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)" *ngIf="preset_">
-    <clr-icon shape="heart" class="is-solid is-success" clrVerticalNavIcon></clr-icon>
+    <cds-icon shape="heart" solid  status="success" ></cds-icon>&nbsp;
     Quản lý Preset & Sequence
     <clr-vertical-nav-group-children *clrIfExpanded="false">
       <app-sidebar-cam [height]="sidebarGroupContentHeight"></app-sidebar-cam>
     </clr-vertical-nav-group-children>
   </clr-vertical-nav-group>
   <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)" *ngIf="cam">
-    <clr-icon shape="video-camera" class="is-solid is-success" clrVerticalNavIcon></clr-icon>
+    <cds-icon shape="video-camera" solid  status="success"></cds-icon>&nbsp;
     Danh Sách Camera
     <clr-vertical-nav-group-children *clrIfExpanded="camExpand">
       <app-camera-tree-list [height]="sidebarGroupContentHeight" [live]="loadLive"></app-camera-tree-list>
     </clr-vertical-nav-group-children>
-  </clr-vertical-nav-group>
-  <!-- <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)" *ngIf="hethong"> <clr-icon
-      shape="network-settings" class="is-solid is-success" clrVerticalNavIcon></clr-icon>
+  </clr-vertical-nav-group> 
+  </clr-vertical-nav>
+  <!-- <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)" *ngIf="hethong"> <cds-icon
+      shape="network-settings" class="is-solid is-success" clrVerticalNavIcon></cds-icon>
     Quản trị hệ thống
     <clr-vertical-nav-group-children *clrIfExpanded="true">
       <clr-tree>
         <clr-tree-node>
           <a class="nav-link nav-text" routerLink="/dashboard/quantri/donvi" routerLinkActive="active">
-            <clr-icon shape="users" class="is-solid is-info"></clr-icon>
+            <cds-icon shape="users" class="is-solid is-info"></cds-icon>
             Quản lý đơn vị
           </a>
         </clr-tree-node>
         <clr-tree-node>
           <a class="nav-link nav-text" routerLink="/dashboard/quantri/vaitro" routerLinkActive="active">
-            <clr-icon shape="administrator" class="is-solid is-info"></clr-icon>
+            <cds-icon shape="administrator" class="is-solid is-info"></cds-icon>
             Quản lý quyền
           </a>
         </clr-tree-node>
         <clr-tree-node>
           <a class="nav-link nav-text" routerLink="/dashboard/quantri/user" routerLinkActive="active">
-            <clr-icon shape="user" class="is-solid is-info"></clr-icon>
+            <cds-icon shape="user" class="is-solid is-info"></cds-icon>
             Quản lý người dùng
           </a>
         </clr-tree-node>
       </clr-tree>
     </clr-vertical-nav-group-children>
   </clr-vertical-nav-group> -->
-  <!-- <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)" *ngIf="hethong">
-    <clr-icon shape="objects" class="is-solid is-success" clrVerticalNavIcon></clr-icon>
+  <!-- <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)" *ngIf="hethong"> 
+    <cds-icon shape="objects" class="is-solid is-success" clrVerticalNavIcon></cds-icon>
     Quản trị tài nguyên
     <clr-vertical-nav-group-children>
       <clr-tree>
         <clr-tree-node>
           <a class="nav-link nav-text" routerLink="/dashboard/quantri/server" routerLinkActive="active">
-            <clr-icon shape="host" class="is-solid is-info"></clr-icon>
+            <cds-icon shape="host" class="is-solid is-info"></cds-icon>
             Quản lý máy chủ
           </a>
         </clr-tree-node>
         <clr-tree-node>
           <a class="nav-link nav-text" routerLink="/dashboard/quantri/nhom-camera" routerLinkActive="active">
-            <clr-icon shape="video-gallery" class="is-solid is-info"></clr-icon>
+            <cds-icon shape="video-gallery" class="is-solid is-info"></cds-icon>
             Quản lý nhóm camera
           </a>
         </clr-tree-node>
         <clr-tree-node>
           <a class="nav-link nav-text" routerLink="/dashboard/quantri/camera" routerLinkActive="active">
-            <clr-icon shape="video-camera" class="is-solid is-info"></clr-icon>
+            <cds-icon shape="video-camera" class="is-solid is-info"></cds-icon>
             Quản lý camera
           </a>
         </clr-tree-node>
         <clr-tree-node>
           <a class="nav-link nav-text" routerLink="/dashboard/quantri/log" routerLinkActive="active">
-            <clr-icon shape="application" class="is-solid is-info"></clr-icon>
+            <cds-icon shape="application" class="is-solid is-info"></cds-icon>
             Nhật ký
           </a>
         </clr-tree-node>
       </clr-tree>
     </clr-vertical-nav-group-children>
-  </clr-vertical-nav-group> -->
+  </clr-vertical-nav-group>
 
-</clr-vertical-nav>
+
+
+<-- <nav class="side-nav" cds-theme="dark">
+ 
+  <section class="nav-group" *ngIf="layout_">
+    <div class="nav-header" (click)="toggleGroup('layout')">
+      <cds-icon shape="grid-view" solid status="success"></cds-icon>
+      <span>Danh sách Layout thông thường</span>
+    </div>
+    <div class="nav-children" [class.open]="group.layout">
+      <app-sidebar [height]="sidebarGroupContentHeight"></app-sidebar>
+    </div>
+  </section>
+
+
+  <section class="nav-group" *ngIf="preset_">
+    <div class="nav-header" (click)="toggleGroup('preset')">
+      <cds-icon shape="heart" solid status="success"></cds-icon>
+      <span>Quản lý Preset & Sequence</span>
+    </div>
+    <div class="nav-children" [class.open]="group.preset">
+      <app-sidebar-cam [height]="sidebarGroupContentHeight"></app-sidebar-cam>
+    </div>
+  </section>
+
+ 
+  <section class="nav-group" *ngIf="cam">
+    <div class="nav-header" (click)="toggleGroup('cam')">
+      <cds-icon shape="video-camera" solid status="success"></cds-icon>
+      <span>Danh Sách Camera</span>
+    </div>
+    <div class="nav-children" [class.open]="group.cam">
+      <app-camera-tree-list [height]="sidebarGroupContentHeight" [live]="loadLive"></app-camera-tree-list>
+    </div>
+  </section>
+
+</nav> -->
+<!-- <clr-vertical-nav
+  #clrVerticalNav
+  [clrVerticalNavCollapsible]="true"
+  [(clrVerticalNavCollapsed)]="collapsed"
+  (window:resize)="onWindowResize($event)"
+  class="nav-dark"
+>
+
+  <-- 
+  <clr-vertical-nav-group routerLinkActive="active" *ngIf="layout_">
+    <cds-icon shape="grid-view" clrVerticalNavIcon></cds-icon>
+    Danh sách Layout thông thường
+    <clr-vertical-nav-group-children>
+      <app-sidebar [height]="sidebarGroupContentHeight"></app-sidebar>
+    </clr-vertical-nav-group-children>
+  </clr-vertical-nav-group>
+
+ 
+  <clr-vertical-nav-group routerLinkActive="active" *ngIf="preset_">
+    <cds-icon shape="heart" clrVerticalNavIcon></cds-icon>
+    Quản lý Preset & Sequence
+    <clr-vertical-nav-group-children>
+      <app-sidebar-cam [height]="sidebarGroupContentHeight"></app-sidebar-cam>
+    </clr-vertical-nav-group-children>
+  </clr-vertical-nav-group>
+
+
+  <clr-vertical-nav-group routerLinkActive="active" *ngIf="cam">
+    <cds-icon shape="video-camera" clrVerticalNavIcon></cds-icon>
+    Danh Sách Camera
+    <clr-vertical-nav-group-children *clrIfExpanded="camExpand">
+      <app-camera-tree-list 
+        [height]="sidebarGroupContentHeight"
+        [live]="loadLive"
+      ></app-camera-tree-list>
+    </clr-vertical-nav-group-children>
+  </clr-vertical-nav-group>
+
+</clr-vertical-nav> -->
+<!-- <div class="main-container">
+  <header class="header">
+    <div class="branding">
+      <a href="/">
+        <cds-icon shape="bolt"></cds-icon>
+        <span class="title">Project Pokémon</span>
+      </a>
+    </div>
+  </header> -->
+  <!-- <div class="content-container">
+    <clr-vertical-nav [clrVerticalNavCollapsible]="true">
+      <clr-vertical-nav-group routerLinkActive="active">
+        <cds-icon shape="user" clrVerticalNavIcon></cds-icon>
+        Normal
+        <clr-vertical-nav-group-children>
+          <a clrVerticalNavLink routerLink="./normal/pidgey" routerLinkActive="active">Pidgey</a>
+          <a clrVerticalNavLink routerLink="./normal/snorlax" routerLinkActive="active">Snorlax</a>
+        </clr-vertical-nav-group-children>
+      </clr-vertical-nav-group>
+      <clr-vertical-nav-group routerLinkActive="active">
+        <cds-icon shape="flame" clrVerticalNavIcon></cds-icon>
+        Fire
+        <clr-vertical-nav-group-children>
+          <a clrVerticalNavLink routerLink="./fire/charmander" routerLinkActive="active">Charmander</a>
+          <a clrVerticalNavLink routerLink="./fire/charizard" routerLinkActive="active">Charizard</a>
+        </clr-vertical-nav-group-children>
+      </clr-vertical-nav-group>
+      <clr-vertical-nav-group routerLinkActive="active">
+        <cds-icon shape="bolt" clrVerticalNavIcon></cds-icon>
+        Electric
+        <clr-vertical-nav-group-children>
+          <a clrVerticalNavLink routerLink="./electric/pikachu" routerLinkActive="active">Pikachu</a>
+          <a clrVerticalNavLink routerLink="./electric/raichu" routerLinkActive="active">Raichu</a>
+        </clr-vertical-nav-group-children>
+      </clr-vertical-nav-group>
+      <a clrVerticalNavLink routerLinkActive="active" routerLink="./credit">
+        <cds-icon shape="certificate" clrVerticalNavIcon></cds-icon>
+        Credit
+      </a>
+    </clr-vertical-nav> -->
+    <!-- <div class="content-area">
+      <router-outlet></router-outlet>
+    </div> -->
+  <!-- </div> -->
+<!-- </div> -->

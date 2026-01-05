@@ -2,12 +2,14 @@ import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/cor
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ClrForm } from '@clr/angular';
 // import { XacnhanComponent } from 'app/utilities/modal/xacnhan/xacnhan.component';
-import { ShareDataService } from 'src/app/pages/share-data.service';
+// import { ShareDataService } from 'share-data.service';
 import { XacnhanComponent } from '../xacnhan/xacnhan.component';
 import { Router } from '@angular/router';
-import { AuthService } from 'app/services/auth.service';
+import { ShareDataService } from '../../../services/share-data.service';
+import { AuthService } from '../../../services/auth.service';
+// import { AuthService } from 'app/services/auth.service';
 // import axios from 'axios';
-declare var window
+// declare var window
 const CACHE_USER_INFO = 'userInfo';
 @Component({
   selector: 'app-dieukhoan',
@@ -15,19 +17,20 @@ const CACHE_USER_INFO = 'userInfo';
   styleUrls: ['./dieukhoan.component.css']
 })
 export class DieukhoanComponent implements OnInit {
-  @ViewChild(ClrForm, { static: false }) clrForm: ClrForm;
+  @ViewChild(ClrForm, { static: false }) clrForm!: ClrForm;
   @ViewChild('xacnhanApp') xacnhanApp!: XacnhanComponent;
   @Output() xacnhan = new EventEmitter<any>();
   @Output() dieukhoanOK = new EventEmitter<any>();
 
   modal: boolean = false;
-  ten: string;
-  title: string;
+  ten: string ='';
+  title: string='';
   isReview: boolean = false;
-  description: string;
+  description: string='';
   selected: boolean = false;
   signUpForm: FormGroup;
-  constructor(private fb: FormBuilder, private ser: ShareDataService, private router: Router, private cache: AuthService) {
+  constructor(private fb: FormBuilder, private ser: ShareDataService, private router: Router,
+     private cache: AuthService) {
     this.signUpForm = this.fb.group({
       chk: [false, [Validators.requiredTrue]],
     });
@@ -66,11 +69,11 @@ export class DieukhoanComponent implements OnInit {
     this.xacnhanApp.open(tam);
 
   }
-  onDeleteConfirm(e) {
+  onDeleteConfirm(e:any) {
     console.log(e);
     this.isReview = true;
     this.modal = false;
-    this.cache.clearCache()
+    this.cache.clearCache();
     this.router.navigate(['/login']);
   };
 

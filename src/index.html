@@ -1,8 +1,7 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8">
+ <meta charset="utf-8">
   <title>iVMS</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,36 +12,34 @@
   <link href="assets/styles/videojs.css" rel="stylesheet" type="text/css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"
     integrity="sha256-kLaT2GOSpHechhsozzB+flnD+zUyjE2LlfWPgU04xyI=" crossorigin="" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/0.4.2/leaflet.draw.css" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@latest/dist/leaflet.draw-src.css" />
+  <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/0.4.2/leaflet.draw.css" /> -->
+  <!-- <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@latest/dist/leaflet.draw-src.css" /> -->
 
 
   <script defer src="assets/cv.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
-  <script defer type="module" src="assets/web-gl-render.js"></script>
-  <script defer type="module" src="assets/wcjs-render.js"></script>
+  <!-- <script defer type="module" src="./assets/web-gl-render.js"></script> -->
+  <!-- <script defer type="module" src="./assets/wcjs-render.js"></script> -->
   <script defer src="assets/videojs.js"></script>
   <script defer src="assets/upclose.js"></script>
-  <script type="text/javascript" src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"
+  <!-- <script type="text/javascript" src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js" -->
     integrity="sha256-WBkoXOwTeyKclOHuWtc+i2uENFpDZ9YPdf5Hf+D7ewM=" crossorigin=""></script>
   <!-- <script type="javascript" src="../node_modules/leaflet-toolbar/dist/leaflet.toolbar.js"></script>
   <script type="javascript" src="../node_modules/leaflet-draw/dist/leaflet.draw.js"></script> -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/0.4.2/leaflet.draw.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.freedraw/2.0.1/leaflet-freedraw.web.js"></script>
+  <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/0.4.2/leaflet.draw.js"></script> -->
+  <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.freedraw/2.0.1/leaflet-freedraw.web.js"></script> -->
 
   
   <!--CLARITY ICONS STYLE-->
-  <link rel="stylesheet" href="assets/clr-icons.min.css">
+  <!-- <link rel="stylesheet" href="./assets/clr-icons.min.css"> -->
   <!--CLARITY ICONS DEPENDENCY: CUSTOM ELEMENTS POLYFILL-->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/custom-elements/1.6.0/custom-elements.min.js"
     integrity="sha512-spRDSiar/LksPoY+c9bgLZ7zifdsAlb09cnpz3X376h6mKUNTo2ajnB1iMigzF1Swffi7DoHAMqEJTzXz767mA=="
     crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <!--CLARITY ICONS API & ALL ICON SETS-->
-  <script src="assets/clr-icons.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/gh/davidshimjs/qrcodejs/qrcode.min.js"></script>
-
-
-  <script>
+  <!-- <script src="./assets/clr-icons.min.js"></script> -->
+  <!-- <script src="https://cdn.jsdelivr.net/gh/davidshimjs/qrcodejs/qrcode.min.js"></script> -->
+<script>
     window.global = undefined; // can be accessed with window.nw.global
     window.require = undefined; // can be accessed with window.nw.require
     window.process = undefined; // can be accessed with window.nw.process
@@ -109,11 +106,9 @@
     }
   </script>
 </head>
-<!-- <body cds-theme="light"> -->
-<body  cds-text="body">
+<body>
   <app-root></app-root>
-  <!-- <app-root (dataResize)='onOffFullScreen($event);'></app-root> -->
-  <script>
+   <script>
     if (typeof (Worker) !== "undefined") {
       if (typeof (w) == "undefined") {
         window.socket_worker = new Worker("assets/socket-manager.worker.js");

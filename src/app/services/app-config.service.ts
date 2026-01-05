@@ -4,21 +4,23 @@ import { Injectable } from '@angular/core';
   providedIn: 'root',
 })
 export class AppConfigService {
-  apiEndPoint: string;
-  ptzWsEndpoint: string;
-  cameraStatusWsEndpoint: string [];
-  enableRestartHlsOnScheduler: boolean;
-  appTitle: string;
-  customerName: string;
-  primaryColor: string;
-  isProd: boolean;
-  isApp: boolean;
-  coreVer: number;
-  link: string;
-  isPersistentData: boolean;
-  isCheckFirstTimeChangePass: boolean;
-  adminApiEndPoint: string;
+  apiEndPoint: string ='';
+  ptzWsEndpoint: string='';
+  cameraStatusWsEndpoint: string [] =[];
+  enableRestartHlsOnScheduler: boolean=false;
+  appTitle: string ='';
+  customerName: string ='';
+  primaryColor: string='';
+  isProd: boolean=false;
+  isApp: boolean =true;
+  coreVer: number= 1.0;
+  link: string='';
+  isPersistentData: boolean=false;
+  isCheckFirstTimeChangePass: boolean=false;
+  adminApiEndPoint: string= '';
+  
   load() {
+    // console.log('aaaaaaaaaaaaaaaaa')
     return new Promise((resolve, reject) => {
       const req = new XMLHttpRequest();
       req.open('GET', `assets/data/app-config.json`);

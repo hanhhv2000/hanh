@@ -11,11 +11,11 @@
           {{file.name}}
           <ng-template [(clrIfExpanded)]="file.expanded">
             <clr-tree-node *ngFor="let fil of file.files" class="node_children"
-              (click)="openFile(fil.name, fil.style,$event); activeNode=fil "
-              [ngClass]="{ 'background-highlight': activeNode === fil }">
+              (click)="openFile(fil.name, fil.style,$event);">
+              <!-- [ngClass]="{'background-highlight': activeNode === fil }"> -->
               <!-- <div cds-layout="horizontal gap:sm"> -->
               <cds-icon [attr.shape]="fil.icon" status="success" solid></cds-icon>
-              <span style="cursor:default;height:28px;" onselectstart='return false;'>
+              <span style="cursor:default; min-width: 50px;" onselectstart='return false;'>
                 {{fil.name}}&nbsp;&nbsp; </span>
             </clr-tree-node>
           </ng-template>

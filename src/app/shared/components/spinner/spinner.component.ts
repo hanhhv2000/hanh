@@ -6,7 +6,7 @@ import { Component, Input } from '@angular/core';
   styleUrls: ['./spinner.component.css']
 })
 export class SpinnerComponent {
-  @Input() visible: boolean;
+  @Input() visible: boolean=false;
 
   constructor() { }
 

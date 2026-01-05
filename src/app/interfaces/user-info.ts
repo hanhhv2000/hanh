@@ -1,16 +1,14 @@
 export interface IUserInfo {
-  userId?: string;
-  email?: string;
-  name?: string;
+  userId: string ;
+  email: string;
+  name: string;
   phoneNumber?: string;
-  orgId?: string;
-  birthday?: string;
-  token?: string;
-  tokenExp?: number;
-  roleIds?: string[];
-  userData?: any;
-  status?: string;
-  rememberMe?: boolean;
+  birthday: string;
+  token: string;
+  tokenExp: number;
+  userData: any;
+  status: string;
+  rememberMe: boolean;
   username: string;
   fullName: string;
   department: string;
@@ -19,5 +17,5 @@ export interface IUserInfo {
   isSuperAdmin: boolean,
   cameraIds: string[];
   unit:string;
-  refreshToken?:string
+  refreshToken:string
 }

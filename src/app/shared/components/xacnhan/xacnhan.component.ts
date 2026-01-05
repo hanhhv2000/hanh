@@ -10,10 +10,10 @@ import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 export class XacnhanComponent implements OnInit {
   @Output() msgChanged = new EventEmitter<any>();
   @Output() XacNhanXoa = new EventEmitter<any>();
-  list = null;
+  list:any = [];
   deleteConfirm: boolean = false;
-  modalContent: string;
-  content: string;
+  modalContent: string='';
+  content: string='';
   isRevertAgreement = null;
 
   constructor() {

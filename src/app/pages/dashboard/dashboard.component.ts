@@ -1,39 +1,39 @@
-import { AfterViewInit, Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
+import { ShareDataService } from '../../services/share-data.service';
 import { Router } from '@angular/router';
-import { GridsterConfig, GridsterItem } from 'angular-gridster2';
 import { Subscription } from 'rxjs';
-import { GeneralService } from 'src/app/services/general.service';
-import { spiner_sig } from '../share-data';
-import { ShareDataService } from '../share-data.service';
-//import { CamStatusManagerService } from 'src/app/services/cam-status-manager.service';
+import { spiner_sig } from '../../services/share-data';
+import { HeaderComponent } from '../../utilities/header/header.component';
 
 @Component({
   selector: 'app-dashboard',
+  standalone: false,
+  // imports: [],
   templateUrl: './dashboard.component.html',
-  styleUrls: ['./dashboard.component.css']
+  styleUrl: './dashboard.component.scss',
+  
 })
-export class DashboardComponent implements AfterViewInit, OnInit {
-
-  subscription: Subscription;
+export class DashboardComponent {
+ subscription: Subscription[]=[];
   sideBarOpen = false;
   downloadingFile: boolean = true;
   // khoa: any = [];
-  sig: spiner_sig;
+  sig: spiner_sig= {signal:false};
 
   constructor(private ser: ShareDataService, private router: Router) {
-    // console.log('Dashboard component constructor');
-    this.subscription = this.ser.currentSig.subscribe(msg => {
+    console.log('Dashboard component constructor');
+    this.subscription.push(this.ser.currentSig.subscribe(msg => {
       this.sig = msg
       //  console.log(this.sig.signal);
       if (this.sig.signal) {
         this.downloadingFile = false;
       }
       // console.log(this.downloadingFile);
-    });
-    this.subscription = this.ser.subscribe('resizeSignal', d => {
+    }));
+    this.subscription.push(this.ser.subscribe('resizeSignal', d => {
       if (d)
         this.downloadingFile = false;
-    })
+    }))
 
   }
 
@@ -47,8 +47,8 @@ export class DashboardComponent implements AfterViewInit, OnInit {
   }
 
   ngOnDestroy() {
-    if (this.subscription) {
-      this.subscription.unsubscribe();
+   if (this.subscription) {
+      this.subscription.forEach(subscription => { subscription.unsubscribe() });
     }
   }
 
@@ -56,7 +56,7 @@ export class DashboardComponent implements AfterViewInit, OnInit {
     // this.options.api.optionsChanged();
   }
 
-  removeItem(item) {
+  removeItem(item:any) {
     // this.dashboard.splice(this.dashboard.indexOf(item), 1);
   }
 
@@ -64,7 +64,7 @@ export class DashboardComponent implements AfterViewInit, OnInit {
   //   this.data = searchObj;
   //   console.log(this.data);
   // }
-  onActivate(componentRef) {
+  onActivate(componentRef:any) {
     //   console.log(componentRef);
   }
 }

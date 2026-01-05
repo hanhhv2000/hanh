@@ -18,7 +18,7 @@ export class CamStatusManagerService {
   constructor(private appConfigServ: AppConfigService) {
   }
 
-  startSocket(token) {
+  startSocket(token:any) {
     let self = this;
     // console.log(this.appConfigServ.cameraStatusWsEndpoint)
     this.appConfigServ.cameraStatusWsEndpoint.forEach(url => {
@@ -40,7 +40,7 @@ export class CamStatusManagerService {
     //     'token': token
     //   })
     // }, 1000);
-    window.socket_worker.onmessage = function (event) {
+    window.socket_worker.onmessage = function (event:any) {
       console.log('socket msg', event)
       switch (event) {
         case 'response':
@@ -90,7 +90,7 @@ export class CamStatusManagerService {
         case 'connect':
           // console.log('Socket Connected with ID: ' + event.data.data);
           self.socketStatus = 1;
-          self.queuingOperation();
+          // self.queuingOperation();
           break;
         default:
           break;
@@ -98,21 +98,21 @@ export class CamStatusManagerService {
     };
   }
 
-  removeFromQueue(key) {
-    for (let i = 0; i < this.queueOfRestartingCCID.length; ++i) {
-      if (key == this.queueOfRestartingCCID[i].key) {
-        this.queueOfRestartingCCID = this.queueOfRestartingCCID.splice(i, 1);
-        break;
-      }
-    }
-  }
-  queuingOperation() {
-    this.queueLoop = setInterval(() => {
-      if (this.queueOfRestartingCCID.length > 0) {
-        this.socketEventWithFilter.next(this.queueOfRestartingCCID[0]);
-        this.queueOfRestartingCCID.shift();
-      }
-    }, this.queueInterval);
-  }
+  // removeFromQueue(key:any) {
+  //   for (let i = 0; i < this.queueOfRestartingCCID.length; ++i) {
+  //     if (key == this.queueOfRestartingCCID[i].key) {
+  //       this.queueOfRestartingCCID = this.queueOfRestartingCCID.splice(i, 1);
+  //       break;
+  //     }
+  //   }
+  // }
+  // queuingOperation() {
+  //   this.queueLoop = setInterval(() => {
+  //     if (this.queueOfRestartingCCID.length > 0) {
+  //       this.socketEventWithFilter.next(this.queueOfRestartingCCID[0]);
+  //       this.queueOfRestartingCCID.shift();
+  //     }
+  //   }, this.queueInterval);
+  // }
 }
 

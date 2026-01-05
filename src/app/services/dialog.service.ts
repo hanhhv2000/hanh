@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
-import { ConfirmOptions, ConfirmType } from '../pages/share-data';
+import { ConfirmOptions, ConfirmType } from './share-data';
 
 
 @Injectable({
@@ -16,7 +16,7 @@ export class DialogService {
   private optionsSubject$: Subject<ConfirmOptions> = new Subject<ConfirmOptions>();
   options$: Observable<ConfirmOptions> = this.optionsSubject$.asObservable();
 
-  private resultChange$: Subject<boolean>;
+  private resultChange$: Subject<boolean>=new Subject<boolean>();
 
   constructor() { }
 
@@ -62,11 +62,12 @@ export class DialogService {
       warning: 'is-warning is-solid',
     };
 
-    options.iconShape = iconsMap[confirmType];
-    options.iconClass = classMap[confirmType];
+    // options.iconShape = iconsMap[confirmType];
+    options.iconShape = iconsMap[confirmType as 'success' | 'warning' | 'error'|'info'];
+    options.iconClass = classMap[confirmType as 'success' | 'warning' | 'error'|'info'];
 
     if (!('cancelText' in options)) {
-      options.cancelText = null;
+      options.cancelText = '';
     }
     return this.create(options, confirmType);
   }
