@@ -7,6 +7,7 @@ import { XacnhanComponent } from '../xacnhan/xacnhan.component';
 import { Router } from '@angular/router';
 import { ShareDataService } from '../../../services/share-data.service';
 import { AuthService } from '../../../services/auth.service';
+import { ApiService } from '../../../services/api.service';
 // import { AuthService } from 'app/services/auth.service';
 // import axios from 'axios';
 // declare var window
@@ -23,14 +24,14 @@ export class DieukhoanComponent implements OnInit {
   @Output() dieukhoanOK = new EventEmitter<any>();
 
   modal: boolean = false;
-  ten: string ='';
-  title: string='';
+  ten: string = '';
+  title: string = '';
   isReview: boolean = false;
-  description: string='';
+  description: string = '';
   selected: boolean = false;
   signUpForm: FormGroup;
-  constructor(private fb: FormBuilder, private ser: ShareDataService, private router: Router,
-     private cache: AuthService) {
+  constructor(private fb: FormBuilder, private ser: ShareDataService, private router: Router,private api:ApiService,
+    private cache: AuthService) {
     this.signUpForm = this.fb.group({
       chk: [false, [Validators.requiredTrue]],
     });
@@ -59,7 +60,7 @@ export class DieukhoanComponent implements OnInit {
   }
   btnNotOK_Click() {
     this.dieukhoanOK.emit(false);
-     this.modal = false;
+    this.modal = false;
   }
   onChangeCheck() {
     this.selected = !this.selected;
@@ -69,13 +70,26 @@ export class DieukhoanComponent implements OnInit {
     this.xacnhanApp.open(tam);
 
   }
-  onDeleteConfirm(e:any) {
-    console.log(e);
+  onDeleteConfirm(e: any) {
     this.isReview = true;
     this.modal = false;
-    this.cache.clearCache();
-    this.router.navigate(['/login']);
+    this.processDieukhoan(false);
+
   };
+  async processDieukhoan(dieukhoan: boolean) {
+    try {
+      const res = await this.api.Dieukhoandichvu(dieukhoan);
+       if (!res?.data?.is_accept) {
+        this.cache.clearCache();
+        this.ser.showInfo('Đã huỷ bỏ điều khoản dịch vụ');
+        this.router.navigate(['/login']);
+      }
+
+    }
+    catch (er: any) {
+      this.ser.showError('Lỗi: ' + (er?.message || er));
+    }
+  }
 
   dieuKhoan = `
   <p><strong>ĐIỀU KHOẢN SỬ DỤNG DỊCH VỤ AICAM</strong>&nbsp;(sau đ&acirc;y gọi tắt l&agrave; &ldquo;<strong>Điều Khoản Sử Dụng Dịch Vụ</strong>&rdquo;) n&agrave;y quy định c&aacute;c quyền v&agrave; nghĩa vụ của Người Sử Dụng với tư c&aacute;ch l&agrave; Kh&aacute;ch H&agrave;ng, khi sử dụng Dịch Vụ do VNPT cung cấp. &nbsp;</p>

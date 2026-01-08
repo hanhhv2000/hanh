@@ -4,19 +4,6 @@ import {
   RouterModule
 } from "./chunk-QD2KOSTL.js";
 import {
-  AnimationBuilder,
-  animate,
-  animation,
-  keyframes,
-  state,
-  style,
-  transition,
-  trigger,
-  useAnimation
-} from "./chunk-NS4GXHBF.js";
-import "./chunk-XUV6ISJB.js";
-import "./chunk-4DHLGRAD.js";
-import {
   CheckboxControlValueAccessor,
   DefaultValueAccessor,
   FormControl,
@@ -38,6 +25,19 @@ import {
   SelectMultipleControlValueAccessor,
   ɵNgSelectMultipleOption
 } from "./chunk-5PTZXKDY.js";
+import {
+  AnimationBuilder,
+  animate,
+  animation,
+  keyframes,
+  state,
+  style,
+  transition,
+  trigger,
+  useAnimation
+} from "./chunk-NS4GXHBF.js";
+import "./chunk-XUV6ISJB.js";
+import "./chunk-4DHLGRAD.js";
 import {
   C,
   C2,

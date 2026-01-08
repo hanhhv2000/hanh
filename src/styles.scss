@@ -8,11 +8,12 @@ body {
   height: 100%;
 }
 
-body {
+body  {
   font-family: "Helvetica Neue", sans-serif !important;
   font-size: 0.6rem !important;
   margin: 0 !important;
   background-color: #1e1e2f !important;
+  color:#e3e3e3 !important;
 }
 
 // .modal-dialog {
@@ -68,12 +69,11 @@ body {
  **************************************************************************************/
 
 clr-modal {
-  --background: #21333b;
+  --clr-modal-bg-color: #21333b;
   --border-color: #253941;
-  --cds-alias-object-interaction-color: var(--text-color);
-  --cds-alias-object-interaction-color-hover: #fff;
   font-family: inherit;
   font-size: inherit;
+  color: #e3e3e3 !important;
 }
 
 clr-modal-header,
@@ -96,6 +96,36 @@ clr-modal-actions {
   text-transform: uppercase;
 }
 
+.modal-body-wrapper .modal-body {
+  color: #e3e3e3 !important;
+}
+
+/**************************************************************************************
+ * CARD *
+ **************************************************************************************/
+.card {
+  --clr-card-bg-color: #21333b;
+  --clr-card-box-shadow: #132025;
+  --clr-card-header-title-color: #ededf0;
+}
+
+.card-footer {
+  color: #ededf0;
+}
+
+.card-text {
+  --clr-card-text-color: #ededf0;
+}
+//  p {
+//     color: #e0e0e0;   
+//   }
+
+:root {
+  --clr-p1-color: #cdcdd6; // đỏ
+}
+:host ::ng-deep .inner {
+  --cds-list-item-color: var(--cds-text-primary);
+}
 /**************************************************************************************
  * Override Split library's styles
  **************************************************************************************/
@@ -120,8 +150,7 @@ clr-modal-actions {
 
 .gutter.gutter-vertical {
   cursor: row-resize;
-  background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAFAQMAAABo7865AAAABlBMVEVHcEzMzMzyAv2sAAAAAXRSTlMAQObYZgAAABBJREFUeF5jOAMEEAIEEFwAn3kMwcB6I2AAAAAASUVORK5CYII=")
-    no-repeat center center;
+  background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAFAQMAAABo7865AAAABlBMVEVHcEzMzMzyAv2sAAAAAXRSTlMAQObYZgAAABBJREFUeF5jOAMEEAIEEFwAn3kMwcB6I2AAAAAASUVORK5CYII=") no-repeat center center;
   box-sizing: border-box;
   border: none;
 }
@@ -129,7 +158,7 @@ clr-modal-actions {
 /**************************************************************************************
  * Custom ng-multiselect-dropdown styles
  **************************************************************************************/
-ng-multiselect-dropdown .dropdown-list .no-filtered-data > h5 {
+ng-multiselect-dropdown .dropdown-list .no-filtered-data>h5 {
   margin-top: 0;
   color: #000000;
   font-size: 14px;
@@ -142,7 +171,7 @@ ng-multiselect-dropdown .dropdown-list .no-filtered-data > h5 {
   background-color: #1e1e2f;
 }
 
-li > ul:not([cds-list]) {
+li>ul:not([cds-list]) {
   margin-left: 0;
 }
 
@@ -161,9 +190,7 @@ li > ul:not([cds-list]) {
   border-radius: unset;
 }
 
-.select2-container--default
-  .select2-selection--single
-  .select2-selection__rendered {
+.select2-container--default .select2-selection--single .select2-selection__rendered {
   color: #ffffff;
   line-height: 1.2rem;
 }
@@ -181,15 +208,11 @@ li > ul:not([cds-list]) {
   color: #000000;
 }
 
-.select2-container--default
-  .select2-search--dropdown
-  .select2-search__field:focus {
+.select2-container--default .select2-search--dropdown .select2-search__field:focus {
   outline: 0;
 }
 
-.select2-container--default
-  .select2-selection--single
-  .select2-selection__clear {
+.select2-container--default .select2-selection--single .select2-selection__clear {
   color: #ffffff;
 }
 
@@ -374,7 +397,7 @@ select option {
   font-weight: normal;
   background: #494b69;
   color: #e3e3e3;
-} 
+}
 
 form hr {
   margin-top: 0;
@@ -405,7 +428,7 @@ hr {
   position: relative;
 }
 
-.btn-file .btn-file-image > .preview-image {
+.btn-file .btn-file-image>.preview-image {
   width: 100%;
   height: 100%;
   position: absolute;
@@ -430,7 +453,7 @@ hr {
   color: #e3e3e3;
 }
 
-.btn-file > input[type="file"] {
+.btn-file>input[type="file"] {
   position: absolute;
   top: 0;
   right: 0;
@@ -471,36 +494,22 @@ hr {
   max-height: unset;
 }
 
-.form-control__date-picker
-  .clr-control-container
-  .clr-input-wrapper
-  .clr-input-group {
+.form-control__date-picker .clr-control-container .clr-input-wrapper .clr-input-group {
   width: 100%;
   display: flex;
   border-bottom: 0;
   height: unset;
 }
 
-.form-control__date-picker
-  .clr-control-container
-  .clr-input-wrapper
-  .clr-input-group:focus {
+.form-control__date-picker .clr-control-container .clr-input-wrapper .clr-input-group:focus {
   border-bottom: 0;
 }
 
-.form-control__date-picker
-  .clr-control-container
-  .clr-input-wrapper
-  .clr-input-group
-  .clr-input {
+.form-control__date-picker .clr-control-container .clr-input-wrapper .clr-input-group .clr-input {
   max-height: unset;
 }
 
-.form-control__date-picker
-  .clr-control-container
-  .clr-input-wrapper
-  .clr-input-group
-  .clr-input-group-icon-action:focus {
+.form-control__date-picker .clr-control-container .clr-input-wrapper .clr-input-group .clr-input-group-icon-action:focus {
   outline: none;
 }
 
@@ -514,35 +523,24 @@ hr {
   border-radius: 0 !important;
 }
 
-.form-control__multi-select
-  .multiselect-dropdown
-  .dropdown-btn
-  .dropdown-multiselect__caret {
+.form-control__multi-select .multiselect-dropdown .dropdown-btn .dropdown-multiselect__caret {
   width: 30px !important;
   height: 100% !important;
-  background: transparent url(./assets/imgs/arrow-up-select.png) no-repeat 100%
-    50%;
+  background: transparent url(./assets/imgs/arrow-up-select.png) no-repeat 100% 50%;
 }
 
-.form-control__multi-select
-  .multiselect-dropdown
-  .dropdown-btn
-  .dropdown-multiselect__caret:before {
+.form-control__multi-select .multiselect-dropdown .dropdown-btn .dropdown-multiselect__caret:before {
   border: none !important;
 }
 
-.form-control__multi-select
-  .multiselect-dropdown
-  .dropdown-btn:has(.dropdown-multiselect--active)
-  .dropdown-multiselect--active
-  .dropdown-multiselect__caret {
+.form-control__multi-select .multiselect-dropdown .dropdown-btn:has(.dropdown-multiselect--active) .dropdown-multiselect--active .dropdown-multiselect__caret {
   transform: rotateZ(180deg) !important;
 }
 
 .gridster-item {
-  border: 1px solid rgba(0,0,0,0.1);
+  border: 1px solid rgba(0, 0, 0, 0.1);
   border-radius: 4px;
-  box-shadow: 0 0 2px rgba(0,0,0,0.1);
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.1);
   box-sizing: border-box;
   transform: translateZ(0);
   backface-visibility: hidden;

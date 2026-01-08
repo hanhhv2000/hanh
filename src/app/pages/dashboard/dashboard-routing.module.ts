@@ -7,7 +7,7 @@ import { DisplayCamComponent } from './display-cam/display-cam.component';
 const routes: Routes = [
   {
     path: '',
-    component: DashboardComponent,          // 📌 đây là layout (header + menu)
+    component: DashboardComponent,          
     canActivate: [routeGuard],
     data: { link: 'dashboard' },
 

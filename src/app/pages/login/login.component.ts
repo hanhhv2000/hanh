@@ -32,27 +32,27 @@ export class LoginComponent implements AfterViewInit, OnInit {
   // @ViewChild('txtResetOtp') reset_otpInputElement: ElementRef;
   @ViewChild('dieukhoanApp') dieukhoanApp!: DieukhoanComponent;
   reset_otp = ''
-  appTitle: string ='';
-  customerName: string='';
-  username: string='';
-  password: string='';
-  rememberMe: boolean = true;
-  otp: string='';
+  appTitle: string = '';
+  customerName: string = '';
+  username: string = '';
+  password: string = '';
+  rememberMe: boolean = false;
+  otp: string = '';
   showOtp: boolean = false;
   showResetPass: boolean = false;
   showResetPassOTP: boolean = false;
   spinnerVisible: boolean = false;
   loginCounter: number = 0;
-  counter: number =0;
-  intervalTimer:any;
-  ontervalTimer:any;
+  counter: number = 0;
+  intervalTimer: any;
+  ontervalTimer: any;
   btnLogin: boolean = false;
-  timeLeft: number=0;
+  timeLeft: number = 0;
   time = true;
   startTimeLogin: any;
   ErrorShowNote: boolean = false;
   subscription: Subscription[] = [];
-  title: string='';
+  title: string = '';
 
   constructor(
     private router: Router,
@@ -72,7 +72,7 @@ export class LoginComponent implements AfterViewInit, OnInit {
   ngOnInit(): void {
     console.log('Login component init');
     if (this.auth.userInfo) {
-         this.router.navigate(['dashboard/display-cam']);
+      this.router.navigate(['dashboard/display-cam']);
     } else {
       this.appTitle = this.appConfig.appTitle;
       this.customerName = this.appConfig.customerName;
@@ -142,12 +142,12 @@ export class LoginComponent implements AfterViewInit, OnInit {
     }
   }
 
- 
+
   setLoginCounter() {
     this.loginCounter += 1;
     let Counter = {}
     const tam = (this.appConfig.isPersistentData ? localStorage : sessionStorage).getItem(CACHE_LOGIN_COUNTER);
-    const sTime = tam? JSON.parse(tam):null;
+    const sTime = tam ? JSON.parse(tam) : null;
     if (sTime != null) {
       Counter = {
         startTime: this.startTimeLogin.toString(),
@@ -200,10 +200,9 @@ export class LoginComponent implements AfterViewInit, OnInit {
       }
     }, 1000);
   }
- 
-   public showResetPasswordPane() {
-    this.showResetPass = true;
 
+  public showResetPasswordPane() {
+    this.showResetPass = true;
     setTimeout(() => {
       this.usernameInputElement.nativeElement.focus();
     }, 0);
@@ -261,16 +260,24 @@ export class LoginComponent implements AfterViewInit, OnInit {
     this.dieukhoanApp.open(tam);
   }
   async chkUserData() {
+    if (!this.auth.userInfo?.rememberMe) {
+      const t = this.auth.userInfo?.userId || '';
+      this.checkDieukhoan(t).then(r => {
+        if (!r)
+          this.onShowDieuKhoan();
+        else
+          this.router.navigate(['dashboard/display-cam']);
+      });
 
-    if (this.auth.userInfo?.userData.acceptCutomer) {
-      this.router.navigate(['dashboard/display-cam']);
-    } else {
-      this.onShowDieuKhoan();
+
     }
+    else
+      this.router.navigate(['dashboard/display-cam']);
+
   }
   async updateUserInfo() {
-    if (this.auth?.userInfo?.userData) {
-      this.auth.userInfo.userData['acceptCutomer'] = true;
+    if (this.auth?.userInfo?.rememberMe == false) {
+      this.auth.userInfo.rememberMe = true;
       this.auth.updateUserInfoInCache(this.auth.userInfo, this.auth.userRoles);
     }
     this.ser.showSuccess('Khách hàng đã đồng ý với các điều khoản!');
@@ -282,15 +289,38 @@ export class LoginComponent implements AfterViewInit, OnInit {
     this.showResetPassOTP = false;
     this.showResetPass = false;
   }
-  onOK(e:any) {
-    console.log('e',e)
-     if (e) {
-      this.updateUserInfo();
-      this.router.navigate(['dashboard/display-cam']);
+  onOK(e: any) {
+    if (e) {
+      this.processDieukhoan(true);
     }
-    else {
-      this.router.navigate(['/login']);
+  }
+  async checkDieukhoan(userId: string): Promise<boolean> {
+    try {
+      const res = await this.api.checkDieukhoandichvu(userId);
+      if (res?.data?.is_accept) {
+        return true;
+      } else {
+        return false;
+      }
     }
+    catch (er: any) {
+      this.ser.showError('Lỗi: ' + (er?.message || er));
+      return false;
+    }
+  }
+  async processDieukhoan(dieukhoan: boolean) {
+    try {
+      const res = await this.api.Dieukhoandichvu(dieukhoan);
+      if (res?.data?.is_accept) {
+        this.updateUserInfo();
+        this.router.navigate(['dashboard/display-cam']);
+      } else {
+        this.router.navigate(['/login']);
+      }
+    }
+    catch (er: any) {
+      this.ser.showError('Lỗi: ' + (er?.message || er));
 
+    }
   }
 }

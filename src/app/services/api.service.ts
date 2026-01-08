@@ -59,6 +59,9 @@ export class ApiService {
   get HOST_API_VMS(): string {
     return this.HOST_PORT + "/vms/api";
   }
+  get HOST_API_ACCOUNT(): string {
+    return this.HOST_PORT + "/account/api";
+  }
 
 
   // ====================================================================
@@ -71,6 +74,8 @@ export class ApiService {
   private Urls_login_aicam = {
     getLogin: this.HOST_ACCOUNT_AUTH + '/login',
     getLogout: this.HOST_ACCOUNT_AUTH + '/logout',
+    getDieukhoan: this.HOST_API_ACCOUNT + '/account/accept-terms',
+    checkDieukhoan: this.HOST_API_ACCOUNT + '/account/{1}',
   };
   private cameraUrls_aicam = {
     commonTree: this.HOST_API_ADMIN + '/camera/getTree?show_demo=true&group=0,2',
@@ -95,8 +100,6 @@ export class ApiService {
     return result;
   }
 
-
-
   public async logout_aicam(id: string, ip: string = '') {
     let data = {
       _id: id,
@@ -106,6 +109,23 @@ export class ApiService {
     return result;
   }
 
+  public async Dieukhoandichvu(dk:boolean) {
+    let data = JSON.stringify({
+            isAccept: dk
+        })
+        console.log('result',data,this.Urls_login_aicam.getDieukhoan);
+    const result = await this.post(this.Urls_login_aicam.getDieukhoan, data);
+    console.log('result****',result,);
+    return result;
+  }
+  public async checkDieukhoandichvu(userId:string) {
+    // console.log()
+    const url = this.generateUrlWithParams(this.Urls_login_aicam.checkDieukhoan, userId);
+     console.log('url',url,userId)
+    const result = await this.get(url);
+    console.log('result++++',result);
+    return result;
+  }
 
 
 
@@ -211,7 +231,7 @@ export class ApiService {
    * @param needToken {boolean} Send bearer token along with the request? Default: true
    * @returns Response body.
    */
-  private async post<T = any>(url: string, data: any, token: string = ''): Promise<T> {
+  private async post<T = any>(url: string, data: any, token?: string): Promise<T> {
     try {
       const res = await this.axiosCaller.post<T>(url, data, this.getBearerHeader(token));
       return res.data;
@@ -224,7 +244,7 @@ export class ApiService {
       } else {
         console.error('API error:', error);
       }
-      throw error; // ném lỗi lên để bên ngoài handle nếu cần
+      throw error; 
     }
   }
 
@@ -236,7 +256,7 @@ export class ApiService {
   private async put<T = any>(url: string, data: any): Promise<T> {
     try {
       const res = await this.axiosCaller.put<T>(url, data, this.getBearerHeader());
-      return res.data; // chỉ trả data
+      return res.data; 
     } catch (error: any) {
       const status = error?.response?.status;
       if (status === 403) {
@@ -246,7 +266,7 @@ export class ApiService {
       } else {
         console.error('API error:', error);
       }
-      throw error; // ném lỗi lên để bên ngoài handle nếu cần
+      throw error; 
     }
   }
 
@@ -262,7 +282,7 @@ export class ApiService {
 
     try {
       const res = await this.axiosCaller.delete<T>(url, this.getBearerHeader());
-      return res.data; // ✅ chỉ trả data
+      return res.data; 
     } catch (error: any) {
       const status = error?.response?.status;
       if (status === 403) {

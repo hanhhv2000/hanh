@@ -30,3 +30,9 @@ span>cds-icon {
 .clr-modal{
     width:500px !important;
 }
+.close {
+  opacity: 1.5;
+}
+.close:hover {
+  opacity: 0.75;
+}

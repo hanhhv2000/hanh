@@ -3,12 +3,11 @@ import { ShareDataService } from '../../services/share-data.service';
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { spiner_sig } from '../../services/share-data';
-import { HeaderComponent } from '../../utilities/header/header.component';
+// import { HeaderComponent } from '../../utilities/header/header.component';
 
 @Component({
   selector: 'app-dashboard',
   standalone: false,
-  // imports: [],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
   
@@ -17,7 +16,6 @@ export class DashboardComponent {
  subscription: Subscription[]=[];
   sideBarOpen = false;
   downloadingFile: boolean = true;
-  // khoa: any = [];
   sig: spiner_sig= {signal:false};
 
   constructor(private ser: ShareDataService, private router: Router) {
@@ -60,10 +58,6 @@ export class DashboardComponent {
     // this.dashboard.splice(this.dashboard.indexOf(item), 1);
   }
 
-  // handleResults(searchObj) {
-  //   this.data = searchObj;
-  //   console.log(this.data);
-  // }
   onActivate(componentRef:any) {
     //   console.log(componentRef);
   }

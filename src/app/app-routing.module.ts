@@ -24,7 +24,7 @@ const routes: Routes = [
   { path: '**', redirectTo: 'home' },
 ];
 const config: ExtraOptions = {
-  useHash: false,
+  useHash: true,
   initialNavigation: 'disabled'
 };
 @NgModule({

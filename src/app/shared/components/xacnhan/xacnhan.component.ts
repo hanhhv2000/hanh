@@ -24,7 +24,7 @@ export class XacnhanComponent implements OnInit {
   open(ev: any) {
     this.list = ev;
     this.deleteConfirm = true;
-    this.modalContent = 'Chắc chắn xóa/huỷ ' + this.list.Name + ' ?'
+    this.modalContent = 'Chắc chắn xóa (huỷ) ' + this.list.Name + ' ?'
   }
   confirmDelete() {
     this.XacNhanXoa.emit(this.list);

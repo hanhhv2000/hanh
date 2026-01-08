@@ -22,8 +22,8 @@
 #contain {
   position: relative;
   z-index: 1;
- 
-      margin-top: -20px;
+
+  margin-top: -20px;
 }
 
 .spinner {
@@ -50,6 +50,8 @@ router-outlet {
 app-sidebar-nav {
   background-color: #1e1e2f;
 }
-app-header{
+
+app-header {
   background-color: #1e1e2f;
+  margin-top: 20px !important;
 }

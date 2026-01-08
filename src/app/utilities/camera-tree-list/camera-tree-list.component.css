@@ -310,9 +310,9 @@ select.clr-select {
   background-color: transparent !important;
 }
 
-.clr-icon-title {
+/* .clr-icon-title {
   color: red;
-}
+} */
 
 div.dropdown-menu {
   /* font-size: 10px; */
@@ -350,7 +350,7 @@ display: flex;
 }
 
 /* Tree node text */
-/* clr-tree-node {
+clr-tree-node { 
   color: #cfd3dc;
   font-size: 13px;
 }
@@ -367,9 +367,9 @@ clr-tree-node.active {
 }
 
 /* Folder (area) */
-clr-tree-node clr-icon[shape="folder"],
-clr-tree-node clr-icon[shape="folder-open"] {
-  color: #f0ad4e; /* vàng */
+clr-tree-node cds-icon[shape="folder"],
+clr-tree-node cds-icon[shape="folder-open"] {
+  --color: #f0ad4e; /* vàng */
 } 
 
 /* Camera item */
@@ -410,4 +410,23 @@ clr-tree {
   font-family: 'Inter', 'Roboto', sans-serif;
   font-size: 13px;
   font-weight: 400;
+}
+cds-icon.icon-online {
+  --cds-icon-color: var(--cds-alias-status-success);
+}
+
+cds-icon.icon-streaming {
+  --cds-icon-color: var(--cds-alias-status-info);
+}
+
+cds-icon.icon-warning {
+  --cds-icon-color: var(--cds-alias-status-warning);
+}
+
+cds-icon.icon-offline {
+  --cds-icon-color: var(--cds-alias-status-danger);
+}
+
+cds-icon.icon-disabled {
+  --cds-icon-color: var(--cds-alias-status-neutral);
 }

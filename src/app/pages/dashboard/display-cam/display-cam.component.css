@@ -9,23 +9,23 @@ gridster {
 }
 
 .gridster-item {
-  border: 1px solid rgba(0, 0, 0, 0.1); /* viền nhẹ nhàng */
-  border-radius: 4px;                    /* bo góc mềm mại */
-  box-shadow: 0 0 3px rgba(0,0,0,0.05);  /* shadow nhẹ, cảm giác “nổi” */
+  border: 1px solid rgba(0, 0, 0, 0.1); 
+  border-radius: 4px;                    
+  box-shadow: 0 0 3px rgba(0,0,0,0.05);  
   box-sizing: border-box;
-  transition: all 0.2s ease-in-out;      /* mượt khi resize/move */
-  transform: translateZ(0);              /* bật GPU rendering */
-  backface-visibility: hidden;           /* giảm răng cưa khi drag/resize */
-  background-color: #fff;                /* màu nền slot */
+  transition: all 0.2s ease-in-out;     
+  transform: translateZ(0);             
+  backface-visibility: hidden;           
+  background-color: #fff;               
 }
 
-/* Hiệu ứng hover nhẹ */
+
 .gridster-item:hover {
   border-color: rgba(0,0,0,0.2);
   box-shadow: 0 0 5px rgba(0,0,0,0.1);
 }
 
-/* Khi drag/resize */
+
 .gridster-item.dragging,
 .gridster-item.resizing {
   border-color: rgba(0,0,0,0.25);
@@ -40,34 +40,24 @@ gridster {
   --main-color: #E40A5D;
   --button-text-color: #f1f1f1;
   --button-box-shadow: 0 0 4px rgba(0, 0, 0, .14), 0 4px 8px rgba(0, 0, 0, .28);
-  /* // labels colors */
   --label-text-color: rgba(255, 255, 255, 0.8);
-  /* // labels background */
-  --label-background-color: rgba(0, 0, 0, .4);
+   --label-background-color: rgba(0, 0, 0, .4);
   /* EFFECTS ---------------------------*/
 
-  /* // which effects must be made available in the css */
+
   --effects-zoomin: true;
   --effects-slidein: true;
   --effects-fountain: true;
   --main-button-size: 56px;
   --child_button_size: 56px;
   --border-distance: 45px;
-  /* // font-size for the icons */
   --icons-font-size: 18px;
-  /* // font-size for labels */
   --labels-font-size: 14px;
-  /* // font-weight for labels */
   --labels-font-weight: normal;
-  /* // top & bottom padding for the labels */
-  --labels-padding-vertical: 4px;
-  /* // left & right padding for the labels */
-  --labels-padding-horizontal: 10px;
-  /* // space between buttons */
-  --button-space: 70px;
-  /* // space between button and label */
-  --button-label-space: 70px;
-
+   --labels-padding-vertical: 4px;
+   --labels-padding-horizontal: 10px;
+   --button-space: 70px;
+   --button-label-space: 70px;
 }
 
 .mfb-component {
@@ -76,17 +66,9 @@ gridster {
   position: fixed;
   white-space: nowrap;
   z-index: 30;
-  /* // this padding is really needed  only if the element is an <ul>
-  // otherwise it can probably be ditched. */
   padding-left: 0;
   list-style: none;
-
-  /* // make sure that everything inside this component
-  // inherits the same box-sizing */
-  /* * , *:before, *:after {
-    box-sizing: inherit;
-  } */
-}
+ }
 
 .btn {
   min-width: 1rem;

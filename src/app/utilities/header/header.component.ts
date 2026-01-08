@@ -17,6 +17,7 @@ import { GeneralService } from '../../services/general.service';
 // import { XacnhanComponent } from 'app/shared/components/xacnhan/xacnhan.component';
 // import { forEach } from 'lodash';
 //declare var loadSFdata: Function;
+
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
@@ -29,7 +30,7 @@ export class HeaderComponent implements OnInit {
   @ViewChild('dkApp') dkApp!: DieukhoanComponent;
   // @ViewChild(DieukhoanComponent)dieukhoan!: DieukhoanComponent;
   // @ViewChild(DieukhoankhachhangComponent)dieukhoan!: DieukhoankhachhangComponent;
-  username: string='';
+  username: string ='';
   attShape: any;
   attTitle: any;
   titleOption: string = " Chức năng ";
@@ -50,7 +51,7 @@ export class HeaderComponent implements OnInit {
   ) { }
 
   ngOnInit() {
- 
+    this.username = this.auth.userInfo?.username ||'';
     this.subscription.push(this.ser.subscribe('onToggleResize', d => {
       if (!d) {
         this.ontoggleResize();
