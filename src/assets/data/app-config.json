@@ -5,7 +5,7 @@
   "enableRestartHlsOnScheduler": false,
   "appTitle": "iVMS",
   "customerName": "VNPT-AI",
-  "primaryColor": "#FF6347",
+  "primaryColor": "#00e6e6",
   "isProd": true,
   "isApp": true,
   "coreVer": 2,

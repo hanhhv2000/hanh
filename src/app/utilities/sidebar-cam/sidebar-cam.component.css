@@ -1,15 +1,3 @@
-/* .list {
-    margin: 0px;
-    width: 100% !important;
-    overflow-x: hidden;
-    overflow-y: hidden;
-}
-
-ul {
-    margin-left: 0px;
-    margin: 5px 0px 5px 0px;
-    padding-left: 10px;
-} */
 
 :host ::ng-deep .clr-treenode-children .clr-treenode-content:hover .status-wrapper {
     visibility: visible;
@@ -151,4 +139,24 @@ span {
 }
 .pointer {
   cursor: pointer;
+}
+clr-tree {
+    .clr-treenode-link {
+        min-height: auto !important;
+        vertical-align: middle;
+        color: #cccccc;
+    }
+    --clr-tree-node-content-text-only-color: #cccccc;
+    --clr-tree-node-caret-color:#cccccc;
+    --clr-tree-node-caret-hover-color: #9e9898;
+}
+
+.clr-treenode-link:hover {
+    cursor: default;
+    color: transparent;
+}
+
+.background-highlight {
+    background: #737373;
+     border: 0px;
 }

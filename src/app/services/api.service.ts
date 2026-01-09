@@ -83,11 +83,81 @@ export class ApiService {
     getAll: this.HOST_API_ADMIN + '/camera/all?limit=1001',
     getStatus: '/cameras/status',
   };
- 
+ private presetUrls_aicam = {
+    getPresetFromUserId: this.HOST_API_ADMIN + '/presets',
+    getAllPreset: this.HOST_API_ADMIN + '/presets',
+    commonById: this.HOST_API_ADMIN + '/preset',
+    addPreset: this.HOST_API_ADMIN + "/preset/add",
+    deletePreset: this.HOST_API_ADMIN + "/preset/delete",
+    updatePreset: this.HOST_API_ADMIN + "/preset/update",
+  };
  
 
   // =================================================================================
+public async getAllPreset(page: number, limit: number) {
+    const query = {
+      page: page,
+      limit: limit,
+    };
+    //  const url = this.generateUrlWithParams(this.videoUrls_aicam.commonByParam, query);
+    const result = await this.get(this.presetUrls_aicam.getAllPreset, query);
+    console.log('result', result);
+    return result.data;
+  }
 
+  public async getPresetFromUserId(userId:string) {
+    const query = {
+      userId:userId
+     };
+    
+    const result = await this.get(this.presetUrls_aicam.getPresetFromUserId, query);
+    // console.log('result', result);
+    return result.data;
+  }
+
+public async createPreset(
+    presetName: string,
+    dashboard: Array<any>,
+    playerConfig: Array<any>,
+    mCols: number,
+    mRows: number,
+  ) {
+    const data = {
+      presetName,
+    dashboard,
+      playerConfig,
+      mCols,
+      mRows,
+     };
+    const result = await this.post(this.presetUrls_aicam.addPreset, data);
+     return result.data;
+  }
+  public async deletePreset(id: string) {
+    const query = {
+     _id :id
+     };
+     const result = await this.delete(this.presetUrls_aicam.deletePreset, query);
+    return result.data;
+  }
+public async updatePreset(
+    id: string,
+    presetName: string,
+    dashboard: Array<any>,
+    playerConfig: Array<any>,
+    mCols: number,
+    mRows: number,
+  ) {
+    const data = {
+      presetName,
+      dashboard,
+      playerConfig,
+      mCols,
+      mRows,
+    };
+        const url = this.generateUrlWithParams(this.presetUrls_aicam.updatePreset, '');
+     const result = await this.post(url + '?_id=' + id, data);
+    return result.data;
+  }
 
   // ---------------------------------------- AUTH_AICAM APIS ----------------------------------------
 
@@ -145,6 +215,7 @@ export class ApiService {
     //   tree: asTree ? 1 : undefined,
     // };
         let result = await this.get(this.cameraUrls_aicam.getAll, '');
+        console.log('result',result)
       return result;
   }
 

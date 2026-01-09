@@ -25,15 +25,15 @@ export class change_icon {
     sigchangeicon: boolean=false;
 }
 export class share_layoutConfigCam {
-    cols: number =0;
-    rows: number=0;
+    cols?: number;
+    rows?: number;
     dashboard: Array<any>=[];
     playerConfig: Array<any>=[];
-    Name: string='';
-    Id: string='';
-    status: boolean=false;
-    codec: string='';
-    restream: string='';
+    Name?: string;
+    Id?: string;
+    status?: boolean;
+    codec?: string;
+    restream?: string;
     //complete: boolean;
 }
 export class userInformation {

@@ -122,7 +122,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     this.live();
     this.presets();
     this.refresh_btn();
-    this.subscription.push(this.ser.subscribe("transferTimer", msg => {
+    this.subscription.push(this.ser.subscribe("transferTimer", (msg:any) => {
       this.collapsed = msg
     }))
   }

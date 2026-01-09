@@ -1,2 +1,57 @@
+.signpost-content {
+    max-width: 10rem;
+    min-width: 2rem;
+    max-height: 9rem;
+    min-height: 3rem;
+    width: 8rem;
+    height: 9rem;
+    background-color: transparent !important;
+    color: whitesmoke;
+}
 
+label.clr-control-label {
+    font-size: 10px !important;
+    color: whitesmoke;
+}
 
+.btn {
+    outline: none;
+}
+
+.signpost-content-body {
+    font-size: 9px !important;
+    background: transparent;
+    color: white;
+    margin-top: 10px;
+    padding: .8em;
+}
+
+clr-radio-wrapper>input[type="radio"] {
+    font-size: 9px !important;
+}
+
+:host::ng-deep div .signpost-content-header {
+    bottom: 130px !important;
+}
+
+:host::ng-deep clr-radio-container {
+    margin-top: 0px !important;
+}
+
+:host::ng-deep div.signpost-content-body {
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+}
+
+:host::ng-deep h6 {
+    display: block;
+    font-size: 1em;
+    margin: 0;
+    /* margin-top: 0;
+    margin-bottom: 0.33em;
+    margin-left: 0;
+    margin-right: 0; */
+    font-weight: bold;
+    color: #fdb564;
+    /* text-decoration-line: underline; */
+}

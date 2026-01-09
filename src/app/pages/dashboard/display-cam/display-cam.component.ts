@@ -216,7 +216,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
 
   }
   ReceiveData() {
-    this.subscription.push(this.ser.subscribe('Layout', msg => {
+    this.subscription.push(this.ser.subscribe('Layout', (msg:any) => {
       this.sharedData = msg;
       if (this.interval) {
         // this.toast.info('Đang chạy tuần tự, để thực hiện việc này vui lòng tắt chạy tuần tự !', 'Thông báo', {

@@ -74,19 +74,19 @@
   </clr-tree> -->
     <clr-tree-node *ngFor="let directory of rootDirectory" [(clrExpanded)]="directory.expanded"
       (clrExpandedChange)="nodeExpandedChange_($event, directory)">
-      <clr-icon [attr.shape]="directory.icon" class="is-solid is-warning"></clr-icon>
+      <cds-icon [attr.shape]="directory.icon" solid status="warning"></cds-icon>
       {{directory.name}}
       <clr-tree-node *ngFor="let sub of directory.files" [(clrExpanded)]="sub.expanded"
          (clrExpandedChange)="nodeExpandedChange_($event, sub)">
-        <clr-icon [attr.shape]="sub.icon==='folder'?(sub.expanded?'folder-open':'folder'):sub.icon"
-          [ngClass]="{'is-solid is-warning':sub.icon==='folder'|| sub.icon==='folder-open'}"></clr-icon>
+        <cds-icon [attr.shape]="sub.icon==='folder'?(sub.expanded?'folder-open':'folder'):sub.icon"
+          solid status="success"></cds-icon>
         <span [ngClass]="{'pointer': sub.icon !== 'folder'}" (click)="sub.icon !== 'folder' && openFilePreset(directory,sub)">
           {{sub.name}}
         </span>
            <clr-tree-node *ngFor="let file of sub.files; let idx = index"
           (dblclick)="LayoutToCam(file.Id, file.Name, $event)" (mouseover)="ListOnHover(idx,file.Id)"
           (mouseout)="ListOutHover(idx,file.Id)">
-          <cds-icon shape="grid-view" solid status="info"></cds-icon>
+          <cds-icon shape="vmwAppIcon" solid status="info"></cds-icon>
           <div class="camera-name">{{file.Name}}</div>
           <div class="status-wrapper">
             <div class="more-button">

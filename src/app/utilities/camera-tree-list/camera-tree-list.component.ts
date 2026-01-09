@@ -216,13 +216,13 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
 
   ngAfterViewInit() {
     // this.spinnerVisible = true;
-    this.subscription.push(this.ser.subscribe('statusT', d => {
+    this.subscription.push(this.ser.subscribe('statusT', (d:any) => {
       this.isOn = d;
     }))
     this.subscription.push(this.ser.subscribe('playersStatus', d => {
       this.cameraOnboard = d;
     }));
-    this.subscription.push(this.ser.subscribe('getLayoutCamera', d => {
+    this.subscription.push(this.ser.subscribe('getLayoutCamera', (d:any) => {
       // console.log(d);
       this.arrListCam = [];
       d = d.filter((item: any) => item.text !== '---Tất cả---')

@@ -13,7 +13,9 @@ interface MessageInfor {
   type: string;
   dataload: any;
 }
-type MessageCallback = (payload: any) => void;
+// type MessageCallback = (payload: any) => void;
+export type MessageCallback<T = any> = (data: T) => void;
+
 @Injectable({
   providedIn: 'root'
 })
@@ -88,10 +90,10 @@ export class ShareDataService {
   transferData(type: string, dataload: any = null) {
     this.handlerInfor.next({ type, dataload });
   }
-  subscribe(type: string, callback: MessageCallback): Subscription {
+  subscribe<T>(type: string, callback: MessageCallback<T>): Subscription {
     return this.handlerInfor
       .pipe(filter(message => message.type === type))
-      .pipe(map(message => message.dataload))
+      .pipe(map(message => message.dataload as T))
       .subscribe(callback);
   }
   private detailSource = new BehaviorSubject<share_layoutConfigCam>(this.layoutConfigCam);
@@ -103,7 +105,7 @@ export class ShareDataService {
   currenttinhieu = this.detailTinhieu.asObservable();
   currentPreset = this.detailPreset.asObservable();
 
-  currentPlayingPreset = null;
+  currentPlayingPreset:any = null;
   //currentDetail = new Subject();
   constructor(private toast: ToastrService, private router: Router, private globalConfig: AppConfigService) { }
 

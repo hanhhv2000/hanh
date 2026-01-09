@@ -3,6 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { DashboardComponent } from './dashboard.component';
 import { routeGuard } from '../../services/route-guard.service';
 import { DisplayCamComponent } from './display-cam/display-cam.component';
+import { PresetsComponent } from './presets/presets.component';
 
 const routes: Routes = [
   {
@@ -22,6 +23,12 @@ const routes: Routes = [
         component: DisplayCamComponent,
         canActivate: [routeGuard],
         data: { link: 'display-cam' }
+      },
+      {
+        canActivate: [routeGuard],
+        path: 'presets',
+        data: { link: 'presets' },
+        component: PresetsComponent,
       },
     ]
   

@@ -8,10 +8,11 @@ import { SharedModule } from '../../shared/shared.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { GridsterModule } from 'angular-gridster2';
 import { ClarityModule, ClrFormsModule } from '@clr/angular';
+import { PresetsComponent } from './presets/presets.component';
 
 
 @NgModule({
-  declarations: [DashboardComponent,DisplayCamComponent],
+  declarations: [DashboardComponent,DisplayCamComponent,PresetsComponent],
   imports: [
     CommonModule,
     DashboardRoutingModule,
@@ -23,7 +24,7 @@ import { ClarityModule, ClrFormsModule } from '@clr/angular';
     ReactiveFormsModule,
     ClrFormsModule,
       ],
-  exports:[DashboardComponent,DisplayCamComponent],
+  exports:[DashboardComponent,DisplayCamComponent,PresetsComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   
 })
