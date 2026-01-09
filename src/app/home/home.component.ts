@@ -1,8 +1,8 @@
 import { Component, OnInit } from "@angular/core";
 import { Router } from "@angular/router";
-import { GeneralService } from "src/app/services/general.service";
 import { AppConfigService } from "../services/app-config.service";
 import { AuthService } from "../services/auth.service";
+// import { GeneralService } from "../services/general.service";
 
 @Component({
   selector: "app-home",
@@ -13,7 +13,7 @@ export class HomeComponent implements OnInit {
   constructor(
     private authen: AuthService,
     private router: Router,
-    private generalService: GeneralService,
+    // private generalService: GeneralService,
     private globalConfig: AppConfigService
   ) {}
 

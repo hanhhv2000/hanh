@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import jwt_decode from 'jwt-decode';
-import * as dayjs from 'dayjs';
+import dayjs from 'dayjs';
 import { IUserInfo } from '../interfaces/user-info';
 import { AppConfigService } from './app-config.service';
 //import { IrolePermissionInfo } from '../interfaces/rolepermission-info';
@@ -12,14 +12,20 @@ const CACHE_ITEM_ROLEPERMISSION = 'userRoles';
   providedIn: 'root'
 })
 export class AuthService {
-  userInfo: IUserInfo = null;
-  tokenToLogout: string = null;
-  userToLogout: string = null;
+  userInfo: IUserInfo | null = null;
+  tokenToLogout: string = '';
+  userToLogout: string = '';
   userRoles: any = [];
-  HOST_PORT = this.globalConfig.apiEndPoint;
-
   constructor(private globalConfig: AppConfigService) {
+    // console.log('AuthService constructor');
     this.loadUserSessionFromCache();
+    //   console.log('AuthService constructor - before');
+    // try {
+    //   this.loadUserSessionFromCache();
+    //   console.log('AuthService constructor - after');
+    // } catch (e) {
+    //   console.error('ERROR calling loadUserSessionFromCache', e);
+    // }
   }
 
   /**
@@ -28,37 +34,42 @@ export class AuthService {
    */
 
   public saveUserSessionToCache(data: any, rememberMe: boolean) {
-
+    
     const { token, refreshToken, user } = data;
+    if (!token || !user?._id) {
+      throw new Error('Invalid login data');
+    }
+
     const decoded: any = jwt_decode(token);
 
     this.userInfo = {
       userId: user._id,
+      email: user.account_email,
       username: user.account_name,
       fullName: user.full_name,
-      email: user.account_email,
       department: user.account_department,
       customerName: user.customer_name,
+      name: user.full_name || user.account_name,
+      token,
+      refreshToken, // ✅ FIX
+      tokenExp: decoded.exp,
+
       isAdmin: user.isAdmin,
       isSuperAdmin: user.isSuperAdmin,
       cameraIds: user.camera_id_arr,
       unit: user.unit,
-      token,
-      refreshToken,
-      tokenExp: decoded.exp,
+
       rememberMe,
-      userData: {}
+      userData: user,
+      status: 'ACTIVE',
+      birthday: '',
     };
-    this.setCache();
+
+    this.setCache(rememberMe); // ✅ FIX
   }
   /**
    * @param newUserData {any} This is an object or array, NOT STRING
    */
-  public replaceUserDataInCache(newUserData: any) {
-    this.userInfo.userData = newUserData;
-    this.setCache();
-  }
-
   /**
    * @param newUserInfo {IUserInfo} All user infos get from DB:
    *
@@ -66,60 +77,90 @@ export class AuthService {
    */
 
   public updateUserInfoInCache(newUserInfo: IUserInfo, RolePerInfo: any) {
-    
+    console.log('newUserInfo', newUserInfo)
+    if (!this.userInfo) return;
     this.userInfo = {
-      userId: this.userInfo.userId,                // Giữ nguyên ID cũ
-      username: newUserInfo.username,          // Update tên đăng nhập
-      fullName: newUserInfo.fullName,             // Update tên hiển thị
-      email: newUserInfo.email,            // Update email
-      department: newUserInfo.department,  // Update phòng ban
-      customerName: newUserInfo.customerName,     // Update khách hàng
-      isAdmin: newUserInfo.isAdmin,
-      isSuperAdmin: newUserInfo.isSuperAdmin,
-      cameraIds: newUserInfo.cameraIds,
-      refreshToken: newUserInfo.refreshToken,
-      unit: newUserInfo.unit,
+      ...this.userInfo,
+      ...newUserInfo,
       token: this.userInfo.token,
-      tokenExp: this.userInfo.tokenExp,
-      rememberMe: this.userInfo.rememberMe,
-      userData:newUserInfo.userData
-
+      tokenExp: this.userInfo.tokenExp
     }
-    this.setCache();
-    
+    this.setCache(true);
   }
 
   public clearCache() {
-    this.userInfo = null;
+    this.userInfo =  null;
+    // {
+    //   userId: '',
+    //   email: '',
+    //   name: '',
+    //   birthday: '',
+    //   token: '',
+    //   tokenExp: 0,
+    //   userData: {},
+    //   status: '',
+    //   rememberMe: false,
+    //   username: '',
+    //   fullName: '',
+    //   department: '',
+    //   customerName: '',
+    //   isAdmin: false,
+    //   isSuperAdmin: false,
+    //   cameraIds: [],
+    //   unit: '',
+    //   refreshToken: ''
+    // };
     (this.globalConfig.isPersistentData ? localStorage : sessionStorage).removeItem(CACHE_ITEM_NAME);
     this.userRoles = null;
     (this.globalConfig.isPersistentData ? localStorage : sessionStorage).removeItem(CACHE_ITEM_ROLEPERMISSION);
   }
 
   public loadUserSessionFromCache() {
-    const cachedUserInfo = (this.globalConfig.isPersistentData ? localStorage : sessionStorage).getItem(CACHE_ITEM_NAME);
-    const cachedRolesInfo = (this.globalConfig.isPersistentData ? localStorage : sessionStorage).getItem(CACHE_ITEM_ROLEPERMISSION);
+    const cachedUserInfo = localStorage.getItem(CACHE_ITEM_NAME) ?? sessionStorage.getItem(CACHE_ITEM_NAME);
 
-    if (cachedUserInfo) {
-      try {
-        this.userInfo = JSON.parse(cachedUserInfo);
-        const tokenExp = this.userInfo.tokenExp || 0;
-        const tokenIsExpired = dayjs.unix(tokenExp).isBefore(dayjs());
-          if (tokenIsExpired) {
-          this.clearCache();
-        } else if (this.userInfo.rememberMe === false) {
-          this.tokenToLogout = this.userInfo.token;
-          this.userToLogout = this.userInfo.userId;
-          this.clearCache();
-        }
-      } catch {
-        this.clearCache();
-      }
+    if (!cachedUserInfo) {
+      this.userInfo = null;
+      return;
     }
+
+    try {
+      const parsed: IUserInfo = JSON.parse(cachedUserInfo);
+      if (!parsed.token || !parsed.tokenExp) {
+        this.clearCache();
+        return;
+      }
+      console.log('expired?', dayjs.unix(Number(this.userInfo?.tokenExp)).isBefore(dayjs())
+      );
+      if (dayjs.unix(Number(parsed.tokenExp)).isBefore(dayjs())) {
+        this.clearCache();
+        return;
+      }
+
+      this.userInfo = parsed;
+
+      // OK → restore session
+      this.userInfo = parsed;
+      // console.log('load cache raw:', cachedUserInfo);
+      // console.log('parsed:', this.userInfo);
+      // console.log('tokenExp:', this.userInfo?.tokenExp);
+
+      // console.log('rememberMe:', this.userInfo?.rememberMe);
+    } catch {
+      this.clearCache();
+    }
+
   }
 
-  private setCache() {
-    (this.globalConfig.isPersistentData ? localStorage : sessionStorage).setItem(CACHE_ITEM_NAME, JSON.stringify(this.userInfo));
-    (this.globalConfig.isPersistentData ? localStorage : sessionStorage).setItem(CACHE_ITEM_ROLEPERMISSION, JSON.stringify(this.userRoles));
+  private setCache(t: boolean) {
+    // (this.globalConfig.isPersistentData ? localStorage : sessionStorage).setItem(CACHE_ITEM_NAME, JSON.stringify(this.userInfo));
+    // (this.globalConfig.isPersistentData ? localStorage : sessionStorage).setItem(CACHE_ITEM_ROLEPERMISSION, JSON.stringify(this.userRoles));
+    if (!this.userInfo) return;
+
+    const storage = this.globalConfig.isPersistentData
+      ? localStorage
+      : sessionStorage;
+
+    storage.setItem(CACHE_ITEM_NAME, JSON.stringify(this.userInfo));
+    storage.setItem(CACHE_ITEM_ROLEPERMISSION, JSON.stringify(this.userRoles ?? []));
   }
 }

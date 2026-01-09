@@ -2,11 +2,12 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule, ExtraOptions } from '@angular/router';
 import { HomeComponent } from './home/home.component';
 import { LoginComponent } from './pages/login/login.component';
-import { PresetPopupComponent } from './pages/preset-popup/preset-popup.component';
-import { RouteGuardService } from './services/route-guard.service';
+// import { PresetPopupComponent } from './pages/preset-popup/preset-popup.component';
+import { routeGuard } from './services/route-guard.service';
 
 const routes: Routes = [
   {
+    canActivate: [routeGuard],
     path: 'home',
     component: HomeComponent,
   },
@@ -15,12 +16,7 @@ const routes: Routes = [
     component: LoginComponent,
   },
   {
-    canActivate: [RouteGuardService],
-    path: 'preset-popup',
-    component: PresetPopupComponent,
-  },
-  {
-    canActivate: [RouteGuardService],
+    canActivate: [routeGuard],
     path: 'dashboard',
     loadChildren: () => import('./pages/dashboard/dashboard.module').then(m => m.DashboardModule),
   },
@@ -28,7 +24,7 @@ const routes: Routes = [
   { path: '**', redirectTo: 'home' },
 ];
 const config: ExtraOptions = {
-  useHash: false,
+  useHash: true,
   initialNavigation: 'disabled'
 };
 @NgModule({

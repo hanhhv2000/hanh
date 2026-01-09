@@ -1,16 +1,23 @@
 import { Component, ElementRef, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { ShareDataService } from 'src/app/pages/share-data.service';
-import { ApiService } from 'src/app/services/api.service';
-import { AuthService } from 'src/app/services/auth.service';
-// import { XacnhanComponent } from '../modal/xacnhan/xacnhan.component';
-import { GeneralService } from 'app/services/general.service';
-// import { DieukhoankhachhangComponent } from 'app/shared/components/dieukhoankhachhang/dieukhoankhachhang.component';
-import { DieukhoanComponent } from 'app/shared/components/dieukhoan/dieukhoan.component';
-import { XacnhanComponent } from 'app/shared/components/xacnhan/xacnhan.component';
+import { XacnhanComponent } from '../../shared/components/xacnhan/xacnhan.component';
+import { DieukhoanComponent } from '../../shared/components/dieukhoan/dieukhoan.component';
+import { ApiService } from '../../services/api.service';
+import { AuthService } from '../../services/auth.service';
+import { ShareDataService } from '../../services/share-data.service';
+import { GeneralService } from '../../services/general.service';
+// import { ShareDataService } from 'src/app/pages/share-data.service';
+// import { ApiService } from 'src/app/services/api.service';
+// import { AuthService } from 'src/app/services/auth.service';
+// // import { XacnhanComponent } from '../modal/xacnhan/xacnhan.component';
+// import { GeneralService } from 'app/services/general.service';
+// // import { DieukhoankhachhangComponent } from 'app/shared/components/dieukhoankhachhang/dieukhoankhachhang.component';
+// import { DieukhoanComponent } from 'app/shared/components/dieukhoan/dieukhoan.component';
+// import { XacnhanComponent } from 'app/shared/components/xacnhan/xacnhan.component';
 // import { forEach } from 'lodash';
 //declare var loadSFdata: Function;
+
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
@@ -23,17 +30,17 @@ export class HeaderComponent implements OnInit {
   @ViewChild('dkApp') dkApp!: DieukhoanComponent;
   // @ViewChild(DieukhoanComponent)dieukhoan!: DieukhoanComponent;
   // @ViewChild(DieukhoankhachhangComponent)dieukhoan!: DieukhoankhachhangComponent;
-  username: string;
+  username: string ='';
   attShape: any;
   attTitle: any;
   titleOption: string = " Chức năng ";
   Open: boolean = false;
   clrCloseMenuOnItemClick: boolean = false;
-  resizeBtn_;
-  resizeBtn_Groups;
-  btnsize;
+  resizeBtn_:any;
+  resizeBtn_Groups:any;
+  btnsize:any;
   titleBtn: string = ' Phóng lớn ';
-  private subscription: Subscription;
+  private subscription: Subscription[] =[];
   constructor(
     private router: Router,
     private api: ApiService,
@@ -44,20 +51,17 @@ export class HeaderComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    this.username = this.auth.userInfo.username;
-    this.subscription = this.ser.subscribe('onToggleResize', d => {
+    this.username = this.auth.userInfo?.username ||'';
+    this.subscription.push(this.ser.subscribe('onToggleResize', d => {
       if (!d) {
         this.ontoggleResize();
       }
-    })
+    }))
     this.clrCloseMenuOnItemClick = true;
 
   }
-  // openDK() {
-  //   this.xacnhanApp.open('tam');
-  // }
-  onXacNhanHuy(e) {
-    console.log(e);
+  
+  onXacNhanHuy(e:any) {
     if (e) {
       const tam = { Name: e }
       this.xacnhanApp.open(tam);
@@ -66,7 +70,6 @@ export class HeaderComponent implements OnInit {
 
   ngAfterViewInit() {
     const currentUrl = this.router.url;
-    console.log('currentUrl', currentUrl)
     setTimeout(() => {
       this.attShape = document.getElementsByClassName('nav-icon-text')[0].children;
       if (currentUrl.includes('presets')) {
@@ -84,27 +87,23 @@ export class HeaderComponent implements OnInit {
     this.resizeBtn_Groups = this.resizeBtn_.getElementsByTagName('clr-dropdown')[0];
     this.resizeBtn_Groups.addEventListener('click', this.onClickOpen.bind(this));
   }
-  onClickOpen(e) {
+  onClickOpen(e:any) {
   }
 
   public async logMeOut() {
-    console.log('Logout clicked');
-    const id = this.auth.userInfo.userId;
+    const id = this.auth.userInfo?.userId ||'';
     try {
       const res = await this.api.logout_aicam(id);
       if (res.status == 'OK')
         this.ser.showSuccess('Logout thành công !');
-      // console.log('reslogout', res);
     } catch (err) {
-      // console.log(JSON.stringify(err));
     } finally {
       this.auth.clearCache();
       this.router.navigate(['login']);
     }
   }
   onResize(): void {
-    console.log('resized', this.attShape[0].getAttribute('shape'));
-    this.ser.transferData('onResize', 'true');
+      this.ser.transferData('onResize', 'true');
     if (this.attShape[0].getAttribute('shape') === 'shrink') {
       this.attShape[0].setAttribute('shape', 'resize');
       this.titleOption = " Phóng lớn ";
@@ -122,9 +121,9 @@ export class HeaderComponent implements OnInit {
     this.ser.transferData('onResize', 'true');
   }
   ngOnDestroy(): void {
-    if (this.subscription) {
-      this.subscription.unsubscribe();
-    }
+      if (this.subscription) {
+        this.subscription.forEach(subscription => { subscription.unsubscribe() });
+      }
   }
   onShowDieuKhoan() {
     let tua = 'Điều khoản khách hàng';
@@ -140,32 +139,11 @@ export class HeaderComponent implements OnInit {
     this.dkApp?.open(tam);
 
   }
-  onDeleteConfirm(e) {
-    console.log(e);
+  onDeleteConfirm(e:any) {
+    // console.log(e);
   }
 
-  async updateUserInfo() {
-    let res: any;
-    let user: string = this.auth.userInfo.userId;
-    let ten: string = this.auth.userInfo.name;
-    let sodt: string = this.auth.userInfo.phoneNumber;
-    let email: string = this.auth.userInfo.email;
-    let donvi: string = this.auth.userInfo.orgId;
-    let vaitro: any = [];//= this.auth.userRoles;
-    let ngaysinh: string = this.auth.userInfo.birthday;
-    let tinhtrang: string = this.auth.userInfo.status;
-    let userData: string = JSON.stringify({ 'acceptCutomer': false });
-    vaitro = [...new Set(this.auth.userRoles.map((c: any) => c.roleId).flat())];
-    console.log(user, ten, sodt, email, donvi, vaitro, ngaysinh, userData, tinhtrang);
-
-    try {
-      res = await this.api.createOrUpdateUser(user, ten, sodt, email, donvi, vaitro, ngaysinh, userData, tinhtrang);
-      console.log('Cập nhật bỏ điều khoản thành công')
-    }
-    catch (er) {
-      console.log('Cập nhật bỏ điều khoản thất bại')
-    }
-  }
+  
   play() {
     this.router.navigate(['/dashboard/display-cam']);
     this.attShape[0].setAttribute('shape', 'video-camera');

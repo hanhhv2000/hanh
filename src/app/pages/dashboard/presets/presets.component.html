@@ -1,6 +1,6 @@
 <gridster #grdCam [options]="options" (drop)="drop($event,this)" (dragover)="allow_Drop($event)">
     <app-spinner [visible]="spinnerVisible"></app-spinner>
-    <gridster-item [item]="item" *ngFor="let item of dashboard;let idx=index;" (mouseover)="ListOutHover(item.id)"
+    <gridster-item [item]="item" *ngFor="let item of dashboard;let idx=index;" (mouseover)="ListOutHover(item)"
         (dragover)="allowDrop($event,idx)">
         <app-ivmsplayer-videojs *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
             (fullScreen)="onfullScreen($event)">
@@ -10,12 +10,12 @@
                 <img src="assets/imgs/nen.jpg" alt="Girl in a jacket" style="height: 100%; width: 100%; border: none;">
             </div>
         </ng-template>
-        <clr-icon shape="window-close" *ngIf="playerConfig[idx] !== ''" (click)="rmClick(idx)" size="22" title="Đóng"
+        <cds-icon shape="window-close" solid *ngIf="playerConfig[idx] !== ''" (click)="rmClick(idx)" size="22" title="Đóng"
             style="background:transparent; --color: white ; position: absolute; top: 5px; right: 5px; z-index: 1000;cursor: pointer;">
-        </clr-icon>
-        <clr-icon shape="qr-code" *ngIf="playerConfig[idx] !== ''" (click)="genQrCode(idx)" size="22" title="Chia sẻ"
+        </cds-icon>
+        <!-- <clr-icon shape="qr-code" *ngIf="playerConfig[idx] !== ''" (click)="genQrCode(idx)" size="22" title="Chia sẻ"
             style="background:transparent; --color: white ; position: absolute; top: 30px; right: 5px; z-index: 1000;cursor: pointer;">
-        </clr-icon>
+        </clr-icon> -->
     </gridster-item>
 </gridster>
 <div [hidden]="time" class="clock-container clock2" (click)="stopTimer();"

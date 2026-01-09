@@ -1,16 +1,18 @@
 <clr-modal [clrModalOpen]="modal" [clrModalSize]="'lg'" [clrModalClosable]="false">
     <div class="modal-title">
-        <clr-icon shape="list"></clr-icon>
+        <cds-icon shape="list" solid status="info"></cds-icon>
         &nbsp;<span class="chu">{{title}}
         </span>
     </div>
     <div class="modal-body">
         <div class="card">
             <div class="card-header">
-                ĐIỀU KHOẢN SỬ DỤNG DỊCH VỤ HỆTHỐNG AI CAMERA GIÁM SÁT AN NINH VÀ GIAO THÔNG(gọi tắt là Hệ thống AICAM)
+                ĐIỀU KHOẢN SỬ DỤNG DỊCH VỤ HỆ THỐNG AI CAMERA GIÁM SÁT AN NINH VÀ GIAO THÔNG (gọi tắt là Hệ thống AICAM)
             </div>
             <div class="card-block" style="overflow-y: auto;">
-                <div [innerHTML]="dieuKhoan"> </div>
+                <div class="card-text" >
+                <div class="inner" [innerHTML]="dieuKhoan"> </div>
+                </div>
                 <!-- <a [href]="dieukhoanFileURL" download="dieukhoan.pdf">
                 &dArr; Tải xuống chính sách bảo vệ dữ liệu cá nhân</a> -->
             </div>
@@ -19,7 +21,7 @@
                     <clr-checkbox-container clrInline>
                         <clr-checkbox-wrapper>
                             <input type="checkbox" clrCheckbox name="chk" formControlName="chk" />
-                            <label>Tôi đã đọc và đồng ý với các điều khoản trên</label>
+                            <label style="color: aliceblue;">Tôi đã đọc và đồng ý với các điều khoản trên</label>
                         </clr-checkbox-wrapper>
                         <clr-control-error *clrIfError="'required'">Để tiếp tục, tích vào nút trên </clr-control-error>
                     </clr-checkbox-container>
@@ -29,19 +31,23 @@
     </div>
     <div *ngIf="!isReview" class="modal-footer">
         <button type="button" class="btn btn-info btn-lg" (click)="btnNotOK_Click()">
-            &nbsp;Không đồng ý
+            <cds-icon shape="times-circle" status="danger" solid></cds-icon>
+            <span>Không đồng ý</span>
         </button>
         <button type="button" class="btn btn-info btn-lg" (click)="submit()">
-            &nbsp;Đồng ý
+            <cds-icon shape="check-circle" status="success" solid></cds-icon>
+            <span>Đồng ý</span>
         </button>
     </div>
 
     <div *ngIf="isReview" class="modal-footer">
         <button type="button" class="btn btn-info btn-lg" (click)="revertAgreement_Click()">
-            &nbsp;Hủy bỏ Đồng Ý Điều Khoản
+            <cds-icon shape="times-circle" status="danger" solid></cds-icon>
+            <span>Hủy bỏ Đồng ý Điều Khoản</span>
         </button>
         <button type="button" class="btn btn-info btn-lg" (click)="btnNotOK_Click()">
-            Đóng
+            <cds-icon shape="times" status="warning" solid></cds-icon>
+            <span>Đóng</span>
         </button>
     </div>
 </clr-modal>

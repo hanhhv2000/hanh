@@ -1,15 +1,16 @@
 <clr-modal [clrModalOpen]="deleteConfirm" [clrModalSize]="'sm'" [clrModalClosable]="false">
     <div class="modal-title">
+        <cds-icon shape="warning-standard" solid status="warning"></cds-icon>
         <span class="chu">
-            <clr-icon shape="success-standard" class="is-warning"></clr-icon>&nbsp;Xác nhận
-            <!-- <cds-icon shape="grid-view" size="sm" status="info"></cds-icon>&nbsp;{{title}} -->
+            Xác nhận
         </span>
         <button class="close" (click)="onClose()">&times;</button>
+        <!-- <cds-icon shape="times" solid status="info" (click)="onClose()"></cds-icon> -->
     </div>
     <div *ngIf="isRevertAgreement==null" class="modal-body">
-        <clr-icon shape="warning-standard" class="is-warning"></clr-icon>&nbsp;
+        <cds-icon shape="warning-standard" status="warning" solid></cds-icon>&nbsp;
         {{modalContent}}
-        <!-- <app-childsequence (messageChanged)="onMessageChange($event)"></app-childsequence> -->
+       
     </div>
 
     <div *ngIf="isRevertAgreement!=null" class="modal-body">
@@ -29,11 +30,11 @@
 
     <div class="modal-footer">
         <button type="button" class="btn btn-info btn-sm" (click)="onClose();">
-            <clr-icon shape="vmw-app"></clr-icon>
+            <cds-icon shape="times" solid status="warning"></cds-icon>
             Bỏ qua
         </button>
         <button type="button" class="btn btn-info btn-sm" (click)="confirmDelete()">
-            <clr-icon shape="success-standard" class="is-warning" solid></clr-icon>&nbsp;Đồng ý <span *ngIf="isRevertAgreement">tiếp tục hủy bỏ</span>
+            <cds-icon shape="success-standard"  solid status="success"></cds-icon>&nbsp;Đồng ý <span *ngIf="isRevertAgreement">tiếp tục hủy bỏ</span>
         </button>
     </div>
 </clr-modal>

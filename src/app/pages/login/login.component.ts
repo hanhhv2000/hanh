@@ -1,14 +1,17 @@
 import { AfterViewInit, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { NavigationStart, Router } from '@angular/router';
-import { CamStatusManagerService } from 'src/app/services/cam-status-manager.service';
-import * as moment from 'moment';
-import { ApiService } from 'src/app/services/api.service';
-import { AppConfigService } from 'src/app/services/app-config.service';
-import { AuthService } from 'src/app/services/auth.service';
-import { environment } from 'src/environments/environment';
+// import { CamStatusManagerService } from 'src/app/services/cam-status-manager.service';
+import moment from 'moment';
+
 import { Subscription } from 'rxjs';
-import { ShareDataService } from '../share-data.service';
-import { DieukhoanComponent } from 'app/shared/components/dieukhoan/dieukhoan.component';
+import { ApiService } from '../../services/api.service';
+import { AppConfigService } from '../../services/app-config.service';
+import { AuthService } from '../../services/auth.service';
+import { CamStatusManagerService } from '../../services/cam-status-manager.service';
+import { ShareDataService } from '../../services/share-data.service';
+import { DieukhoanComponent } from '../../shared/components/dieukhoan/dieukhoan.component';
+import { environment } from '../../../environments/environment';
+
 export let browserRefresh = false;
 const CACHE_LOGIN_COUNTER = 'login_Counter';
 const TIMER: number = 300;
@@ -23,33 +26,33 @@ const ACCEPT_ITEMS = 'acceptCutomer';
   styleUrls: ['./login.component.css']
 })
 export class LoginComponent implements AfterViewInit, OnInit {
-  @ViewChild('txtUsername') usernameInputElement: ElementRef;
-  @ViewChild('txtPassword') passwordInputElement: ElementRef;
-  @ViewChild('txtOtp') otpInputElement: ElementRef;
-  @ViewChild('txtResetOtp') reset_otpInputElement: ElementRef;
+  @ViewChild('txtUsername') usernameInputElement!: ElementRef<HTMLInputElement>;
+  @ViewChild('txtPassword') passwordInputElement!: ElementRef<HTMLInputElement>;
+  // @ViewChild('txtOtp') otpInputElement: ElementRef;
+  // @ViewChild('txtResetOtp') reset_otpInputElement: ElementRef;
   @ViewChild('dieukhoanApp') dieukhoanApp!: DieukhoanComponent;
   reset_otp = ''
-  appTitle: string;
-  customerName: string;
-  username: string;
-  password: string;
-  rememberMe: boolean = true;
-  otp: string;
+  appTitle: string = '';
+  customerName: string = '';
+  username: string = '';
+  password: string = '';
+  rememberMe: boolean = false;
+  otp: string = '';
   showOtp: boolean = false;
   showResetPass: boolean = false;
   showResetPassOTP: boolean = false;
   spinnerVisible: boolean = false;
   loginCounter: number = 0;
-  counter: number;
-  intervalTimer;
-  ontervalTimer;
+  counter: number = 0;
+  intervalTimer: any;
+  ontervalTimer: any;
   btnLogin: boolean = false;
-  timeLeft: number;
+  timeLeft: number = 0;
   time = true;
   startTimeLogin: any;
   ErrorShowNote: boolean = false;
   subscription: Subscription[] = [];
-  title: string;
+  title: string = '';
 
   constructor(
     private router: Router,
@@ -69,7 +72,7 @@ export class LoginComponent implements AfterViewInit, OnInit {
   ngOnInit(): void {
     console.log('Login component init');
     if (this.auth.userInfo) {
-         this.router.navigate(['dashboard/display-cam']);
+      this.router.navigate(['dashboard/display-cam']);
     } else {
       this.appTitle = this.appConfig.appTitle;
       this.customerName = this.appConfig.customerName;
@@ -81,8 +84,8 @@ export class LoginComponent implements AfterViewInit, OnInit {
         } catch (err) {
           console.log('Log user out of last session failed!', JSON.stringify(err));
         } finally {
-          this.auth.userToLogout = null;
-          this.auth.tokenToLogout = null;
+          this.auth.userToLogout = '';
+          this.auth.tokenToLogout = '';
         }
       }
     }
@@ -139,37 +142,12 @@ export class LoginComponent implements AfterViewInit, OnInit {
     }
   }
 
-  public async verifyOtp() {
-    if (this.otp === '' || this.otp == undefined) {
-      this.ser.showWarn('Chưa nhập mã OTP!');
-      setTimeout(() => {
-        this.otpInputElement.nativeElement.focus();
-      }, 0);
-      return;
-    }
-    this.showSpinner();
-    try {
-      const res = await this.api.verifyOtp(this.username, this.otp);
-      this.hideSpinner();
-      if (res.code === 1) {
 
-        this.auth.saveUserSessionToCache(res, this.rememberMe);
-        this.chkUserData();
-        this.cam_status_manager.startSocket(res.data.token);
-      } else {
-        this.ser.showError('Xác thực OTP không thành công.');
-      }
-    } catch (err) {
-      console.error('Verify OTP error:', err);
-      this.hideSpinner();
-      this.ser.showError('Xác thực OTP không thành công.');
-    }
-  }
   setLoginCounter() {
     this.loginCounter += 1;
     let Counter = {}
     const tam = (this.appConfig.isPersistentData ? localStorage : sessionStorage).getItem(CACHE_LOGIN_COUNTER);
-    const sTime = JSON.parse(tam);
+    const sTime = tam ? JSON.parse(tam) : null;
     if (sTime != null) {
       Counter = {
         startTime: this.startTimeLogin.toString(),
@@ -217,77 +195,14 @@ export class LoginComponent implements AfterViewInit, OnInit {
       else {
         clearInterval(this.ontervalTimer);
         this.loginCounter = 0;
-        localStorage.clear();
+        // localStorage.clear();
         this.ErrorShowNote = false;
       }
     }, 1000);
   }
-  public async resetPassword() {
-    if (this.username.trim() === '') {
-      this.ser.showWarn('Chưa nhập tên đăng nhập.');
-      setTimeout(() => {
-        this.usernameInputElement.nativeElement.focus();
-      }, 0);
-      return;
-    }
-
-    this.showSpinner();
-
-    try {
-      const res = await this.api.resetPassword(this.username);
-
-      this.hideSpinner();
-
-      if (res.code === 1) {
-        this.ser.showSuccess('Mã OTP xác nhận đặt lại mật khẩu đã được gửi đến email ');
-        this.showResetPassOTP = true;
-      } else {
-        this.ser.showError('Gửi mã OTP reset mật khẩu không thành công.');
-      }
-    } catch (err) {
-      console.error('Reset password error:', err);
-      this.hideSpinner();
-      this.ser.showError('Gửi mã OTP reset mật khẩu không thành công.');
-    }
-  }
-
-  public async verifyResetPassword() {
-    if (this.reset_otp.trim() === '') {
-      this.ser.showWarn('Chưa nhập mã OTP.');
-      setTimeout(() => {
-        this.reset_otpInputElement.nativeElement.focus();
-      }, 0);
-      return;
-    }
-
-    this.showSpinner();
-
-    try {
-      const res = await this.api.verifyResetPassOtp(this.username, this.reset_otp, 'reset-password');
-
-      this.hideSpinner();
-
-      if (res.code === 1) {
-        this.ser.showSuccess('Mật khẩu mới đã được gửi đến số điện thoại và email của bạn.');
-        this.showResetPassOTP = false;
-        this.showResetPass = false;
-        this.reset_otp = ''
-        setTimeout(() => {
-          this.usernameInputElement.nativeElement.focus();
-        }, 0);
-      } else {
-        this.ser.showError('Đặt lại mật khẩu không thành công.');
-      }
-    } catch (err) {
-      console.error('Reset password error:', err);
-      this.hideSpinner();
-      this.ser.showError('Đặt lại mật khẩu không thành công.');
-    }
-  }
 
   public showResetPasswordPane() {
     this.showResetPass = true;
-
     setTimeout(() => {
       this.usernameInputElement.nativeElement.focus();
     }, 0);
@@ -331,7 +246,6 @@ export class LoginComponent implements AfterViewInit, OnInit {
     return kq;
   }
 
-
   onShowDieuKhoan() {
     let tua = 'Điều khoản khách hàng';
     const tamData: any = [];
@@ -346,20 +260,27 @@ export class LoginComponent implements AfterViewInit, OnInit {
     this.dieukhoanApp.open(tam);
   }
   async chkUserData() {
+    if (!this.auth.userInfo?.rememberMe) {
+      const t = this.auth.userInfo?.userId || '';
+      this.checkDieukhoan(t).then(r => {
+        if (!r)
+          this.onShowDieuKhoan();
+        else
+          this.router.navigate(['dashboard/display-cam']);
+      });
 
-    if (this.auth.userInfo.userData?.acceptCutomer) {
-      this.router.navigate(['dashboard/display-cam']);
-    } else {
-      this.onShowDieuKhoan();
+
     }
+    else
+      this.router.navigate(['dashboard/display-cam']);
+
   }
   async updateUserInfo() {
-    if (this.auth?.userInfo?.userData) {
-      this.auth.userInfo.userData['acceptCutomer'] = true;
+    if (this.auth?.userInfo?.rememberMe == false) {
+      this.auth.userInfo.rememberMe = true;
       this.auth.updateUserInfoInCache(this.auth.userInfo, this.auth.userRoles);
     }
     this.ser.showSuccess('Khách hàng đã đồng ý với các điều khoản!');
-
   }
   goBack() {
     this.showOtp = false;
@@ -368,14 +289,38 @@ export class LoginComponent implements AfterViewInit, OnInit {
     this.showResetPassOTP = false;
     this.showResetPass = false;
   }
-  onOK(e) {
-     if (e) {
-      this.updateUserInfo();
-      this.router.navigate(['dashboard/display-cam']);
+  onOK(e: any) {
+    if (e) {
+      this.processDieukhoan(true);
     }
-    else {
-      this.router.navigate(['/login']);
+  }
+  async checkDieukhoan(userId: string): Promise<boolean> {
+    try {
+      const res = await this.api.checkDieukhoandichvu(userId);
+      if (res?.data?.is_accept) {
+        return true;
+      } else {
+        return false;
+      }
     }
+    catch (er: any) {
+      this.ser.showError('Lỗi: ' + (er?.message || er));
+      return false;
+    }
+  }
+  async processDieukhoan(dieukhoan: boolean) {
+    try {
+      const res = await this.api.Dieukhoandichvu(dieukhoan);
+      if (res?.data?.is_accept) {
+        this.updateUserInfo();
+        this.router.navigate(['dashboard/display-cam']);
+      } else {
+        this.router.navigate(['/login']);
+      }
+    }
+    catch (er: any) {
+      this.ser.showError('Lỗi: ' + (er?.message || er));
 
+    }
   }
 }

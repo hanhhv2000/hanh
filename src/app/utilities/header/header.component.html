@@ -1,43 +1,42 @@
 <!-- <div> -->
-<header class="header-5">
+<header class="header-1">
   <div class="branding">
     <a routerLink="/dashboard/display-cam" class="nav-link">
-      <img src="assets/imgs/Neon.png" alt="My Happy SVG" style="display: block;  height: 40%;" />
+      <img src="assets/imgs/Neon.png" alt="MyHappy SVG" style="display: block;height:50%;" />
       <span class="chu"> &nbsp;Hệ thống quản lý video-camera thông minh
       </span>
     </a>
   </div>
-  <div class="header-nav">  
-  </div>
+ 
   <div #resizeBtn class="header-actions">
     <clr-dropdown [clrCloseMenuOnItemClick]="clrCloseMenuOnItemClick">
-      <button class="nav-icon-text" clrDropdownTrigger><clr-icon shape="vmw-app" class="is-solid"></clr-icon>
+      <button class="nav-icon-text" clrDropdownTrigger><cds-icon shape="vmw-app" solid></cds-icon>
         &nbsp;{{titleOption}}
         <cds-icon shape="angle" direction="down"></cds-icon>
       </button>
       <clr-dropdown-menu clrPosition="bottom-left" *clrIfOpen="Open">
         <button clrDropdownItem (click)="play();">
-          <clr-icon shape="video-camera" class="is-solid"></clr-icon>
+          <cds-icon shape="video-camera" solid></cds-icon>
           Trực tiếp
         </button>
-        <div class="dropdown-divider" role="separator" aria-hidden="true"></div>
+        <!-- <div class="dropdown-divider" role="separator" aria-hidden="true"></div> -->
         <button clrDropdownItem (click)="playBack();">
-          <clr-icon shape="replay-all" class="is-solid"></clr-icon>&nbsp;Xem lại</button>
-        <div class="dropdown-divider" role="separator" aria-hidden="true"></div>
+          <cds-icon shape="replay-all" solid></cds-icon>&nbsp;Xem lại</button>
+        <!-- <div class="dropdown-divider" role="separator" aria-hidden="true"></div> -->
         <button clrDropdownItem (click)="onPreset();">
-          <clr-icon shape="video-gallery" class="is-solid"></clr-icon>&nbsp;Preset</button>
+          <cds-icon shape="video-gallery" solid></cds-icon>&nbsp;Preset</button>
       </clr-dropdown-menu>
     </clr-dropdown>
-    <clr-icon shape="minus" style="transform: rotate(90deg);width: 36px; height: 36px;opacity: 0.4;"></clr-icon>
+    <!-- <cds-icon shape="minus" style="transform: rotate(90deg);width: 36px; height: 36px;opacity: 0.4;"></cds-icon> -->
     <clr-dropdown>
       <button class="nav-icon-text" clrDropdownTrigger aria-label="toggle user menu">
-        <clr-icon shape="user" size="24"></clr-icon>
+        <cds-icon shape="user" solid ></cds-icon>
         <span class="nav-text">{{username}}</span>
-        <clr-icon shape="caret down" size="16"></clr-icon>
+        <cds-icon shape="angle" size="16" direction="down"></cds-icon>
       </button>
       <clr-dropdown-menu *clrIfOpen clrPosition="bottom-right">
         <a href="javascript://" (click)="onShowDieuKhoan();" clrDropdownItem>
-          <clr-icon shape="list"></clr-icon>
+          <cds-icon shape="list"></cds-icon>
           Điều khoản sử dụng
         </a>
         <!-- <a routerLink="/dashboard/change-password" clrDropdownItem>
@@ -45,13 +44,15 @@
           Đổi mật khẩu
         </a> -->
         <a href="javascript://" (click)="logMeOut()" clrDropdownItem>
-          <clr-icon shape="logout"></clr-icon>
+          <cds-icon shape="logout"></cds-icon>
           Đăng xuất
         </a>
       </clr-dropdown-menu>
     </clr-dropdown>
   </div>
 </header>
+  <!-- </clr-header> -->
+  <!-- </clr-main-container> -->
 <!-- </div> -->
 <app-dieukhoan #dkApp (xacnhan)="onXacNhanHuy($event)"></app-dieukhoan>
 <!-- <app-dieukhoankhachhang #dkkh (khachhang)="onKhachHang();"></app-dieukhoankhachhang> -->

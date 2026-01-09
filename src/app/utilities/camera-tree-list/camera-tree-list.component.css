@@ -16,8 +16,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   width: 7.2rem;
-  /* cursor: not-allowed; */
-  /* pointer-events: none */
+ 
 }
 
 :host ::ng-deep .clr-treenode-children .clr-treenode-content:hover .camera-name {
@@ -48,13 +47,6 @@
   margin-right: .05rem;
 }
 
-/* .more-button:hover {
-  color: #59ae13;
-}
-
-.more-button clr-icon {
-  margin-right: 0;
-} */
 
 .status-indicator.on {
   background-color: #3ef456;
@@ -215,7 +207,11 @@ input.clr-input {
   padding: 0 0 0rem !important;
 }
 
-:host::ng-deep input.clr-* {
+/* :host::ng-deep input.clr-* {
+  width: 100% !important;
+  max-width: 100%;
+} */
+:host ::ng-deep input[class^="clr-"] {
   width: 100% !important;
   max-width: 100%;
 }
@@ -314,9 +310,9 @@ select.clr-select {
   background-color: transparent !important;
 }
 
-.clr-icon-title {
+/* .clr-icon-title {
   color: red;
-}
+} */
 
 div.dropdown-menu {
   /* font-size: 10px; */
@@ -347,3 +343,90 @@ display: flex;
 /* :host ::ng-deep .clr-treenode-content {
   padding-left: 0px !important;
 } */
+ .tree-wrapper {
+  background-color: #1b1e2a;
+  color: #cfd3dc;
+  padding: 6px 4px;
+}
+
+/* Tree node text */
+clr-tree-node { 
+  color: #cfd3dc;
+  font-size: 13px;
+}
+
+/* Hover toàn node */
+clr-tree-node:hover {
+  background-color: rgba(77, 163, 255, 0.08);
+}
+
+/* Node đang chọn */
+clr-tree-node.active {
+  background-color: rgba(77, 163, 255, 0.15);
+  color: #4da3ff;
+}
+
+/* Folder (area) */
+clr-tree-node cds-icon[shape="folder"],
+clr-tree-node cds-icon[shape="folder-open"] {
+  --color: #f0ad4e; /* vàng */
+} 
+
+/* Camera item */
+.camera-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Hover camera */
+.camera-item:hover {
+  background-color: rgba(77, 163, 255, 0.12);
+}
+
+/* Text camera */
+.camera-text {
+  color: #cfd3dc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Camera đang được chọn */
+.camera-item.active .camera-text {
+  color: #4da3ff;
+  font-weight: 500;
+}
+clr-tree {
+  --clr-tree-node-content-text-only-color: #cfd3dc;   /* chữ thường */
+  --clr-tree-node-content-bg-color: transparent;
+   font-family: 'Inter', 'Roboto', 'Segoe UI', sans-serif;
+  font-size: 13px;
+}
+.clr-treenode-content {
+  font-family: 'Inter', 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+}
+cds-icon.icon-online {
+  --cds-icon-color: var(--cds-alias-status-success);
+}
+
+cds-icon.icon-streaming {
+  --cds-icon-color: var(--cds-alias-status-info);
+}
+
+cds-icon.icon-warning {
+  --cds-icon-color: var(--cds-alias-status-warning);
+}
+
+cds-icon.icon-offline {
+  --cds-icon-color: var(--cds-alias-status-danger);
+}
+
+cds-icon.icon-disabled {
+  --cds-icon-color: var(--cds-alias-status-neutral);
+}

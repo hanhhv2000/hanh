@@ -10,7 +10,7 @@ import { HttpClient } from '@angular/common/http';
 })
 export class GeneralService {
   isLogin = false;
-  userData
+  // userData
   APIUrl = 'http://10.70.123.100:8086/api/';
   constructor(private http: HttpClient,private router: Router, private globalConfig: AppConfigService, private auth: AuthService) { }
   token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySUQiOiJzdXBlcjEiLCJpYXQiOjE2NTMzNzY4MzcsImV4cCI6MTY4NDkzNDQzN30.TXGAHAbf02oua-RkQ8B0BYZlLbbxxdr22FQl5M5yu_8';
@@ -20,19 +20,19 @@ export class GeneralService {
     this.router.navigate(['/home'], { queryParams: { clearHistory: true } });
   }
 
-  checkIfUserHasRightToThisRoute(routeToCheck) {
+  checkIfUserHasRightToThisRoute(routeToCheck:any) {
     // console.log(routeToCheck)
     return true;
   }
 
-  getSendMjpegLink(ccid, input) {
+  getSendMjpegLink(ccid:any, input:any) {
     return `http://127.0.0.1:1111/send_mjpeg/${ccid}/@@@${input}`
   }
-  getPlayMejpegLink(ccid) {
+  getPlayMejpegLink(ccid:any) {
     return `http://127.0.0.1:1111/get_mjpeg/${ccid}`
   }
 
-  checkIfHasMenuAccess(path) {
+  checkIfHasMenuAccess(path:any) {
     // let menuList = this.auth.userRoles.filter(e => e.assetType == 'menu');
     // // console.log('menu', menuList);
     // let check = false;

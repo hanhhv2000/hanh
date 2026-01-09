@@ -1,35 +1,38 @@
-import { AfterViewInit, Component, ElementRef, OnInit, QueryList, ViewChildren } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnInit, QueryList, ViewChildren, ViewEncapsulation } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { resize_scr } from 'src/app/pages/share-data';
-import { ShareDataService } from 'src/app/pages/share-data.service';
+import { resize_scr } from '../../services/share-data';
+import { ShareDataService } from '../../services/share-data.service';
+// import { resize_scr } from 'src/app/pages/share-data';
+// import { ShareDataService } from 'src/app/pages/share-data.service';
 
 @Component({
   selector: 'app-sidebar-nav',
   templateUrl: './sidebar-nav.component.html',
-  styleUrls: ['./sidebar-nav.component.css']
+  styleUrls: ['./sidebar-nav.component.css'],
+  // encapsulation: ViewEncapsulation.None
 })
 export class SidebarNavComponent implements AfterViewInit, OnInit {
   @ViewChildren('clrVerticalNav', { read: ElementRef }) verticalNavChildren!: QueryList<ElementRef>;
   type: any;
   class_: any;
   icon: any;
-  arr: [];
+  arr:any[] =[];
   selected: boolean = false;
   opt: any = {};
   subscription: Subscription[] = [];
   // subscrption: Subscription;
   khoa: any = [];
-  sig: resize_scr;
+  sig: resize_scr = {tinhieu:false};
   collapsed = false;
   collapseNav = false;
   isFavDataAvailable = false;
   visible = true;
-  //cam : boolean;
+  
   prst: boolean = true;
-  sidebarHeight: number;
-  sidebarExpandedGroupCount: number;
-  sidebarAllGroupsHeaderHeight: number;
-  sidebarGroupContentHeight: number;
+  sidebarHeight: number=0;
+  sidebarExpandedGroupCount: number=0;
+  sidebarAllGroupsHeaderHeight: number=0;
+  sidebarGroupContentHeight: number=0;
   layout_: boolean = true;
   cam: boolean = true;
   preset_: boolean = false;
@@ -37,24 +40,24 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
   bando: boolean = true;
   loadLive: any;
   camExpand: boolean = true;
-
+  // group = { layout: false, preset: false, cam: false };
   constructor(
     private hostElement: ElementRef,
     private ser: ShareDataService,
   ) {
 
   }
-
+  //   toggleGroup(type: 'layout' | 'preset' | 'cam') {
+  // this.group[type] = !this.group[type];
+// }
   ngOnInit() {
     console.log('Dashboard init');
   }
   playback() {
     this.subscription.push(this.ser.subscribe('Playback', d => {
-      // console.log('dd',d);
       this.loadLive = d;
       this.preset_ = false;
       this.layout_ = true;
-      // this.hethong = false;
       this.cam = true;
       setTimeout(() => {
         this.refresh_navbar();
@@ -63,6 +66,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
   }
   live() {
     this.subscription.push(this.ser.subscribe('Live', d => {
+      console.log('LIVE',d)
       this.loadLive = d;
       this.preset_ = false;
       this.layout_ = true;
@@ -118,7 +122,7 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     this.live();
     this.presets();
     this.refresh_btn();
-    this.subscription.push(this.ser.subscribe("transferTimer", msg => {
+    this.subscription.push(this.ser.subscribe("transferTimer", (msg:any) => {
       this.collapsed = msg
     }))
   }
@@ -135,7 +139,10 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     if (navToggleButtons.length > 0) {
       groupCount++;
     }
-    this.sidebarAllGroupsHeaderHeight = groupHeaderHeight * groupCount;
+    setTimeout(() => {
+       this.sidebarAllGroupsHeaderHeight = groupHeaderHeight * groupCount;
+    }, 100);
+   
     for (const group of clrVerticalNavGroups) {
       if (group.classList.contains('is-expanded')) {
         this.sidebarExpandedGroupCount++;
@@ -193,7 +200,7 @@ ngOnDestroy() {
     this.subscription.forEach(subscription => { subscription.unsubscribe() });
   }
 }
-get_element(e) {
+get_element(e:any) {
   let tag = e.classList;
   console.log(tag)
 }
@@ -208,7 +215,7 @@ navGroupToggled(isExpanded: boolean) {
   this.calculateGroupHeight();
 }
 
-onWindowResize(event) {
+onWindowResize(event:any) {
   this.calculateSidebarHeight();
   this.calculateGroupHeight();
 }
@@ -221,7 +228,10 @@ onWindowResize(event) {
 
   private calculateGroupHeight() {
   const allGroupsContentHeight = this.sidebarHeight - this.sidebarAllGroupsHeaderHeight;
+setTimeout(() => {
   this.sidebarGroupContentHeight = Math.floor(allGroupsContentHeight / this.sidebarExpandedGroupCount - 6);
+}, 100);
+  
   // console.log('allGroupsContentHeight: ' + allGroupsContentHeight);
   //console.log('sidebarGroupContentHeight: ' + this.sidebarGroupContentHeight);
 }

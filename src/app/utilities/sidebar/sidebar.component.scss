@@ -4,6 +4,9 @@ clr-tree {
         vertical-align: middle;
         color: #cccccc;
     }
+    --clr-tree-node-content-text-only-color: #cccccc;
+    --clr-tree-node-caret-color:#cccccc;
+    --clr-tree-node-caret-hover-color: #9e9898;
 }
 
 .clr-treenode-link:hover {

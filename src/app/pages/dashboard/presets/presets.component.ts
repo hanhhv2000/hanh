@@ -1,13 +1,12 @@
-import { Component, ElementRef, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { GridsterConfig, GridsterItem, GridType } from 'angular-gridster2';
-import { resize_scr, share_layoutConfigCam, User } from 'app/pages/share-data';
-import { ShareDataService } from 'app/pages/share-data.service';
-import { ApiService } from 'app/services/api.service';
-import { AuthService } from 'app/services/auth.service';
-import { IvmsplayerComponent } from 'app/utilities/ivmsplayer/ivmsplayer.component';
-import { IvmsplayerVideoJSComponent } from 'app/utilities/ivmsplayer_videojs/ivmsplayer_videojs.component';
+import { ShareDataService } from '../../../services/share-data.service';
+import { AuthService } from '../../../services/auth.service';
+import { ApiService } from '../../../services/api.service';
 import { Subscription } from 'rxjs';
-import { Style } from 'util';
+// import { Style } from 'util';
+import { resize_scr, share_layoutConfigCam, User } from '../../../services/share-data';
+import { IvmsplayerVideoJSComponent } from '../../../utilities/ivmsplayer_videojs/ivmsplayer_videojs.component';
 const CACHE_ITEM_NAME = 'userInfo';
 @Component({
   selector: 'app-presets',
@@ -15,21 +14,19 @@ const CACHE_ITEM_NAME = 'userInfo';
   styleUrls: ['./presets.component.css']
 })
 export class PresetsComponent implements OnInit {
-  @ViewChildren(IvmsplayerComponent) listOfPlayers: QueryList<IvmsplayerComponent>;
-  @ViewChildren(IvmsplayerVideoJSComponent) listOfPlayersJS: QueryList<IvmsplayerVideoJSComponent>;
+  @ViewChildren(IvmsplayerVideoJSComponent) listOfPlayersJS!: QueryList<IvmsplayerVideoJSComponent>;
   @ViewChildren('grdCam', { read: ElementRef }) grdCam!: QueryList<ElementRef>;
 
   user: User = { firstName: "", lastName: "" };
-  public browserRefresh: boolean;
-  dashboard: Array<GridsterItem>;
+  public browserRefresh?: boolean;
+  dashboard: Array<GridsterItem> = [];
   playerConfig: any = [];
-  //default: Array<GridsterItem> = [];
   col: number = 4;
   row: number = 4;
-  styles: Style[] = [];
-  selectedStyle: string;
-  rb_value: number;
-  sig_resize: resize_scr;
+  // styles: Style[] = [];
+  selectedStyle?: string;
+  rb_value?: number;
+  sig_resize?: resize_scr;
   idx: any;
   box: any;
   option: any = [];
@@ -38,48 +35,51 @@ export class PresetsComponent implements OnInit {
   dataPlayer: any = [];
   cameraArr: any = [];
   timer = '';
-  timeLeft: number;
-  NamePreset:string;
-  interval;
-  time = true;
-  config;
+  timeLeft: number = 0;
+  NamePreset?: string;
+  interval: any;
+  time: boolean = true;
+  config: any;
   spinnerVisible: boolean = false;
-  options: GridsterConfig = {
-    gridType: GridType.Fit,
-    margin: 2,
-    setGridSize: true,
-    enableEmptyCellDrop: true,
-    dropOverItems: false,
-    enableEmptyCellClick: true,
-    useTransformPositioning: true,
-    displayGrid: 'none',
-    disableScrollHorizontal: true,
-    disableScrollVertical: true,
-    resizable: {
-      enabled: true
-    },
-    draggable: {
-      enabled: true,
-    },
-    swap: true,
-    pushItems: true,
-    maxCols: this.col,
-    maxRows: this.row,
+  options!: GridsterConfig;
 
-  };
   userInfo: any = [];
   subscription: Subscription[] = [];
-  sharedData: share_layoutConfigCam;
+  sharedData!: share_layoutConfigCam;
 
-  constructor(private ser: ShareDataService, private api: ApiService, private cache: AuthService) { }
+  constructor(private ser: ShareDataService, private api: ApiService, private cache: AuthService,
+    private cdr: ChangeDetectorRef
+  ) { }
 
   ngOnInit(): void {
+    this.options = {
+      gridType: GridType.Fit,
+      margin: 2,
+      setGridSize: true,
+      enableEmptyCellDrop: true,
+      dropOverItems: false,
+      enableEmptyCellClick: true,
+      useTransformPositioning: true,
+      displayGrid: 'none',
+      disableScrollHorizontal: true,
+      disableScrollVertical: true,
+      resizable: {
+        enabled: true
+      },
+      draggable: {
+        enabled: true,
+      },
+      swap: true,
+      pushItems: true,
+      maxCols: this.col,
+      maxRows: this.row,
+    };
     const cachedUserInfo = localStorage.getItem(CACHE_ITEM_NAME);
-    this.userInfo = JSON.parse(cachedUserInfo);
+    this.userInfo = JSON.parse(cachedUserInfo ?? '');
   }
   ngAfterViewInit() {
     this.ReceiveData();
-    this.ReceivePreset();
+    // this.ReceivePreset();
     this.GridDefault();
     this.GridResize();
     this.UpdateFavoriteLayout();
@@ -126,12 +126,12 @@ export class PresetsComponent implements OnInit {
     try {
       let res = null;
       if (!isUpdate) {
-        res = await this.api.createPreset(prst.Name, this.dashboard, this.playerConfig, this.options.maxCols, this.options.maxRows);
+        res = await this.api.createPreset(prst.Name, this.dashboard, this.playerConfig, this.options.maxCols ?? this.col, this.options.maxRows ?? this.row);
       } else {
         res = await this.api.updatePreset(id, prst.Name, this.dashboard, this.playerConfig, prst.cols, prst.rows);
 
       }
-       if (res.status === 'OK') {
+      if (res.status === 'OK') {
         this.ser.showSuccess(str + 'thành công!');
         this.ser.transferData('UpdatePresetLayoutComplete', true);
       }
@@ -143,8 +143,8 @@ export class PresetsComponent implements OnInit {
     this.spinnerVisible = false;
   }
   ReceiveData() {
-    this.subscription.push(this.ser.subscribe('Layout', msg => {
-      this.sharedData = msg;
+    this.subscription.push(this.ser.subscribe('Layout', (msg:any) => {
+      this.sharedData = msg ;
       if (this.interval) {
         this.ser.showInfo('Đang chạy tuần tự, để thực hiện việc này vui lòng tắt chạy tuần tự !');
       } else {
@@ -153,33 +153,35 @@ export class PresetsComponent implements OnInit {
       }
     }));
   }
-  ReceivePreset() {
-    this.subscription.push(this.ser.subscribe("transferDataPreset", msg => {
-      if (this.interval) {
-        this.ser.showInfo('Đang chạy tuần tự, vui lòng tắt thao tác này !');
-      } else {
-        if (msg !== null) {
-          if (msg.preset.length > 0) {
-            this.time = false;
-            this.ser.transferData('transferTimer', true);
-            setTimeout(() => {
-              this.refresh_size();
-            }, 300);
-            this.startTimer(msg.time, msg.preset);
-          }
-          else {
-            this.ser.showInfo('Sequence không có Preset!');
-            this.time = true;
-            if (this.interval) {
-              this.stopTimer();
-            }
-            return false;
-          }
-        }
-      }
-    }));
+  // ReceivePreset() {
+  //   this.subscription.push(this.ser.subscribe("transferDataPreset", (msg:any) => {
+  //     if (this.interval) {
+  //       this.ser.showInfo('Đang chạy tuần tự, vui lòng tắt thao tác này !');
+  //     } else {
 
-  }
+  //       if (msg == null) return
+  //         if (msg.preset.length > 0) {
+  //           this.time = false;
+  //           this.ser.transferData('transferTimer', true);
+  //           setTimeout(() => {
+  //             this.refresh_size();
+  //           }, 300);
+  //           this.startTimer(msg.time, msg.preset);
+  //         }
+  //         else {
+  //           this.ser.showInfo('Sequence không có Preset!');
+  //           this.time = true;
+  //           if (this.interval) {
+  //             this.stopTimer();
+  //           }
+  //           return false;
+  //         }
+  //       // }
+        
+  //     }
+  //   }));
+
+  // }
   startTimer(time: any, preset: any) {
     clearInterval(this.interval);
     this.interval = false;
@@ -232,8 +234,8 @@ export class PresetsComponent implements OnInit {
   }
   refresh_size() {
     if (this.options.api)
-      this.options.api.resize();
-    this.changedOptions();
+      // this.options.api.resize();
+      this.changedOptions();
   }
   GridDefault() {
     if (this.interval) {
@@ -256,61 +258,74 @@ export class PresetsComponent implements OnInit {
     }
   }
   GridData(datashare: share_layoutConfigCam) {
+    // this.playerConfig = [];
+    // let tam;
+    // return new Promise((resolve, reject) => {
+    //   try {
+    //     this.options.maxCols = datashare.cols;
+    //     this.options.maxRows = datashare.rows;
+    //     this.dashboard = Array.from(datashare.dashboard);
+    //     for (let i = 0; i < this.dashboard.length; i++) {
+    //       if (!('id' in this.dashboard[i]))
+    //         this.dashboard[i].id = i;
+    //     }
+    //     this.playerConfig = Array(datashare.dashboard.length).fill('');
+    //     this.option = Array(this.dashboard.length).fill('');
+    //     this.modeHLS = Array(this.dashboard.length).fill('');
+    //     this.changedOptions();
+    //     for (let j = 0; j < datashare.playerConfig.length; j++) {
+    //       if (datashare.playerConfig[j] !== '') {
+    //         this.getCameraById(datashare.playerConfig[j].videoID).then(data => {
+    //           this.addItem(data, j, 'hls', { link: data.live_stream_hls_ivms })
+    //         })
+    //            }
+    //     }
+    //     resolve(true);
+    //   } catch (error) {
+    //     console.log(error);
+    //     reject(false);
+
+    //   }
+    // })
     this.playerConfig = [];
-    let tam;
-    return new Promise((resolve, reject) => {
-      try {
-        this.options.maxCols = datashare.cols;
-        this.options.maxRows = datashare.rows;
-        this.dashboard = Array.from(datashare.dashboard);
-        for (let i = 0; i < this.dashboard.length; i++) {
-          if (!('id' in this.dashboard[i]))
-            this.dashboard[i].id = i;
-        }
-        this.playerConfig = Array(datashare.dashboard.length).fill('');
-        this.option = Array(this.dashboard.length).fill('');
-        this.modeHLS = Array(this.dashboard.length).fill('');
-        this.changedOptions();
-        for (let j = 0; j < datashare.playerConfig.length; j++) {
-          if (datashare.playerConfig[j] !== '') {
-            this.getCameraById(datashare.playerConfig[j].videoID).then(data => {
-              this.addItem(data, j, 'hls', { link: data.live_stream_hls_ivms })
-            })
-            // setTimeout(() => {
-            //   // this.refreshBtnResize(datashare.playerConfig[j].videoID,j+1);
-
-            // }, 200);
-
-          }
-        }
-        resolve(true);
-      } catch (error) {
-        console.log(error);
-        reject(false);
-
-      }
-    })
+    this.options = {
+      ...this.options,
+      maxCols: datashare.cols,
+      maxRows: datashare.rows
+    };
+    this.dashboard = datashare.dashboard.map((item, i) => ({
+      ...item,
+      id: item.id ?? i
+    }));
+    const len = this.dashboard.length;
+    this.playerConfig = Array(len).fill('');
+    this.option = Array(len).fill('');
+    this.modeHLS = Array(len).fill('');
+    this.changedOptions();
+    this.cdr.detectChanges();
   }
-  drop(ev: DragEvent, target) {
+  drop(ev: DragEvent, target: any) {
     ev.preventDefault();
     if (this.interval) {
       this.ser.showInfo('Đang chạy tuần tự, để thực hiện việc này vui lòng tắt chạy tuần tự !');
     } else {
-      var item = JSON.parse(ev.dataTransfer?.getData("item"));
-       this.getCameraById(item._id).then(data => {
+      const data = ev.dataTransfer?.getData("item");
+      if (!data) return;
+      const item = JSON.parse(data);
+      this.getCameraById(item._id).then(data => {
         this.addItem(data, target.idx, 'hls', { link: data.live_stream_hls_ivms })
       });
 
     }
   }
-  addItem(item, index, model, s: any) {
-    if (this.isNewItem(item,index)) {
+  addItem(item: any, index: number, model: any, s: any) {
+    if (this.isNewItem(item, index)) {
       if (this.playerConfig[index] === '') {
         this.playerConfig[index] = this.inputConfigCamera(item, index);
         this.dataPlayer[index] = item;
         this.ser.transferData('playersStatus', this.dataPlayer);
         if (this.ser.currentPlayingPreset != null) {
-           this.autoSavePreset();
+          this.autoSavePreset();
         }
       } else
         this.ser.showInfo("Layout đã có camera !");
@@ -333,7 +348,7 @@ export class PresetsComponent implements OnInit {
     this.ser.transferData('UpdateFavoriteLayout', favlist);
   }
 
-  inputConfigCamera(item, index) {
+  inputConfigCamera(item:any, index:number) {
     return {
       url: item.live_stream_hls_ivms,
       videoID: 'cam_' + item._id + '_' + index,      //api/cameras/all?orgId=superorg
@@ -350,7 +365,7 @@ export class PresetsComponent implements OnInit {
       configPtz: null
     };
   }
-   isNewItem(newItem: any, idx: number): boolean {
+  isNewItem(newItem: any, idx: number): boolean {
     let isNew = true;
     this.playerConfig.forEach((item: any) => {
       const idCam = this.getIdCamera(item.videoID);
@@ -360,14 +375,14 @@ export class PresetsComponent implements OnInit {
     });
     return isNew;
   }
-  allowDrop(ev, idx) {
+  allowDrop(ev:any, idx:number) {
     ev.preventDefault();
     ev.dataTransfer.dropEffect = "copy"
     this.idx = '';
     this.idx = idx;
 
   }
-  checkMode(mode, d: any) {
+  checkMode(mode:any, d: any) {
     let tam = '';
     switch (mode) {
       case 'hls':
@@ -377,15 +392,15 @@ export class PresetsComponent implements OnInit {
     return tam;
 
   }
-  allow_Drop(ev) {
+  allow_Drop(ev:any) {
     ev.preventDefault();
 
   }
-  ListOutHover(index) {
-
+  ListOutHover(index:any) {
+console.log(index)
   }
   async getCameraById(Id: string) {
-   try {
+    try {
       const IdCam = this.getIdCamera(Id);
       const res = await this.api.getCameraById_aicam(IdCam);
       if (res.status === 'OK') {
@@ -396,14 +411,14 @@ export class PresetsComponent implements OnInit {
       console.log(err);
     }
   }
- getIdCamera(str: string) {
-    if (typeof str === 'string' && str.startsWith('cam')) 
+  getIdCamera(str: string) {
+    if (typeof str === 'string' && str.startsWith('cam'))
       return str.split('_')[1];
     else
       return str;
   }
 
-  rmClick(index) {
+  rmClick(index:number) {
     if (index > -1) {
       this.stopliveCamera(index);
       this.playerConfig[index] = '';
@@ -413,7 +428,7 @@ export class PresetsComponent implements OnInit {
     }
     if (this.ser.currentPlayingPreset != null) {
       try {
-        this.api.createUpdateFavorite(this.ser.currentPlayingPreset.Id, this.ser.currentPlayingPreset.Name, JSON.stringify(this.dashboard), JSON.stringify(this.playerConfig), this.options.maxCols, this.options.maxRows, 1)
+        this.api.createUpdateFavorite(this.ser.currentPlayingPreset.Id, this.ser.currentPlayingPreset.Name, JSON.stringify(this.dashboard), JSON.stringify(this.playerConfig), this.options.maxCols?? this.col, this.options.maxRows ?? this.row, 1)
           .then(res => {
             if (res.code === 1) {
               this.ser.showSuccess('Cập nhật Preset thành công!');
@@ -464,17 +479,19 @@ export class PresetsComponent implements OnInit {
     for (let j = 0; j < datashare.playerConfig.length; j++) {
       this.getCameraById(datashare.playerConfig[j].videoID).then(data => {
         setTimeout(() => {
-           this.addItem(data, j, 'hls', { link: data.live_stream_hls_ivms});
-          }, 300);
+          this.addItem(data, j, 'hls', { link: data.live_stream_hls_ivms });
+        }, 300);
       })
       // this.refreshBtnResize(datashare.playerConfig[j].videoID, j);
     }
     this.changedOptions();
   }
   changedOptions() {
-    if (this.options.api) {
-      this.options.api.optionsChanged();
-    }
+    // if (this.options.api) {
+    //  const api = this.options?.api;
+    //   api?.optionsChanged();
+    // }
+    (this.options.api as any).optionsChanged();
   }
   refreshBtnResize(cameraId: string, index: number): void {
     const temp = this.getIdCamera(cameraId);
@@ -523,23 +540,23 @@ export class PresetsComponent implements OnInit {
       }
     }, 100);
   }
-  stopVideoPlayer() {
-    if (this.chkItemArrEmpty(this.playerConfig)) {
-      this.listOfPlayers.forEach(player => {
-        this.playerConfig.forEach((d, idx) => {
-          if (player['config'].videoID === d.videoID) {
-            player.pauseVideo();
-            this.rmClick(idx);
-          }
-        })
-      });
+  // stopVideoPlayer() {
+  //   if (this.chkItemArrEmpty(this.playerConfig)) {
+  //     this.listOfPlayers.forEach(player => {
+  //       this.playerConfig.forEach((d, idx) => {
+  //         if (player['config'].videoID === d.videoID) {
+  //           player.pauseVideo();
+  //           this.rmClick(idx);
+  //         }
+  //       })
+  //     });
 
-    }
-  }
+  //   }
+  // }
   stopVideoPlayerJS() {
     if (this.chkItemArrEmpty(this.playerConfig)) {
       this.listOfPlayersJS.forEach(player => {
-        this.playerConfig.forEach((d, idx) => {
+        this.playerConfig.forEach((d:any, idx:number) => {
           if (player['config'].videoID === d.videoID) {
             player.pauseVideo();
             this.rmClick(idx);
@@ -549,7 +566,7 @@ export class PresetsComponent implements OnInit {
 
     }
   }
-  chkItemArrEmpty(arr): boolean {
+  chkItemArrEmpty(arr:any): boolean {
     for (let i = 0; i < arr.length; i++) {
       if (arr[i] !== '')
         return true;
@@ -557,7 +574,7 @@ export class PresetsComponent implements OnInit {
     return false;
 
   }
-   ngOnDestroy() {
+  ngOnDestroy() {
     try {
       if (this.subscription) {
         this.subscription.forEach(subscription => { subscription.unsubscribe() });

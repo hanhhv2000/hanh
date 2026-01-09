@@ -9,7 +9,7 @@
       <clr-input-container *ngIf="!showOtp">
         <label class="clr-sr-only">Username</label>
         <input #txtUsername type="text" name="username" clrInput placeholder="Tên đăng nhập" [(ngModel)]="username"
-          (keyup.enter)="showResetPass ? resetPassword() : login()" autocomplete="new-password" />
+          (keyup.enter)="login()" autocomplete="new-password" />
       </clr-input-container>
 
       <clr-password-container *ngIf="!(showOtp || showResetPass)">
@@ -18,11 +18,11 @@
           (keyup.enter)="login()" autocomplete="new-password" />
       </clr-password-container>
 
-      <clr-input-container *ngIf="showOtp">
+      <!-- <clr-input-container *ngIf="showOtp">
         <label class="clr-sr-only">OTP</label>
         <input #txtOtp type="text" name="otp" clrInput placeholder="OTP" [(ngModel)]="otp" (keyup.enter)="verifyOtp()"
           autocomplete="new-password" />
-      </clr-input-container>
+      </clr-input-container> -->
 
       <!-- <clr-checkbox-wrapper *ngIf="!showResetPass">
         <label>Duy trì đăng nhập</label>
@@ -34,28 +34,28 @@
         Đăng nhập
       </button>
 
-      <button *ngIf="showOtp" type="button" class="btn btn-primary" (click)="verifyOtp()">
+      <!-- <button *ngIf="showOtp" type="button" class="btn btn-primary" (click)="verifyOtp()">
         Xác nhận mã OTP
-      </button>
+      </button> -->
       <button *ngIf="showOtp" type="button" class="btn btn-error" (click)="goBack()">
         Hủy
       </button>
 
-      <button *ngIf="showResetPass" type="button" class="btn btn-primary" (click)="resetPassword()">
+      <!-- <button *ngIf="showResetPass" type="button" class="btn btn-primary" (click)="resetPassword()">
         Đặt lại mật khẩu
-      </button>
+      </button> -->
 
       <a *ngIf="showResetPass && !showOtp" href="javascript://" class="signup" (click)="showLoginPane()">
         Đăng nhập
       </a>
 
-      <a *ngIf="!(showResetPass || showOtp || btnLogin)" href="javascript://" class="signup"
+      <!-- <a *ngIf="!(showResetPass || showOtp || btnLogin)" href="javascript://" class="signup"
         (click)="showResetPasswordPane()">
         Quên mật khẩu
-      </a>
+      </a> -->
     </div>
 
-    <div *ngIf="showResetPassOTP" class="login-group">      
+    <!-- <div *ngIf="showResetPassOTP" class="login-group">      
 
       <clr-input-container>
         <input #txtResetOtp type="text" name="otp" clrInput placeholder="Mã OTP xác nhận reset mật khẩu" [(ngModel)]="reset_otp" (keyup.enter)="verifyResetPassword()"           />
@@ -67,7 +67,7 @@
       <button  type="button" class="btn btn-error" (click)="goBackFromResetOTP()">
         Hủy
       </button>   
-    </div>
+    </div> -->
 
   </form>
 </div>
