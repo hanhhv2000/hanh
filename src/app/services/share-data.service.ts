@@ -85,15 +85,15 @@ export class ShareDataService {
   popups: any = [];
   popup_id = null;
   popup_data = null;
-  private handlerInfor = new Subject<MessageInfor>();
-
+  private handlerInfor = new BehaviorSubject<MessageInfor | null>(null);// new Subject<MessageInfor>();
+  // private data$ = new BehaviorSubject<any>(null);
   transferData(type: string, dataload: any = null) {
     this.handlerInfor.next({ type, dataload });
   }
   subscribe<T>(type: string, callback: MessageCallback<T>): Subscription {
     return this.handlerInfor
-      .pipe(filter(message => message.type === type))
-      .pipe(map(message => message.dataload as T))
+      .pipe(filter(message => message?.type === type))
+      .pipe(map(message => message?.dataload as T))
       .subscribe(callback);
   }
   private detailSource = new BehaviorSubject<share_layoutConfigCam>(this.layoutConfigCam);

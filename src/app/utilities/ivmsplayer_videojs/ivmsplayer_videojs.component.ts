@@ -176,7 +176,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     console.log('Player has run over ' + this.defaultRefreshPlayerTime)
     setTimeout(() => {
       this.togglePlay();
-    }, 500);
+    }, 300);
   }
   ngOnInit(): void {
     this.setDefaultInput();
@@ -902,7 +902,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     this.cssStringVar = this.config.videoID + '-speed-item' + " " + this.config.videoID + '-active';
     setTimeout(() => {
       this.speedBtns = document.querySelectorAll(`.${this.config.videoID}-speed-item`);
-    }, 1000);
+    }, 100);
     for (let i = 0; i < this.listOfSVG.length; ++i) {
       this.coloringSVG(this.listOfSVG[i])
     }
@@ -928,7 +928,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       let randomNumber = Math.floor(Math.random() * 5) + 1;
       setTimeout(() => {
         this.togglePlay();
-      }, randomNumber * 300);
+      }, randomNumber * 100);
     }
 
     if (this.arrSub.length > 0) {
@@ -1379,10 +1379,10 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     this.pauseVideo();
     setTimeout(() => {
       this.playVideo();
-    }, 1000);
+    }, 100);
     setTimeout(() => {
       this.resetBtn.classList.remove(`${this.config.videoID}-reset-btn-rotation`);
-    }, 3000);
+    }, 500);
   }
   recordPlayback() {
     let isHLS = this.config.service.toLowerCase() == 'hls' ? true : false;
@@ -1468,7 +1468,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
           this.canvasAfterReady.play()
         else
           this.html5Video.play()
-      }, 2000);
+      }, 200);
     });
   }
 

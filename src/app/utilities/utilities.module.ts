@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { HeaderComponent } from './header/header.component';
 import { SidebarComponent } from './sidebar/sidebar.component';
-import { ClarityModule  } from '@clr/angular';
+import { ClarityModule, ClrTreeViewModule  } from '@clr/angular';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SidebarNavComponent } from './sidebar-nav/sidebar-nav.component';
 import { SidebarCamComponent } from './sidebar-cam/sidebar-cam.component';
@@ -21,6 +21,9 @@ import {
   angleDoubleIcon, resizeIcon, shrinkIcon, videoGalleryIcon, imageGalleryIcon, networkGlobeIcon, shieldCheckIcon, shieldXIcon, folderOpenIcon, tabletIcon
 } from '@cds/core/icon';
 import { IvmsplayerVideoJSComponent } from './ivmsplayer_videojs/ivmsplayer_videojs.component';
+// import { PresetAppComponent } from './modal/preset-app/preset-app.component';
+// import { PresetComponent } from './modal/preset/preset.component';
+// import { TreeboxComponent } from './modal/treebox/treebox.component';
 
 
 ClarityIcons.addIcons(homeIcon, angleIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, userIcon, boltIcon, replayOneIcon,
@@ -31,11 +34,12 @@ ClarityIcons.addIcons(homeIcon, angleIcon, successStandardIcon, infoStandardIcon
   angleDoubleIcon, videoGalleryIcon, imageGalleryIcon, networkGlobeIcon, shieldCheckIcon, shieldXIcon, tabletIcon);
 @NgModule({
   declarations: [
-     HeaderComponent, SidebarComponent, SidebarCamComponent,  SidebarNavComponent,CameraTreeListComponent,IvmsplayerVideoJSComponent],
+     HeaderComponent, SidebarComponent, SidebarCamComponent,  SidebarNavComponent,CameraTreeListComponent,
+     IvmsplayerVideoJSComponent, ],
 
   imports: [
     CommonModule, RouterModule, ClarityModule, FormsModule
-    , ReactiveFormsModule, GridsterModule,SharedModule
+    , ReactiveFormsModule, GridsterModule,SharedModule,ClrTreeViewModule,
     
   ],
   exports: [

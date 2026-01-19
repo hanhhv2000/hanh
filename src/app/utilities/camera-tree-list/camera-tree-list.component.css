@@ -67,17 +67,7 @@
   border: 1px solid #9b0808;
 }
 
-clr-icon.on {
-  fill: #3ef456;
-}
 
-clr-icon.retrying {
-  fill: #777d21;
-}
-
-clr-icon.down {
-  fill: #9b0808;
-}
 
 /* --------------------------------- CAMERA MODAL --------------------------------- */
 
@@ -212,7 +202,7 @@ input.clr-input {
   max-width: 100%;
 } */
 :host ::ng-deep input[class^="clr-"] {
-  width: 100% !important;
+  /* width: 100% !important; */
   max-width: 100%;
 }
 
@@ -343,34 +333,18 @@ display: flex;
 /* :host ::ng-deep .clr-treenode-content {
   padding-left: 0px !important;
 } */
- .tree-wrapper {
+ /* .tree-wrapper {
   background-color: #1b1e2a;
   color: #cfd3dc;
   padding: 6px 4px;
-}
+} */
 
-/* Tree node text */
-clr-tree-node { 
-  color: #cfd3dc;
-  font-size: 13px;
-}
-
-/* Hover toàn node */
-clr-tree-node:hover {
-  background-color: rgba(77, 163, 255, 0.08);
-}
-
-/* Node đang chọn */
-clr-tree-node.active {
-  background-color: rgba(77, 163, 255, 0.15);
-  color: #4da3ff;
-}
 
 /* Folder (area) */
-clr-tree-node cds-icon[shape="folder"],
+/* clr-tree-node cds-icon[shape="folder"],
 clr-tree-node cds-icon[shape="folder-open"] {
-  --color: #f0ad4e; /* vàng */
-} 
+  --color: #f0ad4e; 
+}  */
 
 /* Camera item */
 .camera-item {
@@ -400,17 +374,13 @@ clr-tree-node cds-icon[shape="folder-open"] {
   color: #4da3ff;
   font-weight: 500;
 }
-clr-tree {
-  --clr-tree-node-content-text-only-color: #cfd3dc;   /* chữ thường */
-  --clr-tree-node-content-bg-color: transparent;
-   font-family: 'Inter', 'Roboto', 'Segoe UI', sans-serif;
-  font-size: 13px;
+
+
+.background-highlight {
+    background: #737373;
+     border: 0px;
 }
-.clr-treenode-content {
-  font-family: 'Inter', 'Roboto', sans-serif;
-  font-size: 13px;
-  font-weight: 400;
-}
+
 cds-icon.icon-online {
   --cds-icon-color: var(--cds-alias-status-success);
 }
@@ -430,3 +400,151 @@ cds-icon.icon-offline {
 cds-icon.icon-disabled {
   --cds-icon-color: var(--cds-alias-status-neutral);
 }
+clr-tree-node .tree-label {
+  display: inline-block;
+  max-width: 200px;   
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+/* clr-tree-node .tree-label {
+  max-width: calc(100% - 40px);
+} */
+  /* .clr-tree-node-content-container:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  color: #9e9494;
+} */
+
+
+.tree-wrapper {
+  --clr-tree-node-content-bg-color: transparent;
+
+  /* hover */
+  --clr-tree-node-content-bg-hover-color: rgba(255, 255, 255, 0.08);
+
+  /* khi chọn */
+  --clr-tree-node-content-bg-selected-color: rgba(255, 255, 255, 0.15);
+
+  /* đã chọn + hover */
+  --clr-tree-node-content-bg-selected-hover-color: rgba(255, 255, 255, 0.2);
+}
+
+.camera-tree {
+  /* display: flex; */
+  align-items: center;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+
+/* Hover */
+/* .camera-tree:hover {
+  background-color: #f5f7fa;
+} */
+
+/* Checkbox spacing */
+.camera-tree input[type="checkbox"] {
+  margin-right: 6px;
+  cursor: pointer;
+}
+
+/* === Labels === */
+.tree-label {
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* === Group (level 1) === */
+.group-label {
+  font-weight: 600;
+  color: #ebedf1;
+}
+
+/* === Area (level 2) === */
+.area-label {
+  font-weight: 500;
+  color: #e6ecf5;
+}
+
+/* === Camera (level 3) === */
+.camera-label {
+  font-weight: 400;
+  color: #edeef0;
+}
+
+/* Disabled camera */
+.camera input:disabled + .camera-label {
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* Checked camera */
+.camera input:checked + .camera-label {
+  color: #2563eb;
+  font-weight: 500;
+}
+/* .camera-tree {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.camera-tree clr-tree-node {
+  padding: 2px 0;
+}
+
+
+.camera-tree clr-tree-node > label,
+.camera-tree clr-tree-node > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+
+.camera-tree clr-tree-node[level="1"],
+.camera-tree .level-1 {
+  font-weight: 600;
+  color: #004a70;
+}
+
+
+.camera-tree clr-tree-node[level="2"],
+.camera-tree .level-2 {
+  margin-left: 16px;
+  font-weight: 500;
+  color: #005f8a;
+}
+
+
+.camera-tree clr-tree-node[level="3"],
+.camera-tree .level-3 {
+  margin-left: 32px;
+  font-weight: 400;
+  color: #333;
+}
+
+
+.camera-tree input[type="checkbox"]:disabled + span,
+.camera-tree .disabled {
+  color: #999;
+  cursor: not-allowed;
+}
+*/
+
+/* .camera-tree clr-tree-node:hover {
+  background-color: #151618;
+  border-radius: 4px;
+} */
+
+/*
+.camera-tree input[type="checkbox"] {
+  transform: scale(0.95);
+  cursor: pointer;
+}
+
+
+.camera-tree .tree-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+} */

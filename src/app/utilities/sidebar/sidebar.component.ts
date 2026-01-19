@@ -72,25 +72,18 @@ export class SidebarComponent implements OnInit {
   camConfig: any = [];
   constructor(private ser: ShareDataService, private api: ApiService, private toast: ToastrService,
     private shared: ShareDataService, private auth: AuthService) {
-    // console.log("CONSTRUCTOR CALLED");
   }
  
   subscription: Subscription[]=[];
   style: string = '';
   async ngOnInit() {
-    console.log("ngOnInit CALLED");
+    // console.log("ngOnInit CALLED");
     setTimeout(() => {
-      // this.refreshLayout();
-      this.camList = layoutData;
-      // console.log('res', this.camList);
-      this.dashboardList = detailLayoutData;
+       this.camList = layoutData;
+        this.dashboardList = detailLayoutData;
     }, 400);
 
-    // this.camList = layoutData;
-
-    // this.refreshConfig();
-    // this.refreshCam();
-    // this.subscription = this.ser.currentDetail.subscribe(message => this.ShareData = message);
+  
   }
   // public async refreshLayout() {
   //   console.log("refreshLayout START");
@@ -137,27 +130,7 @@ export class SidebarComponent implements OnInit {
     }
     return this.camConfig;
   }
-  // private async get_userData() {
-  //   try {
-  //     //  const username = this.auth.userInfo.userId;
-  //     const res = await this.api.getUserByUsername(this.auth.userInfo.userId);
-  //     if (res.code === 1) {
-  //       this.auth.replaceUserDataInCache(res.data.userData);
-  //       this.trans_sig_pin(true);
-  //     } else {
-  //       // this.auth.replaceUserDataInCache(, JSON.stringify(chuoi), status);
-  //       this.toast.info('Không tải được user !', 'Thông báo', {
-  //         tapToDismiss: true
-  //       });
-  //     }
-
-  //   } catch (err) {
-  //     this.toast.error('Lỗi :' + err, 'Lỗi', {
-  //       tapToDismiss: true
-  //     });
-  //   }
-
-  // }
+  
   ngAfterViewInit() {
     // console.log(this.shared.userInfo);
   }
@@ -173,8 +146,6 @@ export class SidebarComponent implements OnInit {
     }
   }
   openFile(ten: string, fileName: string, ele:any) {
-    console.log('ten', ten, fileName);
-    //Chọn play một sample layout mới, xóa current preset nếu có
     this.ser.currentPlayingPreset = null
     let new_data = new share_layoutConfigCam();
     let tam_playCof: any = [];
@@ -245,24 +216,7 @@ export class SidebarComponent implements OnInit {
       this.ser.showInfo('Chưa chọn Camera Layout ! ')
     }
   }
-  // async save_layout(newUserData: any) {
-  //   try {
-  //     const { userId, name, phoneNumber, email, orgId, roleIds, birthday, status, } = this.auth.userInfo;
-  //     const res = await this.api.createOrUpdateUser(userId, name, phoneNumber, email, orgId, roleIds, birthday, JSON.stringify(newUserData), status, 0);
-  //     if (res.code === 1) {
-  //       this.auth.replaceUserDataInCache(newUserData);
-  //       this.toast.success('Tạo Layout mới thành công!', 'Thông báo', {
-  //         tapToDismiss: true
-  //       });
-  //       this.get_userData();
-  //     }
-  //     else {
-  //       this.ser.showInfo('Không tạo được layout ! ')
-  //     }
-  //   } catch (err) {
-  //     this.ser.showError('Lỗi :' + err);
-  //   }
-  // }
+  
   scrollTo(className: string): void {
     const elementList = document.querySelectorAll('span' + className);
     const elementList_ = document.querySelectorAll("cds-icon");

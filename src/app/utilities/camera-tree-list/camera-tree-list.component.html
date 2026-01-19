@@ -1,24 +1,18 @@
 <div class="tree-wrapper" [ngStyle]="{'height.px': height }">
-  <clr-tree>
-    <clr-tree-node *clrRecursiveFor="let node of cameraGroups; getChildren: getChildren" [(clrExpanded)]="node.expanded"
-      (clrExpandedChange)="nodeExpandedChange($event, node)" (click)="onNodeClick($event, node)">
-      <ng-container *ngIf="node.nodeType !== 'func'">
-        <ng-container *ngIf="node.nodeType == 'area'">
-          <cds-icon shape="folder" solid status="warning" *ngIf="!node.expanded"></cds-icon>
-          <cds-icon shape="folder-open" solid status="warning" *ngIf="node.expanded"></cds-icon>
-          {{ node.label }}
-        </ng-container>
-        <ng-container *ngIf="node.nodeType === 'camera'">
-          <div class="camera-item" draggable="true" (dragstart)="onDragStart($event, node.camera)"
-            (dragend)="onDragEnd($event)">
-            <cds-icon shape="video-camera" [solid]="node.camera?.isSolid" [status]="node.camera?.status"></cds-icon>
-            <span class="camera-text" [title]="node.camera.label">
-              {{ node.camera.label }}
-            </span>
-          </div>
-        </ng-container>
-      </ng-container>
+  <clr-tree class="camera-tree">
+  <clr-tree-node *ngFor="let group of checkboxTree" [clrExpanded]="true">
+    <input type="checkbox" [checked]="group.checked" (change)="onToggle(group, $event)" />
+    <span class="tree-label group-label">{{ group.name }}</span>
+    <clr-tree-node *ngFor="let area of group.items">
+      <input type="checkbox" [checked]="area.checked" (change)="onToggle(area, $event)" />
+      <span class="tree-label area-label">{{ area.name }}</span>
+      <clr-tree-node *ngFor="let cam of area.items">
+        <input type="checkbox" [checked]="cam.checked" [disabled]="cam.disabled" (change)="onToggle(cam, $event)" />
+        <span class="tree-label camera-label" [title]="cam.name">
+         <cds-icon shape="video-camera" [solid]="cam.isSolid" [status]="cam.status"></cds-icon> {{cam.name}}
+        </span>
+      </clr-tree-node>
     </clr-tree-node>
+  </clr-tree-node>
   </clr-tree>
 </div>
-<app-spinner [visible]="spinnerVisible"></app-spinner>
