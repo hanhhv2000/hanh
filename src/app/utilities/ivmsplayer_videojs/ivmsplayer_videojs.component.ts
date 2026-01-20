@@ -106,24 +106,24 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   public cssStringVar: string | null = null;
   private isRecording = false
   private frameRecevingTime = null
-  private frameCheckTimeout:any = null
-  private currentFrame:any = null
-  private previousFrame:any = null
+  private frameCheckTimeout: any = null
+  private currentFrame: any = null
+  private previousFrame: any = null
   private currentSnapshot = null
   private playerStopIntentionally = false
   private windowHasFocus = true
   private controlIconSize = '15px';
   private controlIconSizeActive = '16px';
   private isPTZShown = false;
-  private isPlayerInitialized:any = null
-  private playtimeNumber:number = 0;
-  private playtimeCounter:any = null;
+  private isPlayerInitialized: any = null
+  private playtimeNumber: number = 0;
+  private playtimeCounter: any = null;
   private defaultRefreshPlayerTime = 3600;
   listOfSVG!: string[];
   isPlayback265 = false;
   srcType = 'video/mp4'//"application/vnd.apple.mpegurl";;
   isVideoVisible = true;
-  timeoutForReDrawing:any = null
+  timeoutForReDrawing: any = null
   private motion_canvas: any
   private motion_canvas_ctx: any
   private canvas_display: any;
@@ -139,7 +139,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   private prevStartY = 0;
   private prevWidth = 0;
   private prevHeight = 0;
-  public currentRecList:any = []
+  public currentRecList: any = []
   private addPtz?: string;
   private userPtz?: string;
   private passPtz?: string;
@@ -152,6 +152,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   hourAdd_: number = 2;
   data: any = [];
   loading: boolean = false;
+  sizescreen: string = 'resize';
 
   public motionObj = {
     motionDetection: false,
@@ -162,7 +163,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     mprevGray: null,
     mdiff: null,
   }
-  private lastMotionAlert:any = null
+  private lastMotionAlert: any = null
 
   constructor(private fb: FormBuilder, public appConfig: AppConfigService, private el: ElementRef, private zone: NgZone
     , public host: ElementRef<HTMLElement>, private ser: ShareDataService, private api: ApiService) {
@@ -173,7 +174,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   }
 
   refreshPlayer() {
-    console.log('Player has run over ' + this.defaultRefreshPlayerTime)
     setTimeout(() => {
       this.togglePlay();
     }, 300);
@@ -798,29 +798,23 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         contain: "outside"
       })
     if (this.config.service.toLowerCase() != 'hls' || this.isPlayback265) {
-      console.log('dùng video.js')
       this.canvas = videojs(`${this.config.videoID}`);
       this.canvas.ready(function () {
         self.canvasAfterReady = self;
       });
     }
     else {
-      console.log('dùng hls.js')
       if (Hls.isSupported()) {
         this.canvas = new Hls();
         this.canvas.on(Hls.Events.MEDIA_ATTACHED, function () {
-          console.log('video and hls.js are now bound together !');
         });
         this.canvas.on(Hls.Events.MANIFEST_PARSED, function (event: any, data: any) {
-          console.log(
-            'manifest loaded, found ' + data.levels.length + ' quality level',
-          );
+         
         });
         this.canvas.on(Hls.Events.ERROR, function (event: any, data: any) {
           if (data.fatal) {
             switch (data.type) {
               case Hls.ErrorTypes.MEDIA_ERROR:
-                console.log('fatal media error encountered, try to recover');
                 self.canvas.recoverMediaError();
                 break;
               case Hls.ErrorTypes.NETWORK_ERROR:
@@ -848,9 +842,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       }
     }
 
-    // Start processing motion when the video is playing
     this.html5Video.addEventListener('play', () => {
-      // console.log('----------------------------------', self.html5Video.videoHeight, self.html5Video.videoWidth)
       self.html5Video.height = self.html5Video.videoHeight;
       self.html5Video.width = self.html5Video.videoWidth;
       self.motionObj.msrc = new cv.Mat(self.html5Video.videoHeight, self.html5Video.videoWidth, cv.CV_8UC4);
@@ -859,11 +851,8 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       self.motionObj.mcap = new cv.VideoCapture(self.html5Video);
       self.motionObj.mprevGray = new cv.Mat(self.html5Video.videoHeight, self.html5Video.videoWidth, cv.CV_8UC1);
       self.motionObj.mdiff = new cv.Mat(self.html5Video.videoHeight, self.html5Video.videoWidth, cv.CV_8UC1);
-      // requestAnimationFrame(function () {
-      //   self.motionDectionFn(self.motionObj, self.html5Video);
-      // });
+
     });
-    //For Drawing Rec
     try {
       this.canvasDisplaylayCTX = this.canvas_display.getContext("2d");
       this.canvas_overlay1 = document.getElementById(`${this.config.videoID}-canvas-wraper-overlay1`) as HTMLCanvasElement
@@ -947,7 +936,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     if (!this.config.isPlayback) {
       try {
         if (this.canvas && this.canvas instanceof Hls) {
-          console.log("Destroy HLS.js instance");
           this.removeHlsEvents();
           this.canvas.stopLoad();
           this.canvas.detachMedia();
@@ -970,20 +958,18 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     }
   }
   setSpeed(e: any, rate: any) {
-    // console.log(rate)
     this.speedBtns.forEach((speedBtn: any) => {
       speedBtn.classList.remove(`${this.config.videoID}-active`)
     }
     );
-     const el = e.currentTarget as HTMLElement;
-      el.classList.add(`${this.config.videoID}-active`);
-    // document.getElementById(el).classList.add(`${this.config.videoID}-active`)
+    const el = e.currentTarget as HTMLElement;
+    el.classList.add(`${this.config.videoID}-active`);
     if (this.config.service.toLowerCase() === 'hls')
       this.html5Video.playbackRate = rate
     else
       this.canvasAfterReady.playbackRate(rate)
   }
-  private neatTime(time:any) {
+  private neatTime(time: any) {
     if (time > 24 * 60 * 60 * 1000) {
       const d = new Date(time);
       const hh = d.getHours().toString().padStart(2, '0');
@@ -1011,8 +997,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       console.log("updateProgress error", err);
     }
   }
-  seekTime(time:any) {
-    console.log('seekTime', this.config.service)
+  seekTime(time: any) {
     if (this.config.service.toLowerCase() === 'hls') {
       if (this.html5Video != null && time <= this.html5Video.duration) {
         let percentage = Math.floor(time * 100 / this.html5Video.duration);
@@ -1028,18 +1013,16 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       }
     }
   }
-  setProgress(e:any) {
-    console.log('setProgress', this.config.service)
+  setProgress(e: any) {
+
 
     if (this.config.service.toLowerCase() === 'hls') {
       const newTime_ = e.offsetX / this.progressSlider.offsetWidth;
-      console.log('newTime ', Math.round(newTime_ * this.html5Video.duration))
       this.progressFill.style.width = `${newTime_ * 100}%`;
       this.html5Video.currentTime = Math.round(newTime_ * this.html5Video.duration);
     }
     else {
       const newTime = e.offsetX / this.progressSlider.offsetWidth;
-      console.log('newTime ', Math.round(newTime * this.canvasAfterReady.duration()))
       this.progressFill.style.width = `${newTime * 100}%`;
       this.canvasAfterReady.currentTime(Math.round(newTime * this.canvasAfterReady.duration()));
     }
@@ -1127,15 +1110,13 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   toggleFullscreen() {
     this.fullscreen ? this.exitFullscreen() : this.launchIntoFullscreen()
     this.fullscreen = !this.fullscreen;
+    this.sizescreen = this.fullscreen ? 'shrink' : 'resize';
     setTimeout(() => {
-      console.log('reset')
       this.resetZoom()
     }, 300);
   }
   private checkInterval() {
-    console.log('Chạy Timeout check luồng')
     if (this.previousFrame == null && this.currentFrame != null) {
-      //Lần đầu tiên, nếu chưa lưu previous frame thì skip phần check
       this.previousFrame = new Uint8ClampedArray(this.currentFrame);
       this.frameCheckTimeout = setTimeout(this.checkInterval.bind(this), 10000);
     }
@@ -1146,18 +1127,16 @@ export class IvmsplayerVideoJSComponent implements OnInit {
           this.frameCheckTimeout = setTimeout(this.checkInterval.bind(this), 10000);
         }
         else {
-          console.log('Frame cuối đã lưu và lastest giống nhau --> Player đã stop nhận frame. ' + `Restart lại player ${this.config.videoID} lúc ${new Date().toString()}`)
           this.restartPlayer()
         }
       }
     }
   }
-  private typedArraysAreEqual(a:any, b:any) {
+  private typedArraysAreEqual(a: any, b: any) {
     if (a.byteLength !== b.byteLength) return false;
-    return a.every((val:any, i:any) => val === b[i]);
+    return a.every((val: any, i: any) => val === b[i]);
   }
   getCurrentTime() {
-    console.log(this.config.service.toLowerCase())
     if (this.config.service.toLowerCase() === 'hls')
       return this.html5Video.currentTime
     else if (this.canvasAfterReady != null)
@@ -1165,10 +1144,8 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     else
       return 0;
   }
-  //EVENT LISTENERS
   videoEnded() {
     let self = this;
-    console.log('End of file');
     if (self.config.isPlayback) {
       self.playBtn.classList.toggle(`${self.config.videoID}-paused`);
       self.progressFill.style.width = `100%`;
@@ -1176,13 +1153,11 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       self.fpsCounter = 0;
     }
     else if (!this.playerStopIntentionally) {
-      //Video ended event without being a playback
       this.restartPlayer();
     }
   }
   videoPaused() {
     let self = this;
-    console.log('Player đã paused do luồng bị ngừng nhưng hls vẫn chạy');
     if (self.playtimeCounter != null && !self.config.isPlayback) {
       clearInterval(self.playtimeCounter);
       self.playtimeNumber = 0;
@@ -1213,7 +1188,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       self.playtimeNumber = 0;
     }
     self.playtimeCounter = setInterval(function () {
-      // console.log('here')
       self.playtimeNumber += 1000;
       if (self.playtimeNumber == self.defaultRefreshPlayerTime)
         self.refreshPlayer();
@@ -1240,7 +1214,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
 
   }
 
-  videoDoneLoadingMeta(e:any) {
+  videoDoneLoadingMeta(e: any) {
     // console.log('Meta', e.target.duration);
   }
   videoError() {
@@ -1250,29 +1224,24 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   }
   playVideo() {
     if (this.config.service.toLowerCase() === 'hls') {
-      // console.log('hls', this.config.service)
       if (this.html5Video.paused) {
         if (this.config.isPlayback) {
           if (this.currentTime > 0) {
             this.html5Video.currentTime = this.currentTime;
             this.html5Video.play();
-            // console.log('PlayBack', this.html5Video.paused, this.currentTime);
           }
           else {
             this.progressFill.style.width = `0%`;
             this.html5Video.play();
-            // console.log('notPlayBack', this.html5Video.paused, this.currentTime);
           }
         }
         else
-          // console.log('notPlayBack', this.html5Video.paused, this.currentTime);
           this.html5Video.play();
         if (!this.config.cutPicture)
           this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
       }
     }
     else {
-      // console.log('notHLS');
       if (this.canvas.paused()) {
         if (this.config.isPlayback) {
           if (this.currentTime > 0) {
@@ -1295,7 +1264,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
 
   killPlayer() {
     return new Promise((resolve, reject) => {
-      // console.log('Kill player chủ động', this.html5Video);
       try {
         this.destroyHls();
         resolve(true)
@@ -1315,8 +1283,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         if (this.frameCheckTimeout != null)
           clearTimeout(this.frameCheckTimeout);
         if (!this.html5Video.paused) {
-          console.log('Stop hit!')
-          this.playerStopIntentionally = true;
+            this.playerStopIntentionally = true;
           this.html5Video.pause();
         }
         this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
@@ -1325,7 +1292,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       }
     }
     else {
-      console.log('pause videojs')
       this.currentTime = this.canvasAfterReady.currentTime();
       if (!this.canvas.paused()) {
         this.statusTxt = this.statusConfig.stop.text
@@ -1333,7 +1299,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         if (this.frameCheckTimeout != null)
           clearTimeout(this.frameCheckTimeout);
         if (!this.canvas.paused()) {
-          console.log('Stop hit!')
           this.playerStopIntentionally = true;
           this.canvas.pause()
         }
@@ -1354,7 +1319,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     this.el.nativeElement.appendChild(styleElement);
   }
   ngOnDestroy() {
-    console.log('Player is about to be removed');
     this.destroyHls();
   }
   restartPlayer() {
@@ -1365,12 +1329,8 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     if (this.frameCheckTimeout != null)
       clearTimeout(this.frameCheckTimeout)
 
-    console.log('Restart Hit --------------')
     this.resetBtn.classList.add(`${this.config.videoID}-reset-btn-rotation`);
-    // if (!this.playBtn.classList.contains(`${this.config.videoID}-paused`))
-    //   this.playBtn.classList.add(`${this.config.videoID}-paused`)
-
-    if (this.config.isPlayback) {
+     if (this.config.isPlayback) {
       this.progressFill.style.width = `100%`;
       this.currentTime = 0;
       this.fpsCounter = 0;
@@ -1389,7 +1349,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     if ((isHLS && !this.isRecording && !this.html5Video.paused)
       || (!this.isRecording && !this.canvas.paused())) {
       this.isRecording = true;
-      let startTime:any;
+      let startTime: any;
 
       this.recordBtn.classList.add(`${this.config.videoID}-record-btn-blink`);
       let videosrc = isHLS ? this.html5Video : document.querySelector(`#${this.config.videoID} video`);
@@ -1398,13 +1358,12 @@ export class IvmsplayerVideoJSComponent implements OnInit {
 
       let self = this;
       this.recordedChunk = [];
-      this.mediaRecorder.ondataavailable = function (e:any) {
+      this.mediaRecorder.ondataavailable = function (e: any) {
         self.recordedChunk.push(e.data);
       };
 
-      this.mediaRecorder.onstop = function (e:any) {
+      this.mediaRecorder.onstop = function (e: any) {
         let duration = Date.now() - startTime;
-
         let a = document.createElement("a") as HTMLAnchorElement;
         document.body.appendChild(a);
         a.setAttribute('style', 'display: none;');
@@ -1456,7 +1415,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     let context = canvas.getContext('2d');
     context?.drawImage(videosrc, 0, 0, canvas.width, canvas.height);
 
-    canvas.toBlob((blob:any) => {
+    canvas.toBlob((blob: any) => {
       let a = document.createElement("a") as HTMLAnchorElement;
       a.setAttribute('style', 'display: none;');
       a.href = URL.createObjectURL(blob);
@@ -1472,15 +1431,13 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     });
   }
 
-  changeImgSource(event:any, newSrc:any) {
-    // console.log(event, newSrc);
+  changeImgSource(event: any, newSrc: any) {
     event.target.src = newSrc;
   }
-  changeStatusIconColor(status:any) {
+  changeStatusIconColor(status: any) {
     setTimeout(() => {
       if (this.statusIcon == null) {
         this.statusIcon = document.querySelector(`.${this.config.videoID}-player-status-icon`);
-        //  console.log(this.statusIcon)
       }
       try {
         if (this.statusIcon != null)
@@ -1511,7 +1468,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
 
   }
   togglePTZMode() {
-    console.log('Clicked PTZ', this.isPTZShown);
     if (this.isPTZShown) {
       this.isPTZShown = false;
       this.ptzControlGroup.style.visibility = "hidden";
@@ -1579,7 +1535,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
 
     this.videoFrameUpdate()
   }
-  canvasOnMouseDown(e:any) {
+  canvasOnMouseDown(e: any) {
     if (this.config.cutPicture) {
       if (!this.html5Video.paused && this.chkItemOfArrNull(this.currentRecList)) {
         e.preventDefault();
@@ -1594,14 +1550,14 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         this.ser.showInfo('Đã cắt đủ layer!');
     }
   }
-  canvasOnMouseUp(e:any) {
+  canvasOnMouseUp(e: any) {
     if (this.config.cutPicture) {
       if (!this.html5Video.paused) {
         e.preventDefault();
         e.stopPropagation();
         // the drag is over, clear the dragging flag
         this.isDown = false;
-        let tam:any;
+        let tam: any;
         try {
           this.canvasOverlayCTX1.clearRect(0, 0, this.canvas_overlay1.width, this.canvas_overlay1.height);
           this.canvasOverlayCTX2.strokeRect(this.prevStartX, this.prevStartY, this.prevWidth, this.prevHeight);
@@ -1618,7 +1574,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
               setTimeout(() => {
                 this.ser.transferData('recVideo', tam);
               }, 300);
-              return ;
+              return;
             }
           }
 
@@ -1629,7 +1585,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     }
 
   }
-  canvasOnMouseMove(e:any) {
+  canvasOnMouseMove(e: any) {
     if (this.config.cutPicture) {
       if (!this.html5Video.paused) {
         e.preventDefault();
@@ -1662,7 +1618,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       }
     }
   }
-  canvasOnMouseOut(e:any) {
+  canvasOnMouseOut(e: any) {
     if (this.config.cutPicture) {
       if (!this.html5Video.paused) {
         e.preventDefault();
@@ -1673,7 +1629,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     }
 
   }
-  getMousePos(canvas:any, evt:any) {
+  getMousePos(canvas: any, evt: any) {
     var rect = canvas.getBoundingClientRect(), // abs. size of element
       scaleX = canvas.width / rect.width,    // relationship bitmap vs. element for x
       scaleY = canvas.height / rect.height;  // relationship bitmap vs. element for y
@@ -1683,7 +1639,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       y: (evt.clientY - rect.top) * scaleY     // been adjusted to be relative to element
     }
   }
-  clearRec(indexToRemove:any) {
+  clearRec(indexToRemove: any) {
     //Pop the rec from current list. then clear all recs;
     this.currentRecList[indexToRemove] = null;
     // this.currentRecList.splice(indexToRemove, 1);
@@ -1725,7 +1681,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     })
 
   }
-  resizeCanvasToDisplaySize(canvas:any) {
+  resizeCanvasToDisplaySize(canvas: any) {
     // Lookup the size the browser is displaying the canvas in CSS pixels.
     const displayWidth = canvas.clientWidth;
     const displayHeight = canvas.clientHeight;
@@ -1741,7 +1697,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
 
     return needResize;
   }
-  chkItemOfArrNull(arr:any): boolean {
+  chkItemOfArrNull(arr: any): boolean {
     for (let i = 0; i < arr.length; i++) {
       if (arr[i] === null)
         return true;
@@ -1755,9 +1711,9 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   //     case '2': return 2;
   //     case '3': return 3;
   //     case '0': return 0;
-      
+
   //   }
-   
+
   // }
 
   // async getTestConnect() {
@@ -1876,7 +1832,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     }
   }
 
-  motionDectionFn(motionObj:any, html5Video:any) {
+  motionDectionFn(motionObj: any, html5Video: any) {
     let self = this;
     if (motionObj.motionDetection) {
       try {

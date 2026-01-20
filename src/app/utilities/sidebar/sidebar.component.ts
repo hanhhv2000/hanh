@@ -77,7 +77,6 @@ export class SidebarComponent implements OnInit {
   subscription: Subscription[]=[];
   style: string = '';
   async ngOnInit() {
-    // console.log("ngOnInit CALLED");
     setTimeout(() => {
        this.camList = layoutData;
         this.dashboardList = detailLayoutData;
@@ -85,28 +84,7 @@ export class SidebarComponent implements OnInit {
 
   
   }
-  // public async refreshLayout() {
-  //   console.log("refreshLayout START");
-  //   try {
-  //     const res = await this.api.getAllMeta();
-  //     if (res.code == 1 && res.data.length > 0) {
-  //       // this.camList = JSON.parse(res.data[1].metaValue);
-  //       this.dashboardList = JSON.parse(res.data[0].metaValue);
-  //       this.trans_sig_pin(true);
-  //     }
-  //     console.log('data', res.data);
-  //     console.log('dashboard', this.dashboardList);
-  //   }
-  //   catch (err) {
-  //     this.toast.error('Lỗi load data: ' + err, 'Lỗi', {
-  //       tapToDismiss: true
-  //     })
-  //   }
-  // }
-  // public async refreshConfig() {
-  //   this.configList = await this.api.getAllCameras(false);
-  // }
-
+  
   async refreshCam() {
     this.transferData = await this.getcam_config(this.configList.data);
   }
@@ -200,9 +178,7 @@ export class SidebarComponent implements OnInit {
         if (!tam) {
           const obj = Object.assign({}, this.shared.layoutConfigCam); // convert arr to obj
           infor['data'].push(obj);
-          // d = JSON.stringify(infor);
-          // this.save_layout(infor);
-        }
+           }
         else {
           this.toast.info('Layout đã có trong danh sách', 'Thông báo', {
             tapToDismiss: true
@@ -210,8 +186,7 @@ export class SidebarComponent implements OnInit {
         }
       } else {
         infor = { "data": this.data };
-        // this.save_layout(infor);
-      }
+        }
     } else {
       this.ser.showInfo('Chưa chọn Camera Layout ! ')
     }
@@ -227,7 +202,6 @@ export class SidebarComponent implements OnInit {
     if (c) {
   c.style.visibility = 'visible';
 }
-    // c.style.visibility = 'visible';
   }
   treeNodeOutHover(e:any, id:any) {
     let c = document.getElementById(id);

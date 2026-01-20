@@ -19,8 +19,6 @@ interface Style {
   value: string;
   viewValue: string;
 }
-// const linkNew ='http://localhost:1111/send_mjpeg/<CCID>/@@@<input>';
-
 @Component({
   selector: 'app-display-cam',
   templateUrl: './display-cam.component.html',
@@ -33,7 +31,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   public browserRefresh: boolean = false;
   dashboard:any[]=[];
   playerConfig: any = [];
-
   col: number = 4;
   row: number = 4;
   styles: Style[] = [];
@@ -56,11 +53,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     private api: ApiService,
     private linkMjpeg: GeneralService,
     private cdr: ChangeDetectorRef
-
-
-  ) {
-
-  }
+  ) {  }
   sharedData!: share_layoutConfigCam; 
   subscription: Subscription[] = [];
   resize: resize_scr = { tinhieu: false };
@@ -104,13 +97,13 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
 
   };
   Cam_Config: Config_Cam = {
-    url: '',          //api/cameras/status?orgId=superorg
-    videoID: '',      //api/cameras/all?orgId=superorg
-    videoName: '',    //api/cameras/all?orgId=superorg
-    isPlayback: false,  //false
-    autoPlay: false,    //false
-    autoRestart: false, //false
-    service: 'hls',      //hls
+    url: '',          
+    videoID: '',     
+    videoName: '',    
+    isPlayback: false,  
+    autoPlay: false,    
+    autoRestart: false, 
+    service: 'hls',      
     isPTZ: false
   }
   camConfig: any = [];
@@ -151,9 +144,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
           return;
         }
       });
-      // }
-      // }
-    }));
+     }));
   }
   isDashboardFull(): boolean {
     return this.playerConfig.every((d: any) => d !== null);
@@ -176,19 +167,13 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
 
   ReceiveData() {
     this.subscription.push(this.ser.subscribe('Layout', (msg: any) => {
-      console.log('msg',msg)
       this.sharedData = msg;
       if (this.interval) {
-        // this.toast.info('Đang chạy tuần tự, để thực hiện việc này vui lòng tắt chạy tuần tự !', 'Thông báo', {
-        //   tapToDismiss: true
-        // });
-        this.ser.showInfo('Đang chạy tuần tự, để thực hiện việc này vui lòng tắt chạy tuần tự !')
+         this.ser.showInfo('Đang chạy tuần tự, để thực hiện việc này vui lòng tắt chạy tuần tự !')
       } else {
-        // this.onClearPreset();
         setTimeout(() => {
           this.GridData(msg);
         }, 100);
-
       }
     }));
   }
@@ -229,9 +214,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     }, 200);
     this.cdr.detectChanges();
   }
-
   GridData(datashare: share_layoutConfigCam) {
-// console.log('1111111111111111');
     this.playerConfig = [];
     this.options = {
       ...this.options,
@@ -284,11 +267,9 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   isOverflowing(el: any) {
     return (el.offsetWidth < el.scrollWidth);
   }
-  // open_dialog() {
-  //   this.modal.open(this.user);
-  // }
+ 
   saveLayout(ten: string): any {
-    let infor: any = this.auth.userInfo?.userData;  //: userInformation = new userInformation;
+    let infor: any = this.auth.userInfo?.userData;  
     let cam: any = this.sharedData;
     let tam: boolean = false;
 
@@ -304,25 +285,17 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         if (!tam) {
           cam.Name = ten;
           cam.Id = cam.Id + '_' + ten;
-          const obj = Object.assign({}, cam); // convert arr to obj
+          const obj = Object.assign({}, cam); 
           infor['data'].push(obj);
-          // this.save_layout(infor);
         }
         else {
-          // this.toast.info('Layout đã có trong danh sách', 'Thông báo', {
-          //   tapToDismiss: true
-          // })
           this.ser.showInfo('Layout đã có trong danh sách')
         }
       } else {
         infor = { "data": this.data };
-        // this.save_layout(infor);
       }
     } else {
-      // this.toast.info('Chưa chọn Camera Layout ! ', 'Thông báo', {
-      //   tapToDismiss: true
-      // })
-      this.ser.showInfo('Chưa chọn Camera Layout !')
+         this.ser.showInfo('Chưa chọn Camera Layout !')
     }
 
   }
@@ -335,9 +308,9 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   changedOptions() {
     if (this.options.api) {
-      // this.options.api.optionsChanged();
+      this.options.api.optionsChanged?.();
     }
-  }
+   }
   result(event: any) {
     this.data = event.value;
   }
@@ -584,9 +557,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   ListOutHover(index: any) {
 
   }
-  // trackBy(index: number, item: GridsterItem) {
-  //   return item.id;
-  // }
+ 
   rmClick(index: any) {
     if (index > -1) {
       let tam = this.playerConfig[index];

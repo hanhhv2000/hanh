@@ -48,82 +48,6 @@
         (mouseout)="canvasOnMouseOut($event)"></canvas>
     </ng-container>
 
-    <!-- <section [hidden]="!config.isPTZ">
-      <div [class]="config.videoID + '-ptz-controls'" #divPtz>
-        <div [class]="config.videoID + '-ptz-controls-left'">
-          <div [class]="config.videoID + '-ptz-controls-left-top'" title="Chỉnh lên">
-            <img src="../../../assets/imgs/arrowup.png" (error)="changeImgSource($event, 'assets/imgs/arrowup.png')"
-              (click)="getMoveUpPtz()" />
-           
-          </div>
-          <div [class]="config.videoID + '-ptz-controls-left-middle'">
-            <img src="../../../assets/imgs/arrowleft.png" (error)="changeImgSource($event, 'assets/imgs/arrowleft.png')"
-              (click)="getMoveLeftPtz()" title="Chỉnh trái" />
-            <img src="../../../assets/imgs/arrowhome.png" (error)="changeImgSource($event, 'assets/imgs/arrowhome.png')"
-              (click)="getMoveHomePtz()" title="Chỉnh về ban đầu" />
-            <img src="../../../assets/imgs/arrowright.png" title="Chỉnh phải"
-              (error)="changeImgSource($event, 'assets/imgs/arrowright.png')" (click)="getMoveRightPtz()" />
-          </div>
-          <div [class]="config.videoID + '-ptz-controls-left-bottom'">
-            <img src="../../../assets/imgs/arrowdown.png" (error)="changeImgSource($event, 'assets/imgs/arrowdown.png')"
-              (click)="getMoveDownPtz()" title="Chỉnh xuống" />
-          </div>
-        </div>
-        <div [class]="config.videoID + '-ptz-controls-right'">
-          <div [class]="config.videoID + '-ptz-controls-right-top'">
-            <img src="../../../assets/imgs/zoomout.png" (error)="changeImgSource($event, 'assets/imgs/zoomout.png')"
-              (click)="getZoomOut();" />
-            <img src="../../../assets/imgs/zoomin.png" (error)="changeImgSource($event, 'assets/imgs/zoomin.png')"
-              (click)="getZoomIn();" title="Phóng to" />
-          </div> -->
-          <!-- <div [class]="config.videoID + '-ptz-controls-right-bottom'">
-            <div><input type="radio" id="age1" name="age" value="30">
-              <label for="age1">Slow</label>
-              <input checked="checked" type="radio" id="age2" name="age" value="60">
-              <label for="age2">Medium</label>
-              <input type="radio" id="age3" name="age" value="100">
-              <label for="age3">Fast</label>
-            </div>
-          </div> -->
-        <!-- </div>
-      </div>
-    </section> -->
-    <!--------------------------------------------------->
-    <!-- <div [class]="config.videoID + '-controlsRight'">
-      <div [class]="config.videoID + '-controlsRight-main'">
-
-        
-        <clr-signpost>
-          <button class="btn btn-link btn-icon" aria-label="Icon Button Trigger" clrSignpostTrigger>
-            <clr-icon shape="cog" class="is-solid" style="color: white ; font-size: 16px;"
-              aria-placeholder="Chọn dịch vụ">
-            </clr-icon>
-          </button>
-          <clr-signpost-content [clrPosition]="'left-middle'" *clrIfOpen>
-            <clr-radio-container style="font-size: 10px;">
-              <label>Chọn dịch vụ</label>
-              <clr-radio-wrapper *ngIf="kieu.hls">
-                <input type="radio" clrRadio name="option" [value]="0" [(ngModel)]="statusModel"
-                  (change)="changeMode()" />
-                <label>HLS</label>
-              </clr-radio-wrapper>
-              <clr-radio-wrapper *ngIf="kieu.rtsp">
-                <input type="radio" clrRadio name="option" [value]="1" [(ngModel)]="statusModel"
-                  (change)="changeMode()" />
-                <label>RTSP</label>
-              </clr-radio-wrapper>
-              <clr-radio-wrapper *ngIf="kieu.mjpeg">
-                <input type="radio" clrRadio name="option" [value]="2" [(ngModel)]="statusModel"
-                  (change)="changeMode()" />
-                <label>MJPEG</label>
-              </clr-radio-wrapper>
-            </clr-radio-container>
-          </clr-signpost-content>
-        </clr-signpost>
-       
-
-      </div>
-    </div> -->
     <!--------------------------------------------------->
     <div *ngIf="!config.cutPicture" [class]="config.videoID + '-controls'">
       <ng-container *ngIf="config.isPlayback">
@@ -135,26 +59,35 @@
       </ng-container>
       <div [class]="config.videoID + '-controls-main'">
         <div [class]="config.videoID + '-controls-left'">
-          <div (click)="recordPlayback()" [class]="config.videoID + '-record-btn'" title="Ghi video">
+          <!-- <div (click)="recordPlayback()" [class]="config.videoID + '-record-btn'" title="Ghi video">
             <object [id]="config.videoID + '-record-btn-svg'" type="image/svg+xml"
               data="../../../assets/imgs/video_recording.svg" style="pointer-events: none;">
               <img src="assets/imgs/video_recording.svg" />
             </object>
+          </div> -->
+          <div class="record-btn" (click)="recordPlayback()" title="Ghi video" [class]="config.videoID + '-record-btn'">
+            <cds-icon shape="tape-drive" solid ></cds-icon>
+          </div>
+           <div class="reset-btn" (click)="restartPlayer()" title="Khởi động" [class]="config.videoID + '-reset-btn'">
+            <cds-icon shape="sync" solid ></cds-icon>
+          </div>
+           <div class="snapshot-btn" (click)="snapshotTaking()" title="Chụp hình" [class]="config.videoID + '-snapshot-btn'">
+            <cds-icon shape="camera" solid ></cds-icon>
           </div>
 
-          <div (click)="restartPlayer()" [class]="config.videoID + '-reset-btn'" title="Khởi động">
+          <!-- <div (click)="restartPlayer()" [class]="config.videoID + '-reset-btn'" title="Khởi động">
             <object [id]="config.videoID + '-reset-btn-svg'" type="image/svg+xml"
               data="../../../assets/imgs/video_refresh.svg" style="pointer-events: none; ">
               <img src="assets/imgs/video_refresh.svg" />
             </object>
-          </div>
+          </div> -->
 
-          <div (click)="snapshotTaking()" [class]="config.videoID + '-snapshot-btn'" title="Chụp hình">
+          <!-- <div (click)="snapshotTaking()" [class]="config.videoID + '-snapshot-btn'" title="Chụp hình">
             <object [id]="config.videoID + '-snapshot-btn-svg'" data="assets/imgs/video_snapshot.svg"
               type="image/svg+xml" style="pointer-events: none;">
               <img src="assets/imgs/video_snapshot.svg" />
             </object>
-          </div>
+          </div> -->
 
           <div (click)="onDownloadVideo()" *ngIf="config.isPlayback" [class]="config.videoID + '-download-btn'"
             title="Tải file">
@@ -203,11 +136,14 @@
           <!-- <img (click)="togglePTZMode()" [hidden]="!config.isPTZ" [class]="config.videoID + '-ptzSwitchBtn'"
               src="../../../assets/imgs/ptz.svg" (error)="changeImgSource($event, 'assets/imgs/ptz.svg')" /> -->
 
-          <div [class]="config.videoID + '-fullscreen'" (click)="toggleFullscreen()" title="Phóng lớn toàn màn hình">
+          <!-- <div [class]="config.videoID + '-fullscreen'" (click)="toggleFullscreen()" title="Phóng lớn toàn màn hình">
             <object [id]="config.videoID + '-fullscreenBtn-svg'" data="../../../assets/imgs/fullscreen.svg"
               type="image/svg+xml" style="pointer-events: none;">
               <img src="assets/imgs/fullscreen.svg" />
             </object>
+          </div> -->
+           <div class="fullscreen-btn" (click)="toggleFullscreen()" title="Phóng lớn toàn màn hình" [class]="config.videoID + '-fullscreen'">
+            <cds-icon [shape]="sizescreen" solid ></cds-icon>
           </div>
         </div>
       </div>

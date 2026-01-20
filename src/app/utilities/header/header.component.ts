@@ -7,16 +7,7 @@ import { ApiService } from '../../services/api.service';
 import { AuthService } from '../../services/auth.service';
 import { ShareDataService } from '../../services/share-data.service';
 import { GeneralService } from '../../services/general.service';
-// import { ShareDataService } from 'src/app/pages/share-data.service';
-// import { ApiService } from 'src/app/services/api.service';
-// import { AuthService } from 'src/app/services/auth.service';
-// // import { XacnhanComponent } from '../modal/xacnhan/xacnhan.component';
-// import { GeneralService } from 'app/services/general.service';
-// // import { DieukhoankhachhangComponent } from 'app/shared/components/dieukhoankhachhang/dieukhoankhachhang.component';
-// import { DieukhoanComponent } from 'app/shared/components/dieukhoan/dieukhoan.component';
-// import { XacnhanComponent } from 'app/shared/components/xacnhan/xacnhan.component';
-// import { forEach } from 'lodash';
-//declare var loadSFdata: Function;
+
 
 @Component({
   selector: 'app-header',
@@ -26,10 +17,8 @@ import { GeneralService } from '../../services/general.service';
 export class HeaderComponent implements OnInit {
   @ViewChildren('resizeBtn', { read: ElementRef }) resizeBtnChildren!: QueryList<ElementRef>;
   @ViewChild('xacnhanApp') xacnhanApp!: XacnhanComponent;
-  // @ViewChild('dkkh') dkkh!: DieukhoankhachhangComponent;
-  @ViewChild('dkApp') dkApp!: DieukhoanComponent;
-  // @ViewChild(DieukhoanComponent)dieukhoan!: DieukhoanComponent;
-  // @ViewChild(DieukhoankhachhangComponent)dieukhoan!: DieukhoankhachhangComponent;
+   @ViewChild('dkApp') dkApp!: DieukhoanComponent;
+  
   username: string ='';
   attShape: any;
   attTitle: any;
@@ -47,7 +36,6 @@ export class HeaderComponent implements OnInit {
     private auth: AuthService,
     private ser: ShareDataService,
     public general: GeneralService,
-    // private dieuKhoanService: DieuKhoanService
   ) { }
 
   ngOnInit() {
@@ -60,8 +48,7 @@ export class HeaderComponent implements OnInit {
     this.clrCloseMenuOnItemClick = true;
 
   }
-  
-  onXacNhanHuy(e:any) {
+    onXacNhanHuy(e:any) {
     if (e) {
       const tam = { Name: e }
       this.xacnhanApp.open(tam);

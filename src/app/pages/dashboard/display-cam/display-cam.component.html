@@ -10,7 +10,7 @@
                 <img src="assets/imgs/nen.jpg" alt="Girl in a jacket" style="height: 100%; width: 100%; border: none;">
             </div>
         </ng-template>
-        <cds-icon shape="window-close" *ngIf="playerConfig[idx] !== ''" (click)="rmClick(idx)" size="24" title="Đóng"
+        <cds-icon shape="window-close" *ngIf="playerConfig[idx]" (click)="rmClick(idx)" size="26" title="Đóng"
             style="background:transparent; --color: white ; position: absolute; top: 5px; right: 5px; z-index: 1000;cursor: pointer;">
         </cds-icon>
         <!-- <clr-icon shape="qr-code" *ngIf="playerConfig[idx] !== ''" (click)="genQrCode(idx)" size="22" title="Chia sẻ"

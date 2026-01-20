@@ -55,3 +55,26 @@ clr-radio-wrapper>input[type="radio"] {
     color: #fdb564;
     /* text-decoration-line: underline; */
 }
+/* .record-btn{
+    margin-top: -5px;
+} */
+.record-btn cds-icon {
+  color: #00e6e6;           
+  width: 20px;
+  height: 20px;
+}
+.reset-btn cds-icon {
+  color: #00e6e6;           
+  width: 20px;
+  height: 20px;
+}
+.snapshot-btn cds-icon {
+  color: #00e6e6;          
+  width: 20px;
+  height: 20px;
+}
+.fullscreen-btn cds-icon {
+  color: #00e6e6;           
+  width: 25px;
+  height: 25px;
+}

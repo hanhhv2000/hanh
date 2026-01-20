@@ -122,7 +122,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         this.convertCameraToNode(node)
       )
       this.addRunningStatusToTree(this.checkboxTree);
-      console.log(this.checkboxTree, this.CameraList_);
+
     }
     else {
       this.ser.showError('Không kết nối API được !');
@@ -265,7 +265,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   }
   collectCameras(node: CameraTreeNode): CameraTreeNode[] {
     if (node.level === 3) return [node];
-
     return (node.items ?? []).flatMap(c =>
       this.collectCameras(c)
     );
@@ -278,12 +277,10 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       }
       node = node.parent;
     }
-
   }
-  updateDisableState() {
-    const full =
-      this.selectedCameraIds.size >= this.dashboardLength;
 
+  updateDisableState() {
+    const full = this.selectedCameraIds.size >= this.dashboardLength;
     this.walkTree(this.checkboxTree, node => {
       if (node.level !== 3) return;
       node.disabled = full && !node.checked;
@@ -324,6 +321,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   trackById(_: number, node: TreeCheckboxNode) {
     return node.id;
   }
+
   getSelectedCameras(): TreeCheckboxNode[] {
     const result: TreeCheckboxNode[] = [];
     this.checkboxTree.forEach((group: any) => {
@@ -337,6 +335,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     });
     return result;
   }
+
   updateCameraDisableState(isChecking: boolean) {
     const full = this.selectedCameraIds.size >= this.dashboardLength;
     this.walkTree(this.checkboxTree, node => {
@@ -356,6 +355,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       }
     });
   }
+
   resetSubtree(root: any) {
     this.updatingSelection = false;
     this.walkTree([root], node => {
@@ -409,18 +409,49 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       }
     });
   }
-  ngAfterViewInit() {
+  getCameraIdFromVideoID(videoID: string): string | null {
+    const parts = videoID.split('_');
+    return parts.length >= 3 ? parts[1] : null;
+  }
+  uncheckCameraById(cameraId: string) {
+    let targetCam: CameraTreeNode | null = null;
 
+    this.walkTree(this.checkboxTree, node => {
+      if (node.level === 3 && node.id === cameraId) {
+        targetCam = node;
+      }
+    });
+
+    if (!targetCam) return;
+
+    // ❌ uncheck camera
+    (targetCam as CameraTreeNode).checked = false;
+    (targetCam as CameraTreeNode).disabled = false;
+
+    // 🔼 sync lại cha (area, group)
+    this.syncUp((targetCam as CameraTreeNode).parent);
+
+    // 🔒 cập nhật disable nếu đủ slot
+    this.updateDisableState();
+  }
+
+  ngAfterViewInit() {
     this.subscription.push(this.ser.subscribe('statusDashboard', (d: any) => {
-      console.log('d:', d)
       if (d) {
         this.dashboardLength = d.length;
-        this.resetSubtree(this.checkboxTree);
       }
     }))
 
     this.subscription.push(this.ser.subscribe('playersStatus', (d: any) => {
       this.cameraOnboard = d;
+      if (d.videoID) {
+        const cameraId = this.getCameraIdFromVideoID(d.videoID) || '';
+        const isSelected = this.selectedCameraIds.has(d.videoID.split('_')[1]);
+        if (isSelected) {
+          this.selectedCameraIds.delete(cameraId);
+          this.uncheckCameraById(cameraId);
+        }
+      }
 
     }));
     this.subscription.push(this.ser.subscribe('getLayoutCamera', (d: any) => {
@@ -430,10 +461,9 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
 
     }));
     this.subscription.push(this.ser.subscribe('fullDashboard', (d: any) => {
-      console.log('fullDashboard', this.selectedCameraIds, d);
     }))
     this.subscription.push(this.ser.subscribe('NotHLS', (d: any) => {
-      console.log('NotHLS', this.selectedCameraIds, d);
+
     }))
     this.cameraStatus.socketEventWithNoFilter.subscribe((x: any) => {
       setTimeout(() => {
@@ -475,7 +505,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   onDragStart(event: any, camera: any) {
     event.dataTransfer?.setData('item', JSON.stringify(camera));
     event.dataTransfer.effectAllowed = 'copyMove';
-
   }
   onDragEnd(event: DragEvent) {
     console.log('Drag ended');
@@ -545,7 +574,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     event.stopPropagation();
 
     if (node.nodeType === 'camera') {
-      console.log('Camera selected:', node.id);
 
     }
 
