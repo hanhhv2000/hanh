@@ -1,16 +1,12 @@
 import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ClrForm } from '@clr/angular';
-// import { XacnhanComponent } from 'app/utilities/modal/xacnhan/xacnhan.component';
-// import { ShareDataService } from 'share-data.service';
 import { XacnhanComponent } from '../xacnhan/xacnhan.component';
 import { Router } from '@angular/router';
 import { ShareDataService } from '../../../services/share-data.service';
 import { AuthService } from '../../../services/auth.service';
 import { ApiService } from '../../../services/api.service';
-// import { AuthService } from 'app/services/auth.service';
-// import axios from 'axios';
-// declare var window
+
 const CACHE_USER_INFO = 'userInfo';
 @Component({
   selector: 'app-dieukhoan',

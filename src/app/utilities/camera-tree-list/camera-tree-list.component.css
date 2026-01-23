@@ -81,6 +81,7 @@ input.clr-input[readonly] {
   border-radius: .2rem;
   padding: .8rem;
   width: 33rem;
+  color: #ebedf1 !important;
 }
 
 textarea.clr-input {
@@ -204,6 +205,7 @@ input.clr-input {
 :host ::ng-deep input[class^="clr-"] {
   /* width: 100% !important; */
   max-width: 100%;
+  color: #cfd3dc !important;
 }
 
 .clr-input,
@@ -468,8 +470,28 @@ clr-tree-node .tree-label {
 
 /* === Camera (level 3) === */
 .camera-label {
-  font-weight: 400;
-  color: #edeef0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: grab;
+  pointer-events: auto;
+  font-weight: 500;
+  color: #e6ecf5;
+}
+
+.drag-handle {
+  cursor: grab;
+}
+
+.cdk-drag-preview {
+  background: #1b2a32;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.cdk-drag-placeholder {
+  opacity: 0;
 }
 
 /* Disabled camera */
@@ -483,68 +505,29 @@ clr-tree-node .tree-label {
   color: #2563eb;
   font-weight: 500;
 }
-/* .camera-tree {
-  font-size: 13px;
-  line-height: 1.6;
+.tree-search input.clr-input {
+  background-color: #1f2933;
+  color: #e5e7eb;          
+  border: 1px solid #374151;
 }
 
-.camera-tree clr-tree-node {
-  padding: 2px 0;
+.tree-search input::placeholder {
+  color: #9ca3af;         
+}
+.search-icon {
+  position: absolute;
+  left: 10px;
+  margin-top: 5px;
+  color: #9ca3af;
+  pointer-events: none;
+}
+.search-input {
+  padding-left: 32px;
+  background-color: #1f2933;
+  color: #e5e7eb;
+  border: 1px solid #374151;
 }
 
-
-.camera-tree clr-tree-node > label,
-.camera-tree clr-tree-node > div {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+.search-input::placeholder {
+  color: #c1c5cc;
 }
-
-
-.camera-tree clr-tree-node[level="1"],
-.camera-tree .level-1 {
-  font-weight: 600;
-  color: #004a70;
-}
-
-
-.camera-tree clr-tree-node[level="2"],
-.camera-tree .level-2 {
-  margin-left: 16px;
-  font-weight: 500;
-  color: #005f8a;
-}
-
-
-.camera-tree clr-tree-node[level="3"],
-.camera-tree .level-3 {
-  margin-left: 32px;
-  font-weight: 400;
-  color: #333;
-}
-
-
-.camera-tree input[type="checkbox"]:disabled + span,
-.camera-tree .disabled {
-  color: #999;
-  cursor: not-allowed;
-}
-*/
-
-/* .camera-tree clr-tree-node:hover {
-  background-color: #151618;
-  border-radius: 4px;
-} */
-
-/*
-.camera-tree input[type="checkbox"] {
-  transform: scale(0.95);
-  cursor: pointer;
-}
-
-
-.camera-tree .tree-label {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-} */

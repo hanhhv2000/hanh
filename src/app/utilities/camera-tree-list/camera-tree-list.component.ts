@@ -1,14 +1,13 @@
-import { ChangeDetectorRef, Component, ElementRef, Input, OnDestroy, OnInit, QueryList, SimpleChanges, ViewChildren, ViewEncapsulation } from '@angular/core';
+import { Component, ElementRef, Input, OnDestroy, OnInit, QueryList, ViewChildren } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { ApiService } from '../../services/api.service';
 import { ShareDataService } from '../../services/share-data.service';
 import { CamStatusManagerService } from '../../services/cam-status-manager.service';
-import { AuthService } from '../../services/auth.service';
 import { ITreeNodeModel } from '../../interfaces/treenodemodel';
 import { TreeCheckboxNode } from '../../interfaces/treebox';
 import { ClrSelectedState } from '@clr/angular';
-import { File, TreeSelected } from '../../interfaces/treecameracheckbox';
+import { File } from '../../interfaces/treecameracheckbox';
 
 interface CameraTreeNode {
   id?: string;
@@ -23,35 +22,6 @@ interface CameraTreeNode {
   status?: 'success' | 'info' | 'danger' | 'neutral';
   isSolid?: boolean;
 }
-
-const RUNSTATUS = [
-  {
-    type: '0',
-    name: "ADDED"
-  },
-  {
-    type: '1',
-    name: "STARTING"
-  },
-  {
-    type: "2",
-    name: "RUNNING"
-  },
-  {
-    type: "3",
-    name: "STOPPING"
-  },
-  {
-    type: "4",
-    name: "STOPPED"
-  },
-  {
-    type: "5",
-    name: "SCHEDULED"
-  }
-]
-
-type ServiceName = 'hls' | 'ptz' | 'recording' | 'mjpeg' | 'rtsp' | 'ws';
 
 @Component({
   selector: 'app-camera-tree-list',
@@ -68,23 +38,19 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   cameraForm: FormGroup;
   subscription: Subscription[] = [];
   cameraOnboard: any = [];
-  duplicated: boolean = false;
   cameraList: any = [];
-  dynamicBoolean: boolean = true;
   spinnerVisible: boolean = false;
   eventDragg: boolean = true;
-  eventDisable: boolean = false;
-  iconDuplicate: string = 'shield';
-  choncam: string = 'Không chọn'
   arrListCam: any = [];
-  treeData: any = [];
   CameraList_: any = [];
-  dashboardLength!: number;
-  private updatingSelection: boolean = false;
-  selectedCameras: any[] = [];
+  dashboardLength: number = 4;
+  updatingSelection: boolean = false;
   selectedCameraIds = new Set<string>();
   cameraSelection: boolean = true;
   checkboxTree: CameraTreeNode[] = [];
+  searchText = '';
+  filteredTree: any[] = [];
+
   constructor(
     private api: ApiService,
     private ser: ShareDataService,
@@ -99,38 +65,43 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   async ngOnInit() {
     this.getAllCamera(true);
     this.getAllCameras();
-
   }
   getChildren(folder: File) {
     return folder.files;
   }
   async getAllCameras() {
-    let res = await this.api.getAllCameras_aicams();
-    if (res.status === 'OK') {
-      this.CameraList_ = res.data;
+    try {
+      let res = await this.api.getAllCameras_aicams();
+      if (res.status === 'OK') {
+        this.CameraList_ = res.data;
+      }
+    }
+    catch (er) {
+      this.ser.showError('Lỗi:' + er);
     }
   }
 
   async getAllCamera(sta: boolean) {
     this.updatingSelection = false;
-    this.cameraGroups = [];
     this.checkboxTree = [];
-    const res = await this.api.getAllCameras_aicam();
-    if (res.status === 'OK') {
-
-      this.checkboxTree = res.data.map((node: any) =>
-        this.convertCameraToNode(node)
-      )
-      this.addRunningStatusToTree(this.checkboxTree);
-
+    try {
+      const res = await this.api.getAllCameras_aicam();
+      if (res) {
+        if (res.status === 'OK') {
+          this.checkboxTree = res.data.map((node: any) =>
+            this.convertCameraToNode(node)
+          )
+          this.addRunningStatusToTree(this.checkboxTree);
+          this.filteredTree = this.checkboxTree;
+        }
+        setTimeout(() => {
+          this.updatingSelection = true;
+        });
+      }
     }
-    else {
-      this.ser.showError('Không kết nối API được !');
-      return
+    catch (er) {
+      throw er;
     }
-    setTimeout(() => {
-      this.updatingSelection = true;
-    });
   }
   convertNodeToFile(node: any, level: 1 | 2 | 3 = 1): File {
     const isArea = node.nodeType === 'area';
@@ -156,7 +127,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     } else {
       level = 2;
     }
-
     const current: CameraTreeNode = {
       id: node.nodeType === 'camera' ? node.id : undefined,
       name: node.label,
@@ -184,18 +154,18 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       ])
     );
 
-    const walk = (list: CameraTreeNode[]) => {
+    const arrList = (list: CameraTreeNode[]) => {
       list.forEach(node => {
         if (node.level === 3 && node.id) {
           (node as any).running_status = statusMap.get(node.id) ?? 'OFFLINE';
           this.updateCameraState(node);
         }
         if (node.items?.length) {
-          walk(node.items);
+          arrList(node.items);
         }
       });
     };
-    walk(nodes);
+    arrList(nodes);
   }
   //*==============================================================//
 
@@ -227,6 +197,11 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         input.checked = false;
         return;
       }
+      if (cam.running_status !== 'START') {
+        this.ser.showInfo('Luồng camera không tốt!');
+        input.checked = false;
+        return;
+      }
       cam.checked = true;
       this.selectedCameraIds.add(cam.id!);
       this.ser.transferData('getCameraSelected', cam);
@@ -238,7 +213,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   }
   toggleParent(node: CameraTreeNode, checked: boolean) {
     if (!checked) {
-      this.walkTree([node], n => {
+      this.camTree([node], n => {
         n.checked = false;
         n.indeterminate = false;
         if (n.level === 3) {
@@ -250,13 +225,15 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       return;
     }
     const cams = this.collectCameras(node);
-    let available =
-      this.dashboardLength - this.selectedCameraIds.size;
+    let available = this.dashboardLength - this.selectedCameraIds.size;
 
     for (const cam of cams) {
+      if (cam.running_status !== 'START') {
+        cam.checked = false;
+        continue;
+      }
       if (available <= 0) break;
       if (cam.checked) continue;
-
       cam.checked = true;
       this.selectedCameraIds.add(cam.id!);
       this.ser.transferData('getCameraSelected', cam);
@@ -280,10 +257,17 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   }
 
   updateDisableState() {
-    const full = this.selectedCameraIds.size >= this.dashboardLength;
-    this.walkTree(this.checkboxTree, node => {
+    const available = this.dashboardLength - this.selectedCameraIds.size;
+    this.camTree(this.filteredTree, node => {
       if (node.level !== 3) return;
-      node.disabled = full && !node.checked;
+
+      const isSelected = this.selectedCameraIds.has(node.id!);
+      if (isSelected) {
+        node.disabled = false;
+      }
+      else {
+        node.disabled = available <= 0;
+      }
     });
   }
   isCameraDisabled(cameraId: string | null): boolean {
@@ -324,7 +308,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
 
   getSelectedCameras(): TreeCheckboxNode[] {
     const result: TreeCheckboxNode[] = [];
-    this.checkboxTree.forEach((group: any) => {
+    this.filteredTree.forEach((group: any) => {
       group.items?.forEach((area: any) => {
         area.items?.forEach((cam: any) => {
           if (cam.selected === ClrSelectedState.SELECTED) {
@@ -338,7 +322,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
 
   updateCameraDisableState(isChecking: boolean) {
     const full = this.selectedCameraIds.size >= this.dashboardLength;
-    this.walkTree(this.checkboxTree, node => {
+    this.camTree(this.filteredTree, node => {
       if (node.level === 3) {
         const id = node.data?.id;
         const isSelected = this.selectedCameraIds.has(id);
@@ -358,7 +342,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
 
   resetSubtree(root: any) {
     this.updatingSelection = false;
-    this.walkTree([root], node => {
+    this.camTree([root], node => {
       node.selected = 0;
       node.disabled = false;
       if (node.level === 3) {
@@ -373,34 +357,63 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     }, 0);
   }
 
-  forceResetSubtree(root: any) {
-    this.updatingSelection = false;
-    this.walkTree([root], node => {
-      node.selected = 0;
-      node.disabled = false;
-      if (node.level === 3) {
-        const id = node.data?._id;
-        if (id) {
-          this.selectedCameraIds.delete(id);
-        }
-      }
-    });
-    setTimeout(() => {
-      this.updatingSelection = true;
-    }, 0);
-  }
-
-  walkTree(nodes: any[], cb: (node: any) => void) {
+  camTree(nodes: any[], nut: (node: any) => void) {
     if (!nodes) return;
     nodes.forEach(n => {
-      cb(n);
+      nut(n);
       if (n.items?.length) {
-        this.walkTree(n.items, cb);
+        this.camTree(n.items, nut);
       }
     });
   }
   // ===========================================================//
+  onSearchTree() {
+    const keyword = this.searchText.trim().toLowerCase();
+    if (!keyword) {
+      this.filteredTree = this.checkboxTree;
+      this.collapseAll(this.filteredTree);
+      return;
+    }
+    this.filteredTree = this.filterTree(this.checkboxTree, keyword);
+  }
+  filterTree(tree: any[], keyword: string): any[] {
+    return tree.map(group => {
+      const areas = group.items?.map((area: any) => {
+        const cams = area.items?.filter((cam: any) =>
+          cam.name.toLowerCase().includes(keyword)
+        );
+        if (cams?.length) {
+          return {
+            ...area,
+            items: cams,
+            expanded: true
+          };
+        }
+        if (area.name.toLowerCase().includes(keyword)) {
+          return {
+            ...area,
+            expanded: true
+          };
+        }
+        return null;
+      }).filter(Boolean);
 
+      if (areas?.length || group.name.toLowerCase().includes(keyword)) {
+        return {
+          ...group,
+          items: areas,
+          expanded: true
+        };
+      }
+      return null;
+    }).filter(Boolean);
+  }
+  collapseAll(tree: any[]) {
+    tree.forEach(g => {
+      g.expanded = false;
+      g.items?.forEach((a: any) => a.expanded = false);
+    });
+  }
 
   normalizeCamera(area: TreeCheckboxNode) {
     area.items?.forEach(cam => {
@@ -415,34 +428,52 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   }
   uncheckCameraById(cameraId: string) {
     let targetCam: CameraTreeNode | null = null;
-
-    this.walkTree(this.checkboxTree, node => {
+    this.camTree(this.filteredTree, node => {
       if (node.level === 3 && node.id === cameraId) {
         targetCam = node;
       }
     });
 
     if (!targetCam) return;
-
-    // ❌ uncheck camera
     (targetCam as CameraTreeNode).checked = false;
     (targetCam as CameraTreeNode).disabled = false;
-
-    // 🔼 sync lại cha (area, group)
     this.syncUp((targetCam as CameraTreeNode).parent);
-
-    // 🔒 cập nhật disable nếu đủ slot
     this.updateDisableState();
   }
 
+  checkCameraById(cameraId: string) {
+    let targetCam: CameraTreeNode | null = null;
+    this.camTree(this.filteredTree, node => {
+      if (node.level === 3 && node.id === cameraId) {
+        targetCam = node as CameraTreeNode;
+      }
+    });
+    if (!targetCam) return;
+    (targetCam as CameraTreeNode).checked = true;
+    (targetCam as CameraTreeNode).disabled = true;
+    this.expandParents((targetCam as CameraTreeNode).parent);
+    if ((targetCam as CameraTreeNode).parent) {
+      this.syncUp((targetCam as CameraTreeNode).parent);
+    }
+    this.updateDisableState();
+  }
+expandParents(node?: CameraTreeNode | null) {
+  let current = node;
+  while (current) {
+    current.expanded = true;
+    current = current.parent;
+  }
+}
   ngAfterViewInit() {
     this.subscription.push(this.ser.subscribe('statusDashboard', (d: any) => {
       if (d) {
         this.dashboardLength = d.length;
+        this.updateDisableState();
       }
     }))
 
     this.subscription.push(this.ser.subscribe('playersStatus', (d: any) => {
+      if (d == '') return;
       this.cameraOnboard = d;
       if (d.videoID) {
         const cameraId = this.getCameraIdFromVideoID(d.videoID) || '';
@@ -452,25 +483,41 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
           this.uncheckCameraById(cameraId);
         }
       }
-
     }));
+    this.subscription.push(this.ser.subscribe('CacheCamera', (d: any) => {
+      if (!d) return;
+      if (d.videoID) {
+        const cameraId = this.getCameraIdFromVideoID(d.videoID) || '';
+        this.selectedCameraIds.add(cameraId);
+        setTimeout(() => {
+           this.checkCameraById(cameraId);
+        }, 500);
+       
+
+      }
+    }))
+    this.subscription.push(this.ser.subscribe('fullDashboard', (d: any) => {
+
+    }))
     this.subscription.push(this.ser.subscribe('getLayoutCamera', (d: any) => {
       this.arrListCam = [];
       d = d.filter((item: any) => item.text !== '---Tất cả---')
       this.arrListCam = [...d];
 
     }));
-    this.subscription.push(this.ser.subscribe('fullDashboard', (d: any) => {
-    }))
-    this.subscription.push(this.ser.subscribe('NotHLS', (d: any) => {
 
+    this.subscription.push(this.ser.subscribe('NotHLS', (d: any) => {
+      if (d) {
+        this.selectedCameraIds.delete(d._id);
+        this.uncheckCameraById(d._id);
+      }
     }))
     this.cameraStatus.socketEventWithNoFilter.subscribe((x: any) => {
       setTimeout(() => {
         const tam = JSON.stringify(x.data);
         const streamT = JSON.parse(tam);
         if (tam) {
-          this.cameraGroups.forEach(c => {
+          this.filteredTree.forEach(c => {
             c.cameras.forEach((d: any) => {
               if (d.cameraId == streamT.value.ccid) {
                 d.running_status = streamT.value.running_status;
@@ -502,12 +549,26 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   ngOnDestroy(): void {
     this.subscription.forEach(subscription => { subscription.unsubscribe() });
   }
-  onDragStart(event: any, camera: any) {
-    event.dataTransfer?.setData('item', JSON.stringify(camera));
-    event.dataTransfer.effectAllowed = 'copyMove';
+  onDragStart(event: any, cam: any) {
+      const item = {
+      id: cam.id,
+      name: cam.name,
+      level: cam.level,
+      status: cam.status,
+      running_status: cam.running_status
+    };
+    if (item.running_status == 'START') {
+      event.dataTransfer?.setData('application/json', JSON.stringify(item));
+      event.dataTransfer.effectAllowed = 'copyMove';
+      cam.checked = true;
+      this.selectedCameraIds.add(cam.id);
+      this.syncUp(cam);
+      this.updateDisableState();
+    } else
+      this.ser.showInfo('Luồng camera không tốt');
   }
   onDragEnd(event: DragEvent) {
-    console.log('Drag ended');
+    console.log('Drag ended',);
   }
 
   updateCameraState(camera: CameraTreeNode) {
@@ -560,7 +621,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     loop(nodes);
   }
 
-
   showCameraModal(camera: any) {
     let tam = {
       title: 'Chọn',
@@ -570,17 +630,18 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       shapeTitle: 'plus-circle'
     }
   }
+
   onNodeClick(event: MouseEvent, node: any) {
     event.stopPropagation();
-
     if (node.nodeType === 'camera') {
-
     }
 
   }
+
   ondblClick(camera: any) {
     this.ser.transferData('sendCamDoubleClick', JSON.stringify(camera));
   }
+
   private isElementHasClass(element: any, className: string) {
     if (element) {
       return element.classList.contains(className);
@@ -589,16 +650,13 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     }
   }
 
-
-
-
-
   getListFileVideo(cam: any) {
     var arrTemp = [];
     arrTemp.push(cam);
     arrTemp.push(this.arrListCam);
 
   }
+
   async getCameraById(Id: string) {
     try {
       const res = await this.api.getCameraById_aicam(Id)

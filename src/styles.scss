@@ -545,3 +545,9 @@ hr {
   transform: translateZ(0);
   backface-visibility: hidden;
 }
+/*=======================BUTTON===================*/
+.clr-vertical-nav {
+  --clr-vertical-nav-toggle-icon-color: #ebf1ee;
+  --clr-vertical-nav-toggle-icon-hover-color: #9ca7a2;
+   --clr-vertical-nav-bg-color: #1e1e2f;
+}

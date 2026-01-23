@@ -1,7 +1,7 @@
-<gridster #grdCam [options]="options" (drop)="drop($event,this)" (dragover)="allow_Drop($event)">
+<gridster #grdCam [options]="options" >
     <app-spinner [visible]="spinnerVisible"></app-spinner>
-    <gridster-item [item]="item" *ngFor="let item of dashboard;let idx=index;" (mouseover)="item?.['id'] && ListOutHover(item['id'])"
-        (dragover)="allowDrop($event,idx)">
+    <gridster-item *ngFor="let item of dashboard;let idx=index;" (mouseover)="item?.['id']"
+        [item]="item" (dragover)="allowDrop($event,idx)"  (drop)="onDropToSlot($event, idx)" >
         <app-ivmsplayer-videojs *ngIf="playerConfig[idx]; else elseBlock" [config]="playerConfig[idx]"
             (fullScreen)="onfullScreen($event)">
         </app-ivmsplayer-videojs>
@@ -13,8 +13,5 @@
         <cds-icon shape="window-close" *ngIf="playerConfig[idx]" (click)="rmClick(idx)" size="26" title="Đóng"
             style="background:transparent; --color: white ; position: absolute; top: 5px; right: 5px; z-index: 1000;cursor: pointer;">
         </cds-icon>
-        <!-- <clr-icon shape="qr-code" *ngIf="playerConfig[idx] !== ''" (click)="genQrCode(idx)" size="22" title="Chia sẻ"
-            style="background:transparent; --color: white ; position: absolute; top: 30px; right: 5px; z-index: 1000;cursor: pointer;">
-        </clr-icon> -->
     </gridster-item>
 </gridster>

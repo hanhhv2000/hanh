@@ -9,6 +9,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { GridsterModule } from 'angular-gridster2';
 import { ClarityModule, ClrFormsModule } from '@clr/angular';
 import { PresetsComponent } from './presets/presets.component';
+import { DragDropModule } from '@angular/cdk/drag-drop';
 
 
 @NgModule({
@@ -23,6 +24,7 @@ import { PresetsComponent } from './presets/presets.component';
     ClarityModule,
     ReactiveFormsModule,
     ClrFormsModule,
+    DragDropModule
       ],
   exports:[DashboardComponent,DisplayCamComponent,PresetsComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

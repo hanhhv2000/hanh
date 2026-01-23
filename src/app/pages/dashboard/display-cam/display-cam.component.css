@@ -16,7 +16,8 @@ gridster {
   transition: all 0.2s ease-in-out;     
   transform: translateZ(0);             
   backface-visibility: hidden;           
-  background-color: #fff;               
+  background-color: #fff;   
+  pointer-events: auto;            
 }
 
 

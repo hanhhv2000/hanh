@@ -140,7 +140,7 @@ export class SidebarCamComponent implements OnInit {
       }
     }
     this.ser.transferData('Layout', new_data);
-    this.ser.transferData('playersStatus', '');
+    // this.ser.transferData('playersStatus', '');
     this.ser.currentPlayingPreset = new_data==null?new_data:null;
   }
   onMouseDown(e: MouseEvent) {

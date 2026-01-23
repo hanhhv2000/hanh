@@ -146,7 +146,7 @@ export class SidebarComponent implements OnInit {
     new_data.Name = ten;
     this.shared.layoutConfigCam = new_data;
     this.ser.transferData('Layout', new_data);
-    this.ser.transferData('playersStatus', '');
+    // this.ser.transferData('playersStatus', '');
   }
   private trans_sig_pin(sig: boolean) {
     let new_sig = new spiner_sig();

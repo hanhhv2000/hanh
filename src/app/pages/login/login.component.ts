@@ -320,7 +320,6 @@ export class LoginComponent implements AfterViewInit, OnInit {
     }
     catch (er: any) {
       this.ser.showError('Lỗi: ' + (er?.message || er));
-
     }
   }
 }

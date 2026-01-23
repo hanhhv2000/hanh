@@ -15,12 +15,13 @@ import { CameraTreeListComponent } from './camera-tree-list/camera-tree-list.com
 import {
   ClarityIcons, homeIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, replayOneIcon, replayAllIcon,listIcon,
   userIcon, boltIcon, sadFaceIcon, bugIcon, shieldIcon, certificateIcon, folderIcon, starIcon, angleIcon,logoutIcon,minusIcon,
-  mapIcon, lineChartIcon, dashboardIcon, fileIcon, rewindIcon, plusCircleIcon, videoCameraIcon, applicationIcon,syncIcon,
+  mapIcon, lineChartIcon, dashboardIcon, fileIcon, rewindIcon, plusCircleIcon, videoCameraIcon, applicationIcon,syncIcon,searchIcon,
   plusIcon, recycleIcon, vmwAppIcon, playIcon, storageIcon, warningStandardIcon, noteIcon, trashIcon, nodeIcon,tapeDriveIcon,
   cogIcon, gridViewIcon, objectsIcon, wrenchIcon, atomIcon, inboxIcon, timesCircleIcon, pauseIcon, shuffleIcon, stopIcon, stepForwardIcon,
   angleDoubleIcon, resizeIcon, shrinkIcon, videoGalleryIcon, imageGalleryIcon, networkGlobeIcon, shieldCheckIcon, shieldXIcon, folderOpenIcon, tabletIcon
 } from '@cds/core/icon';
 import { IvmsplayerVideoJSComponent } from './ivmsplayer_videojs/ivmsplayer_videojs.component';
+import { DragDropModule } from '@angular/cdk/drag-drop';
 // import { PresetAppComponent } from './modal/preset-app/preset-app.component';
 // import { PresetComponent } from './modal/preset/preset.component';
 // import { TreeboxComponent } from './modal/treebox/treebox.component';
@@ -31,7 +32,7 @@ ClarityIcons.addIcons(homeIcon, angleIcon, successStandardIcon, infoStandardIcon
   sadFaceIcon, shieldIcon, certificateIcon, bugIcon, folderIcon, mapIcon, warningStandardIcon, noteIcon, trashIcon,listIcon,minusIcon,
   lineChartIcon, cogIcon, gridViewIcon, objectsIcon, wrenchIcon, recycleIcon, atomIcon, resizeIcon, shrinkIcon, applicationIcon,syncIcon,
   dashboardIcon, inboxIcon, timesCircleIcon, pauseIcon, shuffleIcon, stopIcon, stepForwardIcon, folderOpenIcon, nodeIcon,logoutIcon,
-  angleDoubleIcon, videoGalleryIcon, imageGalleryIcon, networkGlobeIcon, shieldCheckIcon, shieldXIcon, tabletIcon);
+  angleDoubleIcon, videoGalleryIcon, imageGalleryIcon, networkGlobeIcon, shieldCheckIcon, shieldXIcon, tabletIcon,searchIcon);
 @NgModule({
   declarations: [
      HeaderComponent, SidebarComponent, SidebarCamComponent,  SidebarNavComponent,CameraTreeListComponent,
@@ -39,7 +40,7 @@ ClarityIcons.addIcons(homeIcon, angleIcon, successStandardIcon, infoStandardIcon
 
   imports: [
     CommonModule, RouterModule, ClarityModule, FormsModule
-    , ReactiveFormsModule, GridsterModule,SharedModule,ClrTreeViewModule,
+    , ReactiveFormsModule, GridsterModule,SharedModule,ClrTreeViewModule,DragDropModule
     
   ],
   exports: [

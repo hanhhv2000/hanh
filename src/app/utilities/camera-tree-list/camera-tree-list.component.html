@@ -1,18 +1,23 @@
+<div class="clr-input-wrapper">
+   <cds-icon shape="search" solid class="search-icon"></cds-icon>
+  <input type="text" class="clr-input search-input" placeholder="Tìm camera..." [(ngModel)]="searchText" (input)="onSearchTree()" />
+ </div>
 <div class="tree-wrapper" [ngStyle]="{'height.px': height }">
   <clr-tree class="camera-tree">
-  <clr-tree-node *ngFor="let group of checkboxTree" [clrExpanded]="true">
-    <input type="checkbox" [checked]="group.checked" (change)="onToggle(group, $event)" />
-    <span class="tree-label group-label">{{ group.name }}</span>
-    <clr-tree-node *ngFor="let area of group.items">
-      <input type="checkbox" [checked]="area.checked" (change)="onToggle(area, $event)" />
-      <span class="tree-label area-label">{{ area.name }}</span>
-      <clr-tree-node *ngFor="let cam of area.items">
-        <input type="checkbox" [checked]="cam.checked" [disabled]="cam.disabled" (change)="onToggle(cam, $event)" />
-        <span class="tree-label camera-label" [title]="cam.name">
-         <cds-icon shape="video-camera" [solid]="cam.isSolid" [status]="cam.status"></cds-icon> {{cam.name}}
-        </span>
+    <clr-tree-node *ngFor="let group of filteredTree" [clrExpanded]="true">
+      <input type="checkbox" [checked]="group.checked" (change)="onToggle(group, $event)" />
+      <span class="tree-label group-label">{{ group.name }}</span>
+      <clr-tree-node *ngFor="let area of group.items">
+        <input type="checkbox" [checked]="area.checked" (change)="onToggle(area, $event)" />
+        <span class="tree-label area-label">{{ area.name }}</span>
+        <clr-tree-node *ngFor="let cam of area.items" [draggable]="cam.level==3" (dragstart)="onDragStart($event, cam)"
+          (dragend)="onDragEnd($event)">
+          <input type="checkbox" [checked]="cam.checked" [disabled]="cam.disabled" (change)="onToggle(cam, $event)" />
+          <span class="tree-label camera-label" [title]="cam.name">
+            <cds-icon shape="video-camera" [solid]="cam.isSolid" [status]="cam.status"></cds-icon> {{cam.name}}
+          </span>
+        </clr-tree-node>
       </clr-tree-node>
     </clr-tree-node>
-  </clr-tree-node>
   </clr-tree>
 </div>
