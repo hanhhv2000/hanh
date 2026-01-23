@@ -2,7 +2,9 @@
 import { Component, ElementRef, Input, OnInit, NgZone, Output, EventEmitter, SimpleChanges, ViewChildren, QueryList } from '@angular/core';
 import moment from 'moment';
 import fixWebmDuration from "fix-webm-duration";
-declare var Hls: any;
+import Hls from 'hls.js';
+
+// declare var Hls: any;
 declare var videojs: any;
 declare var Panzoom: any;
 declare var cv: any;
@@ -1699,121 +1701,7 @@ getPlayBtnClass() {
     return false;
   }
 
-  // onMode(mode:any) {
-  //   switch (mode) {
-  //     case '1': return 1;
-  //     case '2': return 2;
-  //     case '3': return 3;
-  //     case '0': return 0;
-
-  //   }
-
-  // }
-
-  // async getTestConnect() {
-  //   const res = await this.api.getTest_Connection(this.addPtz, this.userPtz, this.passPtz, this.portPtz.toString());
-  //   if (res.code == 1) {
-  //     return true
-  //   }
-  //   else
-  //     return false;
-  // }
-  // getMoveUpPtz() {
-  //   if (this.getTestConnect()) {
-  //     this.move(0, this.stepPanTilt, 0, 'UP');
-  //   } else
-  //     this.ser.showWarn('lỗi, camera không xoay lên được');
-  // }
-  // getMoveLeftPtz() {
-  //   if (this.getTestConnect()) {
-  //     this.move(-this.stepPanTilt, 0, 0, 'LEFT');
-  //   } else
-  //     this.ser.showWarn('lỗi, camera không xoay trái được');
-
-  // }
-  // getMoveRightPtz() {
-  //   if (this.getTestConnect()) {
-  //     this.move(this.stepPanTilt, 0, 0, 'RIGHT');
-  //   } else
-  //     this.ser.showWarn('lỗi, camera không xoay phải được');
-
-  // }
-  // getMoveDownPtz() {
-  //   if (this.getTestConnect()) {
-  //     this.move(0, -this.stepPanTilt, 0, 'DOWN');
-  //   } else
-  //     this.ser.showWarn('lỗi, camera không xoay xuống được');
-
-  // }
-  // async getMoveHomePtz() {
-  //   const res = await this.api.getMoveHomePtz(this.addPtz, this.userPtz, this.passPtz, this.portPtz.toString());
-  //   if (res.code !== 1)
-  //     this.ser.showWarn('camera không xoay được! Vui lòng kiểm tra chương trình!');
-  // }
-  // async move(x: number, y: number, z: number, opt: string) {
-  //   return new Promise(async resolve => {
-  //     const resStatus = await this.api.getStatusPtz(this.addPtz, this.userPtz, this.passPtz, this.portPtz.toString());
-  //     if (resStatus.code == 1) {
-  //       let tam = resStatus.data.ptzstatus.position;
-  //       let newX = tam.x + x;
-  //       let newY = tam.y + y;
-  //       let newZ = tam.zoom + z;
-  //       switch (opt) {
-  //         case 'UP':
-  //           if (newX >= 1) {
-  //             this.ser.showWarn('Lỗi, tới hạn góc xoay camera lên!');
-  //             return false;
-  //           }
-  //           break;
-  //         case 'DOWN':
-  //           if (newX <= -1) {
-  //             this.ser.showWarn('Lỗi, tới hạn góc xoay camera xuống!');
-  //             return false;
-  //           }
-  //           break;
-  //         case 'LEFT':
-  //           if (newY >= 1) {
-  //             this.ser.showWarn('Lỗi, tới hạn góc xoay trái camera !');
-  //             return false;
-  //           }
-  //           break;
-  //         case 'RIGHT':
-  //           if (newY <= -1) {
-  //             this.ser.showWarn('Lỗi, tới hạn góc xoay phải camera!');
-  //             return false;
-  //           }
-  //           break;
-  //         case 'IN':
-  //           if (newZ >= 1) {
-  //             this.ser.showWarn('Lỗi, tới hạn góc zoomin camera!');
-  //             return false;
-  //           }
-  //           break;
-  //         case 'OUT':
-  //           if (newZ <= 0) {
-  //             this.ser.showWarn('Lỗi, tới hạn góc zoomout camera!');
-  //             return false;
-  //           }
-  //           break;
-  //       }
-  //       const res = await this.api.getMovePtz(this.addPtz, this.userPtz, this.passPtz, this.portPtz.toString(), newX, newY, newZ, this.isAbsolute);
-  //       if (res.code !== 1)
-  //         this.ser.showWarn('Lỗi! Vui lòng kiểm tra chương trình!')
-  //     }
-  //   })
-  // }
-  // getZoomIn() {
-  //   if (this.getTestConnect()) {
-  //     this.move(0, 0, this.stepZoom, 'IN');
-  //   } else
-  //     this.ser.showWarn('lỗi, không phóng lớn được');
-  // }
-  // getZoomOut() {
-  //   if (this.getTestConnect()) {
-  //     this.move(0, 0, -this.stepZoom, 'OUT');
-  //   } else
-  //     this.ser.showWarn('lỗi, không phóng lớn được');
-  // }
+  
   motionClick() {
     if (this.motionObj.motionDetection)
       this.motionObj.motionDetection = false

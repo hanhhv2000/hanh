@@ -19,12 +19,11 @@ declare var onOffFullScreen: Function;
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent implements OnInit {
-  // @Output('dataResize') dataResize = new EventEmitter<any>();
   @ViewChild('resizeBtn') resizeBtn!: HeaderComponent;
   private subscription: Subscription[] =[];
 
   constructor(
-    //  private breakpointObserver: BreakpointObserver,
+ 
     private router: Router,
     private titleService: Title,
     private api: ApiService,
@@ -32,20 +31,17 @@ export class AppComponent implements OnInit {
     private auth: AuthService,
     private ser: ShareDataService,
     private cam_status_manager: CamStatusManagerService,
-    // private elementRef: ElementRef
+
   ) { }
 
   async ngOnInit() {
     console.log('App init');
     this.titleService.setTitle(this.appConfig.appTitle);
     (window as any).nw?.Window?.get().maximize();
-    // this.router.events.subscribe((val) => {
-    //   // see also 
-    //   console.log('Path Hiện tại', val)
-    // });
+   
     if (!environment.production) {
-      console.debug(`Current route: ${this.router.url}`);
-      (window as any).nw?.Window?.get().showDevTools();
+      // console.debug(`Current route: ${this.router.url}`);
+      // (window as any).nw?.Window?.get().showDevTools();
     }
     this.subscription.push(this.ser.subscribe('onResize', d => {
       setTimeout(() => {
@@ -53,29 +49,17 @@ export class AppComponent implements OnInit {
       }, 200);
     }));
 
-    // Last session still valid, get latest user info and save to cache
-    if (this.auth.userInfo) {
-    
-      this.cam_status_manager.startSocket(this.auth.userInfo.token);
+       if (this.auth.userInfo) {
+          this.cam_status_manager.startSocket(this.auth.userInfo.token);
     }
-    // this.cam_status_manager.startSocket(this.auth.userInfo.token);
+
     this.router.initialNavigation();
   }
-  // emitChangeValue(d) {
-  //   this.dataResize.emit({ d });
-  // }
+  
   ngOnDestroy(): void {
      if (this.subscription) {
         this.subscription.forEach(subscription => { subscription.unsubscribe() });
       }
   }
-  // changeBtn() {
-  //   //  let el = this.resizeBtn.button.nativeElement;
-  //   let ele = document.getElementsByClassName('btn')[0].children;
-  //   console.log(ele)
-  // }
-//   ngAfterViewInit() {
-//     this.elementRef.nativeElement.ownerDocument
-//         .body.style.backgroundColor ='blue';
-// }
+  
 }

@@ -100,7 +100,10 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
 
   initCache() {
     this.LIST_SELECTED_CAMERA = this.getCache(KEY_LIST_SELECTED_CAMERA);
-    if (!this.LIST_SELECTED_CAMERA) return;
+    if (!this.LIST_SELECTED_CAMERA) {
+      this.LIST_SELECTED_CAMERA = [];
+      return;
+    }
     setTimeout(() => {
       this.getCacheCamToSlot();
     }, 100);
@@ -152,19 +155,8 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
           const parts = d.videoID.split("_");
           if (msg.id == parts[1])
             this.rmClick(parts[2]);
-           
         }
       });
-       let temp:any =[];
-       if(!this.LIST_SELECTED_CAMERA) return;
-        this.LIST_SELECTED_CAMERA.forEach((d:any)=>{
-          const parts = d.videoID.split("_");
-           if (msg.id !== parts[1])
-            temp.push(d);
-        })
-        this.LIST_SELECTED_CAMERA = [...temp];
-       this.clearCache(); 
-       this.setCache(this.LIST_SELECTED_CAMERA);
     }))
   }
 
@@ -257,21 +249,42 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.playerConfig = Array(len).fill(null);
       this.ser.transferData('statusDashboard', [...this.dashboard]);
     } else {
-      let arr: any[] = [];
       let tam = this.playerConfig.filter((p: any) => p?.videoID);
       this.playerConfig = Array(len).fill(null);
       this.ser.transferData('statusDashboard', [...this.dashboard]);
+      let num: number = 0;
       tam.forEach((d: any) => {
         const parts = d.videoID.split("_");
-        arr.push(parts[1]);
+        if (tam.length <= len) {
+          setTimeout(() => {
+            this.playerConfig[parts[2]] = d;
+          }, 200);
+        }
+        else {
+            if (num < len) {
+            setTimeout(() => {
+              this.playerConfig[parts[2]] = d;
+            }, 200);
+            num = num + 1;
+          } else {
+            // }
+            this.ser.transferData('playersStatus', d);
+            this.LIST_SELECTED_CAMERA = this.LIST_SELECTED_CAMERA.filter((cam: any) => cam.videoID !== d.videoID);
+            this.clearCache();
+            this.setCache(this.LIST_SELECTED_CAMERA);
+          }
+        }
+
       });
-      for (let i = 0; i < arr.length; i++) {
-        if (i < len)
-          this.receiveCamToLayout(arr[i]);
-        else
-          this.ser.transferData('playersStatus', tam[i]);
-      }
+      // for (let i = 0; i < arr.length; i++) {
+      //   if (i < len)
+      //     this.receiveCamToLayout(arr[i]);
+      //   else
+      //     this.ser.transferData('playersStatus', tam[i]);
+      // }
       this.ser.showInfo('Đã chọn layout mới : ' + len + ' slot');
+
+
     }
     this.option = Array(len).fill('');
     this.modeHLS = Array(len).fill('');
@@ -299,20 +312,8 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     return false;
   }
 
-  onClearPreset() {
-    this.options.maxCols = 0;
-    this.options.maxRows = 0;
-    this.dashboard = [];
-    this.playerConfig = [];
-    this.changedOptions();
-  }
-
   isOverflowing(el: any) {
     return (el.offsetWidth < el.scrollWidth);
-  }
-
-  saveLayout(ten: string): any {
-
   }
 
   changedOptions() {
@@ -392,6 +393,7 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         this.playerConfig[index] = this.inputConfigCamera(item, index);
         this.dataPlayer[index] = item;
         this.LIST_SELECTED_CAMERA.push(this.playerConfig[index]);
+        this.clearCache();
         this.setCache(this.LIST_SELECTED_CAMERA);
       } else
         this.ser.showInfo("Layout đã có camera !");
@@ -449,6 +451,9 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       this.option[index] = '';
       this.dataPlayer.splice(index, 1);
       this.ser.transferData('playersStatus', tam);
+      this.LIST_SELECTED_CAMERA = this.LIST_SELECTED_CAMERA.filter((d: any) => d.videoID !== tam.videoID);
+      this.clearCache();
+      this.setCache(this.LIST_SELECTED_CAMERA);
     }
   }
   stopliveCamera(index: number) {
