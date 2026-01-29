@@ -1,20 +1,20 @@
 <clr-vertical-nav #clrVerticalNav [clrVerticalNavCollapsible]="true" [(clrVerticalNavCollapsed)]="collapsed"
   (window:resize)="onWindowResize($event)">
-  <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)" *ngIf="layout_">
+  <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event,'layout')" *ngIf="layout_">
     <cds-icon shape="grid-view" solid status="success"></cds-icon>&nbsp;
     Danh sách Layout thông thường
     <clr-vertical-nav-group-children *clrIfExpanded="false">
       <app-sidebar [height]="sidebarGroupContentHeight"></app-sidebar>
     </clr-vertical-nav-group-children>
   </clr-vertical-nav-group>
-  <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)" *ngIf="preset_">
-    <cds-icon shape="cogIcon" solid status="success"></cds-icon>&nbsp;
+  <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event,'preset')" *ngIf="preset_">
+    <cds-icon shape="dot-circle" solid status="success"></cds-icon>&nbsp;
     Quản lý Preset & Sequence
     <clr-vertical-nav-group-children *clrIfExpanded="false">
       <app-sidebar-cam [height]="sidebarGroupContentHeight"></app-sidebar-cam>
     </clr-vertical-nav-group-children>
   </clr-vertical-nav-group>
-  <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event)" *ngIf="cam">
+  <clr-vertical-nav-group (clrVerticalNavGroupExpandedChange)="navGroupToggled($event,'camera')" *ngIf="cam">
     <cds-icon shape="video-camera" solid status="success"></cds-icon>&nbsp;
     Danh Sách Camera
     <clr-vertical-nav-group-children *clrIfExpanded="camExpand">

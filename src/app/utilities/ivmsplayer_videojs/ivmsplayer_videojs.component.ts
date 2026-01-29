@@ -196,7 +196,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       this.config.cutPicture = false;
     //if playback hls 265 or live hls 265, convert to webm
     if ((this.config.service.toLowerCase() == 'file' && this.config.codec.toLowerCase() == 'h265') || this.config.service.toLowerCase() == 'ws' || this.config.service.toLowerCase() == 'rtsp' || this.config.service.toLowerCase() == 'rtmp') {
-        this.isPlayback265 = true;
+      this.isPlayback265 = true;
       this.srcType = 'video/webm'
       this.config.url = `http://127.0.0.1:1111/webm_stream/${this.config.videoID}/@@@${this.config.url}`
       // }
@@ -280,20 +280,22 @@ export class IvmsplayerVideoJSComponent implements OnInit {
       position: relative;
       width: 100%;
       height: 100%;
+      aspect-ratio: 16 / 9;
       overflow: hidden; 
     }    
     .${this.config.videoID}-player {
       position: absolute;
       inset: 0;              
-      display: flex;
       align-items: center;
       justify-content: center;
       background: #000;
       box-shadow: 0px 10px 0px -3px rgba(0, 0, 0, 0.2);
     }
       .${this.config.videoID}-player-container video {
-      width: 100%;
-      height: 100%;
+      min-width: 100%;
+      min-height: 100%;
+      width: auto;
+      height: auto;
       object-fit: cover;
       display: block;
      }
@@ -329,7 +331,6 @@ export class IvmsplayerVideoJSComponent implements OnInit {
      }
      #${this.config.videoID}{
       width:100%;
-      height:100%;
       position: absolute;
       z-index:1;
      }
@@ -808,7 +809,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         this.canvas.on(Hls.Events.MANIFEST_PARSED, function (event: any, data: any) {
           try {
             self.html5Video.muted = true;
-             self.html5Video.play();
+            self.html5Video.play();
           } catch (e) {
             console.warn('Autoplay bị chặn:', e);
           }
@@ -898,14 +899,14 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     }
   }
 
-  
+
   coloringSVG(id: any) {
     try {
       let self = this;
       let svg = document.getElementById(id) as HTMLObjectElement
       svg.addEventListener("load", function () {
         var doc = this.getSVGDocument();
-        var rect = doc?.querySelector("g"); 
+        var rect = doc?.querySelector("g");
         rect?.setAttribute("fill", self.appConfig.primaryColor);
       });
     } catch (error) {
@@ -915,7 +916,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
   ngAfterViewInit() {
     this.styleSetup();
     this.uiAndLibsBinding();
-       if (this.arrSub.length > 0) {
+    if (this.arrSub.length > 0) {
       for (let i = 0; i < this.arrSub.length - 1; ++i) {
         this.currentRecList[i] = null;
       }
@@ -1140,7 +1141,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     }
   }
   videoPaused() {
-   
+
     let self = this;
     if (self.playtimeCounter != null && !self.config.isPlayback) {
       clearInterval(self.playtimeCounter);
@@ -1149,7 +1150,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     if (this.currentTimeUpdateInterval != null)
       clearInterval(this.currentTimeUpdateInterval)
 
-     self.isPlaying = false;
+    self.isPlaying = false;
   }
   videoIsPlaying() {
     if (this.currentTimeUpdateInterval) {
@@ -1157,7 +1158,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
     }
   }
   videoStarted() {
-    
+
     // if (this.config.cutPicture)
     //   this.initCanvasDisplay();
 
@@ -1226,7 +1227,7 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         else {
           await this.html5Video.play();
         }
-    }
+      }
     }
     else {
       if (this.canvas.paused()) {
@@ -1242,20 +1243,19 @@ export class IvmsplayerVideoJSComponent implements OnInit {
         }
         else
           this.canvas.play();
-        }
+      }
     }
 
   }
   onVideoPause() {
-  this.isPlaying = false;
-}
-getPlayBtnClass() {
- return `${this.config.videoID}-play-btn ${
-    this.isPlaying
-      ? this.config.videoID + '-playing'
-      : this.config.videoID + '-paused'
-  }`;
-}
+    this.isPlaying = false;
+  }
+  getPlayBtnClass() {
+    return `${this.config.videoID}-play-btn ${this.isPlaying
+        ? this.config.videoID + '-playing'
+        : this.config.videoID + '-paused'
+      }`;
+  }
   killPlayer() {
     return new Promise((resolve, reject) => {
       try {
@@ -1282,7 +1282,7 @@ getPlayBtnClass() {
 
         }
         // this.playBtn.classList.toggle(`${this.config.videoID}-paused`);
-         this.isPlaying = false;
+        this.isPlaying = false;
         if (this.config.cutPicture)
           clearTimeout(this.timeoutForReDrawing);
       }
@@ -1320,18 +1320,15 @@ getPlayBtnClass() {
   restartPlayer() {
     this.statusTxt = this.statusConfig.restarting.text
     this.changeStatusIconColor('restarting')
-
     this.frameRecevingTime = null
     if (this.frameCheckTimeout != null)
       clearTimeout(this.frameCheckTimeout)
-
     this.resetBtn.classList.add(`${this.config.videoID}-reset-btn-rotation`);
     if (this.config.isPlayback) {
       this.progressFill.style.width = `100%`;
       this.currentTime = 0;
       this.fpsCounter = 0;
     }
-
     this.pauseVideo();
     setTimeout(() => {
       this.playVideo();
@@ -1678,13 +1675,9 @@ getPlayBtnClass() {
 
   }
   resizeCanvasToDisplaySize(canvas: any) {
-    // Lookup the size the browser is displaying the canvas in CSS pixels.
     const displayWidth = canvas.clientWidth;
     const displayHeight = canvas.clientHeight;
-
-    // Check if the canvas is not the same size.
     const needResize = canvas.width !== displayWidth || canvas.height !== displayHeight;
-
     if (needResize) {
       // Make the canvas the same size
       canvas.width = displayWidth;
@@ -1700,8 +1693,6 @@ getPlayBtnClass() {
     }
     return false;
   }
-
-  
   motionClick() {
     if (this.motionObj.motionDetection)
       this.motionObj.motionDetection = false
@@ -1756,7 +1747,7 @@ getPlayBtnClass() {
                 self.motionAlert.emit({
                   timestamp: self.lastMotionAlert
                 })
-                  }
+              }
             }
           }
 

@@ -14,27 +14,34 @@ gridster {
 }
 
 .gridster-item {
-  border: 1px solid rgba(0, 0, 0, 0.1); /* viền nhẹ nhàng */
-  border-radius: 4px;                    /* bo góc mềm mại */
-  box-shadow: 0 0 3px rgba(0,0,0,0.05);  /* shadow nhẹ, cảm giác “nổi” */
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  /* viền nhẹ nhàng */
+  border-radius: 4px;
+  /* bo góc mềm mại */
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.05);
+  /* shadow nhẹ, cảm giác “nổi” */
   box-sizing: border-box;
-  transition: all 0.2s ease-in-out;      /* mượt khi resize/move */
-  transform: translateZ(0);              /* bật GPU rendering */
-  backface-visibility: hidden;           /* giảm răng cưa khi drag/resize */
-  background-color: #fff;                /* màu nền slot */
+  transition: all 0.2s ease-in-out;
+  /* mượt khi resize/move */
+  transform: translateZ(0);
+  /* bật GPU rendering */
+  backface-visibility: hidden;
+  /* giảm răng cưa khi drag/resize */
+  background-color: #fff;
+  /* màu nền slot */
 }
 
 /* Hiệu ứng hover nhẹ */
 .gridster-item:hover {
-  border-color: rgba(0,0,0,0.2);
-  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+  border-color: rgba(0, 0, 0, 0.2);
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
 }
 
 /* Khi drag/resize */
 .gridster-item.dragging,
 .gridster-item.resizing {
-  border-color: rgba(0,0,0,0.25);
-  box-shadow: 0 0 8px rgba(0,0,0,0.15);
+  border-color: rgba(0, 0, 0, 0.25);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
 }
 
 .ion-close-round {
@@ -307,7 +314,8 @@ a.tooltip:hover span {
   top: 65%;
   z-index: 1;
   /* margin: -75px 0 0 -75px; */
- width: 30px;    /* nhỏ lại */
+  width: 30px;
+  /* nhỏ lại */
   height: 30px;
 }
 
@@ -318,7 +326,7 @@ a.tooltip:hover span {
   height: 100%;
   font-weight: 500; */
   /* border-radius: 50%; */
-display: flex;
+  display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
@@ -336,18 +344,12 @@ display: flex;
   background-color: #3c434c;
   width: 50%;
   height: 100%;
-  margin-top: 10px;
+  margin-top: 15px;
   padding: 0px;
 }
 
 .clock div,
 .clock2 div {
-  /* display: inline-block;
-  background-color: #b2bdcd;
-  width: 50%;
-  height: 100%;
-  text-align: center;
-  margin-top: 5px; */
    display: flex;
   align-items: center;
   justify-content: center;
@@ -358,31 +360,21 @@ display: flex;
 }
 
 .time {
-  /* width: 100% !important;
-  border-radius: 50% !important;
-  padding-top: 5px;
-  color: #0e161b;
-  cursor: pointer; */
- min-width: 24px;
+   min-width: 24px;
   height: 24px;
   border-radius: 50%;
   background-color: #b2bdcd;
   color: #0e161b;
   cursor: pointer;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
 }
 
 clr-radio-wrapper>input[type="radio"] {
   font-size: 9px !important;
 }
 
-/* .signpost-item{
-  
-} */
 .signpost-wrap {
   background-color: transparent;
   color: whitesmoke;
@@ -411,10 +403,54 @@ label.clr-control-label {
   color: whitesmoke;
 }
 
-/* .btn {
-  outline: none;
-} */
+.fullscreen-btn {
+  position: absolute;
+  top: 20px;
+  right: 250px;
+  z-index: 9999;
+  pointer-events: auto;
+  cursor: pointer;
+}
 
-/* :host {
-  font-family: Orbitron;
-} */
+.grid-wrapper:fullscreen {
+  background: #050b16;
+}
+
+.exit-fullscreen {
+  position: fixed;
+  top: 12px;
+  right: 16px;
+  z-index: 9999;
+
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  border: 1px solid #3b82f6;
+  border-radius: 6px;
+
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.close-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 1000;
+  cursor: pointer;
+}
+
+.grid-wrapper {
+  height: calc(100vh - 56px);
+}
+
+.grid-wrapper:fullscreen {
+  height: 100vh;
+  width: 100vw;
+}
+
+gridster {
+  height: 100% !important;
+}

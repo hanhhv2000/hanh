@@ -1,0 +1,58 @@
+
+<clr-modal [clrModalOpen]="modalseq" [clrModalSize]="'lg'" [clrModalClosable]="false">
+    <div class="modal-title">
+        <span class="chu">
+            <cds-icon shape="{{shapeTitle}}" size="sm" status="info"></cds-icon>&nbsp;{{title}}
+        </span>
+        <button class="close" (click)="onClose()">
+            <cds-icon shape="times" solid status="warning"></cds-icon>
+        </button>
+    </div>
+    <div class="modal-body">
+        <form class="clr-form" [formGroup]="seqForm">
+            <div class="clr-row">
+                <div class="clr-col-4">
+                    <clr-input-container>
+                        <label>Tên preset (<span class="symbol"><cds-icon shape="star" size="6"
+                                    solid status="danger"></cds-icon></span>)</label>
+                        <input #tenInput clrInput type="text" maxlength="20" formControlName="ten"
+                            placeholder="Nhập tên sequence " name="ten" />
+                        <clr-control-error *clrIfError="'required'">Tên không để trống!</clr-control-error>
+                        <clr-control-error *clrIfError="'minlength'">Tối thiểu 5 ký tự</clr-control-error>
+                        <clr-control-error *clrIfError="'maxlength'">Tối đa 20 ký tự!</clr-control-error>
+                    </clr-input-container>
+                </div>
+                <div class="clr-col-2">
+                    <clr-input-container>
+                        <label>Thời gian</label>
+                        <input clrInput type="number" maxlength="4" max="3600" min="10"
+                            onKeyPress="if(this.value.length==4) return false;"
+                            placeholder="Nhập thời gian (s) min = 10, max=3600" name="time" formControlName="time"
+                            size="60" />
+                        <clr-control-error *clrIfError="'required'">Thời gian không để trống!</clr-control-error>
+                        <clr-control-error *clrIfError="'min'">Tối thiểu 5 ký tự</clr-control-error>
+                        <clr-control-error *clrIfError="'max'">Tối đa 20 ký tự!</clr-control-error>
+                    </clr-input-container>
+                </div>
+                <div class="clr-col-6">
+                    <clr-input-container>
+                        <label>Ghi chú</label>
+                        <input clrInput type="text" maxlength="32" placeholder="Ghi chú" name="note"
+                            formControlName="note" size="45" />
+                        <clr-control-error *clrIfError="'max'">Tối đa 30 ký tự!</clr-control-error>
+                    </clr-input-container>
+                </div>
+            </div>
+        </form>
+        <app-childlistpreset (messageChanged)="onMessageChange($event)" [itemPreset]="items"></app-childlistpreset>
+    </div>
+    <div class="modal-footer">
+        <button id="edit" class="btn btn-info btn-sm" (click)="onClose();">
+            <cds-icon shape="vmw-app" solid ></cds-icon>
+            Bỏ qua
+        </button>
+        <button id="delete" class="btn btn-info btn-sm" (click)="savedataSequence();" [disabled]="seqForm.invalid">
+            <cds-icon shape="success-standard" solid status="warning"></cds-icon>Đồng ý
+        </button>
+    </div>
+</clr-modal>

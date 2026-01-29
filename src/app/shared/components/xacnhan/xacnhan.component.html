@@ -1,16 +1,17 @@
-<clr-modal [clrModalOpen]="deleteConfirm" [clrModalSize]="'sm'" [clrModalClosable]="false">
+<clr-modal [clrModalOpen]="deleteConfirm" [clrModalSize]="'md'" [clrModalClosable]="false">
     <div class="modal-title">
         <cds-icon shape="warning-standard" solid status="warning"></cds-icon>
         <span class="chu">
             Xác nhận
         </span>
-        <button class="close" (click)="onClose()">&times;</button>
-        <!-- <cds-icon shape="times" solid status="info" (click)="onClose()"></cds-icon> -->
-    </div>
+        <button class="close" (click)="onClose()">
+            <cds-icon shape="times" status="info" solid></cds-icon>
+            </button>
+     </div>
     <div *ngIf="isRevertAgreement==null" class="modal-body">
         <cds-icon shape="warning-standard" status="warning" solid></cds-icon>&nbsp;
         {{modalContent}}
-       
+
     </div>
 
     <div *ngIf="isRevertAgreement!=null" class="modal-body">

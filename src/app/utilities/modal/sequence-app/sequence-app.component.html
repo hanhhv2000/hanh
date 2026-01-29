@@ -1,0 +1,21 @@
+<clr-modal [clrModalOpen]="seqApp" [clrModalSize]="'lg'" [clrModalClosable]="false">
+    <div class="modal-title">
+        <span class="chu">
+            <cds-icon shape="recycle" size="md" status="info"></cds-icon>&nbsp;{{title}}
+        </span>
+         <button class="close" (click)="onClose()">
+             <cds-icon shape="times" solid status="info"></cds-icon>
+         </button>
+    </div>
+    <div class="modal-body">
+        <app-sequence-app-child (messageChanged)="onMessageChange($event)"></app-sequence-app-child>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-sm" (click)="onClose()">
+            <cds-icon shape="times-circle"></cds-icon>Đóng
+        </button>
+        <button type="button" class="btn btn-info btn-sm" (click)="getdata()" >
+            <cds-icon shape="play" solid></cds-icon>Chạy tuần tự
+        </button>
+    </div>
+</clr-modal>

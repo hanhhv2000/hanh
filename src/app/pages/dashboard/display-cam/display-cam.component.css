@@ -1,11 +1,10 @@
 
-gridster {
-  min-height: 100%;
-  min-width: 100%;
+.gridster {
   overflow: hidden;
-  /* text-align: center; */
-  /* position: relative; */
   background-color: #1d1c1c;
+  padding: 0 !important;
+  height: 100% !important;
+  max-height: 100%;
 }
 
 .gridster-item {
@@ -37,39 +36,6 @@ gridster {
   background: blue;
 }
 
-:host {
-  --main-color: #E40A5D;
-  --button-text-color: #f1f1f1;
-  --button-box-shadow: 0 0 4px rgba(0, 0, 0, .14), 0 4px 8px rgba(0, 0, 0, .28);
-  --label-text-color: rgba(255, 255, 255, 0.8);
-   --label-background-color: rgba(0, 0, 0, .4);
-  /* EFFECTS ---------------------------*/
-
-
-  --effects-zoomin: true;
-  --effects-slidein: true;
-  --effects-fountain: true;
-  --main-button-size: 56px;
-  --child_button_size: 56px;
-  --border-distance: 45px;
-  --icons-font-size: 18px;
-  --labels-font-size: 14px;
-  --labels-font-weight: normal;
-   --labels-padding-vertical: 4px;
-   --labels-padding-horizontal: 10px;
-   --button-space: 70px;
-   --button-label-space: 70px;
-}
-
-.mfb-component {
-  box-sizing: border-box;
-  margin: var(--border-distance);
-  position: fixed;
-  white-space: nowrap;
-  z-index: 30;
-  padding-left: 0;
-  list-style: none;
- }
 
 .btn {
   min-width: 1rem;
@@ -81,122 +47,7 @@ gridster {
   color: #b2bdcd;
 }
 
-/* .mfb-component--tl{
-  @extend .mfb-component;
-  left: 0; top: 0;
-}
-.mfb-component--tr{
-  @extend .mfb-component;
-  right: 0; top: 0;
-}
-.mfb-component--bl{
-  @extend .mfb-component;
-  left: 0; bottom: 0;
-}
-.mfb-component--br{
-  @extend .mfb-component;
-  right: 0; bottom: 0;
-} */
 
-.mfb-component__icon {
-  position: absolute;
-  font-size: 14px !important;
-  text-align: center;
-  line-height: 14px !important;
-  width: 100%;
-}
-
-/* .mfb-component__list{
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  ul  li {
-    display: block;
-    position : absolute;
-    top: 0;
-    right: (var (--main-button-size) - var(--child_button_size + 2)) / 2;
-    padding: 10px + (var(--main-button-size) - var(--child_button_size)) / 2 0;
-    margin: -(10px + (var(--main-button-size - var(--child_button_size)) / 2) 0;
-  }
-} */
-li.mfb-component__wrap {
-  /* // this double declaration adds some padding to the main button
-  // to expand the area that triggers the hover state. The equal, negative
-  // margin evens out the distance form the borders so that the button
-  // does not shift out of position. */
-  padding: var(--border-distance);
-  margin: - var(--border-distance);
-}
-
-.mfb-component__button--main {
-  /* @extend .mfb-component__button; */
-  height: 24px;
-  width: 24px;
-  z-index: 20;
-}
-
-.mfb-component__main-icon--active,
-.mfb-component__main-icon--resting {
-  /* @extend .mfb-component__icon; */
-  -webkit-transform: scale(1) rotate(360deg);
-  transform: scale(1) rotate(360deg);
-  -webkit-transition: -webkit-transform 150ms cubic-bezier(.4, 0, 1, 1);
-  transition: transform 150ms cubic-bezier(.4, 0, 1, 1);
-}
-
-/* // the icons for the main button */
-.mfb-component__child-icon,
-.mfb-component__child-icon {
-  /* @extend .mfb-component__icon; */
-  line-height: var(--child_button_size);
-  font-size: 18 / 56 * var(--child_button_size);
-}
-
-.mfb-component__main-icon--active {
-  opacity: 0;
-}
-
-/* [data-mfb-toggle="hover"]:hover,
-[data-mfb-state="open"]{
-  .mfb-component__icon {
-    -webkit-transform: scale(1) rotate(0deg);
-    transform: scale(1) rotate(0deg);
-  }
-} */
-
-/* .mfb-component__button--main{
-  @extend %mfb-component__button;
-  height: .$main-button-size;
-  width: $main-button-size;
-  z-index: 20;
-} */
-/* .example-button-row {
-  display: table-cell;
-  width: 900px;
-}
-
-.example-button-row .mat-button-base {
-  margin: 8px 8px 8px 0;
-}
-
-router-outlet+* {
-  width: 100%;
-  overflow: auto;
-} 
-
-.mat-radio-button~.mat-radio-button {
-  margin-left: 16px;
-}*/
-
-/* gridster-item {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  background-color: whitesmoke;
-  font-size: xx-large;
-} */
 
 gridster-item>div>clr-icon {
   margin: auto;
@@ -207,16 +58,7 @@ gridster-item>div>clr-icon {
   font-size: 11px;
 }
 
-/* .cam {
-  margin: 1px;
-} */
 
-
-
-/* .tooltip-content {
-  width: 150px;
-   z-index: 9999 !important;
-} */
 .one-line {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -364,11 +206,3 @@ label.clr-control-label {
   font-size: 10px !important;
   color: whitesmoke;
 }
-
-/* .btn {
-  outline: none;
-} */
-
-/* :host {
-  font-family: Orbitron;
-} */

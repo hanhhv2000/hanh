@@ -3,10 +3,10 @@
     visibility: visible;
 }
 
-.more-button {
+/* .more-button {
     margin-right: .05rem;
     margin-left: .05rem;
-}
+} */
 
 ul li {
     list-style: none;
@@ -22,13 +22,13 @@ ul li {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    width: 7.8rem;
+    width: 5.5rem;
     cursor: pointer;
 }
 
-:host ::ng-deep .clr-treenode-children .clr-treenode-content:hover .camera-name {
+/* :host ::ng-deep .clr-treenode-children .clr-treenode-content:hover .camera-name {
     width: 4.5rem;
-}
+} */
 
 
 :host::ng-deep .btn-group {
@@ -44,8 +44,8 @@ ul li {
 
 :host::ng-deep clr-button-group .btn-group-overflow>button {
     outline: none !important;
-    max-width: 1.8rem;
-    max-height: 1.8rem;
+    max-width: 1.5rem;
+    max-height: 1.5rem;
     border: none !important;
     background-color: transparent !important;
 }

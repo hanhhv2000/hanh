@@ -1,0 +1,22 @@
+:host::ng-deep span.chu {
+    font: 14px bolder Georgia, serif;
+     text-transform: uppercase;
+    word-spacing: 3px;
+    letter-spacing: 1px;
+    color: white;
+    text-shadow: 1px 1px 2px #aeaeb1;
+    margin-top: 0px;
+
+}
+
+span>cds-icon {
+    fill: aliceblue;
+}
+
+.btn {
+    color: aliceblue;
+    outline: none;
+}
+:host ::ng-deep .datagrid-table .datagrid-placeholder-container{
+    background-color:#1e1e2f !important ;
+}

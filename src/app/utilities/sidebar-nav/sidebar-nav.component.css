@@ -1,31 +1,25 @@
 :host ::ng-deep .clr-vertical-nav .nav-content {
   overflow-y: hidden;
   padding-top: 0;
-
 }
-
 
 clr-vertical-nav-group-children {
   overflow-x: hidden;
   overflow-y: auto;
-
 }
 
 
-.clr-vertical-nav {
-  /* background: #1b1c25 !important; */
-  /* color: #f5f7fa !important; */
+/* .clr-vertical-nav {
   width: 100%;
-  min-height: 84vh;
-  /* border-right: 1px solid #2a2b36; */
+  height: 100%;
+  min-height: 94vh;
   font-size: 12px !important;
-  /* --clr-vertical-nav-bg-color: #1e1e2f; */
   font-family: sans-serif;
   font-weight: 100;
   --clr-vertical-nav-item-color: #f5f7fa;
   --clr-vertical-nav-hover-bg-color: #393d42;
   --clr-vertical-nav-active-color: #8892a1;
   --clr-vertical-nav-item-active-font-weight:#bcd2f3;
-  /* --clr-vertical-nav-item-active-font-weight:  */
-}
+
+} */
 

@@ -110,7 +110,6 @@ export class SidebarComponent implements OnInit {
   }
   
   ngAfterViewInit() {
-    // console.log(this.shared.userInfo);
   }
 
   get_opt_grid(file: string): any {

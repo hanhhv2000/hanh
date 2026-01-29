@@ -1,13 +1,3 @@
-.signpost-content {
-    max-width: 10rem;
-    min-width: 2rem;
-    max-height: 9rem;
-    min-height: 3rem;
-    width: 8rem;
-    height: 9rem;
-    background-color: transparent !important;
-    color: whitesmoke;
-}
 
 label.clr-control-label {
     font-size: 10px !important;
@@ -47,17 +37,11 @@ clr-radio-wrapper>input[type="radio"] {
     display: block;
     font-size: 1em;
     margin: 0;
-    /* margin-top: 0;
-    margin-bottom: 0.33em;
-    margin-left: 0;
-    margin-right: 0; */
     font-weight: bold;
     color: #fdb564;
-    /* text-decoration-line: underline; */
+ 
 }
-/* .record-btn{
-    margin-top: -5px;
-} */
+
 .record-btn cds-icon {
   color: #00e6e6;           
   width: 20px;

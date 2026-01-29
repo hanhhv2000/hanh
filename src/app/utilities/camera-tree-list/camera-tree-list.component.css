@@ -5,6 +5,8 @@
 .tree-wrapper {
   overflow-x: hidden;
   overflow-y: auto;
+  margin-top: -15px;
+  
 }
 
 :host ::ng-deep .clr-treenode-children .clr-treenode-content:hover .status-wrapper {
@@ -16,8 +18,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   width: 7.2rem;
- 
-}
+ }
 
 :host ::ng-deep .clr-treenode-children .clr-treenode-content:hover .camera-name {
   width: 4.5rem;
@@ -121,69 +122,6 @@ textarea.clr-input {
   color: var(--text-color);
 }
 
-.service-block {
-  align-items: center;
-  border: 1px solid #6b6161;
-  border-radius: .2rem;
-  display: flex;
-  flex-direction: column;
-  margin-right: .6rem;
-  padding: .3rem .6rem;
-}
-
-.service-block.status-on {
-  background-color: #4a4c2f;
-}
-
-.service-block.status-off {
-  background-color: transparent;
-}
-
-.service-block label {
-  font-weight: bold;
-  margin-bottom: .4rem;
-}
-
-.service-block .service-status {
-  font-size: .55rem;
-  font-style: italic;
-  margin-bottom: .4rem;
-}
-
-.service-block button {
-  /* border: 1px solid #16e8f0; */
-  border: 1px solid #6b6161;
-  color: var(--text-color);
-  margin: .2rem 0;
-  outline: none;
-  text-transform: none;
-  padding: 0px 3px 0px 3px;
-}
-
-.service-block button:active {
-  background-color: #1e2e35;
-  box-shadow: none;
-}
-
-.service-block button:focus {
-  outline: none;
-}
-
-.service-block button:hover {
-  background-color: #37474e;
-}
-
-.service-block.status-on button {
-  border: 1px solid #a0adbb;
-}
-
-.service-block.status-on button:active {
-  background-color: #50522e;
-}
-
-.service-block.status-on button:hover {
-  background-color: #696b47;
-}
 
 input.clr-input {
   max-width: 100%;
@@ -198,10 +136,6 @@ input.clr-input {
   padding: 0 0 0rem !important;
 }
 
-/* :host::ng-deep input.clr-* {
-  width: 100% !important;
-  max-width: 100%;
-} */
 :host ::ng-deep input[class^="clr-"] {
   /* width: 100% !important; */
   max-width: 100%;
@@ -216,9 +150,7 @@ input.clr-input {
 
 :host::ng-deep div.modal-body-wrapper {
   max-height: 90vh;
-  /* height: 80vh; */
   width: auto;
-  /* overflow-y: none; */
 }
 
 .modal-footer {
@@ -238,12 +170,7 @@ select.clr-select {
   /* color: var(--text-color); */
 }
 
-/* input.clr-input#ten {
-  background-color: #37474e;
-  border-radius: .2rem;
-  padding: .8rem;
-  width: 18rem;
-} */
+
 :host::ng-deep .cdk-overlay-pane {
   /* Do you changes here */
   min-width: 200px;
@@ -255,11 +182,6 @@ select.clr-select {
   color: rgb(240, 231, 231) !important;
   background-color: #21333b !important;
 }
-
-/* :host::ng-deep clr-checkbox-container>.clr-control-container {
-  margin-top: 5px;
-  outline: none;
-} */
 
 :host::ng-deep clr-input-container {
   margin-top: 0.1rem !important;
@@ -282,7 +204,6 @@ select.clr-select {
 }
 
 :host::ng-deep .btn-group {
-  /* font-size: 10px; */
   outline: none !important;
   border: none;
   background: none;
@@ -290,7 +211,6 @@ select.clr-select {
 }
 
 :host::ng-deep .btn {
-  /* font-size: 10px; */
   -ms-text-size-adjust: 12px;
 }
 
@@ -302,12 +222,8 @@ select.clr-select {
   background-color: transparent !important;
 }
 
-/* .clr-icon-title {
-  color: red;
-} */
 
 div.dropdown-menu {
-  /* font-size: 10px; */
   margin: 0px;
 }
 
@@ -321,34 +237,13 @@ div.dropdown-menu {
   overflow: hidden;
   text-overflow: ellipsis;
   vertical-align: middle;
-  
 }
 
-.camera-item{
-display: flex;
-  align-items: center;
-  cursor: grab;
-}
+
 .camera-item:active {
   cursor: grabbing;
 }
-/* :host ::ng-deep .clr-treenode-content {
-  padding-left: 0px !important;
-} */
- /* .tree-wrapper {
-  background-color: #1b1e2a;
-  color: #cfd3dc;
-  padding: 6px 4px;
-} */
 
-
-/* Folder (area) */
-/* clr-tree-node cds-icon[shape="folder"],
-clr-tree-node cds-icon[shape="folder-open"] {
-  --color: #f0ad4e; 
-}  */
-
-/* Camera item */
 .camera-item {
   display: flex;
   align-items: center;
@@ -358,20 +253,11 @@ clr-tree-node cds-icon[shape="folder-open"] {
   cursor: pointer;
 }
 
-/* Hover camera */
 .camera-item:hover {
   background-color: rgba(77, 163, 255, 0.12);
 }
 
-/* Text camera */
-.camera-text {
-  color: #cfd3dc;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
 
-/* Camera đang được chọn */
 .camera-item.active .camera-text {
   color: #4da3ff;
   font-weight: 500;
@@ -410,65 +296,41 @@ clr-tree-node .tree-label {
   text-overflow: ellipsis;
   vertical-align: middle;
 }
-/* clr-tree-node .tree-label {
-  max-width: calc(100% - 40px);
-} */
-  /* .clr-tree-node-content-container:hover {
-  background-color: rgba(255, 255, 255, 0.08) !important;
-  color: #9e9494;
-} */
 
 
 .tree-wrapper {
   --clr-tree-node-content-bg-color: transparent;
-
-  /* hover */
   --clr-tree-node-content-bg-hover-color: rgba(255, 255, 255, 0.08);
-
-  /* khi chọn */
   --clr-tree-node-content-bg-selected-color: rgba(255, 255, 255, 0.15);
-
-  /* đã chọn + hover */
   --clr-tree-node-content-bg-selected-hover-color: rgba(255, 255, 255, 0.2);
 }
 
 .camera-tree {
-  /* display: flex; */
   align-items: center;
   padding: 4px 6px;
   border-radius: 4px;
 }
 
-/* Hover */
-/* .camera-tree:hover {
-  background-color: #f5f7fa;
-} */
-
-/* Checkbox spacing */
 .camera-tree input[type="checkbox"] {
   margin-right: 6px;
   cursor: pointer;
 }
 
-/* === Labels === */
 .tree-label {
   user-select: none;
   white-space: nowrap;
 }
 
-/* === Group (level 1) === */
 .group-label {
   font-weight: 600;
   color: #ebedf1;
 }
 
-/* === Area (level 2) === */
 .area-label {
   font-weight: 500;
   color: #e6ecf5;
 }
 
-/* === Camera (level 3) === */
 .camera-label {
   display: inline-flex;
   align-items: center;
@@ -494,13 +356,11 @@ clr-tree-node .tree-label {
   opacity: 0;
 }
 
-/* Disabled camera */
 .camera input:disabled + .camera-label {
   color: #9ca3af;
   cursor: not-allowed;
 }
 
-/* Checked camera */
 .camera input:checked + .camera-label {
   color: #2563eb;
   font-weight: 500;

@@ -19,14 +19,12 @@ export class DashboardComponent {
   sig: spiner_sig= {signal:false};
 
   constructor(private ser: ShareDataService, private router: Router) {
-    console.log('Dashboard component constructor');
-    this.subscription.push(this.ser.currentSig.subscribe(msg => {
+     this.subscription.push(this.ser.currentSig.subscribe(msg => {
       this.sig = msg
-      //  console.log(this.sig.signal);
       if (this.sig.signal) {
         this.downloadingFile = false;
       }
-      // console.log(this.downloadingFile);
+
     }));
     this.subscription.push(this.ser.subscribe('resizeSignal', d => {
       if (d)

@@ -1,13 +1,13 @@
 import { ChangeDetectorRef, Component, ElementRef, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { GridsterConfig, GridsterItem, GridType } from 'angular-gridster2';
 import { ShareDataService } from '../../../services/share-data.service';
-import { AuthService } from '../../../services/auth.service';
 import { ApiService } from '../../../services/api.service';
 import { Subscription } from 'rxjs';
-// import { Style } from 'util';
+import { NavigationStart, Router } from '@angular/router';
 import { resize_scr, share_layoutConfigCam, User } from '../../../services/share-data';
 import { IvmsplayerVideoJSComponent } from '../../../utilities/ivmsplayer_videojs/ivmsplayer_videojs.component';
 const CACHE_ITEM_NAME = 'userInfo';
+const KEY_LIST_SELECTED_CAMERA: string = "preset_list_selected_camera";
 @Component({
   selector: 'app-presets',
   templateUrl: './presets.component.html',
@@ -16,14 +16,14 @@ const CACHE_ITEM_NAME = 'userInfo';
 export class PresetsComponent implements OnInit {
   @ViewChildren(IvmsplayerVideoJSComponent) listOfPlayersJS!: QueryList<IvmsplayerVideoJSComponent>;
   @ViewChildren('grdCam', { read: ElementRef }) grdCam!: QueryList<ElementRef>;
-
+  @ViewChild('gridWrapper', { static: true }) gridWrapper!: ElementRef;
+  isFullscreen = false;
   user: User = { firstName: "", lastName: "" };
   public browserRefresh?: boolean;
   dashboard: Array<GridsterItem> = [];
   playerConfig: any = [];
   col: number = 4;
   row: number = 4;
-  // styles: Style[] = [];
   selectedStyle?: string;
   rb_value?: number;
   sig_resize?: resize_scr;
@@ -41,56 +41,177 @@ export class PresetsComponent implements OnInit {
   time: boolean = true;
   config: any;
   spinnerVisible: boolean = false;
-  options!: GridsterConfig;
-
   userInfo: any = [];
   subscription: Subscription[] = [];
   sharedData!: share_layoutConfigCam;
+  options: GridsterConfig = {
+    gridType: GridType.Fit,
+    margin: 2,
+    setGridSize: false,
+    displayGrid: 'none',
+    disableScrollHorizontal: true,
+    disableScrollVertical: true,
+    useTransformPositioning: false,
+    resizable: {
+      enabled: true,
+      handles: {
+        s: false,
+        e: true,
+        n: false,
+        w: true,
+        se: false,
+        ne: false,
+        sw: false,
+        nw: false
+      }
+    },
+    draggable: { enabled: true },
+    pushItems: true,
+    swap: true,
+    minCols: 1,
+    minRows: 1,
+    maxCols: this.col,
+    maxRows: this.row
+  };
+  LIST_SELECTED_CAMERA: any = [];
 
-  constructor(private ser: ShareDataService, private api: ApiService, private cache: AuthService,
+  constructor(private ser: ShareDataService, private api: ApiService, 
+    private router: Router,
     private cdr: ChangeDetectorRef
   ) { }
 
   ngOnInit(): void {
-    this.options = {
-      gridType: GridType.Fit,
-      margin: 2,
-      setGridSize: true,
-      enableEmptyCellDrop: true,
-      dropOverItems: false,
-      enableEmptyCellClick: true,
-      useTransformPositioning: true,
-      displayGrid: 'none',
-      disableScrollHorizontal: true,
-      disableScrollVertical: true,
-      resizable: {
-        enabled: true
-      },
-      draggable: {
-        enabled: true,
-      },
-      swap: true,
-      pushItems: true,
-      maxCols: this.col,
-      maxRows: this.row,
-    };
     const cachedUserInfo = localStorage.getItem(CACHE_ITEM_NAME);
     this.userInfo = JSON.parse(cachedUserInfo ?? '');
+    document.addEventListener('fullscreenchange', () => {
+      this.isFullscreen = !!document.fullscreenElement;
+    });
+    this.router.events.subscribe(e => {
+    if (e instanceof NavigationStart) {
+      this.stopTimer();
+    }
+  });
   }
+
   ngAfterViewInit() {
     this.ReceiveData();
-    // this.ReceivePreset();
+    this.ReceivePreset();
     this.GridDefault();
     this.GridResize();
     this.UpdateFavoriteLayout();
     this.DeleteFavoriteLayout();
-    this.ser.transferData('playersStatus', '');
+    this.receiverCameraSelected();
+    this.removeCameraSelected();
+    this.receiveExpandListCam();
+    this.receiverDataCameraEndLoad();
+    this.ReceiveDataPreset();
     if (this.interval) {
       this.stopTimer();
     }
     this.box = this.grdCam.first.nativeElement;
   }
+  initCache() {
+    this.LIST_SELECTED_CAMERA = this.getCache(KEY_LIST_SELECTED_CAMERA);
+    if (!this.LIST_SELECTED_CAMERA) {
+      this.LIST_SELECTED_CAMERA = [];
+      return;
+    }
+    setTimeout(() => {
+      this.getCacheCamToSlot();
+    }, 100);
 
+  }
+  getCache(d: any): any {
+    const cachedCamera = localStorage.getItem(d);
+    if (!cachedCamera) {
+      return;
+    }
+    return JSON.parse(cachedCamera);
+  }
+  setCache(t: any) {
+    localStorage.setItem(KEY_LIST_SELECTED_CAMERA, JSON.stringify(t));
+  }
+  clearCache() {
+    localStorage.removeItem(KEY_LIST_SELECTED_CAMERA);
+  }
+
+  getCacheCamToSlot() {
+    if(this.LIST_SELECTED_CAMERA.length == 0) return;
+    if(this.LIST_SELECTED_CAMERA.length>this.dashboard.length )
+      this.LIST_SELECTED_CAMERA =this.LIST_SELECTED_CAMERA.slice(0, this.dashboard.length);
+    this.clearCache();
+    this.setCache( this.LIST_SELECTED_CAMERA );
+    this.LIST_SELECTED_CAMERA.forEach((d: any) => {
+      const parts = d.videoID.split('_');
+      this.playerConfig[parts[2]] = d;
+      setTimeout(() => {
+        this.ser.transferData('CacheCamera', d);
+      }, 1500);
+
+    })
+  }
+  receiverDataCameraEndLoad() {
+    this.subscription.push(this.ser.subscribe("endLoadCamera", (msg: any) => {
+      if (msg) {
+        this.initCache();
+      }
+    }));
+  }
+  receiverCameraSelected() {
+    this.subscription.push(this.ser.subscribe("getCameraSelected", (msg: any) => {
+      if (msg) {
+        this.receiveCamToLayout(msg.id);
+      } else
+        this.ser.showInfo('Không có dữ liệu luồng camera!');
+    }));
+  }
+  receiveCamToLayout(id: string) {
+    if (id) {
+      this.getCameraById(id).then(data => {
+        const idx = this.getEmptySlotIndex();
+        if (idx !== -1) {
+          if (data.live_stream_hls_ivms !== '')
+            this.addItem(data, idx, 'hls', { link: data.live_stream_hls_ivms });
+          else {
+            this.ser.showInfo('Camera ' + data.name + ': không có link hls!');
+            this.ser.transferData('NotHLS', data);
+            return;
+          }
+        }
+        else {
+          this.ser.showWarn('Đã đầy layout !');
+          this.ser.transferData('fullDashboard', data);
+          return;
+        }
+      })
+    }
+  }
+  removeCameraSelected() {
+    this.subscription.push(this.ser.subscribe("removeCameraSelected", (msg: any) => {
+      this.playerConfig.forEach((d: any) => {
+        if (d !== null) {
+          const parts = d.videoID.split("_");
+          if (msg.id == parts[1])
+            this.rmClick(parts[2]);
+        }
+      });
+    }))
+  }
+
+  receiveExpandListCam() {
+    this.subscription.push(this.ser.subscribe("navExpand", (data: any) => {
+      if (data) {
+        const temp = {
+          list: this.LIST_SELECTED_CAMERA,
+          expand: data
+        }
+        this.ser.transferData('navExpandToTreeView', temp);
+      }
+    }));
+  }
+  getEmptySlotIndex(): number {
+    return this.playerConfig.findIndex((c: any) => c === null);
+  }
   onfullScreen(e: any) {
     // this.refreshBtnResize(e.id, e.index);
   }
@@ -143,8 +264,8 @@ export class PresetsComponent implements OnInit {
     this.spinnerVisible = false;
   }
   ReceiveData() {
-    this.subscription.push(this.ser.subscribe('Layout', (msg:any) => {
-      this.sharedData = msg ;
+    this.subscription.push(this.ser.subscribe('Layout', (msg: any) => {
+      this.sharedData = msg;
       if (this.interval) {
         this.ser.showInfo('Đang chạy tuần tự, để thực hiện việc này vui lòng tắt chạy tuần tự !');
       } else {
@@ -153,89 +274,92 @@ export class PresetsComponent implements OnInit {
       }
     }));
   }
-  // ReceivePreset() {
-  //   this.subscription.push(this.ser.subscribe("transferDataPreset", (msg:any) => {
-  //     if (this.interval) {
-  //       this.ser.showInfo('Đang chạy tuần tự, vui lòng tắt thao tác này !');
-  //     } else {
-
-  //       if (msg == null) return
-  //         if (msg.preset.length > 0) {
-  //           this.time = false;
-  //           this.ser.transferData('transferTimer', true);
-  //           setTimeout(() => {
-  //             this.refresh_size();
-  //           }, 300);
-  //           this.startTimer(msg.time, msg.preset);
-  //         }
-  //         else {
-  //           this.ser.showInfo('Sequence không có Preset!');
-  //           this.time = true;
-  //           if (this.interval) {
-  //             this.stopTimer();
-  //           }
-  //           return false;
-  //         }
-  //       // }
-        
-  //     }
-  //   }));
-
-  // }
+  ReceiveDataPreset() {
+    this.subscription.push(this.ser.subscribe('LayoutToPreset', (msg: any) => {
+      this.sharedData = msg;
+      if (this.interval) {
+        this.ser.showInfo('Đang chạy tuần tự, để thực hiện việc này vui lòng tắt chạy tuần tự !');
+      } else {
+        this.onClearPreset();
+        this.GridDataToPreset(this.sharedData);
+      }
+    }));
+  }
+  ReceivePreset() {
+    this.subscription.push(this.ser.subscribe("transferDataPreset", (msg: any) => {
+      if (this.interval) {
+        this.ser.showInfo('Đang chạy tuần tự, vui lòng tắt thao tác này !');
+      } else {
+        if (msg == null) return
+        if (msg.preset.length > 0) {
+          this.time = false;
+          this.ser.transferData('transferTimer', true);
+          setTimeout(() => {
+            this.refresh_size();
+          }, 300);
+          this.startTimer(msg.time, msg.preset);
+        }
+        else {
+          this.ser.showInfo('Sequence không có Preset!');
+          this.time = true;
+          if (this.interval) {
+            this.stopTimer();
+          }
+          return;
+        }
+      }
+    }));
+  }
   startTimer(time: any, preset: any) {
-    clearInterval(this.interval);
+    // this.stopTimer();
+     clearInterval(this.interval);
     this.interval = false;
     this.timeLeft = parseInt(time);
     let i = 0;
     this.onClearPreset();
     this.onShowPreset(preset[i]);
     i++;
-
     this.interval = setInterval(() => {
-      if (this.timeLeft > 1) {
-        this.timeLeft--;
-      } else {
-        if (i < preset.length) {
-          this.timeLeft = parseInt(time);
-          this.onClearPreset();
-          this.onShowPreset(preset[i]);
-          i++;
-          if (i > preset.length - 1)
-            i = 0;
-        }
-      }
+    
+      if (--this.timeLeft > 0) return;
+      this.timeLeft = Number(time);
+      this.onClearPreset();
+      this.onShowPreset(preset[i]);
+      i = (i + 1) % preset.length;
     }, 1000);
   }
   stopTimer() {
-    this.removeAllCamera();
     clearInterval(this.interval);
     this.interval = false;
-    this.onClearPreset();
+
     this.GridDefault();
     this.ser.transferData('transferTimer', false);
     setTimeout(() => {
       this.refresh_size();
     }, 300);
     this.time = true;
-
+    this.clearCache();
   }
   pauseTimer() {
     clearInterval(this.interval);
   }
   GridResize() {
-    this.subscription.push(this.ser.subscribe('resizeSignalLive', d => {
-      if (d) {
-        setTimeout(() => {
-          this.refresh_size();
-        }, 200);
+    this.subscription.push(this.ser.subscribe('resize_Signal', d => {
+      setTimeout(() => {
+        this.refresh_size();
+      }, 200);
+      const tam = {
+        list: this.LIST_SELECTED_CAMERA,
+        resize: d
       }
+      this.ser.transferData('resizeToTreeView', tam);
     }))
 
   }
   refresh_size() {
     if (this.options.api)
-      // this.options.api.resize();
-      this.changedOptions();
+      this.options.api.resize?.();
+    this.changedOptions();
   }
   GridDefault() {
     if (this.interval) {
@@ -250,7 +374,7 @@ export class PresetsComponent implements OnInit {
         { cols: 1, rows: 1, y: 1, x: 1, id: 3 }
       ];
 
-      this.playerConfig = Array(this.dashboard.length).fill('');
+      this.playerConfig = Array(this.dashboard.length).fill(null);
       this.option = Array(this.dashboard.length).fill('');
       this.modeHLS = Array(this.dashboard.length).fill('');
       this.changedOptions();
@@ -258,47 +382,103 @@ export class PresetsComponent implements OnInit {
     }
   }
   GridData(datashare: share_layoutConfigCam) {
-    // this.playerConfig = [];
-    // let tam;
-    // return new Promise((resolve, reject) => {
-    //   try {
-    //     this.options.maxCols = datashare.cols;
-    //     this.options.maxRows = datashare.rows;
-    //     this.dashboard = Array.from(datashare.dashboard);
-    //     for (let i = 0; i < this.dashboard.length; i++) {
-    //       if (!('id' in this.dashboard[i]))
-    //         this.dashboard[i].id = i;
-    //     }
-    //     this.playerConfig = Array(datashare.dashboard.length).fill('');
-    //     this.option = Array(this.dashboard.length).fill('');
-    //     this.modeHLS = Array(this.dashboard.length).fill('');
-    //     this.changedOptions();
-    //     for (let j = 0; j < datashare.playerConfig.length; j++) {
-    //       if (datashare.playerConfig[j] !== '') {
-    //         this.getCameraById(datashare.playerConfig[j].videoID).then(data => {
-    //           this.addItem(data, j, 'hls', { link: data.live_stream_hls_ivms })
-    //         })
-    //            }
-    //     }
-    //     resolve(true);
-    //   } catch (error) {
-    //     console.log(error);
-    //     reject(false);
-
-    //   }
-    // })
-    this.playerConfig = [];
     this.options = {
       ...this.options,
       maxCols: datashare.cols,
       maxRows: datashare.rows
     };
-    this.dashboard = datashare.dashboard.map((item, i) => ({
+    this.dashboard = (datashare.dashboard || []).map((item: any, i: any) => ({
       ...item,
       id: item.id ?? i
     }));
     const len = this.dashboard.length;
-    this.playerConfig = Array(len).fill('');
+    if (!this.chkItemArrEmpty(this.playerConfig)) {
+      this.playerConfig = Array(len).fill(null);
+      this.ser.transferData('statusDashboard', [...this.dashboard]);
+
+    } else {
+      let tam = this.playerConfig.filter((p: any) => p?.videoID);
+      this.playerConfig = Array(len).fill(null);
+      this.ser.transferData('statusDashboard', [...this.dashboard]);
+      let num: number = 0;
+      tam.forEach((d: any) => {
+        const parts = d.videoID.split("_");
+        if (tam.length <= len) {
+          setTimeout(() => {
+            this.playerConfig[parts[2]] = d;
+          }, 200);
+        }
+        else {
+          if (num < len) {
+            setTimeout(() => {
+              this.playerConfig[parts[2]] = d;
+            }, 200);
+            num = num + 1;
+          } else {
+            this.ser.transferData('playersStatus', d);
+            this.LIST_SELECTED_CAMERA = this.LIST_SELECTED_CAMERA.filter((cam: any) => cam.videoID !== d.videoID);
+            this.clearCache();
+            this.setCache(this.LIST_SELECTED_CAMERA);
+          }
+        }
+      });
+      this.ser.showInfo('Đã chọn layout mới : ' + len + ' slot');
+
+
+    }
+    this.option = Array(len).fill('');
+    this.modeHLS = Array(len).fill('');
+    this.changedOptions();
+    this.cdr.detectChanges();
+  }
+  GridDataToPreset(datashare: share_layoutConfigCam) {
+    this.options = {
+      ...this.options,
+      maxCols: datashare.cols,
+      maxRows: datashare.rows
+    };
+    this.dashboard = (datashare.dashboard || []).map((item: any, i: any) => ({
+      ...item,
+      id: item.id ?? i
+    }));
+    const len = this.dashboard.length;
+    if (!this.chkItemArrEmpty(this.playerConfig)) {
+      this.playerConfig = Array(len).fill(null);
+      this.ser.transferData('statusDashboard', [...this.dashboard]);
+      for (let j = 0; j < datashare.playerConfig.length; j++) {
+        const parts = datashare.playerConfig[j].videoID.split("_");
+        this.receiveCamToLayout(parts[1]);
+      }
+    } else {
+      let tam = this.playerConfig.filter((p: any) => p?.videoID);
+      this.playerConfig = Array(len).fill(null);
+      this.ser.transferData('statusDashboard', [...this.dashboard]);
+      let num: number = 0;
+      tam.forEach((d: any) => {
+        const parts = d.videoID.split("_");
+        if (tam.length <= len) {
+          setTimeout(() => {
+            this.playerConfig[parts[2]] = d;
+          }, 200);
+        }
+        else {
+          if (num < len) {
+            setTimeout(() => {
+              this.playerConfig[parts[2]] = d;
+            }, 200);
+            num = num + 1;
+          } else {
+            this.ser.transferData('playersStatus', d);
+            this.LIST_SELECTED_CAMERA = this.LIST_SELECTED_CAMERA.filter((cam: any) => cam.videoID !== d.videoID);
+            this.clearCache();
+            this.setCache(this.LIST_SELECTED_CAMERA);
+          }
+        }
+      });
+      this.ser.showInfo('Đã chọn layout mới : ' + len + ' slot');
+
+
+    }
     this.option = Array(len).fill('');
     this.modeHLS = Array(len).fill('');
     this.changedOptions();
@@ -320,22 +500,17 @@ export class PresetsComponent implements OnInit {
   }
   addItem(item: any, index: number, model: any, s: any) {
     if (this.isNewItem(item, index)) {
-      if (this.playerConfig[index] === '') {
+      if (!this.playerConfig[index]) {
         this.playerConfig[index] = this.inputConfigCamera(item, index);
         this.dataPlayer[index] = item;
-        this.ser.transferData('playersStatus', this.dataPlayer);
-        if (this.ser.currentPlayingPreset != null) {
-          this.autoSavePreset();
-        }
+        this.LIST_SELECTED_CAMERA.push(this.playerConfig[index]);
+        this.clearCache();
+        this.setCache(this.LIST_SELECTED_CAMERA);
       } else
         this.ser.showInfo("Layout đã có camera !");
     } else {
       this.ser.showInfo("Camera đã được thêm vào dashboard");
     }
-    // }
-    // else {
-    //   this.ser.showInfo(optionsCam.infor);
-    // }
   }
   autoSavePreset() {
     let favlist: share_layoutConfigCam = new share_layoutConfigCam();
@@ -348,7 +523,7 @@ export class PresetsComponent implements OnInit {
     this.ser.transferData('UpdateFavoriteLayout', favlist);
   }
 
-  inputConfigCamera(item:any, index:number) {
+  inputConfigCamera(item: any, index: number) {
     return {
       url: item.live_stream_hls_ivms,
       videoID: 'cam_' + item._id + '_' + index,      //api/cameras/all?orgId=superorg
@@ -368,21 +543,30 @@ export class PresetsComponent implements OnInit {
   isNewItem(newItem: any, idx: number): boolean {
     let isNew = true;
     this.playerConfig.forEach((item: any) => {
-      const idCam = this.getIdCamera(item.videoID);
-      if (isNew && idCam == newItem._id) {
-        isNew = false;
+      if (item !== null) {
+        const idCam = this.getIdCamera(item.videoID);
+        if (isNew && idCam == newItem._id) {
+          isNew = false;
+        }
       }
     });
     return isNew;
   }
-  allowDrop(ev:any, idx:number) {
+  allowDrop(ev: any, idx: number) {
     ev.preventDefault();
     ev.dataTransfer.dropEffect = "copy"
-    this.idx = '';
-    this.idx = idx;
-
   }
-  checkMode(mode:any, d: any) {
+
+  onDropToSlot(ev: DragEvent, target: any) {
+    ev.preventDefault();
+    var item = ev.dataTransfer?.getData('application/json') !== undefined ? JSON.parse(ev.dataTransfer?.getData('application/json')) : null;
+    if (item) {
+      this.getCameraById(item.id).then(data => {
+        this.addItem(data, target, 'hls', { link: data.live_stream_hls_ivms });
+      });
+    }
+  }
+  checkMode(mode: any, d: any) {
     let tam = '';
     switch (mode) {
       case 'hls':
@@ -392,12 +576,12 @@ export class PresetsComponent implements OnInit {
     return tam;
 
   }
-  allow_Drop(ev:any) {
+  allow_Drop(ev: any) {
     ev.preventDefault();
 
   }
-  ListOutHover(index:any) {
-console.log(index)
+  ListOutHover(index: any) {
+    console.log(index)
   }
   async getCameraById(Id: string) {
     try {
@@ -418,28 +602,16 @@ console.log(index)
       return str;
   }
 
-  rmClick(index:number) {
+  rmClick(index: number) {
     if (index > -1) {
+      let tam = this.playerConfig[index];
       this.stopliveCamera(index);
-      this.playerConfig[index] = '';
+      this.playerConfig[index] = null;
       this.option[index] = '';
       this.dataPlayer.splice(index, 1);
-      this.ser.transferData('playersStatus', this.playerConfig);
-    }
-    if (this.ser.currentPlayingPreset != null) {
-      try {
-        this.api.createUpdateFavorite(this.ser.currentPlayingPreset.Id, this.ser.currentPlayingPreset.Name, JSON.stringify(this.dashboard), JSON.stringify(this.playerConfig), this.options.maxCols?? this.col, this.options.maxRows ?? this.row, 1)
-          .then(res => {
-            if (res.code === 1) {
-              this.ser.showSuccess('Cập nhật Preset thành công!');
-              this.ser.transferData('UpdatePresetLayoutComplete', true);
-            } else
-              this.ser.showWarn('Cập nhật Preset không thành công!');
-          })
-      }
-      catch (err) {
-        console.log('Lỗi', err)
-      }
+      this.LIST_SELECTED_CAMERA = this.LIST_SELECTED_CAMERA.filter((d: any) => d.videoID !== tam.videoID);
+      this.clearCache();
+      this.setCache(this.LIST_SELECTED_CAMERA);
     }
   }
   stopliveCamera(index: number) {
@@ -466,32 +638,28 @@ console.log(index)
     this.dashboard = [];
     this.playerConfig = [];
     this.changedOptions();
+    this.cdr.detectChanges();
   }
   onShowPreset(datashare: share_layoutConfigCam) {
-    this.playerConfig = [];
+    // this.playerConfig = [];
     this.NamePreset = datashare.Name;
     this.options.maxCols = datashare.cols;
     this.options.maxRows = datashare.rows;
     this.dashboard = datashare.dashboard;
-    this.playerConfig = Array(datashare.dashboard.length).fill('');
+    this.playerConfig = Array(datashare.dashboard.length).fill(null);
     this.modeHLS = Array(this.dashboard.length).fill('');
     this.option = Array(this.dashboard.length).fill('');
     for (let j = 0; j < datashare.playerConfig.length; j++) {
-      this.getCameraById(datashare.playerConfig[j].videoID).then(data => {
-        setTimeout(() => {
-          this.addItem(data, j, 'hls', { link: data.live_stream_hls_ivms });
-        }, 300);
-      })
-      // this.refreshBtnResize(datashare.playerConfig[j].videoID, j);
-    }
+      this.playerConfig[j] = datashare.playerConfig[j];
+     }
     this.changedOptions();
+    this.cdr.detectChanges();
   }
   changedOptions() {
-    // if (this.options.api) {
-    //  const api = this.options?.api;
-    //   api?.optionsChanged();
-    // }
-    (this.options.api as any).optionsChanged();
+    // (this.options.api as any).optionsChanged();
+    if (this.options?.api?.optionsChanged) {
+    this.options.api.optionsChanged();
+  }
   }
   refreshBtnResize(cameraId: string, index: number): void {
     const temp = this.getIdCamera(cameraId);
@@ -540,39 +708,14 @@ console.log(index)
       }
     }, 100);
   }
-  // stopVideoPlayer() {
-  //   if (this.chkItemArrEmpty(this.playerConfig)) {
-  //     this.listOfPlayers.forEach(player => {
-  //       this.playerConfig.forEach((d, idx) => {
-  //         if (player['config'].videoID === d.videoID) {
-  //           player.pauseVideo();
-  //           this.rmClick(idx);
-  //         }
-  //       })
-  //     });
 
-  //   }
-  // }
-  stopVideoPlayerJS() {
-    if (this.chkItemArrEmpty(this.playerConfig)) {
-      this.listOfPlayersJS.forEach(player => {
-        this.playerConfig.forEach((d:any, idx:number) => {
-          if (player['config'].videoID === d.videoID) {
-            player.pauseVideo();
-            this.rmClick(idx);
-          }
-        })
-      });
 
-    }
-  }
-  chkItemArrEmpty(arr:any): boolean {
+  chkItemArrEmpty(arr: any): boolean {
     for (let i = 0; i < arr.length; i++) {
-      if (arr[i] !== '')
+      if (arr[i])
         return true;
     }
     return false;
-
   }
   ngOnDestroy() {
     try {
@@ -581,6 +724,17 @@ console.log(index)
       }
     } catch (error) {
     }
+    this.stopTimer();
   }
-
+  openFullscreen() {
+    const el = this.gridWrapper.nativeElement as any;
+    if (!document.fullscreenElement) {
+      el.requestFullscreen();
+    }
+  }
+  exitFullscreen() {
+    if (document.fullscreenElement) {
+      document.exitFullscreen();
+    }
+  }
 }

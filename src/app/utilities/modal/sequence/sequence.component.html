@@ -1,0 +1,56 @@
+
+<clr-modal [clrModalOpen]="modal" [clrModalSize]="'lg'" [clrModalClosable]="false" >
+    <div class="modal-title">
+        <span class="chu">
+            <cds-icon shape="grid-view" size="sm" status="info"></cds-icon>&nbsp;{{title}}
+        </span>
+          <button class="close" (click)="onCloseX()">
+            <cds-icon shape="times" status="info" solid></cds-icon>
+         </button>
+    </div>
+    <div class="modal-body">
+        <clr-datagrid (clrDgSelectedChange)="selectionChanged($event)" [clrDgLoading]="loading" >
+            <clr-dg-action-bar>
+                <div class="btn-group btn-outline-primary btn-sm">
+                    <button id="edit" class="btn" (click)="onAdd()" style="outline:none;">
+                        <cds-icon shape="plus-circle" status="info"></cds-icon>
+                        Thêm
+                    </button>
+                </div>
+            </clr-dg-action-bar>
+            <clr-dg-column [clrDgField]="'sequenceName'" class="width--ten">Tên</clr-dg-column>
+            <clr-dg-column [clrDgField]="'presetList.length'" class="width--time">Số preset</clr-dg-column>
+            <clr-dg-column [clrDgField]="'time'" class="width--time">Thời gian</clr-dg-column>
+            <clr-dg-column [clrDgField]="'note'" class="width--note">Ghi chú</clr-dg-column>
+            <clr-dg-placeholder>Không tìm thấy dữ liệu Sequence !</clr-dg-placeholder>
+            <clr-dg-row *clrDgItems="let item of sequencename" [clrDgItem]="item">
+                <clr-dg-action-overflow>
+                    <button class="action-item" (click)="onEdit(item)" style="font-size:12px;color:azure">
+                        <cds-icon shape="note" status="info"></cds-icon>&nbsp;Sửa
+                    </button>
+                    <button class="action-item" (click)="onDelete(item)" style="font-size:12px;color:azure">
+                        <cds-icon shape="trash" status="danger"></cds-icon>&nbsp;Xóa
+                    </button>
+                </clr-dg-action-overflow>
+                <clr-dg-cell class="width--ten">{{item.sequenceName}}</clr-dg-cell>
+                <clr-dg-cell class="width--preset">{{item.presetList.length}}</clr-dg-cell>
+                <clr-dg-cell class="width--time">{{item.time}}</clr-dg-cell>
+                <clr-dg-cell class="width--note">{{item.note}}</clr-dg-cell>
+            </clr-dg-row>
+            <clr-dg-footer>
+                <clr-dg-pagination #pagination [clrDgPageSize]="10">
+                    <clr-dg-page-size [clrPageSizeOptions]="[1,3,5,10,20]">Dòng / trang</clr-dg-page-size>
+                    {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
+                    of {{pagination.totalItems}} dòng
+                </clr-dg-pagination>
+            </clr-dg-footer>
+        </clr-datagrid>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-info btn-sm" (click)="closeModalSequence();">
+            <cds-icon shape="times-circle" solid status="warning" ></cds-icon>Đóng
+        </button>
+    </div>
+</clr-modal>
+<app-listpreset #appListPreset (dataFromListPreset)="handleData($event)"></app-listpreset>
+<app-xacnhan #appXacnhan (XacNhanXoa)="conFirmDelete($event);"></app-xacnhan>

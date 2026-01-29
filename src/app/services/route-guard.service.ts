@@ -25,9 +25,7 @@ export const routeGuard: CanActivateFn = (route, state) => {
 
   const link = childData || parentData || null;
 
-  console.log("URL:", state.url);
-  console.log("data.link:", link, auth);
-
+  
   try {
     if (link == 'display-cam') {
       ser.currentPlayingPreset = null;

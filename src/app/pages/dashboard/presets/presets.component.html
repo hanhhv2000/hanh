@@ -1,8 +1,9 @@
-<gridster #grdCam [options]="options" (drop)="drop($event,this)" (dragover)="allow_Drop($event)">
+<div #gridWrapper class="grid-wrapper">
+<gridster #grdCam [options]="options">
     <app-spinner [visible]="spinnerVisible"></app-spinner>
-    <gridster-item [item]="item" *ngFor="let item of dashboard;let idx=index;" (mouseover)="ListOutHover(item)"
-        (dragover)="allowDrop($event,idx)">
-        <app-ivmsplayer-videojs *ngIf="playerConfig[idx] !== '' ; else elseBlock" [config]="playerConfig[idx]"
+    <gridster-item  *ngFor="let item of dashboard;let idx=index;" [item]="item" (dragover)="allowDrop($event,idx)"
+        (drop)="onDropToSlot($event, idx)">
+        <app-ivmsplayer-videojs *ngIf="playerConfig[idx]; else elseBlock" [config]="playerConfig[idx]"
             (fullScreen)="onfullScreen($event)">
         </app-ivmsplayer-videojs>
         <ng-template #elseBlock>
@@ -10,16 +11,30 @@
                 <img src="assets/imgs/nen.jpg" alt="Girl in a jacket" style="height: 100%; width: 100%; border: none;">
             </div>
         </ng-template>
-        <cds-icon shape="window-close" solid *ngIf="playerConfig[idx] !== ''" (click)="rmClick(idx)" size="22" title="Đóng"
+        <cds-icon shape="window-close" solid *ngIf="playerConfig[idx]" (click)="rmClick(idx)" size="22" title="Đóng"
             style="background:transparent; --color: white ; position: absolute; top: 5px; right: 5px; z-index: 1000;cursor: pointer;">
         </cds-icon>
-        <!-- <clr-icon shape="qr-code" *ngIf="playerConfig[idx] !== ''" (click)="genQrCode(idx)" size="22" title="Chia sẻ"
-            style="background:transparent; --color: white ; position: absolute; top: 30px; right: 5px; z-index: 1000;cursor: pointer;">
-        </clr-icon> -->
     </gridster-item>
 </gridster>
-<div [hidden]="time" class="clock-container clock2" (click)="stopTimer();"
-    style="width:30px; height:30px;  font-family: fantasy; background:transparent; position: absolute; top: 0; right: 50%; z-index: 1000;">
-    <div class="time"> {{timeLeft}}</div>
-      <div class="extra">{{NamePreset}}</div>
+<cds-icon title="Phóng lớn toàn màn hình"
+  *ngIf="!isFullscreen"
+  shape="resize"
+  solid
+  class="fullscreen-btn"
+  (click)="openFullscreen()">
+</cds-icon>
+
+<cds-icon title="Trở về màn hình thường"
+  *ngIf="isFullscreen"
+  shape="shrink"
+  solid
+  class="fullscreen-btn"
+  (click)="exitFullscreen()">
+</cds-icon>
+
+<div [hidden]="time" class="clock-container clock2" (click)="stopTimer();" title="Nhấn vào để dừng!"
+    style="width:30px; height:30px; font-family: fantasy; background:transparent; position: absolute; top: 0; right: 50%; z-index: 1000;">
+    <div class="time" > {{timeLeft}}</div>
+    <div class="extra">{{NamePreset}}</div>
+</div>
 </div>

@@ -135,6 +135,7 @@ export class HeaderComponent implements OnInit {
     this.router.navigate(['/dashboard/display-cam']);
     this.attShape[0].setAttribute('shape', 'video-camera');
     this.titleOption = " Trực tiếp ";
+    this.ser.transferData('changePage',true);
   }
   playBack() {
     this.router.navigate(['/dashboard/playback']);
@@ -145,6 +146,7 @@ export class HeaderComponent implements OnInit {
     this.router.navigate(['/dashboard/presets']);
     this.attShape[0].setAttribute('shape', 'video-gallery');
     this.titleOption = " Preset ";
+    this.ser.transferData('changePage',true);
   }
 
 }

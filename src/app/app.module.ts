@@ -22,7 +22,7 @@ import { AppConfigService } from './services/app-config.service';
 @NgModule({
     declarations: [AppComponent, LoginComponent, HomeComponent],
     imports: [BrowserModule, BrowserAnimationsModule, ClarityModule, SharedModule, GridsterModule, AppRoutingModule,
-        FormsModule, UtilitiesModule, HttpClientModule,
+        FormsModule,UtilitiesModule, HttpClientModule,
         ToastrModule.forRoot({
             timeOut: 3000,
             positionClass: 'toast-top-right',

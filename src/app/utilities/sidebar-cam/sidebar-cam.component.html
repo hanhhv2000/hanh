@@ -1,108 +1,30 @@
 <div class="tree-wrapper" [ngStyle]="{'height.px': height}">
   <clr-tree>
-    <!-- <clr-tree-node *ngFor="let directory of root" [(clrExpanded)]="directory.expanded"
-      (clrExpandedChange)="nodeExpandedChange($event, directory)">
-      <clr-icon [attr.shape]="directory.icon" class="is-solid is-warning"></clr-icon>
-      {{directory.name}}
-      <clr-tree-node *ngFor="let file of directory.files;let idx=index;"
-        (dblclick)="LayoutToCam(file.Id, file.Name,$event); activeNode=file.Id" (mouseover)="ListOnHover(idx,file.Id)"
-        (mouseout)="ListOutHover(idx,file.Id)">
-        <cds-icon shape="grid-view" solid status="info"></cds-icon>
-         <div class="camera-name">
-          {{file.Name}}
-        </div>&nbsp;&nbsp;
-        <div class="status-wrapper">
-          <div class="more-button">
-            <clr-button-group #clrBtnGroup [clrMenuPosition]="'bottom-right'" class="btn-icon" id="ng_{{file.Id}}">
-              <clr-button class="btn" [clrInMenu]="true" (click)="Popup(file);">
-                <cds-icon shape="application" status="info"></cds-icon>&nbsp; Mở rộng
-
-              </clr-button>
-              <clr-button class="btn" [clrInMenu]="true" (click)="updateLayout(file);">
-                <cds-icon shape="note" status="info"></cds-icon>&nbsp;
-                Sửa
-              </clr-button>
-              <clr-button class="btn" [clrInMenu]="true" (click)="deletelayout(file.Id);">
-                <cds-icon shape="trash" status="danger"></cds-icon>&nbsp; Xóa
-              </clr-button>
-            </clr-button-group>
-          </div>
-        </div>
-      </clr-tree-node>
-    </clr-tree-node> -->
-
-    <!-- <clr-tree-node *ngFor="let directory of rootDirectory" [(clrExpanded)]="directory.expanded"
-      (clrExpandedChange)="nodeExpandedChange_($event, directory)">
-      <clr-icon [attr.shape]="directory.icon" class="is-solid is-warning"></clr-icon>
-      {{directory.name}}
-      <clr-tree-node *ngFor="let file of directory.files">
-        <button (click)="openFilePreset(directory, file)" class="clr-treenode-link" [class.active]="file.active">
-          <clr-icon [attr.shape]="file.icon"></clr-icon>
-          {{file.name}}
-        </button>
-      </clr-tree-node>
-      <clr-tree-node *ngFor="let directory of root" [(clrExpanded)]="directory.expanded"
-        (clrExpandedChange)="nodeExpandedChange($event, directory)">
-        <clr-icon [attr.shape]="directory.icon" class="is-solid is-warning"></clr-icon>
-        {{directory.name}}
-        <clr-tree-node *ngFor="let file of directory.files;let idx=index;"
-          (dblclick)="LayoutToCam(file.Id, file.Name,$event); activeNode=file.Id" (mouseover)="ListOnHover(idx,file.Id)"
-          (mouseout)="ListOutHover(idx,file.Id)">
-          <cds-icon shape="grid-view" solid status="info"></cds-icon>
-          <div class="camera-name">
-            {{file.Name}}
-          </div>&nbsp;&nbsp;
-          <div class="status-wrapper">
-            <div class="more-button">
-              <clr-button-group #clrBtnGroup [clrMenuPosition]="'bottom-right'" class="btn-icon" id="ng_{{file.Id}}">
-                <clr-button class="btn" [clrInMenu]="true" (click)="Popup(file);">
-                  <cds-icon shape="application" status="info"></cds-icon>&nbsp; Mở rộng
-                </clr-button>
-                <clr-button class="btn" [clrInMenu]="true" (click)="updateLayout(file);">
-                  <cds-icon shape="note" status="info"></cds-icon>&nbsp;
-                  Sửa
-                </clr-button>
-                <clr-button class="btn" [clrInMenu]="true" (click)="deletelayout(file.Id);">
-                  <cds-icon shape="trash" status="danger"></cds-icon>&nbsp; Xóa
-                </clr-button>
-              </clr-button-group>
-            </div>
-          </div>
-        </clr-tree-node>
-      </clr-tree-node>
-    </clr-tree-node>
-  </clr-tree> -->
     <clr-tree-node *ngFor="let directory of rootDirectory" [(clrExpanded)]="directory.expanded"
       (clrExpandedChange)="nodeExpandedChange_($event, directory)">
       <cds-icon [attr.shape]="directory.icon" solid status="warning"></cds-icon>
       {{directory.name}}
       <clr-tree-node *ngFor="let sub of directory.files" [(clrExpanded)]="sub.expanded"
-         (clrExpandedChange)="nodeExpandedChange_($event, sub)">
-        <cds-icon [attr.shape]="sub.icon==='folder'?(sub.expanded?'folder-open':'folder'):sub.icon"
-          solid status="success"></cds-icon>
-        <span [ngClass]="{'pointer': sub.icon !== 'folder'}" (click)="sub.icon !== 'folder' && openFilePreset(directory,sub)">
+        (clrExpandedChange)="nodeExpandedChange_($event, sub)">
+        <cds-icon [attr.shape]="sub.icon==='folder'?(sub.expanded?'folder-open':'folder'):sub.icon" solid
+          status="success"></cds-icon>
+        <span [ngClass]="{'pointer': sub.icon !== 'folder'}"
+          (click)="sub.icon !== 'folder' && openFilePreset(directory,sub)">
           {{sub.name}}
         </span>
-           <clr-tree-node *ngFor="let file of sub.files; let idx = index"
+        <clr-tree-node *ngFor="let file of sub.files; let idx = index"
           (dblclick)="LayoutToCam(file.Id, file.Name, $event)" (mouseover)="ListOnHover(idx,file.Id)"
           (mouseout)="ListOutHover(idx,file.Id)">
-          <cds-icon shape="vmwAppIcon" solid status="info"></cds-icon>
+          <cds-icon shape="plus-circle" solid status="info"></cds-icon>
           <div class="camera-name">{{file.Name}}</div>
-          <div class="status-wrapper">
-            <div class="more-button">
-              <clr-button-group [clrMenuPosition]="'bottom-right'" class="btn-icon">
-                <!-- <clr-button [clrInMenu]="true" (click)="Popup(file)">
-                  <cds-icon shape="application" status="info"></cds-icon> Mở rộng
-                </clr-button> -->
-                <clr-button [clrInMenu]="true" (click)="updateLayout(file)">
-                  <cds-icon shape="note" status="info"></cds-icon> Sửa
-                </clr-button>
-                <clr-button [clrInMenu]="true" (click)="deletelayout(file)">
-                  <cds-icon shape="trash" status="danger"></cds-icon> Xóa
-                </clr-button>
-              </clr-button-group>
-            </div>
-          </div>
+          <clr-button-group [clrMenuPosition]="'bottom-right'">
+            <clr-button [clrInMenu]="true" (click)="updateLayout(file)">
+              <cds-icon shape="note" status="info"></cds-icon> Sửa
+            </clr-button>
+            <clr-button [clrInMenu]="true" (click)="deletelayout(file)">
+              <cds-icon shape="trash" status="danger"></cds-icon> Xóa
+            </clr-button>
+          </clr-button-group>
         </clr-tree-node>
       </clr-tree-node>
     </clr-tree-node>
@@ -113,39 +35,3 @@
 <app-sequence #sequence></app-sequence>
 <app-sequence-app #sequenceAppRun></app-sequence-app>
 <app-xacnhan #xacnhanApp (XacNhanXoa)="onDeleteConfirm($event)"></app-xacnhan>
-
-
-
-
-
-<!-- <div class="tree-wrapper" [ngStyle]="{'height.px': height}">
-  <ul class="list">
-    <li *ngFor="let file of username;let idx=index;" (mouseover)="ListOnHover(idx,file.Id)"
-      (mouseout)="ListOutHover(idx,file.Id)" (dblclick)="LayoutToCam(file.Id, file.Name,$event); activeNode=file.Id"
-      [ngClass]="{'background-highlight': activeNode === file.Id }">
-      <div class="side_cam">
-        <div class="flex-item-left">
-          <cds-icon shape="video-camera" solid status="info"></cds-icon>
-          <span style="cursor:default;" onselectstart='return false;' title="{{file.Name}}">&nbsp;&nbsp;{{file.Name}}
-          </span>
-        </div>
-        <div class="flex-item-right">
-          <clr-button-group [clrMenuPosition]="'bottom-right'" class="btn-icon" style="visibility: hidden;"
-            id="ng_{{file.Id}}">
-            <clr-button class="btn" [clrInMenu]="true" (click)="Popup(file);">
-              <clr-icon shape="application" status="info"></clr-icon>&nbsp; Mở rộng
-            </clr-button>
-            <clr-button class="btn" [clrInMenu]="true" (click)="updateLayout(file);">
-              <cds-icon shape="note" status="info"></cds-icon>&nbsp; Sửa
-            </clr-button>
-            <clr-button class="btn" [clrInMenu]="true" (click)="deletelayout(file.Id);">
-              <cds-icon shape="trash" status="danger"></cds-icon>&nbsp; Xóa
-            </clr-button>
-          </clr-button-group>
-        </div>
-      </div>
-    </li>
-  </ul>
-  <hr>
-  <app-sidebar-preset></app-sidebar-preset>
-</div> -->

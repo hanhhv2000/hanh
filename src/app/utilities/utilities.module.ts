@@ -1,4 +1,4 @@
-import { CUSTOM_ELEMENTS_SCHEMA, LOCALE_ID, NgModule } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { HeaderComponent } from './header/header.component';
@@ -18,12 +18,19 @@ import {
   mapIcon, lineChartIcon, dashboardIcon, fileIcon, rewindIcon, plusCircleIcon, videoCameraIcon, applicationIcon,syncIcon,searchIcon,
   plusIcon, recycleIcon, vmwAppIcon, playIcon, storageIcon, warningStandardIcon, noteIcon, trashIcon, nodeIcon,tapeDriveIcon,
   cogIcon, gridViewIcon, objectsIcon, wrenchIcon, atomIcon, inboxIcon, timesCircleIcon, pauseIcon, shuffleIcon, stopIcon, stepForwardIcon,
-  angleDoubleIcon, resizeIcon, shrinkIcon, videoGalleryIcon, imageGalleryIcon, networkGlobeIcon, shieldCheckIcon, shieldXIcon, folderOpenIcon, tabletIcon
+  angleDoubleIcon, resizeIcon, shrinkIcon, videoGalleryIcon, imageGalleryIcon, networkGlobeIcon, shieldCheckIcon, shieldXIcon, folderOpenIcon
+  ,timesIcon, tabletIcon
 } from '@cds/core/icon';
 import { IvmsplayerVideoJSComponent } from './ivmsplayer_videojs/ivmsplayer_videojs.component';
 import { DragDropModule } from '@angular/cdk/drag-drop';
-// import { PresetAppComponent } from './modal/preset-app/preset-app.component';
-// import { PresetComponent } from './modal/preset/preset.component';
+import { PresetComponent } from './modal/preset/preset.component';
+import { PresetAppComponent } from './modal/preset-app/preset-app.component';
+import { SequenceComponent } from './modal/sequence/sequence.component';
+import { SequenceAppComponent } from './modal/sequence-app/sequence-app.component';
+import { ListpresetComponent } from './modal/listpreset/listpreset.component';
+import { ChildlistpresetComponent } from './modal/childlistpreset/childlistpreset.component';
+import { SequenceAppChildComponent } from './modal/sequence-app-child/sequence-app-child.component';
+
 // import { TreeboxComponent } from './modal/treebox/treebox.component';
 
 
@@ -31,12 +38,12 @@ ClarityIcons.addIcons(homeIcon, angleIcon, successStandardIcon, infoStandardIcon
   fileIcon, rewindIcon, plusCircleIcon, videoCameraIcon, plusIcon, vmwAppIcon, playIcon, storageIcon, starIcon,replayAllIcon,tapeDriveIcon,
   sadFaceIcon, shieldIcon, certificateIcon, bugIcon, folderIcon, mapIcon, warningStandardIcon, noteIcon, trashIcon,listIcon,minusIcon,
   lineChartIcon, cogIcon, gridViewIcon, objectsIcon, wrenchIcon, recycleIcon, atomIcon, resizeIcon, shrinkIcon, applicationIcon,syncIcon,
-  dashboardIcon, inboxIcon, timesCircleIcon, pauseIcon, shuffleIcon, stopIcon, stepForwardIcon, folderOpenIcon, nodeIcon,logoutIcon,
+  dashboardIcon, inboxIcon, timesCircleIcon, pauseIcon, shuffleIcon, stopIcon, stepForwardIcon, folderOpenIcon, nodeIcon,logoutIcon,timesIcon,
   angleDoubleIcon, videoGalleryIcon, imageGalleryIcon, networkGlobeIcon, shieldCheckIcon, shieldXIcon, tabletIcon,searchIcon);
 @NgModule({
   declarations: [
-     HeaderComponent, SidebarComponent, SidebarCamComponent,  SidebarNavComponent,CameraTreeListComponent,
-     IvmsplayerVideoJSComponent, ],
+     HeaderComponent, SidebarComponent, SidebarCamComponent, SidebarNavComponent,CameraTreeListComponent, ChildlistpresetComponent,
+     IvmsplayerVideoJSComponent,PresetComponent,PresetAppComponent,SequenceComponent,SequenceAppComponent,ListpresetComponent,SequenceAppChildComponent],
 
   imports: [
     CommonModule, RouterModule, ClarityModule, FormsModule
@@ -44,7 +51,8 @@ ClarityIcons.addIcons(homeIcon, angleIcon, successStandardIcon, infoStandardIcon
     
   ],
   exports: [
-     HeaderComponent,  SidebarComponent, SidebarNavComponent,SidebarCamComponent,IvmsplayerVideoJSComponent
+     HeaderComponent,  SidebarComponent, SidebarNavComponent,SidebarCamComponent,IvmsplayerVideoJSComponent,
+     PresetComponent,PresetAppComponent,SequenceComponent,SequenceAppComponent,ChildlistpresetComponent,SequenceAppChildComponent
     
   ],
   providers: [],

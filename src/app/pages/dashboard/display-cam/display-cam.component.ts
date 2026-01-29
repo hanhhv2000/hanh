@@ -41,29 +41,38 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
   modeHLS: any = [];
   cameraArr: any = [];
   spinnerVisible: boolean = false;
+
   options: GridsterConfig = {
     gridType: GridType.Fit,
     margin: 2,
-    setGridSize: true,
-    enableEmptyCellDrop: true,
-    dropOverItems: false,
-    enableEmptyCellClick: true,
-    useTransformPositioning: true,
+    setGridSize: false,
     displayGrid: 'none',
     disableScrollHorizontal: true,
     disableScrollVertical: true,
+    useTransformPositioning: false,
     resizable: {
-      enabled: true
-    },
-    draggable: {
       enabled: true,
+      handles: {
+        s: false,
+        e: true,
+        n: false,
+        w: true,
+        se: false,
+        ne: false,
+        sw: false,
+        nw: false
+      }
     },
-    swap: true,
+    draggable: { enabled: true },
     pushItems: true,
+    swap: true,
+    minCols: 1,
+    minRows: 1,
     maxCols: this.col,
-    maxRows: this.row,
-
+    maxRows: this.row
   };
+
+
   Cam_Config: Config_Cam = {
     url: '',
     videoID: '',
@@ -84,17 +93,18 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     private cdr: ChangeDetectorRef
   ) { }
 
-
   ngOnInit() {
-    this.GridDefault();
-    this.GridResize();
-    this.initCache();
+
   }
 
   ngAfterViewInit() {
+    this.GridDefault();
+    this.GridResize();
+    this.receiverDataCameraEndLoad();
     this.ReceiveData();
     this.receiverCameraSelected();
     this.removeCameraSelected();
+    this.receiveExpandListCam();
     this.box = this.grdCam.first.nativeElement;
   }
 
@@ -159,6 +169,24 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
       });
     }))
   }
+  receiverDataCameraEndLoad() {
+    this.subscription.push(this.ser.subscribe("endLoadCamera", (msg: any) => {
+      if (msg) {
+        this.initCache();
+      }
+    }));
+  }
+  receiveExpandListCam() {
+    this.subscription.push(this.ser.subscribe("navExpand", (data: any) => {
+      if (data) {
+        const temp = {
+          list: this.LIST_SELECTED_CAMERA,
+          expand: data
+        }
+        this.ser.transferData('navExpandToTreeView', temp);
+      }
+    }));
+  }
 
   getEmptySlotIndex(): number {
     return this.playerConfig.findIndex((c: any) => c === null);
@@ -171,7 +199,6 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
         if (idx !== -1) {
           if (data.live_stream_hls_ivms !== '')
             this.addItem(data, idx, 'hls', { link: data.live_stream_hls_ivms });
-
           else {
             this.ser.showInfo('Camera ' + data.name + ': không có link hls!');
             this.ser.transferData('NotHLS', data);
@@ -199,20 +226,24 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
 
   }
   GridResize() {
-    this.subscription.push(this.ser.subscribe('resizeSignalLive', d => {
-      if (d) {
-        setTimeout(() => {
-          this.refresh_size();
-        }, 200);
+    this.subscription.push(this.ser.subscribe('resize_Signal', d => {
+      setTimeout(() => {
+        this.refresh_size();
+      }, 300);
+      const tam = {
+        list: this.LIST_SELECTED_CAMERA,
+        resize: d
       }
+      this.ser.transferData('resizeToTreeView', tam);
+      // }
     }))
 
   }
 
   refresh_size() {
     if (this.options.api)
-      // this.options.api.resize();
-      this.changedOptions();
+      (this.options.api as any)?.resize();
+    this.changedOptions();
   }
 
   GridDefault() {
@@ -227,10 +258,11 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
     this.playerConfig = Array(this.dashboard.length).fill(null);
     this.option = Array(this.dashboard.length).fill('');
     this.modeHLS = Array(this.dashboard.length).fill('');
-    this.changedOptions();
+
     setTimeout(() => {
+      this.refresh_size();
       this.ser.transferData('statusDashboard', this.dashboard);
-    }, 200);
+    }, 300);
     this.cdr.detectChanges();
   }
 
@@ -261,27 +293,19 @@ export class DisplayCamComponent implements AfterViewInit, OnInit, OnDestroy {
           }, 200);
         }
         else {
-            if (num < len) {
+          if (num < len) {
             setTimeout(() => {
               this.playerConfig[parts[2]] = d;
             }, 200);
             num = num + 1;
           } else {
-            // }
             this.ser.transferData('playersStatus', d);
             this.LIST_SELECTED_CAMERA = this.LIST_SELECTED_CAMERA.filter((cam: any) => cam.videoID !== d.videoID);
             this.clearCache();
             this.setCache(this.LIST_SELECTED_CAMERA);
           }
         }
-
       });
-      // for (let i = 0; i < arr.length; i++) {
-      //   if (i < len)
-      //     this.receiveCamToLayout(arr[i]);
-      //   else
-      //     this.ser.transferData('playersStatus', tam[i]);
-      // }
       this.ser.showInfo('Đã chọn layout mới : ' + len + ' slot');
 
 

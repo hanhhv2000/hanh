@@ -45,7 +45,7 @@ export class ApiService {
   }
 
   get HOST_PORT(): string {
-     return (this.globalConfig && this.globalConfig.apiEndPoint) ? this.globalConfig.apiEndPoint : '';
+    return (this.globalConfig && this.globalConfig.apiEndPoint) ? this.globalConfig.apiEndPoint : '';
   }
 
   get HOST_ACCOUNT_AUTH(): string {
@@ -83,7 +83,7 @@ export class ApiService {
     getAll: this.HOST_API_ADMIN + '/camera/all?limit=1001',
     getStatus: '/cameras/status',
   };
- private presetUrls_aicam = {
+  private presetUrls_aicam = {
     getPresetFromUserId: this.HOST_API_ADMIN + '/presets',
     getAllPreset: this.HOST_API_ADMIN + '/presets',
     commonById: this.HOST_API_ADMIN + '/preset',
@@ -91,31 +91,34 @@ export class ApiService {
     deletePreset: this.HOST_API_ADMIN + "/preset/delete",
     updatePreset: this.HOST_API_ADMIN + "/preset/update",
   };
- 
 
+private sequenceUrls_aicam = {
+    getAllSequence: this.HOST_API_ADMIN + '/sequences',
+    commonById: this.HOST_API_ADMIN + '/sequence',
+    addSequence: this.HOST_API_ADMIN + "/sequence/add",
+    deleteSequence: this.HOST_API_ADMIN + "/sequence/delete",
+    updateSequence: this.HOST_API_ADMIN + "/sequence/update",
+  };
   // =================================================================================
-public async getAllPreset(page: number, limit: number) {
+  public async getAllPreset(page: number, limit: number) {
     const query = {
       page: page,
       limit: limit,
     };
-    //  const url = this.generateUrlWithParams(this.videoUrls_aicam.commonByParam, query);
     const result = await this.get(this.presetUrls_aicam.getAllPreset, query);
-    console.log('result', result);
-    return result.data;
+    return result;
   }
 
-  public async getPresetFromUserId(userId:string) {
+  public async getPresetFromUserId(userId: string) {
     const query = {
-      userId:userId
-     };
-    
+      userId: userId
+    };
+
     const result = await this.get(this.presetUrls_aicam.getPresetFromUserId, query);
-    // console.log('result', result);
-    return result.data;
+    return result;
   }
 
-public async createPreset(
+  public async createPreset(
     presetName: string,
     dashboard: Array<any>,
     playerConfig: Array<any>,
@@ -124,22 +127,22 @@ public async createPreset(
   ) {
     const data = {
       presetName,
-    dashboard,
+      dashboard,
       playerConfig,
       mCols,
       mRows,
-     };
+    };
     const result = await this.post(this.presetUrls_aicam.addPreset, data);
-     return result.data;
+    return result;
   }
   public async deletePreset(id: string) {
     const query = {
-     _id :id
-     };
-     const result = await this.delete(this.presetUrls_aicam.deletePreset, query);
+      _id: id
+    };
+    const result = await this.delete(this.presetUrls_aicam.deletePreset, query);
     return result.data;
   }
-public async updatePreset(
+  public async updatePreset(
     id: string,
     presetName: string,
     dashboard: Array<any>,
@@ -154,8 +157,8 @@ public async updatePreset(
       mCols,
       mRows,
     };
-        const url = this.generateUrlWithParams(this.presetUrls_aicam.updatePreset, '');
-     const result = await this.post(url + '?_id=' + id, data);
+    const url = this.generateUrlWithParams(this.presetUrls_aicam.updatePreset, '');
+    const result = await this.post(url + '?_id=' + id, data);
     return result.data;
   }
 
@@ -179,21 +182,16 @@ public async updatePreset(
     return result;
   }
 
-  public async Dieukhoandichvu(dk:boolean) {
+  public async Dieukhoandichvu(dk: boolean) {
     let data = JSON.stringify({
-            isAccept: dk
-        })
-        console.log('result',data,this.Urls_login_aicam.getDieukhoan);
-    const result = await this.post(this.Urls_login_aicam.getDieukhoan, data);
-    console.log('result****',result,);
-    return result;
+      isAccept: dk
+    })
+     const result = await this.post(this.Urls_login_aicam.getDieukhoan, data);
+     return result;
   }
-  public async checkDieukhoandichvu(userId:string) {
-    // console.log()
+  public async checkDieukhoandichvu(userId: string) {
     const url = this.generateUrlWithParams(this.Urls_login_aicam.checkDieukhoan, userId);
-     console.log('url',url,userId)
     const result = await this.get(url);
-    console.log('result++++',result);
     return result;
   }
 
@@ -205,8 +203,8 @@ public async updatePreset(
     //   orgId: this.auth.userInfo.orgId,
     //   tree: asTree ? 1 : undefined,
     // };
-      let result = await this.get(this.cameraUrls_aicam.commonTree, '');
-     return result;
+    let result = await this.get(this.cameraUrls_aicam.commonTree, '');
+    return result;
   }
 
   public async getAllCameras_aicams() {
@@ -214,21 +212,77 @@ public async updatePreset(
     //   orgId: this.auth.userInfo.orgId,
     //   tree: asTree ? 1 : undefined,
     // };
-        let result = await this.get(this.cameraUrls_aicam.getAll, '');
-        console.log('result',result)
-      return result;
+    let result = await this.get(this.cameraUrls_aicam.getAll, '');
+     return result;
   }
 
 
   public async getCameraById_aicam(cameraId: string) {
     const url = this.generateUrlWithParams(this.cameraUrls_aicam.commonById, cameraId);
     const result = await this.get(url);
-     return result;
+    return result;
   }
 
   // ---------------------------------------- VMS_AICAM APIS ----------------------------------------
 
-  
+public async getAllSequence(page: number, limit: number) {
+    const query = {
+      page: page,
+      limit: limit,
+     };
+    const result = await this.get(this.sequenceUrls_aicam.getAllSequence, query);
+    // console.log('result', result);
+    return result;
+  }
+
+public async createSequence(
+    sequenceName: string,
+    presetList: Array<any>,
+    time: number,
+    note: string,
+  ) {
+    const data = {
+      sequenceName,
+      presetList,
+      time,
+      note,
+     };
+    const result = await this.post(this.sequenceUrls_aicam.addSequence, data);
+     return result;
+  }
+  public async deleteSequence(id: string) {
+    const query = {
+     _id :id
+     };
+    //  const url = this.generateUrlWithParams(this.videoUrls_aicam.commonByParam, query);
+    const result = await this.delete(this.sequenceUrls_aicam.deleteSequence, query);
+    console.log('result', result,id);
+    return result;
+  }
+  public async updateSequence(
+    id:string,
+    sequenceName: string,
+    presetList: Array<any>,
+    time: number,
+    note: string,
+  ) {
+    const data = {
+      sequenceName,
+      presetList,
+      time,
+      note,
+      replace: true
+     };
+    //  const query = id? {_id:id } : null;
+      const query = {
+     id :id
+     };
+     const url = this.generateUrlWithParams(this.sequenceUrls_aicam.updateSequence, data);
+      // console.log('data',url)
+    const result = await this.post(url + '?_id='+ id, data);
+    // console.log('data',result)
+    return result;
+  }
   // ------------------------------------------------------------------------------------------
   public async createUpdateFavorite(
     favoriteId: string,
@@ -248,7 +302,7 @@ public async updatePreset(
       maxRows,
       status,
     };
-      const result = await this.post(this.favoriteUrls.common, data);
+    const result = await this.post(this.favoriteUrls.common, data);
     return result.data;
   }
 
@@ -259,11 +313,11 @@ public async updatePreset(
 
   public async deleteFavorite(favoriteId: string) {
     const url = this.generateUrlWithParams(this.favoriteUrls.commonById, favoriteId);
-     const result = await this.delete(url);
+    const result = await this.delete(url);
 
     return result.data;
   }
- 
+
 
 
   /************************************************************************************************
@@ -315,7 +369,7 @@ public async updatePreset(
       } else {
         console.error('API error:', error);
       }
-      throw error; 
+      throw error;
     }
   }
 
@@ -327,7 +381,7 @@ public async updatePreset(
   private async put<T = any>(url: string, data: any): Promise<T> {
     try {
       const res = await this.axiosCaller.put<T>(url, data, this.getBearerHeader());
-      return res.data; 
+      return res.data;
     } catch (error: any) {
       const status = error?.response?.status;
       if (status === 403) {
@@ -337,7 +391,7 @@ public async updatePreset(
       } else {
         console.error('API error:', error);
       }
-      throw error; 
+      throw error;
     }
   }
 
@@ -353,7 +407,7 @@ public async updatePreset(
 
     try {
       const res = await this.axiosCaller.delete<T>(url, this.getBearerHeader());
-      return res.data; 
+      return res.data;
     } catch (error: any) {
       const status = error?.response?.status;
       if (status === 403) {
@@ -375,7 +429,7 @@ public async updatePreset(
    * Otherwise, an empty string token mean no header config.
    */
   private getBearerHeader(token?: string) {
-     const accessToken = token ?? this.auth.userInfo?.token;
+    const accessToken = token ?? this.auth.userInfo?.token;
     if (!accessToken) return undefined;
     return {
       headers: {
