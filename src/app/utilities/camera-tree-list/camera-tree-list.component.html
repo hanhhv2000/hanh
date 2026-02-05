@@ -14,7 +14,7 @@
           <span class="tree-label area-label">{{ area.name }}</span>
            <!-- <clr-tree-node *clrIfExpanded> -->
             <clr-tree-node *ngFor="let cam of area.items" [draggable]="cam.level==3"
-              (dragstart)="onDragStart($event, cam)" (dragend)="onDragEnd($event)">
+              (dragstart)="onDragStart($event, cam)" (dragend)="onDragEnd($event,cam)">
               <input type="checkbox" [checked]="cam.checked" [disabled]="cam.disabled"
                 (change)="onToggle(cam, $event)" />
               <span class="tree-label camera-label" [title]="cam.name">

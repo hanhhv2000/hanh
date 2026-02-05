@@ -15,76 +15,61 @@ import detailLayoutData from '../../../assets/detail-layout.json';
 })
 export class SidebarComponent implements OnInit {
   @Input() height: number = 0;
-  // @Output() public found = new EventEmitter<any>();
   selected: boolean = false;
   camList: any = [];
   dashboardList: any = [];
-  opt_gv: any = {};
-  opt: any = {};
   objLayout: any = {};
   configList: any = [];
-  CamUrlList: any = [];
-  responseData: any = [];
   transferData: any = [];
   preset: share_layoutConfigCam = {
-    cols:0,
-    rows:0,
-    dashboard:[],
-    playerConfig:[],
-    Name:'',
-    Id :'',
-    status:false,
-    codec:'',
-    restream:''
+    cols: 0,
+    rows: 0,
+    dashboard: [],
+    playerConfig: [],
+    Name: '',
+    Id: '',
+    status: false,
+    codec: '',
+    restream: ''
   };
-  khoa: ShareData={
-    files: [],
-    text: '',
-    title: '',
-    url: ''
-  };
-  username: any = [];
   data: any = [];
-  // }
 
   //-----------------config Cam------------------------------
   Cam_Config: Config_Cam = {
-    url: '',          //api/cameras/status?orgId=superorg
-    videoID: '',      //api/cameras/all?orgId=superorg
-    videoName: '',    //api/cameras/all?orgId=superorg
-    isPlayback: false,  //false
-    autoPlay: false,    //false
-    autoRestart: false, //false
-    service: 'hls',      //hls
+    url: '',          
+    videoID: '',      
+    videoName: '',    
+    isPlayback: false,  
+    autoPlay: false,    
+    autoRestart: false, 
+    service: 'hls',      
     isPTZ: false
   }
-   ShareData: share_layoutConfigCam={
-    cols:0,
-    rows:0,
-    dashboard:[],
-    playerConfig:[],
-    Name:'',
-    Id :'',
-    status:false,
-    codec:'',
-    restream:''
-   };
+  ShareData: share_layoutConfigCam = {
+    cols: 0,
+    rows: 0,
+    dashboard: [],
+    playerConfig: [],
+    Name: '',
+    Id: '',
+    status: false,
+    codec: '',
+    restream: ''
+  };
   camConfig: any = [];
-  constructor(private ser: ShareDataService, private api: ApiService, private toast: ToastrService,
+  constructor(private ser: ShareDataService, private toast: ToastrService,
     private shared: ShareDataService, private auth: AuthService) {
   }
- 
-  subscription: Subscription[]=[];
+
+  subscription: Subscription[] = [];
   style: string = '';
   async ngOnInit() {
     setTimeout(() => {
-       this.camList = layoutData;
-        this.dashboardList = detailLayoutData;
+      this.camList = layoutData;
+      this.dashboardList = detailLayoutData;
     }, 400);
-
-  
   }
-  
+
   async refreshCam() {
     this.transferData = await this.getcam_config(this.configList.data);
   }
@@ -108,7 +93,7 @@ export class SidebarComponent implements OnInit {
     }
     return this.camConfig;
   }
-  
+
   ngAfterViewInit() {
   }
 
@@ -122,7 +107,7 @@ export class SidebarComponent implements OnInit {
 
     }
   }
-  openFile(ten: string, fileName: string, ele:any) {
+  openFile(ten: string, fileName: string, ele: any) {
     this.ser.currentPlayingPreset = null
     let new_data = new share_layoutConfigCam();
     let tam_playCof: any = [];
@@ -145,7 +130,6 @@ export class SidebarComponent implements OnInit {
     new_data.Name = ten;
     this.shared.layoutConfigCam = new_data;
     this.ser.transferData('Layout', new_data);
-    // this.ser.transferData('playersStatus', '');
   }
   private trans_sig_pin(sig: boolean) {
     let new_sig = new spiner_sig();
@@ -177,7 +161,7 @@ export class SidebarComponent implements OnInit {
         if (!tam) {
           const obj = Object.assign({}, this.shared.layoutConfigCam); // convert arr to obj
           infor['data'].push(obj);
-           }
+        }
         else {
           this.toast.info('Layout đã có trong danh sách', 'Thông báo', {
             tapToDismiss: true
@@ -185,27 +169,27 @@ export class SidebarComponent implements OnInit {
         }
       } else {
         infor = { "data": this.data };
-        }
+      }
     } else {
       this.ser.showInfo('Chưa chọn Camera Layout ! ')
     }
   }
-  
+
   scrollTo(className: string): void {
     const elementList = document.querySelectorAll('span' + className);
     const elementList_ = document.querySelectorAll("cds-icon");
     const element = elementList[0] as HTMLElement;
   }
-  treeNodeOnHover(e:any, id:any) {
-    let c = document.getElementById(id)==null?document.getElementById(id):null;
+  treeNodeOnHover(e: any, id: any) {
+    let c = document.getElementById(id) == null ? document.getElementById(id) : null;
     if (c) {
-  c.style.visibility = 'visible';
-}
+      c.style.visibility = 'visible';
+    }
   }
-  treeNodeOutHover(e:any, id:any) {
+  treeNodeOutHover(e: any, id: any) {
     let c = document.getElementById(id);
-   if (c) {
-  c.style.visibility = 'hidden';
-}
+    if (c) {
+      c.style.visibility = 'hidden';
+    }
   }
 }

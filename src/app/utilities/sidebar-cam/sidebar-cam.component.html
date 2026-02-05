@@ -7,7 +7,7 @@
       <clr-tree-node *ngFor="let sub of directory.files" [(clrExpanded)]="sub.expanded"
         (clrExpandedChange)="nodeExpandedChange_($event, sub)">
         <cds-icon [attr.shape]="sub.icon==='folder'?(sub.expanded?'folder-open':'folder'):sub.icon" solid
-          status="success"></cds-icon>
+          [attr.status]= "sub.files? 'warning': 'info'"></cds-icon>
         <span [ngClass]="{'pointer': sub.icon !== 'folder'}"
           (click)="sub.icon !== 'folder' && openFilePreset(directory,sub)">
           {{sub.name}}
@@ -15,9 +15,9 @@
         <clr-tree-node *ngFor="let file of sub.files; let idx = index"
           (dblclick)="LayoutToCam(file.Id, file.Name, $event)" (mouseover)="ListOnHover(idx,file.Id)"
           (mouseout)="ListOutHover(idx,file.Id)">
-          <cds-icon shape="plus-circle" solid status="info"></cds-icon>
+          <cds-icon shape="grid-view" solid status="info"></cds-icon>
           <div class="camera-name">{{file.Name}}</div>
-          <clr-button-group [clrMenuPosition]="'bottom-right'">
+          <clr-button-group class="layout-menu" [clrMenuPosition]="'bottom-right'">
             <clr-button [clrInMenu]="true" (click)="updateLayout(file)">
               <cds-icon shape="note" status="info"></cds-icon> Sửa
             </clr-button>

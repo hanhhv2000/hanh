@@ -31,8 +31,6 @@ export class SequenceComponent implements OnInit {
   seqId!: string;
   preset!: Preset;
   loading: boolean = false;
-  // highlight!:string;
-
   constructor(private load: ShareDataService,
     private api: ApiService,
   ) {
@@ -40,8 +38,6 @@ export class SequenceComponent implements OnInit {
   }
   ngOnInit(): void {
     this.refresh_sequence();
-    // this.highlight= "border: 1px solid var(--cds-alias-status-danger) !important";
-  // }
   }
   showModalSequence() {
     this.modal = true;
@@ -97,7 +93,6 @@ export class SequenceComponent implements OnInit {
   async ondeleteSequence(Id: string, Name: string) {
     try {
       const res = await this.api.deleteSequence(Id);
-      // console.log('sequence',res)
       if (res?.status === 'OK') {
         this.load.showSuccess('Xóa thành công sequence :' + Name + ' !')
         this.refresh_sequence();
@@ -114,7 +109,6 @@ export class SequenceComponent implements OnInit {
     this.item = item;
   }
   handleData(data:any) {
-    console.log('data', data)
     if (data)
       this.refresh_sequence();
   }
@@ -122,6 +116,11 @@ export class SequenceComponent implements OnInit {
     console.log('xác nhận', data);
     if (data) {
       this.ondeleteSequence(data.Id, data.Name);
+    }
+  }
+  ngOnDestroy(): void {
+    if (this.subscription) {
+      this.subscription.forEach(subscription => { subscription.unsubscribe() });
     }
   }
 

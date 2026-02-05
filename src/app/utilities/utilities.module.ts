@@ -31,8 +31,6 @@ import { ListpresetComponent } from './modal/listpreset/listpreset.component';
 import { ChildlistpresetComponent } from './modal/childlistpreset/childlistpreset.component';
 import { SequenceAppChildComponent } from './modal/sequence-app-child/sequence-app-child.component';
 
-// import { TreeboxComponent } from './modal/treebox/treebox.component';
-
 
 ClarityIcons.addIcons(homeIcon, angleIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, userIcon, boltIcon, replayOneIcon,
   fileIcon, rewindIcon, plusCircleIcon, videoCameraIcon, plusIcon, vmwAppIcon, playIcon, storageIcon, starIcon,replayAllIcon,tapeDriveIcon,

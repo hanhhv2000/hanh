@@ -160,3 +160,27 @@ clr-tree {
     background: #737373;
      border: 0px;
 }
+
+.layout-menu  {
+  --clr-dropdown-bg-color: #0f131c;
+  --clr-dropdown-border-color: #262b3d;
+  --clr-dropdown-text-color: #e6e8f0;
+
+  --clr-dropdown-item-hover-bg-color: rgba(255,255,255,0.08);
+  --clr-dropdown-item-active-bg-color: rgba(255,255,255,0.15);
+}
+:root {
+  --clr-dropdown-bg-color: #1b1f2a;              /* nền khung */
+  --clr-dropdown-border-color: #2c3142;          /* viền */
+  --clr-dropdown-text-color: #ffffff;            /* chữ */
+
+  --clr-dropdown-item-hover-bg-color: rgba(255,255,255,0.12);
+  --clr-dropdown-item-active-bg-color: rgba(255,255,255,0.2);
+}
+.clr-button-group-menu{
+background-color: #37474e;
+}
+:host ::ng-deep .clr-popover-content.dropdown-menu {
+  min-width: 140px;
+  background-color: #37474e;
+}

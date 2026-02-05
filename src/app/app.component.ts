@@ -35,13 +35,11 @@ export class AppComponent implements OnInit {
   ) { }
 
   async ngOnInit() {
-    console.log('App init');
-    this.titleService.setTitle(this.appConfig.appTitle);
+     this.titleService.setTitle(this.appConfig.appTitle);
     (window as any).nw?.Window?.get().maximize();
    
     if (!environment.production) {
-      // console.debug(`Current route: ${this.router.url}`);
-      // (window as any).nw?.Window?.get().showDevTools();
+       // (window as any).nw?.Window?.get().showDevTools();
     }
     this.subscription.push(this.ser.subscribe('onResize', d => {
       setTimeout(() => {

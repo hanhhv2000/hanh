@@ -54,16 +54,13 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
   }
   live() {
     this.subscription.push(this.ser.subscribe('Live', d => {
-      // this.camExpand = false;
       this.loadLive = d;
       this.preset_ = false;
       this.layout_ = true;
       this.cam = true;
       setTimeout(() => {
         this.refresh_navbar();
-       
       }, 100);
-      //  this.camExpand = true;
     }))
 
 
@@ -78,16 +75,12 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
       this.cam = true;
       setTimeout(() => {
         this.refresh_navbar();
-       
       }, 100);
-//  this.camExpand = true;
     }))
   }
 
 
   ngAfterViewInit() {
-    //  this.camExpand = false;
-    // this.refresh_navbar();
     this.playback();
     this.live();
     this.presets();
@@ -135,15 +128,10 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
   on_click(e: any) {
     this.prst = !this.prst;
     this.ser.transferData('resize_Signal', this.prst);
-    // }
-    // else
-    // this.ser.transferData('resizeSignalPlayBack', false);
-
-  }
+    }
   on_clickIcon(e: any) {
     let node = document.getElementsByClassName('navbar')[0];
     let nod = document.getElementsByClassName('preset')[0];
-
     if (nod.classList.contains('preset')) {
       nod.classList.remove('preset');
       nod.classList.add('navbar');
@@ -186,7 +174,6 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
   private calculateSidebarHeight() {
     const styles = getComputedStyle(this.hostElement.nativeElement);
     this.sidebarHeight = parseInt(styles.height, 10);
-    // console.log('sidebarHeight: ' + this.sidebarHeight, styles);
   }
 
   private calculateGroupHeight() {
@@ -194,8 +181,5 @@ export class SidebarNavComponent implements AfterViewInit, OnInit {
     setTimeout(() => {
       this.sidebarGroupContentHeight = Math.floor(allGroupsContentHeight / this.sidebarExpandedGroupCount - 4);
     }, 300);
-
-    // console.log('allGroupsContentHeight: ' + allGroupsContentHeight);
-    //console.log('sidebarGroupContentHeight: ' + this.sidebarGroupContentHeight);
   }
 }

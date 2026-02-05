@@ -10,7 +10,6 @@ import { PresetComponent } from '../modal/preset/preset.component';
 import { SequenceComponent } from '../modal/sequence/sequence.component';
 import { SequenceAppComponent } from '../modal/sequence-app/sequence-app.component';
 
-
 declare var window: any;
 const CACHE_ITEM_NAME = 'userInfo';
 @Component({
@@ -83,17 +82,16 @@ export class SidebarCamComponent implements OnInit {
   ngOnInit(): void {
     const cachedUserInfo = localStorage.getItem(CACHE_ITEM_NAME);
     this.userInfo = cachedUserInfo ? JSON.parse(cachedUserInfo) : null;
-     setTimeout(() => {
-          this.refreshFavorite();
-        }, 300);
+    setTimeout(() => {
+      this.refreshFavorite();
+    }, 300);
   }
   async refreshFavorite() {
     try {
       const res = await this.api.getAllPreset(1, 50);
-      console.log('resPreset', res);
       if (res.status === 'OK') {
         this.username = [];
-        res.data.forEach((d:any) => {
+        res.data.forEach((d: any) => {
           const tam = {
             Id: d._id,
             Name: d.presetName,
@@ -104,12 +102,11 @@ export class SidebarCamComponent implements OnInit {
           }
           this.username.push(tam);
         })
-        // console.log('username', this.username);
-        this.username.sort((a: any, b:any) => (a.Name.toUpperCase() > b.Name.toUpperCase()) ? 1 : ((b.Name.toUpperCase() > a.Name.toUpperCase()) ? -1 : 0));
+        this.username.sort((a: any, b: any) => (a.Name.toUpperCase() > b.Name.toUpperCase()) ? 1 : ((b.Name.toUpperCase() > a.Name.toUpperCase()) ? -1 : 0));
         let presetDir = this.rootDirectory.find(dir => dir.name === "Quản lý Preset");
         if (presetDir) {
           if (!presetDir.files) presetDir.files = [];
-          const existing = presetDir.files.find((f:any) => f.name === "Danh sách Preset");
+          const existing = presetDir.files.find((f: any) => f.name === "Danh sách Preset");
           if (existing) {
             existing.files = this.username;
           } else {
@@ -135,7 +132,7 @@ export class SidebarCamComponent implements OnInit {
           this.refreshFavorite();
         }, 300);
       }
-  }))
+    }))
 
   }
   checkisJson(str: string): boolean {
@@ -205,17 +202,36 @@ export class SidebarCamComponent implements OnInit {
   }
   ListOutHover(e: any, Id: any) {
 
-
   }
   updateLayout(ev: any) {
     ev['title'] = 'Cập nhật preset';
     ev['shapeTitle'] = 'wrench';
+    this.presetModal.openModal(ev['title'], ev);
   }
   deletelayout(s: string) {
     this.tenLayout = s;
     this.xacnhanApp.open(s);
   }
+
   onDeleteConfirm(e: any) {
+    this.deletePreset(e);
+  }
+  async deletePreset(e:any) {
+    try {
+      const res = await this.api.deletePreset(e.Id);
+      if (res) {
+        if (res.status == 'OK') {
+          this.ser.showSuccess('Đã xoá preset : ' + e.Name + 'thành công!');
+          this.ser.transferData('DeletePreset', e);
+          setTimeout(() => {
+            this.refreshFavorite();
+          }, 100);
+        }
+      } else
+        this.ser.showWarn('Lỗi không xoá được! preset này có thể nằm trong sequence');
+    } catch (e) {
+      this.ser.showError('Lỗi không xoá được!');
+    }
   }
 
   receiveChildData(e: any) {
@@ -229,7 +245,6 @@ export class SidebarCamComponent implements OnInit {
       if (res.code === 1) {
         this.ser.showSuccess('Xóa thành công!');
         this.ser.transferData('DeleteFavoriteSuccess', true);
-
       }
       else
         this.ser.showWarn('Xóa không thành công!');
@@ -293,9 +308,6 @@ export class SidebarCamComponent implements OnInit {
       case 'Thực hiện Sequence':
         this.sequenceAppRun.open();
         break;
-
     }
-
   }
-
 }

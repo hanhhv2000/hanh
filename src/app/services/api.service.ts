@@ -1,14 +1,10 @@
 import { Injectable } from '@angular/core';
 import axios, { AxiosInstance } from 'axios';
-import { sha256 } from 'js-sha256';
-// import { CameraInfo2, ICameraInfo } from '../interfaces/camera-info';
 import { AppConfigService } from './app-config.service';
 import { AuthService } from './auth.service';
 import { Router } from '@angular/router';
 import { ShareDataService } from './share-data.service';
-import * as XLSX from 'xlsx';
-import { Workbook } from 'exceljs';
-import * as fs from 'file-saver';
+
 
 
 declare function calcMD5(msg: string): void;
@@ -24,8 +20,6 @@ const DEFAULT_REQUEST_TIMEOUT = 40000; // 20 seconds
 })
 export class ApiService {
   private axiosCaller!: AxiosInstance;
-  mapUrl = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&';
-  linkUrl = 'http://127.0.0.1:1111/send_mjpeg/{1}/@@@';
 
   constructor(
     private appConfig: AppConfigService,
@@ -92,7 +86,7 @@ export class ApiService {
     updatePreset: this.HOST_API_ADMIN + "/preset/update",
   };
 
-private sequenceUrls_aicam = {
+  private sequenceUrls_aicam = {
     getAllSequence: this.HOST_API_ADMIN + '/sequences',
     commonById: this.HOST_API_ADMIN + '/sequence',
     addSequence: this.HOST_API_ADMIN + "/sequence/add",
@@ -139,8 +133,12 @@ private sequenceUrls_aicam = {
     const query = {
       _id: id
     };
-    const result = await this.delete(this.presetUrls_aicam.deletePreset, query);
-    return result.data;
+    try {
+      const result = await this.delete(this.presetUrls_aicam.deletePreset, query);
+      return result;
+    } catch (e) {
+      this.ser.showError('Lỗi' + e);
+    }
   }
   public async updatePreset(
     id: string,
@@ -159,7 +157,7 @@ private sequenceUrls_aicam = {
     };
     const url = this.generateUrlWithParams(this.presetUrls_aicam.updatePreset, '');
     const result = await this.post(url + '?_id=' + id, data);
-    return result.data;
+    return result;
   }
 
   // ---------------------------------------- AUTH_AICAM APIS ----------------------------------------
@@ -186,8 +184,8 @@ private sequenceUrls_aicam = {
     let data = JSON.stringify({
       isAccept: dk
     })
-     const result = await this.post(this.Urls_login_aicam.getDieukhoan, data);
-     return result;
+    const result = await this.post(this.Urls_login_aicam.getDieukhoan, data);
+    return result;
   }
   public async checkDieukhoandichvu(userId: string) {
     const url = this.generateUrlWithParams(this.Urls_login_aicam.checkDieukhoan, userId);
@@ -213,7 +211,7 @@ private sequenceUrls_aicam = {
     //   tree: asTree ? 1 : undefined,
     // };
     let result = await this.get(this.cameraUrls_aicam.getAll, '');
-     return result;
+    return result;
   }
 
 
@@ -225,17 +223,17 @@ private sequenceUrls_aicam = {
 
   // ---------------------------------------- VMS_AICAM APIS ----------------------------------------
 
-public async getAllSequence(page: number, limit: number) {
+  public async getAllSequence(page: number, limit: number) {
     const query = {
       page: page,
       limit: limit,
-     };
+    };
     const result = await this.get(this.sequenceUrls_aicam.getAllSequence, query);
     // console.log('result', result);
     return result;
   }
 
-public async createSequence(
+  public async createSequence(
     sequenceName: string,
     presetList: Array<any>,
     time: number,
@@ -246,21 +244,21 @@ public async createSequence(
       presetList,
       time,
       note,
-     };
+    };
     const result = await this.post(this.sequenceUrls_aicam.addSequence, data);
-     return result;
+    return result;
   }
   public async deleteSequence(id: string) {
     const query = {
-     _id :id
-     };
+      _id: id
+    };
     //  const url = this.generateUrlWithParams(this.videoUrls_aicam.commonByParam, query);
     const result = await this.delete(this.sequenceUrls_aicam.deleteSequence, query);
-    console.log('result', result,id);
+    console.log('result', result, id);
     return result;
   }
   public async updateSequence(
-    id:string,
+    id: string,
     sequenceName: string,
     presetList: Array<any>,
     time: number,
@@ -272,14 +270,14 @@ public async createSequence(
       time,
       note,
       replace: true
-     };
+    };
     //  const query = id? {_id:id } : null;
-      const query = {
-     id :id
-     };
-     const url = this.generateUrlWithParams(this.sequenceUrls_aicam.updateSequence, data);
-      // console.log('data',url)
-    const result = await this.post(url + '?_id='+ id, data);
+    const query = {
+      id: id
+    };
+    const url = this.generateUrlWithParams(this.sequenceUrls_aicam.updateSequence, data);
+    // console.log('data',url)
+    const result = await this.post(url + '?_id=' + id, data);
     // console.log('data',result)
     return result;
   }

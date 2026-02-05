@@ -1,0 +1,51 @@
+:host::ng-deep {
+    --text-color: rgb(200, 204, 206);
+}
+
+
+input.clr-input {
+    max-width: 100%;
+    width: 100% !important;
+    color: aliceblue !important;
+}
+
+:host::ng-deep .clr-control-container {
+    max-width: 100% !important;
+    width: 100% !important;
+}
+
+:host::ng-deep span.chu {
+    font: 13px bolder Georgia, serif;
+    /* font-size: 13px; */
+    text-transform: uppercase;
+    /*margin-top: 5px;*/
+    word-spacing: 3px;
+    letter-spacing: 1px;
+    color: white;
+    text-shadow: 1px 1px 2px #aeaeb1;
+    margin-top: 0px;
+ 
+}
+
+span.symbol {
+    color: red;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+.clr-form-control-disabled,
+.clr-form-control-disabled .clr-control-label,
+.clr-form-control-disabled label,
+.clr-form-control,
+.clr-form-control .clr-control-label,
+.clr-form-control label {
+    color: var(--text-color);
+    font-weight: lighter;
+    font-size: 12px;
+    margin-top: 0rem;
+}
+
+button {
+    outline: none;
+    color: var(--text-color);
+}

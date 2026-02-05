@@ -61,11 +61,7 @@ export class ListpresetComponent implements OnInit {
     })
   }
   ngOnInit(): void {
-    // setTimeout(() => {
-    //   // this.modalseq = true;
-    //   // this.open(this.content);
-    // }, 200);
-    // this.open(this.content);
+    
   }
   open(prt: any) {
     console.log('listPreset', prt)
@@ -102,10 +98,8 @@ export class ListpresetComponent implements OnInit {
         str = this.items.data._id
       // console.log('this.items.data._id', this.items.data);
       try {
-        // str = this.cvTen.replaceSpace(str.toString());//.replaceAll(' ','');
         let ten = this.seqForm.controls['ten'].value.toString().trimEnd().trimStart();
         let note = this.seqForm.controls['note'].value.trimEnd().trimStart();
-
         const res = this.items === '' ? await this.api.createSequence(ten, this.item, parseInt(this.seqForm.controls['time'].value), note) :
           await this.api.updateSequence(str, ten, this.item, parseInt(this.seqForm.controls['time'].value), note);
         if (res.status === 'OK') {
@@ -129,6 +123,11 @@ export class ListpresetComponent implements OnInit {
     console.log('itempresetchoose', item);
     this.item = [];
     this.item = item;
+  }
+  ngOnDestroy(): void {
+    if (this.subscription) {
+      this.subscription.forEach(subscription => { subscription.unsubscribe() });
+    }
   }
 
 }

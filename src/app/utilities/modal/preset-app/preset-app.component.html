@@ -1,0 +1,30 @@
+<clr-modal [clrModalOpen]="isModalOpen" [clrModalSize]="'sm'" [clrModalClosable]="false">
+    <div class="modal-title">
+        <span class="chu">
+            <cds-icon shape="{{shapeTitle}}" size="sm" status="info" solid></cds-icon>&nbsp;{{title}}
+        </span>
+        <button class="close" (click)="onClose()">&times;</button>
+    </div>
+    <div class="modal-body">
+        <form class="clr-form" [formGroup]="presetForm">
+            <clr-input-container>
+                <label>Tên preset (<span class="symbol"><cds-icon shape="star" size="6"
+                            solid status="warning"></cds-icon></span>)</label>
+                <input #tenInput clrInput type="text" maxlength="20" formControlName="ten"
+                    placeholder="Nhập tên preset " name="ten" />
+                <clr-control-error *clrIfError="'required'">Tên không để trống!</clr-control-error>
+                <clr-control-error *clrIfError="'minlength'">Tối thiểu 5 ký tự</clr-control-error>
+                <clr-control-error *clrIfError="'maxlength'">Tối đa 20 ký tự!</clr-control-error>
+            </clr-input-container>
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button id="edit" class="btn btn-info btn-sm" (click)="closeModal()">
+            <cds-icon shape="vmw-app" solid status="warning"></cds-icon>
+            Bỏ qua
+        </button>
+        <button id="delete" class="btn btn-primary btn-sm" (click)="onUpdateCreate();" [disabled]="presetForm.invalid">
+            <cds-icon shape="success-standard" solid status="warning"></cds-icon>&nbsp;Đồng ý
+        </button>
+    </div>
+</clr-modal>

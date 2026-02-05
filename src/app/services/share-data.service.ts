@@ -86,7 +86,6 @@ export class ShareDataService {
   popup_id = null;
   popup_data = null;
   private handlerInfor = new BehaviorSubject<MessageInfor | null>(null);// new Subject<MessageInfor>();
-  // private data$ = new BehaviorSubject<any>(null);
   transferData(type: string, dataload: any = null) {
     this.handlerInfor.next({ type, dataload });
   }

@@ -1,5 +1,4 @@
-<clr-datagrid [(clrDgSelected)]="selected" (clrDgSelectedChange)="selectionChanged($event)" [clrDgLoading]="loading"
-   >
+<clr-datagrid [(clrDgSelected)]="selected" (clrDgSelectedChange)="selectionChanged($event)" [clrDgLoading]="loading">
     <clr-dg-column [clrDgField]="'Name'">Tên</clr-dg-column>
     <clr-dg-column [clrDgField]="'playerConfig.length'">Số lượng Camera</clr-dg-column>
     <clr-dg-placeholder>Không tìm thấy Preset</clr-dg-placeholder>

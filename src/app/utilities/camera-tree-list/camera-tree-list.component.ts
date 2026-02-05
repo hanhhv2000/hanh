@@ -7,21 +7,8 @@ import { CamStatusManagerService } from '../../services/cam-status-manager.servi
 import { ITreeNodeModel } from '../../interfaces/treenodemodel';
 import { TreeCheckboxNode } from '../../interfaces/treebox';
 import { ClrSelectedState } from '@clr/angular';
-import { File } from '../../interfaces/treecameracheckbox';
+import { CameraRejectMessage, CameraSelectMessage, CameraTreeNode, File, MSG } from '../../interfaces/treecameracheckbox';
 
-interface CameraTreeNode {
-  id?: string;
-  name: string;
-  level: number;
-  checked: boolean;
-  disabled?: boolean;
-  expanded?: boolean,
-  items?: CameraTreeNode[];
-  parent?: CameraTreeNode;
-  running_status?: string;
-  status?: 'success' | 'info' | 'danger' | 'neutral';
-  isSolid?: boolean;
-}
 
 @Component({
   selector: 'app-camera-tree-list',
@@ -46,11 +33,12 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   dashboardLength: number = 4;
   updatingSelection: boolean = false;
   selectedCameraIds = new Set<string>();
+
   cameraSelection: boolean = true;
   checkboxTree: CameraTreeNode[] = [];
   searchText = '';
   filteredTree: any[] = [];
-  // listCamResize 
+  nextIds = new Set<string>();
 
   constructor(
     private api: ApiService,
@@ -66,6 +54,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
   async ngOnInit() {
     this.getAllCamera(true);
     this.getAllCameras();
+    this.selectedCameraIds = new Set();
   }
   getChildren(folder: File) {
     return folder.files;
@@ -184,10 +173,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       this.syncUp(node.parent);
     } else {
       this.toggleParent(node, checked);
-      // const firstChild = node.items?.[0];
-      // if (firstChild) {
-        this.syncUp(node);
-      // }
+      this.syncUp(node);
     }
     this.updateDisableState();
   }
@@ -199,14 +185,9 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         input.checked = false;
         return;
       }
-      // if (cam.running_status !== 'START') {
-      // this.ser.showInfo('Luồng camera không tốt!');
-      //   input.checked = false;
-      //   return;
-      // }
       cam.checked = true;
       this.selectedCameraIds.add(cam.id!);
-      this.ser.transferData('getCameraSelected', cam);
+      this.ser.transferData(MSG.SELECT_CAM, { cam, source: 'CAM' });
     } else {
       cam.checked = false;
       this.selectedCameraIds.delete(cam.id!);
@@ -233,12 +214,12 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         cam.disabled = true;
         continue;
       }
-      // if (available <= 0) break;
       if (cam.checked) continue;
       cam.checked = true;
       cam.disabled = false;
       this.selectedCameraIds.add(cam.id!);
-      this.ser.transferData('getCameraSelected', cam);
+      // this.ser.transferData('getCameraSelected', cam);
+      this.ser.transferData(MSG.SELECT_CAM, { cam, source: 'PARENT' });
       available--;
     }
   }
@@ -260,7 +241,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     const available = this.dashboardLength - this.selectedCameraIds.size;
     this.camTree(this.filteredTree, node => {
       if (node.level !== 3) return;
-
       const isSelected = this.selectedCameraIds.has(node.id!);
       if (isSelected) {
         node.disabled = false;
@@ -424,7 +404,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     const parts = videoID.split('_');
     return parts.length >= 3 ? parts[1] : null;
   }
-  uncheckCameraById(cameraId: string) {
+  uncheckCameraById(cameraId: string, src: string) {
     let targetCam: CameraTreeNode | null = null;
     this.camTree(this.filteredTree, node => {
       if (node.level === 3 && node.id === cameraId) {
@@ -435,8 +415,51 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     if (!targetCam) return;
     (targetCam as CameraTreeNode).checked = false;
     (targetCam as CameraTreeNode).disabled = false;
-    this.syncUp((targetCam as CameraTreeNode).parent);
+    setTimeout(() => {
+      this.syncUp((targetCam as CameraTreeNode).parent);
+      this.updateDisableState();
+    }, 200);
+
+    this.cdr.detectChanges();
+
+  }
+  refillAfterReject(rejectedCam: CameraTreeNode) {
+    const parent = rejectedCam.parent;
+    if (!parent) return;
+
+    const available = this.dashboardLength - this.selectedCameraIds.size;
+
+    if (available <= 0) return;
+
+    for (const cam of this.collectCameras(parent)) {
+      if (cam.checked) continue;
+      if (cam.disabled) continue;
+      if (cam.rejected) continue;
+      cam.checked = true;
+      this.selectedCameraIds.add(cam.id!);
+      this.syncUp(cam.parent);
+      this.updateDisableState();
+      this.ser.transferData(MSG.SELECT_CAM,
+        {
+          cam,
+          source: 'REFILL'
+        }
+      );
+
+      break;
+    }
+  }
+  handleRejectedCamera(payload: CameraRejectMessage) {
+    const cam = payload.cam;
+    cam.checked = false;
+    cam.rejected = true;
+    this.selectedCameraIds.delete(cam.id!);
+    this.syncUp(cam.parent);
     this.updateDisableState();
+    if (payload.source === 'CAM') {
+      return;
+    }
+    this.refillAfterReject(cam);
   }
 
   checkCameraById(cameraId: string) {
@@ -456,14 +479,6 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     });
     this.cdr.detectChanges();
 
-    // setTimeout(() => {
-    //   this.expandParents((targetCam as CameraTreeNode).parent);
-    // }, 200);
-
-    // if ((targetCam as CameraTreeNode).parent) {
-    //   this.syncUp((targetCam as CameraTreeNode).parent);
-    // }
-    // this.updateDisableState();
   }
   expandParents(node?: CameraTreeNode | null) {
     let current = node;
@@ -488,7 +503,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         const isSelected = this.selectedCameraIds.has(d.videoID.split('_')[1]);
         if (isSelected) {
           this.selectedCameraIds.delete(cameraId);
-          this.uncheckCameraById(cameraId);
+          this.uncheckCameraById(cameraId, '');
         }
       }
     }));
@@ -536,9 +551,39 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       if (d) {
         this.selectedCameraIds.delete(d._id);
         setTimeout(() => {
-          this.uncheckCameraById(d._id);
+          this.uncheckCameraById(d._id, '');
         }, 100);
-       }
+      }
+    }))
+    this.subscription.push(this.ser.subscribe<CameraRejectMessage>(MSG.REJECT_CAM, payload => {
+      // const t = payload.cam.id;
+      this.handleRejectedCamera(payload);
+    }));
+    this.subscription.push(this.ser.subscribe('dropCameraSelected', (d: any) => {
+      if (d) {
+        this.selectedCameraIds.add(d._id);
+        setTimeout(() => {
+          this.checkCameraById(d._id);
+        }, 100);
+      }
+    }))
+    this.subscription.push(this.ser.subscribe('getPresetLayout', (d: any) => {
+      if (!d) return;
+      this.selectedCameraIds.forEach(id => {
+        this.uncheckCameraById(id,'');
+      });
+      this.selectedCameraIds.clear();
+    }))
+    this.subscription.push(this.ser.subscribe('getCameraPreset', (d: any) => {
+      if (!d) return;
+      const cameraId = this.getCameraIdFromVideoID(d.videoID) || '';
+      if (!cameraId) return;
+      if (!this.selectedCameraIds.has(cameraId)) {
+        this.selectedCameraIds.add(cameraId);
+        setTimeout(() => {
+          this.checkCameraById(cameraId);
+        }, 100);
+      }
     }))
     this.subscription.push(this.ser.subscribe("navExpandToTreeView", (d: any) => {
       if (!d.expand) return;
@@ -597,18 +642,11 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
       status: cam.status,
       running_status: cam.running_status
     };
-    if (item.running_status == 'START') {
-      event.dataTransfer?.setData('application/json', JSON.stringify(item));
-      event.dataTransfer.effectAllowed = 'copyMove';
-      cam.checked = true;
-      this.selectedCameraIds.add(cam.id);
-      this.syncUp(cam);
-      this.updateDisableState();
-    } else
-      this.ser.showInfo('Luồng camera không tốt');
+    event.dataTransfer?.setData('application/json', JSON.stringify(item));
+    event.dataTransfer.effectAllowed = 'copyMove';
   }
-  onDragEnd(event: DragEvent) {
-    console.log('Drag ended',);
+  onDragEnd(event: DragEvent, cam: any) {
+    console.log('Drag ended');
   }
 
   updateCameraState(camera: CameraTreeNode) {

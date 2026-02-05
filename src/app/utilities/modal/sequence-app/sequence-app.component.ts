@@ -43,7 +43,6 @@ export class SequenceAppComponent implements OnInit {
         tam.playerConfig = res['data'][i].playerConfig;
         this.preset.push(tam);
       }
-      // this.username.sort((a, b) => (a.Name > b.Name) ? 1 : ((b.Name > a.Name) ? -1 : 0));
     }
   
   }

@@ -1,4 +1,3 @@
-//import { assertNotNull } from '@angular/compiler/src/output/output_ast';
 import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@angular/core';
 import { share_layoutConfigCam } from '../../../services/share-data';
 import { ApiService } from '../../../services/api.service';
@@ -27,23 +26,20 @@ export class ChildlistpresetComponent implements OnInit {
   }
   ngAfterViewInit() {
     this.messageChanged.emit(this.selected);
-    console.log('item', this.itemPreset,this.selected);
     setTimeout(() => {
       if (this.itemPreset) {
         let tam = this.itemPreset['data']._id;
-        this.username.forEach((el: any, idx: any) => {
-          if (tam.includes(el.Id)) {
-            this.selected.push(this.username[idx]);
-          }
-        })
-      }
-    }, 1500);
+          const result = this.username.filter((item:any) =>
+            tam.includes(item.Id)
+          );
+          this.selected=[...result];
+           }
+     }, 1500);
   }
   async refreshFavorite() {
     this.loading = true;
     this.username = [];
     const res = await this.api.getAllPreset(1, 50);
-    // console.log(res);
     if (res.status == 'OK') {
       for (let i = 0; i < res.data.length; i++) {
         let tam = new share_layoutConfigCam();
@@ -81,16 +77,14 @@ export class ChildlistpresetComponent implements OnInit {
       if (changes.hasOwnProperty(propName)) {
         if (propName == 'itemPreset' && changes[propName].currentValue) {
           const temp = changes[propName].currentValue;
-          console.log('propName', changes[propName].currentValue);
           let tam = temp.data.presetList;
-          this.username.forEach((el: any, idx: any) => {
-            if (tam.includes(el.Id)) {
-              this.selected.push(this.username[idx]);
-            }
-          })
-        } else
-          this.selected = [];
-      }
+          const result = this.username.filter((item:any) =>
+            tam.includes(item.Id)
+          );
+          this.selected=[...result];
+          
+          }
+       }
     }
   }
 

@@ -10,6 +10,7 @@ body {
   margin: 0 !important;
   background-color: #1e1e2f !important;
   color: #e3e3e3 !important;
+  cursor: default;
 }
 
 
@@ -524,124 +525,86 @@ hr {
   transform: rotateZ(180deg) !important;
 }
 
-// .gridster-item {
-//   border: 1px solid rgba(0, 0, 0, 0.1);
-//   border-radius: 4px;
-//   box-shadow: 0 0 2px rgba(0, 0, 0, 0.1);
-//   box-sizing: border-box;
-//   transform: translateZ(0);
-//   backface-visibility: hidden;
-// }
-/*=======================BUTTON===================*/
-// .clr-vertical-nav {
-//   width: 100%;
-//   height: 100%;
-//   min-height: 92vh;
-//   font-size: 12px !important;
-//   font-family: sans-serif;
-//   font-weight: 100;
-//   --clr-vertical-nav-item-color: #f5f7fa;
-//   --clr-vertical-nav-hover-bg-color: #393d42;
-//   --clr-vertical-nav-active-color: #8892a1;
-//   --clr-vertical-nav-item-active-font-weight:#bcd2f3;
-//   --clr-vertical-nav-toggle-icon-color: #ebf1ee;
-//   --clr-vertical-nav-toggle-icon-hover-color: #9ca7a2;
-//   --clr-vertical-nav-bg-color: #1e1e2f;
-// }
+
+
 .clr-vertical-nav {
   height: 100%;
   width: 100%;
-  min-height: auto;
   min-width: 340px;
-   max-width: 340px;
-  --clr-vertical-nav-item-color: #f5f7fa;
-  --clr-vertical-nav-hover-bg-color: #393d42;
-  --clr-vertical-nav-active-color: #8892a1;
-  --clr-vertical-nav-item-active-font-weight: #bcd2f3;
-  --clr-vertical-nav-toggle-icon-color: #ebf1ee;
-  --clr-vertical-nav-toggle-icon-hover-color: #9ca7a2;
+  max-width: 340px;
+  --clr-vertical-nav-item-color: #e6e9ef;
+  --clr-vertical-nav-active-color: #ffffff;
+  --clr-vertical-nav-item-active-font-weight: 500;
   --clr-vertical-nav-bg-color: #1e1e2f;
+  --clr-vertical-nav-hover-bg-color: #2d3035;
+  --clr-vertical-nav-active-bg-color: #2a2f4a;
+  --clr-vertical-nav-toggle-icon-color: #bcd2f3;
+  --clr-vertical-nav-toggle-icon-hover-color: #ffffff;
 }
 
-.nav-group {
-  --clr-vertical-nav-item-color: #f5f7fa;
-  --clr-vertical-nav-hover-bg-color: #393d42;
-  --clr-vertical-nav-active-color: #8892a1;
-  --clr-vertical-nav-item-active-font-weight: #bcd2f3;
-  --clr-vertical-nav-toggle-icon-color: #ebf1ee;
-  --clr-vertical-nav-toggle-icon-hover-color: #9ca7a2;
-  --clr-vertical-nav-bg-color: #1e1e2f;
+
+.clr-vertical-nav .nav-group {
+  background-color: var(--clr-vertical-nav-bg-color);
 }
 
-.nav-group-content {
+
+.clr-vertical-nav .nav-group-content {
   color: #e3e3e3;
-  background-color: 1e1e2f;
+  background-color: #1e1e2f;
 }
 
-// :root {
-//   --clr-btn-primary-disabled-bg-color: #2f80ed;
-//   --clr-btn-primary-disabled-color: #fff;
-//   --clr-btn-primary-disabled-border-color: #2f80ed;
-// }
-// :root {
-//   --clr-btn-info-disabled-bg-color: #17a2b8;   
-//   --clr-btn-info-disabled-color: #ffffff;     
-//   --clr-btn-info-disabled-border-color: #17a2b8;
-// }
-// :root {
-//   --clr-input-disabled-background-color: #1f2933;
-//   --clr-input-disabled-border-color: #17a2b8;
-//   --clr-input-disabled-color: #ffffff;
-// }
-:root {
+.clr-vertical-nav .nav-link {
+  height: 36px;
+  line-height: 36px;
+  min-height: unset !important;
+}
 
+
+.clr-vertical-nav .nav-link:hover .nav-text,
+.clr-vertical-nav .nav-link:hover span {
+  color: #ffffff;
+}
+
+.clr-vertical-nav .nav-link.active {
+  background-color: #2a2f4a;
+  color: #fff;
+}
+.nav-group-text{
+  color: #fff;
+}
+.nav-group-trigger-icon{
+  color: #fff;
+}
+
+:root {
   --clr-base-bg-color: #1e1e2f;
   --clr-base-bg-hover-color: #24293a;
   --clr-base-bg-active-color: #2f3550;
-
   --clr-base-text-color: #e6e9f0;
   --clr-base-text-secondary-color: #a9b0c2;
   --clr-base-border-color: #2c3246;
-
   --clr-base-link-color: #4aa3ff;
   --clr-base-link-hover-color: #73b8ff;
-
-
   --clr-status-success: #4caf50;
   --clr-status-info: #4aa3ff;
   --clr-status-warning: #ffb300;
   --clr-status-danger: #f44336;
-
   --clr-btn-default-bg-color: #2a3042;
   --clr-btn-default-border-color: #3a4160;
   --clr-btn-default-color: #e6e9f0;
-
   --clr-btn-default-hover-bg-color: #353c55;
   --clr-btn-default-active-bg-color: #40486a;
-
-  // --clr-btn-primary-bg-color: #4aa3ff;
-  // --clr-btn-primary-color: #ffffff;
-  // --clr-btn-primary-hover-bg-color: #6bb6ff;
-
-  // --clr-btn-disabled-bg-color: #24293a;
-  // --clr-btn-disabled-color: #6c738a;
-
-  
   --clr-input-bg-color: #1f2433;
   --clr-input-border-color: #343b52;
   --clr-input-color: #e6e9f0;
-
   --clr-input-hover-border-color: #4aa3ff;
   --clr-input-focus-border-color: #4aa3ff;
-
   --clr-input-disabled-bg-color: #24293a;
   --clr-input-disabled-color: #6c738a;
-
   --clr-modal-bg-color: #1e1e2f;
   --clr-modal-border-color: #2c3246;
   --clr-modal-header-bg-color: #24293a;
   --clr-modal-title-color: #e6e9f0;
-
   --clr-popover-bg-color: #1e1e2f;
   --clr-popover-border-color: #2c3246;
   --clr-popover-box-shadow: 0 10px 30px rgba(0, 0, 0, .6);
@@ -658,29 +621,51 @@ hr {
   --clr-datagrid-popover-bg-color: #1e1e2f;
   --clr-datagrid-popover-border-color: #2c3246;
   --clr-datagrid-popovers-box-shadow: 0 10px 30px rgba(0, 0, 0, .6);
-  --clr-datagrid-action-popover-hover-color:#9aa3c7;
+  --clr-datagrid-action-popover-hover-color: #9aa3c7;
   --clr-datagrid-pagination-btn-color: #9aa3c7;
   --clr-datagrid-pagination-btn-disabled-color: #5a6075;
   --clr-datagrid-placeholder-background-color: #1b1f2a;
-
   --clr-tree-node-hover-bg-color: #24293a;
   --clr-tree-node-selected-bg-color: #2f3550;
-
-
   --clr-select-bg-color: #6e758b;
   --clr-select-border-color: #343b52;
   --clr-select-color: #e6e9f0;
-
   --clr-select-hover-border-color: #4aa3ff;
   --clr-select-focus-border-color: #4aa3ff;
-
   --clr-select-disabled-bg-color: #24293a;
   --clr-select-disabled-color: #6c738a;
-
- 
   --clr-select-option-bg-color: #1f2433;
   --clr-select-option-hover-bg-color: #2a3042;
   --clr-select-option-selected-bg-color: #2f3550;
-  --clr-forms-select-option-background-color:#40475a;
+  --clr-forms-select-option-background-color: #40475a;
   --clr-forms-select-option-color: #e6e9f0;
+}
+
+.clr-popover-content.dropdown-menu {
+  min-width: 100px;
+  padding: 4px 0;
+  border-radius: 6px;
+  background-color: #1b1f2a;
+}
+
+.clr-popover-content.dropdown-menu .btn {
+  justify-content: flex-start;
+  width: 100%;
+  padding: 6px 12px;
+  color: #e6e9f0;
+}
+
+.clr-popover-content.dropdown-menu .btn.danger,
+.clr-popover-content.dropdown-menu .btn.text-danger {
+  color: #e53935;
+}
+
+.clr-popover-content.dropdown-menu .btn:hover {
+  background: #374151;
+}
+
+.clr-tree-node,
+.clr-tree-node-content,
+button {
+  user-select: none;
 }

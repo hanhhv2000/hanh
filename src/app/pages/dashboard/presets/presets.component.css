@@ -8,8 +8,6 @@ gridster {
   min-height: 100%;
   min-width: 100%;
   overflow: hidden;
-  /* text-align: center; */
-  /* position: relative; */
   background-color: #1d1c1c;
 }
 
@@ -82,23 +80,6 @@ gridster {
 
 }
 
-.mfb-component {
-  box-sizing: border-box;
-  margin: var(--border-distance);
-  position: fixed;
-  white-space: nowrap;
-  z-index: 30;
-  /* // this padding is really needed  only if the element is an <ul>
-  // otherwise it can probably be ditched. */
-  padding-left: 0;
-  list-style: none;
-
-  /* // make sure that everything inside this component
-  // inherits the same box-sizing */
-  /* * , *:before, *:after {
-    box-sizing: inherit;
-  } */
-}
 
 .btn {
   min-width: 1rem;
@@ -110,122 +91,15 @@ gridster {
   color: #b2bdcd;
 }
 
-/* .mfb-component--tl{
-  @extend .mfb-component;
-  left: 0; top: 0;
-}
-.mfb-component--tr{
-  @extend .mfb-component;
-  right: 0; top: 0;
-}
-.mfb-component--bl{
-  @extend .mfb-component;
-  left: 0; bottom: 0;
-}
-.mfb-component--br{
-  @extend .mfb-component;
-  right: 0; bottom: 0;
-} */
 
-.mfb-component__icon {
-  position: absolute;
-  font-size: 14px !important;
-  text-align: center;
-  line-height: 14px !important;
-  width: 100%;
-}
 
-/* .mfb-component__list{
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  ul  li {
-    display: block;
-    position : absolute;
-    top: 0;
-    right: (var (--main-button-size) - var(--child_button_size + 2)) / 2;
-    padding: 10px + (var(--main-button-size) - var(--child_button_size)) / 2 0;
-    margin: -(10px + (var(--main-button-size - var(--child_button_size)) / 2) 0;
-  }
-} */
 li.mfb-component__wrap {
-  /* // this double declaration adds some padding to the main button
-  // to expand the area that triggers the hover state. The equal, negative
-  // margin evens out the distance form the borders so that the button
-  // does not shift out of position. */
   padding: var(--border-distance);
   margin: - var(--border-distance);
 }
 
-.mfb-component__button--main {
-  /* @extend .mfb-component__button; */
-  height: 24px;
-  width: 24px;
-  z-index: 20;
-}
 
-.mfb-component__main-icon--active,
-.mfb-component__main-icon--resting {
-  /* @extend .mfb-component__icon; */
-  -webkit-transform: scale(1) rotate(360deg);
-  transform: scale(1) rotate(360deg);
-  -webkit-transition: -webkit-transform 150ms cubic-bezier(.4, 0, 1, 1);
-  transition: transform 150ms cubic-bezier(.4, 0, 1, 1);
-}
 
-/* // the icons for the main button */
-.mfb-component__child-icon,
-.mfb-component__child-icon {
-  /* @extend .mfb-component__icon; */
-  line-height: var(--child_button_size);
-  font-size: 18 / 56 * var(--child_button_size);
-}
-
-.mfb-component__main-icon--active {
-  opacity: 0;
-}
-
-/* [data-mfb-toggle="hover"]:hover,
-[data-mfb-state="open"]{
-  .mfb-component__icon {
-    -webkit-transform: scale(1) rotate(0deg);
-    transform: scale(1) rotate(0deg);
-  }
-} */
-
-/* .mfb-component__button--main{
-  @extend %mfb-component__button;
-  height: .$main-button-size;
-  width: $main-button-size;
-  z-index: 20;
-} */
-/* .example-button-row {
-  display: table-cell;
-  width: 900px;
-}
-
-.example-button-row .mat-button-base {
-  margin: 8px 8px 8px 0;
-}
-
-router-outlet+* {
-  width: 100%;
-  overflow: auto;
-} 
-
-.mat-radio-button~.mat-radio-button {
-  margin-left: 16px;
-}*/
-
-/* gridster-item {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  background-color: whitesmoke;
-  font-size: xx-large;
-} */
 
 gridster-item>div>clr-icon {
   margin: auto;
@@ -236,16 +110,6 @@ gridster-item>div>clr-icon {
   font-size: 11px;
 }
 
-/* .cam {
-  margin: 1px;
-} */
-
-
-
-/* .tooltip-content {
-  width: 150px;
-   z-index: 9999 !important;
-} */
 .one-line {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -319,48 +183,32 @@ a.tooltip:hover span {
   height: 30px;
 }
 
-.clock-container {
-  /* font-size: 18px;
-  line-height:25px;
-  color: white;
-  height: 100%;
-  font-weight: 500; */
-  /* border-radius: 50%; */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-
-  font-size: 18px;
-  color: white;
-  height: 100%;
-  font-weight: 500;
-
-}
-
 .clock,
 .clock2 {
-  top: 0%;
-  background-color: #3c434c;
-  width: 50%;
-  height: 100%;
-  margin-top: 15px;
-  padding: 0px;
+  width: auto;
+  height: auto;
+
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  padding: 0 6px;
 }
+
+/* .clock2 {
+  background-color: #cdd5dc;
+} */
 
 .clock div,
 .clock2 div {
-   display: flex;
+  display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.clock2 {
-  background-color: #cdd5dc;
-}
 
 .time {
-   min-width: 24px;
+  min-width: 24px;
   height: 24px;
   border-radius: 50%;
   background-color: #b2bdcd;
@@ -403,30 +251,16 @@ label.clr-control-label {
   color: whitesmoke;
 }
 
-.fullscreen-btn {
-  position: absolute;
-  top: 20px;
-  right: 250px;
-  z-index: 9999;
-  pointer-events: auto;
-  cursor: pointer;
-}
-
-.grid-wrapper:fullscreen {
-  background: #050b16;
-}
 
 .exit-fullscreen {
   position: fixed;
   top: 12px;
   right: 16px;
   z-index: 9999;
-
   background: rgba(0, 0, 0, 0.6);
   color: #fff;
   border: 1px solid #3b82f6;
   border-radius: 6px;
-
   padding: 6px 10px;
   display: flex;
   align-items: center;
@@ -443,14 +277,64 @@ label.clr-control-label {
 }
 
 .grid-wrapper {
+  position: relative;
   height: calc(100vh - 56px);
 }
 
-.grid-wrapper:fullscreen {
+/* 
+ .grid-wrapper:fullscreen {
   height: 100vh;
   width: 100vw;
+} */
+
+.fullscreen-wrapper {
+  position: absolute;
+  bottom: 35px;
+  right: 1.5%;
+  z-index: 1000;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 999999;
 }
 
-gridster {
-  height: 100% !important;
+.fullscreen-wrapper.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+body.fullscreen-hide-cursor {
+  cursor: none;
+}
+
+
+.fullscreen-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  border-radius: 4px;
+  color: #eff2f5;
+  background-color: rgba(39, 39, 39, 0.35);
+  transition: background-color 0.15s ease, transform 0.1s ease;
+ 
+}
+
+.fullscreen-btn:hover {
+  background-color: rgba(0, 0, 0, 0.55);
+  transform: scale(1.05);
+}
+
+.clock-container {
+  position: relative;
+  display: flex;
+  font-size: 16px;
+  align-items: center;
+  font-weight: 500;
 }

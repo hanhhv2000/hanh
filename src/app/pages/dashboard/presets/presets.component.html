@@ -1,40 +1,35 @@
-<div #gridWrapper class="grid-wrapper">
-<gridster #grdCam [options]="options">
-    <app-spinner [visible]="spinnerVisible"></app-spinner>
-    <gridster-item  *ngFor="let item of dashboard;let idx=index;" [item]="item" (dragover)="allowDrop($event,idx)"
-        (drop)="onDropToSlot($event, idx)">
-        <app-ivmsplayer-videojs *ngIf="playerConfig[idx]; else elseBlock" [config]="playerConfig[idx]"
-            (fullScreen)="onfullScreen($event)">
-        </app-ivmsplayer-videojs>
-        <ng-template #elseBlock>
-            <div style="height:100%;width:100%;display: flex;align-items: center; justify-content: center; ">
-                <img src="assets/imgs/nen.jpg" alt="Girl in a jacket" style="height: 100%; width: 100%; border: none;">
-            </div>
-        </ng-template>
-        <cds-icon shape="window-close" solid *ngIf="playerConfig[idx]" (click)="rmClick(idx)" size="22" title="Đóng"
-            style="background:transparent; --color: white ; position: absolute; top: 5px; right: 5px; z-index: 1000;cursor: pointer;">
+<div #gridWrapper class="grid-wrapper" (mousemove)="onMouseMove()">
+    <gridster #grdCam [options]="options">
+        <app-spinner [visible]="spinnerVisible"></app-spinner>
+        <gridster-item *ngFor="let item of dashboard;let idx=index;" [item]="item" (dragover)="allowDrop($event,idx)"
+            (drop)="onDropToSlot($event, idx)">
+            <app-ivmsplayer-videojs *ngIf="playerConfig[idx]; else elseBlock" [config]="playerConfig[idx]"
+                (fullScreen)="onfullScreen($event)">
+            </app-ivmsplayer-videojs>
+            <ng-template #elseBlock>
+                <div style="height:100%;width:100%;display: flex;align-items: center; justify-content: center; ">
+                    <img src="assets/imgs/nen.jpg" alt="Girl in a jacket"
+                        style="height: 100%; width: 100%; border: none;">
+                </div>
+            </ng-template>
+            <cds-icon shape="window-close" solid *ngIf="playerConfig[idx]" (click)="rmClick(idx)" size="22" title="Đóng"
+                style="background:transparent; --color: white ; position: absolute; top: 5px; right: 5px; z-index: 1000;cursor: pointer;">
+            </cds-icon>
+        </gridster-item>
+    </gridster>
+    <div class="fullscreen-wrapper"  [class.show]="!isFullscreen || showControls" *ngIf="!isPresetStopped">
+         <cds-icon title="Dừng chiếu presets" shape="stop" solid class="fullscreen-btn" status="warning"
+            (click)="stopTimer()">
         </cds-icon>
-    </gridster-item>
-</gridster>
-<cds-icon title="Phóng lớn toàn màn hình"
-  *ngIf="!isFullscreen"
-  shape="resize"
-  solid
-  class="fullscreen-btn"
-  (click)="openFullscreen()">
-</cds-icon>
-
-<cds-icon title="Trở về màn hình thường"
-  *ngIf="isFullscreen"
-  shape="shrink"
-  solid
-  class="fullscreen-btn"
-  (click)="exitFullscreen()">
-</cds-icon>
-
-<div [hidden]="time" class="clock-container clock2" (click)="stopTimer();" title="Nhấn vào để dừng!"
-    style="width:30px; height:30px; font-family: fantasy; background:transparent; position: absolute; top: 0; right: 50%; z-index: 1000;">
-    <div class="time" > {{timeLeft}}</div>
-    <div class="extra">{{NamePreset}}</div>
-</div>
+        <cds-icon title="Phóng lớn toàn màn hình" *ngIf="!isFullscreen" shape="resize" solid class="fullscreen-btn"
+            (click)="openFullscreen()">
+        </cds-icon>
+        <cds-icon title="Trở về màn hình thường" *ngIf="isFullscreen" shape="shrink" solid class="fullscreen-btn"
+            (click)="exitFullscreen()">
+        </cds-icon>
+        <div [hidden]="time" class="clock-container clock2">
+            <div class="time"> {{timeLeft}}</div>
+            <div class="extra">{{NamePreset}}</div>
+        </div>
+    </div>
 </div>

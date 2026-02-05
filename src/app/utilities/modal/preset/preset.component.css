@@ -1,0 +1,166 @@
+:host::ng-deep span.chu {
+    /* font: 16px bolder Georgia, serif; */
+    font-size: 13px;
+    text-transform: uppercase;
+    /*margin-top: 5px;*/
+    word-spacing: 3px;
+    letter-spacing: 1px;
+    color: white;
+    /* color: darkcyan; */
+    text-shadow: 1px 1px 2px #aeaeb1;
+    margin-top: 0px;
+    /*text-shadow: 0px 0px 1px #003cb3;*/
+}
+
+.modal-branding {
+    /* --backdrop-background: #000000; */
+    --background: #21333b;
+    --border-color: #000000;
+    --close-icon-color: #eeeeee;
+    --close-icon-color-hover: #ffffff;
+    --content-box-shadow-color: rgba(0, 54, 77, 0.3);
+    --cds-alias-object-interaction-color: #d9d9d9;
+    --cds-alias-object-interaction-color-hover: #ffffff;
+ 
+}
+
+cds-modal-header {
+    --backdrop-background: darkcyan;
+    font-size: 13px;
+}
+
+cds-modal-actions {
+    margin-top: 20px;
+    text-transform: capitalize;
+    padding-top: 20px;
+}
+
+cds-modal-actions>cds-button {
+    margin: 0 10px 0 10px;
+    text-transform: capitalize;
+
+}
+
+/* cds-button {
+    padding: 0rem;
+} */
+
+cds-modal-content {
+    color: #ffffff;
+    font-size: 9px;
+    /* margin-bottom: 10px; */
+    /* --cds-them: rgba(0, 54, 77, 0.3);
+    --background: #000000; */
+}
+
+/* clr-datagrid {
+    width: 100% !important;
+    font-size: 10px;
+    --background: #000000;
+}
+
+clr-dg-action-bar {
+    --backdrop-background: #000000;
+    margin-top: 0px;
+}
+
+.clr-form-control {
+    align-items: unset;
+}
+
+.clr-input {
+    width: 100%;
+}
+
+clr-input-container {
+    margin-top: 5px;
+}
+
+.btn {
+    color: aliceblue;
+}
+
+.btn>cds-icon {
+    color: aliceblue;
+}
+
+button {
+    outline: none;
+    color: #eeeeee;
+}
+clr-datagrid {
+  --clr-datagrid-background-color: #0f172a;
+  --clr-datagrid-border-color: #334155;
+  --clr-datagrid-row-hover-background-color: #1e293b;
+  --clr-datagrid-row-selected-background-color: rgba(56, 189, 248, 0.2);
+}
+.datagrid-column{
+--clr-datagrid-loading-background:#1e293b;
+} */
+:host ::ng-deep clr-datagrid {
+       overflow: hidden;
+}
+:host ::ng-deep .datagrid-action-bar{
+    margin-top: 0px;
+}
+:host ::ng-deep clr-datagrid .datagrid-row {
+    background-color: #1e1e2f;
+    color: #e6e6f0;
+    transition: background-color 0.15s ease;
+}
+
+:host ::ng-deep clr-datagrid .datagrid-row:hover {
+    background-color: #353547;
+}
+
+:host ::ng-deep clr-datagrid .pagination {
+    background-color: #20202e;
+}
+
+:host ::ng-deep clr-datagrid .datagrid-footer,
+:host ::ng-deep clr-datagrid .pagination-description {
+    color: #b5b5c9;
+    background-color: #20202e;
+}
+
+:host ::ng-deep clr-datagrid .datagrid-row-actions {
+    color: #b5b5c9;
+    background-color: #1e1e2f;
+}
+
+:host ::ng-deep clr-datagrid .datagrid-column, .datagrid-compact
+ {
+    color: #e6e6f0 !important;
+    background-color: #20202e;
+
+}
+
+:host ::ng-deep clr-datagrid .datagrid-row-sticky {
+    color: #e6e6f0 !important;
+    background-color: #1e1e2f;
+}
+
+:host ::ng-deep clr-datagrid .datagrid-row-sticky:hover {
+    color: #e6e6f0 !important;
+    background-color: #353547;
+}
+
+:host ::ng-deep .datagrid-action-overflow {
+    color: #e6e6f0 !important;
+    background-color: #1e1e2f;
+
+}
+:host ::ng-deep  .datagrid-table .datagrid-column button.datagrid-column-title{
+    color: #e6e6f0 !important;
+    font-weight: 600;
+    font-size: 13px;
+}
+:host ::ng-deep .datagrid-footer .pagination-size .clr-page-size-select{
+    color: #e6e6f0 !important;
+}
+:host ::ng-deep .datagrid-action-overflow .action-item{
+    background-color: #353547;
+}
+:host ::ng-deep .datagrid-table .datagrid-placeholder-container{
+    background-color:#1e1e2f !important ;
+}
