@@ -11,13 +11,13 @@
        <!-- <clr-tree-node *clrIfExpanded> -->
         <clr-tree-node *ngFor="let area of group.items"  [(clrExpanded)]="area.expanded">
           <input type="checkbox" [checked]="area.checked" (change)="onToggle(area, $event)" />
-          <span class="tree-label area-label">{{ area.name }}</span>
+          <span class="tree-label area-label" (click)="onParentLabelClick($event, area)">{{ area.name }}</span>
            <!-- <clr-tree-node *clrIfExpanded> -->
             <clr-tree-node *ngFor="let cam of area.items" [draggable]="cam.level==3"
               (dragstart)="onDragStart($event, cam)" (dragend)="onDragEnd($event,cam)">
               <input type="checkbox" [checked]="cam.checked" [disabled]="cam.disabled"
                 (change)="onToggle(cam, $event)" />
-              <span class="tree-label camera-label" [title]="cam.name">
+              <span class="tree-label camera-label" [title]="cam.name" (click)="toggleByLabel($event,cam)">
                 <cds-icon shape="video-camera" [solid]="cam.isSolid" [status]="cam.status"></cds-icon> {{cam.name}}
               </span>
             </clr-tree-node>

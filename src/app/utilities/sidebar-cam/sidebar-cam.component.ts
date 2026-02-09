@@ -28,11 +28,7 @@ export class SidebarCamComponent implements OnInit {
   layout: any = [];
   tenLayout: string = '';
   private subscription: Subscription[] = [];
-  dialogResult: string = '';
-  box: any;
-  root: any = [];
   lst: any = [];
-  isModalOpen = false;
   userInfo: any = [];
   title = '';
   shapeTitle = '';
@@ -75,6 +71,7 @@ export class SidebarCamComponent implements OnInit {
     },
 
   ];
+  activeAction: 'edit' | 'delete' | null = null;
 
   constructor(private api: ApiService,
     private ser: ShareDataService,
@@ -310,4 +307,12 @@ export class SidebarCamComponent implements OnInit {
         break;
     }
   }
+  onAction(action: 'edit' | 'delete', file: any) {
+  this.activeAction = action;
+  if (action === 'edit') {
+    this.updateLayout(file);
+  } else {
+    this.deletelayout(file);
+  }
+}
 }

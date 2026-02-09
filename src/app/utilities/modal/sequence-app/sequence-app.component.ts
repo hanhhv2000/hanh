@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ApiService } from '../../../services/api.service';
 import { share_layoutConfigCam } from '../../../services/share-data';
 import { ShareDataService } from '../../../services/share-data.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-sequence-app',
@@ -14,6 +15,7 @@ export class SequenceAppComponent implements OnInit {
   preset: any = [];
   sequenceList: any = [];
   sequenceApp: any = [];
+  subscription: Subscription[] = [];
   time!: number;
   sequenceName!: string;
   content!: string;
@@ -23,7 +25,16 @@ export class SequenceAppComponent implements OnInit {
   }
 
   ngOnInit(): void {
-
+  }
+  ngAfterViewInit() {
+    this.subscription.push(this.loaddata.subscribe('deleteSeq', (d: any) => {
+      if (d) {
+        setTimeout(() => {
+          this.refreshFavorite();
+        }, 200);
+      }
+    }))
+ 
   }
   open() {
     this.seqApp = true;
@@ -44,7 +55,7 @@ export class SequenceAppComponent implements OnInit {
         this.preset.push(tam);
       }
     }
-  
+
   }
   getdata() {
     this.sequenceApp = [];
@@ -77,5 +88,13 @@ export class SequenceAppComponent implements OnInit {
   }
   onClose() {
     this.seqApp = false;
+  }
+  ngOnDestroy() {
+    try {
+      if (this.subscription) {
+        this.subscription.forEach(subscription => { subscription.unsubscribe() });
+      }
+    } catch (error) {
+    }
   }
 }

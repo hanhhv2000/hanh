@@ -18,10 +18,10 @@
           <cds-icon shape="grid-view" solid status="info"></cds-icon>
           <div class="camera-name">{{file.Name}}</div>
           <clr-button-group class="layout-menu" [clrMenuPosition]="'bottom-right'">
-            <clr-button [clrInMenu]="true" (click)="updateLayout(file)">
+            <clr-button [clrInMenu]="true"  (click)="onAction('edit', file)" [ngClass]="{ 'is-active': activeAction === 'edit' }">
               <cds-icon shape="note" status="info"></cds-icon> Sửa
             </clr-button>
-            <clr-button [clrInMenu]="true" (click)="deletelayout(file)">
+            <clr-button [clrInMenu]="true" (click)="onAction('delete', file)" [ngClass]="{ 'is-active': activeAction === 'delete' }">
               <cds-icon shape="trash" status="danger"></cds-icon> Xóa
             </clr-button>
           </clr-button-group>

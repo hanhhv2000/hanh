@@ -122,6 +122,13 @@ export class PresetComponent implements OnInit {
         }, 300);
       }
     }))
+     this.subscription.push(this.ser.subscribe("DeletePreset", (msg: any) => {
+      if (msg) {
+        setTimeout(() => {
+          this.refreshFavorite();
+        }, 300);
+      }
+    }));
   }
   ngOnChanges(changes: SimpleChanges) {
     for (const propName in changes) {

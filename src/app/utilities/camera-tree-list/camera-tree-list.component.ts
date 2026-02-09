@@ -228,6 +228,20 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     return (node.items ?? []).flatMap(c => this.collectCameras(c));
   }
 
+  toggleByLabel(event: MouseEvent,cam: any) {
+    event.stopPropagation();
+    if (cam.disabled) return;
+    cam.checked = !cam.checked;
+    this.onToggle(cam, { target: { checked: cam.checked } } as any);
+  }
+  onParentLabelClick(e: MouseEvent, parent: CameraTreeNode) {
+    e.stopPropagation();
+
+  const next = !parent.checked;
+ 
+  this.onToggle(parent, e);
+  }
+
   syncUp(node?: CameraTreeNode) {
     while (node) {
       if (node.items?.length) {
@@ -494,7 +508,9 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         this.updateDisableState();
       }
     }))
-
+  this.subscription.push(this.ser.subscribe("stopTimer", (msg: any) => {
+        // this.collapsed = msg
+      }))
     this.subscription.push(this.ser.subscribe('playersStatus', (d: any) => {
       if (d == '') return;
       this.cameraOnboard = d;
@@ -570,7 +586,7 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
     this.subscription.push(this.ser.subscribe('getPresetLayout', (d: any) => {
       if (!d) return;
       this.selectedCameraIds.forEach(id => {
-        this.uncheckCameraById(id,'');
+        this.uncheckCameraById(id, '');
       });
       this.selectedCameraIds.clear();
     }))
@@ -663,13 +679,11 @@ export class CameraTreeListComponent implements OnDestroy, OnInit {
         camera.status = 'info';
         camera.isSolid = true;
         break;
-
       case 'STOP':
       case 'OFFLINE':
         camera.status = 'danger';
         camera.isSolid = true;
         break;
-
       default:
         camera.status = 'neutral';
         camera.isSolid = true;

@@ -2,6 +2,8 @@ import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@
 import { share_layoutConfigCam } from '../../../services/share-data';
 import { ApiService } from '../../../services/api.service';
 import { AuthService } from '../../../services/auth.service';
+import { Subscription } from 'rxjs';
+import { ShareDataService } from '../../../services/share-data.service';
 
 @Component({
   selector: 'app-childlistpreset',
@@ -16,8 +18,9 @@ export class ChildlistpresetComponent implements OnInit {
   selected: any = [];
   presetId: any = [];
   loading: boolean = false;
+  subscription:Subscription[]=[];
 
-  constructor(private auth: AuthService, private api: ApiService) {
+  constructor(private auth: AuthService, private api: ApiService,private ser:ShareDataService) {
 
   }
 
@@ -25,16 +28,25 @@ export class ChildlistpresetComponent implements OnInit {
     this.refreshFavorite();
   }
   ngAfterViewInit() {
-    this.messageChanged.emit(this.selected);
+   
     setTimeout(() => {
       if (this.itemPreset) {
         let tam = this.itemPreset['data']._id;
-          const result = this.username.filter((item:any) =>
-            tam.includes(item.Id)
-          );
-          this.selected=[...result];
-           }
-     }, 1500);
+        const result = this.username.filter((item: any) =>
+          tam.includes(item.Id)
+        );
+        this.selected = [...result];
+      }
+      else
+        this.selected = [];
+    }, 500);
+    
+      this.subscription.push(this.ser.subscribe('NewSeq', (d: any) => {
+      if (d) {
+        this.selected=[];
+      }
+    }))
+     this.messageChanged.emit(this.selected);
   }
   async refreshFavorite() {
     this.loading = true;
@@ -73,19 +85,32 @@ export class ChildlistpresetComponent implements OnInit {
     this.messageChanged.emit(this.presetId);
   }
   ngOnChanges(changes: SimpleChanges) {
-    for (const propName in changes) {
-      if (changes.hasOwnProperty(propName)) {
-        if (propName == 'itemPreset' && changes[propName].currentValue) {
-          const temp = changes[propName].currentValue;
-          let tam = temp.data.presetList;
-          const result = this.username.filter((item:any) =>
-            tam.includes(item.Id)
-          );
-          this.selected=[...result];
-          
-          }
-       }
+   
+    const change = changes['itemPreset'];
+    if (!change) return;
+
+    const preset = change.currentValue;
+
+    if (!preset) {
+      this.selected = [];
+      return;
     }
+
+    const presetList = preset.data?.presetList ?? [];
+
+    this.selected = this.username.filter(
+      (item: any) => presetList.includes(item.Id)
+    );
   }
+   ngOnDestroy() {
+    try {
+      if (this.subscription) {
+        this.subscription.forEach(subscription => { subscription.unsubscribe() });
+      }
+    } catch (error) {
+    }
+  
+  }
+
 
 }

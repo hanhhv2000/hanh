@@ -19,11 +19,13 @@
         "start1": "ng serve",
         "start": "concurrently \"npm run start:web\" \"wait-on http://localhost:8964 && nw .\"",
         "start:web": "node --max-old-space-size=6144 ./node_modules/@angular/cli/bin/ng serve --port=8964",
-        "build:win": "npm run build:clean && npm run build:ng && npm run build:nw_win",
+        "build:win1": "npm run build:clean && npm run build:ng && npm run build:nw_win",
         "build:linux": "npm run build:clean && npm run build:ng && npm run build:nw_linux",
         "build:clean": "rimraf ./dist-ng ./dist",
         "build:ng1": "ng build --prod --output-path ./dist-ng",
         "build:ng": "ng build --configuration production --base-href ./ --output-path ./dist-ng",
+        "start:electron": "electron .",
+        "build:win": "npm run build:clean && npm run build:ng && electron-builder --win --x64",
         "build:nw_win": "build --tasks win-x64 --mirror https://dl.nwjs.io .",
         "build:nw_linux": "build --tasks linux-x64 --mirror https://dl.nwjs.io/ .",
         "generate": "ng generate",
@@ -46,9 +48,9 @@
         "@angular/router": "^18.2.14",
         "@cds/angular": "6.16.1",
         "@cds/core": "6.16.1",
-        "@clr/angular": "^17.12.1",
+        "@clr/angular": "^17.12.2",
         "@clr/icons": "13.0.2",
-        "@clr/ui": "17.12.1",
+        "@clr/ui": "^17.12.2",
         "@panzoom/panzoom": "^4.6.1",
         "angular-gridster2": "^18.0.1",
         "axios": "^1.13.2",
@@ -74,6 +76,8 @@
         "@types/jasmine": "~5.1.0",
         "@types/moment": "^2.13.0",
         "concurrently": "^9.2.1",
+        "electron": "^40.2.1",
+        "electron-builder": "^26.7.0",
         "jasmine-core": "~5.6.0",
         "karma": "~6.4.0",
         "karma-chrome-launcher": "~3.2.0",
@@ -86,55 +90,37 @@
         "wait-on": "^9.0.3"
     },
     "chromium-args": "--enable-spell-checking --child-clean-exit --enable-webgl --ignore-gpu-blacklist --disable-pinch --max-active-webgl-contexts=32 --enable-experimental-web-platform-features --memory-pressure-off --explicitly-allowed-ports=87",
-    "build": {
-        "appName": "aicam-vms",
-        "nwVersion": "0.107.0",
-        "nwFlavor": "sdk",
-        "packed": false,
-        "files": [
-            "dist-ng/**/*",
-            "assets/**/*",
-            "package.json"
-        ],
-        "excludes": [
-            "e2e/**/*",
-            "src/**/*",
-            ".editorconfig",
-            ".gitignore",
-            "angular.json",
-            "browserslist",
-            "karma.conf.js",
-            "package-lock.json",
-            "screenshot.png",
-            "tsconfig.app.json",
-            "tsconfig.json",
-            "tsconfig.spec.json",
-            "tslint.json"
-        ],
-        "strippedProperties": [
-            "ManifestComments",
-            "node-remote",
-            "scripts",
-            "devDependencies",
-            "build"
-        ],
-        "overriddenProperties": {
-            "node-remote": ""
-        },
-        "win": {
-            "icon": "dist-ng/browser/assets/favicon.ico"
-        },
-        "mac": {
-            "icon": "assets/icon.icns"
-        },
-        "nsis": {
-            "icon": "assets/favicon.ico",
-            "unIcon": "assets/favicon.ico",
-            "languages": [
-                "English"
-            ],
-            "diffUpdaters": false,
-            "hashCalculation": true
-        }
+     "build": {
+    "appId": "com.ivms.app",
+    "productName": "iVMS",
+    "asar": true,
+    "asarUnpack": [
+      "**/assets/data/**"
+    ],
+    "forceCodeSigning": false,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "dist-ng/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "electron/vnptlogo.ico",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "electron/vnptlogo.ico",
+      "uninstallerIcon": "electron/vnptlogo.ico",
+      "installerHeaderIcon": "electron/vnptlogo.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "iVMS"
     }
+  }
 }

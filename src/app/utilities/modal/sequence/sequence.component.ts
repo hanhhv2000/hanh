@@ -6,6 +6,7 @@ import { Preset } from '../../../services/share-data';
 import { ListpresetComponent } from '../listpreset/listpreset.component';
 import { ShareDataService } from '../../../services/share-data.service';
 import { XacnhanComponent } from '../../../shared/components/xacnhan/xacnhan.component';
+import { truckIconName } from '@cds/core/icon';
 // import { XacnhanComponent } from '../xacnhan/xacnhan.component';
 
 
@@ -20,13 +21,13 @@ export class SequenceComponent implements OnInit {
   @ViewChild('appXacnhan') appXacnhan!: XacnhanComponent;
   basic = false;
   seq = null;
-  title = 'Thông tin Sequence';
+  title = 'Danh sách Sequence';
   username: any = [];
   item: any = [];
   name: any;
   modal: boolean = false;
   content!: string;
-  subscription: Subscription[] =[];
+  subscription: Subscription[] = [];
   sequencename: any = [];
   seqId!: string;
   preset!: Preset;
@@ -34,7 +35,7 @@ export class SequenceComponent implements OnInit {
   constructor(private load: ShareDataService,
     private api: ApiService,
   ) {
- 
+
   }
   ngOnInit(): void {
     this.refresh_sequence();
@@ -62,8 +63,8 @@ export class SequenceComponent implements OnInit {
       this.loading = false;
     }
   }
-  onEdit(e:any) {
-    let tam = {
+  onEdit(e: any) {
+    let tam:Preset = {
       title: 'Cập nhật sequence',
       data: e,
       time: e['time'],
@@ -73,9 +74,9 @@ export class SequenceComponent implements OnInit {
     }
     this.preset = tam;
     this.appListPreset.open(tam);
-   }
+  }
   onAdd() {
-    let tam = {
+    let tam :Preset = {
       title: 'Thêm mới sequence',
       data: [],
       time: 0,
@@ -86,16 +87,17 @@ export class SequenceComponent implements OnInit {
     this.preset = tam;
     this.appListPreset.open(tam);
   }
-  onDelete(e:any) {
+  onDelete(e: any) {
     let tam = { Name: e.sequenceName, Id: e._id };
     this.appXacnhan.open(tam);
-   };
+  };
   async ondeleteSequence(Id: string, Name: string) {
     try {
       const res = await this.api.deleteSequence(Id);
       if (res?.status === 'OK') {
         this.load.showSuccess('Xóa thành công sequence :' + Name + ' !')
         this.refresh_sequence();
+        this.load.transferData('deleteSeq',true);
       }
     } catch (err) {
       this.load.showError('Lỗi : ' + err);
@@ -108,12 +110,16 @@ export class SequenceComponent implements OnInit {
     this.item = [];
     this.item = item;
   }
-  handleData(data:any) {
+  handleData(data: any) {
     if (data)
-      this.refresh_sequence();
+      setTimeout(() => {
+        this.refresh_sequence();
+        this.load.transferData('NewSeq',true);
+      }, 200);
+
   }
-  conFirmDelete(data:any) {
-    console.log('xác nhận', data);
+  conFirmDelete(data: any) {
+    // console.log('xác nhận', data);
     if (data) {
       this.ondeleteSequence(data.Id, data.Name);
     }

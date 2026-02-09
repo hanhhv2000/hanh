@@ -89,11 +89,11 @@ clr-modal .modal-header {
     background-color: #353547;
 }
 
-:host ::ng-deep .datagrid-action-overflow {
+/* :host ::ng-deep .datagrid-action-overflow {
     color: #e6e6f0 !important;
     background-color: #1e1e2f;
 
-}
+} */
 :host ::ng-deep  .datagrid-table .datagrid-column button.datagrid-column-title{
     color: #e6e6f0 !important;
     font-weight: 600;
@@ -102,9 +102,15 @@ clr-modal .modal-header {
 :host ::ng-deep .datagrid-footer .pagination-size .clr-page-size-select{
     color: #e6e6f0 !important;
 }
-:host ::ng-deep .datagrid-action-overflow .action-item{
+/* :host ::ng-deep .datagrid-action-overflow .action-item{
     background-color: #353547;
+    color: #e6e6f0 !important;
 }
+.datagrid-action-overflow .action-item:hover {
+  background-color: #40475a;
+  color: #fff;
+} */
+
 :host ::ng-deep .datagrid-table .datagrid-placeholder-container{
     background-color:#1e1e2f !important ;
 }

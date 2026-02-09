@@ -42,6 +42,8 @@ body {
 
 .clr-tree-node-content-container[aria-expanded] {
   cursor: pointer;
+color: #5897fb;
+
 }
 
 /* Change item's background color when mouse over tree item */
@@ -639,19 +641,24 @@ hr {
   --clr-select-option-selected-bg-color: #2f3550;
   --clr-forms-select-option-background-color: #40475a;
   --clr-forms-select-option-color: #e6e9f0;
+  --clr-tree-node-content-bg-selected-color:#40475a;
+  --clr-tree-node-content-bg-selected-active-color:#586075;
+  --clr-dropdown-item-bg-color: transparent;
+  --clr-dropdown-item-bg-hover-color: #40475a;
+  --clr-dropdown-item-text-hover-color: #fff;
 }
 
 .clr-popover-content.dropdown-menu {
   min-width: 100px;
-  padding: 4px 0;
-  border-radius: 6px;
+  padding: 0;
+  border-radius: 5px;
   background-color: #1b1f2a;
 }
 
 .clr-popover-content.dropdown-menu .btn {
   justify-content: flex-start;
   width: 100%;
-  padding: 6px 12px;
+  padding: 2px 12px;
   color: #e6e9f0;
 }
 
@@ -662,10 +669,32 @@ hr {
 
 .clr-popover-content.dropdown-menu .btn:hover {
   background: #374151;
+    color: #e6e9f0;
 }
 
 .clr-tree-node,
 .clr-tree-node-content,
 button {
   user-select: none;
+}
+
+.datagrid-action-overflow .action-item {
+  background-color: transparent !important;
+}
+
+.datagrid-action-overflow .action-item:hover {
+  background-color: #40475a !important;
+  color: #fff;
+}
+.layout-menu .clr-button.is-active {
+  background-color: #586075 !important;
+  color: #fff !important;
+}
+
+.layout-menu .clr-button:hover {
+  background-color: #40475a;
+}
+
+.layout-menu .clr-button.is-active cds-icon {
+  color: #fff;
 }

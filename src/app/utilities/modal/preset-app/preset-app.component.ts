@@ -42,6 +42,7 @@ export class PresetAppComponent implements OnInit {
     this.isModalOpen = true;
     if (this.data.Id === '') {
       this.shapeTitle = this.data.shapeTitle;
+       this.presetForm.get('ten')?.setValue('');
     } else {
       this.title = this.data.title;
       this.shapeTitle = this.data.shapeTitle;

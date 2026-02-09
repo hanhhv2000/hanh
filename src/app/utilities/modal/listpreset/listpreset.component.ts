@@ -5,6 +5,7 @@ import { ApiService } from '../../../services/api.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Preset } from '../../../services/share-data';
 import { ShareDataService } from '../../../services/share-data.service';
+import { PresetItem } from '../../../interfaces/sequence';
 
 @Component({
   selector: 'app-listpreset',
@@ -12,7 +13,6 @@ import { ShareDataService } from '../../../services/share-data.service';
   styleUrls: ['./../preset/preset.component.css', './listpreset.component.css']
 })
 export class ListpresetComponent implements OnInit {
-  // @ViewChild(AutofocusDirective) autofocus: AutofocusDirective;
   @Output() dataFromListPreset: EventEmitter<string> = new EventEmitter<string>();
   lst!: boolean;
   username: any = [];
@@ -30,7 +30,7 @@ export class ListpresetComponent implements OnInit {
   selected = [];
   prt!: Preset;
   message = '';
-  items: any;
+  items: PresetItem | null = null;
   shapeTitle!: string;
   note!: string;
   seqForm: FormGroup;
@@ -41,9 +41,8 @@ export class ListpresetComponent implements OnInit {
     private api: ApiService,
     private cvTen: ShareDataService,
     private fb: FormBuilder,
-
   ) {
-    // this.content = data.content;
+
     this.seqForm = this.fb.group({
       ten: ['', [
         Validators.required,
@@ -61,7 +60,7 @@ export class ListpresetComponent implements OnInit {
     })
   }
   ngOnInit(): void {
-    
+    console.log('abc')
   }
   open(prt: any) {
     console.log('listPreset', prt)
@@ -78,32 +77,31 @@ export class ListpresetComponent implements OnInit {
       this.seqForm.controls['note'].setValue(prt.data.note);
     }
     else {
-      this.items = '';
+      this.items = null;
       this.seqForm.controls['time'].setValue(10);
       this.seqForm.controls['ten'].setValue('');
       this.seqForm.controls['note'].setValue('');
     }
-   }
+  }
   onClose() {
     this.modalseq = false;
-     this.items = '';
+    this.items = null;
   }
 
   async savedataSequence() {
     if (this.item.length > 0) {
       let str = '';
-      if (this.items === '')
+      if (this.items === null)
         str = this.cvTen.convertViToEn(this.seqForm.controls['ten'].value, false);
       else
-        str = this.items.data._id
-      // console.log('this.items.data._id', this.items.data);
+        str = this.items.data._id;
       try {
         let ten = this.seqForm.controls['ten'].value.toString().trimEnd().trimStart();
         let note = this.seqForm.controls['note'].value.trimEnd().trimStart();
-        const res = this.items === '' ? await this.api.createSequence(ten, this.item, parseInt(this.seqForm.controls['time'].value), note) :
+        const res = this.items === null ? await this.api.createSequence(ten, this.item, parseInt(this.seqForm.controls['time'].value), note) :
           await this.api.updateSequence(str, ten, this.item, parseInt(this.seqForm.controls['time'].value), note);
         if (res.status === 'OK') {
-          this.cvTen.showSuccess(this.items === '' ? 'Thêm mới thành công!' : 'cập nhật thành công !');
+          this.cvTen.showSuccess(this.items === null ? 'Thêm mới thành công!' : 'cập nhật thành công !');
           this.modalseq = false;
           this.dataFromListPreset.emit(res.data);
         }
@@ -120,7 +118,6 @@ export class ListpresetComponent implements OnInit {
   }
 
   onMessageChange(item: any) {
-    console.log('itempresetchoose', item);
     this.item = [];
     this.item = item;
   }
