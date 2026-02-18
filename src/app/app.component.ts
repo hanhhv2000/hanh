@@ -9,8 +9,7 @@ import { CamStatusManagerService } from './services/cam-status-manager.service';
 import { ShareDataService } from './services/share-data.service';
 import { environment } from '../environments/environment';
 import { HeaderComponent } from './utilities/header/header.component';
-// app.component.ts
-//import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { UpdateModalComponent } from './shared/components/update-modal/update-modal.component';
 
 declare var onOffFullScreen: Function;
 @Component({
@@ -20,10 +19,11 @@ declare var onOffFullScreen: Function;
 })
 export class AppComponent implements OnInit {
   @ViewChild('resizeBtn') resizeBtn!: HeaderComponent;
-  private subscription: Subscription[] =[];
+   @ViewChild('modalupdate') modalupdate!: UpdateModalComponent;
+  private subscription: Subscription[] = [];
 
   constructor(
- 
+
     private router: Router,
     private titleService: Title,
     private api: ApiService,
@@ -35,11 +35,17 @@ export class AppComponent implements OnInit {
   ) { }
 
   async ngOnInit() {
+    // console.log("window.electron =", (window as any).electron);
+     window.electron?.rendererReady(); 
+    (window as any).electron?.onUpdateStatus((status: string) => {
+      // console.log("🔥 RECEIVED:", status);
+      // this.modalupdate.showModal(status);
+    });
      this.titleService.setTitle(this.appConfig.appTitle);
     (window as any).nw?.Window?.get().maximize();
-   
+
     if (!environment.production) {
-       // (window as any).nw?.Window?.get().showDevTools();
+      // (window as any).nw?.Window?.get().showDevTools();
     }
     this.subscription.push(this.ser.subscribe('onResize', d => {
       setTimeout(() => {
@@ -47,17 +53,17 @@ export class AppComponent implements OnInit {
       }, 200);
     }));
 
-       if (this.auth.userInfo) {
-          this.cam_status_manager.startSocket(this.auth.userInfo.token);
+    if (this.auth.userInfo) {
+      this.cam_status_manager.startSocket(this.auth.userInfo.token);
     }
 
     this.router.initialNavigation();
   }
-  
+
   ngOnDestroy(): void {
-     if (this.subscription) {
-        this.subscription.forEach(subscription => { subscription.unsubscribe() });
-      }
+    if (this.subscription) {
+      this.subscription.forEach(subscription => { subscription.unsubscribe() });
+    }
   }
-  
+
 }

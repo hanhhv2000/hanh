@@ -1,0 +1,29 @@
+.progress-wrapper {
+  position: relative;
+}
+
+.progress-text {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: #fff;
+}
+.clr-modal .modal-body {
+  color: #eaf2ff !important;
+}
+
+/* Title */
+.clr-modal .modal-title {
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+/* Nếu text bên trong bị dính màu primary */
+.clr-modal .modal-body div {
+  color: #eaf2ff !important;
+}
+::ng-deep .clr-modal .modal-body {
+  color: #f0f6ff !important;
+}

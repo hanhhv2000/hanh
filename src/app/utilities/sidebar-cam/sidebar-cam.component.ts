@@ -9,6 +9,7 @@ import { PresetAppComponent } from '../modal/preset-app/preset-app.component';
 import { PresetComponent } from '../modal/preset/preset.component';
 import { SequenceComponent } from '../modal/sequence/sequence.component';
 import { SequenceAppComponent } from '../modal/sequence-app/sequence-app.component';
+import { UpdateModalComponent } from '../../shared/components/update-modal/update-modal.component';
 
 declare var window: any;
 const CACHE_ITEM_NAME = 'userInfo';
@@ -24,6 +25,7 @@ export class SidebarCamComponent implements OnInit {
   @ViewChild('sequence') sequence!: SequenceComponent;
   @ViewChild('sequenceAppRun') sequenceAppRun!: SequenceAppComponent;
   @ViewChild('xacnhanApp') xacnhanApp!: XacnhanComponent;
+     @ViewChild('modalupdate') modalupdate!: UpdateModalComponent;
   username: any = [];
   layout: any = [];
   tenLayout: string = '';
@@ -298,6 +300,7 @@ export class SidebarCamComponent implements OnInit {
 
       case 'Thông tin Preset':
         this.presetModalList.open_Modal();
+        // this.modalupdate.showModal('available');
         break;
       case 'Thông tin Sequence':
         this.sequence.showModalSequence();

@@ -1,0 +1,28 @@
+<clr-modal [(clrModalOpen)]="open" [clrModalClosable]="true" [clrModalSize]="'sm'">
+  <h3 class="modal-title">Cập nhật ứng dụng</h3>
+  <div class="modal-body">
+    <div *ngIf="status === 'available'">
+      <label style="color: wheat;"> Có phiên bản mới. Bạn muốn cập nhật ngay?</label> 
+    </div>
+    <div class="progress-wrapper" *ngIf="status === 'downloading'">
+      <label style="color: wheat;">Đang tải bản cập nhật...</label>
+      <br /><br />
+      <progress [value]="progress" max="100" ></progress>
+         <span class="progress-text">{{ progress }}%</span>
+    </div>
+    <div  *ngIf="status === 'ready'">
+      <label style="color: wheat;">  Tải xong. Nhấn Restart để hoàn tất.</label>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button *ngIf="status === 'available'" class="btn btn-primary btn-sm" (click)="download()">
+      <cds-icon shape="update" solid status="warning" ></cds-icon> Cập nhật
+    </button>
+    <button *ngIf="status === 'ready'" class="btn btn-success btn-sm" (click)="restart()">
+     <cds-icon shape="two-way-arrows" solid status="success"></cds-icon> Khởi động lại
+    </button>
+    <button *ngIf="status === 'available'" class="btn btn-outline btn-sm" (click)="open = false">
+      <cds-icon shape="window-close" solid status="info"></cds-icon> Để sau
+    </button>
+  </div>
+</clr-modal>

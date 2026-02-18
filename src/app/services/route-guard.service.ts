@@ -12,13 +12,11 @@ export const routeGuard: CanActivateFn = (route, state) => {
   const appConfig = inject(AppConfigService);
   const general = inject(GeneralService);
 
-  // const link = child?.data?.['link'] || route.data?.['link'] || '';
 
   const childData = route.firstChild && route.firstChild.routeConfig?.data
     ? route.firstChild.routeConfig.data['link']
     : null;
 
-  // fallback: lấy từ route cha
   const parentData = route.routeConfig?.data
     ? route.routeConfig.data['link']
     : null;
@@ -45,42 +43,13 @@ export const routeGuard: CanActivateFn = (route, state) => {
   } catch (error) {
 
   }
-  // if (!auth.userInfo?.token) {
-  //   return router.parseUrl('/login');
-  // }
-  // else {
-  
-      //  console.log(this.auth.userInfo.userData)
-      // if (route.data?.['link'] != null || route.data?.['link'] != undefined) {
-      //   if (!route.data?.['link'].includes('change-password') && appConfig.isCheckFirstTimeChangePass) {
-      //     if ((auth.userInfo.userData?.changedPasswordFirstTime == null) ||
-      //       (auth.userInfo.userData?.changedPasswordFirstTime != null && !auth.userInfo.userData?.changedPasswordFirstTime)) {
-      //       //kiem tra xem da doi tk lan dau hay chua
-      //       router.navigate(['/dashboard/quantri/change-password']);
-      //       console.log('Chưa đổi pass lần đầu')
-      //     }
-      //   } else {
-      //     return general.checkIfHasMenuAccess(route.data?.['link']);
-      //   }
-      // }
+ 
       if (!auth.userInfo?.token) {
         return router.createUrlTree(['/login']);
       }
 
-      // if ( appConfig.isCheckFirstTimeChangePass ) {
-      //   const changed = auth.userInfo.userData?.changedPasswordFirstTime;
-      //   if (!changed) {
-      //     return router.createUrlTree(['/dashboard/quantri/change-password']);
-      //   }
-      // }
-
       return general.checkIfHasMenuAccess(route.data?.['link']);
 
-    // } catch (error) {
-    //   console.log(error)
-    // }
-    // return true;
-
-  // }
+ 
 }
 // }

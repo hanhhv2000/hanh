@@ -6,11 +6,11 @@
 <div class="tree-wrapper" [ngStyle]="{'height.px': height }">
   <clr-tree class="camera-tree">
     <clr-tree-node *ngFor="let group of filteredTree" [(clrExpanded)]="group.expanded">
-      <input type="checkbox" [checked]="group.checked" (change)="onToggle(group, $event)" />
+      <input type="checkbox" [checked]="group.checked" (change)="onToggle(group, $event)"  [disabled]="group.disabled"/>
       <span class="tree-label group-label">{{ group.name }}</span>
        <!-- <clr-tree-node *clrIfExpanded> -->
         <clr-tree-node *ngFor="let area of group.items"  [(clrExpanded)]="area.expanded">
-          <input type="checkbox" [checked]="area.checked" (change)="onToggle(area, $event)" />
+          <input type="checkbox" [checked]="area.checked" (change)="onToggle(area, $event)" [disabled]="area.disabled" />
           <span class="tree-label area-label" (click)="onParentLabelClick($event, area)">{{ area.name }}</span>
            <!-- <clr-tree-node *clrIfExpanded> -->
             <clr-tree-node *ngFor="let cam of area.items" [draggable]="cam.level==3"

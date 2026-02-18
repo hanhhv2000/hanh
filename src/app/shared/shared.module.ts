@@ -14,6 +14,8 @@ import {
   cogIcon, gridViewIcon, objectsIcon, wrenchIcon, atomIcon, inboxIcon, timesCircleIcon, pauseIcon, shuffleIcon, stopIcon, stepForwardIcon,
   angleDoubleIcon, resizeIcon, shrinkIcon, videoGalleryIcon, imageGalleryIcon, networkGlobeIcon, shieldCheckIcon, shieldXIcon, folderOpenIcon, tabletIcon
 } from '@cds/core/icon';
+import { UpdateModalComponent } from './components/update-modal/update-modal.component';
+// import { UpdateModalComponent } from './components/update-modal/update-modal.component';
 
 ClarityIcons.addIcons(homeIcon, angleIcon, successStandardIcon, infoStandardIcon, imageIcon, cameraIcon, userIcon, boltIcon, replayOneIcon,
   fileIcon, rewindIcon, plusCircleIcon, videoCameraIcon, plusIcon, vmwAppIcon, playIcon, storageIcon, starIcon,replayAllIcon, timesIcon,
@@ -26,7 +28,8 @@ ClarityIcons.addIcons(homeIcon, angleIcon, successStandardIcon, infoStandardIcon
     SpinnerComponent,
     DieukhoankhachhangComponent,
     DieukhoanComponent,
-    XacnhanComponent
+    XacnhanComponent,
+    UpdateModalComponent
   ],
   imports: [
     CommonModule,
@@ -34,13 +37,14 @@ ClarityIcons.addIcons(homeIcon, angleIcon, successStandardIcon, infoStandardIcon
     ReactiveFormsModule,
     ClrFormsModule,
     FormsModule,
-    // UtilitiesModule
-  ],
+    ],
   exports: [
     SpinnerComponent,
     DieukhoankhachhangComponent,
     DieukhoanComponent,
-    XacnhanComponent
+    XacnhanComponent,
+    UpdateModalComponent,
+  
   ],
 })
 export class SharedModule { }

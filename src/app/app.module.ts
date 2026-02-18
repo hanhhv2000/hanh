@@ -14,11 +14,7 @@ import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { HomeComponent } from './home/home.component';
 import { RouterModule } from '@angular/router';
 import { AppConfigService } from './services/app-config.service';
-// import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-// const config: ExtraOptions = {
-//   useHash: false,
-//   initialNavigation: 'enabledBlocking'
-// };
+
 @NgModule({
     declarations: [AppComponent, LoginComponent, HomeComponent],
     imports: [BrowserModule, BrowserAnimationsModule, ClarityModule, SharedModule, GridsterModule, AppRoutingModule,
@@ -30,7 +26,7 @@ import { AppConfigService } from './services/app-config.service';
         }),
         // RouterModule.forRoot(routes, config)
     ],
-    exports:[RouterModule],
+    exports:[RouterModule,SharedModule],
     bootstrap: [AppComponent],
     schemas: [CUSTOM_ELEMENTS_SCHEMA],
     providers: [

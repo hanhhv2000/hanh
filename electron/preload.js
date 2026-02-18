@@ -1,27 +1,18 @@
-const { app, BrowserWindow } = require("electron");
-const path = require("path");
+const { contextBridge, ipcRenderer } = require('electron');
 
-function createWindow() {
-  const win = new BrowserWindow({
-    width: 1280,
-    height: 800,
-    show: true,
-    webPreferences: {
-      preload: path.join(__dirname, "preload.js"),
-      contextIsolation: true
-    }
-  });
+contextBridge.exposeInMainWorld('electron', {
+  rendererReady: () => ipcRenderer.send('renderer-ready'),
+  onUpdateStatus: (cb) =>
+    ipcRenderer.on('update-status', (_, status) => cb(status)),
 
-  // 👉 load Angular build
-  win.loadFile(
-    path.join(__dirname, "../dist-ng/browser/index.html")
-  );
+  onUpdateProgress: (cb) =>
+    ipcRenderer.on('update-progress', (_, percent) => cb(percent)),
 
-  // win.webContents.openDevTools(); // bật nếu cần
-}
+  downloadUpdate: () =>
+    ipcRenderer.send('download-update'),
 
-app.whenReady().then(createWindow);
-
-app.on("window-all-closed", () => {
-  if (process.platform !== "darwin") app.quit();
+  restartApp: () =>
+    ipcRenderer.send('restart-app'),
 });
+
+
