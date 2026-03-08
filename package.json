@@ -1,6 +1,6 @@
 {
   "name": "ivms",
-  "version": "1.0.45",
+  "version": "1.0.90",
   "description": "iVMS Desktop Application",
   "author": "VNPT AI",
   "main": "electron/main.js",
@@ -18,24 +18,14 @@
   },
   "scripts": {
     "ng": "ng",
-    "start1": "ng serve",
-    "start": "concurrently \"npm run start:web\" \"wait-on http://localhost:8964 && nw .\"",
-    "start:web": "node --max-old-space-size=6144 ./node_modules/@angular/cli/bin/ng serve --port=8964",
-    "build:win1": "npm run build:clean && npm run build:ng && npm run build:nw_win",
-    "build:linux": "npm run build:clean && npm run build:ng && npm run build:nw_linux",
+    "start": "ng serve -c development -o",
     "build:clean": "rimraf ./dist-ng ./dist",
-    "build:ng1": "ng build --prod --output-path ./dist-ng",
     "build:ng": "ng build --configuration production --base-href ./ --output-path ./dist-ng",
-    "start:electron": "electron .",
+    "start:electron": "npm run build:ng && electron .",
     "build:win": "npm run build:clean && npm run build:ng && electron-builder --win --x64 --publish always",
-    "build:nw_win": "build --tasks win-x64 --mirror https://dl.nwjs.io .",
-    "build:nw_linux": "build --tasks linux-x64 --mirror https://dl.nwjs.io/ .",
     "generate": "ng generate",
     "lint": "ng lint",
-    "e2e": "ng e2e",
-    "build:web": "ng build --prod --aot --output-hashing=all --output-path ./dist-web",
-    "testng": "ng generate component /utilities/modal/listfilevideo",
-    "test": "ng test"
+    "e2e": "ng e2e"
   },
   "private": true,
   "dependencies": {
@@ -93,21 +83,20 @@
     "typescript": "~5.4.5",
     "wait-on": "^9.0.3"
   },
-  "chromium-args": "--enable-spell-checking --child-clean-exit --enable-webgl --ignore-gpu-blacklist --disable-pinch --max-active-webgl-contexts=32 --enable-experimental-web-platform-features --memory-pressure-off --explicitly-allowed-ports=87",
   "build": {
     "appId": "com.ivms.app",
     "productName": "iVMS",
     "asar": true,
-    "asarUnpack": [
-      "**/assets/data/**"
-    ],
-    "forceCodeSigning": false,
+    "npmRebuild": false,
+    "nodeGypRebuild": false,
+    "buildDependenciesFromSource": false,
     "directories": {
       "output": "dist"
     },
     "files": [
       "dist-ng/**/*",
       "electron/**/*",
+      "assets/data/**/*",
       "package.json"
     ],
     "publish": [
@@ -133,6 +122,12 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "iVMS"
-    }
+    },
+    "extraResources": [
+      {
+        "from": "src/assets/data",
+        "to": "assets/data"
+      }
+    ]
   }
 }
